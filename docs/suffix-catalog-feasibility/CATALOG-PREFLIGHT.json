@@ -1,0 +1,444 @@
+{
+  "upstreamRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "frozenRoots": [
+    "tests/TestData/ConformancePilot/upstream",
+    "docs/expanded-conformance/upstream",
+    "docs/expanded-conformance/cohort2/upstream",
+    "docs/coverage-driven-400/datatype-cohort/upstream"
+  ],
+  "indexedDistinctSchemaPaths": 687,
+  "byteIdenticalDuplicatePaths": 1,
+  "method": "Exact resolved URI lookup across all four frozen cohort directories; no basename inference, document rewrite, external fetch or authored dependency substitution",
+  "roots": [
+    {
+      "id": "CAT-01",
+      "root": "docs/expanded-conformance/upstream/saxonData/Wild/wild012.xsd",
+      "rootSha256": "38e13b5ecd86eee2dce3d7c32d0f5d2e6712263bb26c9d2b7fc14d029e43ee93",
+      "originalCaseIds": [
+        "Wild/wild012/wild012.v1.xml",
+        "Wild/wild012/wild012.n1.xml"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+          "kind": "include",
+          "location": "wild012inc.xsd",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 1,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-01",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        },
+        {
+          "id": "CAT-01",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "targetNamespace": "http://eden.com/"
+      }
+    },
+    {
+      "id": "CAT-02",
+      "root": "docs/expanded-conformance/upstream/saxonData/Wild/wild011.xsd",
+      "rootSha256": "a6337f4ff867976e7b92e9ba7b0030d2d8c8412583093ec576c65f9eea317b92",
+      "originalCaseIds": [
+        "Wild/wild011/wild011.v1.xml",
+        "Wild/wild011/wild011.n1.xml"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+          "kind": "include",
+          "location": "wild011inc.xsd",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 1,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-02",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        },
+        {
+          "id": "CAT-02",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "targetNamespace": "http://eden.com/"
+      }
+    },
+    {
+      "id": "CAT-03",
+      "root": "docs/expanded-conformance/upstream/saxonData/VC/vc004.xsd",
+      "rootSha256": "cccd141104fbea86709796b9e0ba3e742068d4d1bafb4ac4660822a9952a6ef0",
+      "originalCaseIds": [
+        "VC/vc004/vc004.v1.xml"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc004.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc004.xsd",
+          "kind": "include",
+          "location": "vc003.xsd",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc003.xsd",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 1,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-03",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        },
+        {
+          "id": "CAT-03",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "elementFormDefault": "qualified",
+        "attributeFormDefault": "unqualified"
+      }
+    },
+    {
+      "id": "CAT-04",
+      "root": "docs/expanded-conformance/upstream/saxonData/Open/open205.xsd",
+      "rootSha256": "d4abcf5b97153b47a2b6b031cf4cd1007fd90c8218305a9d79c370494962ff43",
+      "originalCaseIds": [
+        "Open/open205/open205.v1.xml",
+        "Open/open205/open205.n1.xml"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+          "kind": "import",
+          "location": "open205x.xsd",
+          "namespace": "http://open205x.com/",
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205x.xsd",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 1,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-04",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Unsupported schema attribute.",
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Unsupported schema attribute.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "defaultAttributes": "x:da"
+      }
+    },
+    {
+      "id": "CAT-05",
+      "root": "docs/expanded-conformance/cohort2/upstream/msData/schema/schE4.xsd",
+      "rootSha256": "770015e8779fe7635d7ba1dca6a4515ef75538e5e843029844bd90791b62ab98",
+      "originalCaseIds": [
+        "MS-Schema2006-07-15/schE4/schE4.v"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd",
+          "kind": "import",
+          "location": null,
+          "namespace": "foo",
+          "resolvedUri": null,
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 0,
+      "missingLocations": 1,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-05",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Only absolute namespace URIs without whitespace are admitted.",
+          "error": null
+        },
+        {
+          "id": "CAT-05",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Only absolute namespace URIs without whitespace are admitted.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "targetNamespace": "ns-a"
+      }
+    },
+    {
+      "id": "CAT-06",
+      "root": "docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE018_a.xsd",
+      "rootSha256": "ea720489599f98b76cc8021646095392ebd5579cce13b7120ac9c7da23d710e8",
+      "originalCaseIds": [
+        "MS-ComplexType2006-07-15/ctE018/ctE018.v"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+          "kind": "include",
+          "location": "ctE018_b.xsd",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_b.xsd",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 1,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-06",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        },
+        {
+          "id": "CAT-06",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "targetNamespace": "a"
+      }
+    },
+    {
+      "id": "CAT-07",
+      "root": "docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE019_a.xsd",
+      "rootSha256": "42ce31f8408b2abc7c3c68de3139b0f5bf304ae457efd1fef3fdaa75d12c9cf1",
+      "originalCaseIds": [
+        "MS-ComplexType2006-07-15/ctE019/ctE019.v"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+          "kind": "include",
+          "location": "ctE019_b.xsd",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_b.xsd",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 1,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-07",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        },
+        {
+          "id": "CAT-07",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Schema document is absent from the closed catalog.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "targetNamespace": "a"
+      }
+    },
+    {
+      "id": "CAT-08",
+      "root": "docs/coverage-driven-400/datatype-cohort/upstream/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+      "rootSha256": "11ccb708876ec4b4f37a49b2b6a8b944629b5989829598695a8a5b2768d3d954",
+      "originalCaseIds": [
+        "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v"
+      ],
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+      "documents": 1,
+      "references": [
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+          "kind": "include",
+          "location": "\u540d\u524d\u7a7a\u9593URI",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/\u540d\u524d\u7a7a\u9593URI",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        },
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+          "kind": "import",
+          "location": "\u540d\u524d\u7a7a\u9593URI",
+          "namespace": "\u540d\u524d\u7a7a\u9593URI1",
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/\u540d\u524d\u7a7a\u9593URI",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        },
+        {
+          "ownerUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+          "kind": "redefine",
+          "location": "\u540d\u524d\u7a7a\u9593URI",
+          "namespace": null,
+          "resolvedUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/\u540d\u524d\u7a7a\u9593URI",
+          "availableInExactFrozenIndex": false,
+          "path": null,
+          "sha256": null
+        }
+      ],
+      "missingTexts": 3,
+      "missingLocations": 0,
+      "authored": false,
+      "facades": [
+        {
+          "id": "CAT-08",
+          "data": false,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Only absolute namespace URIs without whitespace are admitted.",
+          "error": null
+        },
+        {
+          "id": "CAT-08",
+          "data": true,
+          "outcome": "Unsupported",
+          "assemblyOutcome": "Unsupported",
+          "diagnostic": "Only absolute namespace URIs without whitespace are admitted.",
+          "error": null
+        }
+      ],
+      "originalRootAttributes": {
+        "targetNamespace": "\u3042"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "CONTROL-include-present",
+      "data": false,
+      "outcome": "Valid",
+      "assemblyOutcome": "Valid",
+      "diagnostic": null,
+      "error": null
+    },
+    {
+      "id": "CONTROL-include-present",
+      "data": true,
+      "outcome": "Valid",
+      "assemblyOutcome": "Valid",
+      "diagnostic": null,
+      "error": null
+    },
+    {
+      "id": "CONTROL-include-missing",
+      "data": false,
+      "outcome": "Unsupported",
+      "assemblyOutcome": "Unsupported",
+      "diagnostic": "Schema document is absent from the closed catalog.",
+      "error": null
+    },
+    {
+      "id": "CONTROL-include-missing",
+      "data": true,
+      "outcome": "Unsupported",
+      "assemblyOutcome": "Unsupported",
+      "diagnostic": "Schema document is absent from the closed catalog.",
+      "error": null
+    }
+  ],
+  "productionSchemaDllSha256": "ea3f4107252f88522660f2dfa8e9765c32444a00ef4c79cae654bf787060c0f1",
+  "originalAdmissionsClaimed": false,
+  "missingDependencyTextNotSemanticFailure": true,
+  "detailedAssemblyDiagnosticsFresh": true
+}

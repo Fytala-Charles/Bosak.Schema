@@ -1,0 +1,34 @@
+{
+  "experimentalOnly": true,
+  "productionAdoption": false,
+  "productionSourceChanged": false,
+  "sourcePassed": 31355,
+  "internalPassed": 2222,
+  "publicPassed": 29133,
+  "priorNamesPreserved": 31260,
+  "newNames": 95,
+  "authoredContracts": 43,
+  "facadeChecks": 86,
+  "nativeProofs": 9,
+  "historicalExpectationChanges": 0,
+  "sourceLanes": [
+    {
+      "passed": 2222,
+      "trxSha256": "4ea2812a2325f8ddda251d5f9670d78ea60b615ec46c609890869d9679904252"
+    },
+    {
+      "passed": 29133,
+      "trxSha256": "4e19c8e095695ac392e92ece329e9b7308e2cc5b9d233034460203e8ac1f7e2d"
+    }
+  ],
+  "productionControls": 43,
+  "originalOpenContentCases": 10,
+  "originalAdmissions": 0,
+  "newFullPackageQualification": false,
+  "productionSourceAndPackageEvidenceReused": "../simple-content-default-groups/QUALIFICATION.json",
+  "productionSourcePassed": 31260,
+  "productionOverlappingPackagePassed": 29047,
+  "api": "API-REVIEW.json",
+  "runtime": "RUNTIME-IDENTITIES.json",
+  "sourcePatch": "EXPERIMENT-SOURCE.patch.txt"
+}

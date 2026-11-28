@@ -182,3 +182,7 @@ Development 0.53 qualifies original default-attribute groups on existing noninte
 ## Post-default-group next direction
 
 Complete bounded suffix-open-content feasibility, frozen catalog preflight and typed assertion contracts before wider feature batches. Review a named supported profile/API and exact prerelease scope/version separately. [Fresh evidence and proposal](docs/default-batch-readiness/NEXT-CONTRACT.md).
+
+## Strict suffix feasibility checkpoint
+
+Strict suffix feasibility passes 31,355 isolated source checks: 2,222 internal and 29,133 facade checks. All 31,260 prior names pass without expectation changes; 43 contracts through both facades plus nine native proofs add 95 experimental checks. API 55/663 and nine signed Core 1.86.0 payloads match. All ten unchanged original open-content cases remain Unsupported in production and experiment. Catalog preflight checks eight original roots / 11 case IDs against 687 distinct frozen schema paths through both unchanged production facades; all originals remain Unsupported. Separate included-dependency controls pass and missing-dependency controls refuse. No production source/test/API/Core/version/controller or publication change. Next: separate bounded production adoption/qualification and exact upstream dependency closure recovery before broader composition. [Contract](docs/suffix-catalog-feasibility/NEXT-CONTRACT.md).

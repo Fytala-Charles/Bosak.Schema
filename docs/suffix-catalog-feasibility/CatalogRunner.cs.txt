@@ -1,0 +1,32 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 28 November 2026
+// PURPOSE              : Reports caught original closed-catalog assembly and public facade outcomes.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Text.Json;
+using Bosak.Schema;
+internal static class Program
+{
+ private static int Main(string[] args)
+ {
+  try {using var file=JsonDocument.Parse(File.ReadAllText(args[0]));var rows=new List<object>();var options=new NativeSchemaSessionOptions(256,256,1024,65536,2,256,16,256,1024);
+   foreach(var item in file.RootElement.EnumerateArray())foreach(bool data in new[]{false,true})
+   {var id=item.GetProperty("id").GetString();try{var catalog=item.GetProperty("documents").EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString()!);var uri=item.GetProperty("rootUri").GetString()!;var assembly=NativeDecimalSchema.AssembleCatalog(uri,catalog,default);var assemblyOutcome=assembly.Outcome.ToString();var diagnostic=assembly.Diagnostic;
+    if(data){var result=NativeSchemaNodeDataSession.Create(uri,catalog,options);using var session=result.Value;rows.Add(new{id,data,outcome=result.Outcome.ToString(),assemblyOutcome,diagnostic,error=(string?)null});}
+    else{var result=NativeSchemaSession.Create(uri,catalog,options);using var session=result.Value;rows.Add(new{id,data,outcome=result.Outcome.ToString(),assemblyOutcome,diagnostic,error=(string?)null});}}
+    catch(Exception error){rows.Add(new{id,data,outcome=(string?)null,error=error.GetType().Name});}}
+   File.WriteAllText(args[1],JsonSerializer.Serialize(rows,new JsonSerializerOptions{WriteIndented=true}));return 0;
+  }catch(Exception error){Console.Error.WriteLine("Caught catalog preflight error:"+error.GetType().Name);return 3;}
+ }
+}
