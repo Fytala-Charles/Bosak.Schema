@@ -2,7 +2,7 @@
 
 # Bosak.Schema
 
-The 0.53 development candidate requires Bosak Core 1.86.0 or later.
+The 0.54 development candidate requires Bosak Core 1.86.0 or later.
 
 ## IDs and references (0.16 source)
 
@@ -1919,3 +1919,7 @@ Empty and finite-sequence complex owners that explicitly opt out of a schema def
 Existing bounded all/choice complex owners support schema default-attribute groups with original declaration identity and unchanged model recognition/limits. Nested all/choice, wildcard/assertion combinations and instance augmentation remain separate.
 
 Existing noninteger simple-content extension owners support original schema default groups. Integer/Boolean extensions, active wildcard/assertion combinations, broader derivation and augmentation remain separate.
+
+## Bounded strict suffix open content (0.54 source)
+
+Both owned native facades admit explicit strict suffix open content on inline root finite atomic sequences. Particle priority and original global declaration/type/value authority are preserved, including same-name local/global distinctions. At most 16 total child values and existing budgets apply. Named/nested/mixed/empty owners, owner attributes/assertions/default groups, interleave/defaultOpenContent/none, lax/skip, negative/name exclusions, complex/compound targets and suffix xsi:type remain outside this scope. Existing bounded ID/IDREF bindings apply; complete wildcard components, PSVI and C45 remain separate. Missing global declarations and invalid provided values are Invalid; unqualified shapes and capacity overflow are Unsupported. No instance nodes are inserted. [Guide](https://github.com/Fytala-Charles/Bosak.Schema/blob/main/docs/strict-suffix-open-content/GUIDE.md).

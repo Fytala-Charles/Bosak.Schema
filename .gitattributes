@@ -424,3 +424,7 @@ tests/TestData/SimpleContentDefaultGroups/** -text whitespace=cr-at-eol
 docs/default-batch-readiness/** -text
 
 docs/suffix-catalog-feasibility/** -text
+
+# Immutable strict-suffix-open-content evidence.
+docs/strict-suffix-open-content/** -text whitespace=cr-at-eol
+tests/TestData/StrictSuffix/** -text whitespace=cr-at-eol

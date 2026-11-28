@@ -1,0 +1,20 @@
+{
+  "method": "Solo author review; no independent-agent approval claimed",
+  "blockingFindings": [],
+  "checked": [
+    "Separate production adoption precedes source changes; smallest inline scope retained",
+    "Private open-content record distinguishes content plan from pure namespace predicate",
+    "Particle priority and same-name local/global declaration/type identities",
+    "Original scalar/nil/abstract/fixed and bounded ID/IDREF handling",
+    "Target namespaces, optional/repeated boundaries and namespace/value capacities",
+    "Complete no-facts failures, XML, cancellation, recovery, authority and expiry",
+    "Fresh scoped immutable adoption before implementation",
+    "All earlier names/fixture bytes preserved; each measured assertion reconciliation archived",
+    "Stable full source/exact package/API/signed Core/original samples/invoice/docs/release/workload controls"
+  ],
+  "releaseControls": {
+    "python": 32,
+    "node": 22
+  },
+  "newPublication": false
+}

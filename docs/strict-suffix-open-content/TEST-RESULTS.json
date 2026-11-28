@@ -1,0 +1,29 @@
+{
+  "lanes": [
+    {
+      "lane": "internal",
+      "passed": 2223,
+      "failed": 0,
+      "trxSha256": "509075d68b2494dff89fe0dcff8c0a16efecc2cb2cba8f7048420844f256b5b6"
+    },
+    {
+      "lane": "source-public",
+      "passed": 29155,
+      "failed": 0,
+      "trxSha256": "47e698be33a8c2ae5a1c0c2c7df8f7e62065e70b669b8fad45f9fb01575fc9c3"
+    },
+    {
+      "lane": "package-public",
+      "passed": 29155,
+      "failed": 0,
+      "trxSha256": "58b08f8fe9d49cc9ce6a79f3050788bde5d88547b05f0b926e0219a294379dcb"
+    }
+  ],
+  "priorNamesPreserved": 31260,
+  "newNames": 118,
+  "newContracts": 54,
+  "newFacadeCases": 108,
+  "newNativeCases": 10,
+  "originalTrials": 0,
+  "packageRepeatsSource": true
+}

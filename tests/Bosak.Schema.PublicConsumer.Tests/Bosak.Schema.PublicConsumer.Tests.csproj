@@ -109,4 +109,5 @@
 <ItemGroup><None Include="../TestData/DefaultOptOutAttributes/**" Link="TestData/DefaultOptOutAttributes/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/AllChoiceDefaultGroups/**" Link="TestData/AllChoiceDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/SimpleContentDefaultGroups/**" Link="TestData/SimpleContentDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../TestData/StrictSuffix/**" Link="TestData/StrictSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

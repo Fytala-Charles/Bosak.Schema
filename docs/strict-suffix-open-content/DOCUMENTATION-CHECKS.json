@@ -1,0 +1,65 @@
+{
+  "pages": [
+    {
+      "file": "README.md",
+      "htmlSha256": "ada5d3c02d82bf75efd580e3ed49d3cc93a17fdfd73f16a37a1a45ab1f979e19"
+    },
+    {
+      "file": "ROADMAP.md",
+      "htmlSha256": "5828f8829ecd95e3e33e5813abc9e3349d6dd4d6448859f496e687b4b68492ac"
+    },
+    {
+      "file": "AGENTS.md",
+      "htmlSha256": "d9fb0a001fad92478a6b7bf9343a7ff0339348451085d8909d2ee56cc0984287"
+    },
+    {
+      "file": ".kimi/HANDOVER.md",
+      "htmlSha256": "885a5b864fe722ef92fc162dcd5bad451dab7c1a3c01eb34a27ad295a65d98d0"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "htmlSha256": "713fa86f5df9d13bebf387b7092a2eb3d3b4331ea20cb78ce3cb7385f08e3d34"
+    },
+    {
+      "file": "docs/FEATURE_REQUESTS.md",
+      "htmlSha256": "b47fb43a654e82fd81495c456160a6d89a1df5ccc22ac0bda479ceb5631822cc"
+    },
+    {
+      "file": "docs/INTEGRATION.md",
+      "htmlSha256": "95b28ee9a2daae6588465d1ab34f26b3c1edf274bf1e566c572312a639ff4675"
+    },
+    {
+      "file": "docs/AGENT_HANDOVER.md",
+      "htmlSha256": "8f7a884269ede012ffa0f5c61e1962cef6d059b208aaede6a9b3529a2ef72869"
+    },
+    {
+      "file": "docs/NUGET_README.md",
+      "htmlSha256": "d75e604b0bd3020e602dc08dd7098bc831df1ee0283f0fe0dfe8c5ff30f04003"
+    },
+    {
+      "file": "docs/strict-suffix-open-content/README.md",
+      "htmlSha256": "f1af8540015903ea7109bdad4a788363dab53f72fc3daf6d64a8102ed2425a7b"
+    },
+    {
+      "file": "docs/strict-suffix-open-content/GUIDE.md",
+      "htmlSha256": "16c8ca32378f5c90f9dfd736740530d8fe09a541d1659130f15262febbc6924d"
+    },
+    {
+      "file": "docs/strict-suffix-open-content/BETA-READINESS.md",
+      "htmlSha256": "2e906a3604f6b4b758895f89809e7039146922ef8aede65d340b658a9f3a3c4d"
+    },
+    {
+      "file": "docs/SPECIFICATION_COVERAGE.md",
+      "htmlSha256": "2e5866e8d27bdbe6b41c35aa60d7c4470b8580c54716d442d1fd57f733221346"
+    },
+    {
+      "file": "docs/ADR-062-strict-suffix-open-content.md",
+      "htmlSha256": "1e33215431c570d241aef595647aa90d9fdff58296a9d2445422e29d62503d6e"
+    }
+  ],
+  "localLinks": 1197,
+  "programmaticHtmlOnly": true,
+  "visualAcceptance": false,
+  "managedAssetsChanged": false,
+  "cssSha256": "d150852e9fff17771901991a725abccd875478b6ed31fd1e82f1b433f13f9ccb"
+}

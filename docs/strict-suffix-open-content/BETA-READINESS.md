@@ -1,0 +1,5 @@
+# Beta readiness
+
+Development 0.54 qualifies bounded explicit strict suffix open content on original inline root finite atomic sequences. All 31,378 source tests (2,223 internal / 29,155 public) and 29,155 overlapping exact-package checks pass. All 31,260 prior names and original fixture bytes remain. 54 authored contracts through both facades plus 10 native proofs add 118 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending.
+
+After this reviewed merge/exact-main: recover the missing original upstream dependency closure at its exact pinned revision into a new provenance/licensing dossier, then re-run closed-catalog routes and rank actual semantic blockers. No registry, tag or release-controller action. Published beta.1 is a separately scoped historical product; next prerelease scope/version requires separate preparation.

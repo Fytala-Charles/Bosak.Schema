@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 27-11-2026     | Admit bounded empty-owner lax attributes with root-only partial projection.                |
 //                      | Charles Korthout | 0.7   | 27-11-2026     | Skip matched empty-owner extras without applying global validation or declarations.      |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.8 | 28-11-2026 | Retain original strict suffix source members alongside attribute tails. |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -39,7 +40,7 @@ internal sealed partial class NativeDecimalSchema
 {
     private static (XElement[] Uses, NativeStrictAttributeWildcard? Wildcard, XElement[] Assertions) CompileContentWildcardTail(XElement complex, string targetNamespace)
     {
-        var members = Elements(complex);
+        var members = StrictSuffixContentMembers(complex);
         var uses = members.Skip(1).TakeWhile(IsAttributeUseMember).ToArray();
         var rest = members.Skip(1 + uses.Length).ToArray();
         var source = rest.FirstOrDefault()?.Name == Xs + "anyAttribute" ? rest[0] : null;

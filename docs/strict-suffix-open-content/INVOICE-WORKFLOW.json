@@ -1,0 +1,18 @@
+{
+  "originalInvoice": true,
+  "bothFacades": true,
+  "exactValues": [
+    "10",
+    "5"
+  ],
+  "originalXml": true,
+  "capacityRecovery": true,
+  "cancellationRecovery": true,
+  "expiredReadsRefused": true,
+  "detachedValuesRetained": true,
+  "package": "Bosak.Schema.0.54.0-alpha.0.109.nupkg",
+  "schemaDllSha256": "302cabce914be1ada9b5d98a212a342147c28fb00a9f37582a1006cb7e671dd1",
+  "allNineSignedCoreDllsVerified": true,
+  "freshSourcePackageOnlyConsumer": true,
+  "productionAcceptance": false
+}
