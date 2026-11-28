@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "base": "60456d8a2d8852395968d44768b5608b444e7a5c",
+  "specification": {
+    "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": [
+      "4.2.1",
+      "4.2.3",
+      "F.1"
+    ]
+  },
+  "upstreamRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "semanticAdoption": false,
+  "originalFilesAndLicense": "../catalog-dependency-recovery/LICENSING.md"
+}

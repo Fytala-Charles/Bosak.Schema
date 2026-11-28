@@ -5,3 +5,7 @@ Updated 28 November 2026. [Current 28-area matrix](suffix-instance-type-refusal/
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending.
 
 Conditional inclusion, chameleon assembly, relative namespace policy, broader open content and full XSD 1.1/PSVI/C45 remain separate gaps. Samples are not exhaustive; no overall specification percentage is justified.
+
+## Experimental assembly review
+
+The [updated matrix with separate experimental evidence](conditional-inclusion-feasibility/CURRENT-MATRIX.json) preserves shipping 0.54 coverage. Conditional version filtering is qualified only in an isolated source experiment; chameleon handling is a context preflight. Neither advances production conformance or establishes a specification denominator. [Findings and next adoption](conditional-inclusion-feasibility/README.md).

@@ -1,0 +1,1524 @@
+{
+  "cases": [
+    {
+      "id": "CI-001",
+      "contract": "minVersion exact -1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='-1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-002",
+      "contract": "minVersion exact 0",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='0'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-003",
+      "contract": "minVersion exact +1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='+1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-004",
+      "contract": "minVersion exact 1.0",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.0'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-005",
+      "contract": "minVersion exact 1.09",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.09'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-006",
+      "contract": "minVersion exact 1.1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-007",
+      "contract": "minVersion exact 1.10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.10'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-008",
+      "contract": "minVersion exact 0001.100",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='0001.100'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-009",
+      "contract": "minVersion exact 1.1000000000000000000000000000000000000001",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1000000000000000000000000000000000000001'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-010",
+      "contract": "minVersion exact 1.0999999999999999999999999999999999999999",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.0999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-011",
+      "contract": "minVersion exact 1.11",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.11'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-012",
+      "contract": "minVersion exact 2",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='2'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-013",
+      "contract": "minVersion exact .1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-014",
+      "contract": "minVersion exact 1.",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-015",
+      "contract": "minVersion exact  +1.100 ",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion=' +1.100 '/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-016",
+      "contract": "minVersion exact 9999999999999999999999999999999999999999",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='9999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-017",
+      "contract": "maxVersion exact -1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='-1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-018",
+      "contract": "maxVersion exact 0",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='0'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-019",
+      "contract": "maxVersion exact +1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='+1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-020",
+      "contract": "maxVersion exact 1.0",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.0'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-021",
+      "contract": "maxVersion exact 1.09",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.09'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-022",
+      "contract": "maxVersion exact 1.1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-023",
+      "contract": "maxVersion exact 1.10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.10'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-024",
+      "contract": "maxVersion exact 0001.100",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='0001.100'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-025",
+      "contract": "maxVersion exact 1.1000000000000000000000000000000000000001",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.1000000000000000000000000000000000000001'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-026",
+      "contract": "maxVersion exact 1.0999999999999999999999999999999999999999",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.0999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-027",
+      "contract": "maxVersion exact 1.11",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.11'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-028",
+      "contract": "maxVersion exact 2",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='2'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-029",
+      "contract": "maxVersion exact .1",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-030",
+      "contract": "maxVersion exact 1.",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-031",
+      "contract": "maxVersion exact  +1.100 ",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion=' +1.100 '/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-032",
+      "contract": "maxVersion exact 9999999999999999999999999999999999999999",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='9999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-033",
+      "contract": "invalid version lexical ''",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion=''/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-034",
+      "contract": "invalid version lexical '.'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='.'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-035",
+      "contract": "invalid version lexical '+'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='+'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-036",
+      "contract": "invalid version lexical '1e0'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1e0'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-037",
+      "contract": "invalid version lexical 'NaN'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='NaN'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-038",
+      "contract": "invalid version lexical 'INF'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='INF'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-039",
+      "contract": "invalid version lexical '1,1'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1,1'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-040",
+      "contract": "invalid version lexical '1 .1'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1 .1'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-041",
+      "contract": "invalid version lexical '\u0661.\u0661'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='\u0661.\u0661'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-042",
+      "contract": "invalid version lexical '\\xa01.1'",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='\u00a01.1'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-043",
+      "contract": "version representation length 256",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-044",
+      "contract": "version representation length 257",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-045",
+      "contract": "inclusive minimum and exclusive maximum retain exact range",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1' vc:maxVersion='1.10000000000000000000000000000001'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-046",
+      "contract": "empty range removes declaration",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1' vc:maxVersion='1.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-047",
+      "contract": "both reached bounds validate before exclusion",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='5' vc:maxVersion='bad'/><xs:element name='b' type='xs:string'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-048",
+      "contract": "future element discarded before component checks",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:future vc:minVersion='5'><bad vc:minVersion='bad'/></xs:future></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-049",
+      "contract": "future facet excluded before date facet validation",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a'><xs:simpleType><xs:restriction base='xs:decimal'><xs:future vc:minVersion='5' value='bad'/></xs:restriction></xs:simpleType></xs:element></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-050",
+      "contract": "retained future facet refuses",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a'><xs:simpleType><xs:restriction base='xs:decimal'><xs:future vc:minVersion='1.1' value='bad'/></xs:restriction></xs:simpleType></xs:element></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-051",
+      "contract": "retained unsupported vc typeAvailable",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:typeAvailable='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-052",
+      "contract": "retained unsupported vc typeUnavailable",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:typeUnavailable='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-053",
+      "contract": "retained unsupported vc facetAvailable",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:facetAvailable='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-054",
+      "contract": "retained unsupported vc facetUnavailable",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:facetUnavailable='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-055",
+      "contract": "retained unsupported vc unknown",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:unknown='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-056",
+      "contract": "excluded availability predicate needs no evaluation",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:future vc:minVersion='5' vc:typeAvailable='x:unknown'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-057",
+      "contract": "wrong namespace has no version authority",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='urn:wrong'><xs:element name='a' type='xs:decimal' vc:minVersion='1.0'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-058",
+      "contract": "alternate version prefix",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:control='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' control:minVersion='1.1'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-059",
+      "contract": "invalid excluded root has no supported assessment target",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning' vc:minVersion='5' version='99' bad='x'><future vc:minVersion='bad'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-060",
+      "contract": "root bound retained",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning' vc:minVersion='1.1'><xs:element name='a' type='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-061",
+      "contract": "excluded duplicate annotation before annotation validity",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:annotation id='same' vc:minVersion='5'><future/></xs:annotation><xs:annotation id='same'><xs:documentation>ok</xs:documentation></xs:annotation><xs:element name='a' type='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-062",
+      "contract": "retained annotation malformed remains Invalid",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:annotation vc:minVersion='1.1'>text</xs:annotation><xs:element name='a' type='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-063",
+      "contract": "availability inside retained opaque payload refuses",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:annotation><xs:appinfo><p vc:typeAvailable='xs:decimal'/></xs:appinfo></xs:annotation><xs:element name='a' type='xs:decimal'/></xs:schema>",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-064",
+      "contract": "malformed XML remains Invalid",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/>",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024
+    },
+    {
+      "id": "CI-065",
+      "contract": "catalog filters inactive missing include",
+      "schema": "https://conditional.test/root.xsd",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024,
+      "catalog": {
+        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:include vc:minVersion='5' schemaLocation='missing.xsd'/></xs:schema>"
+      }
+    },
+    {
+      "id": "CI-066",
+      "contract": "catalog included source filters future definition",
+      "schema": "https://conditional.test/root.xsd",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024,
+      "catalog": {
+        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:include schemaLocation='sub/child.xsd'/></xs:schema>",
+        "https://conditional.test/sub/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:future vc:minVersion='5'/></xs:schema>"
+      }
+    },
+    {
+      "id": "CI-067",
+      "contract": "catalog retained absent include refuses",
+      "schema": "https://conditional.test/root.xsd",
+      "instance": "<a>1.5</a>",
+      "compile": "Unsupported",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024,
+      "catalog": {
+        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:include vc:minVersion='1.1' schemaLocation='missing.xsd'/></xs:schema>"
+      }
+    },
+    {
+      "id": "CI-068",
+      "contract": "catalog applies exact bounds on child root",
+      "schema": "https://conditional.test/root.xsd",
+      "instance": "<a>1.5</a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [],
+          "index": 0,
+          "kind": "Decimal",
+          "expected": [
+            "1.5"
+          ]
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024,
+      "catalog": {
+        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:include schemaLocation='sub/child.xsd'/></xs:schema>",
+        "https://conditional.test/sub/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning' vc:minVersion='5'><xs:include schemaLocation='missing.xsd'/><future/></xs:schema>"
+      }
+    },
+    {
+      "id": "CI-069",
+      "contract": "catalog invalid reached bound remains Invalid",
+      "schema": "https://conditional.test/root.xsd",
+      "instance": "<a>1.5</a>",
+      "compile": "Invalid",
+      "outcome": null,
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": true,
+      "maxString": 1024,
+      "catalog": {
+        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:include schemaLocation='sub/child.xsd'/></xs:schema>",
+        "https://conditional.test/sub/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='NaN'/></xs:schema>"
+      }
+    }
+  ]
+}

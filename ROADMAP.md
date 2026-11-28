@@ -198,3 +198,7 @@ Recovered the exact upstream dependency closure at 7bc3365c652a322f3d762021b3879
 ## Suffix instance-type refusal ordering checkpoint
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Guide](docs/suffix-instance-type-refusal/GUIDE.md). Review conditional-inclusion preprocessing first, then chameleon include assembly, using the exact recovered upstream closure. Prepare separate bounded contracts/adoption before semantics; do not forecast original admissions.
+
+## Conditional inclusion feasibility and chameleon preflight - 28 November 2026
+
+Next: separately adopt and fully qualify bounded version preprocessing, then prototype context-preserving chameleon includes. Availability predicates and broader assembly remain separate. [Reviewed sequence](docs/conditional-inclusion-feasibility/NEXT-CONTRACT.md). Shipping 0.54 is unchanged by the experiment.

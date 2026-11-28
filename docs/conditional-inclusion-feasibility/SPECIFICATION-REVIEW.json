@@ -1,0 +1,7 @@
+{
+  "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+  "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+  "bytes": 2021328,
+  "date": "2026-11-28",
+  "method": "Exact previously retained immutable recommendation body hash rechecked; sections4.2.1,4.2.2,4.2.3,F.1 reviewed directly. Review pin is separate from experimental adoption and upstream fixture revision."
+}

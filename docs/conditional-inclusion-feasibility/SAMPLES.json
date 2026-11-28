@@ -1,0 +1,46 @@
+[
+  {
+    "lane": "pilot",
+    "experimentalOnly": true,
+    "counts": {
+      "match": 21,
+      "unsupported": 0,
+      "mismatch": 0,
+      "harnessError": 0
+    },
+    "manifestSha256": "7539ad96ec9f82583bf1c19c44178064d8b994a94085df73c0b2070a2023aeed"
+  },
+  {
+    "lane": "expanded1",
+    "experimentalOnly": true,
+    "counts": {
+      "match": 37,
+      "unsupported": 31,
+      "mismatch": 0,
+      "harnessError": 0
+    },
+    "manifestSha256": "2375200c2bc22ca03ba1bbe3bf5f1374d1e87c8fdaec8226c1860f80ccd4f19a"
+  },
+  {
+    "lane": "expanded2",
+    "experimentalOnly": true,
+    "counts": {
+      "match": 38,
+      "unsupported": 23,
+      "mismatch": 0,
+      "harnessError": 0
+    },
+    "manifestSha256": "fc7351e0fd8e73e15e95c974a36e14a4b2a6f95d00f6f7605e263b4c008d6c70"
+  },
+  {
+    "lane": "datatype",
+    "experimentalOnly": true,
+    "counts": {
+      "match": 584,
+      "unsupported": 14,
+      "mismatch": 0,
+      "harnessError": 0
+    },
+    "manifestSha256": "f9d05604ab324dccf819f36b7fee6b50fd2e3ff4e67661f0d068816092a50a78"
+  }
+]

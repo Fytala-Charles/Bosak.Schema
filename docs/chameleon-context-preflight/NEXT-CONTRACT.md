@@ -1,0 +1,9 @@
+# Proposed bounded chameleon context contract
+
+Start with no-namespace libraries containing only already supported named scalar simple types and finite same-context includes. Keep groups, complex derivation, wildcards, assertions and default groups out of the first prototype unless separately qualified. No original admission is forecast.
+
+Use a private effective-source context: original catalog URI, immutable original text/hash/namespace scopes, effective target namespace, source-local defaults and processing configuration. Keep original source identity separate from each effective component. Parsed immutable bytes may be shared; never mutate one shared source for two adopting namespaces. Key expansion and cycle detection by effective context; preserve identity for repeated references within it.
+
+Produce the expanded-name result equivalent to Structures 4.2.3/F.1 for admitted component-reference attributes, while preserving already bound names and QName-valued literals. Preserve all original namespace bindings, generated-prefix collision safety, declaration/type/base links and actual atomic provenance. Explicitly refuse unsupported reference placements or source contexts instead of accepting partially rewritten schemas. Apply conditional inclusion first.
+
+Before adoption, qualify: exact original bytes; one source under A/B; repeated references; nested includes and cycles; foreign/default-bound QNames; unprefixed component references versus QName literals; source form/default contexts; prefix collisions; wildcard token boundaries; self-import and explicit namespace mismatch; missing documents; component/type/value ownership, no-facts failures, budgets, cancellation, export and lifetime. Prove actual public/native behavior in an isolated experiment and obtain a new immutable semantic adoption before production implementation.

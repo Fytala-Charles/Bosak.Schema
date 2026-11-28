@@ -48,6 +48,7 @@ The public solution needs the .NET 10 SDK; it has no Azure, payment-service, key
 ## 4. Documentation and Ecosystem
 
 - [Architecture](docs/ARCHITECTURE.md) and [integration](docs/INTEGRATION.md)
+- [Schema composition research and bounded next steps](docs/conditional-inclusion-feasibility/README.md)
 - [XSD coverage](docs/SPECIFICATION_COVERAGE.md), [roadmap](ROADMAP.md) and [feature registry](docs/FEATURE_REQUESTS.md)
 - [Datatype and structural guides](docs/markup-coverage/README.md) and [beta readiness](docs/markup-coverage/BETA-READINESS.md)
 - [Development history](docs/DEVELOPMENT_HISTORY.md) for dated engineering checkpoints
