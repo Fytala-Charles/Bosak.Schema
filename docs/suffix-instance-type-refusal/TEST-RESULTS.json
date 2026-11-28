@@ -1,0 +1,29 @@
+{
+  "lanes": [
+    {
+      "lane": "internal",
+      "passed": 2226,
+      "failed": 0,
+      "trxSha256": "bbcdb859cae2508d7738ef32609fc23209d0c0603076c91027edcd0f5db08ff6"
+    },
+    {
+      "lane": "source-public",
+      "passed": 29161,
+      "failed": 0,
+      "trxSha256": "6b73708cf2d35107e9d24c5abf2a7a7c9c796de8121812958655e22befe82e18"
+    },
+    {
+      "lane": "package-public",
+      "passed": 29161,
+      "failed": 0,
+      "trxSha256": "7013f0d31284d6c35476cd0c52ea8f596f34f8913329b1869eaab0fa33b277d8"
+    }
+  ],
+  "priorNamesPreserved": 31378,
+  "newNames": 9,
+  "newContracts": 3,
+  "newFacadeCases": 6,
+  "newNativeCases": 3,
+  "originalTrials": 0,
+  "packageRepeatsSource": true
+}

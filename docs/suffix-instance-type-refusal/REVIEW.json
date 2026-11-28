@@ -1,0 +1,19 @@
+{
+  "method": "Solo author review; no independent-agent approval claimed",
+  "blockingFindings": [],
+  "checked": [
+    "Known and undeclared allowed-namespace xsi:type refuse Unsupported",
+    "Namespace exclusion retains Invalid precedence",
+    "Missing declaration without xsi:type retains Invalid",
+    "Failure publishes no typed facts",
+    "All prior names and fixture bytes remain",
+    "Fresh scoped immutable adoption before implementation",
+    "All earlier names/fixture bytes preserved; each measured assertion reconciliation archived",
+    "Stable full source/exact package/API/signed Core/original samples/invoice/docs/release/workload controls"
+  ],
+  "releaseControls": {
+    "python": 32,
+    "node": 22
+  },
+  "newPublication": false
+}

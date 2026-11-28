@@ -1,0 +1,8 @@
+{
+  "initialFixtureCopyOmission": true,
+  "correctedBeforeSemanticChange": true,
+  "firstDiagnosticNotQualification": true,
+  "expectedBeforeFailures": 3,
+  "expectedBeforePasses": 6,
+  "secondSourceRun": "Header purpose shortened; final full source suite passed, duplicate prior TRX receipt selection corrected without re-executing tests."
+}

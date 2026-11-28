@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-28",
+  "base": "4fd183bda1f8053d253238dbbe0373e20c53ca06",
+  "recordedBeforeImplementation": true,
+  "productionAdoption": true,
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+      "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+      "reviewedSections": [
+        "3.3.4.6 governing type definition without element declaration",
+        "3.3.5.1 strict element assessment",
+        "3.10.4.1 wildcard namespace matching"
+      ]
+    }
+  ],
+  "scope": "Refuse excluded suffix xsi:type before missing global declaration, after namespace invalidity.",
+  "intentionalDeviations": [
+    "Suffix xsi:type selection remains Unsupported; no new type fallback or declaration synthesis.",
+    "Existing bounded suffix grammar, capacities, original facts and namespace Invalid precedence remain."
+  ]
+}

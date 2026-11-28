@@ -1,0 +1,31 @@
+{
+  "schemaAssembly": "0.54.0-alpha.0.109\u002B494266360044d22e0e4579707786284834ccab82",
+  "coreAssembly": "1.86.0\u002B2d353912954f03caa44ba2d6e96a8a6224a077d5",
+  "options": {
+    "nativeDigits": 256,
+    "nativeScale": 256,
+    "stringCharacters": 65536,
+    "exportCharacters": 524288,
+    "openDocuments": 1,
+    "cache": 256,
+    "resultAtoms": 1,
+    "queryDigits": 256,
+    "queryScale": 256
+  },
+  "rows": [
+    {
+      "id": "g",
+      "compile": "Valid",
+      "assessment": "Unsupported",
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "unknown",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    }
+  ]
+}

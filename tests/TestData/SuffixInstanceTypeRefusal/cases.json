@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "id": "SIR-001",
+      "contract": "excluded suffix instance type refusal with namespace precedence",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema'><v>text</v><g xsi:type='xs:decimal'>1.5</g></a>",
+      "compile": "Valid",
+      "outcome": "Unsupported",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SIR-002",
+      "contract": "excluded suffix instance type refusal with namespace precedence",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema'><v>text</v><unknown xsi:type='xs:decimal'>1.5</unknown></a>",
+      "compile": "Valid",
+      "outcome": "Unsupported",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SIR-003",
+      "contract": "excluded suffix instance type refusal with namespace precedence",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='urn:allowed' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema'><v>text</v><unknown xsi:type='xs:decimal'>1.5</unknown></a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    }
+  ]
+}

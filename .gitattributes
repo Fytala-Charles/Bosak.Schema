@@ -430,3 +430,7 @@ docs/strict-suffix-open-content/** -text whitespace=cr-at-eol
 tests/TestData/StrictSuffix/** -text whitespace=cr-at-eol
 
 docs/catalog-dependency-recovery/** -text
+
+# Immutable suffix-instance-type-refusal evidence.
+docs/suffix-instance-type-refusal/** -text whitespace=cr-at-eol
+tests/TestData/SuffixInstanceTypeRefusal/** -text whitespace=cr-at-eol
