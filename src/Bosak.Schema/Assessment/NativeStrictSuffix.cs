@@ -1,0 +1,46 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 28 November 2026
+// PURPOSE              : Validates bounded strict suffixes against original global scalar declarations.
+// SPECIAL NOTES        : Internal bounded open-content plan; no full wildcard component or PSVI claim.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Collections.Immutable;
+using System.Xml.Linq;
+namespace Bosak.Schema;
+internal sealed partial class NativeDecimalSchema
+{
+    private sealed record NativeSuffixOpenContent(NativeStrictAttributeWildcard NamespaceConstraint);
+    private NativeSuffixOpenContent? StrictSuffix { get; set; }
+    private static List<XElement> StrictSuffixContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
+    private static NativeSuffixOpenContent? ReadStrictSuffix(XElement complex, string targetNamespace, bool native)
+    {
+        var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;
+        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Strict suffix owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
+        Attributes(opens[0],"mode");Require(Collapse((string?)opens[0].Attribute("mode")??"interleave")=="suffix","Only explicit suffix is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);
+        var wildcard=Single(opens[0],"any");Attributes(wildcard,"namespace","processContents");
+        return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard,targetNamespace));
+    }
+    private void AssessStrictSuffix(XElement[] nodes,ref int index,NativeDecimalSchema selected,ImmutableArray<NativeElementState>.Builder states,NativePatternBudget budget,CancellationToken token)
+    {
+        while(index<nodes.Length)
+        {
+            token.ThrowIfCancellationRequested();var node=nodes[index++];Check(selected.StrictSuffix!.NamespaceConstraint.AllowsName(node.Name,false),"Element does not match suffix namespace.");
+            Check(roots.TryGetValue(node.Name,out var global),"Strict suffix has no original global declaration.");
+            Require(!global!.Root.Type.IsComplex && !global.Root.Type.IsCompound,"Strict suffix target must be atomic.",NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this bounded profile.",NativeDecimalUnsupportedReason.DeclarationShape);
+            InstanceAttributes(node);Check(!node.HasElements,"Atomic suffix cannot contain elements.");
+            Require(node.Nodes().All(n=>n is XText or XComment or XProcessingInstruction),"Suffix XML node outside profile.",NativeDecimalUnsupportedReason.DeclarationShape);
+            states.Add(AssessElementScalar(node,global.Root,budget));
+        }
+    }
+}

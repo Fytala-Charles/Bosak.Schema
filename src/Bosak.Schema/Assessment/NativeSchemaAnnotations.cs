@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 26-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.2   | 27-11-2026     | Validate bounded xml:lang on documentation without traversing opaque payloads.             |
+//                      | Charles Korthout | 0.3 | 28-11-2026 | Adopt opaque annotations on admitted open-content wrappers only. |
 // ===========================================================================================================================================================
 using System.Xml;
 using System.Xml.Linq;
@@ -38,7 +39,7 @@ internal sealed partial class NativeDecimalSchema
             var annotations = children.Where(e => e.Name == Xs + "annotation").ToArray();
             if (annotations.Length != 0)
             {
-                Require(owner.Name.Namespace == Xs && parents.Contains(owner.Name.LocalName), "Annotation parent is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(owner.Name.Namespace == Xs && (parents.Contains(owner.Name.LocalName) || owner.Name == Xs + "openContent" || owner.Name == Xs + "any" && owner.Parent?.Name == Xs + "openContent"), "Annotation parent is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Check(owner.Name == Xs + "schema" || annotations.Length == 1 && ReferenceEquals(children[0], annotations[0]), "Component annotation must occur once before other members.");
             }
             foreach (var child in children)

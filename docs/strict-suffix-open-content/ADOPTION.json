@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-28",
+  "base": "494266360044d22e0e4579707786284834ccab82",
+  "recordedBeforeImplementation": true,
+  "productionAdoption": true,
+  "sources": [
+    {
+      "id": "structures",
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+      "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+      "bytes": 2021328,
+      "reviewedSections": [
+        "3.4.2 original explicit openContent mapping",
+        "3.4.4.3 finite particle priority and suffix validation",
+        "3.4.4.4 original global declaration/type attribution",
+        "3.10.4.1 strict wildcard validation",
+        "3.15 opaque annotation wrappers"
+      ]
+    },
+    {
+      "id": "datatypes",
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/",
+      "sha256": "cc2ae20cdeab02600c73fd13f1cc31dbbdd61f62aa455026fa84388b540443b8",
+      "bytes": 1508774,
+      "reviewedSections": [
+        "Existing noninteger primitive/derived/list/union value mappings; no datatype change"
+      ]
+    },
+    {
+      "id": "xdm31",
+      "url": "https://www.w3.org/TR/2017/REC-xpath-datamodel-31-20170321/",
+      "sha256": "a157e098f0de2fefd81ce95bb934762ff5a1f616a4745854f0340d177082acd3",
+      "bytes": 646995,
+      "reviewedSections": [
+        "3.3.1 original governing/actual type and atomic values",
+        "6.2.4 unchanged declaration/type/value/nil facts"
+      ]
+    },
+    {
+      "id": "xml10",
+      "url": "https://www.w3.org/TR/2008/REC-xml-20081126/",
+      "sha256": "f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+      "bytes": 219926
+    },
+    {
+      "id": "namespaces10",
+      "url": "https://www.w3.org/TR/2009/REC-xml-names-20091208/",
+      "sha256": "b4a649e5fdab9852d68eca21442481599164949bcdee5549f2ec7e38fb3cd3a8",
+      "bytes": 51390
+    }
+  ],
+  "scope": "Bounded inline atomic sequence owners with original explicit strict suffix open content and original global atomic target declarations",
+  "intentionalDeviations": [
+    "Inline root only; named/nested/mixed/empty owners, attributes/assertions/default groups and broader derivation remain excluded",
+    "No interleave/defaultOpenContent/none, lax/skip, negative/name exclusions, complex/compound suffix targets or suffix xsi:type selection",
+    "At most16 total prefix/suffix children; existing namespace/source/digit/scale/string/atom/value/lifetime ceilings retained",
+    "Existing bounded ID/IDREF owner bindings retained; no general key/keyref/unique, id()/idref() or PSVI/C45 adoption",
+    "No public API/Core pin, registry/tag/controller or publication change"
+  ],
+  "qualification": [
+    "Permanent both-facade contracts and native original declaration/type/value/provenance/lifetime proofs",
+    "Target namespaces, wildcard token budgets, source defaults and original bounded ID/IDREF rules",
+    "Stable full source/exact package/API/signed Core/original samples/invoice/docs/release/workload",
+    "Preserve all old names/fixture bytes; archive measured changes if any; reviewed PR/green merge/exact-main before closure recovery"
+  ],
+  "feasibility": "Earlier sealed suffix-catalog-feasibility remains historical; this is a distinct production adoption"
+}

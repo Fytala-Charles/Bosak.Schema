@@ -84,6 +84,7 @@
 //                      | Charles Korthout | 1.63 | 27-11-2026     | Preserve original anonymous compound restriction bases and inherited facets.             |
 //                      | Charles Korthout | 1.64 | 28-11-2026 | Apply original schema default groups to bounded source complex owners. |
 //                      | Charles Korthout | 1.65 | 28-11-2026 | Route scoped zero-use opt-outs through closed attribute validation. |
+//                      | Charles Korthout | 1.66 | 28-11-2026 | Adopt original global scalar strict suffix assessment. |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -357,7 +358,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace, NativeType decimalType, NativeType? stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
     {
-        var members = Elements(complex);
+        var members = StrictSuffixContentMembers(complex);
         if (stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
         if (stringType is not null && TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
             decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
@@ -647,6 +648,7 @@ internal sealed partial class NativeDecimalSchema
             var elements = ImmutableArray.CreateBuilder<NativeElementState>();
             elements.Add(new NativeElementState(selected!.Root, null) { EffectiveType = rootType });
             var nodes = root.Elements().ToArray();
+            if(selected.StrictSuffix is not null)Require(nodes.Length<=16,"Strict suffix total value capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
             var index = 0;
             foreach (var declaration in selected!.Children)
             {
@@ -654,7 +656,7 @@ internal sealed partial class NativeDecimalSchema
                 var present = new List<XdmExactDecimal>();
                 var textValues = new List<string>();
                 var occurrences = 0;
-                while (index < nodes.Length && nodes[index].Name == declaration.ExpandedName)
+                while (index < nodes.Length && nodes[index].Name == declaration.ExpandedName && (selected.StrictSuffix is null || occurrences < declaration.MaxOccurs))
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     var leaf = nodes[index++];
@@ -673,6 +675,7 @@ internal sealed partial class NativeDecimalSchema
                 if (declaration.Type.IsString) strings.Add(declaration.ExpandedName.ToString(), textValues);
             }
 
+            if(selected.StrictSuffix is not null)AssessStrictSuffix(nodes,ref index,selected,elements,patternBudget,cancellationToken);
             Check(index == nodes.Length, "Unexpected child or sequence order.");
             selected!.AssessStructuralAssertions(root, cancellationToken);
             foreach (var assertion in selected.assertions)

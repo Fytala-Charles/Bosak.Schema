@@ -1,0 +1,331 @@
+{
+  "count": 54,
+  "behavioralContractsNotFeatures": true,
+  "stimuli": "../../tests/TestData/StrictSuffix/cases.json",
+  "contracts": [
+    {
+      "id": "SO-001",
+      "contract": "strict known suffix count=0",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-002",
+      "contract": "strict known suffix count=1",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-003",
+      "contract": "strict known suffix count=2",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-004",
+      "contract": "strict known suffix count=15",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-005",
+      "contract": "strict known suffix count=16",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "SO-006",
+      "contract": "invalid strict/order/value <g>1</g>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-007",
+      "contract": "invalid strict/order/value <g>1</g><v>x</v>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-008",
+      "contract": "invalid strict/order/value <v>x</v><g>1</g><v>x</v>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-009",
+      "contract": "invalid strict/order/value <v>x</v><unknown>1</unknown>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-010",
+      "contract": "invalid strict/order/value <v>x</v><g>bad</g>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-011",
+      "contract": "invalid strict/order/value <v>x</v><g><z/></g>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-012",
+      "contract": "invalid strict/order/value <v>x</v>bad<g>1</g>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-013",
+      "contract": "namespace ##any",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-014",
+      "contract": "namespace ##local",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-015",
+      "contract": "namespace ##targetNamespace",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-016",
+      "contract": "namespace urn:allowed",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-017",
+      "contract": "namespace ##other",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-018",
+      "contract": "excluded mode interleave",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-019",
+      "contract": "excluded mode none",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-020",
+      "contract": "excluded process lax",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-021",
+      "contract": "excluded process skip",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-022",
+      "contract": "same-name particle priority count=1",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-023",
+      "contract": "same-name particle priority count=2",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-024",
+      "contract": "same-name particle priority count=3",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-025",
+      "contract": "particle lexical validity cannot be bypassed",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-026",
+      "contract": "optional prefix ",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-027",
+      "contract": "optional prefix <g>1.5</g>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-028",
+      "contract": "optional prefix <v>x</v><g>1.5</g>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-029",
+      "contract": "optional prefix <g>1.5</g><v>x</v>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-030",
+      "contract": "actual global boolean",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-031",
+      "contract": "actual global integer",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-032",
+      "contract": "actual global date",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-033",
+      "contract": "actual global QName",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-034",
+      "contract": "actual global float",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-035",
+      "contract": "actual global duration",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-036",
+      "contract": "actual global string",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-037",
+      "contract": "original global nil/abstract/fixed <xs:element name='g' type='xs:decimal' nillable='true'/>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-038",
+      "contract": "original global nil/abstract/fixed <xs:element name='g' type='xs:decimal' abstract='true'/>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-039",
+      "contract": "original global nil/abstract/fixed <xs:element name='g' type='xs:decimal' fixed='2'/>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SO-040",
+      "contract": "preserve comments PI and XML",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-041",
+      "contract": "owner attrs excluded",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-042",
+      "contract": "named owner excluded",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SO-043",
+      "contract": "opaque open annotation",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-044",
+      "contract": "target namespace ##any",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-045",
+      "contract": "target namespace ##targetNamespace",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-046",
+      "contract": "target namespace urn:s ##local",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-047",
+      "contract": "target namespace ##local",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SS-048",
+      "contract": "namespace token budget 8",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-049",
+      "contract": "namespace token budget 9",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-050",
+      "contract": "default process mode is strict",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-051",
+      "contract": "default open mode remains interleave",
+      "compile": "Unsupported",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-052",
+      "contract": "existing ID and IDREF owner binding",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "SS-053",
+      "contract": "existing unresolved IDREF",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "SS-054",
+      "contract": "existing same-owner ID repetition",
+      "compile": "Valid",
+      "outcome": "Valid"
+    }
+  ]
+}
