@@ -1,0 +1,77 @@
+{
+  "pages": [
+    {
+      "file": "README.md",
+      "htmlSha256": "7cdbb6d85f534f0cc2a5271e57275df7cccc6d619875d65a040e41c9feb637ce"
+    },
+    {
+      "file": "ROADMAP.md",
+      "htmlSha256": "bb5cd644521cae7c23e0c01e62e597d1e5245cee1eca0140a070d62b38d9a331"
+    },
+    {
+      "file": "AGENTS.md",
+      "htmlSha256": "33df1e67a03b43178992555e8ef410e2a7117b5f3c6be3f28d873e8353e01d91"
+    },
+    {
+      "file": ".kimi/HANDOVER.md",
+      "htmlSha256": "13b8dd44dc0fcd6323bc57f9114f0b0afd4fe5b9bb28d44cd7a56e83bed7a759"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "htmlSha256": "c5fea9a820428e095be7f6a0d64e44c6d7a94165cb3e35bfb9858bd2fba920fd"
+    },
+    {
+      "file": "docs/FEATURE_REQUESTS.md",
+      "htmlSha256": "354ecca4f61dda7e14b858eb28c5e586654a3ffc993858de23e830c7c18a6318"
+    },
+    {
+      "file": "docs/INTEGRATION.md",
+      "htmlSha256": "53075dee912348a0f382a42b5b5d901604b9265c5e105004548e4034c0da7152"
+    },
+    {
+      "file": "docs/AGENT_HANDOVER.md",
+      "htmlSha256": "b42626fa2a5a9a73269492efadcd90910ead7e9e3d1563298859fea739d71cd0"
+    },
+    {
+      "file": "docs/SPECIFICATION_COVERAGE.md",
+      "htmlSha256": "532803d4a01ee796ede29073b48ddc4ae331432bfc634c03306e5e7d1b104a8a"
+    },
+    {
+      "file": "docs/conditional-inclusion-feasibility/README.md",
+      "htmlSha256": "39c8aa49268d972a8696cbf9cfcc543a161b13c49a9b7790fabd6e20167a2763"
+    },
+    {
+      "file": "docs/conditional-inclusion-feasibility/GUIDE.md",
+      "htmlSha256": "a9d0f39dd1b526b9db9153d359ccca2943493b780c0762fbe6ff8ad10b7523a3"
+    },
+    {
+      "file": "docs/conditional-inclusion-feasibility/CONTRACT.md",
+      "htmlSha256": "fb4a0d240a9ef27d804305fd177af9fd578b6ffc1697f19e090f5955669eec91"
+    },
+    {
+      "file": "docs/conditional-inclusion-feasibility/NEXT-CONTRACT.md",
+      "htmlSha256": "9794dd1905fea32ef99cf07578226f8ec8728bf03a7801d8003c109c8eaa735d"
+    },
+    {
+      "file": "docs/chameleon-context-preflight/README.md",
+      "htmlSha256": "6153123f9bcd4062ba22660be44daae5bd44d642ec1f9cabff7b8771327b284f"
+    },
+    {
+      "file": "docs/chameleon-context-preflight/FINDINGS.md",
+      "htmlSha256": "17d4f9fcd13f8bb1d23657b6587d1655951be910a29bae2588e84dd0412f901f"
+    },
+    {
+      "file": "docs/chameleon-context-preflight/NEXT-CONTRACT.md",
+      "htmlSha256": "03dd3039b493d1fe1122dbc852e18e66abe21dcf686d434fa2e7fb6d0f78b2ba"
+    },
+    {
+      "file": "docs/ADR-064-conditional-inclusion-feasibility.md",
+      "htmlSha256": "74c235b7fd6fbdd68f3e38e3634d78539b0f73a3dc6f2c1045f0225be5cdc5df"
+    }
+  ],
+  "localLinks": 1227,
+  "programmaticHtmlOnly": true,
+  "visualAcceptance": false,
+  "managedAssetsChanged": false,
+  "cssSha256": "d150852e9fff17771901991a725abccd875478b6ed31fd1e82f1b433f13f9ccb"
+}

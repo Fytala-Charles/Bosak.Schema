@@ -1,0 +1,7 @@
+{
+  "semanticFailuresHidden": false,
+  "initialNativeProofCompileError": "Attempted nonexistent public decimal catalog overload; corrected to existing internal legacy assembly helper.",
+  "initialNativeAssertionCorrection": "Legacy include assembly returns Valid without compiling global future content; measured unchanged text retains future/version controls, then decimal-only compiler still refuses.",
+  "finalSourceRun": "Complete repeat after test summary documentation correction; exact before/after source/test snapshots match.",
+  "earlierDiagnosticRunsAreNotQualification": true
+}

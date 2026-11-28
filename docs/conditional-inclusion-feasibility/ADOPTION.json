@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "base": "60456d8a2d8852395968d44768b5608b444e7a5c",
+  "recordedBeforeImplementation": true,
+  "productionAdoption": false,
+  "experimentalAdoption": true,
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+      "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+      "sections": [
+        "4.2.1 preprocessing order",
+        "4.2.2 version bounds, root exclusion and conditional inclusion constraints",
+        "4.2.3/F.1 separate chameleon preflight only"
+      ]
+    }
+  ],
+  "scope": "Isolated native-scalar minVersion/maxVersion feasibility at fixed processor version 1.1; no shipping source change.",
+  "intentionalDeviations": [
+    "Only version conditions are implemented experimentally; retained type/facet availability predicates and unknown vc attributes refuse Unsupported.",
+    "Version lexical values are bounded to 256 UTF16 characters after XML whitespace collapse; exact coefficient/scale comparison avoids System.Decimal precision loss.",
+    "Original document byte/node ceilings apply before filtering. Empty compiled schemas and all existing grammar/co-blockers retain bounded Unsupported outcomes.",
+    "Legacy decimal-only and descriptor compiler routes are unchanged. No chameleon implementation in this experiment."
+  ]
+}

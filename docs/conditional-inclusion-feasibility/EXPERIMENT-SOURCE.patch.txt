@@ -1,0 +1,1772 @@
+diff --git a/src/Bosak.Schema/Assessment/NativeDecimalSchema.cs b/src/Bosak.Schema/Assessment/NativeDecimalSchema.cs
+index c2e0ac8..e360e2b 100644
+--- a/src/Bosak.Schema/Assessment/NativeDecimalSchema.cs
++++ b/src/Bosak.Schema/Assessment/NativeDecimalSchema.cs
+@@ -85,6 +85,7 @@
+ //                      | Charles Korthout | 1.64 | 28-11-2026 | Apply original schema default groups to bounded source complex owners. |
+ //                      | Charles Korthout | 1.65 | 28-11-2026 | Route scoped zero-use opt-outs through closed attribute validation. |
+ //                      | Charles Korthout | 1.66 | 28-11-2026 | Adopt original global scalar strict suffix assessment. |
++//                      | Charles Korthout | 1.67  | 28-11-2026     | Isolated version-bound preprocessing experiment                                         |
+ // ===========================================================================================================================================================
+ //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
+ 
+@@ -155,6 +156,7 @@ internal sealed partial class NativeDecimalSchema
+             var root = document.Root!;
+             Require(root.Name == Xs + "schema", "Schema root or namespace is unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
+             var mixedProfile = maxStringCharacters is not null;
++            if (mixedProfile) PrepareConditionalInclusion(root, cancellationToken);
+             if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken);
+             if (mixedProfile) root.AddAnnotation(new NativeValueConstraintCompilation(limits, maxStringCharacters!.Value, cancellationToken));
+             if (mixedProfile) Attributes(root, "version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "defaultAttributes");
+@@ -841,7 +843,8 @@ internal sealed partial class NativeDecimalSchema
+     internal static void Attributes(XElement element, params string[] permitted)
+     {
+         var refused = element.Attributes().FirstOrDefault(a => !a.IsNamespaceDeclaration &&
+-            !(a.Name.NamespaceName.Length == 0 && permitted.Contains(a.Name.LocalName, StringComparer.Ordinal)));
++            !(a.Name.NamespaceName.Length == 0 && permitted.Contains(a.Name.LocalName, StringComparer.Ordinal)) &&
++            !(element.Annotation<NativeConditionalControl>() is not null && a.Name.Namespace == Versioning && a.Name.LocalName is "minVersion" or "maxVersion"));
+         Require(refused is null, "Unsupported schema attribute.",
+             refused is not null && refused.Name.NamespaceName.Length == 0 &&
+                 refused.Name.LocalName is "targetNamespace" or "elementFormDefault" or "attributeFormDefault"
+diff --git a/src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs b/src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs
+index 912ed54..84bb711 100644
+--- a/src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs
++++ b/src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs
+@@ -14,6 +14,7 @@
+ //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+ //                      | Charles Korthout | 0.2   | 25-11-2026     | Preserve imported named simple-type namespaces in private assembly metadata |
+ //                      | Charles Korthout | 0.3 | 26-11-2026     | Prepare opaque annotations before closed schema assembly |
++//                      | Charles Korthout | 0.4   | 28-11-2026     | Isolated pre-composition version conditions                                              |
+ //                      |==================|=======|================|=========================================================================================
+ // ===========================================================================================================================================================
+ using System.Collections.Immutable;
+@@ -52,7 +53,7 @@ internal sealed partial class NativeDecimalSchema
+    {
+     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
+     {
+-     Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);Attributes(source,"version","xpathDefaultNamespace","targetNamespace","elementFormDefault","attributeFormDefault");Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
++     Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;if(allowImports)PrepareConditionalInclusion(source,token);PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);Attributes(source,"version","xpathDefaultNamespace","targetNamespace","elementFormDefault","attributeFormDefault");Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
+     }
+     var ns=TargetNamespace(source,true);var ef=Form(source,"elementFormDefault","unqualified");var af=Form(source,"attributeFormDefault","unqualified");var ax=AssertionNamespace(source,ns,"");
+     if(expectedNamespace is not null){if(!importReference)Require(ns.Length!=0 || expectedNamespace.Length==0,"Chameleon include conversion is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);Check(ns==expectedNamespace,"Catalog source targetNamespace differs from its reference.");}
+diff --git a/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj b/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj
+index 8b0f868..bdb7a20 100644
+--- a/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj
++++ b/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj
+@@ -111,4 +111,5 @@
+ <ItemGroup><None Include="../TestData/SimpleContentDefaultGroups/**" Link="TestData/SimpleContentDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ <ItemGroup><None Include="../TestData/StrictSuffix/**" Link="TestData/StrictSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ <ItemGroup><None Include="../TestData/SuffixInstanceTypeRefusal/**" Link="TestData/SuffixInstanceTypeRefusal/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
++<ItemGroup><None Include="../TestData/ConditionalInclusion/**" Link="TestData/ConditionalInclusion/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ </Project>
+diff --git a/src/Bosak.Schema/Assessment/NativeConditionalInclusion.cs b/src/Bosak.Schema/Assessment/NativeConditionalInclusion.cs
+new file mode 100644
+--- /dev/null
++++ b/src/Bosak.Schema/Assessment/NativeConditionalInclusion.cs
+@@ -0,0 +1,54 @@
++// ===========================================================================================================================================================
++// AUTHOR               : Charles Korthout
++// CREATE DATE          : 28 November 2026
++// PURPOSE              : Filters bounded version conditions before isolated native schema construction.
++// SPECIAL NOTES        : Isolated version-condition experiment; no production adoption or PSVI claim.
++//
++// COPYRIGHT            : Fytala
++// LICENSE              : LICENSE.md (Apache-2.0)
++// SPDX-License-Identifier: Apache-2.0
++// ===========================================================================================================================================================
++// Change History:      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.1   | 28-11-2026     | Isolated conditional-inclusion feasibility                                                |
++//                      |==================|=======|================|=========================================================================================
++// ===========================================================================================================================================================
++using System.Globalization;
++using System.Numerics;
++using System.Text.RegularExpressions;
++using System.Xml.Linq;
++namespace Bosak.Schema;
++internal sealed partial class NativeDecimalSchema
++{
++    private static readonly XNamespace Versioning = "http://www.w3.org/2007/XMLSchema-versioning";
++    private sealed record NativeConditionalControl;
++    private static void PrepareConditionalInclusion(XElement root, CancellationToken token)
++    {
++        int? Bound(XElement element, string name)
++        {
++            if(element.Attribute(Versioning+name) is not { } attribute) return null;
++            var text=Collapse(attribute.Value);
++            Require(text.Length<=256,"Version condition representation exceeds 256 characters.",NativeDecimalUnsupportedReason.RepresentationCapacity);
++            Check(Regex.IsMatch(text,@"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$",RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1)),"Version condition is not xs:decimal.");
++            var dot=text.IndexOf('.');var scale=dot<0?0:text.Length-dot-1;
++            var coefficient=BigInteger.Parse(text.Replace(".",""),NumberStyles.AllowLeadingSign,CultureInfo.InvariantCulture);
++            return (coefficient*10).CompareTo(11*BigInteger.Pow(10,scale));
++        }
++        void Visit(XElement element)
++        {
++            token.ThrowIfCancellationRequested();
++            var min=Bound(element,"minVersion");var max=Bound(element,"maxVersion");
++            if(min>0 || max<=0)
++            {
++                if(!ReferenceEquals(element,root)){element.Remove();return;}
++                element.RemoveNodes();
++                foreach(var attribute in element.Attributes().ToArray())
++                    if(!attribute.IsNamespaceDeclaration && attribute.Name!="targetNamespace" && attribute.Name!=Versioning+"minVersion" && attribute.Name!=Versioning+"maxVersion")attribute.Remove();
++                element.AddAnnotation(new NativeConditionalControl());return;
++            }
++            Require(element.Attributes().All(a=>a.Name.Namespace!=Versioning || a.Name.LocalName is "minVersion" or "maxVersion"),"Version availability or extension condition outside experiment.",NativeDecimalUnsupportedReason.Attributes);
++            if(min is not null || max is not null)element.AddAnnotation(new NativeConditionalControl());
++            foreach(var child in element.Elements().ToArray())Visit(child);
++        }
++        Visit(root);
++    }
++}
+diff --git a/tests/Bosak.Schema.PublicConsumer.Tests/NativeConditionalInclusionConsumerTests.cs b/tests/Bosak.Schema.PublicConsumer.Tests/NativeConditionalInclusionConsumerTests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/Bosak.Schema.PublicConsumer.Tests/NativeConditionalInclusionConsumerTests.cs
+@@ -0,0 +1,42 @@
++// ===========================================================================================================================================================
++// AUTHOR               : Charles Korthout
++// CREATE DATE          : 28 November 2026
++// PURPOSE              : Verifies isolated conditional-inclusion version boundaries through both native facades.
++// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
++//
++// COPYRIGHT            : Fytala
++// LICENSE              : LICENSE.md (Apache-2.0)
++// SPDX-License-Identifier: Apache-2.0
++// ===========================================================================================================================================================
++// Change History:      |==================|=======|================|=========================================================================================
++//                      |     Author       |Version|  Date          | Notes                                                                                    |
++//                      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
++//                      |==================|=======|================|=========================================================================================
++// ===========================================================================================================================================================
++using System.Collections.Immutable;
++using System.Globalization;
++using System.Text.Json;
++using System.Xml.Linq;
++using Xunit;
++namespace Bosak.Schema.PublicConsumer.Tests;
++/// <summary>Checks bounded version-condition filtering and original typed reads through both facades.</summary>
++public sealed class NativeConditionalInclusionConsumerTests
++{
++    /// <summary>Gets authored original inputs through both owned facades.</summary><returns>Case payload and facade selector.</returns>
++    public static IEnumerable<object[]> Cases(){using var p=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","ConditionalInclusion","cases.json")));foreach(var r in p.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data];}
++    private static string Text(NativeScalarValue v)=>v.Kind switch{NativeScalarKind.Duration or NativeScalarKind.YearMonthDuration or NativeScalarKind.DayTimeDuration=>v.DurationMonths.ToString(CultureInfo.InvariantCulture)+":"+v.DurationSeconds.ToInvariantString(1024),NativeScalarKind.Float=>FloatingText(v.FloatValue),NativeScalarKind.Double=>FloatingText(v.DoubleValue),NativeScalarKind.Integer=>v.IntegerValue.ToString(CultureInfo.InvariantCulture),NativeScalarKind.Decimal=>v.DecimalValue.ToInvariantString(1024),NativeScalarKind.Boolean=>v.BooleanValue?"true":"false",NativeScalarKind.GYear or NativeScalarKind.GYearMonth or NativeScalarKind.GMonth or NativeScalarKind.GMonthDay or NativeScalarKind.GDay=>v.GregorianValue,NativeScalarKind.Date=>DateText(v),NativeScalarKind.DateTime or NativeScalarKind.Time or NativeScalarKind.DateTimeStamp=>v.CalendarValue.ToInvariantString(1024),NativeScalarKind.AnyUri=>v.UriValue,NativeScalarKind.QName=>"{"+v.QNameValue.NamespaceUri+"}"+v.QNameValue.LocalName,NativeScalarKind.HexBinary or NativeScalarKind.Base64Binary=>Convert.ToHexString(v.BinaryValue.AsSpan()),_=>v.StringValue};
++    private static string FloatingText(double number)=>double.IsNaN(number)?"NaN":double.IsPositiveInfinity(number)?"INF":double.IsNegativeInfinity(number)?"-INF":number==0?(BitConverter.DoubleToInt64Bits(number)<0?"-0":"0"):number.ToString("R",CultureInfo.InvariantCulture);
++    private static string FloatingText(float number)=>float.IsNaN(number)?"NaN":float.IsPositiveInfinity(number)?"INF":float.IsNegativeInfinity(number)?"-INF":number==0?(BitConverter.SingleToInt32Bits(number)<0?"-0":"0"):number.ToString("R",CultureInfo.InvariantCulture);
++    private static string DateText(NativeScalarValue v){var d=v.DateValue;var z=d.TimezoneOffsetMinutes;return d.Year.ToString("D4",CultureInfo.InvariantCulture)+"-"+d.Month.ToString("D2",CultureInfo.InvariantCulture)+"-"+d.Day.ToString("D2",CultureInfo.InvariantCulture)+(z is null?"":z==0?"Z":(z<0?"-":"+")+(Math.Abs(z.Value)/60).ToString("D2",CultureInfo.InvariantCulture)+":"+(Math.Abs(z.Value)%60).ToString("D2",CultureInfo.InvariantCulture));}
++    private static void Check(ImmutableArray<NativeScalarValue> values,JsonElement read){var expected=read.GetProperty("expected").EnumerateArray().Select(v=>v.GetString()).ToArray();Assert.Equal(expected.Length,values.Length);if(expected.Length==0)return;Assert.All(values,v=>Assert.Equal(read.GetProperty("kind").GetString(),v.Kind.ToString()));Assert.Equal(expected,values.Select(Text));}
++    /// <summary>Complete bounded assessment precedes original reads and export.</summary>
++    /// <param name="id">Stable contract.</param><param name="json">Original payload.</param><param name="data">Facade selector.</param>
++    [Theory][MemberData(nameof(Cases))]public void Contract(string id,string json,bool data)
++    {
++        using var p=JsonDocument.Parse(json);var r=p.RootElement;var schema=r.GetProperty("schema").GetString()!;var xml=r.GetProperty("instance").GetString()!;var compile=r.GetProperty("compile").GetString();var outcome=r.GetProperty("outcome").GetString();var options=new NativeSchemaSessionOptions(r.TryGetProperty("digits",out var digits)?digits.GetInt32():256,r.TryGetProperty("scale",out var scale)?scale.GetInt32():256,r.GetProperty("maxString").GetInt32(),65536,2,256,16,256,1024);Dictionary<string,string>? catalog=r.TryGetProperty("catalog",out var catalogRows)?catalogRows.EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString()!):null;var context=new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch,0);string exported;
++        if(data){var c=(catalog is null?NativeSchemaNodeDataSession.Create(schema,options):NativeSchemaNodeDataSession.Create(schema,catalog,options));Assert.True(c.Outcome.ToString()==compile,id+":compile:"+c.Outcome);if(compile!="Valid"){Assert.Null(c.Value);return;}using var s=c.Value!;var a=s.Assess(xml,context);Assert.True(a.Outcome.ToString()==outcome,id+":assess:"+a.Outcome);if(outcome!="Valid"){Assert.Null(a.Value);return;}using var d=a.Value!;foreach(var expected in r.GetProperty("nilStates").EnumerateArray())Assert.Equal(expected.GetProperty("nilled").GetBoolean(),d.IsNilled(expected.GetProperty("path").EnumerateArray().Select(v=>v.GetInt32()).ToImmutableArray()));foreach(var read in r.GetProperty("reads").EnumerateArray()){var path=read.GetProperty("path").EnumerateArray().Select(v=>v.GetInt32()).ToImmutableArray();Check(read.GetProperty("target").GetString()=="attribute"?d.ReadAttributeItems(path,read.GetProperty("namespace").GetString()!,read.GetProperty("name").GetString()!):d.ReadElementItems(path),read);}exported=d.ExportXml();d.Dispose();Assert.Throws<ObjectDisposedException>(()=>d.ExportXml());}
++        else{var c=(catalog is null?NativeSchemaSession.Create(schema,options):NativeSchemaSession.Create(schema,catalog,options));Assert.True(c.Outcome.ToString()==compile,id+":compile:"+c.Outcome);if(compile!="Valid"){Assert.Null(c.Value);return;}using var s=c.Value!;var a=s.Assess(xml,context);Assert.True(a.Outcome.ToString()==outcome,id+":assess:"+a.Outcome);if(outcome!="Valid"){Assert.Null(a.Value);return;}using var d=a.Value!;Assert.Equal(r.GetProperty("rootNilled").GetBoolean(),d.IsRootNilled);Assert.Equal(r.GetProperty("rootScalar").GetBoolean(),d.HasRootScalar);if(r.TryGetProperty("attributeCount",out var count))Assert.Equal(count.GetInt32(),d.AttributeCount+d.DescendantAttributeCount);foreach(var read in r.GetProperty("reads").EnumerateArray()){if(read.TryGetProperty("nodeDataOnly",out var only)&&only.GetBoolean())continue;var root=read.GetProperty("path").GetArrayLength()==0;var index=read.GetProperty("index").GetInt32();Check(read.GetProperty("target").GetString()=="attribute"?(root?d.ReadAttributeItems(index):d.ReadDescendantAttributeItems(index)):(root?d.ReadRootItems():d.ReadScalarItems(index)),read);}exported=d.ExportXml();d.Dispose();Assert.Throws<ObjectDisposedException>(()=>d.ExportXml());}
++        Assert.True(XNode.DeepEquals(XElement.Parse(xml,LoadOptions.PreserveWhitespace),XElement.Parse(exported,LoadOptions.PreserveWhitespace)),id+":XML");
++    }
++}
+diff --git a/tests/Bosak.Schema.Tests/NativeConditionalInclusionProofTests.cs b/tests/Bosak.Schema.Tests/NativeConditionalInclusionProofTests.cs
+new file mode 100644
+--- /dev/null
++++ b/tests/Bosak.Schema.Tests/NativeConditionalInclusionProofTests.cs
+@@ -0,0 +1,71 @@
++// ===========================================================================================================================================================
++// AUTHOR               : Charles Korthout
++// CREATE DATE          : 28 November 2026
++// PURPOSE              : Checks conditional-inclusion authority, budgets, cancellation and lifetime.
++// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
++//
++// COPYRIGHT            : Fytala
++// LICENSE              : LICENSE.md (Apache-2.0)
++// SPDX-License-Identifier: Apache-2.0
++// ===========================================================================================================================================================
++// Change History:      |==================|=======|================|=========================================================================================
++//                      |     Author       |Version|  Date          | Notes                                                                                    |
++//                      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
++//                      |==================|=======|================|=========================================================================================
++// ===========================================================================================================================================================
++using Bosak.Schema.Tests.NodeData;
++using Bosak.XPath.Core.Schema;
++using Xunit;
++namespace Bosak.Schema.Tests.ConditionalInclusion;
++/// <summary>Proves retained original facts and lifetime under isolated conditional preprocessing.</summary>
++public sealed class NativeConditionalInclusionProofTests
++{
++    private const string Schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1'/><xs:future vc:minVersion='5'/></xs:schema>";
++    private static NativeSchemaSessionOptions Options=>new(256,256,1024,65536,2,256,16,256,1024);
++    private static NativeSchemaAssessmentContext Context=>new(DateTimeOffset.UnixEpoch,0);
++    /// <summary>Retained source declarations and actual types govern original atomic facts.</summary>
++    [Fact]public void Authority()
++    {
++        using var f=new Fixture(Schema,"<a>1.5</a>");Assert.Equal(SchemaAssessmentStatus.Valid,f.Assessment.Status);
++        var fact=f.Input.FactsFor((NativeSessionNode)f.Element([]))!;
++        Assert.Same(fact.Declaration,f.Provider.ResolveElementDeclaration(new("","a"),default).Value);
++        Assert.Equal("decimal",fact.NativeType.Name);var atom=Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
++        Assert.Same(fact.Type,atom.TypeEvidence.DeclaredType);Assert.Same(fact.Type,atom.TypeEvidence.ActualType);Assert.Same(f.Assessment.Origin,atom.TypeEvidence.OriginalAssessment);
++        Assert.Equal("1.5",f.Read(fact.Node).DecimalValue.ToInvariantString(256));
++    }
++    /// <summary>Invalid instances publish no facts after schema filtering.</summary><param name="xml">Original invalid instance.</param>
++    [Theory][InlineData("<a>bad</a>")][InlineData("<missing>1.5</missing>")]
++    public void NoFacts(string xml){using var f=new Fixture(Schema,xml);Assert.Equal(SchemaAssessmentStatus.Invalid,f.Assessment.Status);Assert.Empty(f.Assessment.Facts);Assert.False(f.Input.IsAssessed);}
++    /// <summary>Original source limits apply before excluded content is discarded.</summary>
++    [Fact]public void PreFilterBudget()
++    {
++        var nodes=Schema.Replace("<xs:future vc:minVersion='5'/>","<xs:future vc:minVersion='5'>"+string.Concat(Enumerable.Repeat("<future/>",260))+"</xs:future>");
++        Assert.Equal(NativeSchemaOutcome.Unsupported,NativeSchemaSession.Create(nodes,Options).Outcome);
++        var text=Schema.Replace("<xs:future vc:minVersion='5'/>","<xs:future vc:minVersion='5'>"+new string('x',33000)+"</xs:future>");
++        Assert.Equal(NativeSchemaOutcome.Unsupported,NativeSchemaSession.Create(text,Options).Outcome);
++    }
++    /// <summary>Cancellation and legacy decimal-only refusal remain explicit.</summary>
++    [Fact]public void CancellationAndLegacy()
++    {
++        using var cancel=new CancellationTokenSource();cancel.Cancel();Assert.ThrowsAny<OperationCanceledException>(()=>NativeSchemaSession.Create(Schema,Options,cancel.Token));
++        Assert.Equal(NativeDecimalOutcome.Unsupported,NativeDecimalSession.Create(Schema,new(256,256,2,256,16,256,1024)).Outcome);
++        var legacy=NativeDecimalSchema.AssembleIncludes("https://ci.test/root.xsd",new Dictionary<string,string>{{"https://ci.test/root.xsd",Schema}},default);Assert.Equal(NativeOutcome.Valid,legacy.Outcome);Assert.Contains("future",legacy.Value!);Assert.Contains("minVersion",legacy.Value!);
++    }
++    /// <summary>Export, cancellation, recovery, detached reads and expired facts retain ownership.</summary>
++    [Fact]public void Lifetime()
++    {
++        using var owner=NativeSchemaSession.Create(Schema,Options).Value!;Assert.Equal(NativeSchemaOutcome.Invalid,owner.Assess("<a>bad</a>",Context).Outcome);
++        var document=owner.Assess("<a><!--kept-->1.5</a>",Context).Value!;var detached=document.ReadRootScalar();Assert.Contains("<!--kept-->",document.ExportXml());
++        using var cancel=new CancellationTokenSource();cancel.Cancel();Assert.ThrowsAny<OperationCanceledException>(()=>document.ExportXml(cancel.Token));document.Dispose();Assert.Throws<ObjectDisposedException>(()=>document.ReadRootScalar());Assert.Equal("1.5",detached.DecimalValue.ToInvariantString(256));
++        using var f=new Fixture(Schema,"<a>1.5</a>");using var other=new Fixture(Schema,"<a>1.5</a>");var fact=f.Input.FactsFor((NativeSessionNode)f.Element([]))!;var foreign=other.Input.FactsFor((NativeSessionNode)other.Element([]))!;
++        Assert.Throws<ArgumentException>(()=>f.Provider.IsSameComponent(fact.Declaration!,foreign.Declaration!,default));f.Input.Dispose();Assert.Throws<ObjectDisposedException>(()=>fact.ReadTypedValue(default));
++    }
++    /// <summary>Closed catalog ownership outlives mutable caller dictionaries.</summary><param name="data">Facade selector.</param>
++    [Theory][InlineData(false)][InlineData(true)]public void CatalogOwnership(bool data)
++    {
++        const string root="https://ci.test/root.xsd";var catalog=new Dictionary<string,string>{{root,Schema}};
++        if(data){using var owner=NativeSchemaNodeDataSession.Create(root,catalog,Options).Value!;catalog.Clear();using var doc=owner.Assess("<a>1.5</a>",Context).Value!;Assert.Equal("1.5",doc.ReadElement([]).DecimalValue.ToInvariantString(256));}
++        else{using var owner=NativeSchemaSession.Create(root,catalog,Options).Value!;catalog.Clear();using var doc=owner.Assess("<a>1.5</a>",Context).Value!;Assert.Equal("1.5",doc.ReadRootScalar().DecimalValue.ToInvariantString(256));}
++    }
++}
+diff --git a/tests/TestData/ConditionalInclusion/cases.json b/tests/TestData/ConditionalInclusion/cases.json
+new file mode 100644
+--- /dev/null
++++ b/tests/TestData/ConditionalInclusion/cases.json
+@@ -0,0 +1,1524 @@
++{
++  "cases": [
++    {
++      "id": "CI-001",
++      "contract": "minVersion exact -1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='-1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-002",
++      "contract": "minVersion exact 0",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='0'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-003",
++      "contract": "minVersion exact +1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='+1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-004",
++      "contract": "minVersion exact 1.0",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.0'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-005",
++      "contract": "minVersion exact 1.09",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.09'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-006",
++      "contract": "minVersion exact 1.1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-007",
++      "contract": "minVersion exact 1.10",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.10'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-008",
++      "contract": "minVersion exact 0001.100",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='0001.100'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-009",
++      "contract": "minVersion exact 1.1000000000000000000000000000000000000001",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1000000000000000000000000000000000000001'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-010",
++      "contract": "minVersion exact 1.0999999999999999999999999999999999999999",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.0999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-011",
++      "contract": "minVersion exact 1.11",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.11'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-012",
++      "contract": "minVersion exact 2",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='2'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-013",
++      "contract": "minVersion exact .1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-014",
++      "contract": "minVersion exact 1.",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-015",
++      "contract": "minVersion exact  +1.100 ",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion=' +1.100 '/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-016",
++      "contract": "minVersion exact 9999999999999999999999999999999999999999",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='9999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-017",
++      "contract": "maxVersion exact -1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='-1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-018",
++      "contract": "maxVersion exact 0",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='0'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-019",
++      "contract": "maxVersion exact +1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='+1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-020",
++      "contract": "maxVersion exact 1.0",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.0'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-021",
++      "contract": "maxVersion exact 1.09",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.09'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-022",
++      "contract": "maxVersion exact 1.1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-023",
++      "contract": "maxVersion exact 1.10",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.10'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-024",
++      "contract": "maxVersion exact 0001.100",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='0001.100'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-025",
++      "contract": "maxVersion exact 1.1000000000000000000000000000000000000001",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.1000000000000000000000000000000000000001'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-026",
++      "contract": "maxVersion exact 1.0999999999999999999999999999999999999999",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.0999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-027",
++      "contract": "maxVersion exact 1.11",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.11'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-028",
++      "contract": "maxVersion exact 2",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='2'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-029",
++      "contract": "maxVersion exact .1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-030",
++      "contract": "maxVersion exact 1.",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='1.'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-031",
++      "contract": "maxVersion exact  +1.100 ",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion=' +1.100 '/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-032",
++      "contract": "maxVersion exact 9999999999999999999999999999999999999999",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:maxVersion='9999999999999999999999999999999999999999'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-033",
++      "contract": "invalid version lexical ''",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion=''/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-034",
++      "contract": "invalid version lexical '.'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='.'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-035",
++      "contract": "invalid version lexical '+'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='+'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-036",
++      "contract": "invalid version lexical '1e0'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1e0'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-037",
++      "contract": "invalid version lexical 'NaN'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='NaN'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-038",
++      "contract": "invalid version lexical 'INF'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='INF'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-039",
++      "contract": "invalid version lexical '1,1'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1,1'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-040",
++      "contract": "invalid version lexical '1 .1'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1 .1'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-041",
++      "contract": "invalid version lexical '\u0661.\u0661'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='\u0661.\u0661'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-042",
++      "contract": "invalid version lexical '\\xa01.1'",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='\u00a01.1'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-043",
++      "contract": "version representation length 256",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-044",
++      "contract": "version representation length 257",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-045",
++      "contract": "inclusive minimum and exclusive maximum retain exact range",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1' vc:maxVersion='1.10000000000000000000000000000001'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-046",
++      "contract": "empty range removes declaration",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='1.1' vc:maxVersion='1.1'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-047",
++      "contract": "both reached bounds validate before exclusion",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='5' vc:maxVersion='bad'/><xs:element name='b' type='xs:string'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-048",
++      "contract": "future element discarded before component checks",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:future vc:minVersion='5'><bad vc:minVersion='bad'/></xs:future></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-049",
++      "contract": "future facet excluded before date facet validation",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a'><xs:simpleType><xs:restriction base='xs:decimal'><xs:future vc:minVersion='5' value='bad'/></xs:restriction></xs:simpleType></xs:element></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-050",
++      "contract": "retained future facet refuses",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a'><xs:simpleType><xs:restriction base='xs:decimal'><xs:future vc:minVersion='1.1' value='bad'/></xs:restriction></xs:simpleType></xs:element></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-051",
++      "contract": "retained unsupported vc typeAvailable",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:typeAvailable='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-052",
++      "contract": "retained unsupported vc typeUnavailable",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:typeUnavailable='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-053",
++      "contract": "retained unsupported vc facetAvailable",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:facetAvailable='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-054",
++      "contract": "retained unsupported vc facetUnavailable",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:facetUnavailable='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-055",
++      "contract": "retained unsupported vc unknown",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:unknown='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-056",
++      "contract": "excluded availability predicate needs no evaluation",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:future vc:minVersion='5' vc:typeAvailable='x:unknown'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-057",
++      "contract": "wrong namespace has no version authority",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='urn:wrong'><xs:element name='a' type='xs:decimal' vc:minVersion='1.0'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-058",
++      "contract": "alternate version prefix",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:control='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' control:minVersion='1.1'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-059",
++      "contract": "invalid excluded root has no supported assessment target",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning' vc:minVersion='5' version='99' bad='x'><future vc:minVersion='bad'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-060",
++      "contract": "root bound retained",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning' vc:minVersion='1.1'><xs:element name='a' type='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-061",
++      "contract": "excluded duplicate annotation before annotation validity",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:annotation id='same' vc:minVersion='5'><future/></xs:annotation><xs:annotation id='same'><xs:documentation>ok</xs:documentation></xs:annotation><xs:element name='a' type='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-062",
++      "contract": "retained annotation malformed remains Invalid",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:annotation vc:minVersion='1.1'>text</xs:annotation><xs:element name='a' type='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-063",
++      "contract": "availability inside retained opaque payload refuses",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:annotation><xs:appinfo><p vc:typeAvailable='xs:decimal'/></xs:appinfo></xs:annotation><xs:element name='a' type='xs:decimal'/></xs:schema>",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-064",
++      "contract": "malformed XML remains Invalid",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/>",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024
++    },
++    {
++      "id": "CI-065",
++      "contract": "catalog filters inactive missing include",
++      "schema": "https://conditional.test/root.xsd",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024,
++      "catalog": {
++        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:include vc:minVersion='5' schemaLocation='missing.xsd'/></xs:schema>"
++      }
++    },
++    {
++      "id": "CI-066",
++      "contract": "catalog included source filters future definition",
++      "schema": "https://conditional.test/root.xsd",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024,
++      "catalog": {
++        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:include schemaLocation='sub/child.xsd'/></xs:schema>",
++        "https://conditional.test/sub/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:future vc:minVersion='5'/></xs:schema>"
++      }
++    },
++    {
++      "id": "CI-067",
++      "contract": "catalog retained absent include refuses",
++      "schema": "https://conditional.test/root.xsd",
++      "instance": "<a>1.5</a>",
++      "compile": "Unsupported",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024,
++      "catalog": {
++        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:include vc:minVersion='1.1' schemaLocation='missing.xsd'/></xs:schema>"
++      }
++    },
++    {
++      "id": "CI-068",
++      "contract": "catalog applies exact bounds on child root",
++      "schema": "https://conditional.test/root.xsd",
++      "instance": "<a>1.5</a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [],
++          "index": 0,
++          "kind": "Decimal",
++          "expected": [
++            "1.5"
++          ]
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024,
++      "catalog": {
++        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal'/><xs:include schemaLocation='sub/child.xsd'/></xs:schema>",
++        "https://conditional.test/sub/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning' vc:minVersion='5'><xs:include schemaLocation='missing.xsd'/><future/></xs:schema>"
++      }
++    },
++    {
++      "id": "CI-069",
++      "contract": "catalog invalid reached bound remains Invalid",
++      "schema": "https://conditional.test/root.xsd",
++      "instance": "<a>1.5</a>",
++      "compile": "Invalid",
++      "outcome": null,
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": true,
++      "maxString": 1024,
++      "catalog": {
++        "https://conditional.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:include schemaLocation='sub/child.xsd'/></xs:schema>",
++        "https://conditional.test/sub/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:vc='http://www.w3.org/2007/XMLSchema-versioning'><xs:element name='a' type='xs:decimal' vc:minVersion='NaN'/></xs:schema>"
++      }
++    }
++  ]
++}

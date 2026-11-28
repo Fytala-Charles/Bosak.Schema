@@ -1,0 +1,11 @@
+# Source and context findings
+
+- Conditional inclusion must run before chameleon processing. The current isolated experiment does this on each reached source; chameleon conversion remains refused.
+- The current assembler caches parsed/visited documents by URI. Chameleon component expansion needs the original source URI together with effective target namespace and processing configuration. One unchanged source used under target A and target B must have distinct effective components, while repeated includes in one context reuse identity and cycles terminate.
+- F.1 retargets unnamespaced component QName references, including ref/base/type, schema defaultAttributes, keyref refer, list itemType, memberTypes/substitutionGroup and the QName members of notQName. Already namespaced references retain their source resolution. Generated prefixes must avoid original bindings. Merely adding targetNamespace or relying on inherited default namespaces is insufficient.
+- QName-valued enumeration/default/fixed values are not component references. Moving a source under an aggregate default namespace must not silently change their value-space names. Source-local element/attribute forms, assertion defaults, default groups, namespace bindings and original component authority remain separate obligations.
+- Wildcard ##targetNamespace is interpreted using the effective target namespace without replacing its lexical token. ##local and other special tokens retain their own semantics. The two Saxon originals also require currently unqualified notNamespace/lax wildcard combinations; removing the chameleon guard does not establish support.
+- The two MS originals require retargeted named bases, groups/global attribute references and broader complex derivation. They use the literal namespace name `a`; do not turn it into an invented absolute URI. Document identifiers remain absolute catalog keys, a separate concept.
+- Imports can become forbidden self-imports after adoption. Explicit conflicting included namespaces remain schema Invalid; missing closed dependencies remain Unsupported. No ambient acquisition or basename guesses are permitted.
+
+The preflight does not prove the future transformed schemas or instances valid. All four originals retain the actual first chameleon refusal in both runtime lanes; co-blockers are nonexhaustive.

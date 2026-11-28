@@ -1,0 +1,373 @@
+{
+  "authored": [
+    {
+      "id": "CH-001",
+      "stage": "proposal",
+      "contract": "adopt one no-namespace named simple type",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "adopt one no-namespace named simple type",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-002",
+      "stage": "proposal",
+      "contract": "same original source in independent target B",
+      "rootUri": "https://chameleon.test/b/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/b/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:b' targetNamespace='urn:chameleon:b' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "same original source in independent target B",
+          "instance": "<a xmlns='urn:chameleon:b'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-003",
+      "stage": "proposal",
+      "contract": "duplicate same-context include",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "duplicate same-context include",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-004",
+      "stage": "proposal",
+      "contract": "nested no-namespace include",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:include schemaLocation='parts/types.xsd'/></xs:schema>",
+        "https://chameleon.test/shared/parts/types.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "nested no-namespace include",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-005",
+      "stage": "proposal",
+      "contract": "cyclic include context",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:include schemaLocation='../a/root.xsd'/><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "cyclic include context",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-006",
+      "stage": "proposal",
+      "contract": "source-local qualified form",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'  elementFormDefault='qualified'><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "source-local qualified form",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-007",
+      "stage": "proposal",
+      "contract": "bound foreign QName remains foreign",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:external'><xs:simpleType name='T'><xs:restriction base='f:Foreign'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "bound foreign QName remains foreign",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-008",
+      "stage": "proposal",
+      "contract": "unprefixed QName with foreign default namespace remains foreign",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns='urn:external'><xs:simpleType name='T'><xs:restriction base='Foreign'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "unprefixed QName with foreign default namespace remains foreign",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-009",
+      "stage": "proposal",
+      "contract": "QName enumeration literal is not a component reference",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:QName'><xs:enumeration value='T'/></xs:restriction></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "QName enumeration literal is not a component reference",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-010",
+      "stage": "proposal",
+      "contract": "wildcard targetNamespace token keeps lexical form",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType><xs:element name='g'><xs:complexType><xs:sequence/><xs:anyAttribute notNamespace='##targetNamespace ##local' processContents='lax'/></xs:complexType></xs:element></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "wildcard targetNamespace token keeps lexical form",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-011",
+      "stage": "proposal",
+      "contract": "notQName QName tokens and special tokens differ",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType><xs:element name='g'><xs:complexType><xs:sequence><xs:any notQName='T xs:decimal ##definedSibling'/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "notQName QName tokens and special tokens differ",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-012",
+      "stage": "proposal",
+      "contract": "generated namespace prefix must avoid collisions",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:p0='urn:occupied' xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "generated namespace prefix must avoid collisions",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-013",
+      "stage": "proposal",
+      "contract": "adopted namespace cannot become its own import",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:import namespace='urn:chameleon:a' schemaLocation='../a/root.xsd'/><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "adopted namespace cannot become its own import",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-014",
+      "stage": "proposal",
+      "contract": "default attribute group belongs to source context",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'  defaultAttributes='G'><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType><xs:attributeGroup name='G'/></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "default attribute group belongs to source context",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-015",
+      "stage": "control",
+      "contract": "same no-namespace include positive",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "same no-namespace include positive",
+          "instance": "<a>1.5</a>",
+          "expected": "valid",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-016",
+      "stage": "control",
+      "contract": "same target namespace include positive",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'  targetNamespace='urn:chameleon:a'><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "same target namespace include positive",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "valid",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-017",
+      "stage": "control",
+      "contract": "same target namespace invalid scalar",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'  targetNamespace='urn:chameleon:a'><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "same target namespace invalid scalar",
+          "instance": "<a xmlns='urn:chameleon:a'>bad</a>",
+          "expected": "invalid",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-018",
+      "stage": "control",
+      "contract": "explicit conflicting target namespace is schema Invalid",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>",
+        "https://chameleon.test/shared/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'  targetNamespace='urn:wrong'><xs:simpleType name='T'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "explicit conflicting target namespace is schema Invalid",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "not-assessed",
+          "schemaExpected": "invalid"
+        }
+      ],
+      "original": false
+    },
+    {
+      "id": "CH-019",
+      "stage": "control",
+      "contract": "missing closed dependency remains Unsupported",
+      "rootUri": "https://chameleon.test/a/root.xsd",
+      "documents": {
+        "https://chameleon.test/a/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:chameleon:a' targetNamespace='urn:chameleon:a' ><xs:include schemaLocation='../shared/lib.xsd'/><xs:element name='a' type='t:T'/></xs:schema>"
+      },
+      "cases": [
+        {
+          "id": "missing closed dependency remains Unsupported",
+          "instance": "<a xmlns='urn:chameleon:a'>1.5</a>",
+          "expected": "unsupported",
+          "schemaExpected": "valid"
+        }
+      ],
+      "original": false
+    }
+  ],
+  "originalRequestIds": [
+    "CAT-01",
+    "CAT-02",
+    "CAT-06",
+    "CAT-07"
+  ],
+  "runtimePurpose": "Measure current refusals and same-namespace controls, not implement chameleon conversion."
+}

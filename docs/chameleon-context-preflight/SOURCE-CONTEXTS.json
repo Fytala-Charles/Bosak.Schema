@@ -1,0 +1,1395 @@
+{
+  "records": [
+    {
+      "request": "CAT-01",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+      "originalTextSha256": "38e13b5ecd86eee2dce3d7c32d0f5d2e6712263bb26c9d2b7fc14d029e43ee93",
+      "originalTargetNamespace": "http://eden.com/",
+      "proposedEffectiveTargetNamespace": "http://eden.com/",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-01",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd",
+      "originalTextSha256": "d9e722debf73ad70ebf70f912df9e6a7e783a60ec7a8b7c1b72df1265cadff86",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "http://eden.com/",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [],
+      "wildcardTokens": [
+        {
+          "element": "xs:any",
+          "attribute": "notNamespace",
+          "lexical": " ##targetNamespace ##local ##targetNamespace ##local ",
+          "effectiveTargetNamespace": "http://eden.com/",
+          "componentQName": false
+        }
+      ],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-02",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+      "originalTextSha256": "a6337f4ff867976e7b92e9ba7b0030d2d8c8412583093ec576c65f9eea317b92",
+      "originalTargetNamespace": "http://eden.com/",
+      "proposedEffectiveTargetNamespace": "http://eden.com/",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-02",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd",
+      "originalTextSha256": "1c087c4568a340325a0df8f64ad303a9984d80ef2004d82e0c9e1a23d379e7a9",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "http://eden.com/",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [],
+      "wildcardTokens": [
+        {
+          "element": "xs:anyAttribute",
+          "attribute": "notNamespace",
+          "lexical": " ##targetNamespace ##local ",
+          "effectiveTargetNamespace": "http://eden.com/",
+          "componentQName": false
+        }
+      ],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-06",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+      "originalTextSha256": "ea720489599f98b76cc8021646095392ebd5579cce13b7120ac9c7da23d710e8",
+      "originalTargetNamespace": "a",
+      "proposedEffectiveTargetNamespace": "a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xsd": "http://www.w3.org/2001/XMLSchema",
+        "": "a"
+      },
+      "qnames": [
+        {
+          "element": "xsd:element",
+          "attribute": "type",
+          "lexical": "fooType",
+          "sourceNamespace": "a",
+          "localName": "fooType",
+          "proposedNamespace": "a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_b.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-06",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_b.xsd",
+      "originalTextSha256": "29a36a4341ea377974383c69d169f5fa5f708845a671860a06f0b70eb36ef209",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xsd": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xsd:restriction",
+          "attribute": "base",
+          "lexical": "xsd:string",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "string",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        },
+        {
+          "element": "xsd:extension",
+          "attribute": "base",
+          "lexical": "myType",
+          "sourceNamespace": "",
+          "localName": "myType",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:attributeGroup",
+          "attribute": "ref",
+          "lexical": "grp",
+          "sourceNamespace": "",
+          "localName": "grp",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "type",
+          "lexical": "xsd:int",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "int",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "type",
+          "lexical": "xsd:ID",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "ID",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-07",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+      "originalTextSha256": "42ce31f8408b2abc7c3c68de3139b0f5bf304ae457efd1fef3fdaa75d12c9cf1",
+      "originalTargetNamespace": "a",
+      "proposedEffectiveTargetNamespace": "a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xsd": "http://www.w3.org/2001/XMLSchema",
+        "": "a"
+      },
+      "qnames": [
+        {
+          "element": "xsd:element",
+          "attribute": "type",
+          "lexical": "fooType",
+          "sourceNamespace": "a",
+          "localName": "fooType",
+          "proposedNamespace": "a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_b.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CAT-07",
+      "documentUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_b.xsd",
+      "originalTextSha256": "72b37881f246d79bdf6f2b69541be2f8cce018998fddc8e32cfbe09b862297a6",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xsd": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xsd:restriction",
+          "attribute": "base",
+          "lexical": "xsd:string",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "string",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        },
+        {
+          "element": "xsd:extension",
+          "attribute": "base",
+          "lexical": "myType",
+          "sourceNamespace": "",
+          "localName": "myType",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "ref",
+          "lexical": "attrTest1",
+          "sourceNamespace": "",
+          "localName": "attrTest1",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "ref",
+          "lexical": "attrTest2",
+          "sourceNamespace": "",
+          "localName": "attrTest2",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:restriction",
+          "attribute": "base",
+          "lexical": "mytype1",
+          "sourceNamespace": "",
+          "localName": "mytype1",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "ref",
+          "lexical": "attrTest1",
+          "sourceNamespace": "",
+          "localName": "attrTest1",
+          "proposedNamespace": "a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "type",
+          "lexical": "xsd:int",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "int",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        },
+        {
+          "element": "xsd:attribute",
+          "attribute": "type",
+          "lexical": "xsd:ID",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "ID",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-001",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-001",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "5d89c117d3d582ddd98120c4186bf036752eca4ff45e2998972d52af4c21259b",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-002",
+      "documentUri": "https://chameleon.test/b/root.xsd",
+      "originalTextSha256": "f507513fe3735604dee742de27c5f70b68a8a64757caba15896d1a767659b805",
+      "originalTargetNamespace": "urn:chameleon:b",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:b",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:b"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:b",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:b",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-002",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "5d89c117d3d582ddd98120c4186bf036752eca4ff45e2998972d52af4c21259b",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:b",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-003",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "1a0a2f74cb9db355d7940eb00aa0ee803c633164958979edd5220b98ad262209",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd",
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-003",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "5d89c117d3d582ddd98120c4186bf036752eca4ff45e2998972d52af4c21259b",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-004",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-004",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "564f5fb8b81b6951411bc5b78ca34ffabe25587b6dff74366b94b06d93dd51e7",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/parts/types.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-004",
+      "documentUri": "https://chameleon.test/shared/parts/types.xsd",
+      "originalTextSha256": "5d89c117d3d582ddd98120c4186bf036752eca4ff45e2998972d52af4c21259b",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-005",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-005",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "c1dd6e1ed5daf7b5b8b05ab4287bd813e13594c7634419a57e9285f602c7a7a5",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/a/root.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-006",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-006",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "f3b36f58d79301723100f592783af0e0f2d9bf0b6f7ba3931b0b830222b8b80f",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "qualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-007",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-007",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "67810347b71e15cf9c35210d3ef829aa53e984f84d2f7685ef0c7f4e981ec537",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "f": "urn:external"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "f:Foreign",
+          "sourceNamespace": "urn:external",
+          "localName": "Foreign",
+          "proposedNamespace": "urn:external",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-008",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-008",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "22e2c47b79b90194accdaa13e6f5aad5816dbc1c835c8d59a2ed2a14673e8eee",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "": "urn:external"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "Foreign",
+          "sourceNamespace": "urn:external",
+          "localName": "Foreign",
+          "proposedNamespace": "urn:external",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-009",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-009",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "d65511f57091124fbca1fdbdd9bd01aa042d9876c1bef028ce75640fad3f4acb",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:QName",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "QName",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-010",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-010",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "cc0f573772f774b0133d21ae825ad3f424fc32721768aba5e05d7140151a7e79",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [
+        {
+          "element": "xs:anyAttribute",
+          "attribute": "notNamespace",
+          "lexical": "##targetNamespace ##local",
+          "effectiveTargetNamespace": "urn:chameleon:a",
+          "componentQName": false
+        }
+      ],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-011",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-011",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "d0cb2d7e7f941cbdde480373939c905152230de17ef3b5ea602257549f39d89a",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        },
+        {
+          "element": "xs:any",
+          "attribute": "notQName",
+          "lexical": "T",
+          "sourceNamespace": "",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xs:any",
+          "attribute": "notQName",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [
+        {
+          "element": "xs:any",
+          "attribute": "notQName",
+          "token": "##definedSibling",
+          "componentQName": false
+        }
+      ],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-012",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-012",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "c4964415588154acd092e96de851c4f5c17e57b6b7e0438dc7990bf0eb538fe1",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "p0": "urn:occupied",
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-013",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-013",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "98f4ab2060ae5d968356e575d05e64a048b87d0031b391d589352c9b54dd028d",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [
+        {
+          "element": "xs:import",
+          "attribute": "namespace",
+          "lexical": "urn:chameleon:a",
+          "effectiveTargetNamespace": "urn:chameleon:a",
+          "componentQName": false
+        }
+      ],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-014",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-014",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "7182ccc68fe30c0d6022e714c81df1244c024e7bcb2c5ec7481835863f2dd2cc",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:schema",
+          "attribute": "defaultAttributes",
+          "lexical": "G",
+          "sourceNamespace": "",
+          "localName": "G",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": true
+        },
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-015",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "848c71e79b3fefad58f0c5e19c0e97297dfbac9d34750a3145a9fdbf514840ab",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": null,
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "T",
+          "sourceNamespace": "",
+          "localName": "T",
+          "proposedNamespace": null,
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-015",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "5d89c117d3d582ddd98120c4186bf036752eca4ff45e2998972d52af4c21259b",
+      "originalTargetNamespace": null,
+      "proposedEffectiveTargetNamespace": null,
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-016",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-016",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "139ecd58fcc8faa92da20d2df1cf3c8aeb0d5958b16c3e3953de844eb3eb05ee",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-017",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-017",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "139ecd58fcc8faa92da20d2df1cf3c8aeb0d5958b16c3e3953de844eb3eb05ee",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-018",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-018",
+      "documentUri": "https://chameleon.test/shared/lib.xsd",
+      "originalTextSha256": "a6db758d68f3b55bae6f144d907c01789fc61312bc001efbac3e68e33cfe86a4",
+      "originalTargetNamespace": "urn:wrong",
+      "proposedEffectiveTargetNamespace": "urn:wrong",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema"
+      },
+      "qnames": [
+        {
+          "element": "xs:restriction",
+          "attribute": "base",
+          "lexical": "xs:decimal",
+          "sourceNamespace": "http://www.w3.org/2001/XMLSchema",
+          "localName": "decimal",
+          "proposedNamespace": "http://www.w3.org/2001/XMLSchema",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [],
+      "transformExecuted": false
+    },
+    {
+      "request": "CH-019",
+      "documentUri": "https://chameleon.test/a/root.xsd",
+      "originalTextSha256": "f410726c10b92a88df697656e0aacda4d9548142ef3103f91196a287740c8ea1",
+      "originalTargetNamespace": "urn:chameleon:a",
+      "proposedEffectiveTargetNamespace": "urn:chameleon:a",
+      "originalElementFormDefault": "unqualified",
+      "originalAttributeFormDefault": "unqualified",
+      "namespaceBindings": {
+        "xs": "http://www.w3.org/2001/XMLSchema",
+        "t": "urn:chameleon:a"
+      },
+      "qnames": [
+        {
+          "element": "xs:element",
+          "attribute": "type",
+          "lexical": "t:T",
+          "sourceNamespace": "urn:chameleon:a",
+          "localName": "T",
+          "proposedNamespace": "urn:chameleon:a",
+          "proposedRewrite": false
+        }
+      ],
+      "wildcardTokens": [],
+      "includeUris": [
+        "https://chameleon.test/shared/lib.xsd"
+      ],
+      "transformExecuted": false
+    }
+  ],
+  "method": "Static source-scope inventory only; original documents are never rewritten.",
+  "cacheIdentityProposal": [
+    "original canonical source URI",
+    "effective target namespace",
+    "source processing configuration"
+  ]
+}

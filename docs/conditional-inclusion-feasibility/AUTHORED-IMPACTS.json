@@ -1,0 +1,904 @@
+{
+  "rows": [
+    {
+      "id": "CI-001",
+      "contract": "minVersion exact -1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-002",
+      "contract": "minVersion exact 0",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-003",
+      "contract": "minVersion exact +1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-004",
+      "contract": "minVersion exact 1.0",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-005",
+      "contract": "minVersion exact 1.09",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-006",
+      "contract": "minVersion exact 1.1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-007",
+      "contract": "minVersion exact 1.10",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-008",
+      "contract": "minVersion exact 0001.100",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-009",
+      "contract": "minVersion exact 1.1000000000000000000000000000000000000001",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-010",
+      "contract": "minVersion exact 1.0999999999999999999999999999999999999999",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-011",
+      "contract": "minVersion exact 1.11",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-012",
+      "contract": "minVersion exact 2",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-013",
+      "contract": "minVersion exact .1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-014",
+      "contract": "minVersion exact 1.",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-015",
+      "contract": "minVersion exact  +1.100 ",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-016",
+      "contract": "minVersion exact 9999999999999999999999999999999999999999",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-017",
+      "contract": "maxVersion exact -1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-018",
+      "contract": "maxVersion exact 0",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-019",
+      "contract": "maxVersion exact +1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-020",
+      "contract": "maxVersion exact 1.0",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-021",
+      "contract": "maxVersion exact 1.09",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-022",
+      "contract": "maxVersion exact 1.1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-023",
+      "contract": "maxVersion exact 1.10",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-024",
+      "contract": "maxVersion exact 0001.100",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-025",
+      "contract": "maxVersion exact 1.1000000000000000000000000000000000000001",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-026",
+      "contract": "maxVersion exact 1.0999999999999999999999999999999999999999",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-027",
+      "contract": "maxVersion exact 1.11",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-028",
+      "contract": "maxVersion exact 2",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-029",
+      "contract": "maxVersion exact .1",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-030",
+      "contract": "maxVersion exact 1.",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-031",
+      "contract": "maxVersion exact  +1.100 ",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-032",
+      "contract": "maxVersion exact 9999999999999999999999999999999999999999",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-033",
+      "contract": "invalid version lexical ''",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-034",
+      "contract": "invalid version lexical '.'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-035",
+      "contract": "invalid version lexical '+'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-036",
+      "contract": "invalid version lexical '1e0'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-037",
+      "contract": "invalid version lexical 'NaN'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-038",
+      "contract": "invalid version lexical 'INF'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-039",
+      "contract": "invalid version lexical '1,1'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-040",
+      "contract": "invalid version lexical '1 .1'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-041",
+      "contract": "invalid version lexical '\u0661.\u0661'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-042",
+      "contract": "invalid version lexical '\\xa01.1'",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-043",
+      "contract": "version representation length 256",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-044",
+      "contract": "version representation length 257",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-045",
+      "contract": "inclusive minimum and exclusive maximum retain exact range",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-046",
+      "contract": "empty range removes declaration",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Invalid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-047",
+      "contract": "both reached bounds validate before exclusion",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-048",
+      "contract": "future element discarded before component checks",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-049",
+      "contract": "future facet excluded before date facet validation",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-050",
+      "contract": "retained future facet refuses",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-051",
+      "contract": "retained unsupported vc typeAvailable",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-052",
+      "contract": "retained unsupported vc typeUnavailable",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-053",
+      "contract": "retained unsupported vc facetAvailable",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-054",
+      "contract": "retained unsupported vc facetUnavailable",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-055",
+      "contract": "retained unsupported vc unknown",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-056",
+      "contract": "excluded availability predicate needs no evaluation",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-057",
+      "contract": "wrong namespace has no version authority",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-058",
+      "contract": "alternate version prefix",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-059",
+      "contract": "invalid excluded root has no supported assessment target",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-060",
+      "contract": "root bound retained",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-061",
+      "contract": "excluded duplicate annotation before annotation validity",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-062",
+      "contract": "retained annotation malformed remains Invalid",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-063",
+      "contract": "availability inside retained opaque payload refuses",
+      "production": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-064",
+      "contract": "malformed XML remains Invalid",
+      "production": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-065",
+      "contract": "catalog filters inactive missing include",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-066",
+      "contract": "catalog included source filters future definition",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-067",
+      "contract": "catalog retained absent include refuses",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-068",
+      "contract": "catalog applies exact bounds on child root",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Valid",
+        "assessment": "Valid"
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    },
+    {
+      "id": "CI-069",
+      "contract": "catalog invalid reached bound remains Invalid",
+      "production": {
+        "compile": "Unsupported",
+        "assessment": null
+      },
+      "experiment": {
+        "compile": "Invalid",
+        "assessment": null
+      },
+      "verifiedBy": "Passing complete facade TRXs; identical payloads, explicit baseline/candidate expectations"
+    }
+  ],
+  "contracts": 69,
+  "countsAreNotFeatures": true,
+  "productionExistingOpaqueAvailabilityPayload": "Previously ignored in opaque payload; experiment explicitly refuses unimplemented predicate. This proposed scope narrowing is not shipped."
+}

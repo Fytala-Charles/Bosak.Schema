@@ -1,0 +1,7 @@
+# Isolated version filtering
+
+Only the experimental checkout preprocesses version bounds at fixed XSD version 1.1. Minimum is inclusive and maximum exclusive. Exact integer coefficient/scale comparison accepts distinctions beyond System.Decimal precision under an independent 256-character bound. Original XML byte/node limits apply before filtering. Reached bounds are validated, excluded subtrees are omitted, and retained controls stay on original parsed nodes under a private processed marker. The excluded-root special rule preserves targetNamespace and version bounds; empty standalone schemas still have no supported assessment target.
+
+Preprocessing precedes annotation checks and closed-catalog reference discovery. Excluded references are not resolved; every reached included source is independently processed. Original caller strings/catalogs are not mutated. Retained type/facet availability and unknown versioning attributes refuse Unsupported, including in opaque annotation payloads; a version-excluded subtree needs none of their semantics. Wrong-namespace lookalikes gain no authority. The legacy decimal-only and descriptor paths are unchanged.
+
+The original recovered vc004/vc003 case is a measured experimental admission on the explicit closed-catalog route. It is not an admission on the unchanged single-text route or in production. No hypothetical future facet is implemented. Fresh original-sample runs, both facade contracts and native authority/no-facts/budget/cancellation/lifetime proofs are separate from any future package qualification.

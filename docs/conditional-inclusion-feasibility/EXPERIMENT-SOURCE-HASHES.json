@@ -1,0 +1,9 @@
+{
+  "src/Bosak.Schema/Assessment/NativeDecimalSchema.cs": "9b69fb0a93dadaaacf2ffaff34141dd01de28c39be0d7baab0b05c90c1344ae4",
+  "src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs": "833fa466754e1e926e6868ddaa1ccfd9cded88ded366850d9592856181a10014",
+  "tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj": "c86b8d372b8acacee2993ff6179a72d86adcad54f309d811080eac2b2aa431b5",
+  "src/Bosak.Schema/Assessment/NativeConditionalInclusion.cs": "5c09e8e38de57b42d233940678f19e57362c889494ec1961ab63fd00a455540c",
+  "tests/Bosak.Schema.PublicConsumer.Tests/NativeConditionalInclusionConsumerTests.cs": "f6ba76c0382ef2ab7c1e662688437279d2ba92e26a1244d392b7010192270172",
+  "tests/Bosak.Schema.Tests/NativeConditionalInclusionProofTests.cs": "03d526580c091e2687f9a455674cb864230f969af12210dcaa2db4f2dc39b02e",
+  "tests/TestData/ConditionalInclusion/cases.json": "015bc1105d50214ebb15df0bc5d519e963df596ad91758c2f3c976f2807393d3"
+}
