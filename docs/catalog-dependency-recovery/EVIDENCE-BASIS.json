@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-28",
+  "documentationBase": "bf8c21bc07933b8a474d3f1cd0a53cdaa906606c",
+  "trialExecutionSourceCommit": "47d66e9f791a6bfae29fbcf231f9c6c7773447fc",
+  "documentationOnlyBaseAdvance": "bf8c21b corrects matrix area only; product/test/package bytes unchanged",
+  "semanticAdoption": false,
+  "sourceChanges": false,
+  "testChanges": false,
+  "apiChanges": false,
+  "coreChanges": false,
+  "versionChanges": false,
+  "controllerChanges": false,
+  "publication": false,
+  "fullSource": {
+    "fresh": false,
+    "path": "../strict-suffix-open-content/SOURCE-QUALIFICATION.json",
+    "passed": 31378
+  },
+  "fullPackage": {
+    "fresh": false,
+    "path": "../strict-suffix-open-content/QUALIFICATION.json",
+    "passed": 29155,
+    "overlapsPublicSource": true
+  },
+  "api": {
+    "fresh": false,
+    "path": "../strict-suffix-open-content/API-REVIEW.json",
+    "types": 55,
+    "rows": 663
+  },
+  "fresh": [
+    "Pinned upstream commit/tree/blob and license recovery",
+    "Both original catalog configurations through both facades with phase-specific caught diagnostics",
+    "All qualified package/Core runtime identities and valid-control XML export"
+  ],
+  "wholeCorpusRerun": false,
+  "sourceRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "originalSchemas": 14,
+  "recoveredDependencies": 6,
+  "originalRoots": 8,
+  "uniqueOriginalCases": 11,
+  "facadeExecutions": 50,
+  "errors": 0,
+  "mismatches": 0
+}

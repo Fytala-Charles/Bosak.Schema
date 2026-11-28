@@ -1,0 +1,35 @@
+{
+  "sha": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "node_id": "C_kwDOB2BR6doAKDdiYzMzNjVjNjUyYTMyMmYzZDc2MjAyMWIzODc5ZWI5MmRhZTdlMzA",
+  "url": "https://api.github.com/repos/w3c/xsdtests/git/commits/7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "html_url": "https://github.com/w3c/xsdtests/commit/7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "author": {
+    "name": "Michael Kay",
+    "email": "mike@saxonica.com",
+    "date": "2026-04-01T12:01:05Z"
+  },
+  "committer": {
+    "name": "Michael Kay",
+    "email": "mike@saxonica.com",
+    "date": "2026-04-01T12:01:05Z"
+  },
+  "tree": {
+    "sha": "eaa0fa992f94159fc741a79f675330c2fd9134af",
+    "url": "https://api.github.com/repos/w3c/xsdtests/git/trees/eaa0fa992f94159fc741a79f675330c2fd9134af"
+  },
+  "message": "New and modified tests relevant to issue 12, Schema Component Constraint: enumeration facet value required for NOTATION",
+  "parents": [
+    {
+      "sha": "3d686a51975b4136fc957e1f006aefbe85a8a410",
+      "url": "https://api.github.com/repos/w3c/xsdtests/git/commits/3d686a51975b4136fc957e1f006aefbe85a8a410",
+      "html_url": "https://github.com/w3c/xsdtests/commit/3d686a51975b4136fc957e1f006aefbe85a8a410"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unknown_key",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgExenfkoLMOn/SAxjpxQ9K4tfCZ\nWxsPNIJvzU919F46YAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQCjW5BXQlUNtwW9pgoJzibosLdltxwjLtKGphvturDdmjldKNBRoklJehPSAM386zd\ni7LXyYpeE76FbP94j0VAU=\n-----END SSH SIGNATURE-----",
+    "payload": "tree eaa0fa992f94159fc741a79f675330c2fd9134af\nparent 3d686a51975b4136fc957e1f006aefbe85a8a410\nauthor Michael Kay <mike@saxonica.com> 1775044865 +0100\ncommitter Michael Kay <mike@saxonica.com> 1775044865 +0100\n\nNew and modified tests relevant to issue 12, Schema Component Constraint: enumeration facet value required for NOTATION\n",
+    "verified_at": null
+  }
+}

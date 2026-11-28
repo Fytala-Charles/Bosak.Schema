@@ -1,0 +1,286 @@
+[
+  {
+    "id": "Wild/wild012/wild012.v1.xml",
+    "metadata": {
+      "id": "Wild/wild012/wild012.v1.xml",
+      "metadata": "saxonMeta/Wild.testSet",
+      "testSet": "Wild",
+      "group": "wild012",
+      "schemaTest": "wild012.xsd",
+      "instanceTest": "wild012.v1.xml",
+      "schema": "saxonData/Wild/wild012.xsd",
+      "instance": "saxonData/Wild/wild010.v1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 271
+    },
+    "root": "CAT-01",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild010.v1.xml",
+    "instanceSha256": "454718a409da0856eeb38d09cbf8205c24acdf25342b65585d4b7e9b03cb3192"
+  },
+  {
+    "id": "Wild/wild012/wild012.n1.xml",
+    "metadata": {
+      "id": "Wild/wild012/wild012.n1.xml",
+      "metadata": "saxonMeta/Wild.testSet",
+      "testSet": "Wild",
+      "group": "wild012",
+      "schemaTest": "wild012.xsd",
+      "instanceTest": "wild012.n1.xml",
+      "schema": "saxonData/Wild/wild012.xsd",
+      "instance": "saxonData/Wild/wild010.n1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "invalid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 271
+    },
+    "root": "CAT-01",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild010.n1.xml",
+    "instanceSha256": "1eb077933585d3a03edefacd83da7b787e19f2ecbe7aa1da1703f2bfd57df3ad"
+  },
+  {
+    "id": "Wild/wild011/wild011.v1.xml",
+    "metadata": {
+      "id": "Wild/wild011/wild011.v1.xml",
+      "metadata": "saxonMeta/Wild.testSet",
+      "testSet": "Wild",
+      "group": "wild011",
+      "schemaTest": "wild011.xsd",
+      "instanceTest": "wild011.v1.xml",
+      "schema": "saxonData/Wild/wild011.xsd",
+      "instance": "saxonData/Wild/wild009.v1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 273
+    },
+    "root": "CAT-02",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild009.v1.xml",
+    "instanceSha256": "454718a409da0856eeb38d09cbf8205c24acdf25342b65585d4b7e9b03cb3192"
+  },
+  {
+    "id": "Wild/wild011/wild011.n1.xml",
+    "metadata": {
+      "id": "Wild/wild011/wild011.n1.xml",
+      "metadata": "saxonMeta/Wild.testSet",
+      "testSet": "Wild",
+      "group": "wild011",
+      "schemaTest": "wild011.xsd",
+      "instanceTest": "wild011.n1.xml",
+      "schema": "saxonData/Wild/wild011.xsd",
+      "instance": "saxonData/Wild/wild009.n1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "invalid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 273
+    },
+    "root": "CAT-02",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild009.n1.xml",
+    "instanceSha256": "a9c38a382f0ea5c11623f1bbc1923d5910423fe458150076af9078e7c41bcb85"
+  },
+  {
+    "id": "VC/vc004/vc004.v1.xml",
+    "metadata": {
+      "id": "VC/vc004/vc004.v1.xml",
+      "metadata": "saxonMeta/VC.testSet",
+      "testSet": "VC",
+      "group": "vc004",
+      "schemaTest": "vc004-11.xsd",
+      "instanceTest": "vc004.v1.xml",
+      "schema": "saxonData/VC/vc004.xsd",
+      "instance": "saxonData/VC/vc003.v1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 374
+    },
+    "root": "CAT-03",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/VC/vc003.v1.xml",
+    "instanceSha256": "6e52775eaafd4b89a4043341b6bebb72d06e25c1f44682a44ba9c192f14a0222"
+  },
+  {
+    "id": "Open/open205/open205.v1.xml",
+    "metadata": {
+      "id": "Open/open205/open205.v1.xml",
+      "metadata": "saxonMeta/Open.testSet",
+      "testSet": "Open",
+      "group": "open205",
+      "schemaTest": "open205.xsd",
+      "instanceTest": "open205.v1.xml",
+      "schema": "saxonData/Open/open205.xsd",
+      "instance": "saxonData/Open/open205.v1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "default-attributes",
+      "area": "SC19",
+      "staticFeatures": [
+        "defaultAttributes",
+        "import"
+      ],
+      "schemaBytes": 565
+    },
+    "root": "CAT-04",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/Open/open205.v1.xml",
+    "instanceSha256": "aeae7359a085537866e5f45f91bad9c333d1315611e21b5dfcfd54b1b8df9e89"
+  },
+  {
+    "id": "Open/open205/open205.n1.xml",
+    "metadata": {
+      "id": "Open/open205/open205.n1.xml",
+      "metadata": "saxonMeta/Open.testSet",
+      "testSet": "Open",
+      "group": "open205",
+      "schemaTest": "open205.xsd",
+      "instanceTest": "open205.n1.xml",
+      "schema": "saxonData/Open/open205.xsd",
+      "instance": "saxonData/Open/open205.n1.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "invalid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "default-attributes",
+      "area": "SC19",
+      "staticFeatures": [
+        "defaultAttributes",
+        "import"
+      ],
+      "schemaBytes": 565
+    },
+    "root": "CAT-04",
+    "instancePath": "docs/expanded-conformance/upstream/saxonData/Open/open205.n1.xml",
+    "instanceSha256": "4cf1a37469d3a2576ff47418e7751d7329a74c83b6802de79f0eca285ccc0746"
+  },
+  {
+    "id": "MS-Schema2006-07-15/schE4/schE4.v",
+    "metadata": {
+      "id": "MS-Schema2006-07-15/schE4/schE4.v",
+      "metadata": "msMeta/Schema_w3c.xml",
+      "testSet": "MS-Schema2006-07-15",
+      "group": "schE4",
+      "schemaTest": "schE4",
+      "instanceTest": "schE4.v",
+      "schema": "msData/schema/schE4.xsd",
+      "instance": "msData/schema/schE4.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "import"
+      ],
+      "schemaBytes": 162
+    },
+    "root": "CAT-05",
+    "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/schema/schE4.xml",
+    "instanceSha256": "995d4470e289a66ee65ff73a71b3473d220e00ad357b7cc5da0f781190e39217"
+  },
+  {
+    "id": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+    "metadata": {
+      "id": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+      "metadata": "msMeta/ComplexType_w3c.xml",
+      "testSet": "MS-ComplexType2006-07-15",
+      "group": "ctE018",
+      "schemaTest": "ctE018",
+      "instanceTest": "ctE018.v",
+      "schema": "msData/complexType/ctE018_a.xsd",
+      "instance": "msData/complexType/ctE018.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 216
+    },
+    "root": "CAT-06",
+    "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE018.xml",
+    "instanceSha256": "2fe51aa1c2822a5eecdf10d073f110fbfe688007958f8a1fc7b6e5f43c900ab9"
+  },
+  {
+    "id": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+    "metadata": {
+      "id": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+      "metadata": "msMeta/ComplexType_w3c.xml",
+      "testSet": "MS-ComplexType2006-07-15",
+      "group": "ctE019",
+      "schemaTest": "ctE019",
+      "instanceTest": "ctE019.v",
+      "schema": "msData/complexType/ctE019_a.xsd",
+      "instance": "msData/complexType/ctE019.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "assembly",
+      "area": "SC12",
+      "staticFeatures": [
+        "include"
+      ],
+      "schemaBytes": 216
+    },
+    "root": "CAT-07",
+    "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE019.xml",
+    "instanceSha256": "7d43e8bd42ed9b3b9c3e7856890b10473adcaae1048794e830ac800f5d2ecb8c"
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "metadata": {
+      "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+      "metadata": "msMeta/DataTypes_w3c.xml",
+      "testSet": "MS-DataTypes2006-07-15",
+      "group": "anyURI_a002_1337",
+      "schemaTest": "anyURI_a002_1337",
+      "instanceTest": "anyURI_a002_1337.v",
+      "schema": "msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+      "instance": "msData/datatypes/Facets/anyURI/anyURI_a002.xml",
+      "upstreamSchemaExpected": "valid",
+      "upstreamExpected": "valid",
+      "schemaStatus": "accepted",
+      "instanceStatus": "accepted",
+      "bucket": "anyURI",
+      "facet": "enumeration"
+    },
+    "root": "CAT-08",
+    "instancePath": "docs/coverage-driven-400/datatype-cohort/upstream/msData/datatypes/Facets/anyURI/anyURI_a002.xml",
+    "instanceSha256": "9f74d6bf224b31b806a9706c18e9ef5fda30c32e00a252cb6040035e5950712c"
+  }
+]

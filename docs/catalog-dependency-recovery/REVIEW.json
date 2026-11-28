@@ -1,0 +1,15 @@
+{
+  "method": "Solo author review; not independent approval",
+  "blockingFindings": [],
+  "scope": "Recovery/diagnostic/documentation only",
+  "checked": [
+    "Exact pinned Git tree/blob paths and SHA1/SHA256/raw bytes",
+    "Root/ancestor licensing, inline notices/status/source attribution retained; no Apache relicensing",
+    "Locationless import and absent-at-pin path not guessed",
+    "Both public facades and schema-versus-instance classification remain distinct",
+    "Conditional future facet not mislabelled as ordinary date deficiency",
+    "Current production coverage matrix carries SC17 suffix, unchanged SC19 default attributes and no overall percentage",
+    "No production source/test/API/Core/version/controller changes; earlier artifacts immutable"
+  ],
+  "publication": false
+}
