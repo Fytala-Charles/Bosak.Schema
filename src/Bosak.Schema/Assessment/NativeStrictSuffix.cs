@@ -11,6 +11,7 @@
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.2   | 28-11-2026     | Refuse excluded instance type before declaration lookup                                  |
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
@@ -35,9 +36,9 @@ internal sealed partial class NativeDecimalSchema
         while(index<nodes.Length)
         {
             token.ThrowIfCancellationRequested();var node=nodes[index++];Check(selected.StrictSuffix!.NamespaceConstraint.AllowsName(node.Name,false),"Element does not match suffix namespace.");
+            Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this bounded profile.",NativeDecimalUnsupportedReason.DeclarationShape);
             Check(roots.TryGetValue(node.Name,out var global),"Strict suffix has no original global declaration.");
             Require(!global!.Root.Type.IsComplex && !global.Root.Type.IsCompound,"Strict suffix target must be atomic.",NativeDecimalUnsupportedReason.DeclarationShape);
-            Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this bounded profile.",NativeDecimalUnsupportedReason.DeclarationShape);
             InstanceAttributes(node);Check(!node.HasElements,"Atomic suffix cannot contain elements.");
             Require(node.Nodes().All(n=>n is XText or XComment or XProcessingInstruction),"Suffix XML node outside profile.",NativeDecimalUnsupportedReason.DeclarationShape);
             states.Add(AssessElementScalar(node,global.Root,budget));

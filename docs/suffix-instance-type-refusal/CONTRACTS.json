@@ -1,0 +1,25 @@
+{
+  "count": 3,
+  "behavioralContractsNotFeatures": true,
+  "stimuli": "../../tests/TestData/SuffixInstanceTypeRefusal/cases.json",
+  "contracts": [
+    {
+      "id": "SIR-001",
+      "contract": "excluded suffix instance type refusal with namespace precedence",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "SIR-002",
+      "contract": "excluded suffix instance type refusal with namespace precedence",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "SIR-003",
+      "contract": "excluded suffix instance type refusal with namespace precedence",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    }
+  ]
+}
