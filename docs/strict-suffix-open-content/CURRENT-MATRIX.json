@@ -518,9 +518,9 @@
     {
       "id": "SC17",
       "area": "Open content and wildcard structural enforcement",
-      "schemaNative": "descriptor-only",
-      "implementedBound": "Legacy descriptor metadata does not enforce native structural open content.",
-      "remaining": "Native open content and wildcard structural enforcement.",
+      "schemaNative": "bounded-native",
+      "implementedBound": "Opt-in owned native sessions enforce original explicit strict suffixes on inline finite atomic sequence owners. Particle priority, original global declarations/types/values, target namespaces, budgets and lifetime remain authoritative. Legacy descriptor metadata alone remains nonvalidating.",
+      "remaining": "Interleave/defaultOpenContent/none; named/nested/mixed/empty owners; owner attributes/assertions/default groups; lax/skip and negative/name exclusions; complex/compound targets and suffix xsi:type remain unqualified. Complete wildcard components, PSVI and C45 are separate.",
       "reviewedSections": [
         "structures:3.4",
         "structures:3.10"
@@ -529,7 +529,11 @@
         "schema:docs/specification-coverage/MATRIX.json",
         "schema:src/Bosak.Schema/Assessment/NativeDecimalSchema.cs",
         "schema:src/Bosak.Schema/Assessment/NativeSimpleRestriction.cs",
-        "schema:src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs"
+        "schema:src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs",
+        "ADOPTION.json",
+        "CONTRACT.md",
+        "GUIDE.md",
+        "QUALIFICATION.json"
       ],
       "fullyConformant": false,
       "normativeRequirementEnumerationComplete": false
@@ -556,8 +560,8 @@
       "id": "SC19",
       "area": "Default attribute application",
       "schemaNative": "bounded-native",
-      "implementedBound": "Schema defaultAttributes/defaultAttributesApply maps original group uses to existing empty and finite element-only sequence complex owners with independent Boolean opt-out and retained identity/budgets. Existing provided-value constraints remain. Explicit false/0 opt-outs with zero uses/no wildcard now reject ordinary extras in the empty/finite-sequence closure. Active default groups are bounded-qualified on existing all/choice roots and named aliases. Active default groups are bounded-qualified on existing empty/sequence/all/choice owners and noninteger simple-content extensions. Inline finite atomic owners support explicit strict suffix open content under the original namespace/value/source/lifetime bounds.",
-      "remaining": "No broader wildcard ownership/component/PSVI claim. Active attributes/assertions/default groups on suffix owners, complex/compound targets, lax/skip and negative/name exclusions remain unqualified.",
+      "implementedBound": "Schema defaultAttributes/defaultAttributesApply maps original group uses to existing empty and finite element-only sequence complex owners with independent Boolean opt-out and retained identity/budgets. Existing provided-value constraints remain. Explicit false/0 opt-outs with zero uses/no wildcard now reject ordinary extras in the empty/finite-sequence closure. Active default groups are bounded-qualified on existing all/choice roots and named aliases. Active default groups are bounded-qualified on existing empty/sequence/all/choice owners and noninteger simple-content extensions.",
+      "remaining": "Integer/Boolean extensions, restriction/general derivation, mixed/assertion/wildcard combinations and broader opt-out closures remain unqualified. Instance augmentation is separate.",
       "reviewedSections": [
         "structures:3.4",
         "structures:3.5",
@@ -585,11 +589,7 @@
         "../simple-content-default-groups/ADOPTION.json",
         "../simple-content-default-groups/CONTRACT.md",
         "../simple-content-default-groups/GUIDE.md",
-        "../simple-content-default-groups/QUALIFICATION.json",
-        "ADOPTION.json",
-        "CONTRACT.md",
-        "GUIDE.md",
-        "QUALIFICATION.json"
+        "../simple-content-default-groups/QUALIFICATION.json"
       ],
       "fullyConformant": false,
       "normativeRequirementEnumerationComplete": false

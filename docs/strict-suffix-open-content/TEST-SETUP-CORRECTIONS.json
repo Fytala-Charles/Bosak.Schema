@@ -1,3 +1,9 @@
 {
-  "corrections": []
+  "corrections": [
+    {
+      "stage": "Premerge matrix review",
+      "issue": "Suffix evidence appended underSC19defaultattributes rather thanSC17opencontent",
+      "correction": "Rebuild current matrix from immutable prior baseline with SC17/SC06 suffix updates; product/tests/package unchanged"
+    }
+  ]
 }
