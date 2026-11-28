@@ -1,0 +1,36 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 28 November 2026
+// PURPOSE              : Measures caught assembly, compilation and assessment for original catalog closures.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Text.Json;
+using System.Xml.Linq;
+using Bosak.Schema;
+internal static class Program
+{
+ private static int Main(string[] args)
+ {
+  try {using var file=JsonDocument.Parse(File.ReadAllText(args[0]));var rows=new List<object>();var options=new NativeSchemaSessionOptions(256,256,65536,524288,2,256,16,256,1024);var context=new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch,0);
+   foreach(var item in file.RootElement.EnumerateArray())foreach(var c in item.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})
+   {var id=item.GetProperty("id").GetString();var stage=item.GetProperty("stage").GetString();var caseId=c.GetProperty("id").GetString();try{
+    var docs=item.GetProperty("documents").EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString()!);var uri=item.GetProperty("rootUri").GetString()!;var assembled=NativeDecimalSchema.AssembleCatalog(uri,docs,default);string? assessment=null;bool? xmlEqual=null;var instance=c.GetProperty("instance").GetString()!;
+    string compile;if(data){var result=NativeSchemaNodeDataSession.Create(uri,docs,options);compile=result.Outcome.ToString();using var session=result.Value;if(session is not null){var a=session.Assess(instance,context);assessment=a.Outcome.ToString();using var doc=a.Value;if(doc is not null)xmlEqual=XNode.DeepEquals(XElement.Parse(instance,LoadOptions.PreserveWhitespace),XElement.Parse(doc.ExportXml(),LoadOptions.PreserveWhitespace));}}
+    else{var result=NativeSchemaSession.Create(uri,docs,options);compile=result.Outcome.ToString();using var session=result.Value;if(session is not null){var a=session.Assess(instance,context);assessment=a.Outcome.ToString();using var doc=a.Value;if(doc is not null)xmlEqual=XNode.DeepEquals(XElement.Parse(instance,LoadOptions.PreserveWhitespace),XElement.Parse(doc.ExportXml(),LoadOptions.PreserveWhitespace));}}
+    string? nativeDiagnostic=null;if(assembled.Value is not null){var native=NativeDecimalSchema.Compile(assembled.Value.Text,new(256,256),maxStringCharacters:65536,importedTypeNamespaces:assembled.Value.SimpleTypeNamespaces);nativeDiagnostic=native.Diagnostic;}
+    rows.Add(new{id,stage,caseId,data,assembly=assembled.Outcome.ToString(),assemblyDiagnostic=assembled.Diagnostic,compile,nativeDiagnostic,assessment,xmlEqual,error=(string?)null});
+   }catch(Exception error){rows.Add(new{id,stage,caseId,data,error=error.GetType().Name});}}
+   File.WriteAllText(args[1],JsonSerializer.Serialize(rows,new JsonSerializerOptions{WriteIndented=true}));return 0;
+  }catch(Exception error){Console.Error.WriteLine("Caught recovery trial error:"+error.GetType().Name);return 3;}
+ }
+}

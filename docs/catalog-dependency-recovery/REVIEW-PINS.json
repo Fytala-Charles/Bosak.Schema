@@ -1,0 +1,55 @@
+{
+  "semanticAdoption": false,
+  "sources": [
+    {
+      "id": "structures",
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+      "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+      "bytes": 2021328,
+      "reviewedSections": [
+        "3.4.2 original explicit openContent mapping",
+        "3.4.4.3 finite particle priority and suffix validation",
+        "3.4.4.4 original global declaration/type attribution",
+        "3.10.4.1 strict wildcard validation",
+        "3.15 opaque annotation wrappers"
+      ]
+    },
+    {
+      "id": "datatypes",
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/",
+      "sha256": "cc2ae20cdeab02600c73fd13f1cc31dbbdd61f62aa455026fa84388b540443b8",
+      "bytes": 1508774,
+      "reviewedSections": [
+        "Existing noninteger primitive/derived/list/union value mappings; no datatype change"
+      ]
+    },
+    {
+      "id": "xdm31",
+      "url": "https://www.w3.org/TR/2017/REC-xpath-datamodel-31-20170321/",
+      "sha256": "a157e098f0de2fefd81ce95bb934762ff5a1f616a4745854f0340d177082acd3",
+      "bytes": 646995,
+      "reviewedSections": [
+        "3.3.1 original governing/actual type and atomic values",
+        "6.2.4 unchanged declaration/type/value/nil facts"
+      ]
+    },
+    {
+      "id": "xml10",
+      "url": "https://www.w3.org/TR/2008/REC-xml-20081126/",
+      "sha256": "f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+      "bytes": 219926
+    },
+    {
+      "id": "namespaces10",
+      "url": "https://www.w3.org/TR/2009/REC-xml-names-20091208/",
+      "sha256": "b4a649e5fdab9852d68eca21442481599164949bcdee5549f2ec7e38fb3cd3a8",
+      "bytes": 51390
+    }
+  ],
+  "reviewedSections": [
+    "Structures4.2.2 conditional inclusion",
+    "Structures4.2.3/F.1 chameleon review only",
+    "Structures4.2.6 imported component context"
+  ],
+  "status": "Review observations only; future changes require fresh scoped adoption"
+}
