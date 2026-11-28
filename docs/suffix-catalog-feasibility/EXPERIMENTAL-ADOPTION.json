@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-28",
+  "base": "2bdfc7efe04dffb7ed393c46c7370d86d69accd9",
+  "recordedBeforeImplementation": true,
+  "productionAdoption": false,
+  "sources": [
+    {
+      "id": "structures",
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+      "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+      "bytes": 2021328,
+      "reviewedSections": [
+        "3.4.2 openContent mapping",
+        "3.4.4.3 suffix partition and particle priority",
+        "3.4.4.4 original attribution",
+        "3.10.4.1 strict wildcard validation",
+        "4.2 closed schema assembly review only"
+      ]
+    },
+    {
+      "id": "datatypes",
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/",
+      "sha256": "cc2ae20cdeab02600c73fd13f1cc31dbbdd61f62aa455026fa84388b540443b8",
+      "bytes": 1508774,
+      "reviewedSections": [
+        "Existing noninteger primitive/derived/list/union value mappings; no datatype change"
+      ]
+    },
+    {
+      "id": "xdm31",
+      "url": "https://www.w3.org/TR/2017/REC-xpath-datamodel-31-20170321/",
+      "sha256": "a157e098f0de2fefd81ce95bb934762ff5a1f616a4745854f0340d177082acd3",
+      "bytes": 646995,
+      "reviewedSections": [
+        "3.3.1 original governing/actual type and atomic values",
+        "6.2.4 unchanged declaration/type/value/nil facts"
+      ]
+    },
+    {
+      "id": "xml10",
+      "url": "https://www.w3.org/TR/2008/REC-xml-20081126/",
+      "sha256": "f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+      "bytes": 219926
+    },
+    {
+      "id": "namespaces10",
+      "url": "https://www.w3.org/TR/2009/REC-xml-names-20091208/",
+      "sha256": "b4a649e5fdab9852d68eca21442481599164949bcdee5549f2ec7e38fb3cd3a8",
+      "bytes": 51390
+    }
+  ],
+  "scope": "Isolated inline root finite atomic sequence plus strict suffix over original global atomic declarations",
+  "deviations": [
+    "Inline root only; no nested/named owner route, interleave/defaultOpenContent/none mode, mixed/empty owners or broader derivation",
+    "No owner attributes/assertions/default groups, lax/skip modes, notQName/notNamespace or complex/compound suffix targets",
+    "Existing maximum16 total child value states, schema/string/digit/scale/atom/lifetime limits; overflow Unsupported",
+    "No source XML rewrite, synthetic declaration, API/Core/version or publication changes"
+  ],
+  "qualification": "Authored both-facade cases and actual-native type/declaration/no-facts/lifetime controls; isolated full regression, API and signed runtime identity checks; unchanged originals are controls, not admission forecasts"
+}

@@ -1,0 +1,24 @@
+{
+  "recordedBeforeChange": true,
+  "productionAdoption": false,
+  "source": {
+    "id": "structures",
+    "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "bytes": 2021328,
+    "reviewedSections": [
+      "3.4.2 openContent mapping",
+      "3.4.4.3 suffix partition and particle priority",
+      "3.4.4.4 original attribution",
+      "3.10.4.1 strict wildcard validation",
+      "4.2 closed schema assembly review only"
+    ]
+  },
+  "reviewedSections": [
+    "3.15 opaque annotations",
+    "3.4.2 openContent and any annotation wrappers"
+  ],
+  "scope": "Isolated annotation owners openContent and direct any child only; existing wrapper/order/capacity/opaque-payload rules retained",
+  "initialMeasuredFailure": "SO-043 both facades; precompiler annotation-parent refusal",
+  "sourceHashBefore": "c3300721ba49d314c96e0267c0ff2ee1868857faf6c640f5c09ac9b08df457f6"
+}

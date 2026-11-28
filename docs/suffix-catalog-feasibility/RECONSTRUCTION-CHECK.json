@@ -1,0 +1,8 @@
+{
+  "base": "2bdfc7efe04dffb7ed393c46c7370d86d69accd9",
+  "gitApplyCheckPassed": true,
+  "patchCanonicalLf": true,
+  "rawCandidateAndOriginalBytes": "EXPERIMENT-SOURCE.zip",
+  "patchSha256": "30ca74b4d2093e870e567c80e685f0ff017ffd66a3453784a51399d7a6905d7c",
+  "all687IndexedSchemasCoveredByVerifiedFrozenManifests": true
+}

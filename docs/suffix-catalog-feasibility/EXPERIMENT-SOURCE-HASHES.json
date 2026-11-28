@@ -1,0 +1,11 @@
+{
+  "src/Bosak.Schema/Assessment/NativeDecimalSchema.cs": "155cc82a9e144bb971e844aa991d765856b21b27542ea5e791d30eaa0907f3ff",
+  "src/Bosak.Schema/Assessment/NativeDefaultAttributes.cs": "205b60911eb27c9247ce0e9380ce5aa30469a3f63686f58a4f6fb453b3f4530d",
+  "src/Bosak.Schema/Assessment/NativeExperimentalSuffix.cs": "28352df73ee95cca7e0f431958e36d5de15950e23c0dd6b36cf786e70d27955e",
+  "src/Bosak.Schema/Assessment/NativeSchemaAnnotations.cs": "48e58dbb0f2441204c07cf2d271755cd110065ef2f9c4b4efb3ecbc42fb482b9",
+  "src/Bosak.Schema/Assessment/NativeStrictAttributeWildcard.cs": "a9d45410bffa4cc28075e5a330bbffcd28095cfc4080c2e4dce570066a5292f7",
+  "tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj": "43fb185c663699a7a5ae4daa79f45f19f7887e5c4f44ffb4649622b0703590ec",
+  "tests/Bosak.Schema.PublicConsumer.Tests/NativeExperimentalSuffixConsumerTests.cs": "dc27e5d24b7467ecd44b9ff0d0a56b5992181b035a20f3d7e21e363f9689c041",
+  "tests/Bosak.Schema.Tests/NativeExperimentalSuffixProofTests.cs": "69f00b8251f621b9ba01eb0c4f44bcc563406ce4ccba2b9c23f9e9fd09574dcd",
+  "tests/TestData/ExperimentalSuffix/cases.json": "8e1a393f32d678ee1879e14ddda07ca0ded0e31c45769f833847305d92d7c5d6"
+}

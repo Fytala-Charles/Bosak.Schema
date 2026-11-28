@@ -1,0 +1,2192 @@
+--- a/src/Bosak.Schema/Assessment/NativeDecimalSchema.cs
++++ b/src/Bosak.Schema/Assessment/NativeDecimalSchema.cs
+@@ -84,6 +84,7 @@
+ //                      | Charles Korthout | 1.63 | 27-11-2026     | Preserve original anonymous compound restriction bases and inherited facets.             |
+ //                      | Charles Korthout | 1.64 | 28-11-2026 | Apply original schema default groups to bounded source complex owners. |
+ //                      | Charles Korthout | 1.65 | 28-11-2026 | Route scoped zero-use opt-outs through closed attribute validation. |
++//                      | Charles Korthout | 1.66 | 28-11-2026 | Probe original global scalar strict suffix assessment in isolation. |
+ // ===========================================================================================================================================================
+ //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
+ 
+@@ -357,7 +358,7 @@
+         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace, NativeType decimalType, NativeType? stringType, NativeType? booleanType, NativeType? integerType,
+         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
+     {
+-        var members = Elements(complex);
++        var members = ExperimentalContentMembers(complex);
+         if (stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
+         if (stringType is not null && TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+             decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
+@@ -647,6 +648,7 @@
+             var elements = ImmutableArray.CreateBuilder<NativeElementState>();
+             elements.Add(new NativeElementState(selected!.Root, null) { EffectiveType = rootType });
+             var nodes = root.Elements().ToArray();
++            if(selected.ExperimentalSuffix is not null)Require(nodes.Length<=16,"Experimental suffix total value capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+             var index = 0;
+             foreach (var declaration in selected!.Children)
+             {
+@@ -654,7 +656,7 @@
+                 var present = new List<XdmExactDecimal>();
+                 var textValues = new List<string>();
+                 var occurrences = 0;
+-                while (index < nodes.Length && nodes[index].Name == declaration.ExpandedName)
++                while (index < nodes.Length && nodes[index].Name == declaration.ExpandedName && (selected.ExperimentalSuffix is null || occurrences < declaration.MaxOccurs))
+                 {
+                     cancellationToken.ThrowIfCancellationRequested();
+                     var leaf = nodes[index++];
+@@ -673,6 +675,7 @@
+                 if (declaration.Type.IsString) strings.Add(declaration.ExpandedName.ToString(), textValues);
+             }
+ 
++            if(selected.ExperimentalSuffix is not null)AssessExperimentalSuffix(nodes,ref index,selected,elements,patternBudget,cancellationToken);
+             Check(index == nodes.Length, "Unexpected child or sequence order.");
+             selected!.AssessStructuralAssertions(root, cancellationToken);
+             foreach (var assertion in selected.assertions)
+--- a/src/Bosak.Schema/Assessment/NativeDefaultAttributes.cs
++++ b/src/Bosak.Schema/Assessment/NativeDefaultAttributes.cs
+@@ -16,6 +16,7 @@
+ //                      | Charles Korthout | 0.2 | 28-11-2026 | Qualify scoped closed attributes on default-group opt-out owners. |
+ //                      | Charles Korthout | 0.3 | 28-11-2026 | Admit original default-group uses on existing bounded all/choice owners. |
+ //                      | Charles Korthout | 0.4 | 28-11-2026 | Qualify original default groups on existing noninteger simple-content extensions. |
++//                      | Charles Korthout | 0.5 | 28-11-2026 | Probe strict suffix in an isolated source checkout only. |
+ // ===========================================================================================================================================================
+ using System.Collections.Immutable;
+ using System.Xml;
+@@ -102,10 +103,12 @@
+         Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false,
+         int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
+     {
++        var suffix = ReadExperimentalSuffix(complex,targetNamespace,stringType is not null);
+         var apply = stringType is not null && ReadDefaultAttributesApply(complex);
+         var plan = CompileComplexCore(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+             decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple,
+             complexResolver, nestedContext, maxStringCharacters, patternCompilation);
++        if(suffix is not null){Require(!plan.NestedProfile && plan.Children.All(c=>!c.Type.IsComplex && !c.Type.IsCompound),"Atomic flat prefix required.",NativeDecimalUnsupportedReason.DeclarationShape);plan.ExperimentalSuffix=suffix;}
+         return stringType is null ? plan : ApplyDefaultAttributeUses(complex, plan, apply, cancellationToken);
+     }
+ }
+--- a/src/Bosak.Schema/Assessment/NativeExperimentalSuffix.cs
++++ b/src/Bosak.Schema/Assessment/NativeExperimentalSuffix.cs
+@@ -0,0 +1,45 @@
++// ===========================================================================================================================================================
++// AUTHOR               : Charles Korthout
++// CREATE DATE          : 28 November 2026
++// PURPOSE              : Probes strict suffix validation over original global scalar declarations.
++// SPECIAL NOTES        : Experimental isolated source only; no production semantic adoption.
++//
++// COPYRIGHT            : Fytala
++// LICENSE              : LICENSE.md (Apache-2.0)
++// SPDX-License-Identifier: Apache-2.0
++// ===========================================================================================================================================================
++// Change History:      |==================|=======|================|=========================================================================================
++//                      |     Author       |Version|  Date          | Notes                                                                                    |
++//                      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
++//                      |==================|=======|================|=========================================================================================
++// ===========================================================================================================================================================
++using System.Collections.Immutable;
++using System.Xml.Linq;
++namespace Bosak.Schema;
++internal sealed partial class NativeDecimalSchema
++{
++    private NativeStrictAttributeWildcard? ExperimentalSuffix { get; set; }
++    private static List<XElement> ExperimentalContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
++    private static NativeStrictAttributeWildcard? ReadExperimentalSuffix(XElement complex, string targetNamespace, bool native)
++    {
++        var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;
++        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Experimental suffix owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
++        Attributes(opens[0],"mode");Require(Collapse((string?)opens[0].Attribute("mode")??"interleave")=="suffix","Only explicit suffix is experimental.",NativeDecimalUnsupportedReason.DeclarationShape);
++        var wildcard=Single(opens[0],"any");Attributes(wildcard,"namespace","processContents");
++        return CompileStrictAttributeWildcard(wildcard,targetNamespace);
++    }
++    private void AssessExperimentalSuffix(XElement[] nodes,ref int index,NativeDecimalSchema selected,ImmutableArray<NativeElementState>.Builder states,NativePatternBudget budget,CancellationToken token)
++    {
++        while(index<nodes.Length)
++        {
++            token.ThrowIfCancellationRequested();var node=nodes[index++];Check(selected.ExperimentalSuffix!.AllowsName(node.Name,false),"Element does not match suffix namespace.");
++            Check(roots.TryGetValue(node.Name,out var global),"Strict suffix has no original global declaration.");
++            Require(!global!.Root.Type.IsComplex && !global.Root.Type.IsCompound,"Experimental suffix target must be atomic.",NativeDecimalUnsupportedReason.DeclarationShape);
++            Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);
++            InstanceAttributes(node);Check(!node.HasElements,"Atomic suffix cannot contain elements.");
++            Require(node.Nodes().All(n=>n is XText or XComment or XProcessingInstruction),"Suffix XML node outside profile.",NativeDecimalUnsupportedReason.DeclarationShape);
++            states.Add(AssessElementScalar(node,global.Root,budget));
++        }
++    }
++}
+--- a/src/Bosak.Schema/Assessment/NativeSchemaAnnotations.cs
++++ b/src/Bosak.Schema/Assessment/NativeSchemaAnnotations.cs
+@@ -14,6 +14,7 @@
+ //                      | Charles Korthout | 0.1   | 26-11-2026     | Creation                                                                                 |
+ //                      |==================|=======|================|=========================================================================================
+ //                      | Charles Korthout | 0.2   | 27-11-2026     | Validate bounded xml:lang on documentation without traversing opaque payloads.             |
++//                      | Charles Korthout | 0.3 | 28-11-2026 | Probe opaque annotations on experimental open-content wrappers only. |
+ // ===========================================================================================================================================================
+ using System.Xml;
+ using System.Xml.Linq;
+@@ -38,7 +39,7 @@
+             var annotations = children.Where(e => e.Name == Xs + "annotation").ToArray();
+             if (annotations.Length != 0)
+             {
+-                Require(owner.Name.Namespace == Xs && parents.Contains(owner.Name.LocalName), "Annotation parent is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
++                Require(owner.Name.Namespace == Xs && (parents.Contains(owner.Name.LocalName) || owner.Name == Xs + "openContent" || owner.Name == Xs + "any" && owner.Parent?.Name == Xs + "openContent"), "Annotation parent is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                 Check(owner.Name == Xs + "schema" || annotations.Length == 1 && ReferenceEquals(children[0], annotations[0]), "Component annotation must occur once before other members.");
+             }
+             foreach (var child in children)
+--- a/src/Bosak.Schema/Assessment/NativeStrictAttributeWildcard.cs
++++ b/src/Bosak.Schema/Assessment/NativeStrictAttributeWildcard.cs
+@@ -19,6 +19,7 @@
+ //                      | Charles Korthout | 0.6   | 27-11-2026     | Admit bounded empty-owner lax attributes with root-only partial projection.                |
+ //                      | Charles Korthout | 0.7   | 27-11-2026     | Skip matched empty-owner extras without applying global validation or declarations.      |
+ //                      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.8 | 28-11-2026 | Probe content member selection with an isolated strict suffix. |
+ // ===========================================================================================================================================================
+ using System.Collections.Immutable;
+ using System.Xml;
+@@ -39,7 +40,7 @@
+ {
+     private static (XElement[] Uses, NativeStrictAttributeWildcard? Wildcard, XElement[] Assertions) CompileContentWildcardTail(XElement complex, string targetNamespace)
+     {
+-        var members = Elements(complex);
++        var members = ExperimentalContentMembers(complex);
+         var uses = members.Skip(1).TakeWhile(IsAttributeUseMember).ToArray();
+         var rest = members.Skip(1 + uses.Length).ToArray();
+         var source = rest.FirstOrDefault()?.Name == Xs + "anyAttribute" ? rest[0] : null;
+--- a/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj
++++ b/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj
+@@ -109,4 +109,5 @@
+ <ItemGroup><None Include="../TestData/DefaultOptOutAttributes/**" Link="TestData/DefaultOptOutAttributes/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ <ItemGroup><None Include="../TestData/AllChoiceDefaultGroups/**" Link="TestData/AllChoiceDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ <ItemGroup><None Include="../TestData/SimpleContentDefaultGroups/**" Link="TestData/SimpleContentDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
++<ItemGroup><None Include="../TestData/ExperimentalSuffix/**" Link="TestData/ExperimentalSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ </Project>
+--- a/tests/Bosak.Schema.PublicConsumer.Tests/NativeExperimentalSuffixConsumerTests.cs
++++ b/tests/Bosak.Schema.PublicConsumer.Tests/NativeExperimentalSuffixConsumerTests.cs
+@@ -0,0 +1,42 @@
++// ===========================================================================================================================================================
++// AUTHOR               : Charles Korthout
++// CREATE DATE          : 28 November 2026
++// PURPOSE              : Verifies Isolated strict suffix feasibility through both owned native facades.
++// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
++//
++// COPYRIGHT            : Fytala
++// LICENSE              : LICENSE.md (Apache-2.0)
++// SPDX-License-Identifier: Apache-2.0
++// ===========================================================================================================================================================
++// Change History:      |==================|=======|================|=========================================================================================
++//                      |     Author       |Version|  Date          | Notes                                                                                    |
++//                      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
++//                      |==================|=======|================|=========================================================================================
++// ===========================================================================================================================================================
++using System.Collections.Immutable;
++using System.Globalization;
++using System.Text.Json;
++using System.Xml.Linq;
++using Xunit;
++namespace Bosak.Schema.PublicConsumer.Tests;
++/// <summary>Checks default attribute group uses, original authority and inherited facets.</summary>
++public sealed class NativeExperimentalSuffixConsumerTests
++{
++    /// <summary>Gets authored original inputs through both owned facades.</summary><returns>Case payload and facade selector.</returns>
++    public static IEnumerable<object[]> Cases(){using var p=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","ExperimentalSuffix","cases.json")));foreach(var r in p.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data];}
++    private static string Text(NativeScalarValue v)=>v.Kind switch{NativeScalarKind.Duration or NativeScalarKind.YearMonthDuration or NativeScalarKind.DayTimeDuration=>v.DurationMonths.ToString(CultureInfo.InvariantCulture)+":"+v.DurationSeconds.ToInvariantString(1024),NativeScalarKind.Float=>FloatingText(v.FloatValue),NativeScalarKind.Double=>FloatingText(v.DoubleValue),NativeScalarKind.Integer=>v.IntegerValue.ToString(CultureInfo.InvariantCulture),NativeScalarKind.Decimal=>v.DecimalValue.ToInvariantString(1024),NativeScalarKind.Boolean=>v.BooleanValue?"true":"false",NativeScalarKind.GYear or NativeScalarKind.GYearMonth or NativeScalarKind.GMonth or NativeScalarKind.GMonthDay or NativeScalarKind.GDay=>v.GregorianValue,NativeScalarKind.Date=>DateText(v),NativeScalarKind.DateTime or NativeScalarKind.Time or NativeScalarKind.DateTimeStamp=>v.CalendarValue.ToInvariantString(1024),NativeScalarKind.AnyUri=>v.UriValue,NativeScalarKind.QName=>"{"+v.QNameValue.NamespaceUri+"}"+v.QNameValue.LocalName,NativeScalarKind.HexBinary or NativeScalarKind.Base64Binary=>Convert.ToHexString(v.BinaryValue.AsSpan()),_=>v.StringValue};
++    private static string FloatingText(double number)=>double.IsNaN(number)?"NaN":double.IsPositiveInfinity(number)?"INF":double.IsNegativeInfinity(number)?"-INF":number==0?(BitConverter.DoubleToInt64Bits(number)<0?"-0":"0"):number.ToString("R",CultureInfo.InvariantCulture);
++    private static string FloatingText(float number)=>float.IsNaN(number)?"NaN":float.IsPositiveInfinity(number)?"INF":float.IsNegativeInfinity(number)?"-INF":number==0?(BitConverter.SingleToInt32Bits(number)<0?"-0":"0"):number.ToString("R",CultureInfo.InvariantCulture);
++    private static string DateText(NativeScalarValue v){var d=v.DateValue;var z=d.TimezoneOffsetMinutes;return d.Year.ToString("D4",CultureInfo.InvariantCulture)+"-"+d.Month.ToString("D2",CultureInfo.InvariantCulture)+"-"+d.Day.ToString("D2",CultureInfo.InvariantCulture)+(z is null?"":z==0?"Z":(z<0?"-":"+")+(Math.Abs(z.Value)/60).ToString("D2",CultureInfo.InvariantCulture)+":"+(Math.Abs(z.Value)%60).ToString("D2",CultureInfo.InvariantCulture));}
++    private static void Check(ImmutableArray<NativeScalarValue> values,JsonElement read){var expected=read.GetProperty("expected").EnumerateArray().Select(v=>v.GetString()).ToArray();Assert.Equal(expected.Length,values.Length);if(expected.Length==0)return;Assert.All(values,v=>Assert.Equal(read.GetProperty("kind").GetString(),v.Kind.ToString()));Assert.Equal(expected,values.Select(Text));}
++    /// <summary>Complete bounded assessment precedes original reads and export.</summary>
++    /// <param name="id">Stable contract.</param><param name="json">Original payload.</param><param name="data">Facade selector.</param>
++    [Theory][MemberData(nameof(Cases))]public void Contract(string id,string json,bool data)
++    {
++        using var p=JsonDocument.Parse(json);var r=p.RootElement;var schema=r.GetProperty("schema").GetString()!;var xml=r.GetProperty("instance").GetString()!;var compile=r.GetProperty("compile").GetString();var outcome=r.GetProperty("outcome").GetString();var options=new NativeSchemaSessionOptions(r.TryGetProperty("digits",out var digits)?digits.GetInt32():256,r.TryGetProperty("scale",out var scale)?scale.GetInt32():256,r.GetProperty("maxString").GetInt32(),65536,2,256,16,256,1024);var context=new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch,0);string exported;
++        if(data){var c=NativeSchemaNodeDataSession.Create(schema,options);Assert.True(c.Outcome.ToString()==compile,id+":compile:"+c.Outcome);if(compile!="Valid"){Assert.Null(c.Value);return;}using var s=c.Value!;var a=s.Assess(xml,context);Assert.True(a.Outcome.ToString()==outcome,id+":assess:"+a.Outcome);if(outcome!="Valid"){Assert.Null(a.Value);return;}using var d=a.Value!;foreach(var expected in r.GetProperty("nilStates").EnumerateArray())Assert.Equal(expected.GetProperty("nilled").GetBoolean(),d.IsNilled(expected.GetProperty("path").EnumerateArray().Select(v=>v.GetInt32()).ToImmutableArray()));foreach(var read in r.GetProperty("reads").EnumerateArray()){var path=read.GetProperty("path").EnumerateArray().Select(v=>v.GetInt32()).ToImmutableArray();Check(read.GetProperty("target").GetString()=="attribute"?d.ReadAttributeItems(path,read.GetProperty("namespace").GetString()!,read.GetProperty("name").GetString()!):d.ReadElementItems(path),read);}exported=d.ExportXml();d.Dispose();Assert.Throws<ObjectDisposedException>(()=>d.ExportXml());}
++        else{var c=NativeSchemaSession.Create(schema,options);Assert.True(c.Outcome.ToString()==compile,id+":compile:"+c.Outcome);if(compile!="Valid"){Assert.Null(c.Value);return;}using var s=c.Value!;var a=s.Assess(xml,context);Assert.True(a.Outcome.ToString()==outcome,id+":assess:"+a.Outcome);if(outcome!="Valid"){Assert.Null(a.Value);return;}using var d=a.Value!;Assert.Equal(r.GetProperty("rootNilled").GetBoolean(),d.IsRootNilled);Assert.Equal(r.GetProperty("rootScalar").GetBoolean(),d.HasRootScalar);if(r.TryGetProperty("attributeCount",out var count))Assert.Equal(count.GetInt32(),d.AttributeCount+d.DescendantAttributeCount);foreach(var read in r.GetProperty("reads").EnumerateArray()){if(read.TryGetProperty("nodeDataOnly",out var only)&&only.GetBoolean())continue;var root=read.GetProperty("path").GetArrayLength()==0;var index=read.GetProperty("index").GetInt32();Check(read.GetProperty("target").GetString()=="attribute"?(root?d.ReadAttributeItems(index):d.ReadDescendantAttributeItems(index)):(root?d.ReadRootItems():d.ReadScalarItems(index)),read);}exported=d.ExportXml();d.Dispose();Assert.Throws<ObjectDisposedException>(()=>d.ExportXml());}
++        Assert.True(XNode.DeepEquals(XElement.Parse(xml,LoadOptions.PreserveWhitespace),XElement.Parse(exported,LoadOptions.PreserveWhitespace)),id+":XML");
++    }
++}
+--- a/tests/Bosak.Schema.Tests/NativeExperimentalSuffixProofTests.cs
++++ b/tests/Bosak.Schema.Tests/NativeExperimentalSuffixProofTests.cs
+@@ -0,0 +1,48 @@
++// ===========================================================================================================================================================
++// AUTHOR               : Charles Korthout
++// CREATE DATE          : 28 November 2026
++// PURPOSE              : Proves original strict suffix declaration, type, value and lifetime authority in isolation.
++// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
++//
++// COPYRIGHT            : Fytala
++// LICENSE              : LICENSE.md (Apache-2.0)
++// SPDX-License-Identifier: Apache-2.0
++// ===========================================================================================================================================================
++// Change History:      |==================|=======|================|=========================================================================================
++//                      |     Author       |Version|  Date          | Notes                                                                                    |
++//                      |==================|=======|================|=========================================================================================
++//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
++//                      |==================|=======|================|=========================================================================================
++// ===========================================================================================================================================================
++using Bosak.Schema.Tests.NodeData;
++using Bosak.XPath.Core.Schema;
++using Bosak.XPath.Core.Xdm;
++using Xunit;
++namespace Bosak.Schema.Tests.ExperimentalSuffix;
++/// <summary>Isolated original-source strict suffix feasibility proofs.</summary>
++public sealed class NativeExperimentalSuffixProofTests
++{
++    private const string X="http://www.w3.org/2001/XMLSchema";
++    private static string S(string type="decimal")=>"<xs:schema xmlns:xs='"+X+"'><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:"+type+"'/></xs:schema>";
++    private static NativeSchemaSessionOptions Options=>new(256,256,1024,65536,2,256,16,256,1024);
++    private static NativeSchemaAssessmentContext Context=>new(DateTimeOffset.UnixEpoch,0);
++    /// <summary>Wildcard children use the actual original global declaration and type.</summary>
++    /// <param name="type">Original global type.</param><param name="text">Instance text.</param>
++    [Theory][InlineData("decimal","1.5")][InlineData("string","text")][InlineData("date","2000-01-02Z")]
++    public void Authority(string type,string text)
++    {using var f=new Fixture(S(type),"<a><v>prefix</v><g>"+text+"</g></a>",atoms:16);Assert.Equal(SchemaAssessmentStatus.Valid,f.Assessment.Status);var root=f.Input.FactsFor((NativeSessionNode)f.Element([]))!;Assert.True(root.NativeType.IsComplex);var fact=f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;Assert.Same(fact.Declaration,f.Provider.ResolveElementDeclaration(new("","g"),default).Value);Assert.Equal(type,fact.NativeType.Name);var atom=Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);Assert.Same(fact.Type,atom.TypeEvidence.DeclaredType);Assert.Same(fact.Type,atom.TypeEvidence.ActualType);Assert.Same(f.Assessment.Origin,atom.TypeEvidence.OriginalAssessment);Assert.Equal("prefix",f.Read(f.Element([0])).StringValue);}
++    /// <summary>Particle priority preserves distinct local/global declarations with the same name.</summary>
++    [Fact]public void SameName()
++    {var s=S().Replace("name='g'","name='v'");using var f=new Fixture(s,"<a><v>local text</v><v>1.5</v></a>",atoms:16);Assert.Equal(SchemaAssessmentStatus.Valid,f.Assessment.Status);var local=f.Input.FactsFor((NativeSessionNode)f.Element([0]))!;var global=f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;Assert.NotSame(local.Declaration,global.Declaration);Assert.NotSame(local.NativeDeclaration,global.NativeDeclaration);Assert.True(local.NativeType.IsString);Assert.False(global.NativeType.IsString);Assert.Same(global.Declaration,f.Provider.ResolveElementDeclaration(new("","v"),default).Value);Assert.Equal("local text",f.Read(local.Node).StringValue);Assert.Equal("1.5",f.Read(global.Node).DecimalValue.ToInvariantString(256));}
++    /// <summary>Complete invalidity and capacity refusal publish no original typed facts.</summary>
++    /// <param name="inner">Original child sequence.</param><param name="unsupported">Capacity selector.</param>
++    [Theory][InlineData("<v>x</v><unknown>1</unknown>",false)][InlineData("<v>x</v><g>bad</g>",false)][InlineData("<g>1</g><v>x</v>",false)]
++    public void NoFacts(string inner,bool unsupported)
++    {using var f=new Fixture(S(),"<a>"+inner+"</a>",atoms:16);Assert.Equal(unsupported?SchemaAssessmentStatus.Unsupported:SchemaAssessmentStatus.Invalid,f.Assessment.Status);Assert.Empty(f.Assessment.Facts);Assert.False(f.Input.IsAssessed);}
++    /// <summary>Runtime suffix capacity remains at16 total atomic children.</summary>
++    [Fact]public void Capacity()
++    {using var owner=NativeSchemaSession.Create(S(),Options).Value!;var good="<a><v>x</v>"+string.Concat(Enumerable.Repeat("<g>1</g>",15))+"</a>";using var doc=owner.Assess(good,Context).Value!;Assert.Equal(NativeSchemaOutcome.Unsupported,owner.Assess(good.Replace("</a>","<g>1</g></a>"),Context).Outcome);}
++    /// <summary>Failure recovery, XML, cancellation, detached values and document expiry remain original.</summary>
++    [Fact]public void Lifetime()
++    {using var owner=NativeSchemaSession.Create(S(),Options).Value!;Assert.Equal(NativeSchemaOutcome.Invalid,owner.Assess("<a><v>x</v><g>bad</g></a>",Context).Outcome);var doc=owner.Assess("<a><!--x--><v>x</v><?p x?><g>1.5</g></a>",Context).Value!;var detached=doc.ReadScalar(1);Assert.Contains("<!--x-->",doc.ExportXml());using var cancel=new CancellationTokenSource();cancel.Cancel();Assert.Throws<OperationCanceledException>(()=>doc.ExportXml(cancel.Token));doc.Dispose();Assert.Throws<ObjectDisposedException>(()=>doc.ReadScalar(1));Assert.Equal("1.5",detached.DecimalValue.ToInvariantString(256));using var recovered=owner.Assess("<a><v>x</v></a>",Context).Value!;using var f=new Fixture(S(),"<a><v>x</v><g>1</g></a>",atoms:16);using var other=new Fixture(S(),"<a><v>x</v><g>1</g></a>",atoms:16);var fact=f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;var foreign=other.Input.FactsFor((NativeSessionNode)other.Element([1]))!;Assert.Throws<ArgumentException>(()=>f.Provider.IsSameComponent(fact.Declaration!,foreign.Declaration!,default));f.Input.Dispose();Assert.Throws<ObjectDisposedException>(()=>fact.ReadTypedValue(default));}
++}
+--- a/tests/TestData/ExperimentalSuffix/cases.json
++++ b/tests/TestData/ExperimentalSuffix/cases.json
+@@ -0,0 +1,1932 @@
++{
++  "cases": [
++    {
++      "id": "SO-001",
++      "contract": "strict known suffix count=0",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>text</v></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "text"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-002",
++      "contract": "strict known suffix count=1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>text</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "text"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-003",
++      "contract": "strict known suffix count=2",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>text</v><g>1.5</g><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "text"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            2
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 2,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-004",
++      "contract": "strict known suffix count=15",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>text</v><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "text"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            2
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 2,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            3
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 3,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            4
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 4,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            5
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 5,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            6
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 6,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            7
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 7,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            8
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 8,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            9
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 9,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            10
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 10,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            11
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 11,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            12
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 12,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            13
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 13,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            14
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 14,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            15
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 15,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-005",
++      "contract": "strict known suffix count=16",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>text</v><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Unsupported",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "text"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            2
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 2,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            3
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 3,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            4
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 4,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            5
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 5,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            6
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 6,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            7
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 7,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            8
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 8,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            9
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 9,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            10
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 10,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            11
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 11,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            12
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 12,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            13
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 13,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            14
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 14,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            15
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 15,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            16
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 16,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-006",
++      "contract": "invalid strict/order/value <g>1</g>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><g>1</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-007",
++      "contract": "invalid strict/order/value <g>1</g><v>x</v>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><g>1</g><v>x</v></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-008",
++      "contract": "invalid strict/order/value <v>x</v><g>1</g><v>x</v>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1</g><v>x</v></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-009",
++      "contract": "invalid strict/order/value <v>x</v><unknown>1</unknown>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><unknown>1</unknown></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-010",
++      "contract": "invalid strict/order/value <v>x</v><g>bad</g>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>bad</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-011",
++      "contract": "invalid strict/order/value <v>x</v><g><z/></g>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g><z/></g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-012",
++      "contract": "invalid strict/order/value <v>x</v>bad<g>1</g>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v>bad<g>1</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-013",
++      "contract": "namespace ##any",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-014",
++      "contract": "namespace ##local",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-015",
++      "contract": "namespace ##targetNamespace",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##targetNamespace' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-016",
++      "contract": "namespace urn:allowed",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='urn:allowed' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-017",
++      "contract": "namespace ##other",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##other' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-018",
++      "contract": "excluded mode interleave",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='interleave'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a/>",
++      "compile": "Unsupported",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-019",
++      "contract": "excluded mode none",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='none'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a/>",
++      "compile": "Unsupported",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-020",
++      "contract": "excluded process lax",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='lax'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a/>",
++      "compile": "Unsupported",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-021",
++      "contract": "excluded process skip",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='skip'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a/>",
++      "compile": "Unsupported",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-022",
++      "contract": "same-name particle priority count=1",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' maxOccurs='2'/></xs:sequence></xs:complexType></xs:element><xs:element name='v' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>1.5</v></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-023",
++      "contract": "same-name particle priority count=2",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' maxOccurs='2'/></xs:sequence></xs:complexType></xs:element><xs:element name='v' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>1.5</v><v>1.5</v></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-024",
++      "contract": "same-name particle priority count=3",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' maxOccurs='2'/></xs:sequence></xs:complexType></xs:element><xs:element name='v' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>1.5</v><v>1.5</v><v>1.5</v></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            2
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 2,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-025",
++      "contract": "particle lexical validity cannot be bypassed",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:decimal'/></xs:sequence></xs:complexType></xs:element><xs:element name='v' type='xs:string'/></xs:schema>",
++      "instance": "<a><v>bad</v></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-026",
++      "contract": "optional prefix ",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-027",
++      "contract": "optional prefix <g>1.5</g>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-028",
++      "contract": "optional prefix <v>x</v><g>1.5</g>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-029",
++      "contract": "optional prefix <g>1.5</g><v>x</v>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><g>1.5</g><v>x</v></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-030",
++      "contract": "actual global boolean",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:boolean'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>0</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "false"
++          ],
++          "kind": "Boolean",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-031",
++      "contract": "actual global integer",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:integer'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>12</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "12"
++          ],
++          "kind": "Integer",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-032",
++      "contract": "actual global date",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:date'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>2000-01-02Z</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "2000-01-02Z"
++          ],
++          "kind": "Date",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-033",
++      "contract": "actual global QName",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:QName'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>p:n</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "{urn:p}n"
++          ],
++          "kind": "QName",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-034",
++      "contract": "actual global float",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:float'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>-0</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "-0"
++          ],
++          "kind": "Float",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-035",
++      "contract": "actual global duration",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:duration'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>P1D</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "0:86400"
++          ],
++          "kind": "Duration",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-036",
++      "contract": "actual global string",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:string'/></xs:schema>",
++      "instance": "<a xmlns:p='urn:p'><v>x</v><g>words</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "words"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-037",
++      "contract": "original global nil/abstract/fixed <xs:element name='g' type='xs:decimal' nillable='true'/>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal' nillable='true'/></xs:schema>",
++      "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'><v>x</v><g xsi:nil='true'/></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        },
++        {
++          "path": [
++            1
++          ],
++          "nilled": true
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-038",
++      "contract": "original global nil/abstract/fixed <xs:element name='g' type='xs:decimal' abstract='true'/>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal' abstract='true'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-039",
++      "contract": "original global nil/abstract/fixed <xs:element name='g' type='xs:decimal' fixed='2'/>",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal' fixed='2'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1</g></a>",
++      "compile": "Valid",
++      "outcome": "Invalid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-040",
++      "contract": "preserve comments PI and XML",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><!--before--><v>x</v><?p x?><g>1.5</g><!--after--></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-041",
++      "contract": "owner attrs excluded",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence><xs:attribute name=\"at\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a/>",
++      "compile": "Unsupported",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-042",
++      "contract": "named owner excluded",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType><xs:element name='a' type='T'/><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a/>",
++      "compile": "Unsupported",
++      "outcome": "Valid",
++      "reads": [],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    },
++    {
++      "id": "SO-043",
++      "contract": "opaque open annotation",
++      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:annotation><xs:appinfo><xs:assert test=\"false()\"/></xs:appinfo></xs:annotation><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
++      "instance": "<a><v>x</v><g>1.5</g></a>",
++      "compile": "Valid",
++      "outcome": "Valid",
++      "reads": [
++        {
++          "target": "element",
++          "path": [
++            0
++          ],
++          "expected": [
++            "x"
++          ],
++          "kind": "String",
++          "name": "",
++          "namespace": "",
++          "index": 0,
++          "nodeDataOnly": false
++        },
++        {
++          "target": "element",
++          "path": [
++            1
++          ],
++          "expected": [
++            "1.5"
++          ],
++          "kind": "Decimal",
++          "name": "",
++          "namespace": "",
++          "index": 1,
++          "nodeDataOnly": false
++        }
++      ],
++      "nilStates": [
++        {
++          "path": [],
++          "nilled": false
++        }
++      ],
++      "rootNilled": false,
++      "rootScalar": false,
++      "maxString": 1024
++    }
++  ]
++}

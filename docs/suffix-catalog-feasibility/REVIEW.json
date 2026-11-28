@@ -1,0 +1,10 @@
+{
+  "mode": "Solo author review, not independent approval",
+  "blockingFindings": [],
+  "productionChanges": false,
+  "experimentalSourceOnly": true,
+  "knownExclusions": "GUIDE.md",
+  "initialAnnotationFailure": "Initial86authored checks had84passes/2SO043refusals; scoped addendum and experimental whitelist change precede final31355passing run; original receipts preserved",
+  "freshPackageQualification": false,
+  "publication": false
+}

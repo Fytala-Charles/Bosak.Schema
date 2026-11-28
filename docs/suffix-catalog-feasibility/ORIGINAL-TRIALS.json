@@ -1,0 +1,484 @@
+{
+  "inputs": [
+    {
+      "lane": "structural1",
+      "id": "Open/open011/open011.v1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/upstream/saxonData/Open/open011.xsd",
+      "instance": "docs/expanded-conformance/upstream/saxonData/Open/open010.v1.xml",
+      "schemaSha256": "af1660b0f66cda68c35cce1f6d0441a22c72d10ca8e91f2b14e0ce8fe2df6b19",
+      "instanceSha256": "924be6478da502846761e08ae9a45895c7874530380e750e3fbd0e73287c9492",
+      "expected": "valid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED1-RESULTS.json",
+      "baselineResultSha256": "f3b7a1fcbb61f74989699c48db0611dbbe4cc8fbc667cede8324c444a751d902",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open011/open011.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural1",
+      "id": "Open/open011/open011.n1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/upstream/saxonData/Open/open011.xsd",
+      "instance": "docs/expanded-conformance/upstream/saxonData/Open/open010.n1.xml",
+      "schemaSha256": "af1660b0f66cda68c35cce1f6d0441a22c72d10ca8e91f2b14e0ce8fe2df6b19",
+      "instanceSha256": "bf5149f87b019c4edc99b57b99502238ff5fe695d027942e8da311ddb416e4c8",
+      "expected": "invalid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED1-RESULTS.json",
+      "baselineResultSha256": "f3b7a1fcbb61f74989699c48db0611dbbe4cc8fbc667cede8324c444a751d902",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open011/open011.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural1",
+      "id": "Open/open012/open012.v1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/upstream/saxonData/Open/open012.xsd",
+      "instance": "docs/expanded-conformance/upstream/saxonData/Open/open012.v1.xml",
+      "schemaSha256": "c4a9d139efca7f45d66c7762bc9198123fed44f6bf502f02ba444b83c2392cff",
+      "instanceSha256": "cb80096267f115dc1bf811dc7a6297fa988cd00e80124eee3afbdf366f8be191",
+      "expected": "valid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED1-RESULTS.json",
+      "baselineResultSha256": "f3b7a1fcbb61f74989699c48db0611dbbe4cc8fbc667cede8324c444a751d902",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open012/open012.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural1",
+      "id": "Open/open012/open012.n1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/upstream/saxonData/Open/open012.xsd",
+      "instance": "docs/expanded-conformance/upstream/saxonData/Open/open012.n1.xml",
+      "schemaSha256": "c4a9d139efca7f45d66c7762bc9198123fed44f6bf502f02ba444b83c2392cff",
+      "instanceSha256": "868ba1a08f8f4746af3d7110107c3f42b02b941c71d8f893d53ec0bacf52b66d",
+      "expected": "invalid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED1-RESULTS.json",
+      "baselineResultSha256": "f3b7a1fcbb61f74989699c48db0611dbbe4cc8fbc667cede8324c444a751d902",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open012/open012.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural1",
+      "id": "Open/open013/open013.v1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/upstream/saxonData/Open/open013.xsd",
+      "instance": "docs/expanded-conformance/upstream/saxonData/Open/open013.v1.xml",
+      "schemaSha256": "810c31f0dbc2d3c49610e65525fdeac408e447bac59718adb812603eedfb8487",
+      "instanceSha256": "0c80ad598ab471e4f354be169fac9a7bed15e195ec64ae596dbd1725dccfffe5",
+      "expected": "valid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED1-RESULTS.json",
+      "baselineResultSha256": "f3b7a1fcbb61f74989699c48db0611dbbe4cc8fbc667cede8324c444a751d902",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open013/open013.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural2",
+      "id": "PopenContent/s3_4_1v03/s3_4_1v03i",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/cohort2/upstream/ibmData/valid/S3_4_1/s3_4_1v03.xsd",
+      "instance": "docs/expanded-conformance/cohort2/upstream/ibmData/valid/S3_4_1/s3_4_1v03.xml",
+      "schemaSha256": "14dd62ba38352f54985ebcb74f56ec27b5690a432ed71f69d430eef4df1a3152",
+      "instanceSha256": "b2cffcd2910c48d0e68f2bd24be9f9465d9b4114e48a1792c7c79c2e3790a955",
+      "expected": "valid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED2-RESULTS.json",
+      "baselineResultSha256": "bd6faea24d851dc90114da076fc4c92a9de8a93a74101c2aab6e96c771986f0b",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "PopenContent/s3_4_1v03/s3_4_1v03i",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Expected an element-only sequence and root attributes.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Expected an element-only sequence and root attributes.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural2",
+      "id": "Open/open007/open007.v1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open007.xsd",
+      "instance": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open007.v1.xml",
+      "schemaSha256": "af76b18ec14568ed1f5d2f5202e0acb2325c4c724fdd984d78731871f731a6a0",
+      "instanceSha256": "18051359853fddaf78ef05182ad666f1090891db63702b709455118e177d80e6",
+      "expected": "valid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED2-RESULTS.json",
+      "baselineResultSha256": "bd6faea24d851dc90114da076fc4c92a9de8a93a74101c2aab6e96c771986f0b",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [
+        "interleave"
+      ],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open007/open007.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Expected an element-only sequence and root attributes.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Expected an element-only sequence and root attributes.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural2",
+      "id": "Open/open007/open007.n1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open007.xsd",
+      "instance": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open007.n1.xml",
+      "schemaSha256": "af76b18ec14568ed1f5d2f5202e0acb2325c4c724fdd984d78731871f731a6a0",
+      "instanceSha256": "386850bfd8ccad52feba8e47bd967f6ef664d1bf0cea7d6fb613b196b28b541a",
+      "expected": "invalid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED2-RESULTS.json",
+      "baselineResultSha256": "bd6faea24d851dc90114da076fc4c92a9de8a93a74101c2aab6e96c771986f0b",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [
+        "interleave"
+      ],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open007/open007.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Expected an element-only sequence and root attributes.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Expected an element-only sequence and root attributes.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural2",
+      "id": "Open/open010/open010.v1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open010.xsd",
+      "instance": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open010.v1.xml",
+      "schemaSha256": "edfc8b3f9072d3726f36181e074f62c430f07306fef5c32c6a403d4f519fa55e",
+      "instanceSha256": "924be6478da502846761e08ae9a45895c7874530380e750e3fbd0e73287c9492",
+      "expected": "valid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED2-RESULTS.json",
+      "baselineResultSha256": "bd6faea24d851dc90114da076fc4c92a9de8a93a74101c2aab6e96c771986f0b",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open010/open010.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    },
+    {
+      "lane": "structural2",
+      "id": "Open/open010/open010.n1.xml",
+      "bucket": "open-content",
+      "schema": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open010.xsd",
+      "instance": "docs/expanded-conformance/cohort2/upstream/saxonData/Open/open010.n1.xml",
+      "schemaSha256": "edfc8b3f9072d3726f36181e074f62c430f07306fef5c32c6a403d4f519fa55e",
+      "instanceSha256": "bf5149f87b019c4edc99b57b99502238ff5fe695d027942e8da311ddb416e4c8",
+      "expected": "invalid",
+      "firstPublicReason": "DeclarationShape",
+      "baselineResult": "docs/anonymous-floating-bases/EXPANDED2-RESULTS.json",
+      "baselineResultSha256": "bd6faea24d851dc90114da076fc4c92a9de8a93a74101c2aab6e96c771986f0b",
+      "primaryGroup": "open-content",
+      "area": "SC17",
+      "reviewedCoBlockers": [],
+      "blockerReviewExhaustive": false,
+      "actual": {
+        "id": "Open/open010/open010.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "historicalDetailedDiagnostic": "Only global roots and named complex types are supported.",
+      "historicalDetailedPhase": "compile",
+      "classificationBasis": "Original primary group retained for comparison; fresh detailed refusal below. Additional co-blockers remain nonexhaustive.",
+      "detailedPhase": "compile",
+      "detailedDiagnostic": "Only global roots and named complex types are supported.",
+      "freshReason": "DeclarationShape"
+    }
+  ],
+  "production": {
+    "schemaAssembly": "0.53.0-alpha.0.106+b0a045b9d21bae48b982f22b754983b6f913f0c5",
+    "coreAssembly": "1.86.0+2d353912954f03caa44ba2d6e96a8a6224a077d5",
+    "options": {
+      "nativeDigits": 256,
+      "nativeScale": 256,
+      "stringCharacters": 65536,
+      "exportCharacters": 524288,
+      "openDocuments": 1,
+      "cache": 256,
+      "resultAtoms": 1,
+      "queryDigits": 256,
+      "queryScale": 256
+    },
+    "rows": [
+      {
+        "id": "structural1|Open/open011/open011.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open011/open011.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open012/open012.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open012/open012.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open013/open013.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|PopenContent/s3_4_1v03/s3_4_1v03i",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open007/open007.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open007/open007.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open010/open010.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open010/open010.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      }
+    ]
+  },
+  "experiment": {
+    "schemaAssembly": "0.53.0-alpha.0.108+2bdfc7efe04dffb7ed393c46c7370d86d69accd9",
+    "coreAssembly": "1.86.0+2d353912954f03caa44ba2d6e96a8a6224a077d5",
+    "options": {
+      "nativeDigits": 256,
+      "nativeScale": 256,
+      "stringCharacters": 65536,
+      "exportCharacters": 524288,
+      "openDocuments": 1,
+      "cache": 256,
+      "resultAtoms": 1,
+      "queryDigits": 256,
+      "queryScale": 256
+    },
+    "rows": [
+      {
+        "id": "structural1|Open/open011/open011.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open011/open011.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open012/open012.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open012/open012.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural1|Open/open013/open013.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|PopenContent/s3_4_1v03/s3_4_1v03i",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open007/open007.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open007/open007.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open010/open010.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      {
+        "id": "structural2|Open/open010/open010.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      }
+    ]
+  },
+  "originalInputsUnchanged": true,
+  "admissionForecast": false
+}
