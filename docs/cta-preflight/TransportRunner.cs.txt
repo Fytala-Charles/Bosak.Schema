@@ -1,0 +1,60 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 28 November 2026
+// PURPOSE              : Measures caught assembly, compilation and assessment for original catalog closures.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Globalization;
+using System.Numerics;
+using System.Text.Json;
+using Bosak.XPath.Api;
+using Bosak.XPath.Core.Xdm;
+using Bosak.XPath.Runtime.Vm;
+internal static class Program
+{
+    private static object Trial(string id, string expression, XdmValue value, bool focus)
+    {
+        try
+        {
+            var context = new EvaluationContext().WithVariable("value", value);
+            if (focus) context = context.WithFocus(value, 1, 1);
+            bool outcome = XPath31Expression.Compile(expression, new CompileOptions { Compatibility = XPathCompatibility.XPath20 })
+                .Evaluate(context).GetEffectiveBooleanValue();
+            return new { id, outcome, error = (string?)null };
+        }
+        catch (Exception error) { return new { id, outcome = (bool?)null, error = error.GetType().Name, message = error.Message }; }
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            var rows = new[]
+            {
+                Trial("integer-lexical", "$value castable as xs:integer", XdmValue.FromString("  +42  "), false),
+                Trial("integer-fraction", "$value castable as xs:integer", XdmValue.FromString("42.0"), false),
+                Trial("integer-large", "$value castable as xs:integer", XdmValue.FromString("100000000000000000000000000000000000001"), false),
+                Trial("integer-over-int64", "$value castable as xs:integer", XdmValue.FromString("9223372036854775808"), false),
+                Trial("double-lexical", "$value castable as xs:double", XdmValue.FromString("93.7"), false),
+                Trial("double-infinity", "$value castable as xs:double", XdmValue.FromString("INF"), false),
+                Trial("double-nan", "$value castable as xs:double", XdmValue.FromString("NaN"), false),
+                Trial("double-lowercase-invalid", "$value castable as xs:double", XdmValue.FromString("nan"), false),
+                Trial("double-exponent-overflow", "$value castable as xs:double", XdmValue.FromString("1e999"), false),
+                Trial("double-empty", "$value castable as xs:double", XdmValue.FromString(""), false)
+            };
+            File.WriteAllText(args[0], JsonSerializer.Serialize(rows,new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+    }
+}

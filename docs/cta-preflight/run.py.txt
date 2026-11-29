@@ -1,0 +1,171 @@
+﻿from pathlib import Path
+import hashlib,json,shutil,subprocess,xml.etree.ElementTree as ET
+
+p=Path(__file__).resolve().parent
+g=p.parent
+r=p.parent.parent/'.worktrees/Schema.ConditionalTypePreflight'
+runtime=p.parent.parent/'.worktrees/Schema.NativeTypedAssertion/src/Bosak.Schema/bin/Release/net10.0'
+core_dir=g/'schema-chameleon-production/verified-runner/bin/Release/net10.0'
+relative=json.loads((r/'docs/native-typed-assertions/QUALIFICATION.json').read_text())
+digest=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+ns='{http://www.w3.org/2001/XMLSchema}'
+original_request=json.loads((r/'docs/native-typed-assertions/NATIVE-REQUEST.json').read_text())
+plan=[row for row in original_request if row['id'].startswith('CTA/')]
+assert len(plan)==1
+source=[row for row in json.loads((r/'docs/native-typed-assertions/ORIGINAL-INPUTS.json').read_text()) if row['id'].startswith('CTA/')]
+assert len(source)==1 and digest(r/source[0]['schema'])==source[0]['schemaSha256'] and digest(r/source[0]['instance'])==source[0]['instanceSha256']
+uri='https://cta-preflight.test/case.xsd'
+def add(id_, source, instance):
+    plan.append(dict(id=id_,stage='authored-control',rootUri=uri,documents={uri:'<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">'+source+'</xs:schema>'},
+        cases=[dict(id=id_,instance=instance,expected='diagnostic',schemaExpected='diagnostic')]))
+def simple(name, basis, content=''):
+    return f'<xs:simpleType name="{name}"><xs:restriction base="{basis}">{content}</xs:restriction></xs:simpleType>'
+def complex_type(name, kind, basis, content=''):
+    return f'<xs:complexType name="{name}"><xs:simpleContent><xs:{kind} base="{basis}">{content}</xs:{kind}></xs:simpleContent></xs:complexType>'
+def root(name, type_):
+    return f'<xs:element name="{name}" type="{type_}"/>'
+def seq(content):
+    return '<xs:element name="root"><xs:complexType><xs:sequence>'+content+'</xs:sequence></xs:complexType></xs:element>'
+base_no_attrs=complex_type('Base','extension','xs:string')
+base_attrs=complex_type('Base','extension','xs:string','<xs:attribute name="type" type="xs:integer"/>')
+restrict=complex_type('Derived','restriction','Base','<xs:enumeration value="42"/>')
+assertion=complex_type('Derived','restriction','Base','<xs:assertion test="$value castable as xs:integer"/>')
+scalar_alt='<xs:element name="a" type="xs:string"><xs:alternative test="@type=&apos;1&apos;" type="T"/></xs:element>'
+add('scalar-alternative-only',simple('T','xs:string')+seq(scalar_alt),'<root><a>42</a></root>')
+add('ordered-unique-particle-control',seq(root('a','xs:string')+root('b','xs:string')),'<root><a>x</a><b>y</b></root>')
+add('ordered-duplicate-particle-only',seq(root('a','xs:string')+root('a','xs:string')),'<root><a>x</a><a>y</a></root>')
+add('single-repeating-particle-control',seq('<xs:element name="a" type="xs:string" minOccurs="1" maxOccurs="2"/>'),'<root><a>x</a><a>y</a></root>')
+add('string-extension-original-attribute-control',base_attrs+root('r','Base'),'<r type="1">42</r>')
+add('base-attribute-inheritance-only',base_attrs+restrict+root('r','Derived'),'<r type="1">42</r>')
+add('text-restriction-without-base-attribute-control',base_no_attrs+restrict+root('r','Derived'),'<r>42</r>')
+add('simple-content-assertion-only',base_no_attrs+assertion+root('r','Derived'),'<r>42</r>')
+add('atomic-castability-only',simple('T','xs:string','<xs:assertion test="$value castable as xs:integer"/>')+root('r','T'),'<r>42</r>')
+(p/'ORIGINAL-INPUTS.json').write_text(json.dumps(source,indent=2)+'\n')
+(p/'NATIVE-REQUEST.json').write_text(json.dumps(plan,indent=2)+'\n')
+project=p/'native-runner'
+project.mkdir(exist_ok=True)
+original=(g/'schema-conditional-inclusion/catalog-runner/Program.cs').read_text()
+s=original.replace('NativeSchemaNodeDataSession.Create(uri,docs,options)','NativeSchemaNodeDataSession.Create(docs[uri],options)').replace('NativeSchemaSession.Create(uri,docs,options)','NativeSchemaSession.Create(docs[uri],options)')
+(project/'Program.cs').write_text(s)
+pins={entry['id']:entry['dllSha256'] for entry in relative['signedCore']}
+references=[runtime/'Bosak.Schema.dll',*(core_dir/(name+'.dll') for name in pins)]
+def build(folder,name):
+    folder.mkdir(exist_ok=True)
+    (folder/'Directory.Build.props').write_text('<Project/>')
+    refs=''.join(f'<Reference Include="{f.stem}"><HintPath>{f}</HintPath><Private>true</Private></Reference>' for f in references)
+    (folder/'Probe.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><AssemblyName>'+name+'</AssemblyName><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>'+refs+'</ItemGroup></Project>')
+    subprocess.run(['dotnet','build',str(folder/'Probe.csproj'),'-c','Release'],check=True,timeout=120)
+    out=folder/'bin/Release/net10.0'
+    assert digest(out/'Bosak.Schema.dll')==relative['schemaDllSha256']
+    assert all(digest(out/(key+'.dll'))==value for key,value in pins.items())
+    return out/(name+'.dll')
+native=build(project,'Bosak.Schema.Tests')
+subprocess.run(['dotnet',str(native),str(p/'NATIVE-REQUEST.json'),str(p/'NATIVE-RESULTS.json')],check=True,timeout=120)
+rows=json.loads((p/'NATIVE-RESULTS.json').read_text())
+assert len(rows)==2 * len(plan) and all(row['error'] is None for row in rows)
+print([(row['caseId'],row['compile'],row['nativeDiagnostic']) for row in rows[::2]],flush=True)
+transport=p/'transport'
+transport.mkdir(exist_ok=True)
+header=original.split('using System.Text.Json;')[0]
+body="""using System.Globalization;
+using System.Numerics;
+using System.Text.Json;
+using Bosak.XPath.Api;
+using Bosak.XPath.Core.Xdm;
+using Bosak.XPath.Runtime.Vm;
+internal static class Program
+{
+    private static object Trial(string id, string expression, XdmValue value, bool focus)
+    {
+        try
+        {
+            var context = new EvaluationContext().WithVariable("value", value);
+            if (focus) context = context.WithFocus(value, 1, 1);
+            bool outcome = XPath31Expression.Compile(expression, new CompileOptions { Compatibility = XPathCompatibility.XPath20 })
+                .Evaluate(context).GetEffectiveBooleanValue();
+            return new { id, outcome, error = (string?)null };
+        }
+        catch (Exception error) { return new { id, outcome = (bool?)null, error = error.GetType().Name, message = error.Message }; }
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            var rows = new[]
+            {
+                Trial("integer-lexical", "$value castable as xs:integer", XdmValue.FromString("  +42  "), false),
+                Trial("integer-fraction", "$value castable as xs:integer", XdmValue.FromString("42.0"), false),
+                Trial("integer-large", "$value castable as xs:integer", XdmValue.FromString("100000000000000000000000000000000000001"), false),
+                Trial("integer-over-int64", "$value castable as xs:integer", XdmValue.FromString("9223372036854775808"), false),
+                Trial("double-lexical", "$value castable as xs:double", XdmValue.FromString("93.7"), false),
+                Trial("double-infinity", "$value castable as xs:double", XdmValue.FromString("INF"), false),
+                Trial("double-nan", "$value castable as xs:double", XdmValue.FromString("NaN"), false),
+                Trial("double-lowercase-invalid", "$value castable as xs:double", XdmValue.FromString("nan"), false),
+                Trial("double-exponent-overflow", "$value castable as xs:double", XdmValue.FromString("1e999"), false),
+                Trial("double-empty", "$value castable as xs:double", XdmValue.FromString(""), false)
+            };
+            File.WriteAllText(args[0], JsonSerializer.Serialize(rows,new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+    }
+}
+"""
+(transport/'Program.cs').write_text(header+body)
+dll=build(transport,'TypedAssertionTransport')
+subprocess.run(['dotnet',str(dll),str(p/'TRANSPORT-RESULTS.json')],check=True,timeout=120)
+print((p/'TRANSPORT-RESULTS.json').read_text(),flush=True)
+
+
+lexical = p/'lexical'
+lexical.mkdir(exist_ok=True)
+lexical_body = """using System.Text.Json;
+using Bosak.Schema;
+
+internal static class Program
+{
+    private static object Trial(string id, string lexical, bool floating, int maximum = 256)
+    {
+        try
+        {
+            if (floating)
+            {
+                var value = NativeFloatingValue.Parse(lexical, NativeFloatingKind.Double, maximum);
+                return new { id, outcome = "Valid", reason = (string?)null, value = value.Number.ToString("R", System.Globalization.CultureInfo.InvariantCulture) };
+            }
+            var integer = NativeIntegerFacets.ParseValue(lexical, new NativeNumericLimits(maximum, 0), NativeOutcome.Invalid);
+            return new { id, outcome = "Valid", reason = (string?)null, value = integer.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        }
+        catch (NativeProfileException error)
+        {
+            return new { id, outcome = error.Outcome.ToString(), reason = error.UnsupportedReason.ToString(), value = (string?)null };
+        }
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            var rows = new[]
+            {
+                Trial("integer-large", "9223372036854775808", false),
+                Trial("integer-whitespace-and-sign", "  +42  ", false),
+                Trial("integer-fraction", "42.0", false),
+                Trial("integer-capacity", "1234", false, 3),
+                Trial("double-overflow", "1e999", true),
+                Trial("double-special", "+INF", true),
+                Trial("double-lowercase-invalid", "nan", true),
+                Trial("double-empty", "", true),
+                Trial("double-capacity", "1e999", true, 3)
+            };
+            File.WriteAllText(args[0], JsonSerializer.Serialize(rows,new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+    }
+}
+"""
+(lexical/'Program.cs').write_text(header+lexical_body)
+dll=build(lexical,'Bosak.Schema.Tests')
+subprocess.run(['dotnet',str(dll),str(p/'LEXICAL-RESULTS.json')],check=True,timeout=120)

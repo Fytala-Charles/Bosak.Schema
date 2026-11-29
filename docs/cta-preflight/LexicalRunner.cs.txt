@@ -1,0 +1,61 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 28 November 2026
+// PURPOSE              : Measures caught assembly, compilation and assessment for original catalog closures.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Text.Json;
+using Bosak.Schema;
+
+internal static class Program
+{
+    private static object Trial(string id, string lexical, bool floating, int maximum = 256)
+    {
+        try
+        {
+            if (floating)
+            {
+                var value = NativeFloatingValue.Parse(lexical, NativeFloatingKind.Double, maximum);
+                return new { id, outcome = "Valid", reason = (string?)null, value = value.Number.ToString("R", System.Globalization.CultureInfo.InvariantCulture) };
+            }
+            var integer = NativeIntegerFacets.ParseValue(lexical, new NativeNumericLimits(maximum, 0), NativeOutcome.Invalid);
+            return new { id, outcome = "Valid", reason = (string?)null, value = integer.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        }
+        catch (NativeProfileException error)
+        {
+            return new { id, outcome = error.Outcome.ToString(), reason = error.UnsupportedReason.ToString(), value = (string?)null };
+        }
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            var rows = new[]
+            {
+                Trial("integer-large", "9223372036854775808", false),
+                Trial("integer-whitespace-and-sign", "  +42  ", false),
+                Trial("integer-fraction", "42.0", false),
+                Trial("integer-capacity", "1234", false, 3),
+                Trial("double-overflow", "1e999", true),
+                Trial("double-special", "+INF", true),
+                Trial("double-lowercase-invalid", "nan", true),
+                Trial("double-empty", "", true),
+                Trial("double-capacity", "1e999", true, 3)
+            };
+            File.WriteAllText(args[0], JsonSerializer.Serialize(rows,new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+    }
+}
