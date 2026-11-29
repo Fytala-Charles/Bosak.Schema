@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 29-11-2026     | Support equivalent fixed-one local type tables.                                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -20,10 +21,31 @@ using System.Xml.Linq;
 
 namespace Bosak.Schema;
 
-internal sealed record NativeLocalTypeAlternative(XName Attribute, string Literal, NativeDecimalSchema Plan);
+internal sealed record NativeLocalTypeAlternative(XName Attribute, string Literal, NativeDecimalSchema Plan, string Test, XElement Source);
 
 internal sealed class NativeLocalTypeTable(ImmutableArray<NativeLocalTypeAlternative> alternatives)
 {
+    internal bool IsEquivalentTo(NativeLocalTypeTable other) =>
+        alternatives.Length == other.Entries.Length && alternatives.Zip(other.Entries).All(pair =>
+            ReferenceEquals(pair.First.Plan, pair.Second.Plan) && pair.First.Test == pair.Second.Test &&
+            SameExpressionContext(pair.First.Source, pair.Second.Source));
+
+    private ImmutableArray<NativeLocalTypeAlternative> Entries => alternatives;
+
+    private static bool SameExpressionContext(XElement left, XElement right)
+    {
+        static IEnumerable<(XName Name, string Value)> NamespaceBindings(XElement element) =>
+            element.AncestorsAndSelf().SelectMany(owner => owner.Attributes().Where(attribute => attribute.IsNamespaceDeclaration))
+                .DistinctBy(attribute => attribute.Name).OrderBy(attribute => attribute.Name.ToString(), StringComparer.Ordinal)
+                .Select(attribute => (attribute.Name, attribute.Value));
+
+        static IEnumerable<string> BaseDeclarations(XElement element) => element.AncestorsAndSelf()
+            .Select(owner => (string?)owner.Attribute(XNamespace.Xml + "base")).OfType<string>();
+
+        return left.BaseUri == right.BaseUri && BaseDeclarations(left).SequenceEqual(BaseDeclarations(right)) &&
+            NamespaceBindings(left).SequenceEqual(NamespaceBindings(right));
+    }
+
     internal NativeDecimalSchema? Select(XElement element)
     {
         foreach (var alternative in alternatives)
@@ -77,7 +99,7 @@ internal sealed partial class NativeDecimalSchema
             Require(target.Root.Type.ContentType is { IsString: true, TextKind: NativeTextKind.String } &&
                 target.AttributeWildcard is null && target.AttributeUses.SequenceEqual(declared.AttributeUses),
                 "Alternative changes the bounded content or original attribute model.", NativeDecimalUnsupportedReason.ValueType);
-            alternatives.Add(new(attribute, value, target));
+            alternatives.Add(new(attribute, value, target, test, item));
         }
         return new(alternatives.MoveToImmutable());
     }

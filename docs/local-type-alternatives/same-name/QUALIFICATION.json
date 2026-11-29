@@ -1,0 +1,24 @@
+﻿{
+  "base": "fa68ad54169cdcc90153a8cffd84c8f37cec4609",
+  "sourcePassed": 31582,
+  "internalPassed": 2283,
+  "publicPassed": 29299,
+  "schemaDllSha256": "812f3d48f6351cb857c762ab09dbca2518f2ae57548a65c49ee8a2f2cb1f6e0c",
+  "structuralTrials": 258,
+  "unchangedStructuralTrials": 256,
+  "perFacade": {
+    "match": 82,
+    "unsupported": 47,
+    "mismatch": 0,
+    "harnessError": 0
+  },
+  "originalAdmission": {
+    "id": "CTA/cta0042/cta0042.v01",
+    "singleTextFacades": 2,
+    "previous": "Unsupported",
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true
+  },
+  "originalFixtureChanges": 0
+}

@@ -1680,3 +1680,7 @@ The named string restriction inherits canonical base attribute uses and applies 
 ## Isolated ordered local type alternatives
 
 The bounded prototype selects a named string plan from original attribute texts and retains the local declaration identity. The original CTA case now reaches the same-name particle boundary. [Scope and evidence](local-type-alternatives/README.md).
+
+## Fixed-one same-name conditional positions
+
+The local fixed-one same-name candidate builds on pushed commit `fa68ad5`. Original `cta0042` passes both single-text facades. The remaining 256 frozen structural trials reproduce the prior candidate. See [qualification and scope](local-type-alternatives/same-name/README.md).

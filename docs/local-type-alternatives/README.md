@@ -11,6 +11,6 @@ In 32 CTA diagnostic trials, the new authored controls validate both named branc
 - [Structural comparison](STRUCTURAL-COMPARISON.json) and [qualification](QUALIFICATION.json)
 - [CTA staged contract](../cta-preflight/NEXT-CONTRACT.md)
 
-The remaining cta0042 stage is deterministic fixed-one same-name positions with equivalent type tables.
+The follow-up experiment covers [fixed-one same-name positions](same-name/README.md) with equivalent type tables.
 
 All 31,580 Release source tests passed. This adds five native checks and preserves all 31,575 prior test names. No original fixture changed.

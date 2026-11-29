@@ -1516,3 +1516,7 @@ The named string restriction inherits canonical base attribute uses and applies 
 ## Isolated ordered local type alternatives
 
 The bounded prototype selects a named string plan from original attribute texts and retains the local declaration identity. The original CTA case now reaches the same-name particle boundary. [Scope and evidence](local-type-alternatives/README.md).
+
+## Fixed-one same-name conditional positions
+
+The native nested sequence compiler admits same-name fixed-one positions with equivalent ordered conditional tables. The assessor consumes one node per position and keeps distinct local declaration identities. See [scope](local-type-alternatives/same-name/README.md).

@@ -1,4 +1,4 @@
-﻿// ===========================================================================================================================================================
+// ===========================================================================================================================================================
 // AUTHOR               : Charles Korthout
 // CREATE DATE          : 29 November 2026
 // PURPOSE              : Verifies ordered local alternatives and retained declaration authority.
@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 29-11-2026     | Support equivalent fixed-one local type tables.                                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -165,4 +166,61 @@ public sealed class NativeLocalTypeAlternativeTests
         cancellation.Cancel();
         Assert.ThrowsAny<OperationCanceledException>(() => owner.Assess("<root><item kind='1'>42</item></root>", Context, cancellation.Token));
     }
+
+    /// <summary>Each same-name position selects independently and retains its own declaration.</summary>
+    [Fact]
+    public void SameNamePositionsKeepDistinctDeclarations()
+    {
+        var source = Pair(First + Second, First + Second);
+        using var owner = NativeNodeDataCore.Create(source, Options).Value!;
+        const string xml = "<root><item kind='1'>42</item><item kind='2'>93.7</item></root>";
+        var assessed = owner.Assess(xml, DateTimeOffset.UnixEpoch, 0);
+        Assert.Equal(NativeOutcome.Valid, assessed.Outcome);
+        using var document = assessed.Value!;
+        var positions = document.Assessment.ElementFacts;
+        Assert.NotSame(positions[1].Declaration, positions[2].Declaration);
+        Assert.Same(positions[1].NativeDeclaration!.Type, positions[2].NativeDeclaration!.Type);
+        Assert.Equal("IntegerText", positions[1].NativeType.Name);
+        Assert.Equal("DoubleText", positions[2].NativeType.Name);
+
+        using var publicOwner = NativeSchemaSession.Create(source, Options).Value!;
+        var valid = publicOwner.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, valid.Outcome);
+        using var validated = valid.Value!;
+        Assert.Equal("42", validated.ReadScalar(0).StringValue);
+        Assert.Equal("93.7", validated.ReadScalar(1).StringValue);
+        foreach (var invalid in new[]
+        {
+            "<root><item>one</item></root>",
+            "<root><item>one</item><item>two</item><item>three</item></root>",
+            "<root><item>one</item><item kind='1'>93.7</item></root>"
+        })
+        {
+            var result = publicOwner.Assess(invalid, Context);
+            Assert.Equal(NativeSchemaOutcome.Invalid, result.Outcome);
+            Assert.Null(result.Value);
+        }
+    }
+
+    /// <summary>Same-name positions require the same ordered table and static context.</summary>
+    [Fact]
+    public void DifferentSameNameTablesRefuse()
+    {
+        foreach (var source in new[]
+        {
+            Pair(First + Second, Second + First),
+            Pair(First, Second),
+            Pair(First, First.Replace("IntegerText", "DoubleText", StringComparison.Ordinal)),
+            Pair(First, First.Replace("test=", "xmlns:p='urn:different' test=", StringComparison.Ordinal)),
+            Pair(First, First, "minOccurs='0'"),
+            Pair(First, "")
+        })
+            Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(source, Options).Outcome);
+    }
+
+    private static string Pair(string first, string second, string attributes = "") =>
+        Schema(first).Replace("</xs:sequence>",
+            $"<xs:element name='item' type='Base' {attributes}>{second}</xs:element></xs:sequence>",
+            StringComparison.Ordinal);
+
 }

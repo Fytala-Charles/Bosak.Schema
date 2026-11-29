@@ -1,0 +1,15 @@
+﻿{
+  "base": "fa68ad54169cdcc90153a8cffd84c8f37cec4609",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.3.4.1", "3.8.4", "3.8.6.3", "3.12.6"]
+  },
+  "profile": "Distinct fixed-one same-name declarations in a direct single-text sequence with identical declared named types and equivalent ordered conditional type tables.",
+  "intentionalDeviations": [
+    "Compare exact test expressions, in-scope namespace bindings and base context, in order, with canonical resolved types and the same implicit declared fallback.",
+    "Continue to exclude duplicate positions without conditional tables, non-fixed occurrences, expanded model-group positions and catalog composition."
+  ]
+}

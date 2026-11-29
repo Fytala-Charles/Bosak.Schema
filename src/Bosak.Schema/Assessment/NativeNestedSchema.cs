@@ -61,6 +61,7 @@
 //                      | Charles Korthout | 0.39  | 27-11-2026     | Project partial empty roots without changing declared schema components.                  |
 //                      | Charles Korthout | 0.40  | 27-11-2026     | Project empty roots containing skipped extras while preserving declared components.       |
 //                      | Charles Korthout | 0.41  | 27-11-2026     | Preserve abstract global declaration enforcement through container references.             |
+//                      | Charles Korthout | 0.42  | 29-11-2026     | Support equivalent fixed-one local type tables.                                          |
 using System.Collections.Immutable;
 using System.Xml.Linq;
 
@@ -182,7 +183,7 @@ internal sealed partial class NativeDecimalSchema
                 "Expected an element-only sequence and root attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
             var sequence = members[0];
             var locals = modelGroups.Expand(sequence).ToArray();
-            var children = CompileParticles(locals);
+            var children = CompileParticles(locals, sequence);
             Require(!members.Any(a => a.Name == Xs + "assert") || !members.Any(IsAttributeUseMember), "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
                 decimalType, stringType, booleanType, integerType, simple, cancellationToken);
@@ -191,11 +192,12 @@ internal sealed partial class NativeDecimalSchema
             return plan;
         }
 
-        ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals)
+        ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? sequence = null)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
             var names = new HashSet<XName>();
+            var conditionalPositions = new Dictionary<XName, NativeDeclaration>();
             foreach (var local in locals)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -214,7 +216,12 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed");
                 var name = Name(local);
                 var ns = Form(local, "form", defaultForm) == "qualified" ? targetNamespace : "";
-                Require(names.Add(XName.Get(name, ns)), "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var expandedName = XName.Get(name, ns);
+                var uniqueName = names.Add(expandedName);
+                var directPosition = allowLocalAlternatives && sequence?.Name == Xs + "sequence" && local.Parent == sequence;
+                conditionalPositions.TryGetValue(expandedName, out var firstPosition);
+                Require(uniqueName || directPosition && firstPosition is not null && local.Elements(Xs + "alternative").Any(),
+                    "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var min = Occurs(local, "minOccurs", 1);
                 var max = Occurs(local, "maxOccurs", 1);
                 Require(min is 0 or 1 && max is >= 1 and <= 16 && min <= max, "Occurrence outside the finite profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -254,6 +261,12 @@ internal sealed partial class NativeDecimalSchema
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var particle = ElementDeclaration(local, name, type, min, max, ns, container, localTypeTable);
+                if (!uniqueName)
+                    Require(localTypeTable is not null && ReferenceEquals(type, firstPosition!.Type) &&
+                        localTypeTable.IsEquivalentTo(firstPosition.LocalTypeTable!),
+                        "Same-name local positions require equivalent ordered type tables.", NativeDecimalUnsupportedReason.DeclarationShape);
+                else if (directPosition && localTypeTable is not null)
+                    conditionalPositions.Add(expandedName, particle);
                 compilingParticles.Remove(local); particles.Add(local, particle); children.Add(particle);
             }
             return children.ToImmutable();
@@ -380,7 +393,8 @@ internal sealed partial class NativeDecimalSchema
         foreach (var child in plan.Children)
         {
             var count = 0;
-            while (index < nodes.Length && nodes[index].Name == child.ExpandedName)
+            while (index < nodes.Length && nodes[index].Name == child.ExpandedName &&
+                (child.LocalTypeTable is null || count < child.MaxOccurs))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var childPath = ownerPath.Add(index);
