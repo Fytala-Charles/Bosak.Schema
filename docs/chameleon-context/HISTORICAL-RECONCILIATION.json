@@ -1,0 +1,30 @@
+[
+  {
+    "owner": "NativeClosedIncludesConsumerTests",
+    "id": "chameleon-refused",
+    "original": {
+      "id": "chameleon-refused",
+      "rootUri": "https://catalog.test/s/root.xsd",
+      "documents": {
+        "https://catalog.test/s/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:t' xmlns:d='urn:t'><xs:include schemaLocation='types.xsd'/><xs:element name='r' type='d:D'/></xs:schema>",
+        "https://catalog.test/s/types.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='D'><xs:restriction base='xs:decimal'><xs:enumeration value='1.23'/></xs:restriction></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>1.2300</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [
+        {
+          "kind": "Decimal",
+          "value": "1.23",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    "changes": {
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Invalid"
+    },
+    "reason": "Isolated candidate compiles a projected named decimal restriction. The original instance has no namespace."
+  }
+]

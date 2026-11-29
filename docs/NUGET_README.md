@@ -2,7 +2,7 @@
 
 # Bosak.Schema
 
-The 0.55 development candidate requires Bosak Core 1.86.0 or later.
+The 0.56 development candidate requires Bosak Core 1.86.0 or later.
 
 ## IDs and references (0.16 source)
 
@@ -1927,3 +1927,7 @@ Both owned native facades admit explicit strict suffix open content on inline ro
 Suffix children carrying `xsi:type` remain Unsupported whether or not an original global declaration exists, after wildcard namespace validity is checked. Missing declarations without `xsi:type` remain Invalid.
 
 The native scalar and explicit closed-catalog routes preprocess `vc:minVersion` (inclusive) and `vc:maxVersion` (exclusive) at XSD version 1.1 using exact bounded decimal comparison before component checks. Source byte/node limits still apply before filtering. Version controls are limited to 256 characters after XML whitespace collapse. Retained type/facet availability predicates remain Unsupported, including in annotation payloads. Legacy decimal-only/descriptor routes, chameleon conversion and broader schema assembly are separate.
+
+## Bounded chameleon includes (0.56 source)
+
+Closed native catalogs can adopt a no-namespace named scalar restriction library into an effective target namespace. Version controls run first, repeated includes reuse a source context, and QName literals preserve their original scope. Projected scalar types retain private original-source coordinates. See the bounded contract for supported bases and refusal boundaries.
