@@ -1,0 +1,15 @@
+{
+  "base": "976410375968245f5fc4e441bbb9416dafd6182e",
+  "candidateDllSha256": "3f8c900c6507b0be0f614d67560c27c27d0e8255deda574a61b3befa067b71a8",
+  "releaseTestsPassed": 31585,
+  "internalTestsPassed": 2286,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredQualifiedQNameTrials": {
+    "baselineUnsupported": 2,
+    "candidateValid": 2,
+    "xmlEqual": 2
+  },
+  "fixtureChanges": 0
+}

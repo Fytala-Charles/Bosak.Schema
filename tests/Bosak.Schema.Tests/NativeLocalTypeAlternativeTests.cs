@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Support equivalent fixed-one local type tables.                                          |
 //                      | Charles Korthout | 0.3   | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 //                      | Charles Korthout | 0.4   | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
+//                      | Charles Korthout | 0.5   | 29-11-2026     | Preserve include-local namespace prefixes in conditional tables.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -294,8 +295,22 @@ public sealed class NativeLocalTypeAlternativeTests
 
         librarySchema.SetAttributeValue(XNamespace.Xmlns + "extra", "urn:different");
         catalog[library] = librarySchema.ToString();
+        using (var withLibraryPrefix = NativeSchemaSession.Create(root, catalog, Options).Value!)
+        {
+            var assessment = withLibraryPrefix.Assess(xml, Context);
+            Assert.Equal(NativeSchemaOutcome.Valid, assessment.Outcome);
+            assessment.Value!.Dispose();
+        }
+
+        rootSchema.SetAttributeValue(XNamespace.Xmlns + "extra", "urn:conflict");
+        catalog[root] = rootSchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+
         librarySchema.Attribute(XNamespace.Xmlns + "extra")!.Remove();
+        catalog[library] = librarySchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+        rootSchema.Attribute(XNamespace.Xmlns + "extra")!.Remove();
+        catalog[root] = rootSchema.ToString();
         librarySchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "../root.xsd")));
         catalog[library] = librarySchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);

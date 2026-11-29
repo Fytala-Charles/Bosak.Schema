@@ -1580,3 +1580,7 @@ The experimental catalog overloads support ordered local alternatives for a cata
 ## Local type alternatives across a single include
 
 The experimental catalog overloads accept bounded local type alternatives across one direct same-namespace include. Both roots must declare the same namespace bindings. [Scope](local-type-alternatives/single-include/README.md)
+
+## Namespace prefixes on the included schema
+
+The experimental single-include overloads allow extra prefixed bindings on the included schema root. Catalog-root bindings and default namespace declarations must agree. [Scope](local-type-alternatives/include-namespaces/README.md)

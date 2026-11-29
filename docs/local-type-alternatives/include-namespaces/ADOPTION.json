@@ -1,0 +1,15 @@
+﻿{
+  "base": "976410375968245f5fc4e441bbb9416dafd6182e",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Permit included-root-only prefixed namespace declarations in the existing single same-namespace include model.",
+  "intentionalDeviations": [
+    "Every namespace binding on the catalog root must already be present with the same value on the included root. Included-only default declarations remain outside the profile.",
+    "Keep the existing composition, declaration, table and selector limits."
+  ]
+}

@@ -1526,3 +1526,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Local type alternatives across a single include
 
 29 November 2026. The isolated conditional type-assignment experiment covers a single same-namespace include with matching root namespace bindings. [Scope](local-type-alternatives/single-include/README.md)
+
+## Namespace prefixes on the included schema
+
+29 November 2026. The isolated single-include experiment accepts additional prefixes on the included root. [Scope](local-type-alternatives/include-namespaces/README.md)

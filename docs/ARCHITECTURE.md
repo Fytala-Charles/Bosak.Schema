@@ -1528,3 +1528,7 @@ Closed catalog assembly supplies an internal eligibility flag for bounded local 
 ## Local type alternatives across a single include
 
 Catalog assembly qualifies a single include when the two original roots have matching target namespaces and namespace bindings, and there are no other edges or default-group contexts. [Scope](local-type-alternatives/single-include/README.md)
+
+## Namespace prefixes on the included schema
+
+Single-include catalog assembly copies the original schema-root bindings to each component. The compiler admits included-only prefixes when the catalog-root bindings are already present at the source and the default namespace declarations match. [Scope](local-type-alternatives/include-namespaces/README.md)

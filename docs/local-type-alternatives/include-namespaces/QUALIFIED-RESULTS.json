@@ -1,0 +1,22 @@
+[
+  {
+    "id": "include-qualified-type-context",
+    "stage": "authored",
+    "caseId": "include-qualified-type-context",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "include-qualified-type-context",
+    "stage": "authored",
+    "caseId": "include-qualified-type-context",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

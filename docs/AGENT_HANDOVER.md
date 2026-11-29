@@ -1692,3 +1692,7 @@ The local closed-root catalog experiment builds on pushed commit `61e680a`. Both
 ## Local type alternatives across a single include
 
 The local single-include experiment builds on pushed commit `f51b3de`. Authored catalogs assess ordered alternatives with the sequence in either document. [Scope](local-type-alternatives/single-include/README.md)
+
+## Namespace prefixes on the included schema
+
+The local namespace-context experiment builds on pushed commit `9764103`. It admits prefixes declared only by the included root. [Scope](local-type-alternatives/include-namespaces/README.md)
