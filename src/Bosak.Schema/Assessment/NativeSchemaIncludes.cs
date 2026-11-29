@@ -16,17 +16,23 @@
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Prepare opaque annotations before closed schema assembly |
 //                      | Charles Korthout | 0.4   | 28-11-2026     | Adopt bounded pre-composition version conditions                                              |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.5   | 29-11-2026     | Prototype bounded chameleon source contexts.                                             |
+//                      | Charles Korthout | 0.6   | 29-11-2026     | Carry experimental chameleon source coordinates.                                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 
-internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,string> SimpleTypeNamespaces);
+internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,string> SimpleTypeNamespaces,
+    ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins);
+internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdinal, string EffectiveNamespace);
 internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
 
 internal sealed partial class NativeDecimalSchema
 {
+ private sealed record OriginalSchemaOrdinal(int Value);
+
  private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? fallback;
  internal static NativeResult<string> AssembleIncludes(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)
  {
@@ -48,35 +54,56 @@ internal sealed partial class NativeDecimalSchema
    {
     token.ThrowIfCancellationRequested();ArgumentNullException.ThrowIfNull(pair.Key);ArgumentNullException.ThrowIfNull(pair.Value);var id=Identifier(pair.Key).AbsoluteUri;Require(pair.Value.Length<=32768,"Schema document character ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var bytes=Utf8.GetByteCount(pair.Value);Require(bytes<=32768,"Schema document byte ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);total+=bytes;Require(total<=65536 && catalog.Count<8,"Closed schema catalog byte/count ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);Require(catalog.TryAdd(id,pair.Value),"Duplicate canonical schema document identifier.",NativeDecimalUnsupportedReason.DeclarationShape);
    }
-   var seen=new HashSet<string>(StringComparer.Ordinal);var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
-   void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference)
+   var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
+   void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
     {
-     Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;if(allowImports)PrepareConditionalInclusion(source,token);PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);Attributes(source,"version","xpathDefaultNamespace","targetNamespace","elementFormDefault","attributeFormDefault");Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
+     Require(catalog.TryGetValue(id,out var text),"Schema document is absent from the closed catalog.",NativeDecimalUnsupportedReason.DeclarationShape);source=Parse(text!,32768,token).Root!;if (allowImports)
+     {
+      var ordinal = 0;
+      foreach (var child in source.Elements())
+       child.AddAnnotation(new OriginalSchemaOrdinal(ordinal++));
+      PrepareConditionalInclusion(source, token);
+     }
+     PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);Attributes(source,"version","xpathDefaultNamespace","targetNamespace","elementFormDefault","attributeFormDefault");Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
     }
-    var ns=TargetNamespace(source,true);var ef=Form(source,"elementFormDefault","unqualified");var af=Form(source,"attributeFormDefault","unqualified");var ax=AssertionNamespace(source,ns,"");
+    var sourceNamespace = TargetNamespace(source, true);
+    var chameleon = allowImports && !importReference && sourceNamespace.Length == 0 && expectedNamespace is { Length: > 0 };
+    var ns = chameleon ? expectedNamespace! : sourceNamespace;
+    var ef=Form(source,"elementFormDefault","unqualified");var af=Form(source,"attributeFormDefault","unqualified");var ax=AssertionNamespace(source,ns,"");
     if(expectedNamespace is not null){if(!importReference)Require(ns.Length!=0 || expectedNamespace.Length==0,"Chameleon include conversion is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);Check(ns==expectedNamespace,"Catalog source targetNamespace differs from its reference.");}
-    if(!seen.Add(id))return;
+    Require(!projectedInclude || chameleon, "Projected libraries can include only no-namespace sources.", NativeDecimalUnsupportedReason.DeclarationShape);
+    // Processing configuration is fixed for the lifetime of this catalog invocation.
+    if(!seen.Add((id, ns)))return;
     if(aggregate is null){aggregate=new XElement(source.Name,source.Attributes());target=ns;elementForm=ef;attributeForm=af;assertionNamespace=ax;}
-    else if(!simpleOnly)Require(ef==elementForm && af==attributeForm && ax==assertionNamespace,"Per-source form/assertion contexts differ.",NativeDecimalUnsupportedReason.DeclarationShape);
-    var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import)>();
+    else if(!simpleOnly && !chameleon)Require(ef==elementForm && af==attributeForm && ax==assertionNamespace,"Per-source form/assertion contexts differ.",NativeDecimalUnsupportedReason.DeclarationShape);
+    var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude)>();
     foreach(var member in members)
     {
      token.ThrowIfCancellationRequested();var include=member.Name==Xs+"include";var import=member.Name==Xs+"import";
      if(include || import && allowImports)
      {
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
-      if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected);Check(expected!=ns,"A schema cannot import its own target namespace.");}
+      if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
       if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
-      Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse((string)member.Attribute("schemaLocation")!);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import));continue;
+      Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse((string)member.Attribute("schemaLocation")!);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import,chameleon));continue;
      }
      Require(!simpleOnly || member.Name==Xs+"simpleType","Foreign libraries admit only named simple-type definitions.",NativeDecimalUnsupportedReason.DeclarationShape);
-     var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));if(simpleOnly && ns!=target)namespaces.Add(aggregate!.Elements().Count(),ns);aggregate!.Add(component);
+     var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
+     if (chameleon)
+         {
+         var name = ProjectChameleonType(member, component, aggregate!, ns, projectedBases);
+         var origin = new NativeChameleonOrigin(id, member.Annotation<OriginalSchemaOrdinal>()!.Value, ns);
+         Require(origins.TryAdd(name, origin), "Duplicate projected type.", NativeDecimalUnsupportedReason.DeclarationShape);
+     }
+     if(simpleOnly && ns!=target)namespaces.Add(aggregate!.Elements().Count(),ns);aggregate!.Add(component);
     }
-    foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import);
+    foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
    }
-   Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable()));
+   Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
+   Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
+   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()));
   }
   catch(NativeProfileException error){return NativeResult<NativeSchemaAssembly>.Failure(error.Outcome,error.Message,error.UnsupportedReason);}
   catch(EncoderFallbackException){return NativeResult<NativeSchemaAssembly>.Failure(NativeOutcome.Invalid,"Invalid Unicode schema catalog text.");}

@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 25-11-2026     | Share captured original-node atomization for mixed scalar empty transport |
 //                      | Charles Korthout | 0.5   | 25-11-2026     | Add gated immutable item reads and refuse implicit list flattening |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.6   | 29-11-2026     | Carry experimental chameleon source coordinates.                                         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -47,9 +48,10 @@ internal sealed class NativeNodeDataCore : IDisposable
     }
 
     internal static NativeResult<NativeNodeDataCore> Create(string schema, NativeSchemaSessionOptions options,
-        CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null)
+        CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
+        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeNodeDataCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

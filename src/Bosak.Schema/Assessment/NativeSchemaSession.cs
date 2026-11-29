@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 25-11-2026     | Add explicit closed-catalog include compilation overload |
 //                      | Charles Korthout | 0.10   | 25-11-2026     | Compile closed foreign named simple-type libraries with actual namespace metadata |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.11  | 29-11-2026     | Carry experimental chameleon source coordinates.                                         |
 // ===========================================================================================================================================================
 
 namespace Bosak.Schema;
@@ -53,7 +54,7 @@ public sealed class NativeSchemaSession : IDisposable
         var assembled = NativeDecimalSchema.AssembleCatalog(rootDocumentUri, schemaDocuments, cancellationToken);
         if (assembled.Outcome != NativeOutcome.Valid)
             return NativeSchemaResult<NativeSchemaSession>.Refused(assembled.Outcome, "SCHEMA", assembled.UnsupportedReason);
-        var result = NativeDecimalSessionCore.CreateMixed(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces);
+        var result = NativeDecimalSessionCore.CreateMixed(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins);
         return result.Outcome == NativeOutcome.Valid
             ? NativeSchemaResult<NativeSchemaSession>.Success(new(result.Value!))
             : NativeSchemaResult<NativeSchemaSession>.Refused(result.Outcome, "SCHEMA", result.UnsupportedReason);

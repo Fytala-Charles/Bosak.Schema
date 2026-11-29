@@ -86,6 +86,7 @@
 //                      | Charles Korthout | 1.65 | 28-11-2026 | Route scoped zero-use opt-outs through closed attribute validation. |
 //                      | Charles Korthout | 1.66 | 28-11-2026 | Adopt original global scalar strict suffix assessment. |
 //                      | Charles Korthout | 1.67  | 28-11-2026     | Adopt bounded version-condition preprocessing                                         |
+//                      | Charles Korthout | 1.68  | 29-11-2026     | Carry experimental chameleon source coordinates.                                         |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -143,7 +144,8 @@ internal sealed partial class NativeDecimalSchema
     internal ImmutableArray<NativeDeclaration> AttributeUses { get; private set; } = [];
     internal ImmutableArray<NativeDeclaration> GlobalAttributeDeclarations { get; private set; } = [];
 
-    internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits, CancellationToken cancellationToken = default, int? maxStringCharacters = null, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null)
+    internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits, CancellationToken cancellationToken = default, int? maxStringCharacters = null, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
+        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));
@@ -235,6 +237,8 @@ internal sealed partial class NativeDecimalSchema
                 foreach (var dependency in CompoundDependencies(type))
                     if (!simple.ContainsKey(dependency) && simpleDefinitions.ContainsKey(dependency)) ResolveSimple(dependency);
                 var restricted = CompileRestriction(type, Name(type), DefinitionNamespace(type, targetNamespace), limits, maxStringCharacters, patternCompilation, simple);
+                if (chameleonOrigins?.TryGetValue(key, out var origin) == true)
+                    restricted.ChameleonOrigin = origin;
                 simple.Add(key, restricted);
                 resolvingSimple.Remove(key);
                 return restricted;
@@ -968,6 +972,7 @@ internal sealed record NativeResult<T>(NativeOutcome Outcome, T? Value, string? 
 // Identity is deliberate: independently compiled equal schemas do not share components.
 internal sealed class NativeType(string? name, bool hasNoTypedValue, string namespaceUri = "", NativeDecimalFacets? facets = null, bool isString = false, bool isBoolean = false, bool isInteger = false, NativeStringFacets? stringFacets = null, NativeType? contentType = null, NativeIntegerFacets? integerFacets = null, XName? baseName = null, NativeType? derivationBase = null, bool isComplexRestriction = false, bool isDate = false, NativeDateFacets? dateFacets = null, NativeBooleanFacets? booleanFacets = null, bool isMixed = false, XdmExactCalendarKind? calendarKind = null, NativeCalendarFacets? calendarFacets = null, NativeInterchangeKind? interchangeKind = null, NativeInterchangeFacets? interchangeFacets = null, NativeType? listItemType = null, ImmutableArray<NativeType> unionMembers = default, NativeCompoundFacets? compoundFacets = null, NativeTextKind textKind = NativeTextKind.String, NativeTextFacets? textFacets = null, bool isUri = false, NativeFloatingKind? floatingKind = null, NativeFloatingFacets? floatingFacets = null, NativeDurationKind? durationKind = null, NativeDurationFacets? durationFacets = null, NativeGregorianKind? gregorianKind = null, NativeGregorianFacets? gregorianFacets = null, NativeNumericPatterns? numericPatterns = null, bool isAnyType = false)
 {
+    internal NativeChameleonOrigin? ChameleonOrigin { get; set; }
     internal bool IsUri { get; } = isUri;
     internal NativeGregorianKind? GregorianKind { get; } = gregorianKind;
     internal NativeGregorianFacets? GregorianFacets { get; } = gregorianFacets;

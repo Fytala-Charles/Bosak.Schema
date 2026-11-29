@@ -1524,3 +1524,11 @@ The isolated minVersion/maxVersion experiment passes 31,533 source tests (2,234 
 ## Bounded schema version filtering (29 November 2026)
 
 Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XSD 1.1 before native schema checks and catalog discovery. The local candidate passes 31,533 source tests and 29,299 overlapping exact-package consumer tests. The original recovered vc004 case passes through both catalog facades. Type and facet availability predicates remain Unsupported on retained nodes. API 55/663 and nine signed Core 1.86.0 payloads match the prior qualified identities. [Scope and qualification](version-filtering/README.md).
+
+## Isolated chameleon source contexts (29 November 2026)
+
+The isolated chameleon prototype uses effective source contexts for named scalar restrictions in closed catalogs. It leaves the production 0.55 delivery at its verified merge and adds no original catalog admission. See the [prototype scope and evidence](chameleon-feasibility/README.md).
+
+## Private chameleon source coordinates (29 November 2026)
+
+The isolated follow-up retains the original closed-catalog URI and pre-filter element ordinal on canonical projected scalar types. The coordinate is scoped to one compilation. Public APIs and production delivery are unchanged. [Provenance contract](chameleon-feasibility/PROVENANCE-CONTRACT.md).
