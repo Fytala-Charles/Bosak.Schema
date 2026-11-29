@@ -1,0 +1,22 @@
+[
+  {
+    "id": "include-qualified-type-context",
+    "stage": "authored",
+    "caseId": "include-qualified-type-context",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "include-qualified-type-context",
+    "stage": "authored",
+    "caseId": "include-qualified-type-context",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

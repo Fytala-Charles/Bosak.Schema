@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 //                      | Charles Korthout | 0.4   | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
 //                      | Charles Korthout | 0.5   | 29-11-2026     | Preserve include-local namespace prefixes in conditional tables.                         |
+//                      | Charles Korthout | 0.6   | 29-11-2026     | Preserve shared prefix shadowing across one include.                                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -304,7 +305,15 @@ public sealed class NativeLocalTypeAlternativeTests
 
         rootSchema.SetAttributeValue(XNamespace.Xmlns + "extra", "urn:conflict");
         catalog[root] = rootSchema.ToString();
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        var shadowed = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, shadowed.Outcome);
+        using (var session = shadowed.Value!)
+        {
+            var assessment = session.Assess(xml, Context);
+            Assert.Equal(NativeSchemaOutcome.Valid, assessment.Outcome);
+            using var document = assessment.Value!;
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+        }
 
         librarySchema.Attribute(XNamespace.Xmlns + "extra")!.Remove();
         catalog[library] = librarySchema.ToString();

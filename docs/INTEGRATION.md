@@ -1584,3 +1584,7 @@ The experimental catalog overloads accept bounded local type alternatives across
 ## Namespace prefixes on the included schema
 
 The experimental single-include overloads allow extra prefixed bindings on the included schema root. Catalog-root bindings and default namespace declarations must agree. [Scope](local-type-alternatives/include-namespaces/README.md)
+
+## Shared prefixes across a single include
+
+The experimental single-include overloads use the original included schema’s binding for a shared prefix. Default namespace declarations must match, and the included root must declare each catalog-root prefix. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)

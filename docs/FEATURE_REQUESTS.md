@@ -1530,3 +1530,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Namespace prefixes on the included schema
 
 29 November 2026. The isolated single-include experiment accepts additional prefixes on the included root. [Scope](local-type-alternatives/include-namespaces/README.md)
+
+## Shared prefixes across a single include
+
+29 November 2026. The isolated single-include experiment admits distinct URI bindings for a shared prefix. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)

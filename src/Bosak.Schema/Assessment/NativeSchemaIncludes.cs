@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.12  | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 //                      | Charles Korthout | 0.13  | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
 //                      | Charles Korthout | 0.14  | 29-11-2026     | Preserve include-local namespace prefixes in conditional tables.                         |
+//                      | Charles Korthout | 0.15  | 29-11-2026     | Preserve shared prefix shadowing across one include.                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -194,11 +195,12 @@ internal sealed partial class NativeDecimalSchema
    Require(foreignGroupNames.IsSubsetOf(requestedForeignGroups), "Unrequested foreign groups are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var catalogRoot = parsed[rootId];
-   // The aggregate inherits catalog-root bindings. They must already exist on each source.
+   // Copied source bindings shadow aggregate bindings on each component.
+   // A missing declaration would inherit a binding absent from the original source.
    bool PreservesNamespaceContext(XElement source) =>
        (string?)source.Attribute("xmlns") == (string?)catalogRoot.Attribute("xmlns") &&
-       catalogRoot.Attributes().Where(attribute => attribute.IsNamespaceDeclaration)
-           .All(attribute => (string?)source.Attribute(attribute.Name) == attribute.Value);
+       catalogRoot.Attributes().Where(attribute => attribute.Name.Namespace == XNamespace.Xmlns)
+           .All(attribute => source.Attribute(attribute.Name) is not null);
 
    var supportsLocalAlternatives = defaultContexts.Count == 0 &&
        ((catalog.Count == 1 && compositionEdges == 0) ||

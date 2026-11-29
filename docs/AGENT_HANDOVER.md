@@ -1696,3 +1696,7 @@ The local single-include experiment builds on pushed commit `f51b3de`. Authored 
 ## Namespace prefixes on the included schema
 
 The local namespace-context experiment builds on pushed commit `9764103`. It admits prefixes declared only by the included root. [Scope](local-type-alternatives/include-namespaces/README.md)
+
+## Shared prefixes across a single include
+
+The local prefix-shadowing experiment builds on pushed commit `a634883`. The included schema can shadow an already-declared catalog-root prefix for conditional type alternatives. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)

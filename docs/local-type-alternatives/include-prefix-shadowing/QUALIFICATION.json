@@ -1,0 +1,14 @@
+{
+  "base": "a634883829060d5a84203f5c5b34638124a55693",
+  "candidateDllSha256": "3b5af56006f064904b3e6422744e8116823fec8226a2254f837f56e2ef8fdcaa",
+  "releaseTestsPassed": 31585,
+  "internalTestsPassed": 2286,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredShadowingTrials": {
+    "baselineUnsupported": 2,
+    "candidateValid": 2,
+    "xmlEqual": 2
+  }
+}

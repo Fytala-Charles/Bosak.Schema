@@ -1,0 +1,15 @@
+﻿{
+  "base": "a634883829060d5a84203f5c5b34638124a55693",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Allow the original included schema to shadow a shared prefix in the bounded single-include catalog.",
+  "intentionalDeviations": [
+    "The included schema must declare all catalog-root prefixes so assembly cannot introduce an originally absent binding.",
+    "Default namespace declarations must still match. Other catalog, placement and selector limits continue to apply."
+  ]
+}

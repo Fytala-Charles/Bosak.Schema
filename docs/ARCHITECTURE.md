@@ -1532,3 +1532,7 @@ Catalog assembly qualifies a single include when the two original roots have mat
 ## Namespace prefixes on the included schema
 
 Single-include catalog assembly copies the original schema-root bindings to each component. The compiler admits included-only prefixes when the catalog-root bindings are already present at the source and the default namespace declarations match. [Scope](local-type-alternatives/include-namespaces/README.md)
+
+## Shared prefixes across a single include
+
+Copied namespace declarations on an included component shadow the aggregate root’s bindings. The single-include gate requires each catalog-root prefix to be declared by the included schema and checks equality of default declarations. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)
