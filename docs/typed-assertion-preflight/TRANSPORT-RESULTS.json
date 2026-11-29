@@ -1,0 +1,72 @@
+[
+  {
+    "id": "integer-100",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "integer-even",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "int64-upper-edge",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "int64-first-overflow",
+    "outcome": null,
+    "error": "InvalidOperationException",
+    "message": "FOAR0002: Value was either too large or too small for an Int64."
+  },
+  {
+    "id": "integer-exact",
+    "outcome": null,
+    "error": "InvalidOperationException",
+    "message": "FOAR0002: Value was either too large or too small for an Int64."
+  },
+  {
+    "id": "integer-odd",
+    "outcome": null,
+    "error": "InvalidOperationException",
+    "message": "FOAR0002: Value was either too large or too small for an Int64."
+  },
+  {
+    "id": "string-preserved",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "string-comparison",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "string-normalized-by-expression",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "string-suffix",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "absent-focus",
+    "outcome": null,
+    "error": "InvalidOperationException",
+    "message": "XPDY0002: The context item is absent."
+  },
+  {
+    "id": "explicit-focus-control",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "dynamic-error",
+    "outcome": null,
+    "error": "InvalidOperationException",
+    "message": "FOAR0001: Division by zero."
+  }
+]

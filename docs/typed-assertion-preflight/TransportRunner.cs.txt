@@ -1,0 +1,64 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 28 November 2026
+// PURPOSE              : Measures caught assembly, compilation and assessment for original catalog closures.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Globalization;
+using System.Numerics;
+using System.Text.Json;
+using Bosak.XPath.Api;
+using Bosak.XPath.Core.Xdm;
+using Bosak.XPath.Runtime.Vm;
+internal static class Program
+{
+    private static object Trial(string id, string expression, XdmValue value, bool focus)
+    {
+        try
+        {
+            var context = new EvaluationContext().WithVariable("value", value);
+            if (focus) context = context.WithFocus(value, 1, 1);
+            bool outcome = XPath31Expression.Compile(expression, new CompileOptions { Compatibility = XPathCompatibility.XPath20 })
+                .Evaluate(context).GetEffectiveBooleanValue();
+            return new { id, outcome, error = (string?)null };
+        }
+        catch (Exception error) { return new { id, outcome = (bool?)null, error = error.GetType().Name, message = error.Message }; }
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            var integer = XdmValue.FromInteger(BigInteger.Parse("100000000000000000000000000000000000001", CultureInfo.InvariantCulture));
+            var rows = new[]
+            {
+                Trial("integer-100", "$value eq 100", XdmValue.FromInteger(100), false),
+                Trial("integer-even", "$value mod 2 = 0", XdmValue.FromInteger(100), false),
+                Trial("int64-upper-edge", "$value eq 9223372036854775807", XdmValue.FromInteger(long.MaxValue), false),
+                Trial("int64-first-overflow", "$value mod 2 = 0", XdmValue.FromInteger(BigInteger.Parse("9223372036854775808", CultureInfo.InvariantCulture)), false),
+                Trial("integer-exact", "$value eq 100000000000000000000000000000000000001", integer, false),
+                Trial("integer-odd", "$value mod 2 = 0", integer, false),
+                Trial("string-preserved", "$value eq '100'", XdmValue.FromString(" 100 "), false),
+                Trial("string-comparison", "$value = '100'", XdmValue.FromString(" 100 "), false),
+                Trial("string-normalized-by-expression", "normalize-space($value) = '100'", XdmValue.FromString(" 100 "), false),
+                Trial("string-suffix", "ends-with($value, 'xyz')", XdmValue.FromString("abc"), false),
+                Trial("absent-focus", ". eq 100", XdmValue.FromInteger(100), false),
+                Trial("explicit-focus-control", ". eq 100", XdmValue.FromInteger(100), true),
+                Trial("dynamic-error", "$value idiv 0 = 1", XdmValue.FromInteger(100), false)
+            };
+            File.WriteAllText(args[0], JsonSerializer.Serialize(rows,new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+    }
+}
