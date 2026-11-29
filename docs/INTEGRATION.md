@@ -1540,3 +1540,7 @@ The bounded prototype preserves original foreign attribute form and canonical gr
 ## Isolated imported empty complex types (29 November 2026)
 
 The local follow-up preserves foreign governing type identity and treats imported empty attribute models as closed. Both original recovered open205 instances match their expected verdicts in the experiment. [Scope and evidence](foreign-empty-type/README.md).
+
+## Isolated relative import namespace preflight (29 November 2026)
+
+Relative namespace identity stays literal and distinct from document resolution. Both original catalog refusals remain. [Diagnostic scope and evidence](relative-namespace-preflight/README.md).

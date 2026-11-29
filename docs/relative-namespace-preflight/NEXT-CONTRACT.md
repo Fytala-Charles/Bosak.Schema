@@ -1,0 +1,7 @@
+﻿# Proposed bounded import namespace policy
+
+Admit a nonempty lexical namespace reference on a closed native import under the same relative-or-absolute rule used for targetNamespace. Compare normalized XML attribute values ordinally. Preserve case, escapes, path segments and Unicode spelling in expanded names. A namespace name never selects a catalog key.
+
+Keep schemaLocation and the authoritative closed catalog as the resolution mechanism. A supplied location resolves against the original source document URI under existing absolute, fragment-free catalog rules. No basename guessing or network acquisition. Compare the resolved source's original target namespace against the import namespace. An exact self-import or a loaded namespace mismatch is Invalid. A missing closed document or omitted location remains Unsupported.
+
+Before production adoption, qualify both facades, private component identity, invalid input without facts, closed source ownership, cancellation, and unchanged single-text or legacy routes. Keep codepoint and percent-escape distinctions under negative controls. Preserve the original schE4 and anyURI_a002 inputs and their Unsupported results. A separate decision is needed for namespace-indexed locationless imports and incomplete schema documents. Relative names are deprecated under the dated namespace specifications. This proposal is scoped to Bosak's closed native catalog and gives no new claim about other XPath or XML consumers.
