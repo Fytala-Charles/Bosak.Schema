@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.18   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      | Charles Korthout | 0.19 | 26-11-2026     | Preserve numeric complex-pattern refusal including inherited lexical constraints |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.20  | 29-11-2026     | Prototype attributed string restrictions and typed assertions.                           |
 // ===========================================================================================================================================================
 
 
@@ -49,8 +50,9 @@ internal sealed partial class NativeDecimalSchema
         Attributes(restriction, "base");
         var children = Elements(restriction);
         var localAssertions = children.Where(e => e.Name == Xs + "assert").ToArray();
+        var hasTypedAssertions = children.Any(e => e.Name == Xs + "assertion");
         Require(!children.SkipWhile(e => e.Name != Xs + "assert").Any(e => e.Name != Xs + "assert"), "Facets must precede assertions.", NativeDecimalUnsupportedReason.DeclarationShape);
-        foreach (var child in children.Where(e => e.Name != Xs + "assert"))
+        foreach (var child in children.Where(e => e.Name != Xs + "assert" && e.Name != Xs + "assertion"))
         {
             token.ThrowIfCancellationRequested();
             Require(child.Name != Xs + "attribute" && child.Name != Xs + "attributeGroup" && child.Name != Xs + "anyAttribute",
@@ -81,9 +83,21 @@ internal sealed partial class NativeDecimalSchema
         Check(basePlan is not null, "Complex base is absent from closed schema.");
         var baseType = basePlan!.Root.Type;
         Require(!baseType.IsComplexRestriction, "Complex restriction chains are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-        Require(basePlan.AttributeUses.IsEmpty, "Base attribute uses are outside the restriction profile.", NativeDecimalUnsupportedReason.Attributes);
-        Require(basePlan.assertions.IsEmpty, "Base assertions are outside the restriction profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
         var content = baseType.ContentType;
+        var boundedText = maxStringCharacters is not null && root.Type.Name is not null && baseType.Name is not null &&
+            content is { IsString: true, TextKind: NativeTextKind.String };
+        Require(basePlan.AttributeUses.IsEmpty || boundedText,
+            "Base attribute uses are outside the restriction profile.", NativeDecimalUnsupportedReason.Attributes);
+        Require(!hasTypedAssertions || boundedText,
+            "Typed assertions require a named bounded string restriction.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        if (boundedText && (hasTypedAssertions || !basePlan.AttributeUses.IsEmpty))
+        {
+            Require(basePlan.AttributeWildcard is null && basePlan.AttributeUses.All(use => EffectiveAttributeConstraint(use) is null),
+                "Base wildcard or constrained attribute uses are outside the text restriction profile.", NativeDecimalUnsupportedReason.Attributes);
+            Require(basePlan.StructuralAssertions.IsEmpty,
+                "Base structural assertions are outside the text restriction profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        }
+        Require(basePlan.assertions.IsEmpty, "Base assertions are outside the restriction profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
         Require(content is not null && !content.IsComplex && !content.IsBoolean,
             "Complex base content is outside the decimal profile.", NativeDecimalUnsupportedReason.ValueType);
         if (content!.GregorianKind is { } gregorianKind)
@@ -122,10 +136,13 @@ internal sealed partial class NativeDecimalSchema
             Require(localAssertions.Length == 0 && basePlan.integerAssertions.IsEmpty, "Text assertions outside profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
             var characters = maxStringCharacters ?? throw new NativeProfileException(NativeOutcome.Unsupported, "Text context required.", NativeDecimalUnsupportedReason.ValueType);
             var compilation = patternCompilation ?? throw new NativeProfileException(NativeOutcome.Unsupported, "Pattern context required.", NativeDecimalUnsupportedReason.ValueType);
+            var atomicAssertions = PrepareAtomicAssertions(restriction, content, limits, characters, compilation);
             var textAtomic = new NativeType(null, false, targetNamespace, isString: true, textKind: content.TextKind,
-                textFacets: NativeTextFacets.Compile(restriction, content, characters, compilation), derivationBase: content);
+                textFacets: NativeTextFacets.Compile(restriction, content, characters, compilation), derivationBase: content)
+                { AtomicAssertions = atomicAssertions };
             var textGoverning = new NativeType(root.Type.Name, false, targetNamespace, contentType: textAtomic, derivationBase: baseType, isComplexRestriction: true);
-            return new NativeDecimalSchema(new NativeDeclaration(root.Name, textGoverning, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, textGoverning, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
+                { AttributeUses = basePlan.AttributeUses };
         }
         if (content!.IsCompound)
         {

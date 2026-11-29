@@ -1506,3 +1506,7 @@ The native experiment evaluates bounded predicates over exact typed values witho
 ## Isolated native string castability assertions
 
 The bounded experiment checks integer or double lexical castability without changing the original string facts. Capacity refusal remains distinct from a false predicate. [Scope and results](native-castability/README.md).
+
+## Isolated attributed string restrictions
+
+The named string restriction inherits canonical base attribute uses and applies bounded typed assertion facets. The unchanged CTA original retains its type-selection refusal. [Scope and evidence](attributed-text-restriction/README.md).
