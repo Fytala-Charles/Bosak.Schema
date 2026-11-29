@@ -202,3 +202,7 @@ Development 0.54 qualifies correct Unsupported classification for excluded suffi
 ## Conditional inclusion feasibility and chameleon preflight - 28 November 2026
 
 Next: separately adopt and fully qualify bounded version preprocessing, then prototype context-preserving chameleon includes. Availability predicates and broader assembly remain separate. [Reviewed sequence](docs/conditional-inclusion-feasibility/NEXT-CONTRACT.md). Shipping 0.54 is unchanged by the experiment.
+
+## Bounded schema version filtering (29 November 2026)
+
+Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XSD 1.1 before native schema checks and catalog discovery. The local candidate passes 31,533 source tests and 29,299 overlapping exact-package consumer tests. The original recovered vc004 case passes through both catalog facades. Type and facet availability predicates remain Unsupported on retained nodes. API 55/663 and nine signed Core 1.86.0 payloads match the prior qualified identities. [Scope and qualification](docs/version-filtering/README.md). Isolated chameleon feasibility follows reviewed delivery and main verification.

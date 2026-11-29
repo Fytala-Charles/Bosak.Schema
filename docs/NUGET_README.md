@@ -2,7 +2,7 @@
 
 # Bosak.Schema
 
-The 0.54 development candidate requires Bosak Core 1.86.0 or later.
+The 0.55 development candidate requires Bosak Core 1.86.0 or later.
 
 ## IDs and references (0.16 source)
 
@@ -1925,3 +1925,5 @@ Existing noninteger simple-content extension owners support original schema defa
 Both owned native facades admit explicit strict suffix open content on inline root finite atomic sequences. Particle priority and original global declaration/type/value authority are preserved, including same-name local/global distinctions. At most 16 total child values and existing budgets apply. Named/nested/mixed/empty owners, owner attributes/assertions/default groups, interleave/defaultOpenContent/none, lax/skip, negative/name exclusions, complex/compound targets and suffix xsi:type remain outside this scope. Existing bounded ID/IDREF bindings apply; complete wildcard components, PSVI and C45 remain separate. Missing global declarations and invalid provided values are Invalid; unqualified shapes and capacity overflow are Unsupported. No instance nodes are inserted. [Guide](https://github.com/Fytala-Charles/Bosak.Schema/blob/main/docs/strict-suffix-open-content/GUIDE.md).
 
 Suffix children carrying `xsi:type` remain Unsupported whether or not an original global declaration exists, after wildcard namespace validity is checked. Missing declarations without `xsi:type` remain Invalid.
+
+The native scalar and explicit closed-catalog routes preprocess `vc:minVersion` (inclusive) and `vc:maxVersion` (exclusive) at XSD version 1.1 using exact bounded decimal comparison before component checks. Source byte/node limits still apply before filtering. Version controls are limited to 256 characters after XML whitespace collapse. Retained type/facet availability predicates remain Unsupported, including in annotation payloads. Legacy decimal-only/descriptor routes, chameleon conversion and broader schema assembly are separate.

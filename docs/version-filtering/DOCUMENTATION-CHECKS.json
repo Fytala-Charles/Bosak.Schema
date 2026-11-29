@@ -1,0 +1,61 @@
+{
+  "pages": [
+    {
+      "file": "README.md",
+      "htmlSha256": "3179914dd3f611383e9fd712b72b71151d0edc11f54e8cb8b5dfa7079e80ce5a"
+    },
+    {
+      "file": "ROADMAP.md",
+      "htmlSha256": "c35a2b23d9afa047308265003c3c854c9dd461d98c4e3343b0234c57b2fc34d2"
+    },
+    {
+      "file": "AGENTS.md",
+      "htmlSha256": "33df1e67a03b43178992555e8ef410e2a7117b5f3c6be3f28d873e8353e01d91"
+    },
+    {
+      "file": ".kimi/HANDOVER.md",
+      "htmlSha256": "8cd210fe3b8f1ba36e6a64a8b1c4a9609f38dc92d66afbab9fdaf72e1198ccab"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "htmlSha256": "de5fa096c21a6b873ae81986ca8943ce150ef49ee750b4e17746e327b6b0d931"
+    },
+    {
+      "file": "docs/FEATURE_REQUESTS.md",
+      "htmlSha256": "7b2e3393d6f0fa23b664848cf446bd316e73d71e021221304dfb1ba170acc385"
+    },
+    {
+      "file": "docs/INTEGRATION.md",
+      "htmlSha256": "210030f8c8c6f40aa1c3074cc71b5ab897d55f613feab10ca7af23ef8e778ce2"
+    },
+    {
+      "file": "docs/AGENT_HANDOVER.md",
+      "htmlSha256": "d17a55e79812b7311fa0b70faf00a1fdd9feb76467d178320dcc958a0f99089d"
+    },
+    {
+      "file": "docs/NUGET_README.md",
+      "htmlSha256": "1e92fd8df45d23b4c44be1eca67645af7cea9e64010905b6aaaf51d8a35f2676"
+    },
+    {
+      "file": "docs/version-filtering/README.md",
+      "htmlSha256": "00a65e5c60e0feeb7b69eda0eeca68642aa56fe287b3c3ae60b15be18df6552f"
+    },
+    {
+      "file": "docs/version-filtering/CONTRACT.md",
+      "htmlSha256": "d4d12c6d101a740ac54c57a2507b82ccbb52e112bd1efb48e06e7b0e34269049"
+    },
+    {
+      "file": "docs/SPECIFICATION_COVERAGE.md",
+      "htmlSha256": "31035456c9c6b7acc0c599a5ad87dea3f319d87190660091e11a6ffa7645a66d"
+    },
+    {
+      "file": "docs/ADR-063-suffix-instance-type-refusal.md",
+      "htmlSha256": "3f3d116300bde8809d3b544ab4366ba5433226f4a9b07259de236b32be938beb"
+    }
+  ],
+  "localLinks": 1216,
+  "programmaticHtmlOnly": true,
+  "visualAcceptance": false,
+  "managedAssetsChanged": false,
+  "cssSha256": "d150852e9fff17771901991a725abccd875478b6ed31fd1e82f1b433f13f9ccb"
+}
