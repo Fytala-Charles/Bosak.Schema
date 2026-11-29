@@ -101,6 +101,7 @@
 //                      | Charles Korthout | 1.57  | 27-11-2026     | Preserve strict wildcard plans on bounded noninteger simple-content extensions.           |
 //                      | Charles Korthout | 1.58  | 27-11-2026     | Admit lax attribute plans only on the qualified empty-owner path.                         |
 //                      | Charles Korthout | 1.59  | 27-11-2026     | Freeze abstract global declarations and reject direct root use before type selection.     |
+//                      | Charles Korthout | 1.60  | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -153,7 +154,7 @@ internal sealed partial class NativeDecimalSchema
         IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null,
         IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null,
         IReadOnlyDictionary<int, NativeForeignDefaultGroup>? foreignGroups = null,
-        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null)
+        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null, bool isUncomposedCatalogRoot = false)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));
@@ -274,7 +275,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
                     defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType!, integerType!, simple,
-                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, importedTypeNamespaces is null);
+                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, importedTypeNamespaces is null || isUncomposedCatalogRoot);
                 nested.GlobalAttributeDeclarations = globalAttributes.Values;
                 nested.HasStrictAttributeWildcards = root.Descendants(Xs + "anyAttribute").Any();
                 nested.CompleteAbstractMetadata(root, cancellationToken);

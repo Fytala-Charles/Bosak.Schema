@@ -1684,3 +1684,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Fixed-one same-name conditional positions
 
 The local fixed-one same-name candidate builds on pushed commit `fa68ad5`. Original `cta0042` passes both single-text facades. The remaining 256 frozen structural trials reproduce the prior candidate. See [qualification and scope](local-type-alternatives/same-name/README.md).
+
+## Closed root catalogs with local type alternatives
+
+The local closed-root catalog experiment builds on pushed commit `61e680a`. Both catalog facades pass original `cta0042`, with 256 other frozen trials reproduced. [Qualification](local-type-alternatives/closed-root/README.md)

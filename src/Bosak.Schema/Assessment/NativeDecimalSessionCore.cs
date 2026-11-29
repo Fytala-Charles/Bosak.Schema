@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.25  | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
+//                      | Charles Korthout | 0.22  | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -76,9 +77,9 @@ internal sealed class NativeDecimalSessionCore : IDisposable
         IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null,
         IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null,
         IReadOnlyDictionary<int, NativeForeignDefaultGroup>? foreignGroups = null,
-        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null)
+        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null, bool isUncomposedCatalogRoot = false)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults, foreignGroups, foreignEmptyTypes);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults, foreignGroups, foreignEmptyTypes, isUncomposedCatalogRoot);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeDecimalSessionCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = NativeNodeDataCore.CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

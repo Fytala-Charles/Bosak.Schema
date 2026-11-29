@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
 //                      | Charles Korthout | 0.8   | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
 //                      | Charles Korthout | 0.9   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
+//                      | Charles Korthout | 0.10  | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -55,9 +56,9 @@ internal sealed class NativeNodeDataCore : IDisposable
         IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null,
         IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null,
         IReadOnlyDictionary<int, NativeForeignDefaultGroup>? foreignGroups = null,
-        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null)
+        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null, bool isUncomposedCatalogRoot = false)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults, foreignGroups, foreignEmptyTypes);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults, foreignGroups, foreignEmptyTypes, isUncomposedCatalogRoot);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeNodeDataCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

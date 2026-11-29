@@ -1518,3 +1518,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Fixed-one same-name conditional positions
 
 29 November 2026. The isolated CTA experiment now admits original `cta0042` through both single-text facades. See [qualification and scope](local-type-alternatives/same-name/README.md).
+
+## Closed root catalogs with local type alternatives
+
+29 November 2026. Both native catalog facades now pass original `cta0042` in the isolated closed-root experiment. [Qualification](local-type-alternatives/closed-root/README.md)

@@ -1520,3 +1520,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Fixed-one same-name conditional positions
 
 The native nested sequence compiler admits same-name fixed-one positions with equivalent ordered conditional tables. The assessor consumes one node per position and keeps distinct local declaration identities. See [scope](local-type-alternatives/same-name/README.md).
+
+## Closed root catalogs with local type alternatives
+
+Closed catalog assembly supplies an internal eligibility flag for bounded local alternatives when it validates a single root with no active composition or catalog default-group context. [Scope](local-type-alternatives/closed-root/README.md)

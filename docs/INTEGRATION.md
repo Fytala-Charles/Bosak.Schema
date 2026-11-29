@@ -1572,3 +1572,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Fixed-one same-name conditional positions
 
 The isolated single-text candidate accepts fixed-one same-name positions with equivalent local conditional tables through the existing assessment facades. Each position keeps its original declaration and exposes the individually selected governing type. See [scope](local-type-alternatives/same-name/README.md).
+
+## Closed root catalogs with local type alternatives
+
+The experimental catalog overloads support ordered local alternatives for a catalog containing only its root, with no active composition directives or catalog default-group context. [Scope](local-type-alternatives/closed-root/README.md)

@@ -1,0 +1,16 @@
+{
+  "base": "61e680a7bf6e9490044259a2ce8bfc4d1075d6e2",
+  "candidateDllSha256": "ab201081a7738e2a481ac629b30cfc2c4af5649311b2c4caaa89146d356f5a1e",
+  "baselineDllSha256": "812f3d48f6351cb857c762ab09dbca2518f2ae57548a65c49ee8a2f2cb1f6e0c",
+  "releaseTestsPassed": 31583,
+  "internalTestsPassed": 2284,
+  "publicTestsPassed": 29299,
+  "catalogTrialsPerLane": 258,
+  "unchangedCatalogTrials": 256,
+  "changedCase": "CTA/cta0042/cta0042.v01",
+  "baseline": "Unsupported",
+  "candidate": "Valid",
+  "xmlEqualBothFacades": true,
+  "harnessErrorsInFinalReplay": 0,
+  "firstReplay": "Superseded after an internal compiler signature mismatch. Final runner uses only stable public facades."
+}

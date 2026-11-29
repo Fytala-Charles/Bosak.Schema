@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Support equivalent fixed-one local type tables.                                          |
+//                      | Charles Korthout | 0.3   | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -157,7 +158,7 @@ public sealed class NativeLocalTypeAlternativeTests
             Schema(string.Concat(Enumerable.Repeat(First, 5))), Options).Outcome);
         const string root = "https://type-table.test/root.xsd";
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root,
-            new Dictionary<string,string> { [root] = Schema(First) }, Options).Outcome);
+            new Dictionary<string,string> { [root] = Schema(First), ["https://type-table.test/unused.xsd"] = Schema(First) }, Options).Outcome);
         using var owner = NativeSchemaSession.Create(Schema(First), Options).Value!;
         var instanceType = owner.Assess("<root><item xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='Base' kind='1'>42</item></root>", Context);
         Assert.Equal(NativeSchemaOutcome.Unsupported, instanceType.Outcome);
@@ -216,6 +217,37 @@ public sealed class NativeLocalTypeAlternativeTests
             Pair(First, "")
         })
             Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(source, Options).Outcome);
+    }
+
+    /// <summary>Both catalog facades assess independent same-name positions in an uncomposed root.</summary>
+    [Fact]
+    public void ClosedRootCatalogSupportsSameNamePositions()
+    {
+        const string root = "https://type-table.test/root.xsd";
+        var schema = Pair(First + Second, First + Second);
+        var catalog = new Dictionary<string, string> { [root] = schema };
+        const string xml = "<root><item kind='1'>42</item><item kind='2'>93.7</item></root>";
+
+        var scalar = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = scalar.Value!;
+        var scalarAssessment = scalarSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalarAssessment.Outcome);
+        using var scalarDocument = scalarAssessment.Value!;
+        Assert.Equal("93.7", scalarDocument.ReadScalar(1).StringValue);
+
+        var node = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+        using var nodeSession = node.Value!;
+        var nodeAssessment = nodeSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, nodeAssessment.Outcome);
+        using var nodeDocument = nodeAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nodeDocument.ExportXml())));
+
+        catalog[root] = schema.Replace("<xs:complexType name='Base'>",
+            "<xs:include schemaLocation='root.xsd'/><xs:complexType name='Base'>", StringComparison.Ordinal);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
     private static string Pair(string first, string second, string attributes = "") =>
