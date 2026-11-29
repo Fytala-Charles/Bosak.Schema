@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.2   | 29-11-2026     | Compile bounded string castability assertions.                                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Numerics;
@@ -23,7 +24,7 @@ namespace Bosak.Schema;
 
 internal sealed class NativeAtomicAssertion
 {
-    private enum TextOperation { Equals, Normalize, EndsWith }
+    private enum TextOperation { Equals, Normalize, EndsWith, CastInteger, CastDouble }
 
     private const string Space = @"[ \t\r\n]";
     private const string Equality = "(?:=|(?<![A-Za-z0-9_])eq(?![A-Za-z0-9_]))";
@@ -40,12 +41,16 @@ internal sealed class NativeAtomicAssertion
     private static readonly Regex StringSuffix = Expression(
         FunctionPrefix + "ends-with" + Space + @"*\(" + Space + @"*\$value" + Space + "*," +
         Space + "*" + Literal + Space + @"*\)");
+    private static readonly Regex Castable = Expression(
+        @"\$value" + Space + "+castable" + Space + "+as" + Space + @"+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):(?<target>integer|double)");
     private const string Functions = "http://www.w3.org/2005/xpath-functions";
 
     private readonly BigInteger integer;
     private readonly BigInteger? divisor;
     private readonly string? text;
     private readonly TextOperation operation;
+    private readonly NativeNumericLimits numericLimits;
+    private readonly int maxCharacters;
 
     private NativeAtomicAssertion(BigInteger integer, BigInteger? divisor)
     {
@@ -59,6 +64,13 @@ internal sealed class NativeAtomicAssertion
         this.operation = operation;
     }
 
+    private NativeAtomicAssertion(TextOperation operation, NativeNumericLimits numericLimits, int maxCharacters)
+    {
+        this.operation = operation;
+        this.numericLimits = numericLimits;
+        this.maxCharacters = maxCharacters;
+    }
+
     private static Regex Expression(string pattern) =>
         new(@"\A" + Space + "*" + pattern + Space + "*\\z", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
@@ -68,8 +80,25 @@ internal sealed class NativeAtomicAssertion
     {
         TextOperation.Normalize => string.Equals(NativeCalendarParser.Collapse(value), text, StringComparison.Ordinal),
         TextOperation.EndsWith => value.EndsWith(text!, StringComparison.Ordinal),
+        TextOperation.CastInteger or TextOperation.CastDouble => AcceptsCast(value),
         _ => string.Equals(value, text, StringComparison.Ordinal)
     };
+
+    private bool AcceptsCast(string value)
+    {
+        try
+        {
+            if (operation == TextOperation.CastInteger)
+                _ = NativeIntegerFacets.ParseValue(value, numericLimits, NativeOutcome.Invalid);
+            else
+                _ = NativeFloatingValue.Parse(value, NativeFloatingKind.Double, maxCharacters);
+            return true;
+        }
+        catch (NativeProfileException error) when (error.Outcome == NativeOutcome.Invalid)
+        {
+            return false;
+        }
+    }
 
     internal static NativeAtomicAssertion Compile(XElement facet, bool integerFamily, NativeNumericLimits limits, int maxCharacters)
     {
@@ -98,8 +127,13 @@ internal sealed class NativeAtomicAssertion
         textMatch = NormalizedEquality.Match(expression);
         if (textMatch.Success) return Text(textMatch, TextOperation.Normalize);
         textMatch = StringSuffix.Match(expression);
-        RequireGrammar(textMatch.Success);
-        return Text(textMatch, TextOperation.EndsWith);
+        if (textMatch.Success) return Text(textMatch, TextOperation.EndsWith);
+
+        var cast = Castable.Match(expression);
+        RequireGrammar(cast.Success);
+        CheckCastTarget(facet, cast);
+        return new(cast.Groups["target"].Value == "integer" ? TextOperation.CastInteger : TextOperation.CastDouble,
+            limits, maxCharacters);
 
         NativeAtomicAssertion Text(Match match, TextOperation mode)
         {
@@ -113,6 +147,17 @@ internal sealed class NativeAtomicAssertion
             return new(text, mode);
         }
     }
+
+    internal static void CheckOriginalCastTarget(XElement facet)
+    {
+        if ((string?)facet.Attribute("test") is not { Length: <= 512 } expression)
+            return;
+        var cast = Castable.Match(expression);
+        if (cast.Success) CheckCastTarget(facet, cast);
+    }
+
+    private static void CheckCastTarget(XElement facet, Match cast) =>
+        RequireGrammar(facet.GetNamespaceOfPrefix(cast.Groups["prefix"].Value)?.NamespaceName == "http://www.w3.org/2001/XMLSchema");
 
     private static void RequireGrammar(bool admitted) =>
         NativeDecimalSchema.Require(admitted, "Typed assertion expression is outside the bounded grammar.",

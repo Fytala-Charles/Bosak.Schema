@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.8   | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
 //                      | Charles Korthout | 0.9   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 //                      | Charles Korthout | 0.10  | 29-11-2026     | Probe literal relative import namespace names.                                          |
+//                      | Charles Korthout | 0.11  | 29-11-2026     | Check castability target bindings in original catalog scope.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -118,6 +119,9 @@ internal sealed partial class NativeDecimalSchema
      var foreignEmpty = simpleOnly && !chameleon && member.Name == Xs + "complexType";
      Require(!simpleOnly || member.Name == Xs + "simpleType" || foreignGroup || foreignEmpty,
         "Foreign complex and other component shapes remain outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+     if (allowImports)
+         foreach (var facet in member.Descendants(Xs + "assertion").Where(facet => facet.Parent?.Name == Xs + "restriction"))
+             NativeAtomicAssertion.CheckOriginalCastTarget(facet);
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
      if (chameleon)
          {
