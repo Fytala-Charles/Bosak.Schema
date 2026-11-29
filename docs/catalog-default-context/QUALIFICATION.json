@@ -1,0 +1,70 @@
+{
+  "base": "e024c7441de6510bcc9625746b98559e6f1f6d97",
+  "totalSourcePassed": 31542,
+  "internalPassed": 2243,
+  "publicPassed": 29299,
+  "priorTestNamesPreserved": 31537,
+  "originalFixtureChanges": 0,
+  "newChecks": [
+    "Bosak.Schema.Tests.NativeCatalogDefaultContextTests.QNameAndCanonicalUseAreSourceBound",
+    "Bosak.Schema.Tests.NativeCatalogDefaultContextTests.SourceDefaultsDoNotLeak(data: True)",
+    "Bosak.Schema.Tests.NativeCatalogDefaultContextTests.SourceDefaultsDoNotLeak(data: False)",
+    "Bosak.Schema.Tests.NativeCatalogDefaultContextTests.CompositionBoundariesRemainExplicit",
+    "Bosak.Schema.Tests.NativeCatalogDefaultContextTests.NestedOwnersKeepTheirOriginalSource"
+  ],
+  "catalogTrials": 36,
+  "originalCatalogAdmissions": 0,
+  "schemaDllSha256": "9111a2781be4fc4cacc7f8f54b3f27dd1ae07e37b7e3af4e84613029de7129fa",
+  "signedCore": [
+    {
+      "id": "Bosak.XPath.Api",
+      "version": "1.86.0",
+      "dllSha256": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36"
+    },
+    {
+      "id": "Bosak.XPath.Compiler",
+      "version": "1.86.0",
+      "dllSha256": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36"
+    },
+    {
+      "id": "Bosak.XPath.Core",
+      "version": "1.86.0",
+      "dllSha256": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8"
+    },
+    {
+      "id": "Bosak.XPath.Parser",
+      "version": "1.86.0",
+      "dllSha256": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920"
+    },
+    {
+      "id": "Bosak.XPath.Providers",
+      "version": "1.86.0",
+      "dllSha256": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb"
+    },
+    {
+      "id": "Bosak.XPath.Runtime",
+      "version": "1.86.0",
+      "dllSha256": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04"
+    },
+    {
+      "id": "Bosak.XPath.Standard",
+      "version": "1.86.0",
+      "dllSha256": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67"
+    },
+    {
+      "id": "Bosak.XQuery",
+      "version": "1.86.0",
+      "dllSha256": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0"
+    },
+    {
+      "id": "Bosak.Xslt",
+      "version": "1.86.0",
+      "dllSha256": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+    }
+  ],
+  "trxSha256": {
+    "internal": "95dab9c21c83abf7bc77259d1dd23d407da3416f0917155f22fed372634d19fd",
+    "public": "b3f4b5ab06aeb13926dcd309f8d562f095a3cabb6a1aac7175b7d01ab62b586d"
+  },
+  "experimentalOnly": true
+}

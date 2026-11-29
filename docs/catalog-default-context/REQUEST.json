@@ -1,0 +1,90 @@
+[
+  {
+    "id": "CAT-04",
+    "stage": "frozen-root-only",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"x:da\" xmlns:x=\"http://open205x.com/\"\n  >\n<!-- default attribute group in another namespace -->\n\n<xs:import namespace=\"http://open205x.com/\" schemaLocation=\"open205x.xsd\"/>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" type=\"x:bType\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open205/open205.v1.xml",
+        "instance": "<doc xmlns:z=\"http://open205x.com/\">\n  <a z:extra-number=\"23.45\" z:extra-date=\"2007-12-12\"/>\n  <b/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open205/open205.n1.xml",
+        "instance": "<doc xmlns:z=\"http://open205x.com/\">\n  <a z:extra-number=\"23.45\" z:extra-date=\"2007-12-12\"/>\n  <b z:extra-number=\"23.45\" z:extra-date=\"2007-12-12\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-04",
+    "stage": "recovered-closure",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"x:da\" xmlns:x=\"http://open205x.com/\"\n  >\n<!-- default attribute group in another namespace -->\n\n<xs:import namespace=\"http://open205x.com/\" schemaLocation=\"open205x.xsd\"/>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" type=\"x:bType\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\"/>\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"http://open205x.com/\" attributeFormDefault=\"qualified\"\n  >\n<!-- default attribute group in another namespace -->\n\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n\n<!-- no default attributes for this complex type -->\n\n<xs:complexType name=\"bType\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open205/open205.v1.xml",
+        "instance": "<doc xmlns:z=\"http://open205x.com/\">\n  <a z:extra-number=\"23.45\" z:extra-date=\"2007-12-12\"/>\n  <b/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open205/open205.n1.xml",
+        "instance": "<doc xmlns:z=\"http://open205x.com/\">\n  <a z:extra-number=\"23.45\" z:extra-date=\"2007-12-12\"/>\n  <b z:extra-number=\"23.45\" z:extra-date=\"2007-12-12\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "AUTH-DEFAULT",
+    "stage": "authored-diagnostic",
+    "rootUri": "https://source-context.test/root.xsd",
+    "documents": {
+      "https://source-context.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' defaultAttributes='g'><xs:include schemaLocation='child.xsd'/><xs:attributeGroup name='g'><xs:attribute name='n' type='xs:decimal' use='required'/></xs:attributeGroup><xs:element name='entry'><xs:complexType /></xs:element><xs:element name='opt'><xs:complexType defaultAttributesApply=\"false\"/></xs:element></xs:schema>",
+      "https://source-context.test/child.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='included'><xs:complexType /></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "entry-required-present",
+        "instance": "<entry n='2'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "entry-required-missing",
+        "instance": "<entry/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "entry-lexical-invalid",
+        "instance": "<entry n='bad'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "included-does-not-inherit-entry-default",
+        "instance": "<included/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "entry-opt-out",
+        "instance": "<opt/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

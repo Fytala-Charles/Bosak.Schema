@@ -1,0 +1,15 @@
+{
+  "base": "e024c7441de6510bcc9625746b98559e6f1f6d97",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.4.2", "4.2.2", "4.2.3"]
+  },
+  "scope": "Closed native same-namespace catalog sources, source-scoped defaults and existing bounded group-use authority.",
+  "intentionalDeviations": [
+    "Existing default attribute-use owner eligibility and capacity restrictions remain.",
+    "Foreign default groups, default groups on chameleon sources, foreign complex types, and new form or assertion contexts remain Unsupported."
+  ]
+}

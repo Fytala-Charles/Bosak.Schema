@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Admit original default-group uses on existing bounded all/choice owners. |
 //                      | Charles Korthout | 0.4 | 28-11-2026 | Qualify original default groups on existing noninteger simple-content extensions. |
 //                      | Charles Korthout | 0.5 | 28-11-2026 | Adopt bounded strict suffix application on original inline owners. |
+//                      | Charles Korthout | 0.6   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -33,9 +34,9 @@ internal sealed partial class NativeDecimalSchema
 {
     private bool ClosedDefaultAttributeOptOut { get; set; }
 
-    private static void PrepareDefaultAttributeGroup(XElement schema, CancellationToken token)
+    private static XName? ReadDefaultAttributeGroupName(XElement schema, CancellationToken token)
     {
-        if (schema.Attribute("defaultAttributes") is not { } supplied) return;
+        if (schema.Attribute("defaultAttributes") is not { } supplied) return null;
         token.ThrowIfCancellationRequested();
         Require(supplied.Value.Length <= 256, "Default group QName capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var text = Collapse(supplied.Value); var parts = text.Split(':');
@@ -45,10 +46,40 @@ internal sealed partial class NativeDecimalSchema
         { throw new NativeProfileException(NativeOutcome.Invalid, "Invalid default attribute-group QName."); }
         var ns = parts.Length == 1 ? schema.GetDefaultNamespace().NamespaceName : schema.GetNamespaceOfPrefix(parts[0])?.NamespaceName;
         Check(ns is not null, "Unbound default attribute-group prefix.");
-        var context = NativeAttributeGroups.For(schema);
-        Require(context is not null, "Default attribute-group context unavailable.", NativeDecimalUnsupportedReason.Attributes);
-        schema.AddAnnotation(new NativeDefaultAttributeUses(context!.Resolve(XName.Get(parts[^1], ns!))));
+        return XName.Get(parts[^1], ns!);
     }
+
+    private static void PrepareDefaultAttributeGroup(XElement schema, CancellationToken token,
+        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults)
+    {
+        if (ReadDefaultAttributeGroupName(schema, token) is { } localGroup)
+            schema.AddAnnotation(ResolveGroup(localGroup));
+        if (catalogDefaults is not { Count: > 0 })
+            return;
+
+        var members = schema.Elements().ToArray();
+        foreach (var source in catalogDefaults)
+        {
+            token.ThrowIfCancellationRequested();
+            var uses = ResolveGroup(source.Group);
+            foreach (var index in source.Members)
+            {
+                Require((uint)index < (uint)members.Length && members[index].Annotation<NativeDefaultAttributeUses>() is null,
+                    "Invalid catalog default-group source context.", NativeDecimalUnsupportedReason.Attributes);
+                members[index].AddAnnotation(uses);
+            }
+        }
+
+        NativeDefaultAttributeUses ResolveGroup(XName group)
+        {
+            var context = NativeAttributeGroups.For(schema);
+            Require(context is not null, "Default attribute-group context unavailable.", NativeDecimalUnsupportedReason.Attributes);
+            return new NativeDefaultAttributeUses(context!.Resolve(group));
+        }
+    }
+
+    private static NativeDefaultAttributeUses? FindDefaultAttributeUses(XElement owner) =>
+        owner.AncestorsAndSelf().Select(element => element.Annotation<NativeDefaultAttributeUses>()).FirstOrDefault(uses => uses is not null);
 
     private static bool ReadDefaultAttributesApply(XElement complex)
     {
@@ -62,7 +93,7 @@ internal sealed partial class NativeDecimalSchema
     private static NativeDecimalSchema ApplyDefaultAttributeUses(XElement complex, NativeDecimalSchema plan,
         bool apply, CancellationToken token)
     {
-        var context = complex.AncestorsAndSelf().Select(e => e.Annotation<NativeDefaultAttributeUses>()).FirstOrDefault(c => c is not null);
+        var context = FindDefaultAttributeUses(complex);
         if (context is null) return plan;
         var members = Elements(complex);
         if (!apply)
