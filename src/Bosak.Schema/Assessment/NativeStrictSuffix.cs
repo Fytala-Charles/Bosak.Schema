@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.2   | 28-11-2026     | Refuse excluded instance type before declaration lookup                                  |
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.6   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -26,7 +27,7 @@ internal sealed partial class NativeDecimalSchema
     private static NativeSuffixOpenContent? ReadStrictSuffix(XElement complex, string targetNamespace, bool native)
     {
         var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;
-        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Strict suffix owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && FindDefaultAttributeUses(complex) is null,"Strict suffix owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
         Attributes(opens[0],"mode");Require(Collapse((string?)opens[0].Attribute("mode")??"interleave")=="suffix","Only explicit suffix is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard=Single(opens[0],"any");Attributes(wildcard,"namespace","processContents");
         return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard,targetNamespace));

@@ -87,6 +87,7 @@
 //                      | Charles Korthout | 1.66 | 28-11-2026 | Adopt original global scalar strict suffix assessment. |
 //                      | Charles Korthout | 1.67  | 28-11-2026     | Adopt bounded version-condition preprocessing                                         |
 //                      | Charles Korthout | 1.68  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
+//                      | Charles Korthout | 1.69  | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -145,7 +146,8 @@ internal sealed partial class NativeDecimalSchema
     internal ImmutableArray<NativeDeclaration> GlobalAttributeDeclarations { get; private set; } = [];
 
     internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits, CancellationToken cancellationToken = default, int? maxStringCharacters = null, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
-        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null)
+        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null,
+        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));
@@ -247,7 +249,7 @@ internal sealed partial class NativeDecimalSchema
             var anonymousSimple = CompileAnonymousRestrictions(root, limits, maxStringCharacters, cancellationToken, patternCompilation, simple);
             var globalAttributes = CompileGlobalAttributeDeclarations(root, targetNamespace, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
             CompileAttributeGroups(root, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
-            if (mixedProfile) PrepareDefaultAttributeGroup(root, cancellationToken);
+            if (mixedProfile) PrepareDefaultAttributeGroup(root, cancellationToken, catalogDefaults);
             if (stringType is not null && HasNestedDeclarations(root, types, targetNamespace))
             {
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
