@@ -1,0 +1,7 @@
+# Proposed foreign empty complex types
+
+Start with named, foreign empty complex types referenced by already admitted local or global element declarations. Carry the imported type's expanded name and declaring source through catalog assembly. Index the complex definition by its effective namespace and keep that namespace on the compiled governing type. The referencing element preserves its own declaration identity and namespace.
+
+An explicitly empty imported source type with no attribute use or wildcard must reject an undeclared instance attribute. Source absence of a default group must remain distinct from an entry owner with defaults. The original positive open205 instance supplies the foreign group's qualified attributes on the local a owner and leaves b empty. The original negative supplies the same attributes on b, whose foreign type has no defaults. Preserve the source form and original attribute group authority while testing both cases. Apply no entry default to b and insert no instance attributes.
+
+Before running the untouched original pair, prove distinct same-local-name types from two namespaces, direct import licensing, same-name collisions, missing dependencies, namespace mismatch, closed-attribute failure with no facts, canonical governing type and declaration, export, lifetime and cancellation. Keep foreign nonempty, derived, mixed, assertion and wildcard shapes outside the initial contract.

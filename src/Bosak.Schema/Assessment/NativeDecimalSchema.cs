@@ -88,6 +88,8 @@
 //                      | Charles Korthout | 1.67  | 28-11-2026     | Adopt bounded version-condition preprocessing                                         |
 //                      | Charles Korthout | 1.68  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 1.69  | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
+//                      | Charles Korthout | 1.70  | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
+//                      | Charles Korthout | 1.71  | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -147,7 +149,9 @@ internal sealed partial class NativeDecimalSchema
 
     internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits, CancellationToken cancellationToken = default, int? maxStringCharacters = null, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
         IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null,
-        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null)
+        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null,
+        IReadOnlyDictionary<int, NativeForeignDefaultGroup>? foreignGroups = null,
+        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));
@@ -182,6 +186,20 @@ internal sealed partial class NativeDecimalSchema
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }
+            if (foreignGroups is not null)
+                foreach (var entry in foreignGroups)
+                {
+                    Require(mixedProfile && (uint)entry.Key < (uint)globals.Count && globals[entry.Key].Name == Xs + "attributeGroup",
+                        "Invalid private foreign-group projection.", NativeDecimalUnsupportedReason.Attributes);
+                    globals[entry.Key].AddAnnotation(entry.Value);
+                }
+            if (foreignEmptyTypes is not null)
+                foreach (var entry in foreignEmptyTypes)
+                {
+                    Require(mixedProfile && (uint)entry.Key < (uint)globals.Count && globals[entry.Key].Name == Xs + "complexType",
+                        "Invalid private foreign complex-type projection.", NativeDecimalUnsupportedReason.ValueType);
+                    globals[entry.Key].AddAnnotation(entry.Value);
+                }
             if (mixedProfile && root.Descendants(Xs + "element").Any(ReadNillable))
                 Require(!root.Descendants().Any(e => e.Name == Xs + "assert" || e.Name == Xs + "assertion"), "Nillability with assertions is outside the current profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
             if (mixedProfile && root.Descendants(Xs + "complexType").Any(ReadMixedContent))
@@ -263,7 +281,7 @@ internal sealed partial class NativeDecimalSchema
             }
             // Compile all complex types eagerly, including unused declarations.
             var complexDefinitions = types.Where(t => t.Name == Xs + "complexType")
-                .ToDictionary(t => XName.Get(Name(t), targetNamespace));
+                .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
             var resolvingComplex = new HashSet<XName>();
             NativeDecimalSchema ResolveComplex(XName key)
             {
@@ -273,11 +291,12 @@ internal sealed partial class NativeDecimalSchema
                 var type = complexDefinitions[key];
                 Attributes(type, mixedProfile ? ["name", "abstract", "defaultAttributesApply"] : ["name"]);
                 var name = Name(type);
-                var identity = new NativeType(name, true, targetNamespace);
+                var identity = new NativeType(name, true, key.NamespaceName);
                 var plan = CompileComplex(type, new NativeDeclaration(name, identity, 1, 1, targetNamespace),
                     targetNamespace, defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType, integerType,
                     simple, limits, cancellationToken, anonymousSimple,
                     requested => complexDefinitions.ContainsKey(requested) ? ResolveComplex(requested) : null, maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
+                if (type.Annotation<NativeForeignEmptyType>() is not null) plan.ClosedAttributeModel = true;
                 resolvingComplex.Remove(key);
                 named.Add(key, plan);
                 return plan;
@@ -301,7 +320,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedAttributeModel = shared.ClosedAttributeModel };
                 }
                 else
                 {
@@ -470,7 +489,9 @@ internal sealed partial class NativeDecimalSchema
                 Require(Elements(attribute).Count == 0, "Attribute group reference children unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var context = NativeAttributeGroups.For(attribute);
                 Require(context is not null, "Attribute group context unavailable.", NativeDecimalUnsupportedReason.Attributes);
-                foreach (var groupUse in context!.Resolve(AttributeReferenceName(attribute))) AddUse(groupUse);
+                var groupName = AttributeReferenceName(attribute);
+                Require(groupName.NamespaceName == targetNamespace, "Explicit foreign group references are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
+                foreach (var groupUse in context!.Resolve(groupName)) AddUse(groupUse);
                 continue;
             }
             if (attribute.Attribute("ref") is not null)
@@ -585,7 +606,7 @@ internal sealed partial class NativeDecimalSchema
             var rootType = found ? ResolveInstanceType(root, selected!.Root.Type) : null;
             var attributeStates = ImmutableArray.CreateBuilder<NativeElementState>();
             if (found && rootType!.IsAnyType) { /* Actual global wildcard attributes are assessed with the anyType owner below. */ }
-            else if (found && (selected!.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
+            else if (found && (selected!.ClosedAttributeModel || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
             {
                 Require(root.Attributes().All(a => IsAdmittedInstanceAttribute(a) || a.Name.NamespaceName is not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);

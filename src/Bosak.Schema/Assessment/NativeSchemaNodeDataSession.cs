@@ -17,6 +17,8 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.4   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.5   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
+//                      | Charles Korthout | 0.6   | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
+//                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 
 namespace Bosak.Schema;
@@ -48,7 +50,7 @@ public sealed class NativeSchemaNodeDataSession : IDisposable
         var assembled = NativeDecimalSchema.AssembleCatalog(rootDocumentUri, schemaDocuments, cancellationToken);
         if (assembled.Outcome != NativeOutcome.Valid)
             return NativeSchemaResult<NativeSchemaNodeDataSession>.Refused(assembled.Outcome, "SCHEMA", assembled.UnsupportedReason);
-        var result = NativeNodeDataCore.Create(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins, assembled.Value.DefaultContexts);
+        var result = NativeNodeDataCore.Create(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins, assembled.Value.DefaultContexts, assembled.Value.ForeignGroups, assembled.Value.ForeignEmptyTypes);
         return result.Outcome == NativeOutcome.Valid
             ? NativeSchemaResult<NativeSchemaNodeDataSession>.Success(new(result.Value!))
             : NativeSchemaResult<NativeSchemaNodeDataSession>.Refused(result.Outcome, "SCHEMA", result.UnsupportedReason);

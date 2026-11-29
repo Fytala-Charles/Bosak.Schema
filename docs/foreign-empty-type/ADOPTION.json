@@ -1,0 +1,16 @@
+﻿{
+  "base": "2a46980378a9c72f413bd9b7fe3ceb0c4e4eae96",
+  "overlay": "Qualified uncommitted foreign default-group prototype",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.4.2", "3.4.4", "4.2.6.1", "4.2.6.2"]
+  },
+  "scope": "Directly imported named foreign empty complex types, original expanded type and separate element identity, closed attribute model.",
+  "deviations": [
+    "Only literally empty named complex definitions are admitted. Nonempty, derived, mixed, wildcard and foreign source-default definitions remain Unsupported.",
+    "Only element type references from explicitly importing source documents are admitted in this profile."
+  ]
+}

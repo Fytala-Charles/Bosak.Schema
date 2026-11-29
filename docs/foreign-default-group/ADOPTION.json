@@ -1,0 +1,15 @@
+{
+  "base": "2a46980378a9c72f413bd9b7fe3ceb0c4e4eae96",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.4.2", "3.6.2", "4.2.2", "4.2.6.1", "4.2.6.2"]
+  },
+  "scope": "Direct closed import of a named foreign default attribute group with bounded local scalar uses.",
+  "intentionalDeviations": [
+    "Only a default QName licensed by a direct import from its declaring source is admitted.",
+    "Only requested foreign groups of direct local built-in scalar attribute uses are admitted. Foreign explicit group references, complex types, wildcard/group recursion, and foreign source defaults remain outside the experiment."
+  ]
+}

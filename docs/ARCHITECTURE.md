@@ -1480,3 +1480,11 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Isolated same-namespace catalog default groups (29 November 2026)
 
 Source-local group contexts preserve original declarations and absent defaults across the closed native catalog. Foreign groups and complex imports remain outside the experiment. [Prototype scope](catalog-default-context/README.md).
+
+## Isolated foreign default attribute groups (29 November 2026)
+
+The bounded prototype preserves original foreign attribute form and canonical group declarations through an explicitly licensed closed import. Foreign complex types are a separate scope. [Prototype contract](foreign-default-group/README.md).
+
+## Isolated imported empty complex types (29 November 2026)
+
+The local follow-up preserves foreign governing type identity and treats imported empty attribute models as closed. Both original recovered open205 instances match their expected verdicts in the experiment. [Scope and evidence](foreign-empty-type/README.md).

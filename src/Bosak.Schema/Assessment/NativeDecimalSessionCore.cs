@@ -28,6 +28,8 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.22  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.23  | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
+//                      | Charles Korthout | 0.24  | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
+//                      | Charles Korthout | 0.25  | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -72,9 +74,11 @@ internal sealed class NativeDecimalSessionCore : IDisposable
     internal static NativeResult<NativeDecimalSessionCore> CreateMixed(string schema, NativeSchemaSessionOptions options,
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
         IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null,
-        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null)
+        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null,
+        IReadOnlyDictionary<int, NativeForeignDefaultGroup>? foreignGroups = null,
+        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults, foreignGroups, foreignEmptyTypes);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeDecimalSessionCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = NativeNodeDataCore.CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

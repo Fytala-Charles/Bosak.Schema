@@ -19,6 +19,8 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
+//                      | Charles Korthout | 0.8   | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
+//                      | Charles Korthout | 0.9   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -51,9 +53,11 @@ internal sealed class NativeNodeDataCore : IDisposable
     internal static NativeResult<NativeNodeDataCore> Create(string schema, NativeSchemaSessionOptions options,
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
         IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null,
-        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null)
+        IReadOnlyList<NativeCatalogDefaultContext>? catalogDefaults = null,
+        IReadOnlyDictionary<int, NativeForeignDefaultGroup>? foreignGroups = null,
+        IReadOnlyDictionary<int, NativeForeignEmptyType>? foreignEmptyTypes = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, catalogDefaults, foreignGroups, foreignEmptyTypes);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeNodeDataCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

@@ -19,6 +19,8 @@
 //                      | Charles Korthout | 0.5   | 29-11-2026     | Adopt bounded chameleon source contexts.                                                 |
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
+//                      | Charles Korthout | 0.8   | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
+//                      | Charles Korthout | 0.9   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -27,7 +29,11 @@ namespace Bosak.Schema;
 
 internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,string> SimpleTypeNamespaces,
     ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins,
-    ImmutableArray<NativeCatalogDefaultContext> DefaultContexts);
+    ImmutableArray<NativeCatalogDefaultContext> DefaultContexts,
+    ImmutableDictionary<int, NativeForeignDefaultGroup> ForeignGroups,
+    ImmutableDictionary<int, NativeForeignEmptyType> ForeignEmptyTypes);
+internal sealed record NativeForeignEmptyType(string SourceUri, string NamespaceUri);
+internal sealed record NativeForeignDefaultGroup(string NamespaceUri, string AttributeForm);
 internal sealed record NativeCatalogDefaultContext(string SourceUri, XName Group, ImmutableArray<int> Members);
 internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdinal, string EffectiveNamespace);
 internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
@@ -36,7 +42,7 @@ internal sealed partial class NativeDecimalSchema
 {
  private sealed record OriginalSchemaOrdinal(int Value);
 
- private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? fallback;
+ private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? source.Annotation<NativeForeignEmptyType>()?.NamespaceUri ?? fallback;
  internal static NativeResult<string> AssembleIncludes(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)
  {
   var result=AssembleCatalogCore(rootDocumentUri,schemaDocuments,token,false);
@@ -58,6 +64,12 @@ internal sealed partial class NativeDecimalSchema
     token.ThrowIfCancellationRequested();ArgumentNullException.ThrowIfNull(pair.Key);ArgumentNullException.ThrowIfNull(pair.Value);var id=Identifier(pair.Key).AbsoluteUri;Require(pair.Value.Length<=32768,"Schema document character ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var bytes=Utf8.GetByteCount(pair.Value);Require(bytes<=32768,"Schema document byte ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);total+=bytes;Require(total<=65536 && catalog.Count<8,"Closed schema catalog byte/count ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);Require(catalog.TryAdd(id,pair.Value),"Duplicate canonical schema document identifier.",NativeDecimalUnsupportedReason.DeclarationShape);
    }
    var defaultContexts = ImmutableArray.CreateBuilder<NativeCatalogDefaultContext>();
+   var foreignGroups = ImmutableDictionary.CreateBuilder<int, NativeForeignDefaultGroup>();
+   var foreignGroupNames = new HashSet<XName>();
+   var foreignEmptyTypes = ImmutableDictionary.CreateBuilder<int, NativeForeignEmptyType>();
+   var foreignEmptyNames = new HashSet<XName>();
+   var originalSources = new List<(XElement Source, HashSet<string> Imports)>();
+   var requestedForeignGroups = new HashSet<XName>();
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
@@ -85,8 +97,8 @@ internal sealed partial class NativeDecimalSchema
     // Processing configuration is fixed for the lifetime of this catalog invocation.
     if(!seen.Add((id, ns)))return;
     var defaultGroup = ReadDefaultAttributeGroupName(source, token);
-    Require(defaultGroup is null || (!simpleOnly && !chameleon && defaultGroup.NamespaceName == ns),
-        "Only same-namespace default groups on original catalog sources are admitted.", NativeDecimalUnsupportedReason.Attributes);
+    Require(defaultGroup is null || (!simpleOnly && !chameleon),
+        "Default groups require an original nonforeign catalog owner source.", NativeDecimalUnsupportedReason.Attributes);
     var defaultMembers = defaultGroup is null ? null : ImmutableArray.CreateBuilder<int>();
     if(aggregate is null){aggregate=new XElement(source.Name,source.Attributes().Where(attribute => attribute.Name != "defaultAttributes"));target=ns;elementForm=ef;attributeForm=af;assertionNamespace=ax;}
     else if(!simpleOnly && !chameleon)Require(ef==elementForm && af==attributeForm && ax==assertionNamespace,"Per-source form/assertion contexts differ.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -101,7 +113,10 @@ internal sealed partial class NativeDecimalSchema
       if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
       Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse((string)member.Attribute("schemaLocation")!);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import,chameleon));continue;
      }
-     Require(!simpleOnly || member.Name==Xs+"simpleType","Foreign libraries admit only named simple-type definitions.",NativeDecimalUnsupportedReason.DeclarationShape);
+     var foreignGroup = simpleOnly && !chameleon && member.Name == Xs + "attributeGroup";
+     var foreignEmpty = simpleOnly && !chameleon && member.Name == Xs + "complexType";
+     Require(!simpleOnly || member.Name == Xs + "simpleType" || foreignGroup || foreignEmpty,
+        "Foreign complex and other component shapes remain outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
      if (chameleon)
          {
@@ -110,16 +125,63 @@ internal sealed partial class NativeDecimalSchema
          Require(origins.TryAdd(name, origin), "Duplicate projected type.", NativeDecimalUnsupportedReason.DeclarationShape);
      }
      var memberIndex = aggregate!.Elements().Count();
-     if (simpleOnly && ns != target) namespaces.Add(memberIndex, ns);
+     if (foreignGroup)
+     {
+         Require(Elements(member).All(attribute => attribute.Name == Xs + "attribute" &&
+             attribute.Attribute("ref") is null && attribute.Attribute("type") is not null &&
+             Elements(attribute).Count == 0 && ResolveTypeName(attribute) is var type && type.Namespace == Xs &&
+             type.LocalName is "decimal" or "integer" or "string" or "boolean" or "date"),
+             "Foreign default groups require direct local scalar uses.", NativeDecimalUnsupportedReason.Attributes);
+         var name = XName.Get(Name(member), ns);
+         Check(foreignGroupNames.Add(name), "Duplicate foreign default group.");
+         foreignGroups.Add(memberIndex, new(ns, af));
+     }
+     else if (foreignEmpty)
+     {
+         Attributes(member, "name");
+         Require(Elements(member).Count == 0, "Only empty foreign complex types are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
+         Check(foreignEmptyNames.Add(XName.Get(Name(member), ns)), "Duplicate foreign complex type.");
+         foreignEmptyTypes.Add(memberIndex, new(id, ns));
+     }
+     else if (simpleOnly && ns != target) namespaces.Add(memberIndex, ns);
      defaultMembers?.Add(memberIndex);
      aggregate.Add(component);
     }
-    if (defaultGroup is not null) defaultContexts.Add(new(id, defaultGroup, defaultMembers!.ToImmutable()));
+    if (defaultGroup is not null)
+    {
+        if (defaultGroup.NamespaceName != ns)
+        {
+            Require(references.Any(reference => reference.Import && reference.Namespace == defaultGroup.NamespaceName),
+                "The declaring source requires a direct closed import for its foreign default group.", NativeDecimalUnsupportedReason.Attributes);
+            requestedForeignGroups.Add(defaultGroup);
+        }
+        defaultContexts.Add(new(id, defaultGroup, defaultMembers!.ToImmutable()));
+    }
+    originalSources.Add((source, references.Where(reference => reference.Import).Select(reference => reference.Namespace).ToHashSet(StringComparer.Ordinal)));
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
+   if (foreignEmptyNames.Count != 0)
+       foreach (var origin in originalSources)
+           foreach (var element in origin.Source.Descendants(Xs + "element").Where(element => element.Attribute("type") is not null))
+           {
+               token.ThrowIfCancellationRequested();
+               var typeName = ResolveTypeName(element);
+               Require(!foreignEmptyNames.Contains(typeName) || origin.Imports.Contains(typeName.NamespaceName),
+                   "The declaring source requires a direct closed import for its foreign complex type.", NativeDecimalUnsupportedReason.ValueType);
+           }
+   if (foreignEmptyNames.Count != 0)
+       foreach (var origin in originalSources)
+           foreach (var derivation in origin.Source.Descendants().Where(element =>
+               element.Name.Namespace == Xs && element.Name.LocalName is "extension" or "restriction" && element.Attribute("base") is not null))
+           {
+               token.ThrowIfCancellationRequested();
+               Require(!foreignEmptyNames.Contains(ResolveTypeName(derivation, "base")),
+                   "Derivation from a foreign empty complex type is outside this profile.", NativeDecimalUnsupportedReason.ValueType);
+           }
+   Require(foreignGroupNames.IsSubsetOf(requestedForeignGroups), "Unrequested foreign groups are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
-   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable(),defaultContexts.ToImmutable()));
+   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable(),defaultContexts.ToImmutable(),foreignGroups.ToImmutable(),foreignEmptyTypes.ToImmutable()));
   }
   catch(NativeProfileException error){return NativeResult<NativeSchemaAssembly>.Failure(error.Outcome,error.Message,error.UnsupportedReason);}
   catch(EncoderFallbackException){return NativeResult<NativeSchemaAssembly>.Failure(NativeOutcome.Invalid,"Invalid Unicode schema catalog text.");}

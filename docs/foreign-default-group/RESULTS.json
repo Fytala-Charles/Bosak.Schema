@@ -1,0 +1,530 @@
+{
+  "requestSha256": "880a8c7cdb6848ee8b4960ffda2ab93132858938f86ccfece75728d87da3b28d",
+  "reports": {
+    "baseline": {
+      "schemaDllSha256": "035bd009a277fa405bfafa6c3a2b47cbc3ff986c5a02cc847e8778055299a3dd",
+      "rows": [
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-present",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-present",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-missing",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-missing",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-lexical-invalid",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-lexical-invalid",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "included-does-not-inherit-entry-default",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "included-does-not-inherit-entry-default",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-opt-out",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-opt-out",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    "candidate": {
+      "schemaDllSha256": "655c5a15a875432b05ed028de0ab193d19ef3c86a95210f151ef5939f92416fb",
+      "rows": [
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Schema document is absent from the closed catalog.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Schema document is absent from the closed catalog.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Schema document is absent from the closed catalog.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "frozen-root-only",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Schema document is absent from the closed catalog.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign complex and other component shapes remain outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign complex and other component shapes remain outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign complex and other component shapes remain outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-04",
+          "stage": "recovered-closure",
+          "caseId": "Open/open205/open205.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign complex and other component shapes remain outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-present",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-present",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-missing",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-required-missing",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-lexical-invalid",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-lexical-invalid",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "included-does-not-inherit-entry-default",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "included-does-not-inherit-entry-default",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-opt-out",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "AUTH-DEFAULT",
+          "stage": "authored-diagnostic",
+          "caseId": "entry-opt-out",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    }
+  },
+  "signedCore": [
+    {
+      "id": "Bosak.XPath.Api",
+      "version": "1.86.0",
+      "dllSha256": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36"
+    },
+    {
+      "id": "Bosak.XPath.Compiler",
+      "version": "1.86.0",
+      "dllSha256": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36"
+    },
+    {
+      "id": "Bosak.XPath.Core",
+      "version": "1.86.0",
+      "dllSha256": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8"
+    },
+    {
+      "id": "Bosak.XPath.Parser",
+      "version": "1.86.0",
+      "dllSha256": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920"
+    },
+    {
+      "id": "Bosak.XPath.Providers",
+      "version": "1.86.0",
+      "dllSha256": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb"
+    },
+    {
+      "id": "Bosak.XPath.Runtime",
+      "version": "1.86.0",
+      "dllSha256": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04"
+    },
+    {
+      "id": "Bosak.XPath.Standard",
+      "version": "1.86.0",
+      "dllSha256": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67"
+    },
+    {
+      "id": "Bosak.XQuery",
+      "version": "1.86.0",
+      "dllSha256": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0"
+    },
+    {
+      "id": "Bosak.Xslt",
+      "version": "1.86.0",
+      "dllSha256": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+    }
+  ]
+}
