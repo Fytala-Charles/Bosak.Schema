@@ -1,0 +1,11 @@
+{
+  "base": "bfec834faccf192a22400eca7df3a39ddad768a5",
+  "recordedBeforeDiagnosticEdit": true,
+  "productionAdoption": false,
+  "sources": [
+    {"revision":"https://www.w3.org/TR/2009/REC-xml-names-20091208/","sections":["2.2","2.3"]},
+    {"revision":"https://www.w3.org/TR/2006/REC-xml-names11-20060816/","sections":["2.2","2.3"]},
+    {"revision":"https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/","sha256":"5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a","sections":["4.2.3","4.2.6.1","4.2.6.2"]}
+  ],
+  "scope": "One diagnostic overlay reuses the existing relative-or-absolute lexical check for the import namespace attribute. Namespace names are literal strings. Document URI validation and closed-catalog resolution are unchanged."
+}

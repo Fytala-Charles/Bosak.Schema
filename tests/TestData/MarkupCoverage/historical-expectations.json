@@ -959,5 +959,32 @@
       "proposedAssessment": "Invalid"
     },
     "reason": "Isolated candidate compiles a projected named decimal restriction. The original instance has no namespace."
+  },
+  {
+    "owner": "NativeSimpleTypeImportsConsumerTests",
+    "id": "relative-namespace-import",
+    "original": {
+      "id": "relative-namespace-import",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:lib'><xs:import namespace='relative' schemaLocation='lib.xsd'/><xs:element name='r' type='f:D'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:lib' xmlns:f='urn:lib'><xs:simpleType name='D'><xs:restriction base='xs:decimal'><xs:enumeration value='1.23'/></xs:restriction></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>1.2300</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [
+        {
+          "kind": "Decimal",
+          "value": "1.23",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    "changes": {
+      "proposedCompile": "Invalid"
+    },
+    "reason": "The literal namespace relative differs from the supplied document target namespace urn:lib. With lexical admission the existing namespace mismatch rule classifies it Invalid."
   }
 ]

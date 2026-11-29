@@ -1,0 +1,218 @@
+[
+  {
+    "id": "CAT-05",
+    "stage": "frozen-root-only",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\r\ntargetNamespace=\"ns-a\"\r\n>\r\n\t<xsd:import namespace=\"foo\" />\t\r\n\r\n    <xsd:element name=\"foo\"/>\r\n</xsd:schema>\r\n\r\n\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-Schema2006-07-15/schE4/schE4.v",
+        "instance": "<a:foo xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"ns-a schE4.xsd\"\r\n\txmlns:a=\"ns-a\"\r\n>\r\n</a:foo>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-05",
+    "stage": "recovered-closure",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\r\ntargetNamespace=\"ns-a\"\r\n>\r\n\t<xsd:import namespace=\"foo\" />\t\r\n\r\n    <xsd:element name=\"foo\"/>\r\n</xsd:schema>\r\n\r\n\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-Schema2006-07-15/schE4/schE4.v",
+        "instance": "<a:foo xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"ns-a schE4.xsd\"\r\n\txmlns:a=\"ns-a\"\r\n>\r\n</a:foo>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-08",
+    "stage": "frozen-root-only",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\r\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\r\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\r\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\r\n\t<xsd:notation public=\"\u540d\u524d\u7a7a\u9593URI2\" system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\r\n\r\n    \t<xsd:element name=\"foo\">\r\n\t\t<xsd:annotation>\r\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\t\t</xsd:annotation>\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\r\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\r\n\r\n\t<xsd:simpleType name=\"st\">\r\n\t\t<xsd:restriction base=\"xsd:anyURI\">\r\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\r\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\r\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\r\n\t\t</xsd:restriction>\r\n\t</xsd:simpleType>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-08",
+    "stage": "recovered-closure",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\n\t<xsd:notation public=\"\u540d\u524d\u7a7a\u9593URI2\" system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "literal-ascii-root",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='ns-a'><xs:element name='a' type='xs:decimal'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "literal-ascii-root",
+        "instance": "<a xmlns='ns-a'>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "literal-unicode-root",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='?'><xs:element name='a' type='xs:decimal'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "literal-unicode-root",
+        "instance": "<a xmlns='?'>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "literal-is-not-resolved",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='ns-a'><xs:element name='a' type='xs:decimal'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "literal-is-not-resolved",
+        "instance": "<a xmlns='https://literal.test/entry/ns-a'>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "same-relative-namespace-include",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='ns-a' xmlns:p='ns-a'><xs:include schemaLocation='../lib.xsd'/><xs:element name='a' type='p:D'/></xs:schema>",
+      "https://literal.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='ns-a'><xs:simpleType name='D'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "same-relative-namespace-include",
+        "instance": "<a xmlns='ns-a'>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "relative-import-location-independent",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:p='lib'><xs:import namespace='lib' schemaLocation='../lib.xsd'/><xs:element name='a' type='p:D'/></xs:schema>",
+      "https://literal.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='lib'><xs:simpleType name='D'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-import-location-independent",
+        "instance": "<a>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "same-location-different-namespace",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:p='./lib'><xs:import namespace='./lib' schemaLocation='../lib.xsd'/><xs:element name='a' type='p:D'/></xs:schema>",
+      "https://literal.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='lib'><xs:simpleType name='D'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "same-location-different-namespace",
+        "instance": "<a>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "closed-import-missing",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:p='lib'><xs:import namespace='lib' schemaLocation='missing.xsd'/><xs:element name='a' type='p:D'/></xs:schema>",
+      "https://literal.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='lib'><xs:simpleType name='D'><xs:restriction base='xs:decimal'/></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "closed-import-missing",
+        "instance": "<a>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "relative-self-import",
+    "stage": "authored",
+    "rootUri": "https://literal.test/entry/root.xsd",
+    "documents": {
+      "https://literal.test/entry/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='ns-a'><xs:import namespace='ns-a' schemaLocation='root.xsd'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-self-import",
+        "instance": "<a/>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "relative-document-key",
+    "stage": "authored",
+    "rootUri": "root.xsd",
+    "documents": {
+      "root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='ns-a'><xs:element name='a' type='xs:decimal'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-document-key",
+        "instance": "<a xmlns='ns-a'>2</a>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  }
+]
