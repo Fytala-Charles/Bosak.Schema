@@ -1,0 +1,56 @@
+[
+  {
+    "id": "integer-large",
+    "outcome": "Valid",
+    "reason": null,
+    "value": "9223372036854775808"
+  },
+  {
+    "id": "integer-whitespace-and-sign",
+    "outcome": "Valid",
+    "reason": null,
+    "value": "42"
+  },
+  {
+    "id": "integer-fraction",
+    "outcome": "Invalid",
+    "reason": "Unspecified",
+    "value": null
+  },
+  {
+    "id": "integer-capacity",
+    "outcome": "Unsupported",
+    "reason": "RepresentationCapacity",
+    "value": null
+  },
+  {
+    "id": "double-overflow",
+    "outcome": "Valid",
+    "reason": null,
+    "value": "Infinity"
+  },
+  {
+    "id": "double-special",
+    "outcome": "Valid",
+    "reason": null,
+    "value": "Infinity"
+  },
+  {
+    "id": "double-lowercase-invalid",
+    "outcome": "Invalid",
+    "reason": "Unspecified",
+    "value": null
+  },
+  {
+    "id": "double-empty",
+    "outcome": "Invalid",
+    "reason": "Unspecified",
+    "value": null
+  },
+  {
+    "id": "double-capacity",
+    "outcome": "Unsupported",
+    "reason": "RepresentationCapacity",
+    "value": null
+  }
+]

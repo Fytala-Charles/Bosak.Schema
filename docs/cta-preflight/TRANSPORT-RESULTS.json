@@ -1,0 +1,52 @@
+[
+  {
+    "id": "integer-lexical",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "integer-fraction",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "integer-large",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "integer-over-int64",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "double-lexical",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "double-infinity",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "double-nan",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "double-lowercase-invalid",
+    "outcome": false,
+    "error": null
+  },
+  {
+    "id": "double-exponent-overflow",
+    "outcome": true,
+    "error": null
+  },
+  {
+    "id": "double-empty",
+    "outcome": false,
+    "error": null
+  }
+]

@@ -1500,3 +1500,7 @@ The native facet gate still refuses the seven frozen cases. The exact signed Cor
 ## Isolated native integer and string assertions (29 November 2026)
 
 The native experiment evaluates bounded predicates over exact typed values without an XPath focus. The six original integer and string cases match their validities through both facades. [Scope and evidence](native-typed-assertions/README.md).
+
+## Conditional type assignment preflight
+
+Four independent native boundaries remain around the original CTA case, with additional exact castability evidence for the proposed evaluator. [Measured boundaries and staged contract](cta-preflight/README.md).

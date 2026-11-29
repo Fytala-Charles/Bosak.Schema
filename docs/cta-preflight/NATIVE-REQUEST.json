@@ -1,0 +1,162 @@
+[
+  {
+    "id": "CTA/cta0042/cta0042.v01",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "scalar-alternative-only",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"></xs:restriction></xs:simpleType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"a\" type=\"xs:string\"><xs:alternative test=\"@type=&apos;1&apos;\" type=\"T\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "scalar-alternative-only",
+        "instance": "<root><a>42</a></root>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "ordered-unique-particle-control",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"a\" type=\"xs:string\"/><xs:element name=\"b\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "ordered-unique-particle-control",
+        "instance": "<root><a>x</a><b>y</b></root>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "ordered-duplicate-particle-only",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"a\" type=\"xs:string\"/><xs:element name=\"a\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "ordered-duplicate-particle-only",
+        "instance": "<root><a>x</a><a>y</a></root>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "single-repeating-particle-control",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"a\" type=\"xs:string\" minOccurs=\"1\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "single-repeating-particle-control",
+        "instance": "<root><a>x</a><a>y</a></root>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "string-extension-original-attribute-control",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Base\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"type\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"r\" type=\"Base\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "string-extension-original-attribute-control",
+        "instance": "<r type=\"1\">42</r>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "base-attribute-inheritance-only",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Base\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"type\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Derived\"><xs:simpleContent><xs:restriction base=\"Base\"><xs:enumeration value=\"42\"/></xs:restriction></xs:simpleContent></xs:complexType><xs:element name=\"r\" type=\"Derived\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "base-attribute-inheritance-only",
+        "instance": "<r type=\"1\">42</r>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "text-restriction-without-base-attribute-control",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Base\"><xs:simpleContent><xs:extension base=\"xs:string\"></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Derived\"><xs:simpleContent><xs:restriction base=\"Base\"><xs:enumeration value=\"42\"/></xs:restriction></xs:simpleContent></xs:complexType><xs:element name=\"r\" type=\"Derived\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "text-restriction-without-base-attribute-control",
+        "instance": "<r>42</r>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "simple-content-assertion-only",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Base\"><xs:simpleContent><xs:extension base=\"xs:string\"></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Derived\"><xs:simpleContent><xs:restriction base=\"Base\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleContent></xs:complexType><xs:element name=\"r\" type=\"Derived\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "simple-content-assertion-only",
+        "instance": "<r>42</r>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  },
+  {
+    "id": "atomic-castability-only",
+    "stage": "authored-control",
+    "rootUri": "https://cta-preflight.test/case.xsd",
+    "documents": {
+      "https://cta-preflight.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "atomic-castability-only",
+        "instance": "<r>42</r>",
+        "expected": "diagnostic",
+        "schemaExpected": "diagnostic"
+      }
+    ]
+  }
+]
