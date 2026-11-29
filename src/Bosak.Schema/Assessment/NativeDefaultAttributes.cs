@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4 | 28-11-2026 | Qualify original default groups on existing noninteger simple-content extensions. |
 //                      | Charles Korthout | 0.5 | 28-11-2026 | Adopt bounded strict suffix application on original inline owners. |
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
+//                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -32,7 +33,7 @@ internal sealed class NativeDefaultAttributeUses(ImmutableArray<NativeDeclaratio
 
 internal sealed partial class NativeDecimalSchema
 {
-    private bool ClosedDefaultAttributeOptOut { get; set; }
+    private bool ClosedAttributeModel { get; set; }
 
     private static XName? ReadDefaultAttributeGroupName(XElement schema, CancellationToken token)
     {
@@ -98,7 +99,7 @@ internal sealed partial class NativeDecimalSchema
         var members = Elements(complex);
         if (!apply)
         {
-            plan.ClosedDefaultAttributeOptOut = plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null &&
+            plan.ClosedAttributeModel = plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null &&
                 !plan.Root.Type.MixedContent && plan.Root.Type.ContentType is null &&
                 plan.AllMinimum is null && plan.ChoiceMinimum is null &&
                 !members.Any(e => e.Name == Xs + "assert" || e.Name == Xs + "simpleContent" || e.Name == Xs + "complexContent");

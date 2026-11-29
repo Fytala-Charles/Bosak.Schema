@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.2   | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -48,10 +49,14 @@ internal sealed partial class NativeDecimalSchema
   {
    token.ThrowIfCancellationRequested();Attributes(definition,"name");var name=Name(definition,NativeDecimalUnsupportedReason.DeclarationShape);
    Require(name.Length<=256,"Attribute group name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
-   var key=XName.Get(name,targetNamespace);Check(!map.ContainsKey(key),"Duplicate global attribute group.");map.Add(key,definition);
+   var key=XName.Get(name,definition.Annotation<NativeForeignDefaultGroup>()?.NamespaceUri ?? targetNamespace);Check(!map.ContainsKey(key),"Duplicate global attribute group.");map.Add(key,definition);
   }
-  var context=new NativeAttributeGroups(map.ToImmutable(),definition=>CompileAttributes(Elements(definition),targetNamespace,
-   attributeForm,decimalType,stringType,booleanType,integerType,simple,token),token);
+  var context = new NativeAttributeGroups(map.ToImmutable(), definition =>
+  {
+   var foreign = definition.Annotation<NativeForeignDefaultGroup>();
+   return CompileAttributes(Elements(definition), foreign?.NamespaceUri ?? targetNamespace,
+    foreign?.AttributeForm ?? attributeForm, decimalType, stringType, booleanType, integerType, simple, token);
+  }, token);
   schema.AddAnnotation(context);foreach(var key in map.Keys)context.Resolve(key);
  }
 }
