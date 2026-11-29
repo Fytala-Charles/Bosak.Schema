@@ -1588,3 +1588,7 @@ The experimental single-include overloads allow extra prefixed bindings on the i
 ## Shared prefixes across a single include
 
 The experimental single-include overloads use the original included schema’s binding for a shared prefix. Default namespace declarations must match, and the included root must declare each catalog-root prefix. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)
+
+## Catalog-root-only prefixes across an include
+
+The bounded single-include profile accepts catalog-root-only prefixes when the roots share an XML Schema binding and their default declarations match. A prefix used by a type QName in the included document must be declared there. [Scope](local-type-alternatives/include-prefix-isolation/README.md)

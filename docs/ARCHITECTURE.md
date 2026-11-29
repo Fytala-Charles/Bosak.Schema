@@ -1536,3 +1536,7 @@ Single-include catalog assembly copies the original schema-root bindings to each
 ## Shared prefixes across a single include
 
 Copied namespace declarations on an included component shadow the aggregate root’s bindings. The single-include gate requires each catalog-root prefix to be declared by the included schema and checks equality of default declarations. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)
+
+## Catalog-root-only prefixes across an include
+
+For the bounded single-include conditional profile, assembly removes catalog-root-only prefix declarations from the wrapper after copying source bindings onto each component. A shared XML Schema binding permits wrapper serialization without synthesizing a new binding. [Scope](local-type-alternatives/include-prefix-isolation/README.md)

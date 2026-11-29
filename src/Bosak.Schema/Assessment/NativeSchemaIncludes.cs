@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.13  | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
 //                      | Charles Korthout | 0.14  | 29-11-2026     | Preserve include-local namespace prefixes in conditional tables.                         |
 //                      | Charles Korthout | 0.15  | 29-11-2026     | Preserve shared prefix shadowing across one include.                                     |
+//                      | Charles Korthout | 0.16  | 29-11-2026     | Keep catalog-root-only prefixes on their original components.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -194,18 +195,29 @@ internal sealed partial class NativeDecimalSchema
            }
    Require(foreignGroupNames.IsSubsetOf(requestedForeignGroups), "Unrequested foreign groups are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
-   var catalogRoot = parsed[rootId];
-   // Copied source bindings shadow aggregate bindings on each component.
-   // A missing declaration would inherit a binding absent from the original source.
-   bool PreservesNamespaceContext(XElement source) =>
-       (string?)source.Attribute("xmlns") == (string?)catalogRoot.Attribute("xmlns") &&
-       catalogRoot.Attributes().Where(attribute => attribute.Name.Namespace == XNamespace.Xmlns)
-           .All(attribute => source.Attribute(attribute.Name) is not null);
-
-   var supportsLocalAlternatives = defaultContexts.Count == 0 &&
-       ((catalog.Count == 1 && compositionEdges == 0) ||
-        (catalog.Count == 2 && seen.Count == 2 && compositionEdges == 1 && !hasImport && origins.Count == 0 &&
-         parsed.Values.All(source => TargetNamespace(source, true) == target && PreservesNamespaceContext(source))));
+   var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && compositionEdges == 0;
+   if (allowImports && defaultContexts.Count == 0 && catalog.Count == 2 && seen.Count == 2 &&
+       compositionEdges == 1 && !hasImport && origins.Count == 0)
+   {
+       var catalogRoot = parsed[rootId];
+       var included = parsed.Single(entry => entry.Key != rootId).Value;
+       var defaultBinding = (string?)catalogRoot.Attribute("xmlns");
+       if (TargetNamespace(included, true) == target && (string?)included.Attribute("xmlns") == defaultBinding)
+       {
+           var prefixes = catalogRoot.Attributes().Where(attribute => attribute.Name.Namespace == XNamespace.Xmlns).ToArray();
+           var rootOnly = prefixes.Where(attribute => included.Attribute(attribute.Name) is null).ToArray();
+           // Keep a shared schema binding so serialization need not synthesize one for the wrapper.
+           supportsLocalAlternatives = rootOnly.Length == 0 || defaultBinding == Xs.NamespaceName ||
+               prefixes.Any(attribute => attribute.Value == Xs.NamespaceName &&
+                   (string?)included.Attribute(attribute.Name) == Xs.NamespaceName);
+           if (supportsLocalAlternatives && rootOnly.Length != 0 && aggregate!.Descendants(Xs + "alternative").Any())
+           {
+               // Each original top-level component already carries its own source bindings.
+               foreach (var binding in rootOnly)
+                   aggregate.Attribute(binding.Name)!.Remove();
+           }
+       }
+   }
    var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable(),defaultContexts.ToImmutable(),foreignGroups.ToImmutable(),foreignEmptyTypes.ToImmutable(), supportsLocalAlternatives));
   }
   catch(NativeProfileException error){return NativeResult<NativeSchemaAssembly>.Failure(error.Outcome,error.Message,error.UnsupportedReason);}

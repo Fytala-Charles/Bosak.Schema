@@ -1,0 +1,15 @@
+﻿{
+  "base": "6b54ac90398c0828afeab5647a686b2610adebdd",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Keep catalog-root-only prefixes on the original root components in the existing single-include conditional type profile.",
+  "intentionalDeviations": [
+    "Require matching default declarations and a shared XML Schema namespace binding for the assembled wrapper.",
+    "Keep the existing composition, placement and selector limits."
+  ]
+}

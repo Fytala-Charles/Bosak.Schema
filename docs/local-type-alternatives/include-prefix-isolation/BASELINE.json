@@ -1,0 +1,42 @@
+[
+  {
+    "id": "original-prefix",
+    "stage": "authored",
+    "caseId": "original-prefix",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "original-prefix",
+    "stage": "authored",
+    "caseId": "original-prefix",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "undefined-in-include",
+    "stage": "authored",
+    "caseId": "undefined-in-include",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "undefined-in-include",
+    "stage": "authored",
+    "caseId": "undefined-in-include",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

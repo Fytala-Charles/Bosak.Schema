@@ -1700,3 +1700,7 @@ The local namespace-context experiment builds on pushed commit `9764103`. It adm
 ## Shared prefixes across a single include
 
 The local prefix-shadowing experiment builds on pushed commit `a634883`. The included schema can shadow an already-declared catalog-root prefix for conditional type alternatives. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)
+
+## Catalog-root-only prefixes across an include
+
+The local prefix-isolation experiment builds on pushed commit `6b54ac9`. Catalog-root-only prefixes remain available to original root components without entering the included document’s conditional type tables. [Scope](local-type-alternatives/include-prefix-isolation/README.md)

@@ -1534,3 +1534,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Shared prefixes across a single include
 
 29 November 2026. The isolated single-include experiment admits distinct URI bindings for a shared prefix. [Scope](local-type-alternatives/include-prefix-shadowing/README.md)
+
+## Catalog-root-only prefixes across an include
+
+29 November 2026. The conditional type-assignment experiment admits catalog-root-only prefixes in the bounded single-include model. [Scope](local-type-alternatives/include-prefix-isolation/README.md)
