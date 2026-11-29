@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Assert/assert_020/assert_020_2",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n   \n   <xs:element name=\"x\">\n      <xs:simpleType>\n\t    <xs:restriction base=\"xs:integer\">\n\t\t   <xs:assertion test=\"$value eq 100\" />\n\t\t</xs:restriction>\n\t  </xs:simpleType>\n   </xs:element>\n   \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_020/assert_020_2",
+        "instance": "<x>\n  100\n</x>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_021/assert_021_2",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n   \n   <xs:element name=\"x\">\n      <xs:simpleType>\n\t    <xs:restriction base=\"xs:string\">\n\t\t   <xs:assertion test=\"$value eq '100'\"/>\n\t\t</xs:restriction>\n\t  </xs:simpleType>\n   </xs:element>\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_021/assert_021_2",
+        "instance": "<x>\n  100\n</x>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_023/assert_023_2",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n   \n    <xs:element name=\"x\">\n       <xs:simpleType>\n          <xs:restriction base=\"xs:string\">\n             <xs:assertion test=\"$value = '100'\" />\n          </xs:restriction>\n       </xs:simpleType>\n    </xs:element>\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_023/assert_023_2",
+        "instance": "<x>\n  100\n  <!-- test -->\n</x>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CTA/cta0042/cta0042.v01",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_022/assert_022_2",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n   \n    <xs:element name=\"x\">\n       <xs:simpleType>\n          <xs:restriction base=\"xs:integer\">\n             <xs:assertion test=\"$value mod 2 = 0\" />\n          </xs:restriction>\n       </xs:simpleType>\n    </xs:element>\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_022/assert_022_2",
+        "instance": "<x>\n  100\n  <!-- test -->\n</x>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_024/assert_024_2",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n   \n    <xs:element name=\"x\">\n       <xs:simpleType>\n          <xs:restriction base=\"xs:string\">\n             <xs:assertion test=\"normalize-space($value) = '100'\" />\n          </xs:restriction>\n       </xs:simpleType>\n    </xs:element>\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_024/assert_024_2",
+        "instance": "<x>\n  100\n  <!-- test -->\n</x>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+    "stage": "frozen-original",
+    "rootUri": "https://typed-assertion.test/case.xsd",
+    "documents": {
+      "https://typed-assertion.test/case.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\t\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:simpleType name=\"rootType\">\n\t   <xs:restriction base=\"xs:string\">\t\t \n\t\t <xs:assertion test=\"ends-with($value, 'xyz')\"/>\n\t   </xs:restriction>\n\t</xs:simpleType>\t\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on a simple type definition\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v20.xsd\">sdafas34234%23xyZ</root>\n\t\n\t<!-- \n\tTest Case Type: instance invalid test (facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on a simple type definition, \n\t\t\t\t\thaving simpleType, assertions from anyAtomicType type.\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "integer-no-facet-control",
+    "stage": "authored-control",
+    "rootUri": "https://typed-assertion.test/control.xsd",
+    "documents": {
+      "https://typed-assertion.test/control.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:integer'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "integer-no-facet-control",
+        "instance": "<r>100000000000000000000000000000000000001</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-no-facet-control",
+    "stage": "authored-control",
+    "rootUri": "https://typed-assertion.test/control.xsd",
+    "documents": {
+      "https://typed-assertion.test/control.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:string'/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "string-no-facet-control",
+        "instance": "<r> 100 </r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

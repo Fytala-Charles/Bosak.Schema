@@ -1544,3 +1544,7 @@ The local follow-up preserves foreign governing type identity and treats importe
 ## Isolated relative import namespace preflight (29 November 2026)
 
 Relative namespace identity stays literal and distinct from document resolution. Both original catalog refusals remain. [Diagnostic scope and evidence](relative-namespace-preflight/README.md).
+
+## Typed assertion facet preflight (29 November 2026)
+
+The native facet gate still refuses the seven frozen cases. The exact signed Core probe establishes absent-focus behavior and the tested Int64 boundary for integer operations. [Scope and evidence](typed-assertion-preflight/README.md).

@@ -1,0 +1,119 @@
+from pathlib import Path
+import hashlib,json,shutil,subprocess,xml.etree.ElementTree as ET
+
+p=Path(__file__).resolve().parent
+g=p.parent
+r=p.parent.parent/'.worktrees/Schema.TypedAssertionPreflight'
+runtime=p.parent.parent/'.worktrees/Schema.RelativeNamespaceProbe/src/Bosak.Schema/bin/Release/net10.0'
+core_dir=g/'schema-chameleon-production/verified-runner/bin/Release/net10.0'
+relative=json.loads((r/'docs/relative-namespace-preflight/QUALIFICATION.json').read_text())
+digest=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+ns='{http://www.w3.org/2001/XMLSchema}'
+source=[]
+plan=[]
+for rel in ('docs/expanded-conformance','docs/expanded-conformance/cohort2'):
+    lane=r/rel
+    manifest=json.loads((lane/'CASES.json').read_text())
+    for case in manifest['cases']:
+        schema=lane/'upstream'/case['schema']
+        instance=lane/'upstream'/case['instance']
+        xml=ET.parse(schema)
+        facets=[dict(base=restriction.get('base'),test=a.get('test'))
+                for restriction in xml.iter(ns+'restriction') for a in restriction.findall(ns+'assertion')]
+        if not facets:
+            continue
+        uri='https://typed-assertion.test/case.xsd'
+        plan.append(dict(id=case['id'],stage='frozen-original',rootUri=uri,documents={uri:schema.read_bytes().decode('utf-8-sig')},
+                         cases=[dict(id=case['id'],instance=instance.read_bytes().decode('utf-8-sig'),
+                                     expected=case['upstreamExpected'],schemaExpected=case['upstreamSchemaExpected'])]))
+        source.append(dict(id=case['id'],schema=schema.relative_to(r).as_posix(),schemaSha256=digest(schema),
+                           instance=instance.relative_to(r).as_posix(),instanceSha256=digest(instance),facets=facets,
+                           expected=case['upstreamExpected']))
+assert len(source)==7
+assert all(row['facets'] for row in source)
+uri='https://typed-assertion.test/control.xsd'
+for id_, base, lexical in (('integer-no-facet-control','integer','100000000000000000000000000000000000001'),
+                           ('string-no-facet-control','string',' 100 ')):
+    schema=f"<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:{base}'/></xs:schema>"
+    plan.append(dict(id=id_,stage='authored-control',rootUri=uri,documents={uri:schema},
+                     cases=[dict(id=id_,instance=f'<r>{lexical}</r>',expected='valid',schemaExpected='valid')]))
+(p/'ORIGINAL-INPUTS.json').write_text(json.dumps(source,indent=2)+'\n')
+(p/'NATIVE-REQUEST.json').write_text(json.dumps(plan,indent=2)+'\n')
+project=p/'native-runner'
+project.mkdir(exist_ok=True)
+original=(g/'schema-conditional-inclusion/catalog-runner/Program.cs').read_text()
+s=original.replace('NativeSchemaNodeDataSession.Create(uri,docs,options)','NativeSchemaNodeDataSession.Create(docs[uri],options)').replace('NativeSchemaSession.Create(uri,docs,options)','NativeSchemaSession.Create(docs[uri],options)')
+(project/'Program.cs').write_text(s)
+pins={entry['id']:entry['dllSha256'] for entry in relative['signedCore']}
+references=[runtime/'Bosak.Schema.dll',*(core_dir/(name+'.dll') for name in pins)]
+def build(folder,name):
+    folder.mkdir(exist_ok=True)
+    (folder/'Directory.Build.props').write_text('<Project/>')
+    refs=''.join(f'<Reference Include="{f.stem}"><HintPath>{f}</HintPath><Private>true</Private></Reference>' for f in references)
+    (folder/'Probe.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><AssemblyName>'+name+'</AssemblyName><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>'+refs+'</ItemGroup></Project>')
+    subprocess.run(['dotnet','build',str(folder/'Probe.csproj'),'-c','Release'],check=True,timeout=120)
+    out=folder/'bin/Release/net10.0'
+    assert digest(out/'Bosak.Schema.dll')==relative['schemaDllSha256']
+    assert all(digest(out/(key+'.dll'))==value for key,value in pins.items())
+    return out/(name+'.dll')
+native=build(project,'Bosak.Schema.Tests')
+subprocess.run(['dotnet',str(native),str(p/'NATIVE-REQUEST.json'),str(p/'NATIVE-RESULTS.json')],check=True,timeout=120)
+rows=json.loads((p/'NATIVE-RESULTS.json').read_text())
+assert len(rows)==18 and all(row['error'] is None for row in rows)
+print([(row['caseId'],row['compile'],row['nativeDiagnostic']) for row in rows[::2]],flush=True)
+transport=p/'transport'
+transport.mkdir(exist_ok=True)
+header=original.split('using System.Text.Json;')[0]
+body="""using System.Globalization;
+using System.Numerics;
+using System.Text.Json;
+using Bosak.XPath.Api;
+using Bosak.XPath.Core.Xdm;
+using Bosak.XPath.Runtime.Vm;
+internal static class Program
+{
+    private static object Trial(string id, string expression, XdmValue value, bool focus)
+    {
+        try
+        {
+            var context = new EvaluationContext().WithVariable("value", value);
+            if (focus) context = context.WithFocus(value, 1, 1);
+            bool outcome = XPath31Expression.Compile(expression, new CompileOptions { Compatibility = XPathCompatibility.XPath20 })
+                .Evaluate(context).GetEffectiveBooleanValue();
+            return new { id, outcome, error = (string?)null };
+        }
+        catch (Exception error) { return new { id, outcome = (bool?)null, error = error.GetType().Name, message = error.Message }; }
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            var integer = XdmValue.FromInteger(BigInteger.Parse("100000000000000000000000000000000000001", CultureInfo.InvariantCulture));
+            var rows = new[]
+            {
+                Trial("integer-100", "$value eq 100", XdmValue.FromInteger(100), false),
+                Trial("integer-even", "$value mod 2 = 0", XdmValue.FromInteger(100), false),
+                Trial("int64-upper-edge", "$value eq 9223372036854775807", XdmValue.FromInteger(long.MaxValue), false),
+                Trial("int64-first-overflow", "$value mod 2 = 0", XdmValue.FromInteger(BigInteger.Parse("9223372036854775808", CultureInfo.InvariantCulture)), false),
+                Trial("integer-exact", "$value eq 100000000000000000000000000000000000001", integer, false),
+                Trial("integer-odd", "$value mod 2 = 0", integer, false),
+                Trial("string-preserved", "$value eq '100'", XdmValue.FromString(" 100 "), false),
+                Trial("string-comparison", "$value = '100'", XdmValue.FromString(" 100 "), false),
+                Trial("string-normalized-by-expression", "normalize-space($value) = '100'", XdmValue.FromString(" 100 "), false),
+                Trial("string-suffix", "ends-with($value, 'xyz')", XdmValue.FromString("abc"), false),
+                Trial("absent-focus", ". eq 100", XdmValue.FromInteger(100), false),
+                Trial("explicit-focus-control", ". eq 100", XdmValue.FromInteger(100), true),
+                Trial("dynamic-error", "$value idiv 0 = 1", XdmValue.FromInteger(100), false)
+            };
+            File.WriteAllText(args[0], JsonSerializer.Serialize(rows,new JsonSerializerOptions { WriteIndented = true }));
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.Message); return 1; }
+    }
+}
+"""
+(transport/'Program.cs').write_text(header+body)
+dll=build(transport,'TypedAssertionTransport')
+subprocess.run(['dotnet',str(dll),str(p/'TRANSPORT-RESULTS.json')],check=True,timeout=120)
+print((p/'TRANSPORT-RESULTS.json').read_text(),flush=True)
