@@ -1,0 +1,14 @@
+{
+  "base": "2581a3db5b92a86219c80198933d37ec42b22362",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": [
+    {"revision":"https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/","sha256":"5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a","sections":["3.4.2.3","3.4.2.4","3.4.6.3"]},
+    {"revision":"https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/","sections":["4.3.13"]}
+  ],
+  "profile": "Named string simple-content restrictions inherit existing unconstrained attribute uses and can carry bounded typed assertion facets.",
+  "intentionalDeviations": [
+    "The new scope is limited to named restrictions of an existing named string simple-content base.",
+    "Attribute redeclarations, prohibitions, value constraints, wildcard inheritance, complex assertion combinations and restriction chains remain outside this profile."
+  ]
+}

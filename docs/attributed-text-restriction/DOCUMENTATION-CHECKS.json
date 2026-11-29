@@ -1,0 +1,61 @@
+{
+  "pages": [
+    {
+      "file": "README.md",
+      "htmlSha256": "157cae81ab58421650bec2794cc6667485b93c9973b5a910da02618648e1c91d"
+    },
+    {
+      "file": "ROADMAP.md",
+      "htmlSha256": "e0a170e5140a2cf42bfc6579ecd8899dd2ce0b85159f7bc661960d6455d49785"
+    },
+    {
+      "file": "AGENTS.md",
+      "htmlSha256": "33df1e67a03b43178992555e8ef410e2a7117b5f3c6be3f28d873e8353e01d91"
+    },
+    {
+      "file": ".kimi/HANDOVER.md",
+      "htmlSha256": "895853f5074c80327963926354c68591e78e77de416592c905d512b04e655dd0"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "htmlSha256": "b8f685083fb72184541687501826d262d2509bd4148cf97f851eb260f1f0e130"
+    },
+    {
+      "file": "docs/FEATURE_REQUESTS.md",
+      "htmlSha256": "d75fbb153d9c3d9b4343b5f3c5207abcdbe6edf4cd7342f504e42e620a8d1e5c"
+    },
+    {
+      "file": "docs/INTEGRATION.md",
+      "htmlSha256": "61acb75f5f160eeb282e79b4621de25882b103a998dd25099000dafdf55e14e1"
+    },
+    {
+      "file": "docs/AGENT_HANDOVER.md",
+      "htmlSha256": "787e75bd4599806ca97ad02277e44a9a8061889c788bfe25e1334f8f02a6258f"
+    },
+    {
+      "file": "docs/NUGET_README.md",
+      "htmlSha256": "b5ad9f2f193f732b3976d5b786506b2030aae6ed75b597914d2c17cace800770"
+    },
+    {
+      "file": "docs/attributed-text-restriction/README.md",
+      "htmlSha256": "e3e8165e4cd2620b7369dff5953a3802d817bd54e0a17e5d50a0a99e55d1e1e1"
+    },
+    {
+      "file": "docs/cta-preflight/NEXT-CONTRACT.md",
+      "htmlSha256": "410589b9682d1190bc073b9dbf519ab0fb2ec77eaaaf1bd3daf485a73bef69f2"
+    },
+    {
+      "file": "docs/SPECIFICATION_COVERAGE.md",
+      "htmlSha256": "0d54d0c6c86cc2cf5349d1bbcec912a3c7e08d8bea4cf09f8b5265b80d2b6fd1"
+    },
+    {
+      "file": "docs/ADR-063-suffix-instance-type-refusal.md",
+      "htmlSha256": "3f3d116300bde8809d3b544ab4366ba5433226f4a9b07259de236b32be938beb"
+    }
+  ],
+  "localLinks": 1263,
+  "programmaticHtmlOnly": true,
+  "visualAcceptance": false,
+  "managedAssetsChanged": false,
+  "cssSha256": "d150852e9fff17771901991a725abccd875478b6ed31fd1e82f1b433f13f9ccb"
+}

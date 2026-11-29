@@ -1,0 +1,12 @@
+{
+  "facadeTrials": 258,
+  "outcomesAndDiagnosticsUnchanged": true,
+  "perFacade": {
+    "match": 81,
+    "unsupported": 48,
+    "mismatch": 0,
+    "harnessError": 0
+  },
+  "baselineSha256": "41bb49d85b7956ab8ebe8540eed87c115c8b6219ea18784aeb20c2d5cb29c580",
+  "candidateSha256": "41bb49d85b7956ab8ebe8540eed87c115c8b6219ea18784aeb20c2d5cb29c580"
+}

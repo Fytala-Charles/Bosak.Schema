@@ -1,0 +1,20 @@
+[
+  {
+    "id": "CTA/cta0042/cta0042.v01",
+    "schema": "docs/expanded-conformance/upstream/saxonData/CTA/cta0042.xsd",
+    "schemaSha256": "f24edb2b2797c978a6c2db0cf536867b1816df5a05b59bc4c4955231cdaab500",
+    "instance": "docs/expanded-conformance/upstream/saxonData/CTA/cta0042.v01.xml",
+    "instanceSha256": "fd0f32b7a1ade611cb2be07531e35cf8f4490afe971de3cf06341c8362a87e8a",
+    "facets": [
+      {
+        "base": "zz",
+        "test": "$value castable as xs:integer"
+      },
+      {
+        "base": "zz",
+        "test": "$value castable as xs:double"
+      }
+    ],
+    "expected": "valid"
+  }
+]
