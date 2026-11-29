@@ -1502,3 +1502,7 @@ The local follow-up preserves foreign governing type identity and treats importe
 ## Isolated native integer and string assertions (29 November 2026)
 
 The native experiment evaluates bounded predicates over exact typed values without an XPath focus. The six original integer and string cases match their validities through both facades. [Scope and evidence](native-typed-assertions/README.md).
+
+## Isolated native string castability assertions
+
+The bounded experiment checks integer or double lexical castability without changing the original string facts. Capacity refusal remains distinct from a false predicate. [Scope and results](native-castability/README.md).

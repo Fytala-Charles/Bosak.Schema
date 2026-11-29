@@ -1504,3 +1504,7 @@ The native experiment evaluates bounded predicates over exact typed values witho
 ## Conditional type assignment preflight
 
 Four independent native boundaries remain around the original CTA case, with additional exact castability evidence for the proposed evaluator. [Measured boundaries and staged contract](cta-preflight/README.md).
+
+## Isolated native string castability assertions
+
+The bounded experiment checks integer or double lexical castability without changing the original string facts. Capacity refusal remains distinct from a false predicate. [Scope and results](native-castability/README.md).

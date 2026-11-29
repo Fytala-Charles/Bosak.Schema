@@ -1,0 +1,16 @@
+{
+  "base": "da0627919a785dc9dcce406819e300654817243b",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": [
+    {"revision":"https://www.w3.org/TR/2010/REC-xpath20-20101214/","sections":["3.10.3"]},
+    {"revision":"https://www.w3.org/TR/2010/REC-xpath-functions-20101214/","sections":["17.1.1","17.1.3.4"]},
+    {"revision":"https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/","sections":["3.3.5","4.3.13.3"]}
+  ],
+  "profile": "The parsed native string value is castable as an explicitly namespace-bound xs:integer or xs:double.",
+  "intentionalDeviations": [
+    "Use the existing bounded XSD 1.1 native lexical parsers, including their capacities and double +INF.",
+    "Only the singleton string operand and two required atomic targets are admitted. Optional types, arbitrary operands, broader target families, and focus are outside scope.",
+    "A malformed lexical input yields false. A parser implementation capacity refusal remains Unsupported."
+  ]
+}
