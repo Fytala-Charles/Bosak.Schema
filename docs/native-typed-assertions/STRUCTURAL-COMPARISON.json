@@ -1,0 +1,38 @@
+{
+  "lanes": [
+    {
+      "nodeData": false,
+      "cases": 129,
+      "counts": {
+        "match": 81,
+        "unsupported": 48
+      },
+      "newMatches": [
+        "Assert/assert_020/assert_020_2",
+        "Assert/assert_021/assert_021_2",
+        "Assert/assert_023/assert_023_2",
+        "Assert/assert_022/assert_022_2",
+        "Assert/assert_024/assert_024_2",
+        "assertion/d4_3_15ii20/d4_3_15ii20i"
+      ]
+    },
+    {
+      "nodeData": true,
+      "cases": 129,
+      "counts": {
+        "match": 81,
+        "unsupported": 48
+      },
+      "newMatches": [
+        "Assert/assert_020/assert_020_2",
+        "Assert/assert_021/assert_021_2",
+        "Assert/assert_023/assert_023_2",
+        "Assert/assert_022/assert_022_2",
+        "Assert/assert_024/assert_024_2",
+        "assertion/d4_3_15ii20/d4_3_15ii20i"
+      ]
+    }
+  ],
+  "totalFacadeExecutions": 258,
+  "nativeResultSha256": "41bb49d85b7956ab8ebe8540eed87c115c8b6219ea18784aeb20c2d5cb29c580"
+}

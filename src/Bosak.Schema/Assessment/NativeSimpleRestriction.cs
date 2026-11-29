@@ -50,6 +50,7 @@
 //                      | Charles Korthout | 0.36 | 27-11-2026     | Preserve original anonymous compound restriction bases and inherited facets.             |
 //                      | Charles Korthout | 0.37 | 27-11-2026     | Preserve anonymous decimal/text bases and original facet source identities.              |
 //                      | Charles Korthout | 0.38 | 28-11-2026 | Admit original named integer bases through existing exact inherited facets. |
+//                      | Charles Korthout | 1.1   | 29-11-2026     | Prototype bounded typed simple-type assertion facets.                                      |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -75,6 +76,7 @@ internal sealed partial class NativeDecimalSchema
             Check(restriction.Attribute("base") is null && inlineBases.Length == 1 && ReferenceEquals(Elements(restriction)[0], inlineBases[0]),
                 "Restriction requires one leading inline base or a base attribute, not both.");
             var inlineBase = CompileRestriction(inlineBases[0], null, "", limits, maxStringCharacters, patternCompilation, simple, inlineDepth + 1);
+            Require(inlineBase.AtomicAssertions.IsEmpty, "Assertion inheritance through an inline base is outside this experiment.", NativeDecimalUnsupportedReason.AssertionGrammar);
             if (!inlineBase.IsCompound)
             {
                 var scalar = CompileAnonymousScalarBase(restriction, inlineBases[0], inlineBase, name, namespaceUri,
@@ -87,10 +89,16 @@ internal sealed partial class NativeDecimalSchema
                 compoundFacets: NativeCompoundFacets.Compile(restriction, inlineBase, limits, maxStringCharacters!.Value, patternCompilation, inlineBases[0]));
         }
         var baseName = ResolveTypeName(restriction, "base");
+        simple.TryGetValue(baseName, out var assertionBase);
+        var atomicAssertions = PrepareAtomicAssertions(restriction, assertionBase, limits, maxStringCharacters, patternCompilation);
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var numericBase) &&
             (baseName == Xs + "decimal" || numericBase.IsInteger || numericBase.Facets is not null) &&
             (numericBase.NumericPatterns is not null || Elements(restriction).Any(f => f.Name == Xs + "pattern")))
-            return CompileNumericPatternRestriction(restriction, name, namespaceUri, baseName, numericBase, limits, patternCompilation);
+        {
+            var patterned = CompileNumericPatternRestriction(restriction, name, namespaceUri, baseName, numericBase, limits, patternCompilation);
+            patterned.AtomicAssertions = atomicAssertions;
+            return patterned;
+        }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var newBase))
         {
             if (newBase.GregorianKind is { } gregorianKind) return new NativeType(name, false, namespaceUri, gregorianKind: gregorianKind, baseName: baseName, derivationBase: newBase,
@@ -142,13 +150,13 @@ internal sealed partial class NativeDecimalSchema
         }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var textBase) && textBase.IsString)
             return new NativeType(name, false, namespaceUri, isString: true, textKind: textBase.TextKind,
-                textFacets: NativeTextFacets.Compile(restriction, textBase, maxStringCharacters.Value, patternCompilation), baseName: baseName, derivationBase: textBase);
+                textFacets: NativeTextFacets.Compile(restriction, textBase, maxStringCharacters.Value, patternCompilation), baseName: baseName, derivationBase: textBase) { AtomicAssertions = atomicAssertions };
         if (maxStringCharacters is not null && baseName == Xs + "integer")
             return new NativeType(name, false, namespaceUri, isInteger: true,
-                integerFacets: NativeIntegerFacets.Compile(restriction, limits), baseName: baseName);
+                integerFacets: NativeIntegerFacets.Compile(restriction, limits), baseName: baseName) { AtomicAssertions = atomicAssertions };
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var inherited) && inherited.IsInteger)
         {
-            foreach (var facet in Elements(restriction))
+            foreach (var facet in OrdinaryRestrictionFacets(restriction))
             {
                 Require(facet.Name.Namespace == Xs && facet.Name.LocalName is "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive" or "totalDigits" or "fractionDigits" or "enumeration",
                     "Excluded integer facet syntax.", NativeDecimalUnsupportedReason.ValueType);
@@ -157,7 +165,7 @@ internal sealed partial class NativeDecimalSchema
             }
             return new NativeType(name, false, namespaceUri, isInteger: true,
                 integerFacets: NativeIntegerFacets.CompileDerived(restriction, inherited.IntegerFacets, limits),
-                baseName: baseName, derivationBase: inherited);
+                baseName: baseName, derivationBase: inherited) { AtomicAssertions = atomicAssertions };
         }
         throw new NativeProfileException(NativeOutcome.Unsupported, "Only admitted direct scalar restrictions are supported.", NativeDecimalUnsupportedReason.ValueType);
     }

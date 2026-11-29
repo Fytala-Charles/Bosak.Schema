@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Bound identity facet literals without applying document graph checks |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.3 | 27-11-2026     | Preserve anonymous decimal/text bases and original facet source identities.              |
+//                      | Charles Korthout | 0.4   | 29-11-2026     | Prototype bounded typed simple-type assertion facets.                                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -41,7 +42,7 @@ internal sealed class NativeTextFacets(NativeTextFacets? parent,int whitespace,b
         int? length=null,minimum=null,maximum=null;
         var entries=ImmutableHashSet.CreateBuilder<string>(StringComparer.Ordinal);var enumCount=0;
         var patterns=ImmutableArray.CreateBuilder<NativePattern>();var fixedValues=ImmutableDictionary.CreateBuilder<string,int>(StringComparer.Ordinal);
-        var seen=new HashSet<string>(StringComparer.Ordinal);var facets=NativeDecimalSchema.Elements(restriction).Where(f=>!ReferenceEquals(f,inlineBase)).ToArray();
+        var seen=new HashSet<string>(StringComparer.Ordinal);var facets=NativeDecimalSchema.OrdinaryRestrictionFacets(restriction).Where(f=>!ReferenceEquals(f,inlineBase)).ToArray();
         // Whitespace applies to every literal irrespective of facet source order.
         foreach(var facet in facets.Where(f=>f.Name.LocalName=="whiteSpace"))
         {
@@ -72,6 +73,7 @@ internal sealed class NativeTextFacets(NativeTextFacets? parent,int whitespace,b
                 if(!NativeTextRules.Accepts(value,baseType.TextKind))Invalid("Enumeration outside lexical family.");
                 NativeDecimalSchema.Require(parent is null || !parent.HasPatterns,"Enumeration over patterned text ancestors awaits qualification.",NativeDecimalUnsupportedReason.ValueType);
                 if(parent is not null&&!parent.Accepts(value,compilation.MatchingBudget))Invalid("Enumeration outside base value space.");
+                if(!baseType.AtomicAssertions.All(assertion => assertion.Accepts(value)))Invalid("Enumeration violates a base assertion.");
                 entries.Add(value);
             }
             else

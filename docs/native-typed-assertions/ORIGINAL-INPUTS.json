@@ -1,0 +1,104 @@
+[
+  {
+    "id": "Assert/assert_020/assert_020_2",
+    "schema": "docs/expanded-conformance/upstream/ibmData/mixed/assertions/whitespace/test1.xsd",
+    "schemaSha256": "a2e707ff1bd2be0bf8494a00c79789905135cf75b0cc784f2074953845b4eeed",
+    "instance": "docs/expanded-conformance/upstream/ibmData/mixed/assertions/whitespace/test1.xml",
+    "instanceSha256": "ffc7483abee91efacc2205d6f9f0579a7beb8c06110c96df4664919f1b34cb9b",
+    "facets": [
+      {
+        "base": "xs:integer",
+        "test": "$value eq 100"
+      }
+    ],
+    "expected": "valid"
+  },
+  {
+    "id": "Assert/assert_021/assert_021_2",
+    "schema": "docs/expanded-conformance/upstream/ibmData/mixed/assertions/whitespace/test2.xsd",
+    "schemaSha256": "58c925821586cc543fc5167515de23c58c8b69cf746e0ce0affc3bd7ac8b7095",
+    "instance": "docs/expanded-conformance/upstream/ibmData/mixed/assertions/whitespace/test1.xml",
+    "instanceSha256": "ffc7483abee91efacc2205d6f9f0579a7beb8c06110c96df4664919f1b34cb9b",
+    "facets": [
+      {
+        "base": "xs:string",
+        "test": "$value eq '100'"
+      }
+    ],
+    "expected": "invalid"
+  },
+  {
+    "id": "Assert/assert_023/assert_023_2",
+    "schema": "docs/expanded-conformance/upstream/ibmData/mixed/assertions/whitespace/test4.xsd",
+    "schemaSha256": "2d42eb8a9e55fcfd492df02aa18e2a423125ce6b108dd7485c351607abba02bb",
+    "instance": "docs/expanded-conformance/upstream/ibmData/mixed/assertions/whitespace/test3.xml",
+    "instanceSha256": "ad3273e0971eb4730ae8b28dcf6bf938914beb500ee880933925029cbdfec678",
+    "facets": [
+      {
+        "base": "xs:string",
+        "test": "$value = '100'"
+      }
+    ],
+    "expected": "invalid"
+  },
+  {
+    "id": "CTA/cta0042/cta0042.v01",
+    "schema": "docs/expanded-conformance/upstream/saxonData/CTA/cta0042.xsd",
+    "schemaSha256": "f24edb2b2797c978a6c2db0cf536867b1816df5a05b59bc4c4955231cdaab500",
+    "instance": "docs/expanded-conformance/upstream/saxonData/CTA/cta0042.v01.xml",
+    "instanceSha256": "fd0f32b7a1ade611cb2be07531e35cf8f4490afe971de3cf06341c8362a87e8a",
+    "facets": [
+      {
+        "base": "zz",
+        "test": "$value castable as xs:integer"
+      },
+      {
+        "base": "zz",
+        "test": "$value castable as xs:double"
+      }
+    ],
+    "expected": "valid"
+  },
+  {
+    "id": "Assert/assert_022/assert_022_2",
+    "schema": "docs/expanded-conformance/cohort2/upstream/ibmData/mixed/assertions/whitespace/test3.xsd",
+    "schemaSha256": "19aea324b9d41f24f78fa53ee7271982405f7cc855cba4505f103b6837048a53",
+    "instance": "docs/expanded-conformance/cohort2/upstream/ibmData/mixed/assertions/whitespace/test3.xml",
+    "instanceSha256": "ad3273e0971eb4730ae8b28dcf6bf938914beb500ee880933925029cbdfec678",
+    "facets": [
+      {
+        "base": "xs:integer",
+        "test": "$value mod 2 = 0"
+      }
+    ],
+    "expected": "valid"
+  },
+  {
+    "id": "Assert/assert_024/assert_024_2",
+    "schema": "docs/expanded-conformance/cohort2/upstream/ibmData/mixed/assertions/whitespace/test5.xsd",
+    "schemaSha256": "45202ca588b2e495715db2067a87df04b6202825d4a8e96ab5b8bf6bf3567e1b",
+    "instance": "docs/expanded-conformance/cohort2/upstream/ibmData/mixed/assertions/whitespace/test3.xml",
+    "instanceSha256": "ad3273e0971eb4730ae8b28dcf6bf938914beb500ee880933925029cbdfec678",
+    "facets": [
+      {
+        "base": "xs:string",
+        "test": "normalize-space($value) = '100'"
+      }
+    ],
+    "expected": "valid"
+  },
+  {
+    "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+    "schema": "docs/expanded-conformance/cohort2/upstream/ibmData/instance_invalid/D4_3_15/d4_3_15ii20.xsd",
+    "schemaSha256": "6916727efcf25b739f2412f752bd7170144155258e23863c4251b71b671d4178",
+    "instance": "docs/expanded-conformance/cohort2/upstream/ibmData/instance_invalid/D4_3_15/d4_3_15ii20.xml",
+    "instanceSha256": "5fdeda55c0ca8c5832ba06819733e8a098449de2f2c83f3cd50d3002fbef6369",
+    "facets": [
+      {
+        "base": "xs:string",
+        "test": "ends-with($value, 'xyz')"
+      }
+    ],
+    "expected": "invalid"
+  }
+]

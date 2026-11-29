@@ -1498,3 +1498,7 @@ The bounded prototype preserves original foreign attribute form and canonical gr
 ## Isolated imported empty complex types (29 November 2026)
 
 The local follow-up preserves foreign governing type identity and treats imported empty attribute models as closed. Both original recovered open205 instances match their expected verdicts in the experiment. [Scope and evidence](foreign-empty-type/README.md).
+
+## Isolated native integer and string assertions (29 November 2026)
+
+The native experiment evaluates bounded predicates over exact typed values without an XPath focus. The six original integer and string cases match their validities through both facades. [Scope and evidence](native-typed-assertions/README.md).

@@ -1548,3 +1548,7 @@ Relative namespace identity stays literal and distinct from document resolution.
 ## Typed assertion facet preflight (29 November 2026)
 
 The native facet gate still refuses the seven frozen cases. The exact signed Core probe establishes absent-focus behavior and the tested Int64 boundary for integer operations. [Scope and evidence](typed-assertion-preflight/README.md).
+
+## Isolated native integer and string assertions (29 November 2026)
+
+The native experiment evaluates bounded predicates over exact typed values without an XPath focus. The six original integer and string cases match their validities through both facades. [Scope and evidence](native-typed-assertions/README.md).

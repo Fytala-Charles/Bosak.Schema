@@ -1,0 +1,62 @@
+[
+  {
+    "caseId": "Assert/assert_020/assert_020_2",
+    "nodeData": false,
+    "verdict": "Valid"
+  },
+  {
+    "caseId": "Assert/assert_020/assert_020_2",
+    "nodeData": true,
+    "verdict": "Valid"
+  },
+  {
+    "caseId": "Assert/assert_021/assert_021_2",
+    "nodeData": false,
+    "verdict": "Invalid"
+  },
+  {
+    "caseId": "Assert/assert_021/assert_021_2",
+    "nodeData": true,
+    "verdict": "Invalid"
+  },
+  {
+    "caseId": "Assert/assert_023/assert_023_2",
+    "nodeData": false,
+    "verdict": "Invalid"
+  },
+  {
+    "caseId": "Assert/assert_023/assert_023_2",
+    "nodeData": true,
+    "verdict": "Invalid"
+  },
+  {
+    "caseId": "Assert/assert_022/assert_022_2",
+    "nodeData": false,
+    "verdict": "Valid"
+  },
+  {
+    "caseId": "Assert/assert_022/assert_022_2",
+    "nodeData": true,
+    "verdict": "Valid"
+  },
+  {
+    "caseId": "Assert/assert_024/assert_024_2",
+    "nodeData": false,
+    "verdict": "Valid"
+  },
+  {
+    "caseId": "Assert/assert_024/assert_024_2",
+    "nodeData": true,
+    "verdict": "Valid"
+  },
+  {
+    "caseId": "assertion/d4_3_15ii20/d4_3_15ii20i",
+    "nodeData": false,
+    "verdict": "Invalid"
+  },
+  {
+    "caseId": "assertion/d4_3_15ii20/d4_3_15ii20i",
+    "nodeData": true,
+    "verdict": "Invalid"
+  }
+]
