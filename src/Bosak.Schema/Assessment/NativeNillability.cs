@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Preserve original comment and PI nodes while validating content contributions |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.4 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
+//                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype ordered local type alternatives.                                               |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 namespace Bosak.Schema;
@@ -27,9 +28,9 @@ internal sealed partial class NativeDecimalSchema
   Require(raw.Length<=256,"Nillability Boolean source capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var value=Collapse(raw);Check(value is "true" or "false" or "1" or "0","Invalid nillability Boolean.");return value is "true" or "1";
  }
  private static bool ReadNillable(XElement source)=>source.Attribute("nillable") is { } flag && NilBoolean(flag.Value);
- private static NativeDeclaration ElementDeclaration(XElement source,string name,NativeType type,int min,int max,string ns,NativeDecimalSchema? container=null)
+ private static NativeDeclaration ElementDeclaration(XElement source,string name,NativeType type,int min,int max,string ns,NativeDecimalSchema? container=null, NativeLocalTypeTable? localTypeTable = null)
  {
-  var nil=ReadNillable(source);Require(!nil || !type.IsComplex || type.IsAnyType,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);return new NativeDeclaration(name,type,min,max,ns){IsNillable=nil,Container=container,ValueConstraint=CompileValueConstraint(source,type)};
+  var nil=ReadNillable(source);Require(!nil || !type.IsComplex || type.IsAnyType,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);return new NativeDeclaration(name,type,min,max,ns){IsNillable=nil,Container=container,LocalTypeTable=localTypeTable,ValueConstraint=CompileValueConstraint(source,type)};
  }
  private static NativeElementState? NilledState(XElement element,NativeDeclaration declaration,NativeType selected)
  {

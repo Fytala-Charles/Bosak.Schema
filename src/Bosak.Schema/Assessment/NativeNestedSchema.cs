@@ -53,6 +53,7 @@
 //                      | Charles Korthout | 0.44 | 28-11-2026 | Apply independent default groups before nested effective-attribute budgets. |
 //                      | Charles Korthout | 0.45 | 28-11-2026 | Retain scoped opt-out closure on aliases and descendant assessment. |
 //                      | Charles Korthout | 1.1   | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
+//                      | Charles Korthout | 1.2   | 29-11-2026     | Prototype ordered local type alternatives.                                               |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -89,7 +90,7 @@ internal sealed partial class NativeDecimalSchema
     private static NativeDecimalSchema CompileNestedSchema(XElement schema, XElement[] types, XElement[] declarations,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
-        Dictionary<XName, NativeType> simple, NativeNumericLimits limits, int maxStringCharacters, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, NativePatternCompilation patternCompilation)
+        Dictionary<XName, NativeType> simple, NativeNumericLimits limits, int maxStringCharacters, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, NativePatternCompilation patternCompilation, bool allowLocalAlternatives)
     {
         // Structural assertions are parsed eagerly on each complex owner below.
         var definitions = types.Where(t => t.Name == Xs + "complexType")
@@ -219,6 +220,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(min is 0 or 1 && max is >= 1 and <= 16 && min <= max, "Occurrence outside the finite profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
                 NativeDecimalSchema? container = null;
+                NativeLocalTypeTable? localTypeTable = null;
                 NativeType type;
                 if (IsAnyTypeElement(local))
                 {
@@ -226,10 +228,19 @@ internal sealed partial class NativeDecimalSchema
                 }
                 else if (local.Attribute("type") is not null)
                 {
-                    Require(inline.Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    bool hasAlternatives = inline.Count != 0 && inline.All(child => child.Name == Xs + "alternative");
+                    Require(inline.Count == 0 || hasAlternatives && allowLocalAlternatives && definitions.ContainsKey(ResolveTypeName(local)),
+                        "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     var typeName = ResolveTypeName(local);
                     if (definitions.ContainsKey(typeName)) { container = Resolve(typeName); type = container.Root.Type; }
                     else type = ResolveScalarType(local, decimalType, stringType, booleanType, integerType, simple);
+
+                    if (hasAlternatives)
+                    {
+                        Require(min == 1 && max == 1 && local.Attribute("nillable") is null && !HasValueConstraint(local),
+                            "Conditional type assignment requires an ordinary fixed-one local declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        localTypeTable = CompileLocalTypeTable(inline, container!, definitions, Resolve, cancellationToken);
+                    }
                 }
                 else if (inline.Count == 1 && anonymousSimple.TryGetValue(inline[0], out var anonymousType))
                     type = anonymousType;
@@ -242,7 +253,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
-                var particle = ElementDeclaration(local, name, type, min, max, ns, container);
+                var particle = ElementDeclaration(local, name, type, min, max, ns, container, localTypeTable);
                 compilingParticles.Remove(local); particles.Add(local, particle); children.Add(particle);
             }
             return children.ToImmutable();
@@ -301,7 +312,13 @@ internal sealed partial class NativeDecimalSchema
     {
         cancellationToken.ThrowIfCancellationRequested();
         CheckConcreteDeclaration(declaration);
-        var effectiveType = ResolveInstanceType(element, declaration.Type);
+        if (declaration.LocalTypeTable is { } table)
+        {
+            Require(element.Attribute(Xsi + "type") is null,
+                "Instance type overrides on conditional declarations are outside this profile.", NativeDecimalUnsupportedReason.ValueType);
+            plan = table.Select(element) ?? plan;
+        }
+        var effectiveType = ResolveInstanceType(element, declaration.LocalTypeTable is null ? declaration.Type : plan.Root.Type);
         if (NilledState(element, declaration, effectiveType) is { } nilled)
         {
             var ownerIndex = states.Count;

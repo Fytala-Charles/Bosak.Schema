@@ -91,6 +91,7 @@
 //                      | Charles Korthout | 1.70  | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
 //                      | Charles Korthout | 1.71  | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 //                      | Charles Korthout | 1.72  | 29-11-2026     | Prototype bounded typed simple-type assertion facets.                                      |
+//                      | Charles Korthout | 1.73  | 29-11-2026     | Prototype ordered local type alternatives.                                               |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -273,7 +274,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
                     defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType!, integerType!, simple,
-                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation);
+                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, importedTypeNamespaces is null);
                 nested.GlobalAttributeDeclarations = globalAttributes.Values;
                 nested.HasStrictAttributeWildcards = root.Descendants(Xs + "anyAttribute").Any();
                 nested.CompleteAbstractMetadata(root, cancellationToken);
@@ -1059,6 +1060,7 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
 internal sealed class NativeDeclaration(string name, NativeType type, int minOccurs, int maxOccurs, string namespaceUri = "", bool isAttribute = false, NativeDeclaration? referencedDeclaration = null)
 {
     internal NativeDecimalSchema? Container { get; init; }
+    internal NativeLocalTypeTable? LocalTypeTable { get; init; }
     internal bool IsAttribute { get; } = isAttribute;
     internal NativeDeclaration CanonicalDeclaration => referencedDeclaration ?? this;
     internal string Name { get; } = name;

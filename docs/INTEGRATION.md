@@ -1564,3 +1564,7 @@ The bounded experiment checks integer or double lexical castability without chan
 ## Isolated attributed string restrictions
 
 The named string restriction inherits canonical base attribute uses and applies bounded typed assertion facets. The unchanged CTA original retains its type-selection refusal. [Scope and evidence](attributed-text-restriction/README.md).
+
+## Isolated ordered local type alternatives
+
+The bounded prototype selects a named string plan from original attribute texts and retains the local declaration identity. The original CTA case now reaches the same-name particle boundary. [Scope and evidence](local-type-alternatives/README.md).

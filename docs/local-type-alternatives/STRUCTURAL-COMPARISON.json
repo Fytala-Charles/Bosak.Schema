@@ -1,0 +1,50 @@
+{
+  "facadeTrials": 258,
+  "allVerdictsUnchanged": true,
+  "perFacade": {
+    "match": 81,
+    "unsupported": 48,
+    "mismatch": 0,
+    "harnessError": 0
+  },
+  "diagnosticChanges": [
+    {
+      "caseId": "CTA/cta0042/cta0042.v01",
+      "nodeData": false,
+      "before": "Inline and named types cannot coexist.",
+      "after": "Duplicate expanded local name."
+    },
+    {
+      "caseId": "CTA/cta0042/cta0042.v01",
+      "nodeData": true,
+      "before": "Inline and named types cannot coexist.",
+      "after": "Duplicate expanded local name."
+    },
+    {
+      "caseId": "CTA/typeAlternatives_004/typeAlternatives_004_2",
+      "nodeData": false,
+      "before": "Inline and named types cannot coexist.",
+      "after": "Conditional type assignment requires a named bounded string simple-content base."
+    },
+    {
+      "caseId": "CTA/typeAlternatives_004/typeAlternatives_004_2",
+      "nodeData": true,
+      "before": "Inline and named types cannot coexist.",
+      "after": "Conditional type assignment requires a named bounded string simple-content base."
+    },
+    {
+      "caseId": "CTA/typeAlternatives_004/typeAlternatives_004_3",
+      "nodeData": false,
+      "before": "Inline and named types cannot coexist.",
+      "after": "Conditional type assignment requires a named bounded string simple-content base."
+    },
+    {
+      "caseId": "CTA/typeAlternatives_004/typeAlternatives_004_3",
+      "nodeData": true,
+      "before": "Inline and named types cannot coexist.",
+      "after": "Conditional type assignment requires a named bounded string simple-content base."
+    }
+  ],
+  "baselineSha256": "b7c9bdc57d243946e11c670bc62e22c101d2531111ce8fcf91e74d7e1f8bcb0f",
+  "candidateSha256": "d0fd57743e582c145d24c685198b2302e7276c0bbff3c3f460441172335686be"
+}

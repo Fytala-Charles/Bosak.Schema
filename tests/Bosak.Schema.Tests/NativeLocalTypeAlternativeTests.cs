@@ -1,0 +1,168 @@
+﻿// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 29 November 2026
+// PURPOSE              : Verifies ordered local alternatives and retained declaration authority.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Xml.Linq;
+using Xunit;
+
+namespace Bosak.Schema.Tests;
+
+/// <summary>Tests bounded local type tables over original untyped attributes.</summary>
+public sealed class NativeLocalTypeAlternativeTests
+{
+    private static NativeSchemaSessionOptions Options => new(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+    private static NativeSchemaAssessmentContext Context => new(DateTimeOffset.UnixEpoch, 0);
+    private const string First = "<xs:alternative test=\"@kind='1'\" type='IntegerText'/>";
+    private const string Second = "<xs:alternative test=\"@kind='2'\" type='DoubleText'/>";
+
+    private static string Schema(string alternatives, string localAttributes = "") =>
+        "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'>" +
+        "<xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'>" +
+        "<xs:attribute name='kind' type='xs:integer'/></xs:extension></xs:simpleContent></xs:complexType>" +
+        Restriction("IntegerText", "integer") + Restriction("DoubleText", "double") +
+        "<xs:complexType name='Unrelated'><xs:simpleContent><xs:extension base='xs:string'/></xs:simpleContent></xs:complexType>" +
+        "<xs:element name='root'><xs:complexType><xs:sequence><xs:element name='item' type='Base' " + localAttributes + ">" +
+        alternatives + "</xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>";
+
+    private static string Restriction(string name, string target) =>
+        $"<xs:complexType name='{name}'><xs:simpleContent><xs:restriction base='Base'>" +
+        $"<xs:assertion test='$value castable as xs:{target}'/></xs:restriction></xs:simpleContent></xs:complexType>";
+
+    /// <summary>Both public facades select exact lexical attributes, apply the branch, and preserve XML.</summary>
+    /// <param name="data">Selects the node-data facade.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void LexicalSelectionAndFallback(bool data)
+    {
+        var source = Schema(First + Second);
+        string[] valid =
+        [
+            "<root><item kind='1'>42</item></root>",
+            "<root><item kind='2'>93.7</item></root>",
+            "<root><item kind='01'>not numeric</item></root>",
+            "<root><item>fallback</item></root>"
+        ];
+        string[] invalid =
+        [
+            "<root><item kind='1'>42.0</item></root>",
+            "<root><item kind='2'>nan</item></root>",
+            "<root><item kind='bad'>fallback attribute must still validate</item></root>"
+        ];
+        if (data)
+        {
+            var compiled = NativeSchemaNodeDataSession.Create(source, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var owner = compiled.Value!;
+            foreach (var xml in invalid)
+            {
+                var result = owner.Assess(xml, Context);
+                Assert.Equal(NativeSchemaOutcome.Invalid, result.Outcome);
+                Assert.Null(result.Value);
+            }
+            foreach (var xml in valid)
+            {
+                var result = owner.Assess(xml, Context);
+                Assert.Equal(NativeSchemaOutcome.Valid, result.Outcome);
+                using var document = result.Value!;
+                Assert.Equal(XElement.Parse(xml).Element("item")!.Value, document.ReadElement([0]).StringValue);
+                Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+            }
+        }
+        else
+        {
+            var compiled = NativeSchemaSession.Create(source, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var owner = compiled.Value!;
+            foreach (var xml in invalid)
+            {
+                var result = owner.Assess(xml, Context);
+                Assert.Equal(NativeSchemaOutcome.Invalid, result.Outcome);
+                Assert.Null(result.Value);
+            }
+            foreach (var xml in valid)
+            {
+                var result = owner.Assess(xml, Context);
+                Assert.Equal(NativeSchemaOutcome.Valid, result.Outcome);
+                using var document = result.Value!;
+                Assert.Equal(XElement.Parse(xml).Element("item")!.Value, document.ReadScalar(0).StringValue);
+                Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+            }
+        }
+    }
+
+    /// <summary>The original declaration remains canonical across distinct selected types.</summary>
+    [Fact]
+    public void FactsKeepDeclaredAndGoverningTypesSeparate()
+    {
+        var compiled = NativeNodeDataCore.Create(Schema(First + Second), Options);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        using var owner = compiled.Value!;
+        using var integer = owner.Assess("<root><item kind='1'>42</item></root>", DateTimeOffset.UnixEpoch, 0).Value!;
+        using var floating = owner.Assess("<root><item kind='2'>93.7</item></root>", DateTimeOffset.UnixEpoch, 0).Value!;
+        var first = integer.Assessment.ElementFacts[1];
+        var second = floating.Assessment.ElementFacts[1];
+        Assert.Same(first.Declaration, second.Declaration);
+        Assert.Equal("Base", first.NativeDeclaration!.Type.Name);
+        Assert.Equal("IntegerText", first.NativeType.Name);
+        Assert.Equal("DoubleText", second.NativeType.Name);
+        Assert.Same(first.NativeDeclaration.Type, first.NativeType.DerivationBase);
+        Assert.Same(first.NativeDeclaration.Type, second.NativeType.DerivationBase);
+        Assert.Same(Assert.Single(integer.Assessment.DescendantAttributeFacts).Declaration,
+            Assert.Single(floating.Assessment.DescendantAttributeFacts).Declaration);
+        var atom = Assert.Single(first.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(first.Type, atom.TypeEvidence.DeclaredType);
+        Assert.Same(integer.Assessment.Origin, atom.TypeEvidence.OriginalAssessment);
+        integer.Dispose();
+        Assert.Throws<ObjectDisposedException>(() => first.NativeType);
+    }
+
+    /// <summary>The first successful selector fixes the schema plan, even if assessment then fails.</summary>
+    [Fact]
+    public void FirstMatchDoesNotFallThroughOnInvalidContent()
+    {
+        var overlap = Second.Replace("'2'", "'1'", StringComparison.Ordinal);
+        using var first = NativeSchemaSession.Create(Schema(First + overlap), Options).Value!;
+        Assert.Equal(NativeSchemaOutcome.Invalid, first.Assess("<root><item kind='1'>93.7</item></root>", Context).Outcome);
+        using var reversed = NativeSchemaSession.Create(Schema(overlap + First), Options).Value!;
+        var result = reversed.Assess("<root><item kind='1'>93.7</item></root>", Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, result.Outcome);
+        result.Value!.Dispose();
+    }
+
+    /// <summary>Substitutability and the prototype's input boundaries are explicit.</summary>
+    [Fact]
+    public void OutOfProfileAlternativesRefuse()
+    {
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaSession.Create(
+            Schema(First.Replace("IntegerText", "Unrelated", StringComparison.Ordinal)), Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(
+            Schema("<xs:alternative type='IntegerText'/>"), Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(
+            Schema(First, "maxOccurs='2'"), Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(
+            Schema(string.Concat(Enumerable.Repeat(First, 5))), Options).Outcome);
+        const string root = "https://type-table.test/root.xsd";
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root,
+            new Dictionary<string,string> { [root] = Schema(First) }, Options).Outcome);
+        using var owner = NativeSchemaSession.Create(Schema(First), Options).Value!;
+        var instanceType = owner.Assess("<root><item xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='Base' kind='1'>42</item></root>", Context);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, instanceType.Outcome);
+        Assert.Null(instanceType.Value);
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+        Assert.ThrowsAny<OperationCanceledException>(() => owner.Assess("<root><item kind='1'>42</item></root>", Context, cancellation.Token));
+    }
+}
