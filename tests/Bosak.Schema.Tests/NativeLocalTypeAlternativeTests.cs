@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Support equivalent fixed-one local type tables.                                          |
 //                      | Charles Korthout | 0.3   | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
+//                      | Charles Korthout | 0.4   | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -247,6 +248,56 @@ public sealed class NativeLocalTypeAlternativeTests
         catalog[root] = schema.Replace("<xs:complexType name='Base'>",
             "<xs:include schemaLocation='root.xsd'/><xs:complexType name='Base'>", StringComparison.Ordinal);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+    }
+
+    /// <summary>Both catalog facades preserve ordered selection across an include.</summary>
+    /// <param name="sequenceInInclude">Places the sequence in the included document.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ClosedCatalogSupportsSingleInclude(bool sequenceInInclude)
+    {
+        const string root = "https://type-table.test/root.xsd";
+        const string library = "https://type-table.test/lib/types.xsd";
+        XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+        var rootSchema = XElement.Parse(Pair(First + Second, First + Second));
+        var librarySchema = new XElement(xs + "schema", rootSchema.Attributes());
+        foreach (var component in rootSchema.Elements(xs + (sequenceInInclude ? "element" : "complexType")).ToArray())
+        {
+            component.Remove();
+            librarySchema.Add(component);
+        }
+        rootSchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "lib/types.xsd")));
+        var catalog = new Dictionary<string, string> { [root] = rootSchema.ToString(), [library] = librarySchema.ToString() };
+        const string xml = "<root><item kind='1'>42</item><item kind='2'>93.7</item></root>";
+
+        var scalar = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = scalar.Value!;
+        var scalarAssessment = scalarSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalarAssessment.Outcome);
+        using var scalarDocument = scalarAssessment.Value!;
+        Assert.Equal("42", scalarDocument.ReadScalar(0).StringValue);
+        Assert.Equal("93.7", scalarDocument.ReadScalar(1).StringValue);
+        var invalid = scalarSession.Assess("<root><item kind='1'>42</item><item kind='1'>93.7</item></root>", Context);
+        Assert.Equal(NativeSchemaOutcome.Invalid, invalid.Outcome);
+        Assert.Null(invalid.Value);
+
+        var node = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+        using var nodeSession = node.Value!;
+        var nodeAssessment = nodeSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, nodeAssessment.Outcome);
+        using var nodeDocument = nodeAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nodeDocument.ExportXml())));
+
+        librarySchema.SetAttributeValue(XNamespace.Xmlns + "extra", "urn:different");
+        catalog[library] = librarySchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        librarySchema.Attribute(XNamespace.Xmlns + "extra")!.Remove();
+        librarySchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "../root.xsd")));
+        catalog[library] = librarySchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 

@@ -1,0 +1,12 @@
+{
+  "base": "f51b3de58e34263f9f055928fde2bd654cf85b1f",
+  "candidateDllSha256": "cd9b49c4ffd247010398de3635c3bffea3aa8be07f7cfb388d230036fbb96045",
+  "releaseTestsPassed": 31585,
+  "internalTestsPassed": 2286,
+  "publicTestsPassed": 29299,
+  "addedTests": 2,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "fixtureChanges": 0,
+  "publicTestRun": "Isolated VSTest replay after the prior test process locked the normal output directory."
+}

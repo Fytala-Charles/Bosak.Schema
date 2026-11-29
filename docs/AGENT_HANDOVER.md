@@ -1688,3 +1688,7 @@ The local fixed-one same-name candidate builds on pushed commit `fa68ad5`. Origi
 ## Closed root catalogs with local type alternatives
 
 The local closed-root catalog experiment builds on pushed commit `61e680a`. Both catalog facades pass original `cta0042`, with 256 other frozen trials reproduced. [Qualification](local-type-alternatives/closed-root/README.md)
+
+## Local type alternatives across a single include
+
+The local single-include experiment builds on pushed commit `f51b3de`. Authored catalogs assess ordered alternatives with the sequence in either document. [Scope](local-type-alternatives/single-include/README.md)

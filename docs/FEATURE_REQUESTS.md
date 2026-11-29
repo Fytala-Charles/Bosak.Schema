@@ -1522,3 +1522,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Closed root catalogs with local type alternatives
 
 29 November 2026. Both native catalog facades now pass original `cta0042` in the isolated closed-root experiment. [Qualification](local-type-alternatives/closed-root/README.md)
+
+## Local type alternatives across a single include
+
+29 November 2026. The isolated conditional type-assignment experiment covers a single same-namespace include with matching root namespace bindings. [Scope](local-type-alternatives/single-include/README.md)

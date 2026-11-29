@@ -1,0 +1,15 @@
+﻿{
+  "base": "f51b3de58e34263f9f055928fde2bd654cf85b1f",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.3.4.1", "3.8.6.3", "3.12.6", "4.2.1", "4.2.3"]
+  },
+  "profile": "Reuse bounded local conditional tables across one direct same-namespace include from a two-document closed catalog with identical original schema-root namespace bindings.",
+  "intentionalDeviations": [
+    "Each eligible conditional table belongs to its original containing sequence. All same-name positions compared within one sequence share the declaring document URI.",
+    "Imports, chameleon projection, additional edges, differing schema-root namespace bindings and catalog default groups remain outside this slice."
+  ]
+}

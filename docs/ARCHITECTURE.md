@@ -1524,3 +1524,7 @@ The native nested sequence compiler admits same-name fixed-one positions with eq
 ## Closed root catalogs with local type alternatives
 
 Closed catalog assembly supplies an internal eligibility flag for bounded local alternatives when it validates a single root with no active composition or catalog default-group context. [Scope](local-type-alternatives/closed-root/README.md)
+
+## Local type alternatives across a single include
+
+Catalog assembly qualifies a single include when the two original roots have matching target namespaces and namespace bindings, and there are no other edges or default-group contexts. [Scope](local-type-alternatives/single-include/README.md)

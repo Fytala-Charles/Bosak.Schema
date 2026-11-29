@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.13  | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
 //                      | Charles Korthout | 0.14  | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
 //                      | Charles Korthout | 0.15  | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
+//                      | Charles Korthout | 0.16  | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
 // ===========================================================================================================================================================
 
 namespace Bosak.Schema;
@@ -58,7 +59,7 @@ public sealed class NativeSchemaSession : IDisposable
         var assembled = NativeDecimalSchema.AssembleCatalog(rootDocumentUri, schemaDocuments, cancellationToken);
         if (assembled.Outcome != NativeOutcome.Valid)
             return NativeSchemaResult<NativeSchemaSession>.Refused(assembled.Outcome, "SCHEMA", assembled.UnsupportedReason);
-        var result = NativeDecimalSessionCore.CreateMixed(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins, assembled.Value.DefaultContexts, assembled.Value.ForeignGroups, assembled.Value.ForeignEmptyTypes, assembled.Value.IsUncomposedRoot);
+        var result = NativeDecimalSessionCore.CreateMixed(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins, assembled.Value.DefaultContexts, assembled.Value.ForeignGroups, assembled.Value.ForeignEmptyTypes, assembled.Value.SupportsLocalAlternatives);
         return result.Outcome == NativeOutcome.Valid
             ? NativeSchemaResult<NativeSchemaSession>.Success(new(result.Value!))
             : NativeSchemaResult<NativeSchemaSession>.Refused(result.Outcome, "SCHEMA", result.UnsupportedReason);

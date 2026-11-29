@@ -1576,3 +1576,7 @@ The isolated single-text candidate accepts fixed-one same-name positions with eq
 ## Closed root catalogs with local type alternatives
 
 The experimental catalog overloads support ordered local alternatives for a catalog containing only its root, with no active composition directives or catalog default-group context. [Scope](local-type-alternatives/closed-root/README.md)
+
+## Local type alternatives across a single include
+
+The experimental catalog overloads accept bounded local type alternatives across one direct same-namespace include. Both roots must declare the same namespace bindings. [Scope](local-type-alternatives/single-include/README.md)

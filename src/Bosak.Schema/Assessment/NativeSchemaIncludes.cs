@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.10  | 29-11-2026     | Probe literal relative import namespace names.                                          |
 //                      | Charles Korthout | 0.11  | 29-11-2026     | Check castability target bindings in original catalog scope.                            |
 //                      | Charles Korthout | 0.12  | 29-11-2026     | Qualify local alternatives on an uncomposed catalog root.                                |
+//                      | Charles Korthout | 0.13  | 29-11-2026     | Support local alternatives across one bounded catalog include.                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -34,7 +35,7 @@ internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,
     ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins,
     ImmutableArray<NativeCatalogDefaultContext> DefaultContexts,
     ImmutableDictionary<int, NativeForeignDefaultGroup> ForeignGroups,
-    ImmutableDictionary<int, NativeForeignEmptyType> ForeignEmptyTypes, bool IsUncomposedRoot);
+    ImmutableDictionary<int, NativeForeignEmptyType> ForeignEmptyTypes, bool SupportsLocalAlternatives);
 internal sealed record NativeForeignEmptyType(string SourceUri, string NamespaceUri);
 internal sealed record NativeForeignDefaultGroup(string NamespaceUri, string AttributeForm);
 internal sealed record NativeCatalogDefaultContext(string SourceUri, XName Group, ImmutableArray<int> Members);
@@ -74,7 +75,8 @@ internal sealed partial class NativeDecimalSchema
    var originalSources = new List<(XElement Source, HashSet<string> Imports)>();
    var requestedForeignGroups = new HashSet<XName>();
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
-   var hasComposition = false;
+   var compositionEdges = 0;
+   var hasImport = false;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
@@ -112,7 +114,8 @@ internal sealed partial class NativeDecimalSchema
      token.ThrowIfCancellationRequested();var include=member.Name==Xs+"include";var import=member.Name==Xs+"import";
      if(include || import && allowImports)
      {
-      hasComposition = true;
+      compositionEdges++;
+      hasImport |= import;
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
       if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected, allowRelative: true);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
       if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -189,7 +192,16 @@ internal sealed partial class NativeDecimalSchema
            }
    Require(foreignGroupNames.IsSubsetOf(requestedForeignGroups), "Unrequested foreign groups are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
-   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable(),defaultContexts.ToImmutable(),foreignGroups.ToImmutable(),foreignEmptyTypes.ToImmutable(), catalog.Count == 1 && !hasComposition && defaultContexts.Count == 0));
+   static IEnumerable<(XName Name, string Value)> RootBindings(XElement source) => source.Attributes()
+       .Where(attribute => attribute.IsNamespaceDeclaration)
+       .OrderBy(attribute => attribute.Name.ToString(), StringComparer.Ordinal)
+       .Select(attribute => (attribute.Name, attribute.Value));
+
+   var supportsLocalAlternatives = defaultContexts.Count == 0 &&
+       ((catalog.Count == 1 && compositionEdges == 0) ||
+        (catalog.Count == 2 && seen.Count == 2 && compositionEdges == 1 && !hasImport && origins.Count == 0 &&
+         parsed.Values.All(source => TargetNamespace(source, true) == target && RootBindings(source).SequenceEqual(RootBindings(parsed[rootId])))));
+   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable(),defaultContexts.ToImmutable(),foreignGroups.ToImmutable(),foreignEmptyTypes.ToImmutable(), supportsLocalAlternatives));
   }
   catch(NativeProfileException error){return NativeResult<NativeSchemaAssembly>.Failure(error.Outcome,error.Message,error.UnsupportedReason);}
   catch(EncoderFallbackException){return NativeResult<NativeSchemaAssembly>.Failure(NativeOutcome.Invalid,"Invalid Unicode schema catalog text.");}
