@@ -90,6 +90,7 @@
 //                      | Charles Korthout | 1.69  | 29-11-2026     | Prototype per-source catalog default-group context.                                      |
 //                      | Charles Korthout | 1.70  | 29-11-2026     | Prototype bounded foreign default group imports.                                         |
 //                      | Charles Korthout | 1.71  | 29-11-2026     | Prototype bounded imported empty complex types.                                          |
+//                      | Charles Korthout | 1.72  | 29-11-2026     | Prototype bounded typed simple-type assertion facets.                                      |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -769,6 +770,11 @@ internal sealed partial class NativeDecimalSchema
             Check(NativeTextRules.Accepts(normalized, declaration.Type.TextKind), "Invalid text datatype lexical value.");
             Check(declaration.Type.TextFacets?.Accepts(normalized, patternBudget) ?? true, "Text facet violation.");
             Check(declaration.Type.StringFacets?.Accepts(normalized, patternBudget) ?? true, "String facet violation.");
+            foreach (var assertion in declaration.Type.AtomicAssertions)
+            {
+                patternBudget.Tick();
+                Check(assertion.Accepts(normalized), "String assertion facet violation.");
+            }
             return new NativeElementState(declaration, null, normalized, NormalizedStringValue: normalized);
         }
         else if (declaration.Type.IsBoolean)
@@ -797,6 +803,11 @@ internal sealed partial class NativeDecimalSchema
             var value = NativeIntegerFacets.ParseValue(text, limits, NativeOutcome.Invalid);
             Check(declaration.Type.IntegerFacets?.Accepts(value) ?? true, "Integer facet violation.");
             Check(declaration.Type.NumericPatterns?.Accepts(Collapse(text), patternBudget) ?? true, "Integer lexical pattern violation.");
+            foreach (var assertion in declaration.Type.AtomicAssertions)
+            {
+                patternBudget.Tick();
+                Check(assertion.Accepts(value), "Integer assertion facet violation.");
+            }
             return new NativeElementState(declaration, null, IntegerValue: value);
         }
         else
@@ -996,6 +1007,13 @@ internal sealed record NativeResult<T>(NativeOutcome Outcome, T? Value, string? 
 internal sealed class NativeType(string? name, bool hasNoTypedValue, string namespaceUri = "", NativeDecimalFacets? facets = null, bool isString = false, bool isBoolean = false, bool isInteger = false, NativeStringFacets? stringFacets = null, NativeType? contentType = null, NativeIntegerFacets? integerFacets = null, XName? baseName = null, NativeType? derivationBase = null, bool isComplexRestriction = false, bool isDate = false, NativeDateFacets? dateFacets = null, NativeBooleanFacets? booleanFacets = null, bool isMixed = false, XdmExactCalendarKind? calendarKind = null, NativeCalendarFacets? calendarFacets = null, NativeInterchangeKind? interchangeKind = null, NativeInterchangeFacets? interchangeFacets = null, NativeType? listItemType = null, ImmutableArray<NativeType> unionMembers = default, NativeCompoundFacets? compoundFacets = null, NativeTextKind textKind = NativeTextKind.String, NativeTextFacets? textFacets = null, bool isUri = false, NativeFloatingKind? floatingKind = null, NativeFloatingFacets? floatingFacets = null, NativeDurationKind? durationKind = null, NativeDurationFacets? durationFacets = null, NativeGregorianKind? gregorianKind = null, NativeGregorianFacets? gregorianFacets = null, NativeNumericPatterns? numericPatterns = null, bool isAnyType = false)
 {
     internal NativeChameleonOrigin? ChameleonOrigin { get; set; }
+    private ImmutableArray<NativeAtomicAssertion> atomicAssertions;
+    internal ImmutableArray<NativeAtomicAssertion> AtomicAssertions
+    {
+        get => atomicAssertions.IsDefault ? DerivationBase?.AtomicAssertions ?? [] : atomicAssertions;
+        set => atomicAssertions = value;
+    }
+
     internal bool IsUri { get; } = isUri;
     internal NativeGregorianKind? GregorianKind { get; } = gregorianKind;
     internal NativeGregorianFacets? GregorianFacets { get; } = gregorianFacets;

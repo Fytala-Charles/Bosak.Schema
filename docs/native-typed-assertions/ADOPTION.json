@@ -1,0 +1,15 @@
+{
+  "base": "fc72d2dc99ab13568fd63d0a3adffa34cc7e33f1",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": [
+    {"revision":"https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/","sections":["4.3.13.2","4.3.13.3","4.3.13.4"]},
+    {"revision":"https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/","sha256":"5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a","sections":["3.13.2","3.13.4.2","3.13.6.2"]}
+  ],
+  "profile": "Bounded Boolean predicates over the parsed native integer or string value in named and inline atomic restrictions.",
+  "intentionalDeviations": [
+    "General XPath, focus, zero divisors, compound assertion owners, foreign function namespaces, assertion-wrapper attributes beyond test, and local assertions on anonymous inline-base restrictions are outside scope.",
+    "Admit only value or general equality, exact integer modulo by a nonzero literal, normalize-space and ends-with of the string value.",
+    "Bound expression length and effective assertion count using the existing native representation outcome. Missing or empty test is Invalid; unmatched expression grammar is Unsupported."
+  ]
+}

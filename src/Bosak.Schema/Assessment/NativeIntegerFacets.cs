@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 24-11-2026     | Adopt qualified bounded integer enumeration |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.6 | 27-11-2026 | Preserve original anonymous integer base facet sources. |
+//                      | Charles Korthout | 0.7   | 29-11-2026     | Prototype bounded typed simple-type assertion facets.                                      |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -97,7 +98,7 @@ internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive
         var entries=ImmutableHashSet.CreateBuilder<BigInteger>();
         var sourceEntries=0;
         var seen=new HashSet<string>(StringComparer.Ordinal);
-        foreach(var facet in NativeDecimalSchema.Elements(restriction).Where(f => !ReferenceEquals(f, inlineBase) && (!omitPatterns || f.Name != XName.Get("pattern", "http://www.w3.org/2001/XMLSchema"))))
+        foreach(var facet in NativeDecimalSchema.OrdinaryRestrictionFacets(restriction).Where(f => !ReferenceEquals(f, inlineBase) && (!omitPatterns || f.Name != XName.Get("pattern", "http://www.w3.org/2001/XMLSchema"))))
         {
             NativeDecimalSchema.Require(facet.Name.NamespaceName=="http://www.w3.org/2001/XMLSchema" &&
                 facet.Name.LocalName is "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive" or "totalDigits" or "fractionDigits" or "enumeration",
