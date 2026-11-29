@@ -210,7 +210,7 @@ The 0.8 development candidate qualifies DT-101â€“DT-180: bounded hexBinary/
 
 The 0.7 development candidate admits bounded dateTime/time/dateTimeStamp on signed Core 1.86.0 through both native facades, with exact fractional seconds, applicable finite facets, original typed facts and preserved lifetime/capacity gates. All 100 [calendar contracts](../docs/calendar-100/README.md) are qualified: 11,024 source tests and 9,516 overlapping package-only public tests pass. API additions are three enum values and CalendarValue; existing exported type names and members are preserved. The frozen pilot is 21/21; the expanded sample remains 19 matches/110 Unsupported/zero errors. This supersedes earlier calendar-refusal/planned notices below. Published beta.1 and its controller remain historical; no Schema publication or general C45/full-XSD acceptance.
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 
 The [calendar transport prerequisite assessment](../docs/calendar-transport-prerequisites/README.md) completes item 20 of the approved batch. Its 48 handled observations confirm current millisecond precision loss and native dateTime/time/dateTimeStamp refusals against the qualified package. Next is a separately adopted additive exact fractional-second Core contract. No production source/API/pin or publication changes occur; slice 19 qualification is reused without a new execution claim. The batch stops at 20.
@@ -1449,3 +1449,7 @@ The [date extension implementation](../docs/date-simple-content-implementation/R
 ## Conditional inclusion feasibility and chameleon preflight - 28 November 2026
 
 The isolated minVersion/maxVersion experiment passes 31,533 source tests (2,234 internal / 29,299 public), preserving all 31,387 prior names and fixtures. Its 69 authored contracts through both facades plus eight native proofs add 146 experimental checks. Identical authored payloads have 138 passing production-baseline checks with explicit baseline expectations. API 55/663 and nine signed Core 1.86.0 payloads match. The unchanged original vc004/vc003 recovered-catalog case now matches through both experimental facades; shipping production still refuses it. Single-text samples remain pilot 21, structural 75 matches / 54 Unsupported and datatype 584 / 14, with zero mismatches/errors. Production source/tests/API/Core/version/controllers are unchanged; no new full package qualification or publication is claimed. [Scope and evidence](../docs/conditional-inclusion-feasibility/README.md). Next is separate production adoption/full qualification, followed by bounded chameleon context feasibility.
+
+## Bounded schema version filtering (29 November 2026)
+
+Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XSD 1.1 before native schema checks and catalog discovery. The local candidate passes 31,533 source tests and 29,299 overlapping exact-package consumer tests. The original recovered vc004 case passes through both catalog facades. Type and facet availability predicates remain Unsupported on retained nodes. API 55/663 and nine signed Core 1.86.0 payloads match the prior qualified identities. [Scope and qualification](../docs/version-filtering/README.md). Local candidate based on bf4bb4b. Reviewed delivery and exact-main verification are pending.

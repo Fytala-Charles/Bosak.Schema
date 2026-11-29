@@ -85,6 +85,7 @@
 //                      | Charles Korthout | 1.64 | 28-11-2026 | Apply original schema default groups to bounded source complex owners. |
 //                      | Charles Korthout | 1.65 | 28-11-2026 | Route scoped zero-use opt-outs through closed attribute validation. |
 //                      | Charles Korthout | 1.66 | 28-11-2026 | Adopt original global scalar strict suffix assessment. |
+//                      | Charles Korthout | 1.67  | 28-11-2026     | Adopt bounded version-condition preprocessing                                         |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -155,6 +156,7 @@ internal sealed partial class NativeDecimalSchema
             var root = document.Root!;
             Require(root.Name == Xs + "schema", "Schema root or namespace is unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
             var mixedProfile = maxStringCharacters is not null;
+            if (mixedProfile) PrepareConditionalInclusion(root, cancellationToken);
             if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken);
             if (mixedProfile) root.AddAnnotation(new NativeValueConstraintCompilation(limits, maxStringCharacters!.Value, cancellationToken));
             if (mixedProfile) Attributes(root, "version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "defaultAttributes");
@@ -841,7 +843,8 @@ internal sealed partial class NativeDecimalSchema
     internal static void Attributes(XElement element, params string[] permitted)
     {
         var refused = element.Attributes().FirstOrDefault(a => !a.IsNamespaceDeclaration &&
-            !(a.Name.NamespaceName.Length == 0 && permitted.Contains(a.Name.LocalName, StringComparer.Ordinal)));
+            !(a.Name.NamespaceName.Length == 0 && permitted.Contains(a.Name.LocalName, StringComparer.Ordinal)) &&
+            !(element.Annotation<NativeConditionalControl>() is not null && a.Name.Namespace == Versioning && a.Name.LocalName is "minVersion" or "maxVersion"));
         Require(refused is null, "Unsupported schema attribute.",
             refused is not null && refused.Name.NamespaceName.Length == 0 &&
                 refused.Name.LocalName is "targetNamespace" or "elementFormDefault" or "attributeFormDefault"

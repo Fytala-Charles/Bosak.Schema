@@ -111,4 +111,5 @@
 <ItemGroup><None Include="../TestData/SimpleContentDefaultGroups/**" Link="TestData/SimpleContentDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/StrictSuffix/**" Link="TestData/StrictSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/SuffixInstanceTypeRefusal/**" Link="TestData/SuffixInstanceTypeRefusal/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../TestData/ConditionalInclusion/**" Link="TestData/ConditionalInclusion/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

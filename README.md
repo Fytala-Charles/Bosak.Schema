@@ -11,7 +11,7 @@ Bosak.Schema provides Apache-2.0 schema services and bounded native XSD assessme
 | Availability | Scope |
 |---|---|
 | Published `0.5.0-beta.1` | Historical bounded decimal beta; use its release and integration guides |
-| Development `0.54`, signed Core `1.86.0` | Bounded native assess/read/export for scalar datatypes, finite structural models, attributes and selected XSD 1.1 facilities; unpublished |
+| Development `0.55`, signed Core `1.86.0` | Bounded native assess/read/export for scalar datatypes, finite structural models, attributes and selected XSD 1.1 facilities; unpublished |
 
 The [current coverage guide](docs/SPECIFICATION_COVERAGE.md) distinguishes native implementation from legacy descriptor helpers and remaining specification gaps. General XSD 1.1 conformance, arbitrary schema-aware query integration and full PSVI/C45 acceptance remain incomplete.
 
@@ -49,6 +49,7 @@ The public solution needs the .NET 10 SDK; it has no Azure, payment-service, key
 
 - [Architecture](docs/ARCHITECTURE.md) and [integration](docs/INTEGRATION.md)
 - [Schema composition research and bounded next steps](docs/conditional-inclusion-feasibility/README.md)
+- [Bounded schema version filtering](docs/version-filtering/README.md)
 - [XSD coverage](docs/SPECIFICATION_COVERAGE.md), [roadmap](ROADMAP.md) and [feature registry](docs/FEATURE_REQUESTS.md)
 - [Datatype and structural guides](docs/markup-coverage/README.md) and [beta readiness](docs/markup-coverage/BETA-READINESS.md)
 - [Development history](docs/DEVELOPMENT_HISTORY.md) for dated engineering checkpoints

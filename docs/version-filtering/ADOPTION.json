@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-28",
+  "base": "bf4bb4bc272f46237fa47f4d94f0966796057550",
+  "recordedBeforeImplementation": true,
+  "productionAdoption": true,
+  "experimentalAdoption": false,
+  "sources": [
+    {
+      "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+      "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+      "bytes": 2021328,
+      "reviewedSections": [
+        "4.2.1 conditional inclusion before other composition",
+        "4.2.2 exact decimal bounds, root exclusion and Conditional Inclusion Constraints"
+      ]
+    }
+  ],
+  "scope": "Bounded minVersion/maxVersion preprocessing at fixed native processor version1.1 before annotations/component/catalog processing.",
+  "intentionalDeviations": [
+    "Retained availability predicates and unknown vc attributes are Unsupported, including opaque annotation content. Version-excluded subtrees need none of their semantics.",
+    "Version controls have an independent256UTF16character post-collapse representation bound; exact integer coefficient/scale comparison avoids fixed decimal rounding.",
+    "Original source byte/node ceilings are enforced before filtering. Empty standalone schemas and other existing owner/assembly co-blockers remain Unsupported.",
+    "Only native scalar and closed native catalog routes adopt this behavior; legacy decimal-only and descriptor routes remain unchanged. Chameleon conversion is not adopted."
+  ],
+  "priorExperiment": "../conditional-inclusion-feasibility/ADOPTION.json",
+  "priorExperimentIsNotProductionAdoption": true
+}
