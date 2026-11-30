@@ -1,0 +1,62 @@
+[
+  {
+    "id": "multi-document-cycle",
+    "stage": "authored",
+    "caseId": "multi-document-cycle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "multi-document-cycle",
+    "stage": "authored",
+    "caseId": "multi-document-cycle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "self-include",
+    "stage": "authored",
+    "caseId": "self-include",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "self-include",
+    "stage": "authored",
+    "caseId": "self-include",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "cycle-missing-location",
+    "stage": "authored",
+    "caseId": "cycle-missing-location",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "cycle-missing-location",
+    "stage": "authored",
+    "caseId": "cycle-missing-location",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

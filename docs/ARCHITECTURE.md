@@ -1568,3 +1568,7 @@ Conditional catalog assembly distinguishes an already assembled document from a 
 ## Repeated directives in conditional include catalogs
 
 The conditional include gate uses the visited set to assemble one original document for equivalent directives. It still checks the active traversal path for cycles. [Scope](local-type-alternatives/include-repeat-directive/README.md)
+
+## Cycles in conditional include catalogs
+
+For the bounded conditional include catalog, the existing visited set terminates traversal on cycles and retains one assembly of each source. [Scope](local-type-alternatives/include-cycles/README.md)

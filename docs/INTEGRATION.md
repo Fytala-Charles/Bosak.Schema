@@ -1620,3 +1620,7 @@ The experimental conditional catalog accepts different include paths to the same
 ## Repeated directives in conditional include catalogs
 
 The experimental conditional catalog accepts repeated include directives that resolve to the same document. The catalog supplies one entry for that canonical URI. [Scope](local-type-alternatives/include-repeat-directive/README.md)
+
+## Cycles in conditional include catalogs
+
+The experimental conditional catalog accepts a self-include or an include cycle across multiple same-namespace schemas. Each location must resolve in the supplied catalog. [Scope](local-type-alternatives/include-cycles/README.md)

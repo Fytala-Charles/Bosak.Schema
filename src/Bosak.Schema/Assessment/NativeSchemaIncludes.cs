@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.21  | 30-11-2026     | Use the existing closed catalog document capacity.                                       |
 //                      | Charles Korthout | 0.22  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
 //                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
+//                      | Charles Korthout | 0.24  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -85,10 +86,7 @@ internal sealed partial class NativeDecimalSchema
    var originalSources = new List<(XElement Source, HashSet<string> Imports)>();
    var requestedForeignGroups = new HashSet<XName>();
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
-   var compositionEdges = 0;
    var hasImport = false;
-   var hasCycle = false;
-   var active = new HashSet<(string SourceUri, string EffectiveNamespace)>();
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
@@ -113,12 +111,8 @@ internal sealed partial class NativeDecimalSchema
     if(expectedNamespace is not null){if(!importReference)Require(ns.Length!=0 || expectedNamespace.Length==0,"Chameleon include conversion is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);Check(ns==expectedNamespace,"Catalog source targetNamespace differs from its reference.");}
     Require(!projectedInclude || chameleon, "Projected libraries can include only no-namespace sources.", NativeDecimalUnsupportedReason.DeclarationShape);
     // Processing configuration is fixed for the lifetime of this catalog invocation.
-    if (!seen.Add((id, ns)))
-    {
-        hasCycle |= active.Contains((id, ns));
-        return;
-    }
-    active.Add((id, ns));
+    // Assemble each original source once, even when an include closes a cycle.
+    if (!seen.Add((id, ns))) return;
     var defaultGroup = ReadDefaultAttributeGroupName(source, token);
     Require(defaultGroup is null || (!simpleOnly && !chameleon),
         "Default groups require an original nonforeign catalog owner source.", NativeDecimalUnsupportedReason.Attributes);
@@ -131,7 +125,6 @@ internal sealed partial class NativeDecimalSchema
      token.ThrowIfCancellationRequested();var include=member.Name==Xs+"include";var import=member.Name==Xs+"import";
      if(include || import && allowImports)
      {
-      compositionEdges++;
       hasImport |= import;
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
       if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected, allowRelative: true);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
@@ -187,7 +180,6 @@ internal sealed partial class NativeDecimalSchema
     }
     originalSources.Add((source, references.Where(reference => reference.Import).Select(reference => reference.Namespace).ToHashSet(StringComparer.Ordinal)));
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
-    active.Remove((id, ns));
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
    if (foreignEmptyNames.Count != 0)
@@ -210,10 +202,9 @@ internal sealed partial class NativeDecimalSchema
            }
    Require(foreignGroupNames.IsSubsetOf(requestedForeignGroups), "Unrequested foreign groups are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
-   var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && compositionEdges == 0;
-   // A shared document is assembled once by the visited set. The active path detects back edges.
+   var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && !hasImport;
    if (allowImports && defaultContexts.Count == 0 && catalog.Count >= 2 && parsed.Count == catalog.Count &&
-       !hasCycle && !hasImport && origins.Count == 0)
+       !hasImport && origins.Count == 0)
    {
        var catalogRoot = parsed[rootId];
        var sources = parsed.Values;

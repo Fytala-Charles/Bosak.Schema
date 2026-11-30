@@ -1732,3 +1732,7 @@ The local shared-include experiment builds on pushed commit `293aaea`. The condi
 ## Repeated directives in conditional include catalogs
 
 The local repeated-include experiment builds on pushed commit `68bef90`. Two directives in one source may resolve to the same canonical catalog URI. [Scope](local-type-alternatives/include-repeat-directive/README.md)
+
+## Cycles in conditional include catalogs
+
+The local cyclic-include experiment builds on pushed commit `a5ab91b`. Same-namespace cycles and self-includes reuse the original catalog documents. [Scope](local-type-alternatives/include-cycles/README.md)

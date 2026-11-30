@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 30-11-2026     | Use the existing closed catalog document capacity.                                       |
 //                      | Charles Korthout | 0.13  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
 //                      | Charles Korthout | 0.14  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
+//                      | Charles Korthout | 0.15  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -230,7 +231,7 @@ public sealed class NativeLocalTypeAlternativeTests
             Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(source, Options).Outcome);
     }
 
-    /// <summary>Both catalog facades assess independent same-name positions in an uncomposed root.</summary>
+    /// <summary>Both catalog facades assess independent same-name positions with or without a self-include.</summary>
     [Fact]
     public void ClosedRootCatalogSupportsSameNamePositions()
     {
@@ -257,8 +258,15 @@ public sealed class NativeLocalTypeAlternativeTests
 
         catalog[root] = schema.Replace("<xs:complexType name='Base'>",
             "<xs:include schemaLocation='root.xsd'/><xs:complexType name='Base'>", StringComparison.Ordinal);
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+        var self = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, self.Outcome);
+        using var selfSession = self.Value!;
+        var selfAssessment = selfSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, selfAssessment.Outcome);
+        selfAssessment.Value!.Dispose();
+        var selfNode = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, selfNode.Outcome);
+        selfNode.Value!.Dispose();
     }
 
     /// <summary>Both catalog facades preserve ordered selection across an include.</summary>
@@ -347,10 +355,15 @@ public sealed class NativeLocalTypeAlternativeTests
         }
         librarySchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "../root.xsd")));
         catalog[library] = librarySchema.ToString();
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+        var cycle = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, cycle.Outcome);
+        using var cycleSession = cycle.Value!;
+        var cycleAssessment = cycleSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, cycleAssessment.Outcome);
+        cycleAssessment.Value!.Dispose();
     }
 
-    /// <summary>The facades reuse shared and repeated includes and refuse cycles and excess documents.</summary>
+    /// <summary>The facades reuse shared, repeated and cyclic includes within the document limit.</summary>
     [Fact]
     public void ClosedCatalogSupportsBoundedIncludeChain()
     {
@@ -469,7 +482,12 @@ public sealed class NativeLocalTypeAlternativeTests
 
         branchSchema.AddFirst(Include("../root.xsd"));
         catalog[branch] = branchSchema.ToString();
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+        var cycle = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, cycle.Outcome);
+        using var cycleSession = cycle.Value!;
+        var cycleAssessment = cycleSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, cycleAssessment.Outcome);
+        cycleAssessment.Value!.Dispose();
         branchSchema.Element(xs + "include")!.Remove();
         catalog[branch] = branchSchema.ToString();
 
@@ -484,6 +502,7 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(repeatedDocument.ExportXml())));
 
         rootSchema.AddFirst(Include("root.xsd"));
+        rootSchema.AddFirst(Include("missing.xsd"));
         catalog[root] = rootSchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);

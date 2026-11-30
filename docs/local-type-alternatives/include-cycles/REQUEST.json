@@ -1,0 +1,50 @@
+[
+    {
+        "cases":  [
+                      {
+                          "id":  "multi-document-cycle",
+                          "instance":  "\u003ct:root xmlns:t=\"urn:types\"\u003e\u003ca type=\"1\"\u003e42\u003c/a\u003e\u003ca type=\"2\"\u003e93.7\u003c/a\u003e\u003c/t:root\u003e"
+                      }
+                  ],
+        "documents":  {
+                          "https://type-table.test/root.xsd":  "\u003c?xml version=\"1.0\"?\u003e\n\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:types\" xmlns=\"urn:wrong\" xmlns:local=\"urn:wrong\" targetNamespace=\"urn:types\"\u003e\u003cxs:include schemaLocation=\"lib/middle.xsd\"/\u003e\u003cxs:include schemaLocation=\"included.xsd\"/\u003e\n\u003c!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables --\u003e\n\n\n\u003cxs:element name=\"root\" type=\"t:zing\"/\u003e\n\n\n\n\n\n\u003cxs:complexType name=\"zz-integer\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:restriction base=\"t:zz\"\u003e\n            \u003cxs:assertion test=\"$value castable as xs:integer\"/\u003e\n        \u003c/xs:restriction\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n\u003cxs:complexType name=\"zz-double\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:restriction base=\"t:zz\"\u003e\n            \u003cxs:assertion test=\"$value castable as xs:double\"/\u003e\n        \u003c/xs:restriction\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n   \n\u003c/xs:schema\u003e\n",
+                          "https://type-table.test/included.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:types\" xmlns=\"urn:types\" xmlns:local=\"urn:types\" targetNamespace=\"urn:types\"\u003e\u003cxs:complexType name=\"zing\"\u003e\n  \u003cxs:sequence\u003e\n    \u003cxs:element name=\"a\" type=\"zz\"\u003e\n        \u003cxs:alternative test=\"@type=\u00271\u0027\" type=\"zz-integer\"/\u003e\n        \u003cxs:alternative test=\"@type=\u00272\u0027\" type=\"zz-double\"/\u003e\n    \u003c/xs:element\u003e\n    \u003cxs:element name=\"a\" type=\"zz\"\u003e\n        \u003cxs:alternative test=\"@type=\u00271\u0027\" type=\"zz-integer\"/\u003e\n        \u003cxs:alternative test=\"@type=\u00272\u0027\" type=\"zz-double\"/\u003e\n    \u003c/xs:element\u003e\n  \u003c/xs:sequence\u003e  \n\u003c/xs:complexType\u003e\u003cxs:include schemaLocation=\"lib/branch.xsd\"/\u003e\u003c/xs:schema\u003e",
+                          "https://type-table.test/lib/middle.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:middle=\"urn:middle\" targetNamespace=\"urn:types\"\u003e\u003cxs:include schemaLocation=\"branch.xsd\"/\u003e\u003c/xs:schema\u003e",
+                          "https://type-table.test/lib/branch.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:fourth=\"urn:fourth\" targetNamespace=\"urn:types\"\u003e\u003cxs:complexType name=\"zz\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:extension base=\"xs:string\"\u003e\n            \u003cxs:attribute name=\"type\" type=\"xs:integer\"/\u003e\n        \u003c/xs:extension\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\u003cxs:include schemaLocation=\"../root.xsd\"/\u003e\u003c/xs:schema\u003e"
+                      },
+        "id":  "multi-document-cycle",
+        "stage":  "authored",
+        "rootUri":  "https://type-table.test/root.xsd"
+    },
+    {
+        "cases":  [
+                      {
+                          "id":  "self-include",
+                          "instance":  "\u003croot\u003e\u003ca type=\"1\"\u003e42\u003c/a\u003e\u003ca type=\"2\"\u003e93.7\u003c/a\u003e\u003c/root\u003e"
+                      }
+                  ],
+        "documents":  {
+                          "https://type-table.test/root.xsd":  "\u003c?xml version=\"1.0\"?\u003e\n\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\u003e\n\u003c!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables --\u003e\n\n\n\u003cxs:include schemaLocation=\"./root.xsd\"/\u003e\u003cxs:element name=\"root\" type=\"zing\"/\u003e\n\n\u003cxs:complexType name=\"zing\"\u003e\n  \u003cxs:sequence\u003e\n    \u003cxs:element name=\"a\" type=\"zz\"\u003e\n        \u003cxs:alternative test=\"@type=\u00271\u0027\" type=\"zz-integer\"/\u003e\n        \u003cxs:alternative test=\"@type=\u00272\u0027\" type=\"zz-double\"/\u003e\n    \u003c/xs:element\u003e\n    \u003cxs:element name=\"a\" type=\"zz\"\u003e\n        \u003cxs:alternative test=\"@type=\u00271\u0027\" type=\"zz-integer\"/\u003e\n        \u003cxs:alternative test=\"@type=\u00272\u0027\" type=\"zz-double\"/\u003e\n    \u003c/xs:element\u003e\n  \u003c/xs:sequence\u003e  \n\u003c/xs:complexType\u003e\n\n\u003cxs:complexType name=\"zz\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:extension base=\"xs:string\"\u003e\n            \u003cxs:attribute name=\"type\" type=\"xs:integer\"/\u003e\n        \u003c/xs:extension\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n\u003cxs:complexType name=\"zz-integer\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:restriction base=\"zz\"\u003e\n            \u003cxs:assertion test=\"$value castable as xs:integer\"/\u003e\n        \u003c/xs:restriction\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n\u003cxs:complexType name=\"zz-double\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:restriction base=\"zz\"\u003e\n            \u003cxs:assertion test=\"$value castable as xs:double\"/\u003e\n        \u003c/xs:restriction\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n   \n\u003c/xs:schema\u003e\n"
+                      },
+        "id":  "self-include",
+        "stage":  "authored",
+        "rootUri":  "https://type-table.test/root.xsd"
+    },
+    {
+        "cases":  [
+                      {
+                          "id":  "cycle-missing-location",
+                          "instance":  "\u003ct:root xmlns:t=\"urn:types\"\u003e\u003ca type=\"1\"\u003e42\u003c/a\u003e\u003ca type=\"2\"\u003e93.7\u003c/a\u003e\u003c/t:root\u003e"
+                      }
+                  ],
+        "documents":  {
+                          "https://type-table.test/root.xsd":  "\u003c?xml version=\"1.0\"?\u003e\n\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:types\" xmlns=\"urn:wrong\" xmlns:local=\"urn:wrong\" targetNamespace=\"urn:types\"\u003e\u003cxs:include schemaLocation=\"lib/middle.xsd\"/\u003e\u003cxs:include schemaLocation=\"included.xsd\"/\u003e\n\u003c!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables --\u003e\n\n\n\u003cxs:element name=\"root\" type=\"t:zing\"/\u003e\n\n\n\n\n\n\u003cxs:complexType name=\"zz-integer\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:restriction base=\"t:zz\"\u003e\n            \u003cxs:assertion test=\"$value castable as xs:integer\"/\u003e\n        \u003c/xs:restriction\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n\u003cxs:complexType name=\"zz-double\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:restriction base=\"t:zz\"\u003e\n            \u003cxs:assertion test=\"$value castable as xs:double\"/\u003e\n        \u003c/xs:restriction\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\n\n   \n\u003c/xs:schema\u003e\n",
+                          "https://type-table.test/included.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:types\" xmlns=\"urn:types\" xmlns:local=\"urn:types\" targetNamespace=\"urn:types\"\u003e\u003cxs:complexType name=\"zing\"\u003e\n  \u003cxs:sequence\u003e\n    \u003cxs:element name=\"a\" type=\"zz\"\u003e\n        \u003cxs:alternative test=\"@type=\u00271\u0027\" type=\"zz-integer\"/\u003e\n        \u003cxs:alternative test=\"@type=\u00272\u0027\" type=\"zz-double\"/\u003e\n    \u003c/xs:element\u003e\n    \u003cxs:element name=\"a\" type=\"zz\"\u003e\n        \u003cxs:alternative test=\"@type=\u00271\u0027\" type=\"zz-integer\"/\u003e\n        \u003cxs:alternative test=\"@type=\u00272\u0027\" type=\"zz-double\"/\u003e\n    \u003c/xs:element\u003e\n  \u003c/xs:sequence\u003e  \n\u003c/xs:complexType\u003e\u003cxs:include schemaLocation=\"lib/branch.xsd\"/\u003e\u003c/xs:schema\u003e",
+                          "https://type-table.test/lib/middle.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:middle=\"urn:middle\" targetNamespace=\"urn:types\"\u003e\u003cxs:include schemaLocation=\"branch.xsd\"/\u003e\u003c/xs:schema\u003e",
+                          "https://type-table.test/lib/branch.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:fourth=\"urn:fourth\" targetNamespace=\"urn:types\"\u003e\u003cxs:complexType name=\"zz\"\u003e\n    \u003cxs:simpleContent\u003e\n        \u003cxs:extension base=\"xs:string\"\u003e\n            \u003cxs:attribute name=\"type\" type=\"xs:integer\"/\u003e\n        \u003c/xs:extension\u003e\n    \u003c/xs:simpleContent\u003e\n\u003c/xs:complexType\u003e\u003cxs:include schemaLocation=\"../root.xsd\"/\u003e\u003cxs:include schemaLocation=\"missing.xsd\"/\u003e\u003c/xs:schema\u003e"
+                      },
+        "id":  "cycle-missing-location",
+        "stage":  "authored",
+        "rootUri":  "https://type-table.test/root.xsd"
+    }
+]
