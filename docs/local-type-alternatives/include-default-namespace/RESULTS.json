@@ -1,0 +1,62 @@
+[
+  {
+    "id": "distinct-defaults",
+    "stage": "authored",
+    "caseId": "distinct-defaults",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "distinct-defaults",
+    "stage": "authored",
+    "caseId": "distinct-defaults",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "absent-default",
+    "stage": "authored",
+    "caseId": "absent-default",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "absent-default",
+    "stage": "authored",
+    "caseId": "absent-default",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "absent-default-no-leak",
+    "stage": "authored",
+    "caseId": "absent-default-no-leak",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "absent-default-no-leak",
+    "stage": "authored",
+    "caseId": "absent-default-no-leak",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

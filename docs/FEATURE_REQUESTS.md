@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-11-29*
+*Last updated: 2026-11-30*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1538,3 +1538,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Catalog-root-only prefixes across an include
 
 29 November 2026. The conditional type-assignment experiment admits catalog-root-only prefixes in the bounded single-include model. [Scope](local-type-alternatives/include-prefix-isolation/README.md)
+
+## Default namespaces across a single include
+
+30 November 2026. The isolated conditional type-assignment experiment supports distinct default namespace declarations in a single same-namespace include. [Scope](local-type-alternatives/include-default-namespace/README.md)

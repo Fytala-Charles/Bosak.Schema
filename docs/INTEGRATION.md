@@ -1592,3 +1592,7 @@ The experimental single-include overloads use the original included schema’s b
 ## Catalog-root-only prefixes across an include
 
 The bounded single-include profile accepts catalog-root-only prefixes when the roots share an XML Schema binding and their default declarations match. A prefix used by a type QName in the included document must be declared there. [Scope](local-type-alternatives/include-prefix-isolation/README.md)
+
+## Default namespaces across a single include
+
+The experimental single-include profile allows the documents to have different default namespace declarations when they share an explicit XML Schema prefix. Bare type QNames resolve in the declaring document’s original context. [Scope](local-type-alternatives/include-default-namespace/README.md)

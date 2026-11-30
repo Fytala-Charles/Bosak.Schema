@@ -1540,3 +1540,7 @@ Copied namespace declarations on an included component shadow the aggregate root
 ## Catalog-root-only prefixes across an include
 
 For the bounded single-include conditional profile, assembly removes catalog-root-only prefix declarations from the wrapper after copying source bindings onto each component. A shared XML Schema binding permits wrapper serialization without synthesizing a new binding. [Scope](local-type-alternatives/include-prefix-isolation/README.md)
+
+## Default namespaces across a single include
+
+For the bounded conditional catalog, each component keeps its source default declaration. When defaults differ, the wrapper drops the catalog-root default and uses a shared explicit XML Schema prefix. [Scope](local-type-alternatives/include-default-namespace/README.md)

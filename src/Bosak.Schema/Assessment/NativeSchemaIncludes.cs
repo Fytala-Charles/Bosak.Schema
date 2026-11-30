@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.14  | 29-11-2026     | Preserve include-local namespace prefixes in conditional tables.                         |
 //                      | Charles Korthout | 0.15  | 29-11-2026     | Preserve shared prefix shadowing across one include.                                     |
 //                      | Charles Korthout | 0.16  | 29-11-2026     | Keep catalog-root-only prefixes on their original components.                            |
+//                      | Charles Korthout | 0.17  | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -202,19 +203,23 @@ internal sealed partial class NativeDecimalSchema
        var catalogRoot = parsed[rootId];
        var included = parsed.Single(entry => entry.Key != rootId).Value;
        var defaultBinding = (string?)catalogRoot.Attribute("xmlns");
-       if (TargetNamespace(included, true) == target && (string?)included.Attribute("xmlns") == defaultBinding)
+       if (TargetNamespace(included, true) == target)
        {
+           var defaultsDiffer = (string?)included.Attribute("xmlns") != defaultBinding;
            var prefixes = catalogRoot.Attributes().Where(attribute => attribute.Name.Namespace == XNamespace.Xmlns).ToArray();
            var rootOnly = prefixes.Where(attribute => included.Attribute(attribute.Name) is null).ToArray();
+           var isolateBindings = rootOnly.Length != 0 || defaultsDiffer;
            // Keep a shared schema binding so serialization need not synthesize one for the wrapper.
-           supportsLocalAlternatives = rootOnly.Length == 0 || defaultBinding == Xs.NamespaceName ||
+           supportsLocalAlternatives = !isolateBindings || !defaultsDiffer && defaultBinding == Xs.NamespaceName ||
                prefixes.Any(attribute => attribute.Value == Xs.NamespaceName &&
                    (string?)included.Attribute(attribute.Name) == Xs.NamespaceName);
-           if (supportsLocalAlternatives && rootOnly.Length != 0 && aggregate!.Descendants(Xs + "alternative").Any())
+           if (supportsLocalAlternatives && isolateBindings && aggregate!.Descendants(Xs + "alternative").Any())
            {
                // Each original top-level component already carries its own source bindings.
                foreach (var binding in rootOnly)
                    aggregate.Attribute(binding.Name)!.Remove();
+               if (defaultsDiffer)
+                   aggregate.Attribute("xmlns")?.Remove();
            }
        }
    }

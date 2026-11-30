@@ -1,0 +1,15 @@
+﻿{
+  "base": "cafe218dbf71b5c2d110bf754f6bb5df50e7ab28",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Preserve distinct original default namespace contexts in the bounded single-include conditional type catalog.",
+  "intentionalDeviations": [
+    "A shared explicit XML Schema prefix is required when the original default declarations differ.",
+    "Keep the existing composition, placement and selector limits."
+  ]
+}

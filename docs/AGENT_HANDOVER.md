@@ -218,7 +218,7 @@ The approved 100-contract [calendar batch](calendar-100/README.md) first qualifi
 
 The [current audit](specification-coverage-current/README.md) reconciles 24 areas against qualified source revisions, normative section references and hashed evidence. It distinguishes bounded native support, legacy descriptors, explicit refusals and unpublished Core prerequisites. Selected expanded sample: 19 matches / 110 Unsupported / zero mismatches or harness errors; no conformance percentage. Schema native calendars await signed Core availability and separate adoption. The 19 November matrix remains historical and unchanged.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 
 The [calendar transport prerequisite assessment](calendar-transport-prerequisites/README.md) completes item 20 of the approved batch. Its 48 handled observations confirm current millisecond precision loss and native dateTime/time/dateTimeStamp refusals against the qualified package. Next is a separately adopted additive exact fractional-second Core contract. No production source/API/pin or publication changes occur; slice 19 qualification is reused without a new execution claim. The batch stops at 20.
@@ -1704,3 +1704,7 @@ The local prefix-shadowing experiment builds on pushed commit `a634883`. The inc
 ## Catalog-root-only prefixes across an include
 
 The local prefix-isolation experiment builds on pushed commit `6b54ac9`. Catalog-root-only prefixes remain available to original root components without entering the included document’s conditional type tables. [Scope](local-type-alternatives/include-prefix-isolation/README.md)
+
+## Default namespaces across a single include
+
+The local default-namespace experiment builds on pushed commit `cafe218`. The single-include catalog preserves the default namespace of each original document when their declarations differ. [Scope](local-type-alternatives/include-default-namespace/README.md)

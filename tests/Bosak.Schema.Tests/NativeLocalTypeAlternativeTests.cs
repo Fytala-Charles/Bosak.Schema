@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 29-11-2026     | Preserve include-local namespace prefixes in conditional tables.                         |
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Preserve shared prefix shadowing across one include.                                     |
 //                      | Charles Korthout | 0.7   | 29-11-2026     | Keep catalog-root-only prefixes on their original components.                            |
+//                      | Charles Korthout | 0.8   | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -328,6 +329,16 @@ public sealed class NativeLocalTypeAlternativeTests
         }
         rootSchema.Attribute(XNamespace.Xmlns + "extra")!.Remove();
         catalog[root] = rootSchema.ToString();
+        librarySchema.SetAttributeValue("xmlns", "");
+        catalog[library] = librarySchema.ToString();
+        var explicitEmptyDefault = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, explicitEmptyDefault.Outcome);
+        using (var session = explicitEmptyDefault.Value!)
+        {
+            var assessment = session.Assess(xml, Context);
+            Assert.Equal(NativeSchemaOutcome.Valid, assessment.Outcome);
+            assessment.Value!.Dispose();
+        }
         librarySchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "../root.xsd")));
         catalog[library] = librarySchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
