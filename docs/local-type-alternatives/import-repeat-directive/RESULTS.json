@@ -1,0 +1,82 @@
+[
+  {
+    "id": "mixed-repeated-import",
+    "stage": "authored",
+    "caseId": "mixed-repeated-import",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "mixed-repeated-import",
+    "stage": "authored",
+    "caseId": "mixed-repeated-import",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "direct-repeated-import",
+    "stage": "authored",
+    "caseId": "direct-repeated-import",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "direct-repeated-import",
+    "stage": "authored",
+    "caseId": "direct-repeated-import",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "repeat-namespace-mismatch",
+    "stage": "authored",
+    "caseId": "repeat-namespace-mismatch",
+    "data": false,
+    "compile": "Invalid",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "repeat-namespace-mismatch",
+    "stage": "authored",
+    "caseId": "repeat-namespace-mismatch",
+    "data": true,
+    "compile": "Invalid",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "repeat-missing-location",
+    "stage": "authored",
+    "caseId": "repeat-missing-location",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "repeat-missing-location",
+    "stage": "authored",
+    "caseId": "repeat-missing-location",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

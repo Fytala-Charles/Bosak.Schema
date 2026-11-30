@@ -1652,3 +1652,7 @@ A same-namespace included schema may include another independent integer-bound s
 ## Shared and cyclic includes alongside direct imports
 
 The experimental mixed catalog accepts shared, repeated and cyclic same-namespace includes of independent integer bounds. Each foreign simple-type library requires one direct import from the root. [Scope](local-type-alternatives/import-with-shared-includes/README.md)
+
+## Repeated direct imports in conditional catalogs
+
+The experimental conditional catalog can resolve repeated root-direct import directives to the same canonical URI. Each directive must declare the library’s target namespace. [Scope](local-type-alternatives/import-repeat-directive/README.md)

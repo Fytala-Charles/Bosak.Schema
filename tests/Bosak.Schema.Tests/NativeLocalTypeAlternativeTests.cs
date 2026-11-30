@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.20  | 30-11-2026     | Qualify sibling independent includes alongside imports.                                  |
 //                      | Charles Korthout | 0.21  | 30-11-2026     | Qualify nested independent includes alongside direct imports.                            |
 //                      | Charles Korthout | 0.22  | 30-11-2026     | Reuse shared and cyclic includes in mixed catalogs.                                      |
+//                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse foreign simple-type libraries for equivalent imports.                              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -681,11 +682,22 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Valid, cyclicIncludeAssessment.Outcome);
         cyclicIncludeAssessment.Value!.Dispose();
 
-        mixedSchema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:kinds"),
-            new XAttribute("schemaLocation", "./kinds.xsd")));
+        var repeatedImport = new XElement(xs + "import", new XAttribute("namespace", "urn:kinds"),
+            new XAttribute("schemaLocation", "./kinds.xsd"));
+        mixedSchema.AddFirst(repeatedImport);
         mixed[root] = mixedSchema.ToString();
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, mixed, Options).Outcome);
-        mixedSchema.Elements(xs + "import").First().Remove();
+        var repeatedImportResult = NativeSchemaSession.Create(root, mixed, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, repeatedImportResult.Outcome);
+        using var repeatedImportSession = repeatedImportResult.Value!;
+        var repeatedImportAssessment = repeatedImportSession.Assess(siblingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, repeatedImportAssessment.Outcome);
+        repeatedImportAssessment.Value!.Dispose();
+
+        repeatedImport.SetAttributeValue("namespace", "urn:wrong");
+        mixed[root] = mixedSchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaSession.Create(root, mixed, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaNodeDataSession.Create(root, mixed, Options).Outcome);
+        repeatedImport.Remove();
         mixed[root] = mixedSchema.ToString();
 
         mixed[included] = includeSource.ToString().Replace("xs:integer", "f:Kind", StringComparison.Ordinal)

@@ -1764,3 +1764,7 @@ The local nested-include experiment builds on pushed commit `fadf6c1`. Independe
 ## Shared and cyclic includes alongside direct imports
 
 The local shared-include experiment builds on pushed commit `89276d6`. Mixed catalogs reuse same-namespace includes reached through shared paths, repeated directives or cycles. [Scope](local-type-alternatives/import-with-shared-includes/README.md)
+
+## Repeated direct imports in conditional catalogs
+
+The local repeated-import experiment builds on pushed commit `f4a9da6`. Equivalent root import directives reuse one foreign simple-type library. [Scope](local-type-alternatives/import-repeat-directive/README.md)

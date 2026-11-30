@@ -1600,3 +1600,7 @@ Mixed-catalog eligibility allows nested same-namespace include edges and keeps f
 ## Shared and cyclic includes alongside direct imports
 
 The mixed-catalog gate counts direct foreign imports separately from same-namespace includes. Included sources use the existing visited set, and foreign libraries remain direct root dependencies. [Scope](local-type-alternatives/import-with-shared-includes/README.md)
+
+## Repeated direct imports in conditional catalogs
+
+The assembler checks every import’s target namespace before reusing a visited source. Conditional catalogs can therefore reuse an equivalent direct import in pure-import and mixed graphs. [Scope](local-type-alternatives/import-repeat-directive/README.md)
