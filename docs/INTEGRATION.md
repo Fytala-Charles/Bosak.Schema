@@ -1676,3 +1676,7 @@ The experimental conditional catalog supports branching integer import trees wit
 ## Shared bases in transitive integer imports
 
 The experimental conditional catalog can follow multiple imports to the same integer-base library. Each importing schema must declare its own import. [Scope](local-type-alternatives/import-shared-base/README.md)
+
+## Repeated imports in transitive integer catalogs
+
+The experimental conditional catalog accepts equivalent repeated imports inside transitive integer graphs. Each directive must resolve and match the original target namespace. [Scope](local-type-alternatives/import-transitive-repeat/README.md)

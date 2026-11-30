@@ -1622,3 +1622,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Shared bases in transitive integer imports
 
 30 November 2026. The isolated conditional type-assignment experiment supports acyclic foreign integer imports that share a base library. [Scope](local-type-alternatives/import-shared-base/README.md)
+
+## Repeated imports in transitive integer catalogs
+
+30 November 2026. The isolated conditional type-assignment experiment supports equivalent repeated imports in acyclic transitive integer catalogs. [Scope](local-type-alternatives/import-transitive-repeat/README.md)

@@ -1,0 +1,15 @@
+﻿{
+  "base": "b7cbe0e2f6a11671260e4dbbc4eb65a7cf7dff26",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.3.4.1", "3.12.6", "4.2.6.2"]
+  },
+  "profile": "Allow equivalent repeated import directives in the acyclic foreign integer import graph.",
+  "intentionalDeviations": [
+    "Each directive still resolves and validates independently. Only original documents are deduplicated.",
+    "Keep source-local namespace visibility, distinct target namespaces, and the import-only and acyclic constraints for the transitive profile."
+  ]
+}

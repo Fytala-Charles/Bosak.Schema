@@ -1788,3 +1788,7 @@ The local branching-import experiment builds on pushed commit `b14993e`. Conditi
 ## Shared bases in transitive integer imports
 
 The local shared-base experiment builds on pushed commit `7759db5`. Acyclic transitive integer imports can converge on a shared base library. [Scope](local-type-alternatives/import-shared-base/README.md)
+
+## Repeated imports in transitive integer catalogs
+
+The local transitive repeated-import experiment builds on pushed commit `b7cbe0e`. Equivalent directives can reuse the same original integer-base library inside an acyclic transitive graph. [Scope](local-type-alternatives/import-transitive-repeat/README.md)

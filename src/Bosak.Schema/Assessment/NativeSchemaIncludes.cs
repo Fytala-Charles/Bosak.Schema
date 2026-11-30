@@ -49,6 +49,7 @@
 //                      | Charles Korthout | 0.35  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
 //                      | Charles Korthout | 0.36  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
 //                      | Charles Korthout | 0.37  | 30-11-2026     | Qualify shared base libraries in acyclic import graphs.                                  |
+//                      | Charles Korthout | 0.38  | 30-11-2026     | Reuse equivalent import directives in transitive catalogs.                               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -84,13 +85,13 @@ internal sealed partial class NativeDecimalSchema
  }
 
  private static bool IsTransitiveIntegerImport(
-     IReadOnlyList<(XElement Source, HashSet<string> Imports)> sources, int compositionEdges)
+     IReadOnlyList<(XElement Source, HashSet<string> Imports)> sources)
  {
      if (sources.Count < 3)
          return false;
 
      var namespaces = sources.Select(entry => TargetNamespace(entry.Source, true)).ToHashSet(StringComparer.Ordinal);
-     if (namespaces.Count != sources.Count || sources.Sum(entry => entry.Imports.Count) != compositionEdges)
+     if (namespaces.Count != sources.Count)
          return false;
 
      var root = sources[0].Source;
@@ -150,7 +151,7 @@ internal sealed partial class NativeDecimalSchema
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var hasImport = false;
    var hasIndirectImport = false;
-   var compositionEdges = 0;
+   var hasInclude = false;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
@@ -191,7 +192,7 @@ internal sealed partial class NativeDecimalSchema
      {
       hasImport |= import;
       hasIndirectImport |= import && id != rootId;
-      compositionEdges++;
+      hasInclude |= include;
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
       if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected, allowRelative: true);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
       if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -278,8 +279,8 @@ internal sealed partial class NativeDecimalSchema
        var hasLocalAlternatives = aggregate!.Descendants(Xs + "alternative").Any();
        var simpleTypeImports = hasImport && namespaces.Count != 0 &&
            foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0 &&
-           (!hasIndirectImport || hasLocalAlternatives &&
-               IsTransitiveIntegerImport(originalSources, compositionEdges)) &&
+           (!hasIndirectImport || hasLocalAlternatives && !hasInclude &&
+               IsTransitiveIntegerImport(originalSources)) &&
            sources.All(source => source == catalogRoot || TargetNamespace(source, true) != target ||
                hasLocalAlternatives && Elements(source).Where(member => member.Name != Xs + "include")
                    .All(IsIndependentIntegerRestriction));

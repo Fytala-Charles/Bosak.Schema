@@ -1624,3 +1624,7 @@ The conditional transitive import gate checks a reachable tree of original sourc
 ## Shared bases in transitive integer imports
 
 The transitive eligibility check verifies import-only composition, source-local namespace visibility and acyclicity. Multiple sources can resolve to one original library. [Scope](local-type-alternatives/import-shared-base/README.md)
+
+## Repeated imports in transitive integer catalogs
+
+The transitive eligibility check tracks whether any include is present independently of repeated import directives. Resolution and target namespace checks precede original-document reuse. [Scope](local-type-alternatives/import-transitive-repeat/README.md)

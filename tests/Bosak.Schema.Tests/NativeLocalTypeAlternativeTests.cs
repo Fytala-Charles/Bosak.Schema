@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.26  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
 //                      | Charles Korthout | 0.27  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
 //                      | Charles Korthout | 0.28  | 30-11-2026     | Qualify shared base libraries in acyclic import graphs.                                  |
+//                      | Charles Korthout | 0.29  | 30-11-2026     | Reuse equivalent import directives in transitive catalogs.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -672,6 +673,24 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Valid, sharedGraphAssessment.Outcome);
         using var sharedGraphDocument = sharedGraphAssessment.Value!;
         Assert.True(XNode.DeepEquals(XElement.Parse(branchingXml), XElement.Parse(sharedGraphDocument.ExportXml())));
+
+        var repeatedBaseImport = new XElement(xs + "import", new XAttribute("namespace", "urn:base"),
+            new XAttribute("schemaLocation", "./base.xsd"));
+        sharedBase.AddFirst(repeatedBaseImport);
+        branchingCatalog[siblingUri] = sharedBase.ToString();
+
+        var repeatedGraph = NativeSchemaSession.Create(root, branchingCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, repeatedGraph.Outcome);
+        using var repeatedGraphSession = repeatedGraph.Value!;
+        var repeatedGraphAssessment = repeatedGraphSession.Assess(branchingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, repeatedGraphAssessment.Outcome);
+        repeatedGraphAssessment.Value!.Dispose();
+
+        repeatedBaseImport.SetAttributeValue("namespace", "urn:wrong");
+        branchingCatalog[siblingUri] = sharedBase.ToString();
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaSession.Create(root, branchingCatalog, Options).Outcome);
+        repeatedBaseImport.SetAttributeValue("namespace", "urn:base");
+        branchingCatalog[siblingUri] = sharedBase.ToString();
 
         var cyclicBase = XElement.Parse(branchingCatalog[baseUri]);
         cyclicBase.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:sibling"),
