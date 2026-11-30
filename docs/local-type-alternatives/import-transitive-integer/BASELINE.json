@@ -1,0 +1,62 @@
+[
+  {
+    "id": "transitive-integer",
+    "stage": "authored",
+    "caseId": "transitive-integer",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-integer",
+    "stage": "authored",
+    "caseId": "transitive-integer",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-inherited-facet",
+    "stage": "authored",
+    "caseId": "transitive-inherited-facet",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-inherited-facet",
+    "stage": "authored",
+    "caseId": "transitive-inherited-facet",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-hidden-namespace",
+    "stage": "authored",
+    "caseId": "transitive-hidden-namespace",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-hidden-namespace",
+    "stage": "authored",
+    "caseId": "transitive-hidden-namespace",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

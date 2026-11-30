@@ -1772,3 +1772,7 @@ The local repeated-import experiment builds on pushed commit `f4a9da6`. Equivale
 ## Includes within imported simple-type libraries
 
 The local imported-library include experiment builds on pushed commit `517b1b1`. A foreign simple-type library can include a same-namespace schema. [Scope](local-type-alternatives/imported-library-includes/README.md)
+
+## A transitive foreign integer base in conditional catalogs
+
+The local transitive-import experiment builds on pushed commit `781b3bd`. One intermediate foreign library can derive integer bounds from a terminal foreign library. [Scope](local-type-alternatives/import-transitive-integer/README.md)

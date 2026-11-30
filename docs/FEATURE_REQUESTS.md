@@ -1606,3 +1606,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Includes within imported simple-type libraries
 
 30 November 2026. The isolated conditional type-assignment experiment supports same-namespace includes within imported simple-type libraries. [Scope](local-type-alternatives/imported-library-includes/README.md)
+
+## A transitive foreign integer base in conditional catalogs
+
+30 November 2026. The isolated conditional type-assignment experiment supports a bounded transitive foreign integer restriction. [Scope](local-type-alternatives/import-transitive-integer/README.md)

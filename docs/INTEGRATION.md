@@ -1660,3 +1660,7 @@ The experimental conditional catalog can resolve repeated root-direct import dir
 ## Includes within imported simple-type libraries
 
 A directly imported simple-type library may include another schema with the same target namespace. The closed catalog must supply each document and every foreign import must originate at the root. [Scope](local-type-alternatives/imported-library-includes/README.md)
+
+## A transitive foreign integer base in conditional catalogs
+
+The experimental conditional catalog can follow one foreign integer base through a directly imported library. The root must leave the transitive namespace unbound. [Scope](local-type-alternatives/import-transitive-integer/README.md)

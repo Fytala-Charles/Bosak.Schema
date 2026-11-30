@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.22  | 30-11-2026     | Reuse shared and cyclic includes in mixed catalogs.                                      |
 //                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse foreign simple-type libraries for equivalent imports.                              |
 //                      | Charles Korthout | 0.24  | 30-11-2026     | Admit same-namespace includes in imported simple-type libraries.                         |
+//                      | Charles Korthout | 0.25  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -574,6 +575,35 @@ public sealed class NativeLocalTypeAlternativeTests
         using var splitDocument = splitAssessment.Value!;
         Assert.Equal("fallback", splitDocument.ReadScalar(1).StringValue);
         Assert.Equal(NativeSchemaOutcome.Invalid, splitSession.Assess(invalid, Context).Outcome);
+
+        const string baseUri = "https://type-table.test/base.xsd";
+        var transitiveLibrary = XElement.Parse(types);
+        transitiveLibrary.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");
+        transitiveLibrary.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:base"),
+            new XAttribute("schemaLocation", "base.xsd")));
+        transitiveLibrary.Descendants(xs + "restriction").Single().SetAttributeValue("base", "b:Base");
+        const string baseSchema = "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:base'>" +
+            "<xs:simpleType name='Base'><xs:restriction base='xs:integer'><xs:minInclusive value='1'/>" +
+            "</xs:restriction></xs:simpleType></xs:schema>";
+        var transitiveCatalog = new Dictionary<string, string>(catalog)
+        {
+            [library] = transitiveLibrary.ToString(),
+            [baseUri] = baseSchema
+        };
+        var transitive = NativeSchemaNodeDataSession.Create(root, transitiveCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, transitive.Outcome);
+        using var transitiveSession = transitive.Value!;
+        var transitiveAssessment = transitiveSession.Assess(valid, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, transitiveAssessment.Outcome);
+        transitiveAssessment.Value!.Dispose();
+        Assert.Equal(NativeSchemaOutcome.Invalid,
+            transitiveSession.Assess(valid.Replace("kind='02'", "kind='0'", StringComparison.Ordinal), Context).Outcome);
+
+        var leaked = XElement.Parse(catalog[root]);
+        leaked.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");
+        leaked.Descendants(xs + "attribute").Single().SetAttributeValue("type", "b:Base");
+        transitiveCatalog[root] = leaked.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, transitiveCatalog, Options).Outcome);
 
         definitionSchema.SetAttributeValue("targetNamespace", "urn:wrong");
         splitCatalog[definitions] = definitionSchema.ToString();
