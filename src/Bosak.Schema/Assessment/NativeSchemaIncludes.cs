@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.24  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
 //                      | Charles Korthout | 0.25  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
 //                      | Charles Korthout | 0.26  | 30-11-2026     | Support two root-direct foreign simple-type imports.                                     |
+//                      | Charles Korthout | 0.27  | 30-11-2026     | Use the existing catalog limit for direct simple-type imports.                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -215,7 +216,7 @@ internal sealed partial class NativeDecimalSchema
        var catalogRoot = parsed[rootId];
        var sources = parsed.Values;
        var defaultBinding = (string?)catalogRoot.Attribute("xmlns");
-       var simpleTypeImports = hasImport && catalog.Count <= 3 && rootImportEdges == catalog.Count - 1 &&
+       var simpleTypeImports = hasImport && rootImportEdges == catalog.Count - 1 &&
            compositionEdges == rootImportEdges &&
            namespaces.Count != 0 && foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0;
        if (simpleTypeImports || !hasImport && sources.All(source => TargetNamespace(source, true) == target))

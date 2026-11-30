@@ -1744,3 +1744,7 @@ The local simple-type import experiment builds on pushed commit `27f749b`. The c
 ## Two foreign simple-type imports in a conditional catalog
 
 The local sibling-import experiment builds on pushed commit `f36fa06`. The conditional catalog accepts two root-direct foreign simple-type libraries. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)
+
+## Direct simple-type imports at the catalog limit
+
+The local import-capacity experiment builds on pushed commit `c44edac`. Conditional tables use the existing catalog limit for direct foreign simple-type imports. [Scope](local-type-alternatives/import-catalog-capacity/README.md)

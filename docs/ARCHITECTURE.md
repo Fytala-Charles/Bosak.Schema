@@ -1580,3 +1580,7 @@ The conditional catalog can use the existing imported simple-type namespace meta
 ## Two foreign simple-type imports in a conditional catalog
 
 The conditional catalog checks that all composition edges are direct imports from the root and that every supplied document is visited. Imported simple types retain their expanded names. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)
+
+## Direct simple-type imports at the catalog limit
+
+Direct simple-type import eligibility reuses the assembler’s catalog limit. Each foreign document still requires a distinct active import directly from the catalog root. [Scope](local-type-alternatives/import-catalog-capacity/README.md)

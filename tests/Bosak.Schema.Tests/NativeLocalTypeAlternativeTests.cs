@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
 //                      | Charles Korthout | 0.16  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
 //                      | Charles Korthout | 0.17  | 30-11-2026     | Support two root-direct foreign simple-type imports.                                     |
+//                      | Charles Korthout | 0.18  | 30-11-2026     | Use the existing catalog limit for direct simple-type imports.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -574,6 +575,38 @@ public sealed class NativeLocalTypeAlternativeTests
         var invalidLimit = siblingSession.Assess(both.Replace("limit='6'", "limit='4'", StringComparison.Ordinal), Context);
         Assert.Equal(NativeSchemaOutcome.Invalid, invalidLimit.Outcome);
         Assert.Null(invalidLimit.Value);
+
+        for (var index = 3; index <= 7; index++)
+        {
+            var file = $"kind-{index}.xsd";
+            var ns = $"urn:kind:{index}";
+            schema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", ns),
+                new XAttribute("schemaLocation", file)));
+            catalog[$"https://type-table.test/{file}"] = types.Replace("urn:kinds", ns, StringComparison.Ordinal);
+        }
+
+        schema.SetAttributeValue(XNamespace.Xmlns + "seventh", "urn:kind:7");
+        schema.Descendants(xs + "attribute").Single(attribute => (string?)attribute.Attribute("name") == "kind")
+            .Parent!.Add(new XElement(xs + "attribute", new XAttribute("name", "last"),
+                new XAttribute("type", "seventh:Kind")));
+        catalog[root] = schema.ToString();
+        var atCapacity = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, atCapacity.Outcome);
+        using var capacitySession = atCapacity.Value!;
+        const string capacityXml = "<root><item kind='1' limit='5' last='2'>42</item><item kind='02'>fallback</item></root>";
+        var capacityAssessment = capacitySession.Assess(capacityXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, capacityAssessment.Outcome);
+        capacityAssessment.Value!.Dispose();
+        var invalidLast = capacitySession.Assess(capacityXml.Replace("last='2'", "last='3'", StringComparison.Ordinal), Context);
+        Assert.Equal(NativeSchemaOutcome.Invalid, invalidLast.Outcome);
+        Assert.Null(invalidLast.Value);
+
+        schema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:kind:8"),
+            new XAttribute("schemaLocation", "kind-8.xsd")));
+        catalog[root] = schema.ToString();
+        catalog["https://type-table.test/kind-8.xsd"] = types.Replace("urn:kinds", "urn:kind:8", StringComparison.Ordinal);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
     private static string Pair(string first, string second, string attributes = "") =>

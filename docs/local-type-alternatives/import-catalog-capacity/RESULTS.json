@@ -1,0 +1,82 @@
+[
+  {
+    "id": "seven-imports",
+    "stage": "authored",
+    "caseId": "seven-imports",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "seven-imports",
+    "stage": "authored",
+    "caseId": "seven-imports",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "seventh-invalid-facet",
+    "stage": "authored",
+    "caseId": "seventh-invalid-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "seventh-invalid-facet",
+    "stage": "authored",
+    "caseId": "seventh-invalid-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "eight-imports",
+    "stage": "authored",
+    "caseId": "eight-imports",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "eight-imports",
+    "stage": "authored",
+    "caseId": "eight-imports",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "unreachable-library",
+    "stage": "authored",
+    "caseId": "unreachable-library",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "unreachable-library",
+    "stage": "authored",
+    "caseId": "unreachable-library",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

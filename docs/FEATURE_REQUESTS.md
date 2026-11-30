@@ -1578,3 +1578,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Two foreign simple-type imports in a conditional catalog
 
 30 November 2026. The isolated conditional type-assignment experiment accepts two direct foreign simple-type imports. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)
+
+## Direct simple-type imports at the catalog limit
+
+30 November 2026. The isolated conditional type-assignment experiment covers up to seven direct foreign simple-type imports. [Scope](local-type-alternatives/import-catalog-capacity/README.md)

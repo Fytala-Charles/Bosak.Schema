@@ -1632,3 +1632,7 @@ The experimental conditional catalog supports a direct import in a two-document 
 ## Two foreign simple-type imports in a conditional catalog
 
 The experimental conditional catalog accepts up to two direct foreign simple-type imports. Transitive imports and foreign complex types remain outside the conditional profile. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)
+
+## Direct simple-type imports at the catalog limit
+
+The experimental conditional catalog accepts the root plus up to seven foreign simple-type libraries. Every library must be imported directly from the root. [Scope](local-type-alternatives/import-catalog-capacity/README.md)
