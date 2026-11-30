@@ -1,0 +1,62 @@
+[
+  {
+    "id": "linear-chain",
+    "stage": "authored",
+    "caseId": "linear-chain",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "linear-chain",
+    "stage": "authored",
+    "caseId": "linear-chain",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "branching-catalog",
+    "stage": "authored",
+    "caseId": "branching-catalog",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "branching-catalog",
+    "stage": "authored",
+    "caseId": "branching-catalog",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "chain-prefix-isolation",
+    "stage": "authored",
+    "caseId": "chain-prefix-isolation",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "chain-prefix-isolation",
+    "stage": "authored",
+    "caseId": "chain-prefix-isolation",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

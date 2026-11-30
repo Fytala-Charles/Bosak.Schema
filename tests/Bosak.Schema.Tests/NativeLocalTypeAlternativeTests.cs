@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Preserve shared prefix shadowing across one include.                                     |
 //                      | Charles Korthout | 0.7   | 29-11-2026     | Keep catalog-root-only prefixes on their original components.                            |
 //                      | Charles Korthout | 0.8   | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
+//                      | Charles Korthout | 0.9   | 30-11-2026     | Qualify a bounded same-namespace include chain.                                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -342,6 +343,50 @@ public sealed class NativeLocalTypeAlternativeTests
         librarySchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "../root.xsd")));
         catalog[library] = librarySchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+    }
+
+    /// <summary>Both facades assess a linear include chain and refuse a branching catalog.</summary>
+    [Fact]
+    public void ClosedCatalogSupportsBoundedIncludeChain()
+    {
+        const string root = "https://type-table.test/root.xsd";
+        const string middle = "https://type-table.test/lib/middle.xsd";
+        const string leaf = "https://type-table.test/lib/leaf.xsd";
+        XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+        var rootSchema = XElement.Parse(Pair(First + Second, First + Second));
+        var declaration = rootSchema.Element(xs + "element")!;
+        declaration.Remove();
+        XElement Include(string location) => new(xs + "include", new XAttribute("schemaLocation", location));
+        var middleSchema = new XElement(xs + "schema", rootSchema.Attributes(), Include("leaf.xsd"));
+        var leafSchema = new XElement(xs + "schema", rootSchema.Attributes(), declaration);
+        rootSchema.AddFirst(Include("lib/middle.xsd"));
+        var catalog = new Dictionary<string, string>
+        {
+            [root] = rootSchema.ToString(), [middle] = middleSchema.ToString(), [leaf] = leafSchema.ToString()
+        };
+        const string xml = "<root><item kind='1'>42</item><item kind='2'>93.7</item></root>";
+
+        var scalar = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = scalar.Value!;
+        var scalarResult = scalarSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalarResult.Outcome);
+        using var scalarDocument = scalarResult.Value!;
+        Assert.Equal("93.7", scalarDocument.ReadScalar(1).StringValue);
+
+        var node = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+        using var nodeSession = node.Value!;
+        var nodeResult = nodeSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, nodeResult.Outcome);
+        using var nodeDocument = nodeResult.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nodeDocument.ExportXml())));
+
+        rootSchema.AddFirst(Include("lib/leaf.xsd"));
+        middleSchema.Element(xs + "include")!.Remove();
+        catalog[root] = rootSchema.ToString();
+        catalog[middle] = middleSchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
     }
 
     private static string Pair(string first, string second, string attributes = "") =>

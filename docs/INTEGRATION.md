@@ -1596,3 +1596,7 @@ The bounded single-include profile accepts catalog-root-only prefixes when the r
 ## Default namespaces across a single include
 
 The experimental single-include profile allows the documents to have different default namespace declarations when they share an explicit XML Schema prefix. Bare type QNames resolve in the declaring document’s original context. [Scope](local-type-alternatives/include-default-namespace/README.md)
+
+## Conditional type tables across an include chain
+
+The experimental conditional catalog accepts a linear chain containing up to three same-namespace schemas. The catalog must contain exactly the documents visited by the chain. [Scope](local-type-alternatives/include-chain/README.md)

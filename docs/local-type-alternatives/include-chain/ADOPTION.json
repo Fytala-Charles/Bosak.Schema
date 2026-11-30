@@ -1,0 +1,15 @@
+﻿{
+  "base": "6b52500606f42da228c9db0d9ebcc9e845860229",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Permit up to two consecutive same-namespace include edges for bounded conditional type tables. The closed catalog contains exactly the visited documents.",
+  "intentionalDeviations": [
+    "Exclude branching, cycles, imports, chameleon projection and catalog default groups.",
+    "Isolate original namespace contexts using a shared XML Schema binding for wrapper serialization when required. Keep existing placement and selector limits."
+  ]
+}

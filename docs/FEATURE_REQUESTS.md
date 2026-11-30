@@ -1542,3 +1542,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Default namespaces across a single include
 
 30 November 2026. The isolated conditional type-assignment experiment supports distinct default namespace declarations in a single same-namespace include. [Scope](local-type-alternatives/include-default-namespace/README.md)
+
+## Conditional type tables across an include chain
+
+30 November 2026. The isolated conditional type-assignment experiment covers up to two consecutive same-namespace includes. [Scope](local-type-alternatives/include-chain/README.md)

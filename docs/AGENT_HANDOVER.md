@@ -1708,3 +1708,7 @@ The local prefix-isolation experiment builds on pushed commit `6b54ac9`. Catalog
 ## Default namespaces across a single include
 
 The local default-namespace experiment builds on pushed commit `cafe218`. The single-include catalog preserves the default namespace of each original document when their declarations differ. [Scope](local-type-alternatives/include-default-namespace/README.md)
+
+## Conditional type tables across an include chain
+
+The local include-chain experiment builds on pushed commit `6b52500`. The conditional catalog accepts a linear three-document same-namespace include chain. [Scope](local-type-alternatives/include-chain/README.md)

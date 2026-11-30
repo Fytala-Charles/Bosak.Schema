@@ -1544,3 +1544,7 @@ For the bounded single-include conditional profile, assembly removes catalog-roo
 ## Default namespaces across a single include
 
 For the bounded conditional catalog, each component keeps its source default declaration. When defaults differ, the wrapper drops the catalog-root default and uses a shared explicit XML Schema prefix. [Scope](local-type-alternatives/include-default-namespace/README.md)
+
+## Conditional type tables across an include chain
+
+The conditional catalog checks the number of reachable documents, edges and outgoing references before enabling a linear include chain. Wrapper binding isolation checks every visited source. [Scope](local-type-alternatives/include-chain/README.md)
