@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.16  | 29-11-2026     | Keep catalog-root-only prefixes on their original components.                            |
 //                      | Charles Korthout | 0.17  | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
 //                      | Charles Korthout | 0.18  | 30-11-2026     | Qualify a bounded same-namespace include chain.                                          |
+//                      | Charles Korthout | 0.19  | 30-11-2026     | Qualify sibling includes in the bounded conditional catalog.                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -81,7 +82,6 @@ internal sealed partial class NativeDecimalSchema
    var requestedForeignGroups = new HashSet<XName>();
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var compositionEdges = 0;
-   var hasBranching = false;
    var hasImport = false;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
@@ -174,7 +174,6 @@ internal sealed partial class NativeDecimalSchema
         }
         defaultContexts.Add(new(id, defaultGroup, defaultMembers!.ToImmutable()));
     }
-    hasBranching |= references.Count > 1;
     originalSources.Add((source, references.Where(reference => reference.Import).Select(reference => reference.Namespace).ToHashSet(StringComparer.Ordinal)));
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
    }
@@ -200,8 +199,9 @@ internal sealed partial class NativeDecimalSchema
    Require(foreignGroupNames.IsSubsetOf(requestedForeignGroups), "Unrequested foreign groups are outside this profile.", NativeDecimalUnsupportedReason.Attributes);
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && compositionEdges == 0;
+   // Reachability and exactly n - 1 edges admit a tree and exclude cycles and duplicate edges.
    if (allowImports && defaultContexts.Count == 0 && catalog.Count is 2 or 3 && parsed.Count == catalog.Count &&
-       compositionEdges == catalog.Count - 1 && !hasBranching && !hasImport && origins.Count == 0)
+       compositionEdges == catalog.Count - 1 && !hasImport && origins.Count == 0)
    {
        var catalogRoot = parsed[rootId];
        var sources = parsed.Values;

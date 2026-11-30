@@ -1600,3 +1600,7 @@ The experimental single-include profile allows the documents to have different d
 ## Conditional type tables across an include chain
 
 The experimental conditional catalog accepts a linear chain containing up to three same-namespace schemas. The catalog must contain exactly the documents visited by the chain. [Scope](local-type-alternatives/include-chain/README.md)
+
+## Conditional type tables across sibling includes
+
+The experimental conditional catalog accepts three same-namespace documents when the root includes both other documents directly. All documents must be reachable through two active include edges. [Scope](local-type-alternatives/include-siblings/README.md)

@@ -1548,3 +1548,7 @@ For the bounded conditional catalog, each component keeps its source default dec
 ## Conditional type tables across an include chain
 
 The conditional catalog checks the number of reachable documents, edges and outgoing references before enabling a linear include chain. Wrapper binding isolation checks every visited source. [Scope](local-type-alternatives/include-chain/README.md)
+
+## Conditional type tables across sibling includes
+
+For bounded conditional catalogs, full reachability and one fewer active include edge than documents admit both three-document tree shapes. Namespace isolation still checks every original source. [Scope](local-type-alternatives/include-siblings/README.md)

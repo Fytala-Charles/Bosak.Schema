@@ -1712,3 +1712,7 @@ The local default-namespace experiment builds on pushed commit `cafe218`. The si
 ## Conditional type tables across an include chain
 
 The local include-chain experiment builds on pushed commit `6b52500`. The conditional catalog accepts a linear three-document same-namespace include chain. [Scope](local-type-alternatives/include-chain/README.md)
+
+## Conditional type tables across sibling includes
+
+The local sibling-include experiment builds on pushed commit `442d50c`. Both catalog facades accept two direct same-namespace includes in the bounded three-document model. [Scope](local-type-alternatives/include-siblings/README.md)

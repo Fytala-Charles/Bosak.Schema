@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sibling-includes",
+    "stage": "authored",
+    "caseId": "sibling-includes",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-includes",
+    "stage": "authored",
+    "caseId": "sibling-includes",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "duplicate-include",
+    "stage": "authored",
+    "caseId": "duplicate-include",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "duplicate-include",
+    "stage": "authored",
+    "caseId": "duplicate-include",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

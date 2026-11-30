@@ -1,0 +1,15 @@
+{
+  "base": "442d50c7583ec0a3a824cb1ef3870540a268528d",
+  "candidateDllSha256": "424126d130daec700ea702005d97168580027009ec33aa546bc4536e8ac05010",
+  "releaseTestsPassed": 31586,
+  "internalTestsPassed": 2287,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredTrials": {
+    "baselineUnsupported": 4,
+    "siblingIncludesValid": 2,
+    "equivalentUriDuplicateUnsupported": 2
+  },
+  "fixtureChanges": 0
+}

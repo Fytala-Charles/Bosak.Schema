@@ -1546,3 +1546,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Conditional type tables across an include chain
 
 30 November 2026. The isolated conditional type-assignment experiment covers up to two consecutive same-namespace includes. [Scope](local-type-alternatives/include-chain/README.md)
+
+## Conditional type tables across sibling includes
+
+30 November 2026. The isolated conditional type-assignment experiment covers two direct same-namespace includes. [Scope](local-type-alternatives/include-siblings/README.md)

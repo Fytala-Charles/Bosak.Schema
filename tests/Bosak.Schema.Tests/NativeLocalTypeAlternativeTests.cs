@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 29-11-2026     | Keep catalog-root-only prefixes on their original components.                            |
 //                      | Charles Korthout | 0.8   | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
 //                      | Charles Korthout | 0.9   | 30-11-2026     | Qualify a bounded same-namespace include chain.                                          |
+//                      | Charles Korthout | 0.10  | 30-11-2026     | Qualify sibling includes in the bounded conditional catalog.                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -345,7 +346,7 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
-    /// <summary>Both facades assess a linear include chain and refuse a branching catalog.</summary>
+    /// <summary>Both facades assess a linear chain or sibling includes and refuse duplicate edges.</summary>
     [Fact]
     public void ClosedCatalogSupportsBoundedIncludeChain()
     {
@@ -358,6 +359,11 @@ public sealed class NativeLocalTypeAlternativeTests
         declaration.Remove();
         XElement Include(string location) => new(xs + "include", new XAttribute("schemaLocation", location));
         var middleSchema = new XElement(xs + "schema", rootSchema.Attributes(), Include("leaf.xsd"));
+        foreach (var type in rootSchema.Elements(xs + "complexType").ToArray())
+        {
+            type.Remove();
+            middleSchema.Add(type);
+        }
         var leafSchema = new XElement(xs + "schema", rootSchema.Attributes(), declaration);
         rootSchema.AddFirst(Include("lib/middle.xsd"));
         var catalog = new Dictionary<string, string>
@@ -386,7 +392,27 @@ public sealed class NativeLocalTypeAlternativeTests
         middleSchema.Element(xs + "include")!.Remove();
         catalog[root] = rootSchema.ToString();
         catalog[middle] = middleSchema.ToString();
+
+        var siblings = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, siblings.Outcome);
+        using var siblingSession = siblings.Value!;
+        var siblingAssessment = siblingSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, siblingAssessment.Outcome);
+        using var siblingDocument = siblingAssessment.Value!;
+        Assert.Equal("93.7", siblingDocument.ReadScalar(1).StringValue);
+
+        var siblingNode = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, siblingNode.Outcome);
+        using var siblingNodeSession = siblingNode.Value!;
+        var siblingNodeAssessment = siblingNodeSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, siblingNodeAssessment.Outcome);
+        using var siblingNodeDocument = siblingNodeAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(siblingNodeDocument.ExportXml())));
+
+        rootSchema.AddFirst(Include("lib/leaf.xsd"));
+        catalog[root] = rootSchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
     private static string Pair(string first, string second, string attributes = "") =>
