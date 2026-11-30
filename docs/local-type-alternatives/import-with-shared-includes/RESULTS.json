@@ -1,0 +1,82 @@
+[
+  {
+    "id": "mixed-shared-include",
+    "stage": "authored",
+    "caseId": "mixed-shared-include",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "mixed-shared-include",
+    "stage": "authored",
+    "caseId": "mixed-shared-include",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "mixed-repeated-include",
+    "stage": "authored",
+    "caseId": "mixed-repeated-include",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "mixed-repeated-include",
+    "stage": "authored",
+    "caseId": "mixed-repeated-include",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "mixed-cycle",
+    "stage": "authored",
+    "caseId": "mixed-cycle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "mixed-cycle",
+    "stage": "authored",
+    "caseId": "mixed-cycle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "duplicate-foreign-import",
+    "stage": "authored",
+    "caseId": "duplicate-foreign-import",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "duplicate-foreign-import",
+    "stage": "authored",
+    "caseId": "duplicate-foreign-import",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

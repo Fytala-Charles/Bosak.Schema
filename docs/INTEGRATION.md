@@ -1648,3 +1648,7 @@ The experimental mixed conditional catalog permits sibling includes of independe
 ## Nested independent includes alongside direct imports
 
 A same-namespace included schema may include another independent integer-bound schema in the experimental mixed catalog. Foreign simple-type libraries must still be imported directly by the root. [Scope](local-type-alternatives/import-with-nested-includes/README.md)
+
+## Shared and cyclic includes alongside direct imports
+
+The experimental mixed catalog accepts shared, repeated and cyclic same-namespace includes of independent integer bounds. Each foreign simple-type library requires one direct import from the root. [Scope](local-type-alternatives/import-with-shared-includes/README.md)

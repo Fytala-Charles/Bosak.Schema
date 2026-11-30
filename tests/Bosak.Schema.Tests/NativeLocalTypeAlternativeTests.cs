@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.19  | 30-11-2026     | Qualify independent same-namespace includes with direct imports.                         |
 //                      | Charles Korthout | 0.20  | 30-11-2026     | Qualify sibling independent includes alongside imports.                                  |
 //                      | Charles Korthout | 0.21  | 30-11-2026     | Qualify nested independent includes alongside direct imports.                            |
+//                      | Charles Korthout | 0.22  | 30-11-2026     | Reuse shared and cyclic includes in mixed catalogs.                                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -660,6 +661,32 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Valid, mixedNestedAssessment.Outcome);
         using var mixedNestedDocument = mixedNestedAssessment.Value!;
         Assert.True(XNode.DeepEquals(XElement.Parse(siblingXml), XElement.Parse(mixedNestedDocument.ExportXml())));
+
+        mixedSchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "sibling.xsd")));
+        mixed[root] = mixedSchema.ToString();
+        var sharedInclude = NativeSchemaSession.Create(root, mixed, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, sharedInclude.Outcome);
+        using var sharedIncludeSession = sharedInclude.Value!;
+        var sharedIncludeAssessment = sharedIncludeSession.Assess(siblingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, sharedIncludeAssessment.Outcome);
+        sharedIncludeAssessment.Value!.Dispose();
+
+        var siblingSource = XElement.Parse(mixed[sibling]);
+        siblingSource.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "included.xsd")));
+        mixed[sibling] = siblingSource.ToString();
+        var cyclicInclude = NativeSchemaNodeDataSession.Create(root, mixed, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, cyclicInclude.Outcome);
+        using var cyclicIncludeSession = cyclicInclude.Value!;
+        var cyclicIncludeAssessment = cyclicIncludeSession.Assess(siblingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, cyclicIncludeAssessment.Outcome);
+        cyclicIncludeAssessment.Value!.Dispose();
+
+        mixedSchema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:kinds"),
+            new XAttribute("schemaLocation", "./kinds.xsd")));
+        mixed[root] = mixedSchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, mixed, Options).Outcome);
+        mixedSchema.Elements(xs + "import").First().Remove();
+        mixed[root] = mixedSchema.ToString();
 
         mixed[included] = includeSource.ToString().Replace("xs:integer", "f:Kind", StringComparison.Ordinal)
             .Replace("value=\"5\"", "value=\"1\"", StringComparison.Ordinal);

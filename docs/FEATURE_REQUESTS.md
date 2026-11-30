@@ -1594,3 +1594,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Nested independent includes alongside direct imports
 
 30 November 2026. The isolated conditional type-assignment experiment supports nested independent includes in a mixed catalog. [Scope](local-type-alternatives/import-with-nested-includes/README.md)
+
+## Shared and cyclic includes alongside direct imports
+
+30 November 2026. The isolated conditional type-assignment experiment supports shared and cyclic independent includes in mixed catalogs. [Scope](local-type-alternatives/import-with-shared-includes/README.md)

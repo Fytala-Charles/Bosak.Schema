@@ -1760,3 +1760,7 @@ The local sibling-include experiment builds on pushed commit `bd3b296`. Multiple
 ## Nested independent includes alongside direct imports
 
 The local nested-include experiment builds on pushed commit `fadf6c1`. Independent same-namespace includes can be nested alongside root-direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-nested-includes/README.md)
+
+## Shared and cyclic includes alongside direct imports
+
+The local shared-include experiment builds on pushed commit `89276d6`. Mixed catalogs reuse same-namespace includes reached through shared paths, repeated directives or cycles. [Scope](local-type-alternatives/import-with-shared-includes/README.md)

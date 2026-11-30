@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.28  | 30-11-2026     | Qualify independent same-namespace includes with direct imports.                         |
 //                      | Charles Korthout | 0.29  | 30-11-2026     | Qualify sibling independent includes alongside imports.                                  |
 //                      | Charles Korthout | 0.30  | 30-11-2026     | Qualify nested independent includes alongside direct imports.                            |
+//                      | Charles Korthout | 0.31  | 30-11-2026     | Reuse shared and cyclic includes in mixed catalogs.                                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -103,7 +104,7 @@ internal sealed partial class NativeDecimalSchema
    var requestedForeignGroups = new HashSet<XName>();
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var hasImport = false;
-   var compositionEdges = 0;
+   var importEdges = 0;
    var hasIndirectForeignEdge = false;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
@@ -144,7 +145,7 @@ internal sealed partial class NativeDecimalSchema
      if(include || import && allowImports)
      {
       hasImport |= import;
-      compositionEdges++;
+      if (import) importEdges++;
       hasIndirectForeignEdge |= simpleOnly || import && id != rootId;
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
       if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected, allowRelative: true);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
@@ -232,7 +233,7 @@ internal sealed partial class NativeDecimalSchema
        var hasLocalAlternatives = aggregate!.Descendants(Xs + "alternative").Any();
        var simpleTypeImports = hasImport && namespaces.Count != 0 &&
            foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0 &&
-           compositionEdges == catalog.Count - 1 && !hasIndirectForeignEdge &&
+           !hasIndirectForeignEdge && importEdges == sources.Count(source => TargetNamespace(source, true) != target) &&
            sources.All(source => source == catalogRoot || TargetNamespace(source, true) != target ||
                hasLocalAlternatives && Elements(source).Where(member => member.Name != Xs + "include")
                    .All(IsIndependentIntegerRestriction));
