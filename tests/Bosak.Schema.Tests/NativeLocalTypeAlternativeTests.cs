@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.11  | 30-11-2026     | Qualify four-document conditional include trees.                                         |
 //                      | Charles Korthout | 0.12  | 30-11-2026     | Use the existing closed catalog document capacity.                                       |
 //                      | Charles Korthout | 0.13  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
+//                      | Charles Korthout | 0.14  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -349,7 +350,7 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
-    /// <summary>The facades assess bounded include graphs and refuse cycles, duplicate edges and excess documents.</summary>
+    /// <summary>The facades reuse shared and repeated includes and refuse cycles and excess documents.</summary>
     [Fact]
     public void ClosedCatalogSupportsBoundedIncludeChain()
     {
@@ -472,7 +473,17 @@ public sealed class NativeLocalTypeAlternativeTests
         branchSchema.Element(xs + "include")!.Remove();
         catalog[branch] = branchSchema.ToString();
 
-        rootSchema.AddFirst(Include("lib/leaf.xsd"));
+        rootSchema.AddFirst(Include("./lib/leaf.xsd"));
+        catalog[root] = rootSchema.ToString();
+        var repeated = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, repeated.Outcome);
+        using var repeatedSession = repeated.Value!;
+        var repeatedAssessment = repeatedSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, repeatedAssessment.Outcome);
+        using var repeatedDocument = repeatedAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(repeatedDocument.ExportXml())));
+
+        rootSchema.AddFirst(Include("root.xsd"));
         catalog[root] = rootSchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);

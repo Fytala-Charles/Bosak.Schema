@@ -1,0 +1,62 @@
+[
+  {
+    "id": "shared-document",
+    "stage": "authored",
+    "caseId": "shared-document",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "shared-document",
+    "stage": "authored",
+    "caseId": "shared-document",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "shared-document-cycle",
+    "stage": "authored",
+    "caseId": "shared-document-cycle",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-document-cycle",
+    "stage": "authored",
+    "caseId": "shared-document-cycle",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "duplicate-direct-include",
+    "stage": "authored",
+    "caseId": "duplicate-direct-include",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "duplicate-direct-include",
+    "stage": "authored",
+    "caseId": "duplicate-direct-include",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

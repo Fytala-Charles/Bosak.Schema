@@ -1728,3 +1728,7 @@ The local catalog-capacity experiment builds on pushed commit `7e54db3`. Conditi
 ## Shared documents in conditional include catalogs
 
 The local shared-include experiment builds on pushed commit `293aaea`. The conditional catalog can visit the same original schema through two acyclic include paths. [Scope](local-type-alternatives/include-shared-document/README.md)
+
+## Repeated directives in conditional include catalogs
+
+The local repeated-include experiment builds on pushed commit `68bef90`. Two directives in one source may resolve to the same canonical catalog URI. [Scope](local-type-alternatives/include-repeat-directive/README.md)

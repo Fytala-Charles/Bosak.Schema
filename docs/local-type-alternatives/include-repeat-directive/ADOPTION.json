@@ -1,0 +1,15 @@
+﻿{
+  "base": "68bef90ecd6cdd2600e5e7beab32fdbd61db1fd3",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Reuse one original schema when two include directives in the same document resolve to its canonical catalog URI.",
+  "intentionalDeviations": [
+    "The catalog still excludes cycles, imports, chameleon projection and catalog default-group metadata.",
+    "Keep the existing document and byte limits and the bounded table grammar."
+  ]
+}

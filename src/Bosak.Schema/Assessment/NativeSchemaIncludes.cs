@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.20  | 30-11-2026     | Qualify four-document conditional include trees.                                         |
 //                      | Charles Korthout | 0.21  | 30-11-2026     | Use the existing closed catalog document capacity.                                       |
 //                      | Charles Korthout | 0.22  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
+//                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -87,7 +88,6 @@ internal sealed partial class NativeDecimalSchema
    var compositionEdges = 0;
    var hasImport = false;
    var hasCycle = false;
-   var hasDuplicateEdge = false;
    var active = new HashSet<(string SourceUri, string EffectiveNamespace)>();
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
@@ -186,7 +186,6 @@ internal sealed partial class NativeDecimalSchema
         defaultContexts.Add(new(id, defaultGroup, defaultMembers!.ToImmutable()));
     }
     originalSources.Add((source, references.Where(reference => reference.Import).Select(reference => reference.Namespace).ToHashSet(StringComparer.Ordinal)));
-    hasDuplicateEdge |= references.Select(reference => reference.Id).Distinct(StringComparer.Ordinal).Count() != references.Count;
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
     active.Remove((id, ns));
    }
@@ -214,7 +213,7 @@ internal sealed partial class NativeDecimalSchema
    var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && compositionEdges == 0;
    // A shared document is assembled once by the visited set. The active path detects back edges.
    if (allowImports && defaultContexts.Count == 0 && catalog.Count >= 2 && parsed.Count == catalog.Count &&
-       !hasCycle && !hasDuplicateEdge && !hasImport && origins.Count == 0)
+       !hasCycle && !hasImport && origins.Count == 0)
    {
        var catalogRoot = parsed[rootId];
        var sources = parsed.Values;

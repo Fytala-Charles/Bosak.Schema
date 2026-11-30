@@ -1562,3 +1562,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Shared documents in conditional include catalogs
 
 30 November 2026. The isolated conditional type-assignment experiment covers shared schemas in acyclic same-namespace includes. [Scope](local-type-alternatives/include-shared-document/README.md)
+
+## Repeated directives in conditional include catalogs
+
+30 November 2026. The isolated conditional type-assignment experiment accepts repeated includes of the same canonical schema URI. [Scope](local-type-alternatives/include-repeat-directive/README.md)

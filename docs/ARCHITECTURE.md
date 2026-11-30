@@ -1564,3 +1564,7 @@ Conditional include trees reuse the assembler’s document limit. The conditiona
 ## Shared documents in conditional include catalogs
 
 Conditional catalog assembly distinguishes an already assembled document from a back edge on the active traversal path. Each original document is assembled once. [Scope](local-type-alternatives/include-shared-document/README.md)
+
+## Repeated directives in conditional include catalogs
+
+The conditional include gate uses the visited set to assemble one original document for equivalent directives. It still checks the active traversal path for cycles. [Scope](local-type-alternatives/include-repeat-directive/README.md)

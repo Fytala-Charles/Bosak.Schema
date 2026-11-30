@@ -1616,3 +1616,7 @@ The experimental conditional catalog accepts up to eight same-namespace document
 ## Shared documents in conditional include catalogs
 
 The experimental conditional catalog accepts different include paths to the same schema. A cycle or duplicate directive from the same source remains outside the conditional profile. [Scope](local-type-alternatives/include-shared-document/README.md)
+
+## Repeated directives in conditional include catalogs
+
+The experimental conditional catalog accepts repeated include directives that resolve to the same document. The catalog supplies one entry for that canonical URI. [Scope](local-type-alternatives/include-repeat-directive/README.md)
