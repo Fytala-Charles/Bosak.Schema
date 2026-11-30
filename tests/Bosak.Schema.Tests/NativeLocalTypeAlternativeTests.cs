@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.21  | 30-11-2026     | Qualify nested independent includes alongside direct imports.                            |
 //                      | Charles Korthout | 0.22  | 30-11-2026     | Reuse shared and cyclic includes in mixed catalogs.                                      |
 //                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse foreign simple-type libraries for equivalent imports.                              |
+//                      | Charles Korthout | 0.24  | 30-11-2026     | Admit same-namespace includes in imported simple-type libraries.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -553,6 +554,30 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Valid, nodeAssessment.Outcome);
         using var nodeDocument = nodeAssessment.Value!;
         Assert.True(XNode.DeepEquals(XElement.Parse(valid), XElement.Parse(nodeDocument.ExportXml())));
+
+        const string definitions = "https://type-table.test/definitions/kinds.xsd";
+        var splitLibrary = XElement.Parse(types);
+        var foreignType = splitLibrary.Element(xs + "simpleType")!;
+        foreignType.Remove();
+        var definitionSchema = new XElement(xs + "schema", splitLibrary.Attributes(), foreignType);
+        splitLibrary.Add(new XElement(xs + "include", new XAttribute("schemaLocation", "definitions/kinds.xsd")));
+        var splitCatalog = new Dictionary<string, string>(catalog)
+        {
+            [library] = splitLibrary.ToString(),
+            [definitions] = definitionSchema.ToString()
+        };
+        var split = NativeSchemaSession.Create(root, splitCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, split.Outcome);
+        using var splitSession = split.Value!;
+        var splitAssessment = splitSession.Assess(valid, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, splitAssessment.Outcome);
+        using var splitDocument = splitAssessment.Value!;
+        Assert.Equal("fallback", splitDocument.ReadScalar(1).StringValue);
+        Assert.Equal(NativeSchemaOutcome.Invalid, splitSession.Assess(invalid, Context).Outcome);
+
+        definitionSchema.SetAttributeValue("targetNamespace", "urn:wrong");
+        splitCatalog[definitions] = definitionSchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaNodeDataSession.Create(root, splitCatalog, Options).Outcome);
 
         catalog[library] = types.Replace("</xs:schema>", "<xs:complexType name='Foreign'/></xs:schema>",
             StringComparison.Ordinal);

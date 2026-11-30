@@ -1602,3 +1602,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Repeated direct imports in conditional catalogs
 
 30 November 2026. The isolated conditional type-assignment experiment accepts repeated direct imports of one foreign simple-type library. [Scope](local-type-alternatives/import-repeat-directive/README.md)
+
+## Includes within imported simple-type libraries
+
+30 November 2026. The isolated conditional type-assignment experiment supports same-namespace includes within imported simple-type libraries. [Scope](local-type-alternatives/imported-library-includes/README.md)

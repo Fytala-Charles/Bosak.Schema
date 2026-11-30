@@ -1656,3 +1656,7 @@ The experimental mixed catalog accepts shared, repeated and cyclic same-namespac
 ## Repeated direct imports in conditional catalogs
 
 The experimental conditional catalog can resolve repeated root-direct import directives to the same canonical URI. Each directive must declare the library’s target namespace. [Scope](local-type-alternatives/import-repeat-directive/README.md)
+
+## Includes within imported simple-type libraries
+
+A directly imported simple-type library may include another schema with the same target namespace. The closed catalog must supply each document and every foreign import must originate at the root. [Scope](local-type-alternatives/imported-library-includes/README.md)

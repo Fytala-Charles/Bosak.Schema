@@ -1,0 +1,82 @@
+[
+  {
+    "id": "foreign-include",
+    "stage": "authored",
+    "caseId": "foreign-include",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "foreign-include",
+    "stage": "authored",
+    "caseId": "foreign-include",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "foreign-include-facet",
+    "stage": "authored",
+    "caseId": "foreign-include-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-include-facet",
+    "stage": "authored",
+    "caseId": "foreign-include-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-include-mismatch",
+    "stage": "authored",
+    "caseId": "foreign-include-mismatch",
+    "data": false,
+    "compile": "Invalid",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-include-mismatch",
+    "stage": "authored",
+    "caseId": "foreign-include-mismatch",
+    "data": true,
+    "compile": "Invalid",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "indirect-import",
+    "stage": "authored",
+    "caseId": "indirect-import",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "indirect-import",
+    "stage": "authored",
+    "caseId": "indirect-import",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

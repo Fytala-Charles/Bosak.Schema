@@ -1,0 +1,16 @@
+{
+  "base": "517b1b173c00630886833e58f800ec1ef55d4c3a",
+  "candidateDllSha256": "b52bd796200ec35380d189a73b2e2997dcc22929b284fd8ceb225ba133a378c1",
+  "releaseTestsPassed": 31587,
+  "internalTestsPassed": 2288,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredTrials": {
+    "foreignIncludeValid": 2,
+    "foreignIncludedFacetInvalid": 2,
+    "foreignIncludeNamespaceMismatchInvalid": 2,
+    "indirectImportUnsupported": 2
+  },
+  "fixtureChanges": 0
+}

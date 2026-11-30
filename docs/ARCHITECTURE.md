@@ -1604,3 +1604,7 @@ The mixed-catalog gate counts direct foreign imports separately from same-namesp
 ## Repeated direct imports in conditional catalogs
 
 The assembler checks every import’s target namespace before reusing a visited source. Conditional catalogs can therefore reuse an equivalent direct import in pure-import and mixed graphs. [Scope](local-type-alternatives/import-repeat-directive/README.md)
+
+## Includes within imported simple-type libraries
+
+The conditional catalog retains imported simple-type namespace metadata across the imported library’s same-namespace includes. All import directives must still originate at the catalog root. [Scope](local-type-alternatives/imported-library-includes/README.md)

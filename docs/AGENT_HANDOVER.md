@@ -1768,3 +1768,7 @@ The local shared-include experiment builds on pushed commit `89276d6`. Mixed cat
 ## Repeated direct imports in conditional catalogs
 
 The local repeated-import experiment builds on pushed commit `f4a9da6`. Equivalent root import directives reuse one foreign simple-type library. [Scope](local-type-alternatives/import-repeat-directive/README.md)
+
+## Includes within imported simple-type libraries
+
+The local imported-library include experiment builds on pushed commit `517b1b1`. A foreign simple-type library can include a same-namespace schema. [Scope](local-type-alternatives/imported-library-includes/README.md)
