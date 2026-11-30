@@ -1604,3 +1604,7 @@ The experimental conditional catalog accepts a linear chain containing up to thr
 ## Conditional type tables across sibling includes
 
 The experimental conditional catalog accepts three same-namespace documents when the root includes both other documents directly. All documents must be reachable through two active include edges. [Scope](local-type-alternatives/include-siblings/README.md)
+
+## Conditional type tables across four-document include trees
+
+The experimental conditional catalog accepts up to four same-namespace documents connected by a tree of active include edges. The supplied catalog must contain only those reachable documents. [Scope](local-type-alternatives/include-four-documents/README.md)

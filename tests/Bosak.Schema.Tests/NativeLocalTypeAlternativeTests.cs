@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
 //                      | Charles Korthout | 0.9   | 30-11-2026     | Qualify a bounded same-namespace include chain.                                          |
 //                      | Charles Korthout | 0.10  | 30-11-2026     | Qualify sibling includes in the bounded conditional catalog.                             |
+//                      | Charles Korthout | 0.11  | 30-11-2026     | Qualify four-document conditional include trees.                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -346,7 +347,7 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
-    /// <summary>Both facades assess a linear chain or sibling includes and refuse duplicate edges.</summary>
+    /// <summary>Both facades assess bounded include trees and refuse duplicate or excess edges.</summary>
     [Fact]
     public void ClosedCatalogSupportsBoundedIncludeChain()
     {
@@ -408,6 +409,32 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Valid, siblingNodeAssessment.Outcome);
         using var siblingNodeDocument = siblingNodeAssessment.Value!;
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(siblingNodeDocument.ExportXml())));
+
+        const string branch = "https://type-table.test/lib/branch.xsd";
+        var branchSchema = new XElement(xs + "schema", rootSchema.Attributes());
+        var baseType = middleSchema.Elements(xs + "complexType").Single(type => (string?)type.Attribute("name") == "Base");
+        baseType.Remove();
+        branchSchema.Add(baseType);
+        middleSchema.AddFirst(Include("branch.xsd"));
+        catalog[middle] = middleSchema.ToString();
+        catalog[branch] = branchSchema.ToString();
+
+        var fourDocuments = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, fourDocuments.Outcome);
+        using var fourDocumentSession = fourDocuments.Value!;
+        var fourDocumentAssessment = fourDocumentSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, fourDocumentAssessment.Outcome);
+        using var fourDocumentResult = fourDocumentAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(fourDocumentResult.ExportXml())));
+
+        const string excess = "https://type-table.test/lib/excess.xsd";
+        branchSchema.AddFirst(Include("excess.xsd"));
+        catalog[branch] = branchSchema.ToString();
+        catalog[excess] = new XElement(xs + "schema", rootSchema.Attributes()).ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+        catalog.Remove(excess);
+        branchSchema.Element(xs + "include")!.Remove();
+        catalog[branch] = branchSchema.ToString();
 
         rootSchema.AddFirst(Include("lib/leaf.xsd"));
         catalog[root] = rootSchema.ToString();

@@ -1716,3 +1716,7 @@ The local include-chain experiment builds on pushed commit `6b52500`. The condit
 ## Conditional type tables across sibling includes
 
 The local sibling-include experiment builds on pushed commit `442d50c`. Both catalog facades accept two direct same-namespace includes in the bounded three-document model. [Scope](local-type-alternatives/include-siblings/README.md)
+
+## Conditional type tables across four-document include trees
+
+The local four-document include experiment builds on pushed commit `dea843f`. The conditional catalog accepts a mixed-depth same-namespace tree with four original documents. [Scope](local-type-alternatives/include-four-documents/README.md)

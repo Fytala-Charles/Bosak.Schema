@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.17  | 30-11-2026     | Preserve distinct original default namespace bindings.                                   |
 //                      | Charles Korthout | 0.18  | 30-11-2026     | Qualify a bounded same-namespace include chain.                                          |
 //                      | Charles Korthout | 0.19  | 30-11-2026     | Qualify sibling includes in the bounded conditional catalog.                             |
+//                      | Charles Korthout | 0.20  | 30-11-2026     | Qualify four-document conditional include trees.                                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -200,7 +201,7 @@ internal sealed partial class NativeDecimalSchema
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && compositionEdges == 0;
    // Reachability and exactly n - 1 edges admit a tree and exclude cycles and duplicate edges.
-   if (allowImports && defaultContexts.Count == 0 && catalog.Count is 2 or 3 && parsed.Count == catalog.Count &&
+   if (allowImports && defaultContexts.Count == 0 && catalog.Count is >= 2 and <= 4 && parsed.Count == catalog.Count &&
        compositionEdges == catalog.Count - 1 && !hasImport && origins.Count == 0)
    {
        var catalogRoot = parsed[rootId];

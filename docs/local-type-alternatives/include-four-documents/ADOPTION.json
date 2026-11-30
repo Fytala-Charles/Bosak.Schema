@@ -1,0 +1,15 @@
+﻿{
+  "base": "dea843f77205218a14d37c310fa33902b9ad18ea",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Admit a same-namespace include tree with up to four original documents and exactly one active edge for every nonroot document.",
+  "intentionalDeviations": [
+    "Keep the existing namespace isolation, reachability, composition, table, placement and selector limits.",
+    "Five or more documents, repeated edges, cycles, imports, chameleon projection and catalog default groups remain outside the experiment."
+  ]
+}

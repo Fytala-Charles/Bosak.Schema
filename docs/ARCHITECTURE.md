@@ -1552,3 +1552,7 @@ The conditional catalog checks the number of reachable documents, edges and outg
 ## Conditional type tables across sibling includes
 
 For bounded conditional catalogs, full reachability and one fewer active include edge than documents admit both three-document tree shapes. Namespace isolation still checks every original source. [Scope](local-type-alternatives/include-siblings/README.md)
+
+## Conditional type tables across four-document include trees
+
+The experimental conditional catalog admits include trees of up to four fully reachable same-namespace documents. Edge accounting and namespace isolation apply to every original source. [Scope](local-type-alternatives/include-four-documents/README.md)

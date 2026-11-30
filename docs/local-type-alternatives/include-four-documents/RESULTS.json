@@ -1,0 +1,62 @@
+[
+  {
+    "id": "four-document-tree",
+    "stage": "authored",
+    "caseId": "four-document-tree",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "four-document-tree",
+    "stage": "authored",
+    "caseId": "four-document-tree",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "five-document-tree",
+    "stage": "authored",
+    "caseId": "five-document-tree",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "five-document-tree",
+    "stage": "authored",
+    "caseId": "five-document-tree",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "four-document-cycle",
+    "stage": "authored",
+    "caseId": "four-document-cycle",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "four-document-cycle",
+    "stage": "authored",
+    "caseId": "four-document-cycle",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

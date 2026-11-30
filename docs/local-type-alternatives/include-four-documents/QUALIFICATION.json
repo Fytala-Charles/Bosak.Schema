@@ -1,0 +1,16 @@
+{
+  "base": "dea843f77205218a14d37c310fa33902b9ad18ea",
+  "candidateDllSha256": "09a239b5390518ee7271d52e68b1d99253b56a76e9298bf67b62d26f6a599ecc",
+  "releaseTestsPassed": 31586,
+  "internalTestsPassed": 2287,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredTrials": {
+    "baselineUnsupported": 6,
+    "fourDocumentTreeValid": 2,
+    "fiveDocumentTreeUnsupported": 2,
+    "fourDocumentCycleUnsupported": 2
+  },
+  "fixtureChanges": 0
+}
