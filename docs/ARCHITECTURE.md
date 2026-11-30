@@ -1588,3 +1588,7 @@ Direct simple-type import eligibility reuses the assembler’s catalog limit. Ea
 ## A bounded include alongside direct simple-type imports
 
 Conditional catalog eligibility admits one root-direct include whose named integer restrictions depend only on the built-in integer type. Direct foreign simple-type imports retain their existing namespace metadata. [Scope](local-type-alternatives/import-with-include/README.md)
+
+## Independent sibling includes alongside direct imports
+
+Mixed conditional catalogs check that each composition edge originates at the root. Every same-namespace dependency must contribute only independent integer restrictions. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)

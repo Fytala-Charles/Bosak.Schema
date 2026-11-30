@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.17  | 30-11-2026     | Support two root-direct foreign simple-type imports.                                     |
 //                      | Charles Korthout | 0.18  | 30-11-2026     | Use the existing catalog limit for direct simple-type imports.                           |
 //                      | Charles Korthout | 0.19  | 30-11-2026     | Qualify independent same-namespace includes with direct imports.                         |
+//                      | Charles Korthout | 0.20  | 30-11-2026     | Qualify sibling independent includes alongside imports.                                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -626,6 +627,23 @@ public sealed class NativeLocalTypeAlternativeTests
         var mixedAssessment = mixedSession.Assess(both, Context);
         Assert.Equal(NativeSchemaOutcome.Valid, mixedAssessment.Outcome);
         mixedAssessment.Value!.Dispose();
+
+        const string sibling = "https://type-table.test/sibling.xsd";
+        mixedSchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "sibling.xsd")));
+        mixedSchema.Descendants(xs + "attribute").Single(attribute => (string?)attribute.Attribute("name") == "limit")
+            .Parent!.Add(new XElement(xs + "attribute", new XAttribute("name", "tail"), new XAttribute("type", "Tail")));
+        mixed[root] = mixedSchema.ToString();
+        mixed[sibling] = includedSchema.Replace("name='Limit'", "name='Tail'", StringComparison.Ordinal)
+            .Replace("minInclusive value='5'", "maxInclusive value='9'", StringComparison.Ordinal);
+        var mixedSiblings = NativeSchemaSession.Create(root, mixed, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, mixedSiblings.Outcome);
+        using var mixedSiblingSession = mixedSiblings.Value!;
+        var siblingXml = both.Replace("limit='5'", "limit='5' tail='9'", StringComparison.Ordinal);
+        var mixedSiblingAssessment = mixedSiblingSession.Assess(siblingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, mixedSiblingAssessment.Outcome);
+        mixedSiblingAssessment.Value!.Dispose();
+        Assert.Equal(NativeSchemaOutcome.Invalid,
+            mixedSiblingSession.Assess(siblingXml.Replace("tail='9'", "tail='10'", StringComparison.Ordinal), Context).Outcome);
 
         mixed[included] = includedSchema.Replace("xs:integer", "f:Kind", StringComparison.Ordinal)
             .Replace("value='5'", "value='1'", StringComparison.Ordinal);

@@ -1640,3 +1640,7 @@ The experimental conditional catalog accepts the root plus up to seven foreign s
 ## A bounded include alongside direct simple-type imports
 
 The experimental conditional catalog accepts one direct same-namespace include of independent integer bounds alongside direct foreign simple-type imports. The included schema’s restrictions use the built-in integer type. [Scope](local-type-alternatives/import-with-include/README.md)
+
+## Independent sibling includes alongside direct imports
+
+The experimental mixed conditional catalog permits sibling includes of independent integer bounds alongside direct simple-type imports. The root must point directly to each dependency. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)

@@ -1586,3 +1586,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## A bounded include alongside direct simple-type imports
 
 30 November 2026. The isolated conditional type-assignment experiment admits a bounded same-namespace include alongside root-direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-include/README.md)
+
+## Independent sibling includes alongside direct imports
+
+30 November 2026. The isolated conditional type-assignment experiment covers multiple independent same-namespace includes alongside direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)

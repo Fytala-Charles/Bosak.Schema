@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mixed-sibling-includes",
+    "stage": "authored",
+    "caseId": "mixed-sibling-includes",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "mixed-sibling-includes",
+    "stage": "authored",
+    "caseId": "mixed-sibling-includes",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-facet-invalid",
+    "stage": "authored",
+    "caseId": "sibling-facet-invalid",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-facet-invalid",
+    "stage": "authored",
+    "caseId": "sibling-facet-invalid",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-foreign-reference",
+    "stage": "authored",
+    "caseId": "sibling-foreign-reference",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-foreign-reference",
+    "stage": "authored",
+    "caseId": "sibling-foreign-reference",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

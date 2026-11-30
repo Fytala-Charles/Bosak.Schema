@@ -1752,3 +1752,7 @@ The local import-capacity experiment builds on pushed commit `c44edac`. Conditio
 ## A bounded include alongside direct simple-type imports
 
 The local mixed-catalog experiment builds on pushed commit `846692a`. One same-namespace include of independent integer restrictions can accompany direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-include/README.md)
+
+## Independent sibling includes alongside direct imports
+
+The local sibling-include experiment builds on pushed commit `bd3b296`. Multiple independent same-namespace includes can accompany direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)
