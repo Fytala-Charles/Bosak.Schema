@@ -1664,3 +1664,7 @@ A directly imported simple-type library may include another schema with the same
 ## A transitive foreign integer base in conditional catalogs
 
 The experimental conditional catalog can follow one foreign integer base through a directly imported library. The root must leave the transitive namespace unbound. [Scope](local-type-alternatives/import-transitive-integer/README.md)
+
+## Linear foreign integer import chains
+
+The experimental conditional catalog supports linear import chains of up to eight documents. Each source imports only its immediate successor and leaves deeper namespaces unbound. [Scope](local-type-alternatives/import-linear-chain/README.md)

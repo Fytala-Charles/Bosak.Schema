@@ -1610,3 +1610,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## A transitive foreign integer base in conditional catalogs
 
 30 November 2026. The isolated conditional type-assignment experiment supports a bounded transitive foreign integer restriction. [Scope](local-type-alternatives/import-transitive-integer/README.md)
+
+## Linear foreign integer import chains
+
+30 November 2026. The isolated conditional type-assignment experiment supports linear foreign integer import chains within the existing closed catalog limit. [Scope](local-type-alternatives/import-linear-chain/README.md)

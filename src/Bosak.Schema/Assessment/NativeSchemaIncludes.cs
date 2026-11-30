@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.32  | 30-11-2026     | Reuse foreign simple-type libraries for equivalent imports.                              |
 //                      | Charles Korthout | 0.33  | 30-11-2026     | Admit same-namespace includes in imported simple-type libraries.                         |
 //                      | Charles Korthout | 0.34  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
+//                      | Charles Korthout | 0.35  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -83,22 +84,32 @@ internal sealed partial class NativeDecimalSchema
  private static bool IsTransitiveIntegerImport(
      IReadOnlyList<(XElement Source, HashSet<string> Imports)> sources)
  {
-     if (sources.Count != 3)
+     if (sources.Count < 3)
          return false;
 
-     var (root, rootImports) = sources[0];
-     var (intermediate, intermediateImports) = sources[1];
-     var (terminal, terminalImports) = sources[2];
-     var intermediateNamespace = TargetNamespace(intermediate, true);
-     var terminalNamespace = TargetNamespace(terminal, true);
-     return rootImports.Count == 1 && rootImports.Contains(intermediateNamespace) &&
-         intermediateImports.Count == 1 && intermediateImports.Contains(terminalNamespace) &&
-         terminalImports.Count == 0 &&
-         !root.DescendantsAndSelf().Attributes().Any(attribute =>
-             attribute.IsNamespaceDeclaration && attribute.Value == terminalNamespace) &&
-         Elements(intermediate).Where(member => member.Name != Xs + "import")
-             .All(member => IsIntegerRestriction(member, terminalNamespace)) &&
-         Elements(terminal).All(IsIndependentIntegerRestriction);
+     var namespaces = sources.Select(entry => TargetNamespace(entry.Source, true)).ToArray();
+     if (namespaces.Distinct(StringComparer.Ordinal).Count() != namespaces.Length)
+         return false;
+
+     for (var index = 0; index < sources.Count - 1; index++)
+     {
+         var (source, imports) = sources[index];
+         var nextNamespace = namespaces[index + 1];
+         if (imports.Count != 1 || !imports.Contains(nextNamespace))
+             return false;
+
+         var deeperNamespaces = namespaces.Skip(index + 2).ToHashSet(StringComparer.Ordinal);
+         if (source.DescendantsAndSelf().Attributes().Any(attribute =>
+             attribute.IsNamespaceDeclaration && deeperNamespaces.Contains(attribute.Value)))
+             return false;
+
+         if (index != 0 && !Elements(source).Where(member => member.Name != Xs + "import")
+             .All(member => IsIntegerRestriction(member, nextNamespace)))
+             return false;
+     }
+
+     var (terminal, terminalImports) = sources[^1];
+     return terminalImports.Count == 0 && Elements(terminal).All(IsIndependentIntegerRestriction);
  }
 
  private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? source.Annotation<NativeForeignEmptyType>()?.NamespaceUri ?? fallback;
@@ -260,7 +271,7 @@ internal sealed partial class NativeDecimalSchema
        var hasLocalAlternatives = aggregate!.Descendants(Xs + "alternative").Any();
        var simpleTypeImports = hasImport && namespaces.Count != 0 &&
            foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0 &&
-           (!hasIndirectImport || hasLocalAlternatives && compositionEdges == 2 &&
+           (!hasIndirectImport || hasLocalAlternatives && compositionEdges == catalog.Count - 1 &&
                IsTransitiveIntegerImport(originalSources)) &&
            sources.All(source => source == catalogRoot || TargetNamespace(source, true) != target ||
                hasLocalAlternatives && Elements(source).Where(member => member.Name != Xs + "include")

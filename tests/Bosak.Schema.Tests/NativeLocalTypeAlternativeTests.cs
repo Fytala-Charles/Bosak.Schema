@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse foreign simple-type libraries for equivalent imports.                              |
 //                      | Charles Korthout | 0.24  | 30-11-2026     | Admit same-namespace includes in imported simple-type libraries.                         |
 //                      | Charles Korthout | 0.25  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
+//                      | Charles Korthout | 0.26  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -598,6 +599,33 @@ public sealed class NativeLocalTypeAlternativeTests
         transitiveAssessment.Value!.Dispose();
         Assert.Equal(NativeSchemaOutcome.Invalid,
             transitiveSession.Assess(valid.Replace("kind='02'", "kind='0'", StringComparison.Ordinal), Context).Outcome);
+
+        const string terminalUri = "https://type-table.test/terminal.xsd";
+        var extension = XElement.Parse(baseSchema);
+        extension.SetAttributeValue(XNamespace.Xmlns + "t", "urn:terminal");
+        extension.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:terminal"),
+            new XAttribute("schemaLocation", "terminal.xsd")));
+        var extensionRestriction = extension.Descendants(xs + "restriction").Single();
+        extensionRestriction.SetAttributeValue("base", "t:Terminal");
+        extensionRestriction.RemoveNodes();
+        transitiveCatalog[baseUri] = extension.ToString();
+        transitiveCatalog[terminalUri] = baseSchema.Replace("urn:base", "urn:terminal", StringComparison.Ordinal)
+            .Replace("name='Base'", "name='Terminal'", StringComparison.Ordinal);
+
+        var longer = NativeSchemaSession.Create(root, transitiveCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, longer.Outcome);
+        using var longerSession = longer.Value!;
+        var longerAssessment = longerSession.Assess(valid, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, longerAssessment.Outcome);
+        longerAssessment.Value!.Dispose();
+        Assert.Equal(NativeSchemaOutcome.Invalid,
+            longerSession.Assess(valid.Replace("kind='02'", "kind='0'", StringComparison.Ordinal), Context).Outcome);
+
+        transitiveLibrary.SetAttributeValue(XNamespace.Xmlns + "t", "urn:terminal");
+        transitiveCatalog[library] = transitiveLibrary.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, transitiveCatalog, Options).Outcome);
+        transitiveLibrary.Attribute(XNamespace.Xmlns + "t")!.Remove();
+        transitiveCatalog[library] = transitiveLibrary.ToString();
 
         var leaked = XElement.Parse(catalog[root]);
         leaked.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");

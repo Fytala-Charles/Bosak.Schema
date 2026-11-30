@@ -1776,3 +1776,7 @@ The local imported-library include experiment builds on pushed commit `517b1b1`.
 ## A transitive foreign integer base in conditional catalogs
 
 The local transitive-import experiment builds on pushed commit `781b3bd`. One intermediate foreign library can derive integer bounds from a terminal foreign library. [Scope](local-type-alternatives/import-transitive-integer/README.md)
+
+## Linear foreign integer import chains
+
+The local linear-import experiment builds on pushed commit `c9ffec6`. Conditional catalogs support longer integer-restriction import chains up to the existing document limit. [Scope](local-type-alternatives/import-linear-chain/README.md)

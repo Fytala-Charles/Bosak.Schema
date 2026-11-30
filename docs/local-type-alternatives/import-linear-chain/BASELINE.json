@@ -1,0 +1,82 @@
+[
+  {
+    "id": "eight-document-chain",
+    "stage": "authored",
+    "caseId": "eight-document-chain",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "eight-document-chain",
+    "stage": "authored",
+    "caseId": "eight-document-chain",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "deep-inherited-bound",
+    "stage": "authored",
+    "caseId": "deep-inherited-bound",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "deep-inherited-bound",
+    "stage": "authored",
+    "caseId": "deep-inherited-bound",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "skipped-namespace-binding",
+    "stage": "authored",
+    "caseId": "skipped-namespace-binding",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "skipped-namespace-binding",
+    "stage": "authored",
+    "caseId": "skipped-namespace-binding",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "nine-document-chain",
+    "stage": "authored",
+    "caseId": "nine-document-chain",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "nine-document-chain",
+    "stage": "authored",
+    "caseId": "nine-document-chain",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

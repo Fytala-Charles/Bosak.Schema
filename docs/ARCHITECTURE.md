@@ -1612,3 +1612,7 @@ The conditional catalog retains imported simple-type namespace metadata across t
 ## A transitive foreign integer base in conditional catalogs
 
 The conditional catalog qualifies a three-document import chain of bounded foreign integer restrictions. It checks the original import links and excludes terminal namespace bindings in the root. [Scope](local-type-alternatives/import-transitive-integer/README.md)
+
+## Linear foreign integer import chains
+
+The conditional import-chain gate checks each original source against its immediate successor and excludes bindings to deeper namespaces. Foreign restriction compilation retains each named base and inherited bound. [Scope](local-type-alternatives/import-linear-chain/README.md)
