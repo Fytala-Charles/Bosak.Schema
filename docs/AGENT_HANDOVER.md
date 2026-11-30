@@ -1736,3 +1736,7 @@ The local repeated-include experiment builds on pushed commit `68bef90`. Two dir
 ## Cycles in conditional include catalogs
 
 The local cyclic-include experiment builds on pushed commit `a5ab91b`. Same-namespace cycles and self-includes reuse the original catalog documents. [Scope](local-type-alternatives/include-cycles/README.md)
+
+## Foreign simple types in a conditional catalog
+
+The local simple-type import experiment builds on pushed commit `27f749b`. The conditional catalog accepts one direct foreign simple-type dependency. [Scope](local-type-alternatives/import-simple-types/README.md)

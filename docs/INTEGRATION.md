@@ -1624,3 +1624,7 @@ The experimental conditional catalog accepts repeated include directives that re
 ## Cycles in conditional include catalogs
 
 The experimental conditional catalog accepts a self-include or an include cycle across multiple same-namespace schemas. Each location must resolve in the supplied catalog. [Scope](local-type-alternatives/include-cycles/README.md)
+
+## Foreign simple types in a conditional catalog
+
+The experimental conditional catalog supports a direct import in a two-document catalog when the foreign schema contributes named simple types only. [Scope](local-type-alternatives/import-simple-types/README.md)

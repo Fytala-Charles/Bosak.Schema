@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.22  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
 //                      | Charles Korthout | 0.23  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
 //                      | Charles Korthout | 0.24  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
+//                      | Charles Korthout | 0.25  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -87,6 +88,7 @@ internal sealed partial class NativeDecimalSchema
    var requestedForeignGroups = new HashSet<XName>();
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var hasImport = false;
+   var compositionEdges = 0;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
@@ -126,6 +128,7 @@ internal sealed partial class NativeDecimalSchema
      if(include || import && allowImports)
      {
       hasImport |= import;
+      compositionEdges++;
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
       if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected, allowRelative: true);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
       if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -204,12 +207,14 @@ internal sealed partial class NativeDecimalSchema
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var supportsLocalAlternatives = defaultContexts.Count == 0 && catalog.Count == 1 && !hasImport;
    if (allowImports && defaultContexts.Count == 0 && catalog.Count >= 2 && parsed.Count == catalog.Count &&
-       !hasImport && origins.Count == 0)
+       origins.Count == 0)
    {
        var catalogRoot = parsed[rootId];
        var sources = parsed.Values;
        var defaultBinding = (string?)catalogRoot.Attribute("xmlns");
-       if (sources.All(source => TargetNamespace(source, true) == target))
+       var simpleTypeImport = hasImport && catalog.Count == 2 && compositionEdges == 1 &&
+           namespaces.Count != 0 && foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0;
+       if (simpleTypeImport || !hasImport && sources.All(source => TargetNamespace(source, true) == target))
        {
            var defaultsDiffer = sources.Any(source => (string?)source.Attribute("xmlns") != defaultBinding);
            var prefixes = catalogRoot.Attributes().Where(attribute => attribute.Name.Namespace == XNamespace.Xmlns).ToArray();

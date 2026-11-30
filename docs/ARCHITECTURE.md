@@ -1572,3 +1572,7 @@ The conditional include gate uses the visited set to assemble one original docum
 ## Cycles in conditional include catalogs
 
 For the bounded conditional include catalog, the existing visited set terminates traversal on cycles and retains one assembly of each source. [Scope](local-type-alternatives/include-cycles/README.md)
+
+## Foreign simple types in a conditional catalog
+
+The conditional catalog can use the existing imported simple-type namespace metadata for one direct foreign dependency. The declaring and selected complex plans remain root-owned. [Scope](local-type-alternatives/import-simple-types/README.md)

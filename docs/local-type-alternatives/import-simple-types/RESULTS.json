@@ -1,0 +1,62 @@
+[
+  {
+    "id": "import-valid",
+    "stage": "authored",
+    "caseId": "import-valid",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "import-valid",
+    "stage": "authored",
+    "caseId": "import-valid",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "import-invalid-facet",
+    "stage": "authored",
+    "caseId": "import-invalid-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "import-invalid-facet",
+    "stage": "authored",
+    "caseId": "import-invalid-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-complex-exclusion",
+    "stage": "authored",
+    "caseId": "foreign-complex-exclusion",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-complex-exclusion",
+    "stage": "authored",
+    "caseId": "foreign-complex-exclusion",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

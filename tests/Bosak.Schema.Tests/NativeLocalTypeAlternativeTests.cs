@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
 //                      | Charles Korthout | 0.14  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
 //                      | Charles Korthout | 0.15  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
+//                      | Charles Korthout | 0.16  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -506,6 +507,49 @@ public sealed class NativeLocalTypeAlternativeTests
         catalog[root] = rootSchema.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+    }
+
+    /// <summary>Local alternatives can use an attribute type from one closed foreign simple-type import.</summary>
+    [Fact]
+    public void CatalogSupportsDirectSimpleTypeImport()
+    {
+        const string root = "https://type-table.test/root.xsd";
+        const string library = "https://type-table.test/kinds.xsd";
+        XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+        var schema = XElement.Parse(Pair(First + Second, First + Second));
+        schema.SetAttributeValue(XNamespace.Xmlns + "f", "urn:kinds");
+        schema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:kinds"),
+            new XAttribute("schemaLocation", "kinds.xsd")));
+        schema.Descendants(xs + "attribute").Single().SetAttributeValue("type", "f:Kind");
+        const string types = "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:kinds'>" +
+            "<xs:simpleType name='Kind'><xs:restriction base='xs:integer'><xs:maxInclusive value='2'/>" +
+            "</xs:restriction></xs:simpleType></xs:schema>";
+        var catalog = new Dictionary<string, string> { [root] = schema.ToString(), [library] = types };
+        const string valid = "<root><item kind='1'>42</item><item kind='02'>fallback</item></root>";
+        const string invalid = "<root><item kind='1'>42</item><item kind='3'>fallback</item></root>";
+
+        var scalar = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = scalar.Value!;
+        var scalarAssessment = scalarSession.Assess(valid, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalarAssessment.Outcome);
+        using var scalarDocument = scalarAssessment.Value!;
+        Assert.Equal("fallback", scalarDocument.ReadScalar(1).StringValue);
+        var rejected = scalarSession.Assess(invalid, Context);
+        Assert.Equal(NativeSchemaOutcome.Invalid, rejected.Outcome);
+        Assert.Null(rejected.Value);
+
+        var node = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+        using var nodeSession = node.Value!;
+        var nodeAssessment = nodeSession.Assess(valid, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, nodeAssessment.Outcome);
+        using var nodeDocument = nodeAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(valid), XElement.Parse(nodeDocument.ExportXml())));
+
+        catalog[library] = types.Replace("</xs:schema>", "<xs:complexType name='Foreign'/></xs:schema>",
+            StringComparison.Ordinal);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
     }
 
     private static string Pair(string first, string second, string attributes = "") =>

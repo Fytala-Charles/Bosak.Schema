@@ -1570,3 +1570,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Cycles in conditional include catalogs
 
 30 November 2026. The isolated conditional type-assignment experiment accepts same-namespace include cycles. [Scope](local-type-alternatives/include-cycles/README.md)
+
+## Foreign simple types in a conditional catalog
+
+30 November 2026. The isolated conditional type-assignment experiment accepts one closed foreign simple-type import. [Scope](local-type-alternatives/import-simple-types/README.md)
