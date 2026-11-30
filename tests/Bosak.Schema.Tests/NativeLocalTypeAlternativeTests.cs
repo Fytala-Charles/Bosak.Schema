@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
 //                      | Charles Korthout | 0.17  | 30-11-2026     | Support two root-direct foreign simple-type imports.                                     |
 //                      | Charles Korthout | 0.18  | 30-11-2026     | Use the existing catalog limit for direct simple-type imports.                           |
+//                      | Charles Korthout | 0.19  | 30-11-2026     | Qualify independent same-namespace includes with direct imports.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -600,6 +601,35 @@ public sealed class NativeLocalTypeAlternativeTests
         var invalidLast = capacitySession.Assess(capacityXml.Replace("last='2'", "last='3'", StringComparison.Ordinal), Context);
         Assert.Equal(NativeSchemaOutcome.Invalid, invalidLast.Outcome);
         Assert.Null(invalidLast.Value);
+
+        var mixed = new Dictionary<string, string>
+        {
+            [library] = types
+        };
+        var mixedSchema = XElement.Parse(schema.ToString());
+        foreach (var directive in mixedSchema.Elements(xs + "import").Where(import =>
+            (string?)import.Attribute("namespace") != "urn:kinds").ToArray())
+            directive.Remove();
+        mixedSchema.Descendants(xs + "attribute").Single(attribute => (string?)attribute.Attribute("name") == "last").Remove();
+        mixedSchema.Descendants(xs + "attribute").Single(attribute => (string?)attribute.Attribute("name") == "limit")
+            .SetAttributeValue("type", "Limit");
+        mixedSchema.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "included.xsd")));
+        mixed[root] = mixedSchema.ToString();
+        const string included = "https://type-table.test/included.xsd";
+        const string includedSchema = "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:kinds'>" +
+            "<xs:simpleType name='Limit'><xs:restriction base='xs:integer'><xs:minInclusive value='5'/>" +
+            "</xs:restriction></xs:simpleType></xs:schema>";
+        mixed[included] = includedSchema;
+        var mixedResult = NativeSchemaNodeDataSession.Create(root, mixed, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, mixedResult.Outcome);
+        using var mixedSession = mixedResult.Value!;
+        var mixedAssessment = mixedSession.Assess(both, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, mixedAssessment.Outcome);
+        mixedAssessment.Value!.Dispose();
+
+        mixed[included] = includedSchema.Replace("xs:integer", "f:Kind", StringComparison.Ordinal)
+            .Replace("value='5'", "value='1'", StringComparison.Ordinal);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, mixed, Options).Outcome);
 
         schema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:kind:8"),
             new XAttribute("schemaLocation", "kind-8.xsd")));

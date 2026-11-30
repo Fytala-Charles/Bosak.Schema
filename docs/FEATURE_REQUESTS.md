@@ -1582,3 +1582,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Direct simple-type imports at the catalog limit
 
 30 November 2026. The isolated conditional type-assignment experiment covers up to seven direct foreign simple-type imports. [Scope](local-type-alternatives/import-catalog-capacity/README.md)
+
+## A bounded include alongside direct simple-type imports
+
+30 November 2026. The isolated conditional type-assignment experiment admits a bounded same-namespace include alongside root-direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-include/README.md)

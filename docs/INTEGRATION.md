@@ -1636,3 +1636,7 @@ The experimental conditional catalog accepts up to two direct foreign simple-typ
 ## Direct simple-type imports at the catalog limit
 
 The experimental conditional catalog accepts the root plus up to seven foreign simple-type libraries. Every library must be imported directly from the root. [Scope](local-type-alternatives/import-catalog-capacity/README.md)
+
+## A bounded include alongside direct simple-type imports
+
+The experimental conditional catalog accepts one direct same-namespace include of independent integer bounds alongside direct foreign simple-type imports. The included schema’s restrictions use the built-in integer type. [Scope](local-type-alternatives/import-with-include/README.md)

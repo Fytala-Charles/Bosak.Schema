@@ -1,0 +1,17 @@
+{
+  "base": "846692a9f99ff53a9b4a2e45881894a5b744541b",
+  "candidateDllSha256": "f88acfd5150be5549c263e00ca9747b49ca537fc90c5c4f6004e11967357e4a9",
+  "releaseTestsPassed": 31587,
+  "internalTestsPassed": 2288,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredTrials": {
+    "baselineUnsupported": 6,
+    "mixedCatalogValid": 2,
+    "includedFacetInvalid": 2,
+    "includedForeignReferenceUnsupported": 2
+  },
+  "fixtureChanges": 0,
+  "initialInternalFixtureFailure": "Contradictory bounds produced Invalid before eligibility. The corrected fixture isolates the foreign reference and the final isolated solution run passes."
+}

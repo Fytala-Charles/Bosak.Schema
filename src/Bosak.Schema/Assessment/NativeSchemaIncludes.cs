@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.25  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
 //                      | Charles Korthout | 0.26  | 30-11-2026     | Support two root-direct foreign simple-type imports.                                     |
 //                      | Charles Korthout | 0.27  | 30-11-2026     | Use the existing catalog limit for direct simple-type imports.                           |
+//                      | Charles Korthout | 0.28  | 30-11-2026     | Qualify independent same-namespace includes with direct imports.                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -59,6 +60,16 @@ internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
 internal sealed partial class NativeDecimalSchema
 {
  private sealed record OriginalSchemaOrdinal(int Value);
+
+ private static bool IsIndependentIntegerRestriction(XElement source)
+ {
+     if (source.Name != Xs + "simpleType" || Elements(source) is not [var restriction] ||
+         restriction.Name != Xs + "restriction")
+         return false;
+
+     return ResolveTypeName(restriction, "base") == Xs + "integer" &&
+         Elements(restriction).All(facet => facet.Name == Xs + "minInclusive" || facet.Name == Xs + "maxInclusive");
+ }
 
  private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? source.Annotation<NativeForeignEmptyType>()?.NamespaceUri ?? fallback;
  internal static NativeResult<string> AssembleIncludes(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)
@@ -216,10 +227,16 @@ internal sealed partial class NativeDecimalSchema
        var catalogRoot = parsed[rootId];
        var sources = parsed.Values;
        var defaultBinding = (string?)catalogRoot.Attribute("xmlns");
-       var simpleTypeImports = hasImport && rootImportEdges == catalog.Count - 1 &&
-           compositionEdges == rootImportEdges &&
-           namespaces.Count != 0 && foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0;
-       if (simpleTypeImports || !hasImport && sources.All(source => TargetNamespace(source, true) == target))
+       var simpleTypeImports = hasImport && namespaces.Count != 0 &&
+           foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0 &&
+           compositionEdges == catalog.Count - 1;
+       var rootImportsOnly = rootImportEdges == compositionEdges;
+       var hasIndependentInclude = simpleTypeImports && rootImportEdges == compositionEdges - 1 &&
+           aggregate!.Descendants(Xs + "alternative").Any() &&
+           sources.Count(source => source != catalogRoot && TargetNamespace(source, true) == target &&
+               Elements(source).All(IsIndependentIntegerRestriction)) == 1;
+       if (simpleTypeImports && (rootImportsOnly || hasIndependentInclude) ||
+           !hasImport && sources.All(source => TargetNamespace(source, true) == target))
        {
            var defaultsDiffer = sources.Any(source => (string?)source.Attribute("xmlns") != defaultBinding);
            var prefixes = catalogRoot.Attributes().Where(attribute => attribute.Name.Namespace == XNamespace.Xmlns).ToArray();

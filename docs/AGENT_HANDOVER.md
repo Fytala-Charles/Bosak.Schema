@@ -1748,3 +1748,7 @@ The local sibling-import experiment builds on pushed commit `f36fa06`. The condi
 ## Direct simple-type imports at the catalog limit
 
 The local import-capacity experiment builds on pushed commit `c44edac`. Conditional tables use the existing catalog limit for direct foreign simple-type imports. [Scope](local-type-alternatives/import-catalog-capacity/README.md)
+
+## A bounded include alongside direct simple-type imports
+
+The local mixed-catalog experiment builds on pushed commit `846692a`. One same-namespace include of independent integer restrictions can accompany direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-include/README.md)

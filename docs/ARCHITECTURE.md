@@ -1584,3 +1584,7 @@ The conditional catalog checks that all composition edges are direct imports fro
 ## Direct simple-type imports at the catalog limit
 
 Direct simple-type import eligibility reuses the assembler’s catalog limit. Each foreign document still requires a distinct active import directly from the catalog root. [Scope](local-type-alternatives/import-catalog-capacity/README.md)
+
+## A bounded include alongside direct simple-type imports
+
+Conditional catalog eligibility admits one root-direct include whose named integer restrictions depend only on the built-in integer type. Direct foreign simple-type imports retain their existing namespace metadata. [Scope](local-type-alternatives/import-with-include/README.md)

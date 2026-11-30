@@ -1,0 +1,15 @@
+﻿{
+  "base": "846692a9f99ff53a9b4a2e45881894a5b744541b",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.3.4.1", "3.12.6", "4.2.3", "4.2.6.2"]
+  },
+  "profile": "Admit one root-direct same-namespace include of independent integer restrictions alongside direct foreign simple-type imports.",
+  "intentionalDeviations": [
+    "The included document contributes named restrictions of xs:integer with only minInclusive or maxInclusive facets. This bounds the slice to declarations that do not require the root's foreign imports.",
+    "All composition edges originate at the root. Foreign groups, complex types and catalog default contexts remain outside the slice."
+  ]
+}
