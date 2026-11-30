@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 30-11-2026     | Qualify a bounded same-namespace include chain.                                          |
 //                      | Charles Korthout | 0.10  | 30-11-2026     | Qualify sibling includes in the bounded conditional catalog.                             |
 //                      | Charles Korthout | 0.11  | 30-11-2026     | Qualify four-document conditional include trees.                                         |
+//                      | Charles Korthout | 0.12  | 30-11-2026     | Use the existing closed catalog document capacity.                                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -427,14 +428,32 @@ public sealed class NativeLocalTypeAlternativeTests
         using var fourDocumentResult = fourDocumentAssessment.Value!;
         Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(fourDocumentResult.ExportXml())));
 
-        const string excess = "https://type-table.test/lib/excess.xsd";
-        branchSchema.AddFirst(Include("excess.xsd"));
-        catalog[branch] = branchSchema.ToString();
-        catalog[excess] = new XElement(xs + "schema", rootSchema.Attributes()).ToString();
-        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
-        catalog.Remove(excess);
-        branchSchema.Element(xs + "include")!.Remove();
-        catalog[branch] = branchSchema.ToString();
+        var capacityCatalog = new Dictionary<string, string>(catalog);
+        var parent = XElement.Parse(catalog[branch]);
+        var parentUri = branch;
+        for (var index = 5; index <= 8; index++)
+        {
+            var file = $"capacity-{index}.xsd";
+            parent.AddFirst(Include(file));
+            capacityCatalog[parentUri] = parent.ToString();
+            parentUri = $"https://type-table.test/lib/{file}";
+            parent = new XElement(xs + "schema", rootSchema.Attributes());
+            capacityCatalog[parentUri] = parent.ToString();
+        }
+
+        var atCapacity = NativeSchemaSession.Create(root, capacityCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, atCapacity.Outcome);
+        using var capacitySession = atCapacity.Value!;
+        var capacityAssessment = capacitySession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, capacityAssessment.Outcome);
+        using var capacityDocument = capacityAssessment.Value!;
+        Assert.Equal("93.7", capacityDocument.ReadScalar(1).StringValue);
+
+        parent.AddFirst(Include("excess.xsd"));
+        capacityCatalog[parentUri] = parent.ToString();
+        capacityCatalog["https://type-table.test/lib/excess.xsd"] = new XElement(xs + "schema", rootSchema.Attributes()).ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, capacityCatalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, capacityCatalog, Options).Outcome);
 
         rootSchema.AddFirst(Include("lib/leaf.xsd"));
         catalog[root] = rootSchema.ToString();

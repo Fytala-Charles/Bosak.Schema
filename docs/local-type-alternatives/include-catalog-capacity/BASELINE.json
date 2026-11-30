@@ -1,0 +1,62 @@
+[
+  {
+    "id": "eight-document-tree",
+    "stage": "authored",
+    "caseId": "eight-document-tree",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "eight-document-tree",
+    "stage": "authored",
+    "caseId": "eight-document-tree",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "nine-document-tree",
+    "stage": "authored",
+    "caseId": "nine-document-tree",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "nine-document-tree",
+    "stage": "authored",
+    "caseId": "nine-document-tree",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "unreachable-document",
+    "stage": "authored",
+    "caseId": "unreachable-document",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "unreachable-document",
+    "stage": "authored",
+    "caseId": "unreachable-document",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

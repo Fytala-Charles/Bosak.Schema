@@ -1556,3 +1556,7 @@ For bounded conditional catalogs, full reachability and one fewer active include
 ## Conditional type tables across four-document include trees
 
 The experimental conditional catalog admits include trees of up to four fully reachable same-namespace documents. Edge accounting and namespace isolation apply to every original source. [Scope](local-type-alternatives/include-four-documents/README.md)
+
+## Conditional type tables at the closed catalog limit
+
+Conditional include trees reuse the assembler’s document limit. The conditional compiler still checks full reachability, exact tree edge count and namespace isolation before enabling local tables. [Scope](local-type-alternatives/include-catalog-capacity/README.md)

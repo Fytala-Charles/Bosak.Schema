@@ -1,0 +1,15 @@
+﻿{
+  "base": "7e54db3563b3dc6e2ecfa113a77a358627417893",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Use the existing eight-document closed catalog capacity for bounded conditional same-namespace include trees.",
+  "intentionalDeviations": [
+    "Every supplied document must be reachable and the number of active edges must equal the number of nonroot documents.",
+    "The assembler byte and count limits and the existing namespace, placement and selector constraints continue to apply."
+  ]
+}

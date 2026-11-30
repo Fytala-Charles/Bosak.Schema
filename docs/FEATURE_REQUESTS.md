@@ -1554,3 +1554,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Conditional type tables across four-document include trees
 
 30 November 2026. The isolated conditional type-assignment experiment covers same-namespace include trees with up to four documents. [Scope](local-type-alternatives/include-four-documents/README.md)
+
+## Conditional type tables at the closed catalog limit
+
+30 November 2026. The isolated conditional type-assignment experiment now covers include trees up to the existing eight-document catalog limit. [Scope](local-type-alternatives/include-catalog-capacity/README.md)

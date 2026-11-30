@@ -1720,3 +1720,7 @@ The local sibling-include experiment builds on pushed commit `442d50c`. Both cat
 ## Conditional type tables across four-document include trees
 
 The local four-document include experiment builds on pushed commit `dea843f`. The conditional catalog accepts a mixed-depth same-namespace tree with four original documents. [Scope](local-type-alternatives/include-four-documents/README.md)
+
+## Conditional type tables at the closed catalog limit
+
+The local catalog-capacity experiment builds on pushed commit `7e54db3`. Conditional tables now use the assembler’s existing eight-document capacity for same-namespace include trees. [Scope](local-type-alternatives/include-catalog-capacity/README.md)
