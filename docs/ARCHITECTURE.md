@@ -1620,3 +1620,7 @@ The conditional import-chain gate checks each original source against its immedi
 ## Branching foreign integer import trees
 
 The conditional transitive import gate checks a reachable tree of original sources and limits catalog namespace bindings and restriction bases to direct imports. [Scope](local-type-alternatives/import-branching-tree/README.md)
+
+## Shared bases in transitive integer imports
+
+The transitive eligibility check verifies import-only composition, source-local namespace visibility and acyclicity. Multiple sources can resolve to one original library. [Scope](local-type-alternatives/import-shared-base/README.md)

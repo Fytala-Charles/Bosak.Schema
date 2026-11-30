@@ -1784,3 +1784,7 @@ The local linear-import experiment builds on pushed commit `c9ffec6`. Conditiona
 ## Branching foreign integer import trees
 
 The local branching-import experiment builds on pushed commit `b14993e`. Conditional catalogs admit branching foreign integer import trees with source-local visibility. [Scope](local-type-alternatives/import-branching-tree/README.md)
+
+## Shared bases in transitive integer imports
+
+The local shared-base experiment builds on pushed commit `7759db5`. Acyclic transitive integer imports can converge on a shared base library. [Scope](local-type-alternatives/import-shared-base/README.md)

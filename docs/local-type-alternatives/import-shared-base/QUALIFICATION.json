@@ -1,0 +1,17 @@
+{
+  "base": "7759db5ff6caa22ae8e14ee5755914a9be50c1d3",
+  "candidateDllSha256": "ff0e23eba2a6defd7920a2ee57455d755c6702f3ada8a954f73e8bff684fe8f5",
+  "releaseTestsPassed": 31587,
+  "internalTestsPassed": 2288,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "priorBranchingTrials": 6,
+  "byteIdenticalReplay": true,
+  "authoredTrials": {
+    "sharedBaseValid": 2,
+    "inheritedBoundInvalid": 2,
+    "cycleUnsupported": 2,
+    "duplicateDirectiveUnsupported": 2
+  },
+  "fixtureChanges": 0
+}

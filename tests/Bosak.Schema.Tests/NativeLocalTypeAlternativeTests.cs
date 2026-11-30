@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.25  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
 //                      | Charles Korthout | 0.26  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
 //                      | Charles Korthout | 0.27  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
+//                      | Charles Korthout | 0.28  | 30-11-2026     | Qualify shared base libraries in acyclic import graphs.                                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -655,6 +656,28 @@ public sealed class NativeLocalTypeAlternativeTests
         branchingCatalog[library] = transitiveLibrary.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, branchingCatalog, Options).Outcome);
         transitiveLibrary.Attribute(XNamespace.Xmlns + "s")!.Remove();
+        branchingCatalog[library] = transitiveLibrary.ToString();
+
+        var sharedBase = XElement.Parse(branchingCatalog[siblingUri]);
+        sharedBase.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");
+        sharedBase.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:base"),
+            new XAttribute("schemaLocation", "base.xsd")));
+        sharedBase.Descendants(xs + "restriction").Single().SetAttributeValue("base", "b:Base");
+        branchingCatalog[siblingUri] = sharedBase.ToString();
+
+        var sharedGraph = NativeSchemaNodeDataSession.Create(root, branchingCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, sharedGraph.Outcome);
+        using var sharedGraphSession = sharedGraph.Value!;
+        var sharedGraphAssessment = sharedGraphSession.Assess(branchingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, sharedGraphAssessment.Outcome);
+        using var sharedGraphDocument = sharedGraphAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(branchingXml), XElement.Parse(sharedGraphDocument.ExportXml())));
+
+        var cyclicBase = XElement.Parse(branchingCatalog[baseUri]);
+        cyclicBase.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:sibling"),
+            new XAttribute("schemaLocation", "tree-sibling.xsd")));
+        branchingCatalog[baseUri] = cyclicBase.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, branchingCatalog, Options).Outcome);
 
         var leaked = XElement.Parse(catalog[root]);
         leaked.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");

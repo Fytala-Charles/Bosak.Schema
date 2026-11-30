@@ -1618,3 +1618,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Branching foreign integer import trees
 
 30 November 2026. The isolated conditional type-assignment experiment supports branching foreign integer import trees. [Scope](local-type-alternatives/import-branching-tree/README.md)
+
+## Shared bases in transitive integer imports
+
+30 November 2026. The isolated conditional type-assignment experiment supports acyclic foreign integer imports that share a base library. [Scope](local-type-alternatives/import-shared-base/README.md)

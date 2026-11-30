@@ -1,0 +1,82 @@
+[
+  {
+    "id": "shared-base-graph",
+    "stage": "authored",
+    "caseId": "shared-base-graph",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-base-graph",
+    "stage": "authored",
+    "caseId": "shared-base-graph",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-inherited-bound",
+    "stage": "authored",
+    "caseId": "shared-inherited-bound",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-inherited-bound",
+    "stage": "authored",
+    "caseId": "shared-inherited-bound",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-import-cycle",
+    "stage": "authored",
+    "caseId": "shared-import-cycle",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-import-cycle",
+    "stage": "authored",
+    "caseId": "shared-import-cycle",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-duplicate-import",
+    "stage": "authored",
+    "caseId": "shared-duplicate-import",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "shared-duplicate-import",
+    "stage": "authored",
+    "caseId": "shared-duplicate-import",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

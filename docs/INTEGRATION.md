@@ -1672,3 +1672,7 @@ The experimental conditional catalog supports linear import chains of up to eigh
 ## Branching foreign integer import trees
 
 The experimental conditional catalog supports branching integer import trees within the eight-document limit. Each source binds only its own namespace and directly imported catalog namespaces. [Scope](local-type-alternatives/import-branching-tree/README.md)
+
+## Shared bases in transitive integer imports
+
+The experimental conditional catalog can follow multiple imports to the same integer-base library. Each importing schema must declare its own import. [Scope](local-type-alternatives/import-shared-base/README.md)

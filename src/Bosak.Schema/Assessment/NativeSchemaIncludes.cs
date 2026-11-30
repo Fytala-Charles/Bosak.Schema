@@ -48,6 +48,7 @@
 //                      | Charles Korthout | 0.34  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
 //                      | Charles Korthout | 0.35  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
 //                      | Charles Korthout | 0.36  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
+//                      | Charles Korthout | 0.37  | 30-11-2026     | Qualify shared base libraries in acyclic import graphs.                                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -83,14 +84,13 @@ internal sealed partial class NativeDecimalSchema
  }
 
  private static bool IsTransitiveIntegerImport(
-     IReadOnlyList<(XElement Source, HashSet<string> Imports)> sources)
+     IReadOnlyList<(XElement Source, HashSet<string> Imports)> sources, int compositionEdges)
  {
      if (sources.Count < 3)
          return false;
 
      var namespaces = sources.Select(entry => TargetNamespace(entry.Source, true)).ToHashSet(StringComparer.Ordinal);
-     // A reachable graph with n - 1 edges is a tree. All those edges must be imports.
-     if (namespaces.Count != sources.Count || sources.Sum(entry => entry.Imports.Count) != sources.Count - 1)
+     if (namespaces.Count != sources.Count || sources.Sum(entry => entry.Imports.Count) != compositionEdges)
          return false;
 
      var root = sources[0].Source;
@@ -104,6 +104,15 @@ internal sealed partial class NativeDecimalSchema
 
          if (source != root && !Elements(source).Where(member => member.Name != Xs + "import")
              .All(member => IsIntegerRestriction(member, imports)))
+             return false;
+     }
+
+     var importsByNamespace = sources.ToDictionary(entry => TargetNamespace(entry.Source, true),
+         entry => entry.Imports, StringComparer.Ordinal);
+     // Removing leaves exhausts an acyclic graph even when several sources share a dependency.
+     while (namespaces.Count != 0)
+     {
+         if (namespaces.RemoveWhere(ns => !importsByNamespace[ns].Overlaps(namespaces)) == 0)
              return false;
      }
 
@@ -269,8 +278,8 @@ internal sealed partial class NativeDecimalSchema
        var hasLocalAlternatives = aggregate!.Descendants(Xs + "alternative").Any();
        var simpleTypeImports = hasImport && namespaces.Count != 0 &&
            foreignGroups.Count == 0 && foreignEmptyTypes.Count == 0 &&
-           (!hasIndirectImport || hasLocalAlternatives && compositionEdges == catalog.Count - 1 &&
-               IsTransitiveIntegerImport(originalSources)) &&
+           (!hasIndirectImport || hasLocalAlternatives &&
+               IsTransitiveIntegerImport(originalSources, compositionEdges)) &&
            sources.All(source => source == catalogRoot || TargetNamespace(source, true) != target ||
                hasLocalAlternatives && Elements(source).Where(member => member.Name != Xs + "include")
                    .All(IsIndependentIntegerRestriction));
