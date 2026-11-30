@@ -1628,3 +1628,7 @@ The experimental conditional catalog accepts a self-include or an include cycle 
 ## Foreign simple types in a conditional catalog
 
 The experimental conditional catalog supports a direct import in a two-document catalog when the foreign schema contributes named simple types only. [Scope](local-type-alternatives/import-simple-types/README.md)
+
+## Two foreign simple-type imports in a conditional catalog
+
+The experimental conditional catalog accepts up to two direct foreign simple-type imports. Transitive imports and foreign complex types remain outside the conditional profile. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sibling-imports",
+    "stage": "authored",
+    "caseId": "sibling-imports",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-imports",
+    "stage": "authored",
+    "caseId": "sibling-imports",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-lower-facet",
+    "stage": "authored",
+    "caseId": "foreign-lower-facet",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-lower-facet",
+    "stage": "authored",
+    "caseId": "foreign-lower-facet",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-import",
+    "stage": "authored",
+    "caseId": "transitive-import",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "transitive-import",
+    "stage": "authored",
+    "caseId": "transitive-import",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

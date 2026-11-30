@@ -1576,3 +1576,7 @@ For the bounded conditional include catalog, the existing visited set terminates
 ## Foreign simple types in a conditional catalog
 
 The conditional catalog can use the existing imported simple-type namespace metadata for one direct foreign dependency. The declaring and selected complex plans remain root-owned. [Scope](local-type-alternatives/import-simple-types/README.md)
+
+## Two foreign simple-type imports in a conditional catalog
+
+The conditional catalog checks that all composition edges are direct imports from the root and that every supplied document is visited. Imported simple types retain their expanded names. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)

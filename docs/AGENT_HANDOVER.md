@@ -1740,3 +1740,7 @@ The local cyclic-include experiment builds on pushed commit `a5ab91b`. Same-name
 ## Foreign simple types in a conditional catalog
 
 The local simple-type import experiment builds on pushed commit `27f749b`. The conditional catalog accepts one direct foreign simple-type dependency. [Scope](local-type-alternatives/import-simple-types/README.md)
+
+## Two foreign simple-type imports in a conditional catalog
+
+The local sibling-import experiment builds on pushed commit `f36fa06`. The conditional catalog accepts two root-direct foreign simple-type libraries. [Scope](local-type-alternatives/import-sibling-simple-types/README.md)

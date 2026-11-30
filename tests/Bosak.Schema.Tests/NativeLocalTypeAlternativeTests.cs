@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 30-11-2026     | Reuse one original schema for repeated include directives.                               |
 //                      | Charles Korthout | 0.15  | 30-11-2026     | Assemble original schemas once across cyclic includes.                                   |
 //                      | Charles Korthout | 0.16  | 30-11-2026     | Admit one closed foreign simple-type import for local tables.                            |
+//                      | Charles Korthout | 0.17  | 30-11-2026     | Support two root-direct foreign simple-type imports.                                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -509,7 +510,7 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
-    /// <summary>Local alternatives can use an attribute type from one closed foreign simple-type import.</summary>
+    /// <summary>Local alternatives can use distinct attribute types from direct foreign simple-type imports.</summary>
     [Fact]
     public void CatalogSupportsDirectSimpleTypeImport()
     {
@@ -550,6 +551,29 @@ public sealed class NativeLocalTypeAlternativeTests
         catalog[library] = types.Replace("</xs:schema>", "<xs:complexType name='Foreign'/></xs:schema>",
             StringComparison.Ordinal);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, catalog, Options).Outcome);
+
+        const string limits = "https://type-table.test/limits.xsd";
+        schema.SetAttributeValue(XNamespace.Xmlns + "l", "urn:limits");
+        schema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:limits"),
+            new XAttribute("schemaLocation", "limits.xsd")));
+        schema.Descendants(xs + "attribute").Single().Parent!.Add(
+            new XElement(xs + "attribute", new XAttribute("name", "limit"), new XAttribute("type", "l:Kind")));
+        catalog[root] = schema.ToString();
+        catalog[library] = types;
+        catalog[limits] = types.Replace("urn:kinds", "urn:limits", StringComparison.Ordinal)
+            .Replace("maxInclusive value='2'", "minInclusive value='5'", StringComparison.Ordinal);
+
+        var siblings = NativeSchemaNodeDataSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, siblings.Outcome);
+        using var siblingSession = siblings.Value!;
+        const string both = "<root><item kind='1' limit='5'>42</item><item kind='02' limit='6'>fallback</item></root>";
+        var siblingAssessment = siblingSession.Assess(both, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, siblingAssessment.Outcome);
+        using var siblingDocument = siblingAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(both), XElement.Parse(siblingDocument.ExportXml())));
+        var invalidLimit = siblingSession.Assess(both.Replace("limit='6'", "limit='4'", StringComparison.Ordinal), Context);
+        Assert.Equal(NativeSchemaOutcome.Invalid, invalidLimit.Outcome);
+        Assert.Null(invalidLimit.Value);
     }
 
     private static string Pair(string first, string second, string attributes = "") =>

@@ -1,0 +1,15 @@
+﻿{
+  "base": "f36fa06be0d67dcfdac299eae006ac213a3a3775",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.3.4.1", "3.12.6", "4.2.6.2"]
+  },
+  "profile": "Admit up to two root-direct foreign simple-type imports in a closed conditional catalog.",
+  "intentionalDeviations": [
+    "Every composition directive must be a direct import from the root. Every catalog entry must be reachable and the root must have exactly one directive per imported document.",
+    "Foreign complex types, foreign groups, transitive imports, mixed includes and imports, and catalog defaults remain outside this profile."
+  ]
+}

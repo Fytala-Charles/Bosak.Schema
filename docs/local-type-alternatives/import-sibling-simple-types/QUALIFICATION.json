@@ -1,0 +1,17 @@
+{
+  "base": "f36fa06be0d67dcfdac299eae006ac213a3a3775",
+  "candidateDllSha256": "da7b75181cabf2bac4c54bc414a20352d636fbdc2447472cf1d36869f804888f",
+  "releaseTestsPassed": 31587,
+  "internalTestsPassed": 2288,
+  "publicTestsPassed": 29299,
+  "frozenCatalogTrials": 258,
+  "byteIdenticalReplay": true,
+  "authoredTrials": {
+    "baselineUnsupported": 6,
+    "siblingImportsValid": 2,
+    "secondFacetInvalid": 2,
+    "transitiveUnsupported": 2
+  },
+  "fixtureChanges": 0,
+  "initialInternalFixtureFailure": "Selected one extension from two. The corrected fixture selects the original attribute owner. The internal rerun and original public suite used the identical candidate binary."
+}
