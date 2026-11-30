@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mixed-nested-includes",
+    "stage": "authored",
+    "caseId": "mixed-nested-includes",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "mixed-nested-includes",
+    "stage": "authored",
+    "caseId": "mixed-nested-includes",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "nested-facet-invalid",
+    "stage": "authored",
+    "caseId": "nested-facet-invalid",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "nested-facet-invalid",
+    "stage": "authored",
+    "caseId": "nested-facet-invalid",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "indirect-foreign-import",
+    "stage": "authored",
+    "caseId": "indirect-foreign-import",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "indirect-foreign-import",
+    "stage": "authored",
+    "caseId": "indirect-foreign-import",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

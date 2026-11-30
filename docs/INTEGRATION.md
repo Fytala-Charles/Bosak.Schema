@@ -1644,3 +1644,7 @@ The experimental conditional catalog accepts one direct same-namespace include o
 ## Independent sibling includes alongside direct imports
 
 The experimental mixed conditional catalog permits sibling includes of independent integer bounds alongside direct simple-type imports. The root must point directly to each dependency. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)
+
+## Nested independent includes alongside direct imports
+
+A same-namespace included schema may include another independent integer-bound schema in the experimental mixed catalog. Foreign simple-type libraries must still be imported directly by the root. [Scope](local-type-alternatives/import-with-nested-includes/README.md)

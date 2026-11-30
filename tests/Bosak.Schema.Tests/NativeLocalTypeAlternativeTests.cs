@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.18  | 30-11-2026     | Use the existing catalog limit for direct simple-type imports.                           |
 //                      | Charles Korthout | 0.19  | 30-11-2026     | Qualify independent same-namespace includes with direct imports.                         |
 //                      | Charles Korthout | 0.20  | 30-11-2026     | Qualify sibling independent includes alongside imports.                                  |
+//                      | Charles Korthout | 0.21  | 30-11-2026     | Qualify nested independent includes alongside direct imports.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -645,8 +646,23 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Invalid,
             mixedSiblingSession.Assess(siblingXml.Replace("tail='9'", "tail='10'", StringComparison.Ordinal), Context).Outcome);
 
-        mixed[included] = includedSchema.Replace("xs:integer", "f:Kind", StringComparison.Ordinal)
-            .Replace("value='5'", "value='1'", StringComparison.Ordinal);
+        mixedSchema.Elements(xs + "include").Single(edge => (string?)edge.Attribute("schemaLocation") == "sibling.xsd")
+            .Remove();
+        mixed[root] = mixedSchema.ToString();
+        var includeSource = XElement.Parse(includedSchema);
+        includeSource.AddFirst(new XElement(xs + "include", new XAttribute("schemaLocation", "./sibling.xsd")));
+        mixed[included] = includeSource.ToString();
+
+        var mixedNested = NativeSchemaNodeDataSession.Create(root, mixed, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, mixedNested.Outcome);
+        using var mixedNestedSession = mixedNested.Value!;
+        var mixedNestedAssessment = mixedNestedSession.Assess(siblingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, mixedNestedAssessment.Outcome);
+        using var mixedNestedDocument = mixedNestedAssessment.Value!;
+        Assert.True(XNode.DeepEquals(XElement.Parse(siblingXml), XElement.Parse(mixedNestedDocument.ExportXml())));
+
+        mixed[included] = includeSource.ToString().Replace("xs:integer", "f:Kind", StringComparison.Ordinal)
+            .Replace("value=\"5\"", "value=\"1\"", StringComparison.Ordinal);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, mixed, Options).Outcome);
 
         schema.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:kind:8"),

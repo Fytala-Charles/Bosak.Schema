@@ -1592,3 +1592,7 @@ Conditional catalog eligibility admits one root-direct include whose named integ
 ## Independent sibling includes alongside direct imports
 
 Mixed conditional catalogs check that each composition edge originates at the root. Every same-namespace dependency must contribute only independent integer restrictions. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)
+
+## Nested independent includes alongside direct imports
+
+Mixed-catalog eligibility allows nested same-namespace include edges and keeps foreign import edges direct from the root. Each foreign library remains a leaf and each same-namespace dependency contributes independent integer restrictions. [Scope](local-type-alternatives/import-with-nested-includes/README.md)

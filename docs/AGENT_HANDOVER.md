@@ -1756,3 +1756,7 @@ The local mixed-catalog experiment builds on pushed commit `846692a`. One same-n
 ## Independent sibling includes alongside direct imports
 
 The local sibling-include experiment builds on pushed commit `bd3b296`. Multiple independent same-namespace includes can accompany direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)
+
+## Nested independent includes alongside direct imports
+
+The local nested-include experiment builds on pushed commit `fadf6c1`. Independent same-namespace includes can be nested alongside root-direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-nested-includes/README.md)

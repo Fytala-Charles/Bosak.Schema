@@ -1590,3 +1590,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Independent sibling includes alongside direct imports
 
 30 November 2026. The isolated conditional type-assignment experiment covers multiple independent same-namespace includes alongside direct foreign simple-type imports. [Scope](local-type-alternatives/import-with-sibling-includes/README.md)
+
+## Nested independent includes alongside direct imports
+
+30 November 2026. The isolated conditional type-assignment experiment supports nested independent includes in a mixed catalog. [Scope](local-type-alternatives/import-with-nested-includes/README.md)
