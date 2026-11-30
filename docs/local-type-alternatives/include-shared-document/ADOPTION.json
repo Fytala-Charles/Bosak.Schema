@@ -1,0 +1,15 @@
+﻿{
+  "base": "293aaea4bc5f6a81386f3be81de08babd6c49add",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.8.6.3", "3.12.6", "4.2.3"]
+  },
+  "profile": "Admit a shared original document in an acyclic same-namespace include catalog with up to eight reachable documents.",
+  "intentionalDeviations": [
+    "Continue to exclude cycles and multiple active directives in one source resolving to the same catalog URI.",
+    "Keep existing composition metadata, namespace, capacity, placement and selector constraints."
+  ]
+}

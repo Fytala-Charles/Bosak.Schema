@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 30-11-2026     | Qualify sibling includes in the bounded conditional catalog.                             |
 //                      | Charles Korthout | 0.11  | 30-11-2026     | Qualify four-document conditional include trees.                                         |
 //                      | Charles Korthout | 0.12  | 30-11-2026     | Use the existing closed catalog document capacity.                                       |
+//                      | Charles Korthout | 0.13  | 30-11-2026     | Qualify shared documents on acyclic include paths.                                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -348,7 +349,7 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
     }
 
-    /// <summary>Both facades assess bounded include trees and refuse duplicate or excess edges.</summary>
+    /// <summary>The facades assess bounded include graphs and refuse cycles, duplicate edges and excess documents.</summary>
     [Fact]
     public void ClosedCatalogSupportsBoundedIncludeChain()
     {
@@ -454,6 +455,22 @@ public sealed class NativeLocalTypeAlternativeTests
         capacityCatalog["https://type-table.test/lib/excess.xsd"] = new XElement(xs + "schema", rootSchema.Attributes()).ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, capacityCatalog, Options).Outcome);
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, capacityCatalog, Options).Outcome);
+
+        leafSchema.AddFirst(Include("branch.xsd"));
+        catalog[leaf] = leafSchema.ToString();
+        var shared = NativeSchemaSession.Create(root, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, shared.Outcome);
+        using var sharedSession = shared.Value!;
+        var sharedAssessment = sharedSession.Assess(xml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, sharedAssessment.Outcome);
+        using var sharedDocument = sharedAssessment.Value!;
+        Assert.Equal("93.7", sharedDocument.ReadScalar(1).StringValue);
+
+        branchSchema.AddFirst(Include("../root.xsd"));
+        catalog[branch] = branchSchema.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, catalog, Options).Outcome);
+        branchSchema.Element(xs + "include")!.Remove();
+        catalog[branch] = branchSchema.ToString();
 
         rootSchema.AddFirst(Include("lib/leaf.xsd"));
         catalog[root] = rootSchema.ToString();

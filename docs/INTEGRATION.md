@@ -1612,3 +1612,7 @@ The experimental conditional catalog accepts up to four same-namespace documents
 ## Conditional type tables at the closed catalog limit
 
 The experimental conditional catalog accepts up to eight same-namespace documents connected by active include edges. All supplied documents must be reachable, with one active edge per nonroot document. [Scope](local-type-alternatives/include-catalog-capacity/README.md)
+
+## Shared documents in conditional include catalogs
+
+The experimental conditional catalog accepts different include paths to the same schema. A cycle or duplicate directive from the same source remains outside the conditional profile. [Scope](local-type-alternatives/include-shared-document/README.md)

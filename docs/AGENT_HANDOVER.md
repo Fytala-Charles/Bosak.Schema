@@ -1724,3 +1724,7 @@ The local four-document include experiment builds on pushed commit `dea843f`. Th
 ## Conditional type tables at the closed catalog limit
 
 The local catalog-capacity experiment builds on pushed commit `7e54db3`. Conditional tables now use the assembler’s existing eight-document capacity for same-namespace include trees. [Scope](local-type-alternatives/include-catalog-capacity/README.md)
+
+## Shared documents in conditional include catalogs
+
+The local shared-include experiment builds on pushed commit `293aaea`. The conditional catalog can visit the same original schema through two acyclic include paths. [Scope](local-type-alternatives/include-shared-document/README.md)

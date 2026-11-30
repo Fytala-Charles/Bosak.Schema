@@ -1560,3 +1560,7 @@ The experimental conditional catalog admits include trees of up to four fully re
 ## Conditional type tables at the closed catalog limit
 
 Conditional include trees reuse the assembler’s document limit. The conditional compiler still checks full reachability, exact tree edge count and namespace isolation before enabling local tables. [Scope](local-type-alternatives/include-catalog-capacity/README.md)
+
+## Shared documents in conditional include catalogs
+
+Conditional catalog assembly distinguishes an already assembled document from a back edge on the active traversal path. Each original document is assembled once. [Scope](local-type-alternatives/include-shared-document/README.md)

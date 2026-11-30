@@ -1558,3 +1558,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Conditional type tables at the closed catalog limit
 
 30 November 2026. The isolated conditional type-assignment experiment now covers include trees up to the existing eight-document catalog limit. [Scope](local-type-alternatives/include-catalog-capacity/README.md)
+
+## Shared documents in conditional include catalogs
+
+30 November 2026. The isolated conditional type-assignment experiment covers shared schemas in acyclic same-namespace includes. [Scope](local-type-alternatives/include-shared-document/README.md)
