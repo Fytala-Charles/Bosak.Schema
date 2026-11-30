@@ -1,0 +1,62 @@
+[
+  {
+    "id": "branching-import-tree",
+    "stage": "authored",
+    "caseId": "branching-import-tree",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "branching-import-tree",
+    "stage": "authored",
+    "caseId": "branching-import-tree",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-inherited-bound",
+    "stage": "authored",
+    "caseId": "sibling-inherited-bound",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sibling-inherited-bound",
+    "stage": "authored",
+    "caseId": "sibling-inherited-bound",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "undeclared-sibling-namespace",
+    "stage": "authored",
+    "caseId": "undeclared-sibling-namespace",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "undeclared-sibling-namespace",
+    "stage": "authored",
+    "caseId": "undeclared-sibling-namespace",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

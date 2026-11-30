@@ -1668,3 +1668,7 @@ The experimental conditional catalog can follow one foreign integer base through
 ## Linear foreign integer import chains
 
 The experimental conditional catalog supports linear import chains of up to eight documents. Each source imports only its immediate successor and leaves deeper namespaces unbound. [Scope](local-type-alternatives/import-linear-chain/README.md)
+
+## Branching foreign integer import trees
+
+The experimental conditional catalog supports branching integer import trees within the eight-document limit. Each source binds only its own namespace and directly imported catalog namespaces. [Scope](local-type-alternatives/import-branching-tree/README.md)

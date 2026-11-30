@@ -1780,3 +1780,7 @@ The local transitive-import experiment builds on pushed commit `781b3bd`. One in
 ## Linear foreign integer import chains
 
 The local linear-import experiment builds on pushed commit `c9ffec6`. Conditional catalogs support longer integer-restriction import chains up to the existing document limit. [Scope](local-type-alternatives/import-linear-chain/README.md)
+
+## Branching foreign integer import trees
+
+The local branching-import experiment builds on pushed commit `b14993e`. Conditional catalogs admit branching foreign integer import trees with source-local visibility. [Scope](local-type-alternatives/import-branching-tree/README.md)

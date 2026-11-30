@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.24  | 30-11-2026     | Admit same-namespace includes in imported simple-type libraries.                         |
 //                      | Charles Korthout | 0.25  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
 //                      | Charles Korthout | 0.26  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
+//                      | Charles Korthout | 0.27  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -626,6 +627,34 @@ public sealed class NativeLocalTypeAlternativeTests
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, transitiveCatalog, Options).Outcome);
         transitiveLibrary.Attribute(XNamespace.Xmlns + "t")!.Remove();
         transitiveCatalog[library] = transitiveLibrary.ToString();
+
+        const string siblingUri = "https://type-table.test/tree-sibling.xsd";
+        var branchingRoot = XElement.Parse(catalog[root]);
+        branchingRoot.SetAttributeValue(XNamespace.Xmlns + "s", "urn:sibling");
+        branchingRoot.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:sibling"),
+            new XAttribute("schemaLocation", "tree-sibling.xsd")));
+        branchingRoot.Descendants(xs + "attribute").Single().Parent!.Add(
+            new XElement(xs + "attribute", new XAttribute("name", "extra"), new XAttribute("type", "s:Base")));
+        var branchingCatalog = new Dictionary<string, string>(transitiveCatalog)
+        {
+            [root] = branchingRoot.ToString(),
+            [siblingUri] = baseSchema.Replace("urn:base", "urn:sibling", StringComparison.Ordinal)
+                .Replace("value='1'", "value='5'", StringComparison.Ordinal)
+        };
+        var branching = NativeSchemaSession.Create(root, branchingCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, branching.Outcome);
+        using var branchingSession = branching.Value!;
+        var branchingXml = valid.Replace("kind='02'", "kind='02' extra='5'", StringComparison.Ordinal);
+        var branchingAssessment = branchingSession.Assess(branchingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, branchingAssessment.Outcome);
+        branchingAssessment.Value!.Dispose();
+        Assert.Equal(NativeSchemaOutcome.Invalid,
+            branchingSession.Assess(branchingXml.Replace("extra='5'", "extra='4'", StringComparison.Ordinal), Context).Outcome);
+
+        transitiveLibrary.SetAttributeValue(XNamespace.Xmlns + "s", "urn:sibling");
+        branchingCatalog[library] = transitiveLibrary.ToString();
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, branchingCatalog, Options).Outcome);
+        transitiveLibrary.Attribute(XNamespace.Xmlns + "s")!.Remove();
 
         var leaked = XElement.Parse(catalog[root]);
         leaked.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");

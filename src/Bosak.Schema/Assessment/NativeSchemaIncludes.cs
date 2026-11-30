@@ -47,6 +47,7 @@
 //                      | Charles Korthout | 0.33  | 30-11-2026     | Admit same-namespace includes in imported simple-type libraries.                         |
 //                      | Charles Korthout | 0.34  | 30-11-2026     | Admit a bounded transitive integer restriction import.                                   |
 //                      | Charles Korthout | 0.35  | 30-11-2026     | Qualify bounded linear foreign integer import chains.                                    |
+//                      | Charles Korthout | 0.36  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -70,14 +71,14 @@ internal sealed partial class NativeDecimalSchema
 
  private static bool IsIndependentIntegerRestriction(XElement source) => IsIntegerRestriction(source, null);
 
- private static bool IsIntegerRestriction(XElement source, string? importedBaseNamespace)
+ private static bool IsIntegerRestriction(XElement source, IReadOnlySet<string>? importedBaseNamespaces)
  {
      if (source.Name != Xs + "simpleType" || Elements(source) is not [var restriction] ||
          restriction.Name != Xs + "restriction")
          return false;
 
      var baseName = ResolveTypeName(restriction, "base");
-     return (baseName == Xs + "integer" || baseName.NamespaceName == importedBaseNamespace) &&
+     return (baseName == Xs + "integer" || importedBaseNamespaces?.Contains(baseName.NamespaceName) == true) &&
          Elements(restriction).All(facet => facet.Name == Xs + "minInclusive" || facet.Name == Xs + "maxInclusive");
  }
 
@@ -87,29 +88,26 @@ internal sealed partial class NativeDecimalSchema
      if (sources.Count < 3)
          return false;
 
-     var namespaces = sources.Select(entry => TargetNamespace(entry.Source, true)).ToArray();
-     if (namespaces.Distinct(StringComparer.Ordinal).Count() != namespaces.Length)
+     var namespaces = sources.Select(entry => TargetNamespace(entry.Source, true)).ToHashSet(StringComparer.Ordinal);
+     // A reachable graph with n - 1 edges is a tree. All those edges must be imports.
+     if (namespaces.Count != sources.Count || sources.Sum(entry => entry.Imports.Count) != sources.Count - 1)
          return false;
 
-     for (var index = 0; index < sources.Count - 1; index++)
+     var root = sources[0].Source;
+     foreach (var (source, imports) in sources)
      {
-         var (source, imports) = sources[index];
-         var nextNamespace = namespaces[index + 1];
-         if (imports.Count != 1 || !imports.Contains(nextNamespace))
-             return false;
-
-         var deeperNamespaces = namespaces.Skip(index + 2).ToHashSet(StringComparer.Ordinal);
+         var sourceNamespace = TargetNamespace(source, true);
          if (source.DescendantsAndSelf().Attributes().Any(attribute =>
-             attribute.IsNamespaceDeclaration && deeperNamespaces.Contains(attribute.Value)))
+             attribute.IsNamespaceDeclaration && attribute.Value != sourceNamespace &&
+             namespaces.Contains(attribute.Value) && !imports.Contains(attribute.Value)))
              return false;
 
-         if (index != 0 && !Elements(source).Where(member => member.Name != Xs + "import")
-             .All(member => IsIntegerRestriction(member, nextNamespace)))
+         if (source != root && !Elements(source).Where(member => member.Name != Xs + "import")
+             .All(member => IsIntegerRestriction(member, imports)))
              return false;
      }
 
-     var (terminal, terminalImports) = sources[^1];
-     return terminalImports.Count == 0 && Elements(terminal).All(IsIndependentIntegerRestriction);
+     return true;
  }
 
  private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? source.Annotation<NativeForeignEmptyType>()?.NamespaceUri ?? fallback;

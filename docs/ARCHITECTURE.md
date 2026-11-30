@@ -1616,3 +1616,7 @@ The conditional catalog qualifies a three-document import chain of bounded forei
 ## Linear foreign integer import chains
 
 The conditional import-chain gate checks each original source against its immediate successor and excludes bindings to deeper namespaces. Foreign restriction compilation retains each named base and inherited bound. [Scope](local-type-alternatives/import-linear-chain/README.md)
+
+## Branching foreign integer import trees
+
+The conditional transitive import gate checks a reachable tree of original sources and limits catalog namespace bindings and restriction bases to direct imports. [Scope](local-type-alternatives/import-branching-tree/README.md)

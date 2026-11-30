@@ -1614,3 +1614,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Linear foreign integer import chains
 
 30 November 2026. The isolated conditional type-assignment experiment supports linear foreign integer import chains within the existing closed catalog limit. [Scope](local-type-alternatives/import-linear-chain/README.md)
+
+## Branching foreign integer import trees
+
+30 November 2026. The isolated conditional type-assignment experiment supports branching foreign integer import trees. [Scope](local-type-alternatives/import-branching-tree/README.md)
