@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.27  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
 //                      | Charles Korthout | 0.28  | 30-11-2026     | Qualify shared base libraries in acyclic import graphs.                                  |
 //                      | Charles Korthout | 0.29  | 30-11-2026     | Reuse equivalent import directives in transitive catalogs.                               |
+//                      | Charles Korthout | 0.30  | 30-11-2026     | Admit import cycles with acyclic type derivations.                                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -696,7 +697,18 @@ public sealed class NativeLocalTypeAlternativeTests
         cyclicBase.AddFirst(new XElement(xs + "import", new XAttribute("namespace", "urn:sibling"),
             new XAttribute("schemaLocation", "tree-sibling.xsd")));
         branchingCatalog[baseUri] = cyclicBase.ToString();
+        var cyclicImports = NativeSchemaSession.Create(root, branchingCatalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, cyclicImports.Outcome);
+        using var cyclicImportSession = cyclicImports.Value!;
+        var cyclicImportAssessment = cyclicImportSession.Assess(branchingXml, Context);
+        Assert.Equal(NativeSchemaOutcome.Valid, cyclicImportAssessment.Outcome);
+        cyclicImportAssessment.Value!.Dispose();
+
+        cyclicBase.SetAttributeValue(XNamespace.Xmlns + "s", "urn:sibling");
+        cyclicBase.Descendants(xs + "restriction").Single().SetAttributeValue("base", "s:Base");
+        branchingCatalog[baseUri] = cyclicBase.ToString();
         Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaSession.Create(root, branchingCatalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, NativeSchemaNodeDataSession.Create(root, branchingCatalog, Options).Outcome);
 
         var leaked = XElement.Parse(catalog[root]);
         leaked.SetAttributeValue(XNamespace.Xmlns + "b", "urn:base");

@@ -1626,3 +1626,7 @@ The bounded prototype selects a named string plan from original attribute texts 
 ## Repeated imports in transitive integer catalogs
 
 30 November 2026. The isolated conditional type-assignment experiment supports equivalent repeated imports in acyclic transitive integer catalogs. [Scope](local-type-alternatives/import-transitive-repeat/README.md)
+
+## Document cycles in transitive integer catalogs
+
+30 November 2026. The isolated conditional type-assignment experiment supports import cycles with acyclic integer derivations. [Scope](local-type-alternatives/import-transitive-cycles/README.md)

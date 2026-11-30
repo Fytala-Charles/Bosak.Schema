@@ -1680,3 +1680,7 @@ The experimental conditional catalog can follow multiple imports to the same int
 ## Repeated imports in transitive integer catalogs
 
 The experimental conditional catalog accepts equivalent repeated imports inside transitive integer graphs. Each directive must resolve and match the original target namespace. [Scope](local-type-alternatives/import-transitive-repeat/README.md)
+
+## Document cycles in transitive integer catalogs
+
+The experimental transitive integer catalog accepts cycles in import directives while continuing to refuse circular type derivations. Direct-import visibility still applies. [Scope](local-type-alternatives/import-transitive-cycles/README.md)

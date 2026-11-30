@@ -1792,3 +1792,7 @@ The local shared-base experiment builds on pushed commit `7759db5`. Acyclic tran
 ## Repeated imports in transitive integer catalogs
 
 The local transitive repeated-import experiment builds on pushed commit `b7cbe0e`. Equivalent directives can reuse the same original integer-base library inside an acyclic transitive graph. [Scope](local-type-alternatives/import-transitive-repeat/README.md)
+
+## Document cycles in transitive integer catalogs
+
+The local transitive import-cycle experiment builds on pushed commit `c561f0b`. A cycle in imports can assemble when the integer type derivations are acyclic. [Scope](local-type-alternatives/import-transitive-cycles/README.md)

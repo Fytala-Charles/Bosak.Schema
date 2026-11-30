@@ -50,6 +50,7 @@
 //                      | Charles Korthout | 0.36  | 30-11-2026     | Qualify branching foreign integer import trees.                                          |
 //                      | Charles Korthout | 0.37  | 30-11-2026     | Qualify shared base libraries in acyclic import graphs.                                  |
 //                      | Charles Korthout | 0.38  | 30-11-2026     | Reuse equivalent import directives in transitive catalogs.                               |
+//                      | Charles Korthout | 0.39  | 30-11-2026     | Admit import cycles with acyclic type derivations.                                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -105,15 +106,6 @@ internal sealed partial class NativeDecimalSchema
 
          if (source != root && !Elements(source).Where(member => member.Name != Xs + "import")
              .All(member => IsIntegerRestriction(member, imports)))
-             return false;
-     }
-
-     var importsByNamespace = sources.ToDictionary(entry => TargetNamespace(entry.Source, true),
-         entry => entry.Imports, StringComparer.Ordinal);
-     // Removing leaves exhausts an acyclic graph even when several sources share a dependency.
-     while (namespaces.Count != 0)
-     {
-         if (namespaces.RemoveWhere(ns => !importsByNamespace[ns].Overlaps(namespaces)) == 0)
              return false;
      }
 

@@ -1628,3 +1628,7 @@ The transitive eligibility check verifies import-only composition, source-local 
 ## Repeated imports in transitive integer catalogs
 
 The transitive eligibility check tracks whether any include is present independently of repeated import directives. Resolution and target namespace checks precede original-document reuse. [Scope](local-type-alternatives/import-transitive-repeat/README.md)
+
+## Document cycles in transitive integer catalogs
+
+The transitive eligibility gate leaves document traversal to the visited set. The simple-type resolver independently refuses circular type derivations. [Scope](local-type-alternatives/import-transitive-cycles/README.md)

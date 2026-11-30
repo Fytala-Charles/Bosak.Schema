@@ -1,0 +1,62 @@
+[
+  {
+    "id": "foreign-import-cycle",
+    "stage": "authored",
+    "caseId": "foreign-import-cycle",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "foreign-import-cycle",
+    "stage": "authored",
+    "caseId": "foreign-import-cycle",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "cyclic-import-inherited-bound",
+    "stage": "authored",
+    "caseId": "cyclic-import-inherited-bound",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "cyclic-import-inherited-bound",
+    "stage": "authored",
+    "caseId": "cyclic-import-inherited-bound",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "cyclic-type-derivation",
+    "stage": "authored",
+    "caseId": "cyclic-type-derivation",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "cyclic-type-derivation",
+    "stage": "authored",
+    "caseId": "cyclic-type-derivation",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

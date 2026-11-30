@@ -1,0 +1,14 @@
+﻿{
+  "base": "c561f0b6a4a649faa1de520c2df2ca47e3e22702",
+  "mode": "experimental",
+  "recordedBeforeImplementation": true,
+  "specification": {
+    "revision": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": ["3.12.6", "3.16.6", "4.2.6.2"]
+  },
+  "profile": "Allow import cycles in the bounded transitive integer catalog when the simple-type derivation graph remains acyclic.",
+  "intentionalDeviations": [
+    "Retain the existing refusal of circular type derivation, direct-import visibility, distinct target namespaces, import-only composition, and catalog limits."
+  ]
+}
