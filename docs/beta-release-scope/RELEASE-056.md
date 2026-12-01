@@ -12,6 +12,8 @@ The proposed release carries the bounded native profile on [PR #128](https://git
 
 The fresh Release source suite passed **31,537** tests. The exact-package suite passed **29,299** overlapping public-consumer tests. The 54 release controls and six workload integrity controls passed. [Fresh qualification receipt](RELEASE-056-QUALIFICATION.json)
 
+A fresh consumer restored the qualified package and nine signed Core dependencies from an isolated offline feed with an empty package cache. The build had zero warnings. Both invoice facades passed again with verified binary hashes. A separate retained-caller smoke test qualified the invoice root while keeping its children unqualified. The revised invoice assessed Valid and preserved exact decimal values 10 and 5. This rehearses installation of the qualified baseline. The final versioned release package still needs its own hosted preparation and registry verification. [Clean restore receipt](CLEAN-RESTORE.json)
+
 ## Decisions before release
 
 1. Confirm whether the public invoice is sufficient as the consumer release gate or supply a consumer-owned corpus. A new corpus needs exact schema and instance inputs, expected outcomes and permission to use them in the qualification evidence.
