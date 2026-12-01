@@ -1,0 +1,82 @@
+[
+  {
+    "id": "invoice",
+    "stage": "beta-scope",
+    "caseId": "invoice-valid",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "invoice",
+    "stage": "beta-scope",
+    "caseId": "invoice-valid",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "invoice",
+    "stage": "beta-scope",
+    "caseId": "invoice-invalid-assertion",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "invoice",
+    "stage": "beta-scope",
+    "caseId": "invoice-invalid-assertion",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sku",
+    "stage": "beta-scope",
+    "caseId": "sku-valid",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sku",
+    "stage": "beta-scope",
+    "caseId": "sku-valid",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "orders",
+    "stage": "beta-scope",
+    "caseId": "orders-boundary",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "orders",
+    "stage": "beta-scope",
+    "caseId": "orders-boundary",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

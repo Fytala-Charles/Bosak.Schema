@@ -1,0 +1,48 @@
+[
+    {
+        "cases":  [
+                      {
+                          "id":  "invoice-valid",
+                          "instance":  "\u003c?before x?\u003e\u003cinvoice xmlns:p=\u0027urn:p\u0027\u003e\u003c!--root--\u003e\u003camount\u003e 10.00 \u003c/amount\u003e\u003c?inside x?\u003e\u003camount\u003e5\u003c/amount\u003e\u003c/invoice\u003e\r\n"
+                      },
+                      {
+                          "id":  "invoice-invalid-assertion",
+                          "instance":  "\u003cinvoice\u003e\u003camount\u003e10\u003c/amount\u003e\u003c/invoice\u003e"
+                      }
+                  ],
+        "documents":  {
+                          "https://beta.test/schema.xsd":  "\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" version=\"1.1\"\u003e\u003cxs:element name=\"invoice\"\u003e\u003cxs:complexType\u003e\u003cxs:sequence\u003e\r\n\u003cxs:element name=\"amount\" type=\"xs:decimal\" minOccurs=\"1\" maxOccurs=\"2\"/\u003e\u003cxs:element name=\"tax\" type=\"xs:decimal\" minOccurs=\"0\"/\u003e\r\n\u003c/xs:sequence\u003e\u003cxs:assert test=\"count(amount) eq 2 and empty(tax)\"/\u003e\u003c/xs:complexType\u003e\u003c/xs:element\u003e\u003c/xs:schema\u003e\r\n"
+                      },
+        "id":  "invoice",
+        "stage":  "beta-scope",
+        "rootUri":  "https://beta.test/schema.xsd"
+    },
+    {
+        "cases":  [
+                      {
+                          "id":  "sku-valid",
+                          "instance":  "\u003citem xmlns=\"urn:fytala:bosak:schema:test\"\u003eABC-1234\u003c/item\u003e"
+                      }
+                  ],
+        "documents":  {
+                          "https://beta.test/schema.xsd":  "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\r\n\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n           targetNamespace=\"urn:fytala:bosak:schema:test\"\r\n           xmlns:t=\"urn:fytala:bosak:schema:test\"\r\n           elementFormDefault=\"qualified\"\u003e\r\n  \u003cxs:simpleType name=\"sku\"\u003e\r\n    \u003cxs:restriction base=\"xs:string\"\u003e\r\n      \u003cxs:pattern value=\"[A-Z]{3}-\\d{4}\"/\u003e\r\n    \u003c/xs:restriction\u003e\r\n  \u003c/xs:simpleType\u003e\r\n  \u003cxs:element name=\"item\" type=\"t:sku\"/\u003e\r\n\u003c/xs:schema\u003e\r\n"
+                      },
+        "id":  "sku",
+        "stage":  "beta-scope",
+        "rootUri":  "https://beta.test/schema.xsd"
+    },
+    {
+        "cases":  [
+                      {
+                          "id":  "orders-boundary",
+                          "instance":  "\u003corder xmlns=\"urn:fytala:bosak:schema:test\" id=\"A-1\"\u003e\u003citem\u003eABC-1234\u003c/item\u003e\u003c/order\u003e"
+                      }
+                  ],
+        "documents":  {
+                          "https://beta.test/schema.xsd":  "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\r\n\u003cxs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n           targetNamespace=\"urn:fytala:bosak:schema:test\"\r\n           xmlns:t=\"urn:fytala:bosak:schema:test\"\r\n           elementFormDefault=\"qualified\"\u003e\r\n\r\n  \u003c!-- Complex type with element-only content: required attribute + repeating child. --\u003e\r\n  \u003cxs:complexType name=\"OrderType\"\u003e\r\n    \u003cxs:sequence\u003e\r\n      \u003cxs:element name=\"item\" minOccurs=\"1\" maxOccurs=\"unbounded\"\u003e\r\n        \u003cxs:simpleType\u003e\r\n          \u003cxs:restriction base=\"xs:string\"\u003e\r\n            \u003cxs:pattern value=\"[A-Z]{3}-\\d{4}\"/\u003e\r\n          \u003c/xs:restriction\u003e\r\n        \u003c/xs:simpleType\u003e\r\n      \u003c/xs:element\u003e\r\n    \u003c/xs:sequence\u003e\r\n    \u003cxs:attribute name=\"id\" type=\"xs:string\" use=\"required\"/\u003e\r\n  \u003c/xs:complexType\u003e\r\n  \u003cxs:element name=\"order\" type=\"t:OrderType\"/\u003e\r\n\r\n  \u003c!-- Complex type with simple content: decimal value + required attribute. --\u003e\r\n  \u003cxs:complexType name=\"PriceType\"\u003e\r\n    \u003cxs:simpleContent\u003e\r\n      \u003cxs:extension base=\"xs:decimal\"\u003e\r\n        \u003cxs:attribute name=\"currency\" type=\"xs:string\" use=\"required\"/\u003e\r\n      \u003c/xs:extension\u003e\r\n    \u003c/xs:simpleContent\u003e\r\n  \u003c/xs:complexType\u003e\r\n  \u003cxs:element name=\"price\" type=\"t:PriceType\"/\u003e\r\n\r\n  \u003c!-- Mixed-content complex type. --\u003e\r\n  \u003cxs:complexType name=\"NoteType\" mixed=\"true\"\u003e\r\n    \u003cxs:sequence\u003e\r\n      \u003cxs:element name=\"emph\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/\u003e\r\n    \u003c/xs:sequence\u003e\r\n  \u003c/xs:complexType\u003e\r\n  \u003cxs:element name=\"note\" type=\"t:NoteType\"/\u003e\r\n\r\n\u003c/xs:schema\u003e\r\n"
+                      },
+        "id":  "orders",
+        "stage":  "beta-scope",
+        "rootUri":  "https://beta.test/schema.xsd"
+    }
+]

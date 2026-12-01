@@ -1640,3 +1640,7 @@ Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XS
 ## Bounded chameleon source contexts (29 November 2026)
 
 Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md). The local candidate is based on 83b0279. Reviewed delivery is pending.
+
+## Draft scope for the next beta
+
+1 December 2026. The beta scope draft uses the qualified 0.56 candidate. The initial exact-binary corpus covers invoice, SKU and orders through both catalog facades. [Scope and outcomes](beta-release-scope/README.md)
