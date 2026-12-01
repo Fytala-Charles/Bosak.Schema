@@ -1508,3 +1508,7 @@ Single simple-valued sequence particles can retain extended schema maxima with a
 ## Integer assertion facets (1 December 2026)
 
 Simple-type integer facets use the existing bounded assertion evaluator with a typed value binding and no dynamic context item. Facet inheritance preserves conjunction. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+String assertion facets share bounded tokenization with integer assertions and evaluate the typed text using codepoint equality and suffix matching. [Scope and evidence](string-assertion-facets/README.md).

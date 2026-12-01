@@ -1560,3 +1560,7 @@ A single simple-valued sequence particle can declare a large or unbounded maximu
 ## Integer assertion facets (1 December 2026)
 
 Integer-family simple-type restrictions can use supported assertions against $value. False assertions and dynamic type errors yield Invalid. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+String-family simple-type restrictions can assert comparisons or suffix checks against $value. Explicit normalize-space affects the assertion and leaves the typed string unchanged. [Scope and evidence](string-assertion-facets/README.md).

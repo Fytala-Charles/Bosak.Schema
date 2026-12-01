@@ -1,0 +1,97 @@
+{
+  "baselineSourceCandidateDllSha256": "1f1ba2556736d0503563d599113156e3b1febcc89d36d37f1c2507b2ee40d277",
+  "candidateDllSha256": "1ec3b187f11086f6a86ec1b8e82a55e5f66f49921b30dbc470fd6db3eda94a29",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "Assert/assert_021/assert_021_2",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "Assert/assert_021/assert_021_2",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "Assert/assert_023/assert_023_2",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "Assert/assert_023/assert_023_2",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [
+        {
+          "before": {
+            "id": "Assert/assert_024/assert_024_2",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "Assert/assert_024/assert_024_2",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  }
+}

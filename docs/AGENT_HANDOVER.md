@@ -1688,3 +1688,7 @@ The extended sequence terminal candidate follows 8d8eb775678a70106e90a1a3707222d
 ## Integer assertion facets (1 December 2026)
 
 The integer assertion facet candidate follows cfb358dd1d9254c7c6155efaa2f6eefa7aa74410. Both catalog facades validate the original IBM equality and modulo cases. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+The string assertion facet candidate follows 19b9a072092c13078e19296affc97c794704bb87. Both catalog facades match four original string assertion fixtures. [Scope and evidence](string-assertion-facets/README.md).

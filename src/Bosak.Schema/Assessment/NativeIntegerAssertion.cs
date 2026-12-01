@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 21-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 21-11-2026     | Adopt bounded contextual integer assertion semantics |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Allow typed value-only evaluation for simple restriction facets                          |
+//                      | Charles Korthout | 0.4  | 01-12-2026     | Share bounded expression tokenization with string assertions                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -32,7 +33,6 @@ internal sealed class NativeIntegerAssertion
     }
     private sealed class DynamicError : Exception { }
     private sealed record Atom(string Kind, BigInteger Integer = default, double Number = 0, string Text = "");
-    private sealed record Token(string Kind, string Text);
     private readonly Func<Context, bool> predicate;
     internal ImmutableDictionary<string, string> Namespaces { get; }
     internal string DefaultNamespace { get; }
@@ -45,43 +45,7 @@ internal sealed class NativeIntegerAssertion
     internal static NativeIntegerAssertion Compile(string expression, NativeNumericLimits limits,
         ImmutableDictionary<string, string> namespaces, string defaultNamespace, string baseUri, bool valueOnly = false)
     {
-        Need(expression.Length <= 512, true);
-        var tokens = new List<Token>();
-        for (var index = 0; index < expression.Length;)
-        {
-            var c = expression[index];
-            if (c is ' ' or '\t' or '\r' or '\n') { index++; continue; }
-            var start = index++;
-            if (c is '\'' or '"')
-            {
-                var text = new System.Text.StringBuilder(); var closed = false;
-                while (index < expression.Length)
-                {
-                    var next = expression[index++];
-                    if (next != c) { text.Append(next); continue; }
-                    if (index < expression.Length && expression[index] == c) { text.Append(c); index++; continue; }
-                    closed = true; break;
-                }
-                Need(closed); tokens.Add(new("string", text.ToString()));
-            }
-            else if (c is >= '0' and <= '9')
-            {
-                while (index < expression.Length && expression[index] is >= '0' and <= '9') index++;
-                tokens.Add(new("integer", expression[start..index]));
-            }
-            else if (char.IsAsciiLetter(c) || c is '$' or '_')
-            {
-                while (index < expression.Length && (char.IsAsciiLetterOrDigit(expression[index]) || expression[index] is '_' or ':' or '-')) index++;
-                tokens.Add(new("word", expression[start..index]));
-            }
-            else
-            {
-                Need(c is '.' or '(' or ')' or ',' or '=' or '!' or '+' or '-');
-                if (c == '!') { Need(index < expression.Length && expression[index] == '='); index++; }
-                tokens.Add(new("symbol", expression[start..index]));
-            }
-            Need(tokens.Count <= 128, true);
-        }
+        var tokens = NativeAssertionLexer.Tokenize(expression);
         var parser = new Parser(tokens, limits, valueOnly); var predicate = parser.ParseOr(); Need(parser.End);
         return new(predicate, expression, namespaces, defaultNamespace, baseUri);
     }
@@ -136,7 +100,7 @@ internal sealed class NativeIntegerAssertion
         return operation switch { "eq" => comparison == 0, "ne" => comparison != 0, "lt" => comparison < 0,
             "le" => comparison <= 0, "gt" => comparison > 0, "ge" => comparison >= 0, _ => throw new DynamicError() };
     }
-    private sealed class Parser(List<Token> tokens, NativeNumericLimits limits, bool valueOnly)
+    private sealed class Parser(List<NativeAssertionLexer.Token> tokens, NativeNumericLimits limits, bool valueOnly)
     {
         private int position, depth;
         internal bool End => position == tokens.Count;

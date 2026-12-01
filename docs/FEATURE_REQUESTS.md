@@ -1518,3 +1518,7 @@ The bounded native sequence profile admits large finite and unbounded maxima on 
 ## Integer assertion facets (1 December 2026)
 
 The bounded native integer profile admits simple-type assertion facets in its existing integer expression grammar. Two unchanged IBM conformance cases now validate. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+The bounded native string profile admits equality, inequality, normalize-space and ends-with assertion forms. Four original structural cases now match. [Scope and evidence](string-assertion-facets/README.md).

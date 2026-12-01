@@ -50,3 +50,7 @@ The frozen datatype cohort now has 589 matches and nine Unsupported. Three origi
 ## Integer assertion facets (1 December 2026)
 
 The bounded integer assertion facet candidate adds two structural sample matches from XSD 1.1 Datatypes ?4.3.15. Other datatype families and general XPath expressions remain open. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+The frozen structural cohort now has 81 matches and 48 Unsupported. Four original string assertion cases moved to their expected assessment outcome. [Scope and evidence](string-assertion-facets/README.md).
