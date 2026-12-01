@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 01-12-2026     | Verify digit escapes in positive and negative character classes                          |
+//                      | Charles Korthout | 0.3   | 01-12-2026     | Exercise XSD word and nonword Unicode categories                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -37,6 +38,27 @@ public sealed class NativePatternAutomatonCoreTests
     [InlineData(@"[^\d]", "\u0661", false)]
     [InlineData(@"[^\d]", "\u00B2", true)]
     public void DigitEscapeInCharacterClass(string pattern, string input, bool expected)
+    {
+        var compiled = NativePattern.Compile(pattern, new(default));
+        Assert.Equal(expected, compiled.Match(input, new(default)));
+    }
+    /// <summary>Checks XSD word and nonword membership for representative Unicode categories.</summary>
+    /// <param name="pattern">Word escape or a character class containing its complement.</param>
+    /// <param name="input">Single Unicode scalar to match.</param>
+    /// <param name="expected">Expected class membership.</param>
+    [Theory]
+    [InlineData(@"\w", "\U00010400", true)]
+    [InlineData(@"\w", "\u0301", true)]
+    [InlineData(@"\w", "\u00B2", true)]
+    [InlineData(@"\w", "\U0001F600", true)]
+    [InlineData(@"\w", "_", false)]
+    [InlineData(@"\w", "\u00A0", false)]
+    [InlineData(@"\w", "\u200D", false)]
+    [InlineData(@"[\W]", "_", true)]
+    [InlineData(@"[\W]", "\u00A0", true)]
+    [InlineData(@"[\W]", "\u200D", true)]
+    [InlineData(@"[\W]", "\U0001F600", false)]
+    public void WordEscapeCategories(string pattern, string input, bool expected)
     {
         var compiled = NativePattern.Compile(pattern, new(default));
         Assert.Equal(expected, compiled.Match(input, new(default)));

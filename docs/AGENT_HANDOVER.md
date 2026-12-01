@@ -1660,3 +1660,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Unicode digit escape candidate (1 December 2026)
 
 The Unicode digit escape implementation is in the isolated `experiment/schema-unicode-digit-pattern` worktree at base `c90177d6c524c1063fa521c37495819f38c469b3`. The original SKU moved from Unsupported to Valid in both catalog facades. Frozen pilot, structural and datatype result rows match the prior qualification. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The XSD word escape candidate follows the package-qualified Unicode digit escape at 17c764e9f698b3da3a7dc46c2d2fa9d4a3bc5dfa. SP-053 moves from Unsupported at compile time to Valid at assessment in both facades. [Scope and evidence](word-pattern-escapes/README.md).

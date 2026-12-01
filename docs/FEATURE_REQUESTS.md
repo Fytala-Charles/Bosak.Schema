@@ -1490,3 +1490,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Unicode digit escape candidate (1 December 2026)
 
 The Unicode digit escape closes the SKU refusal recorded during 0.56.0 qualification in the isolated candidate. The existing bounded native profile covers the escape in patterns and character classes. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded regex candidate covers the XSD word and nonword escapes. The original authored SP-053 instance is admitted through both facades. [Scope and evidence](word-pattern-escapes/README.md).

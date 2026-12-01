@@ -1480,3 +1480,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Unicode digit escape candidate (1 December 2026)
 
 The bounded native automaton candidate uses a Unicode-scalar decimal-digit predicate for `\d`. It charges the existing per-character-class-member work budget and keeps the ASCII fast path for numeric lexical alphabets. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded native automaton applies the runtime Unicode category to each scalar for the XSD word and nonword escapes, using the existing per-member work accounting. [Scope and evidence](word-pattern-escapes/README.md).

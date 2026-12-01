@@ -1532,3 +1532,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Unicode digit escape candidate (1 December 2026)
 
 The Unicode digit escape candidate admits the checked-in SKU schema through `NativeSchemaSession` and `NativeSchemaNodeDataSession`. String pattern `\d` accepts Unicode decimal digits and the resulting scalar preserves the original string. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded regex candidate accepts XSD word and nonword escapes through both public facades. Their categories include combining marks and symbols as word characters, and classify underscore as punctuation. [Scope and evidence](word-pattern-escapes/README.md).

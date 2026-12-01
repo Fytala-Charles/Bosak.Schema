@@ -18,10 +18,12 @@
 //                      | Charles Korthout | 0.5   | 25-11-2026     | Preserve bounded list/union types and ordered selected member facts |
 //                      | Charles Korthout | 0.6 | 26-11-2026     | Admit digit escapes only for already validated numeric lexical alphabets |
 //                      | Charles Korthout | 0.7   | 01-12-2026     | Match XSD digit escapes against Unicode decimal digits                                   |
+//                      | Charles Korthout | 0.8   | 01-12-2026     | Support XSD word and nonword escapes                                                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Text;
 namespace Bosak.Schema;
 
@@ -59,7 +61,7 @@ internal sealed class NativePattern
     { if (!value) throw new NativeProfileException(NativeOutcome.Invalid, "Malformed bounded XSD pattern.", NativeDecimalUnsupportedReason.ValueType); }
     private static void Unsupported() => throw new NativeProfileException(NativeOutcome.Unsupported,
         "Pattern syntax is outside the finite subset.", NativeDecimalUnsupportedReason.ValueType);
-    private enum MemberKind { Range, Space, NonSpace, DecimalDigit }
+    private enum MemberKind { Range, Space, NonSpace, DecimalDigit, Word, NonWord }
 
     private sealed record Member(int Low, int High, MemberKind Kind = MemberKind.Range)
     { internal bool Single => Kind == MemberKind.Range && Low == High; }
@@ -76,6 +78,8 @@ internal sealed class NativePattern
                     MemberKind.Space => rune.Value is 0x20 or 9 or 10 or 13,
                     MemberKind.NonSpace => rune.Value is not (0x20 or 9 or 10 or 13),
                     MemberKind.DecimalDigit => Rune.IsDigit(rune),
+                    MemberKind.Word => IsWord(rune),
+                    MemberKind.NonWord => !IsWord(rune),
                     _ => rune.Value >= member.Low && rune.Value <= member.High
                 };
                 if (matches)
@@ -83,6 +87,11 @@ internal sealed class NativePattern
             }
             return Negative ? !found : found;
         }
+
+        // XSD word characters comprise the Unicode Letter, Mark, Number and Symbol categories.
+        private static bool IsWord(Rune rune) => Rune.GetUnicodeCategory(rune) is
+            >= UnicodeCategory.UppercaseLetter and <= UnicodeCategory.OtherNumber
+            or >= UnicodeCategory.MathSymbol and <= UnicodeCategory.OtherSymbol;
     }
     private abstract record Tree;
     private sealed record Empty : Tree;
@@ -216,7 +225,8 @@ internal sealed class NativePattern
                 if (numericAlphabet && code == 'd') return new(new(0x30, 0x39));
                 if (numericAlphabet && code == 'p' && text.AsSpan(index).StartsWith("{Nd}", StringComparison.Ordinal)) { index += 4; return new(new(0x30, 0x39)); }
                 if (code == 'd') return new(new(0, 0, MemberKind.DecimalDigit));
-                if (code is 'D' or 'w' or 'W' or 'i' or 'I' or 'c' or 'C' or 'p' or 'P') Unsupported();
+                if (code is 'w' or 'W') return new(new(0, 0, code == 'w' ? MemberKind.Word : MemberKind.NonWord));
+                if (code is 'D' or 'i' or 'I' or 'c' or 'C' or 'p' or 'P') Unsupported();
                 if (code is 's' or 'S') return new(new(0, 0, code == 's' ? MemberKind.Space : MemberKind.NonSpace));
                 int value = code switch { 'n' => 10, 'r' => 13, 't' => 9, _ => code };
                 Valid("nrt\\|.-^?*+{}()[]".Contains(code)); return new(new(value, value));
