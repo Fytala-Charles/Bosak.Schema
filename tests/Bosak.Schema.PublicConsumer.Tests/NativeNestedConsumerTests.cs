@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Verify original mixed root aggregate and its independent decimal descendant |
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
+//                      | Charles Korthout | 0.4   | 01-12-2026     | Verify extended scalar sequence occurrences through both public facades                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -85,5 +86,61 @@ public sealed class NativeNestedConsumerTests
         using var session=NativeSchemaSession.Create(Fixture("nested-order.xsd"),Options(queryDigits:4)).Value!;
         var xml=Fixture("nested-order.xml").Replace("<quantity>2</quantity>","<quantity>12345678901234567890123456789012345678901234567890</quantity>",StringComparison.Ordinal);
         using var d=session.Assess(xml,Context()).Value!;Assert.Throws<NotSupportedException>(()=>d.ReadScalar(1));Assert.Equal("12.5",d.ReadScalar(2).DecimalValue.ToInvariantString(256));Assert.Contains("12345678901234567890123456789012345678901234567890",d.ExportXml());
+    }
+    /// <summary>Exercises declared sequence maxima and bounded assessment through both public facades.</summary>
+    /// <param name="reference">Selects a finite global reference or an unbounded local particle.</param>
+    /// <param name="occurrences">Number of original child elements.</param>
+    /// <param name="expected">Expected instance assessment.</param>
+    [Theory]
+    [InlineData(true, 16, NativeSchemaOutcome.Valid)]
+    [InlineData(true, 17, NativeSchemaOutcome.Unsupported)]
+    [InlineData(false, 16, NativeSchemaOutcome.Valid)]
+    [InlineData(false, 17, NativeSchemaOutcome.Unsupported)]
+    [InlineData(false, 0, NativeSchemaOutcome.Invalid)]
+    public void ExtendedSimpleSequence(bool reference, int occurrences, NativeSchemaOutcome expected)
+    {
+        const string schemaStart = "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'>";
+        var particle = reference
+            ? "<xs:element ref='v' maxOccurs='100'/>"
+            : "<xs:element name='v' type='xs:int' maxOccurs='unbounded'/>";
+        var global = reference ? "<xs:element name='v' type='xs:int'/>" : "";
+        var schema = schemaStart + global + "<xs:element name='r'><xs:complexType><xs:sequence>" +
+            particle + "</xs:sequence></xs:complexType></xs:element></xs:schema>";
+        var children = string.Concat(Enumerable.Range(1, occurrences).Select(value => $"<v>{value}</v>"));
+        var xml = "<r>" + children + "</r>";
+
+        var scalar = NativeSchemaSession.Create(schema, Options());
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, Context());
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(expected, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema, Options());
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, Context());
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(expected, dataResult.Outcome);
+
+        if (expected == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal(occurrences, scalarDocument.ScalarCount);
+            Assert.Equal(occurrences.ToString(CultureInfo.InvariantCulture), Text(scalarDocument.ReadScalar(occurrences - 1)));
+            Assert.Equal("1", Text(dataDocument.ReadElement([0])));
+            Assert.Equal(occurrences.ToString(CultureInfo.InvariantCulture), Text(dataDocument.ReadElement([occurrences - 1])));
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+            if (expected == NativeSchemaOutcome.Unsupported)
+            {
+                Assert.Equal(NativeSchemaUnsupportedReason.RepresentationCapacity, Assert.Single(scalarResult.Diagnostics).UnsupportedReason);
+                Assert.Equal(NativeSchemaUnsupportedReason.RepresentationCapacity, Assert.Single(dataResult.Diagnostics).UnsupportedReason);
+            }
+        }
     }
 }

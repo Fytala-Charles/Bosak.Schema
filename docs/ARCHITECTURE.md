@@ -1500,3 +1500,7 @@ The bounded native matcher now resolves blocks through an embedded Unicode table
 ## Atomic xsi:type selection on anyType roots (1 December 2026)
 
 The document root assessment can route an anyType declaration to the selected built-in atomic validator. Original declaration identity and nillability are retained. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+Single simple-valued sequence particles can retain extended schema maxima with an explicit 16-occurrence assessment limit. Static nested budgets use the capped assessed size. [Scope and evidence](extended-terminal-occurrences/README.md).

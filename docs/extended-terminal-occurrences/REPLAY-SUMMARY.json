@@ -1,0 +1,80 @@
+{
+  "baselineSourceCandidateDllSha256": "f5700bd05548c8e614b9feed012471c2518e6ab3b263053d8741dbd7023374eb",
+  "candidateDllSha256": "ec1bf328d68b3f60f44d35447dbdaa36056019112c095111923f09fdf2aa0067",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [
+        {
+          "before": {
+            "id": "MS-DataTypes2006-07-15/anyURI_b005_1355/anyURI_b005_1355.i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "MS-DataTypes2006-07-15/anyURI_b005_1355/anyURI_b005_1355.i",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "MS-DataTypes2006-07-15/string_pattern002_1031/string_pattern002_1031.i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "MS-DataTypes2006-07-15/string_pattern002_1031/string_pattern002_1031.i",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "MS-DataTypes2006-07-15/time_minInclusive006_1163/time_minInclusive006_1163.i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "MS-DataTypes2006-07-15/time_minInclusive006_1163/time_minInclusive006_1163.i",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  }
+}

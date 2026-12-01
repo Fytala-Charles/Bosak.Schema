@@ -42,3 +42,7 @@ The bounded regex candidate adds Unicode block escapes and nested character-clas
 ## Atomic xsi:type selection on anyType roots (1 December 2026)
 
 The original dtZ86723 case advances from Unsupported to its expected Invalid result. The frozen datatype cohort now has 586 matches and 12 Unsupported. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+The frozen datatype cohort now has 589 matches and nine Unsupported. Three original sequence-particle cases moved from compile Unsupported to assessment Invalid. [Scope and evidence](extended-terminal-occurrences/README.md).

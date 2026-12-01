@@ -1510,3 +1510,7 @@ The bounded regex candidate covers Unicode block escapes and nested character-cl
 ## Atomic xsi:type selection on anyType roots (1 December 2026)
 
 The bounded native root profile admits built-in atomic xsi:type selection under xs:anyType. The original dtZ86723 fixture reaches its expected Invalid result. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+The bounded native sequence profile admits large finite and unbounded maxima on single simple-valued particles. Three original datatype instances reach their expected Invalid outcome. [Scope and evidence](extended-terminal-occurrences/README.md).

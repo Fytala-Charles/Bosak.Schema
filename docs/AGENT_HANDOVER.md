@@ -1680,3 +1680,7 @@ The block and subtraction candidate follows 0a4459744bc4cc5e226df195c1e1694d6a57
 ## Atomic xsi:type selection on anyType roots (1 December 2026)
 
 The anyType scalar root candidate follows the local block and subtraction candidate. Original dtZ86723 is now Invalid in both catalog facades. Nested and user-defined selections stay outside this profile. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+The extended sequence terminal candidate follows 8d8eb775678a70106e90a1a3707222de21010dd1. Both catalog facades match three newly assessed datatype cases. [Scope and evidence](extended-terminal-occurrences/README.md).

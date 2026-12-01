@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2  | 01-12-2026     | Carry extended scalar sequence maxima on canonical element references                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml;
@@ -27,7 +28,7 @@ internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> 
 
 internal sealed partial class NativeDecimalSchema
 {
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -41,8 +42,10 @@ internal sealed partial class NativeDecimalSchema
   var plan=context!.Resolve(XName.Get(parts[^1],ns!));var global=plan.Root;
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-  var min=Occurs(source,"minOccurs",1);var max=Occurs(source,"maxOccurs",1);
-  Require(min is 0 or 1 && max is >=1 and <=16 && min<=max,"Element reference occurrence outside the finite profile.",NativeDecimalUnsupportedReason.DeclarationShape);
+  var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
+  Require(min is 0 or 1 && max>=1 && min<=max &&
+   (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && !global.Type.IsComplex),
+   "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
    {Container=global.Type.IsComplex?plan:null};
  }

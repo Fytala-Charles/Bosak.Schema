@@ -59,13 +59,29 @@
 //                      | Charles Korthout | 0.39  | 27-11-2026     | Project partial empty roots without changing declared schema components.                  |
 //                      | Charles Korthout | 0.40  | 27-11-2026     | Project empty roots containing skipped extras while preserving declared components.       |
 //                      | Charles Korthout | 0.41  | 27-11-2026     | Preserve abstract global declaration enforcement through container references.             |
+//                      | Charles Korthout | 0.46  | 01-12-2026     | Bound extended simple-valued particle occurrences at assessment                          |
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Xml.Linq;
 
 namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
+    private const int ScalarSequenceOccurrenceLimit = 16;
+
+    private static bool HasExtendedSequenceMaximum(XElement element)
+    {
+        var maximum = (string?)element.Attribute("maxOccurs");
+        return maximum == "unbounded" ||
+            int.TryParse(maximum, NumberStyles.None, CultureInfo.InvariantCulture, out var value) &&
+            value > ScalarSequenceOccurrenceLimit;
+    }
+
+    private static int SequenceMaximum(XElement element, bool allowExtended) =>
+        allowExtended && (string?)element.Attribute("maxOccurs") == "unbounded"
+            ? int.MaxValue : Occurs(element, "maxOccurs", 1);
+
     internal bool NestedProfile { get; private set; }
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
@@ -79,7 +95,7 @@ internal sealed partial class NativeDecimalSchema
             .Select(t => XName.Get(Name(t), targetNamespace)).ToHashSet();
         foreach (var local in schema.Descendants(Xs + "element").Where(e => e.Parent?.Name == Xs + "sequence"))
         {
-            if (local.Elements(Xs + "complexType").Any()) return true;
+            if (HasExtendedSequenceMaximum(local) || local.Elements(Xs + "complexType").Any()) return true;
             if (local.Attribute("type") is not null && names.Contains(ResolveTypeName(local))) return true;
         }
         return false;
@@ -192,6 +208,7 @@ internal sealed partial class NativeDecimalSchema
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
+            bool allowExtended = locals.Length == 1;
             var names = new HashSet<XName>();
             foreach (var local in locals)
             {
@@ -199,11 +216,13 @@ internal sealed partial class NativeDecimalSchema
                 Require(local.Name == Xs + "element", "Only local element particles are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (particles.TryGetValue(local, out var sharedParticle))
                 {
+                    Require(allowExtended || sharedParticle.MaxOccurs <= ScalarSequenceOccurrenceLimit,
+                        "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(names.Add(sharedParticle.ExpandedName), "Duplicate expanded sequence particle names are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                     children.Add(sharedParticle); continue;
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                if (CompileElementReference(local, allowComplex: true) is { } reference)
+                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended) is { } reference)
                 {
                     Require(names.Add(reference.ExpandedName), "Duplicate expanded sequence particle names are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -213,8 +232,10 @@ internal sealed partial class NativeDecimalSchema
                 var ns = Form(local, "form", defaultForm) == "qualified" ? targetNamespace : "";
                 Require(names.Add(XName.Get(name, ns)), "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var min = Occurs(local, "minOccurs", 1);
-                var max = Occurs(local, "maxOccurs", 1);
-                Require(min is 0 or 1 && max is >= 1 and <= 16 && min <= max, "Occurrence outside the finite profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var max = SequenceMaximum(local, allowExtended);
+                Require(min is 0 or 1 && max >= 1 && min <= max &&
+                    (allowExtended || max <= ScalarSequenceOccurrenceLimit),
+                    "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
                 NativeDecimalSchema? container = null;
                 NativeType type;
@@ -238,6 +259,8 @@ internal sealed partial class NativeDecimalSchema
                     container = Complex(inline[0], new NativeDeclaration(name, MixedComplexType(inline[0], null, ns), 1, 1, ns));
                     type = container.Root.Type;
                 }
+                Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex,
+                    "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var particle = ElementDeclaration(local, name, type, min, max, ns, container);
@@ -283,11 +306,11 @@ internal sealed partial class NativeDecimalSchema
         foreach (var child in plan.Children)
         {
             var budget = child.Container is { } nested ? NestedBudget(nested, cancellationToken) : (Nodes: 1, Scalars: 1, Depth: 1, Attributes: 0);
-            // Every child budget was bounded before multiplication; each maximum is at most16.
-            nodes += child.MaxOccurs * budget.Nodes;
-            scalars += child.MaxOccurs * budget.Scalars;
+            var assessedMaximum = Math.Min(child.MaxOccurs, ScalarSequenceOccurrenceLimit);
+            nodes += assessedMaximum * budget.Nodes;
+            scalars += assessedMaximum * budget.Scalars;
             depth = Math.Max(depth, 1 + budget.Depth);
-            attributes += child.MaxOccurs * budget.Attributes;
+            attributes += assessedMaximum * budget.Attributes;
             Require(nodes <= 64 && scalars <= 16 && depth <= 4 && attributes <= 64, "Expanded nested representation ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return (nodes, scalars, depth, attributes);
@@ -364,6 +387,8 @@ internal sealed partial class NativeDecimalSchema
             while (index < nodes.Length && nodes[index].Name == child.ExpandedName)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ScalarSequenceOccurrenceLimit,
+                    "Repeated scalar sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];
                 if (child.Container is { } nested) AssessContainer(node, child, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
