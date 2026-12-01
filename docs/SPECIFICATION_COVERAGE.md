@@ -30,3 +30,7 @@ The bounded regex candidate implements XSD 1.1 Datatypes Appendix G.4.2.5 word a
 ## XSD name and nondigit escape candidate (1 December 2026)
 
 The bounded regex candidate covers all ten multi-character escapes defined by XSD 1.1 Datatypes Appendix G.4.2.5. General Unicode category and block escapes and character-class subtraction are separate grammar gaps. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded regex candidate implements XSD 1.1 Datatypes general-category syntax and scalar membership. The frozen datatype cohort now has 585 matches and 13 Unsupported. Unicode blocks and character-class subtraction remain open. [Scope and evidence](unicode-general-category-patterns/README.md).

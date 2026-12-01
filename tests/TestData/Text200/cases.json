@@ -2658,8 +2658,8 @@
       "contract": "TX-417",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='T'/><xs:simpleType name='T'><xs:restriction base='xs:string'><xs:pattern value='\\p{L}'/></xs:restriction></xs:simpleType></xs:schema>",
       "instance": "<r>a</r>",
-      "compile": "Unsupported",
-      "outcome": "Invalid",
+      "compile": "Valid",
+      "outcome": "Valid",
       "expected": [
         "String:a"
       ],

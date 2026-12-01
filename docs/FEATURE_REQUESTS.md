@@ -1498,3 +1498,7 @@ The bounded regex candidate covers the XSD word and nonword escapes. The origina
 ## XSD name and nondigit escape candidate (1 December 2026)
 
 The bounded regex candidate now covers all ten multi-character escapes. Original cases SP-052 and NP-067 compile and reach instance assessment. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded regex candidate now covers the 36 XSD Unicode general-category codes and their complements. The original duration pattern example validates. [Scope and evidence](unicode-general-category-patterns/README.md).

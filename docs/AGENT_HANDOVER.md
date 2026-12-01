@@ -1668,3 +1668,7 @@ The XSD word escape candidate follows the package-qualified Unicode digit escape
 ## XSD name and nondigit escape candidate (1 December 2026)
 
 The name and nondigit escape candidate follows a16d30ecf12892f41a79d9d296d1b2dcd1dd74f7. The original SP-052 instance validates in both facades and the original NP-067 instance is rejected at assessment. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The category escape candidate follows d5536e7eea81210d19bac67be4c7268cdd1fed55. The frozen datatype cohort gains one match, duration_pattern001_1103.v, verified in both catalog facades. [Scope and evidence](unicode-general-category-patterns/README.md).

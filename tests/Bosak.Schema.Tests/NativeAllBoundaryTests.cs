@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 23-11-2026     | Align test responsibility header with its primary type |
 //                      | Charles Korthout | 0.3   | 24-11-2026     | Adopt measured enumeration expectations and upstream validity |
 //                      | Charles Korthout | 0.4   | 27-11-2026     | Reconcile measured all anyType admissions; preserve original stimuli and names.           |
+//                      | Charles Korthout | 0.5   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -56,9 +57,13 @@ public sealed class NativeAllBoundaryTests
     /// <summary>Eager Excluded Unselected Type.</summary>
     /// <param name="facet">The facet control input.</param>
     /// <param name="attr">The attr control input.</param>
-    [Theory][InlineData("enumeration","value='x'")][InlineData("pattern","value='\\p{L}'")]
-    public void EagerExcludedUnselectedType(string facet,string attr)
-    {var unused=$"<xs:simpleType name='N'><xs:restriction base='xs:integer'><xs:{facet} {attr}/></xs:restriction></xs:simpleType>";var c=NativeSchemaSession.Create(Schema(Basic,unused),Options);Assert.Equal(facet=="enumeration"?NativeSchemaOutcome.Invalid:NativeSchemaOutcome.Unsupported,c.Outcome);Assert.Null(c.Value);}
+    /// <param name="expected">Expected compile outcome.</param>
+    [Theory]
+    [InlineData("enumeration", "value='x'", "Invalid")]
+    [InlineData("pattern", "value='\\p{L}'", "Valid")]
+    [InlineData("pattern", "value='\\p{IsBasicLatin}'", "Unsupported")]
+    public void EagerExcludedUnselectedType(string facet,string attr,string expected)
+    {var unused=$"<xs:simpleType name='N'><xs:restriction base='xs:integer'><xs:{facet} {attr}/></xs:restriction></xs:simpleType>";var c=NativeSchemaSession.Create(Schema(Basic,unused),Options);using var owner=c.Value;Assert.Equal(expected,c.Outcome.ToString());Assert.Equal(expected=="Valid",owner is not null);}
     /// <summary>Eager Malformed Unused Pattern.</summary>
     [Fact]
     public void EagerMalformedUnusedPattern()

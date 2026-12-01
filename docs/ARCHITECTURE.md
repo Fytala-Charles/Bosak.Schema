@@ -1488,3 +1488,7 @@ The bounded native automaton applies the runtime Unicode category to each scalar
 ## XSD name and nondigit escape candidate (1 December 2026)
 
 The bounded native matcher and native name-family lexical checks share the XML 1.0 name-start and name-character predicates. Pattern name escapes include colon. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded native matcher compiles each Unicode category or category group into a membership mask, with scalar classification and existing per-member work accounting. [Scope and evidence](unicode-general-category-patterns/README.md).

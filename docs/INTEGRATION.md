@@ -1540,3 +1540,7 @@ The bounded regex candidate accepts XSD word and nonword escapes through both pu
 ## XSD name and nondigit escape candidate (1 December 2026)
 
 The bounded regex candidate supports XML name-start, name-character and nondigit pattern escapes and their defined complement behavior. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded regex candidate supports positive and complement Unicode category escapes in patterns and classes. Classification uses the runtime Unicode database. [Scope and evidence](unicode-general-category-patterns/README.md).

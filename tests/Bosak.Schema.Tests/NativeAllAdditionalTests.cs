@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 23-11-2026     | Verify absent root typed-value diagnostic and caught FOTY0012 |
 //                      | Charles Korthout | 0.3   | 23-11-2026     | Align test responsibility header with its primary type |
 //                      | Charles Korthout | 0.4 | 26-11-2026     | Reconcile original markup admissions without changing stimuli |
+//                      | Charles Korthout | 0.5   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -88,10 +89,10 @@ public sealed class NativeAllAdditionalTests
     }
     /// <summary>Patterns on omitted anonymous members are compiled eagerly.</summary>
     /// <param name="pattern">Pattern source.</param><param name="expected">Expected compile outcome.</param>
-    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Unsupported")]
+    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Unsupported")]
     public void EagerOmittedPattern(string pattern,string expected)
     {
         var model="<xs:all><xs:element name='a' type='xs:int'/><xs:element name='b' minOccurs='0'><xs:simpleType><xs:restriction base='xs:string'><xs:pattern value='"+pattern+"'/></xs:restriction></xs:simpleType></xs:element></xs:all>";
-        var c=NativeSchemaSession.Create(Schema(model),Options);Assert.Equal(expected,c.Outcome.ToString());Assert.Null(c.Value);
+        var c=NativeSchemaSession.Create(Schema(model),Options);Assert.Equal(expected,c.Outcome.ToString());using var owner=c.Value;Assert.Equal(expected=="Valid",owner is not null);
     }
 }

@@ -802,15 +802,15 @@
     },
     {
       "id": "SP-050",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "Unicode letter category accepts a letter",
       "patterns": [
         "\\p{L}"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"\\p{L}\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
-      "expectedLexical": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Valid",
+      "expectedLexical": "a",
       "valuePath": [
         0
       ],

@@ -710,11 +710,11 @@
     },
     {
       "id": "NP-066",
-      "contract": "malformed/excluded/capacity pattern \\p{L}",
+      "contract": "Letter category rejects an integer digit \\p{L}",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='N'><xs:restriction base='xs:integer'><xs:pattern value=\"\\p{L}\"/></xs:restriction></xs:simpleType><xs:element name='r' type='N'/></xs:schema>",
       "instance": "<r>1</r>",
-      "compile": "Unsupported",
-      "outcome": "Valid",
+      "compile": "Valid",
+      "outcome": "Invalid",
       "placement": "root",
       "list": false
     },
