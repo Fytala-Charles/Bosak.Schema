@@ -1492,3 +1492,11 @@ The bounded native matcher and native name-family lexical checks share the XML 1
 ## XSD Unicode general-category escape candidate (1 December 2026)
 
 The bounded native matcher compiles each Unicode category or category group into a membership mask, with scalar classification and existing per-member work accounting. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded native matcher now resolves blocks through an embedded Unicode table and models subtraction as a bounded nested class with shared matching work accounting. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The document root assessment can route an anyType declaration to the selected built-in atomic validator. Original declaration identity and nillability are retained. [Scope and evidence](anytype-root-scalar-selection/README.md).

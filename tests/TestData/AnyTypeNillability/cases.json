@@ -3224,7 +3224,7 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='a' nillable='true' /></xs:schema>",
       "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:nil='true' xmlns:xs='http://www.w3.org/2001/XMLSchema' xsi:type='xs:decimal'></a>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Valid",
       "rootScalar": false,
       "rootNilled": true,
       "nilStates": [

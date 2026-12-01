@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
+//                      | Charles Korthout | 0.3   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -83,7 +84,7 @@ public sealed class NativePatternIdentityCoreTests
     }
     /// <summary>Unused definitions are parsed eagerly under syntax and profile rules.</summary>
     /// <param name="pattern">Unused source pattern.</param><param name="outcome">Expected compile outcome.</param>
-    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Unsupported")][InlineData("a{17}","Unsupported")]
+    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Valid")][InlineData("a{17}","Unsupported")]
     public void UnusedDefinitionsCompileEagerly(string pattern,string outcome)
     {
         var schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='Unused'><xs:restriction base='xs:string'>"+F(pattern)+"</xs:restriction></xs:simpleType><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element></xs:schema>";

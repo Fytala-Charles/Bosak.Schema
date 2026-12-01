@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 01-12-2026     | Exercise XSD word and nonword Unicode categories                                         |
 //                      | Charles Korthout | 0.4   | 01-12-2026     | Exercise XML name and nondigit escape boundaries                                         |
 //                      | Charles Korthout | 0.5   | 01-12-2026     | Verify Unicode category matches, complements and syntax                                  |
+//                      | Charles Korthout | 0.6   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -128,11 +129,70 @@ public sealed class NativePatternAutomatonCoreTests
     [InlineData(@"\p{Cs}", "Invalid")]
     [InlineData(@"\p{Is}", "Invalid")]
     [InlineData(@"\p{IsBasic_Latin}", "Invalid")]
-    [InlineData(@"\P{IsLatin-1Supplement}", "Unsupported")]
     [InlineData(@"[a-\p{L}]", "Invalid")]
     public void GeneralCategorySyntax(string pattern, string expected)
     {
         var error = Assert.Throws<NativeProfileException>(() => NativePattern.Compile(pattern, new(default)));
         Assert.Equal(expected, error.Outcome.ToString());
+    }
+
+    /// <summary>Checks block ranges, historical names, and subtraction over scalar classes.</summary>
+    /// <param name="pattern">Bounded block or subtraction expression.</param>
+    /// <param name="input">Single Unicode scalar.</param>
+    /// <param name="expected">Expected match result.</param>
+    [Theory]
+    [InlineData(@"\p{IsBasicLatin}", "\u007F", true)]
+    [InlineData(@"\p{IsBasicLatin}", "\u0080", false)]
+    [InlineData(@"\P{IsLatin-1Supplement}", "\u00FF", false)]
+    [InlineData(@"\P{IsLatin-1Supplement}", "\u0100", true)]
+    [InlineData(@"\p{IsEmoticons}", "\U0001F600", true)]
+    [InlineData(@"\p{IsGreek}", "\u03B1", true)]
+    [InlineData(@"\p{IsCombiningMarksforSymbols}", "\u20D0", true)]
+    [InlineData(@"\p{IsPrivateUse}", "\U0010FFFD", true)]
+    [InlineData(@"\P{IsPrivateUse}", "\U0010FFFD", false)]
+    [InlineData(@"\p{IsbasicLatin}", "\u0080", true)]
+    [InlineData(@"\P{IsUnknownBlock}", "\n", true)]
+    [InlineData(@"[\p{IsBasicLatin}-[\p{L}]]", "7", true)]
+    [InlineData(@"[\p{IsBasicLatin}-[\p{L}]]", "A", false)]
+    [InlineData(@"[^a-[b]]", "b", false)]
+    [InlineData(@"[^a-[b]]", "c", true)]
+    [InlineData(@"[a-z-[a-z-[b]]]", "b", true)]
+    [InlineData(@"[a-z-[a-z-[b]]]", "c", false)]
+    [InlineData(@"[a--[a]]", "-", true)]
+    [InlineData(@"[\--[a]]", "-", true)]
+    public void BlockAndSubtractionMembership(string pattern, string input, bool expected)
+    {
+        var compiled = NativePattern.Compile(pattern, new(default));
+        Assert.Equal(expected, compiled.Match(input, new(default)));
+    }
+
+    /// <summary>Rejects malformed subtraction and bounds recursive matching work.</summary>
+    /// <param name="pattern">Expression with missing or misplaced class members.</param>
+    [Theory]
+    [InlineData("[-[a]]")]
+    [InlineData("[a-[]]")]
+    [InlineData("[a-[b]c]")]
+    [InlineData("[a-[b]")]
+    public void MalformedSubtraction(string pattern)
+    {
+        var error = Assert.Throws<NativeProfileException>(() => NativePattern.Compile(pattern, new(default)));
+        Assert.Equal(NativeOutcome.Invalid, error.Outcome);
+    }
+
+    /// <summary>Checks exact nesting and shared scalar matching limits.</summary>
+    [Fact]
+    public void SubtractionLimits()
+    {
+        var bounded = "[b]";
+        for (int i = 0; i < 8; i++) bounded = "[a-" + bounded + "]";
+        var pattern = NativePattern.Compile(bounded, new(default));
+        var error = Assert.Throws<NativeProfileException>(() => NativePattern.Compile("[a-" + bounded + "]", new(default)));
+        Assert.Equal(NativeDecimalUnsupportedReason.RepresentationCapacity, error.UnsupportedReason);
+
+        var budget = new NativePatternBudget(default);
+        Assert.False(pattern.Match("a", budget));
+        Assert.False(pattern.Match("b", new(default)));
+        error = Assert.Throws<NativeProfileException>(() => pattern.Match("a", new(default, budget.Consumed - 1)));
+        Assert.Equal(NativeDecimalUnsupportedReason.RepresentationCapacity, error.UnsupportedReason);
     }
 }

@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 23-11-2026     | Align test responsibility header with its primary type |
 //                      | Charles Korthout | 0.4 | 26-11-2026     | Reconcile original markup admissions without changing stimuli |
 //                      | Charles Korthout | 0.5   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
+//                      | Charles Korthout | 0.6   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -89,7 +90,7 @@ public sealed class NativeAllAdditionalTests
     }
     /// <summary>Patterns on omitted anonymous members are compiled eagerly.</summary>
     /// <param name="pattern">Pattern source.</param><param name="expected">Expected compile outcome.</param>
-    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Unsupported")]
+    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Valid")][InlineData("a{17}","Unsupported")]
     public void EagerOmittedPattern(string pattern,string expected)
     {
         var model="<xs:all><xs:element name='a' type='xs:int'/><xs:element name='b' minOccurs='0'><xs:simpleType><xs:restriction base='xs:string'><xs:pattern value='"+pattern+"'/></xs:restriction></xs:simpleType></xs:element></xs:all>";

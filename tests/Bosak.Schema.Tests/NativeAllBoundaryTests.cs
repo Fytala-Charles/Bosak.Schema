@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 24-11-2026     | Adopt measured enumeration expectations and upstream validity |
 //                      | Charles Korthout | 0.4   | 27-11-2026     | Reconcile measured all anyType admissions; preserve original stimuli and names.           |
 //                      | Charles Korthout | 0.5   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
+//                      | Charles Korthout | 0.6   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -61,7 +62,8 @@ public sealed class NativeAllBoundaryTests
     [Theory]
     [InlineData("enumeration", "value='x'", "Invalid")]
     [InlineData("pattern", "value='\\p{L}'", "Valid")]
-    [InlineData("pattern", "value='\\p{IsBasicLatin}'", "Unsupported")]
+    [InlineData("pattern", "value='\\p{IsBasicLatin}'", "Valid")]
+    [InlineData("pattern", "value='a{17}'", "Unsupported")]
     public void EagerExcludedUnselectedType(string facet,string attr,string expected)
     {var unused=$"<xs:simpleType name='N'><xs:restriction base='xs:integer'><xs:{facet} {attr}/></xs:restriction></xs:simpleType>";var c=NativeSchemaSession.Create(Schema(Basic,unused),Options);using var owner=c.Value;Assert.Equal(expected,c.Outcome.ToString());Assert.Equal(expected=="Valid",owner is not null);}
     /// <summary>Eager Malformed Unused Pattern.</summary>

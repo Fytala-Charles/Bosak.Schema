@@ -34,3 +34,11 @@ The bounded regex candidate covers all ten multi-character escapes defined by XS
 ## XSD Unicode general-category escape candidate (1 December 2026)
 
 The bounded regex candidate implements XSD 1.1 Datatypes general-category syntax and scalar membership. The frozen datatype cohort now has 585 matches and 13 Unsupported. Unicode blocks and character-class subtraction remain open. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded regex candidate adds Unicode block escapes and nested character-class subtraction under the existing finite pattern profile. The frozen datatype cohort remains at 585 matches and 13 Unsupported. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The original dtZ86723 case advances from Unsupported to its expected Invalid result. The frozen datatype cohort now has 586 matches and 12 Unsupported. [Scope and evidence](anytype-root-scalar-selection/README.md).

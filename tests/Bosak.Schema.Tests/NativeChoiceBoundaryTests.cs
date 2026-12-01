@@ -23,6 +23,7 @@
 
 //                      | Charles Korthout | 0.6   | 27-11-2026     | Reconcile measured choice anyType admissions while preserving original inputs/names.      |
 //                      | Charles Korthout | 0.7   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
+//                      | Charles Korthout | 0.8   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Xml.Linq;
@@ -63,7 +64,8 @@ public sealed class NativeChoiceBoundaryTests
     [Theory]
     [InlineData("enumeration", "value='x'", "Invalid")]
     [InlineData("pattern", "value='\\p{L}'", "Valid")]
-    [InlineData("pattern", "value='\\p{IsBasicLatin}'", "Unsupported")]
+    [InlineData("pattern", "value='\\p{IsBasicLatin}'", "Valid")]
+    [InlineData("pattern", "value='a{17}'", "Unsupported")]
     public void EagerExcludedUnselectedType(string facet,string attr,string expected)
     {var unused=$"<xs:simpleType name='N'><xs:restriction base='xs:integer'><xs:{facet} {attr}/></xs:restriction></xs:simpleType>";var c=NativeSchemaSession.Create(Schema(Basic,unused),Options);using var owner=c.Value;Assert.Equal(expected,c.Outcome.ToString());Assert.Equal(expected=="Valid",owner is not null);}
     /// <summary>Eager Malformed Unused Pattern.</summary>

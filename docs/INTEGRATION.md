@@ -1544,3 +1544,11 @@ The bounded regex candidate supports XML name-start, name-character and nondigit
 ## XSD Unicode general-category escape candidate (1 December 2026)
 
 The bounded regex candidate supports positive and complement Unicode category escapes in patterns and classes. Classification uses the runtime Unicode database. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded regex candidate supports positive and complement Unicode block escapes and character-class subtraction. Block names use the case-sensitive XSD grammar and the embedded Unicode 17.0.0 table. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+A document root declared as xs:anyType can select a supported built-in atomic simple type through xsi:type. The selected type governs the value and rejects element children and ordinary attributes. [Scope and evidence](anytype-root-scalar-selection/README.md).

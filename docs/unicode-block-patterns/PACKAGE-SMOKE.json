@@ -1,0 +1,82 @@
+[
+  {
+    "id": "block",
+    "stage": "pattern-package",
+    "caseId": "emoji",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "block",
+    "stage": "pattern-package",
+    "caseId": "emoji",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "block",
+    "stage": "pattern-package",
+    "caseId": "letter",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "block",
+    "stage": "pattern-package",
+    "caseId": "letter",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "subtraction",
+    "stage": "pattern-package",
+    "caseId": "digit",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "subtraction",
+    "stage": "pattern-package",
+    "caseId": "digit",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "subtraction",
+    "stage": "pattern-package",
+    "caseId": "letter",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "subtraction",
+    "stage": "pattern-package",
+    "caseId": "letter",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

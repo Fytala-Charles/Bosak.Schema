@@ -1502,3 +1502,11 @@ The bounded regex candidate now covers all ten multi-character escapes. Original
 ## XSD Unicode general-category escape candidate (1 December 2026)
 
 The bounded regex candidate now covers the 36 XSD Unicode general-category codes and their complements. The original duration pattern example validates. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded regex candidate covers Unicode block escapes and nested character-class subtraction. Original SP-049 compiles and rejects the vowel instance at assessment. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The bounded native root profile admits built-in atomic xsi:type selection under xs:anyType. The original dtZ86723 fixture reaches its expected Invalid result. [Scope and evidence](anytype-root-scalar-selection/README.md).

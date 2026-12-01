@@ -1672,3 +1672,11 @@ The name and nondigit escape candidate follows a16d30ecf12892f41a79d9d296d1b2dcd
 ## XSD Unicode general-category escape candidate (1 December 2026)
 
 The category escape candidate follows d5536e7eea81210d19bac67be4c7268cdd1fed55. The frozen datatype cohort gains one match, duration_pattern001_1103.v, verified in both catalog facades. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The block and subtraction candidate follows 0a4459744bc4cc5e226df195c1e1694d6a572806. The frozen cohort outcomes reproduce the previous candidate. SP-049 changes from compile Unsupported to assessment Invalid. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The anyType scalar root candidate follows the local block and subtraction candidate. Original dtZ86723 is now Invalid in both catalog facades. Nested and user-defined selections stay outside this profile. [Scope and evidence](anytype-root-scalar-selection/README.md).

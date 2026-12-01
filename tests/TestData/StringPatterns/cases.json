@@ -786,14 +786,14 @@
     },
     {
       "id": "SP-049",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "Character-class subtraction excludes a vowel",
       "patterns": [
         "[a-z-[aeiou]]"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"[a-z-[aeiou]]\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Invalid",
       "expectedLexical": null,
       "valuePath": [
         0

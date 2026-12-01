@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 27-11-2026     | Reject abstract canonical scalar declarations before xsi:type and nil selection.          |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.17 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
+//                      | Charles Korthout | 0.18  | 01-12-2026     | Admit built-in atomic instance types on anyType roots                                    |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -90,7 +91,7 @@ internal sealed partial class NativeDecimalSchema
     private bool IsAdmittedInstanceAttribute(XAttribute attribute) => IsNamespaceOrLocationHint(attribute) ||
         maxStringCharacters is not null && (attribute.Name == Xsi + "type" || attribute.Name == Xsi + "nil");
 
-    private NativeType ResolveInstanceTypeCore(XElement element, NativeType declared)
+    private NativeType ResolveInstanceTypeCore(XElement element, NativeType declared, bool allowAnyTypeRootScalar)
     {
         var request = element.Attribute(Xsi + "type");
         if (request is null) return declared;
@@ -106,8 +107,13 @@ internal sealed partial class NativeDecimalSchema
         Check(ns is not null, "Instance type prefix is unbound.");
         if (declared.IsAnyType)
         {
-            Require(ns == Xs.NamespaceName && parts[^1] == "anyType", "AnyType instance type selection awaits separate qualification.", NativeDecimalUnsupportedReason.ValueType);
-            return declared;
+            var name = parts[^1];
+            if (ns == Xs.NamespaceName && name == "anyType") return declared;
+            if (allowAnyTypeRootScalar && ns == Xs.NamespaceName && name is not ("anySimpleType" or "untypedAtomic") &&
+                instanceTypes.TryGetValue(Xs + name, out var atomic) && !atomic.IsComplex && !atomic.IsCompound)
+                return atomic;
+            throw new NativeProfileException(NativeOutcome.Unsupported,
+                "The anyType instance type is outside the root atomic selection profile.", NativeDecimalUnsupportedReason.ValueType);
         }
         if (!instanceTypes.TryGetValue(XName.Get(parts[^1], ns!), out var selected))
         {
@@ -139,10 +145,10 @@ internal sealed partial class NativeDecimalSchema
         return selected;
     }
 
-    private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration, NativePatternBudget patternBudget)
+    private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration, NativePatternBudget patternBudget, NativeType? resolvedType = null)
     {
         CheckConcreteDeclaration(declaration);
-        var selected = ResolveInstanceType(element, declaration.Type);
+        var selected = resolvedType ?? ResolveInstanceType(element, declaration.Type);
         if (NilledState(element, declaration, selected) is { } nilled) return nilled;
         RequireProvidedElementValue(element, declaration);
         var governing = new NativeDeclaration(declaration.Name, selected, declaration.MinOccurs, declaration.MaxOccurs, declaration.NamespaceUri);

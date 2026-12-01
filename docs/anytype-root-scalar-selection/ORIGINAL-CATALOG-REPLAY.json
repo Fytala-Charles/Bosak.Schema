@@ -1,0 +1,22 @@
+[
+  {
+    "id": "MS-DataTypes2006-07-15/dtZ86723_2246/dtZ86723_2246.i",
+    "stage": "frozen-datatype",
+    "caseId": "dtZ86723_2246.i",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/dtZ86723_2246/dtZ86723_2246.i",
+    "stage": "frozen-datatype",
+    "caseId": "dtZ86723_2246.i",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

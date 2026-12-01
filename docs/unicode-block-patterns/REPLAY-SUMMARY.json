@@ -1,0 +1,38 @@
+{
+  "baseline": "0a4459744bc4cc5e226df195c1e1694d6a572806",
+  "candidateDllSha256": "f3b02589c8494128f89a5970b0e684def29947883fdc00184c2be5e37ceeb6da",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  },
+  "localPackage": {
+    "name": "Bosak.Schema.0.56.0-alpha.0.119.nupkg",
+    "sha256": "dbf1fa9c6e3bf5a8ef2f5c44fbd5d60c2740c8089502cd07e84de097026d54b9",
+    "smokeRequestSha256": "ec266a5970410b81861b7d40264642990ea6352d9ab8a6c72f41722088f50709",
+    "smokeResultSha256": "c1c570dc93f189e29ebd6ad195e5911055d1734221c9e3b302999f41d32527d0",
+    "smokeRows": 8
+  }
+}

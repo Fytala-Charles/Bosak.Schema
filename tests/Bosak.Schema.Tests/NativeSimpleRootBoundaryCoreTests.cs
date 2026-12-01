@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 25-11-2026     | Verify provided default/fixed values and empty augmentation refusal |
 //                      | Charles Korthout | 0.7 | 26-11-2026     | Reconcile original explicit anyType admission and verify a supplemental text read |
 //                      | Charles Korthout | 0.8   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
+//                      | Charles Korthout | 0.9   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -93,7 +94,7 @@ public sealed class NativeSimpleRootBoundaryCoreTests
     /// <summary>Eager Unused Pattern.</summary>
     /// <param name="pattern">The pattern control input.</param>
     /// <param name="expected">The expected control input.</param>
-    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Unsupported")][InlineData("a{17}","Unsupported")]
+    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Valid")][InlineData("a{17}","Unsupported")]
     public void EagerUnusedPattern(string pattern,string expected)
     {var schema=S($"<xs:simpleType name='Unused'><xs:restriction base='xs:string'><xs:pattern value='{pattern}'/></xs:restriction></xs:simpleType><xs:element name='r' type='xs:string'/>");var result=NativeSchemaSession.Create(schema,Options);Assert.Equal(expected,result.Outcome.ToString());using var owner=result.Value;Assert.Equal(expected=="Valid",owner is not null);}
     /// <summary>Root Pattern Work Refusal And Recovery.</summary>

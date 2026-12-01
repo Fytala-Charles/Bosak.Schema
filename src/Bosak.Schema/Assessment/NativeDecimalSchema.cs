@@ -96,6 +96,7 @@
 //                      | Charles Korthout | 1.57  | 27-11-2026     | Preserve strict wildcard plans on bounded noninteger simple-content extensions.           |
 //                      | Charles Korthout | 1.58  | 27-11-2026     | Admit lax attribute plans only on the qualified empty-owner path.                         |
 //                      | Charles Korthout | 1.59  | 27-11-2026     | Freeze abstract global declarations and reject direct root use before type selection.     |
+//                      | Charles Korthout | 1.60  | 01-12-2026     | Validate anyType roots using their selected atomic types                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -580,7 +581,17 @@ internal sealed partial class NativeDecimalSchema
             var root = document.Root!;
             var found = roots.TryGetValue(root.Name, out var selected);
             if (found) CheckConcreteDeclaration(selected!.Root);
-            var rootType = found ? ResolveInstanceType(root, selected!.Root.Type) : null;
+            var rootType = found ? ResolveInstanceType(root, selected!.Root.Type, allowAnyTypeRootScalar: true) : null;
+            if (found && selected!.Root.Type.IsAnyType && !rootType!.IsAnyType)
+            {
+                Check(root.Attributes().All(IsAdmittedInstanceAttribute), "A simple type cannot govern application attributes.");
+                Check(!root.HasElements, "Simple root cannot contain child elements.");
+                var scalar = AssessElementScalar(root, selected.Root, patternBudget, rootType);
+                if (!scalar.IsNilled)
+                    scalar = scalar with { NormalizedStringValue = NormalizedScalarText(scalar, root.Value) };
+                cancellationToken.ThrowIfCancellationRequested();
+                return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [scalar], []));
+            }
             var attributeStates = ImmutableArray.CreateBuilder<NativeElementState>();
             if (found && rootType!.IsAnyType) { /* Actual global wildcard attributes are assessed with the anyType owner below. */ }
             else if (found && (selected!.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
