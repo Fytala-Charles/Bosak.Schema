@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2  | 01-12-2026     | Exercise independent global substitution member assessment                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -39,4 +40,71 @@ public sealed class NativeGlobalElementReferencesConsumerTests
   if(data){var c=NativeSchemaNodeDataSession.Create(schema,Options);Assert.True(compile==c.Outcome.ToString(),id+":compile:"+c.Outcome+":"+JsonSerializer.Serialize(c.Diagnostics));using var s=c.Value;if(s is null)return;var a=s.Assess(xml,context);Assert.True(outcome==a.Outcome.ToString(),id+":assessment:"+a.Outcome);using var document=a.Value;if(document is null)return;foreach(var v in values)Value(document.ReadElement(v.GetProperty("path").EnumerateArray().Select(x=>x.GetInt32()).ToImmutableArray()),v);Assert.True(XNode.DeepEquals(XElement.Parse(xml),XElement.Parse(document.ExportXml())));}
   else{var c=NativeSchemaSession.Create(schema,Options);Assert.True(compile==c.Outcome.ToString(),id+":compile:"+c.Outcome+":"+JsonSerializer.Serialize(c.Diagnostics));using var s=c.Value;if(s is null)return;var a=s.Assess(xml,context);Assert.True(outcome==a.Outcome.ToString(),id+":assessment:"+a.Outcome);using var document=a.Value;if(document is null)return;var root=r.GetProperty("hasRootScalar").GetBoolean();Assert.Equal(root,document.HasRootScalar);Assert.Equal(root?0:values.Length,document.ScalarCount);for(int i=0;i<values.Length;i++)Value(root?document.ReadRootScalar():document.ReadScalar(i),values[i]);Assert.True(XNode.DeepEquals(XElement.Parse(xml),XElement.Parse(document.ExportXml())));}
  }
+
+    private const string MemberSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="member" substitutionGroup="head"/>
+          <xs:element name="head" type="xs:boolean" fixed="true" abstract="true"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Assesses the member under its own name and the head's declared simple type.</summary>
+    /// <param name="xml">Original element to assess.</param>
+    /// <param name="outcome">Expected assessment.</param>
+    [Theory]
+    [InlineData("<member>false</member>", NativeSchemaOutcome.Valid)]
+    [InlineData("<member>text</member>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<head>true</head>", NativeSchemaOutcome.Invalid)]
+    public void MemberUsesHeadTypeAndOwnDeclaration(string xml, NativeSchemaOutcome outcome)
+    {
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(MemberSchema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(MemberSchema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, dataResult.Outcome);
+
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal(NativeScalarKind.Boolean, scalarDocument.ReadRootScalar().Kind);
+            Assert.Equal(NativeScalarKind.Boolean, dataDocument.ReadElement([]).Kind);
+            Assert.False(scalarDocument.ReadRootScalar().BooleanValue);
+            Assert.False(dataDocument.ReadElement([]).BooleanValue);
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+        }
+    }
+
+    /// <summary>Checks missing heads and the boundary for substitution during particle matching.</summary>
+    /// <param name="extra">Root declaration using a head particle, when present.</param>
+    /// <param name="headExists">Whether the closed schema provides the head.</param>
+    /// <param name="outcome">Expected schema compilation result.</param>
+    [Theory]
+    [InlineData("", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("<xs:element name='r'><xs:complexType><xs:sequence><xs:element ref='head'/></xs:sequence></xs:complexType></xs:element>", true, NativeSchemaOutcome.Unsupported)]
+    public void MemberAffiliationBoundaries(string extra, bool headExists, NativeSchemaOutcome outcome)
+    {
+        var schema = MemberSchema.Replace("</xs:schema>", extra + "</xs:schema>", StringComparison.Ordinal);
+        if (!headExists)
+            schema = schema.Replace("substitutionGroup=\"head\"", "substitutionGroup=\"missing\"", StringComparison.Ordinal);
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(outcome, scalar.Outcome);
+        Assert.Equal(outcome, data.Outcome);
+        Assert.Null(scalar.Value);
+        Assert.Null(data.Value);
+    }
 }

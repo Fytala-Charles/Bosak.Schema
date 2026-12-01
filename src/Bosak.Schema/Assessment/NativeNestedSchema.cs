@@ -61,6 +61,7 @@
 //                      | Charles Korthout | 0.41  | 27-11-2026     | Preserve abstract global declaration enforcement through container references.             |
 //                      | Charles Korthout | 0.46  | 01-12-2026     | Bound extended simple-valued particle occurrences at assessment                          |
 //                      | Charles Korthout | 0.47  | 01-12-2026     | Retain typed integer list assertions across nested and named owners                      |
+//                      | Charles Korthout | 0.48  | 01-12-2026     | Resolve global member type defaults from a single closed simple head                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -87,7 +88,8 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
-        if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement)) return true;
+        if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement) ||
+            schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
         if (schema.Elements(Xs + "group").Any()) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -117,10 +119,22 @@ internal sealed partial class NativeDecimalSchema
         var particles = new Dictionary<XElement, NativeDeclaration>();
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
+        var affiliations = new Dictionary<XName, XName>();
         foreach (var declaration in declarations)
         {
             var key = XName.Get(Name(declaration), targetNamespace);
             Require(elementDefinitions.TryAdd(key, declaration), "Duplicate root declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (declaration.Attribute("substitutionGroup") is not { } affiliation) continue;
+            cancellationToken.ThrowIfCancellationRequested();
+            Require(affiliation.Value.Length <= 256, "Substitution affiliation capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var token = Collapse(affiliation.Value);
+            Require(token.Length != 0 && !token.Contains(' ') && declaration.Attribute("type") is null && Elements(declaration).Count == 0,
+                "The profile requires a sole substitution head and no explicit member type.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var head = ResolveTypeName(declaration, "substitutionGroup");
+            Require(head.NamespaceName == targetNamespace,
+                "Cross-namespace substitution affiliation is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Check(head != key, "An element cannot be its own substitution head.");
+            affiliations.Add(key, head);
         }
         var roots = new Dictionary<XName, NativeDecimalSchema>();
         var visitingElements = new HashSet<XName>();
@@ -130,10 +144,19 @@ internal sealed partial class NativeDecimalSchema
             if (roots.TryGetValue(key, out var existing)) return existing;
             Require(elementDefinitions.TryGetValue(key, out var element), "Unresolved closed global element.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(visitingElements.Add(key), "Recursive global element graph is outside the finite profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Attributes(element!, "name", "type", "nillable", "default", "fixed", "abstract");
+            Attributes(element!, "name", "type", "nillable", "default", "fixed", "abstract", "substitutionGroup");
             var name = Name(element!);
             NativeDecimalSchema plan;
-            var scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+            NativeDecimalSchema? scalarRoot;
+            if (affiliations.TryGetValue(key, out var head))
+            {
+                Check(elementDefinitions.ContainsKey(head), "The substitution head is absent from the closed schema.");
+                Require(!affiliations.ContainsKey(head), "Chained substitution affiliations are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var inheritedType = ResolveElement(head).Root.Type;
+                Require(!inheritedType.IsComplex, "The substitution head must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);
+                scalarRoot = new NativeDecimalSchema(ElementDeclaration(element!, name, inheritedType, 1, 1, targetNamespace), [], [], limits);
+            }
+            else scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !HasValueConstraint(element!), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;
@@ -151,7 +174,7 @@ internal sealed partial class NativeDecimalSchema
             }
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
-        schema.AddAnnotation(new NativeElementDeclarations(ResolveElement));
+        schema.AddAnnotation(new NativeElementDeclarations(ResolveElement, affiliations.Values.ToHashSet()));
 
         NativeDecimalSchema Resolve(XName name)
         {

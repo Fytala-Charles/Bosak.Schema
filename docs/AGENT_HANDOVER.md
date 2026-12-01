@@ -1700,3 +1700,7 @@ The anyType supplied value constraint candidate follows ab7ab09598e89a13646245f8
 ## Integer-list simple-content assertions (1 December 2026)
 
 The integer-list assertion candidate follows fde1f36ead256839e9b83e47948bbe5d22c28e8c. Both catalog facades match both original IBM assert_035 cases. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+The substitution member type candidate follows 6f41c4359c649eb98b7041768c6cc5d1335db4e4. Both catalog facades match both original typeDef00204m1 cases. [Scope and evidence](substitution-member-root-type/README.md).

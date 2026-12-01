@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ElemDecl/typedef00204m/typeDef00204m1_p",
+    "stage": "frozen-structural",
+    "caseId": "typeDef00204m1_p",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "ElemDecl/typedef00204m/typeDef00204m1_p",
+    "stage": "frozen-structural",
+    "caseId": "typeDef00204m1_p",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "ElemDecl/typedef00204m/typeDef00204m1_n",
+    "stage": "frozen-structural",
+    "caseId": "typeDef00204m1_n",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "ElemDecl/typedef00204m/typeDef00204m1_n",
+    "stage": "frozen-structural",
+    "caseId": "typeDef00204m1_n",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

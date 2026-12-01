@@ -1572,3 +1572,7 @@ Supported anyType roots and sequence terminals validate supplied fixed text and 
 ## Integer-list simple-content assertions (1 December 2026)
 
 Supported integer-list simple-content extensions can assert count($value) and a bounded every-item modulo predicate. Item reads preserve ordered typed values and original XML. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+A global substitution group member without its own type can use a single same-namespace simple-typed head. Particle substitution remains outside the profile. [Scope and evidence](substitution-member-root-type/README.md).

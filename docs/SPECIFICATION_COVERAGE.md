@@ -62,3 +62,7 @@ The frozen structural cohort now has 85 matches and 44 Unsupported after admitti
 ## Integer-list simple-content assertions (1 December 2026)
 
 The frozen structural cohort now has 87 matches and 42 Unsupported after admitting bounded assertions on integer-list simple content. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+The frozen structural cohort now has 89 matches and 40 Unsupported after admitting bounded global substitution member type inheritance. [Scope and evidence](substitution-member-root-type/README.md).

@@ -1520,3 +1520,7 @@ Supported anyType declarations retain bounded raw lexical value constraints. Mix
 ## Integer-list simple-content assertions (1 December 2026)
 
 Bounded simple-content list assertions run over the native typed integer items and are carried with named owner plans. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+Global substitution member type defaulting resolves a single closed simple head and retains distinct declaration authority. [Scope and evidence](substitution-member-root-type/README.md).

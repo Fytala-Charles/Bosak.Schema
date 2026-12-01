@@ -1530,3 +1530,7 @@ The bounded native anyType profile admits default and fixed literals for support
 ## Integer-list simple-content assertions (1 December 2026)
 
 The bounded native simple-content profile admits count and universal modulo assertions over integer lists. Two original structural cases now match. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+The bounded native global declaration profile admits untyped members with a simple-typed head. Two original structural cases now match. [Scope and evidence](substitution-member-root-type/README.md).

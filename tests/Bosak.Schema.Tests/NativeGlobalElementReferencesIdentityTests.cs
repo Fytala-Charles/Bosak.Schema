@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
+//                      | Charles Korthout | 0.22  | 01-12-2026     | Check shared head type and independent member declaration identity                       |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -37,4 +38,34 @@ public sealed class NativeGlobalElementReferencesIdentityTests
  [Fact]public void AuthorityAndLifetime(){using var a=new Fixture(Schema,Xml);using var b=new Fixture(Schema,Xml);var x=a.Provider.ResolveElementDeclaration(new("","item"),default).Value;var y=b.Provider.ResolveElementDeclaration(new("","item"),default).Value;Assert.False(a.Provider.Owns(y));Assert.Throws<ArgumentException>(()=>a.Provider.IsSameComponent(x,y,default));var fact=a.Input.FactsFor((NativeSessionNode)a.Element([0]))!;var detached=a.Read(fact.Node).DecimalValue;a.Input.Dispose();Assert.Throws<ObjectDisposedException>(()=>fact.ReadTypedValue(default));Assert.Equal("1.23",detached.ToInvariantString(256));}
  /// <summary>Referenced facet failure issues no successful typed facts or evidence.</summary>
  [Fact]public void InvalidHasNoFacts(){var schema=Schema.Replace("type='xs:decimal'/>","type='D'/>").Replace("<xs:element name='r'>","<xs:simpleType name='D'><xs:restriction base='xs:decimal'><xs:enumeration value='1.23'/></xs:restriction></xs:simpleType><xs:element name='r'>");using var f=new Fixture(schema,"<r><item>1.24</item></r>");Assert.Equal(SchemaAssessmentStatus.Invalid,f.Assessment.Status);Assert.True(f.Assessment.Facts.IsDefaultOrEmpty);Assert.Null(f.Assessment.Evidence);}
+
+    /// <summary>The global member borrows the exact type component but retains its own declaration.</summary>
+    [Fact]
+    public void SubstitutionMemberTypeIdentity()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Small"><xs:restriction base="xs:integer">
+                <xs:maxInclusive value="5"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="Small" fixed="1"/>
+              <xs:element name="member" substitutionGroup="head"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var head = plan.Roots.Single(p => p.Root.Name == "head").Root;
+        var member = plan.Roots.Single(p => p.Root.Name == "member").Root;
+        Assert.NotSame(head, member.CanonicalDeclaration);
+        Assert.Same(head.Type, member.Type);
+        Assert.NotNull(head.ValueConstraint);
+        Assert.Null(member.ValueConstraint);
+        var result = plan.Assess("<member>3</member>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var state = Assert.Single(result.Value!.Elements);
+        Assert.Same(member, state.Declaration);
+        Assert.Same(head.Type, state.GoverningType);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess("<member>6</member>").Outcome);
+    }
 }
