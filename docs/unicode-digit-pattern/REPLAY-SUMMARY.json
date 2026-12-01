@@ -1,0 +1,47 @@
+{
+  "pilot": {
+    "requestSha256": "29e58bbff7f3767ed1b5b3608c554eb20cb36f4a3e41068ea13bb12dcb72961f",
+    "referenceOutputSha256": "a91feed39c78c22fc6cd922268c4a7d35555ffe3167a7d8540fff57b830a17c4",
+    "candidateOutputSha256": "98842dd3ce01b5fe5297b3c5f4ff192756d97cc2a79454839bf01af8fa357d9e",
+    "tests": 21,
+    "unsupported": 0,
+    "rowChanges": 0,
+    "errors": 0
+  },
+  "expanded1": {
+    "requestSha256": "2c62ab0f93942f7f597f730804c28278fa3ba64f082d37bf7b044eb2e521db9e",
+    "referenceOutputSha256": "0910412d6094b92b9025523d10c10d3b2d472643885f11dd0e76236663d24df2",
+    "candidateOutputSha256": "d6d8e8e7331fd0084e02afa2786137309e693e5c6fd47e622c08fbdf370b3c39",
+    "tests": 68,
+    "unsupported": 31,
+    "rowChanges": 0,
+    "errors": 0
+  },
+  "expanded2": {
+    "requestSha256": "93f973f61c2e63284dcfcdf4b2ae441c208c77db1bab23af8ced36f77747bae7",
+    "referenceOutputSha256": "8f22dfdc274823fa7a52d0bf717ecfbd4c995e6df8be00d546bef39175917c24",
+    "candidateOutputSha256": "7ed1be7e22a67b1a38a832d3f51c93158d2a7f2facb86b48160687d90797abdc",
+    "tests": 61,
+    "unsupported": 23,
+    "rowChanges": 0,
+    "errors": 0
+  },
+  "datatype": {
+    "requestSha256": "8f378edbf765365c74e2cea4af3f233a16b5baba6bf70eef766d483338444a27",
+    "referenceOutputSha256": "dcc1d1673754f6fe66cdae9264c3e5b7f0b073980790a756ee182886731f2be2",
+    "candidateOutputSha256": "f2c0584b9f3a4cb66f576b7a2c93b6ad8d6c890ce7231a13bee444bd954c7dad",
+    "tests": 598,
+    "unsupported": 14,
+    "rowChanges": 0,
+    "errors": 0
+  },
+  "catalog": {
+    "requestSha256": "e294781235672aa01c5d87724b5eff6430ec26ab61b3f0646792f96e42dd943b",
+    "referenceOutputSha256": "df6eb6481f40086dcf057801bdc8d31a66d15d00a048050422bcde7d27b4caec",
+    "candidateOutputSha256": "3ae56ffc00d2b8eeead3d5159c1aecbc0a8f0ae7a39ac5441954e101f691fe10",
+    "rows": 8,
+    "changedRows": 2,
+    "errors": 0
+  },
+  "candidateSchemaSha256": "c925b048f3fafb5157f7efb680d3f2f385685aa2d9bc505b0115b4f687a38b82"
+}

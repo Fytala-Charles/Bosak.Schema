@@ -1,5 +1,10 @@
 # XSD 1.1 implementation coverage
 
+## Unicode digit escape candidate (1 December 2026)
+
+The isolated Unicode digit escape candidate implements XSD 1.1 Datatypes Appendix G `\d` semantics within the bounded pattern grammar. The original SKU catalog gap closes in both facades. The frozen pilot, structural and datatype sample counts reproduce the prior qualification. [Scope and evidence](unicode-digit-pattern/README.md).
+
+
 Updated 28 November 2026. [Current 28-area matrix](suffix-instance-type-refusal/CURRENT-MATRIX.json); earlier dossiers remain historical.
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending.

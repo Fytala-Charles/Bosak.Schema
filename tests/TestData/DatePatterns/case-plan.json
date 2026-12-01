@@ -189,8 +189,8 @@
       "id": "unsupported",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='D'><xs:restriction base='xs:date'><xs:pattern value='\\d+'/></xs:restriction></xs:simpleType><xs:element name='r' type='D'/></xs:schema>",
       "instance": "<r>2000-01-02Z</r>",
-      "proposedCompile": "Unsupported",
-      "proposedAssessment": null,
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Invalid",
       "site": "root"
     },
     {

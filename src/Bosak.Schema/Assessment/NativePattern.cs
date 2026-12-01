@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 24-11-2026     | Share schema base-literal pattern work and cancellation across date types |
 //                      | Charles Korthout | 0.5   | 25-11-2026     | Preserve bounded list/union types and ordered selected member facts |
 //                      | Charles Korthout | 0.6 | 26-11-2026     | Admit digit escapes only for already validated numeric lexical alphabets |
+//                      | Charles Korthout | 0.7   | 01-12-2026     | Match XSD digit escapes against Unicode decimal digits                                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -58,17 +59,26 @@ internal sealed class NativePattern
     { if (!value) throw new NativeProfileException(NativeOutcome.Invalid, "Malformed bounded XSD pattern.", NativeDecimalUnsupportedReason.ValueType); }
     private static void Unsupported() => throw new NativeProfileException(NativeOutcome.Unsupported,
         "Pattern syntax is outside the finite subset.", NativeDecimalUnsupportedReason.ValueType);
-    private sealed record Member(int Low, int High, int Mode = 0)
-    { internal bool Single => Mode == 0 && Low == High; }
+    private enum MemberKind { Range, Space, NonSpace, DecimalDigit }
+
+    private sealed record Member(int Low, int High, MemberKind Kind = MemberKind.Range)
+    { internal bool Single => Kind == MemberKind.Range && Low == High; }
     private sealed record Set(ImmutableArray<Member> Members, bool Negative = false)
     {
-        internal bool Match(int value, NativePatternBudget budget)
+        internal bool Match(Rune rune, NativePatternBudget budget)
         {
             bool found = false;
             foreach (var member in Members)
             {
-                budget.Tick(); bool space = value is 0x20 or 9 or 10 or 13;
-                if (member.Mode == 1 ? space : member.Mode == 2 ? !space : value >= member.Low && value <= member.High)
+                budget.Tick();
+                bool matches = member.Kind switch
+                {
+                    MemberKind.Space => rune.Value is 0x20 or 9 or 10 or 13,
+                    MemberKind.NonSpace => rune.Value is not (0x20 or 9 or 10 or 13),
+                    MemberKind.DecimalDigit => Rune.IsDigit(rune),
+                    _ => rune.Value >= member.Low && rune.Value <= member.High
+                };
+                if (matches)
                 { found = true; break; }
             }
             return Negative ? !found : found;
@@ -143,7 +153,7 @@ internal sealed class NativePattern
             {
                 budget.Tick();
                 if (!active[i] || states[i].Characters is not { } set) continue;
-                if (set.Match(rune.Value, budget)) next.Add(states[i].Next);
+                if (set.Match(rune, budget)) next.Add(states[i].Next);
             }
             if (next.Count == 0) return false;
             active = Closure(next);
@@ -205,8 +215,9 @@ internal sealed class NativePattern
                 Valid(index < text.Length); char code = text[index++];
                 if (numericAlphabet && code == 'd') return new(new(0x30, 0x39));
                 if (numericAlphabet && code == 'p' && text.AsSpan(index).StartsWith("{Nd}", StringComparison.Ordinal)) { index += 4; return new(new(0x30, 0x39)); }
-                if (code is 'd' or 'D' or 'w' or 'W' or 'i' or 'I' or 'c' or 'C' or 'p' or 'P') Unsupported();
-                if (code is 's' or 'S') return new(new(0, 0, code == 's' ? 1 : 2));
+                if (code == 'd') return new(new(0, 0, MemberKind.DecimalDigit));
+                if (code is 'D' or 'w' or 'W' or 'i' or 'I' or 'c' or 'C' or 'p' or 'P') Unsupported();
+                if (code is 's' or 'S') return new(new(0, 0, code == 's' ? MemberKind.Space : MemberKind.NonSpace));
                 int value = code switch { 'n' => 10, 'r' => 13, 't' => 9, _ => code };
                 Valid("nrt\\|.-^?*+{}()[]".Contains(code)); return new(new(value, value));
             }

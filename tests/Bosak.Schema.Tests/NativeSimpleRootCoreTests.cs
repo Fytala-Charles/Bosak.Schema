@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Verify admitted nil metadata and distinct supported empty typed sequences |
+//                      | Charles Korthout | 0.3   | 01-12-2026     | Verify admission of the original SKU schema                                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -107,8 +108,19 @@ public sealed class NativeSimpleRootCoreTests
     [Theory][InlineData("decimal")][InlineData("integer")][InlineData("boolean")][InlineData("string")]
     public void LegacyStillRefuses(string type)
     {var result=NativeDecimalSession.Create(Schema(type),new(256,256,1,32,1,256,256));Assert.Equal(NativeDecimalOutcome.Unsupported,result.Outcome);Assert.Null(result.Value);}
-    /// <summary>Original Sku Still Refuses.</summary>
+    /// <summary>Compiles the original SKU schema through both single-text factories.</summary>
     [Fact]
-    public void OriginalSkuStillRefuses()
-    {var schema=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData/Schemas/sku.xsd"));Assert.Equal(NativeSchemaOutcome.Unsupported,NativeSchemaSession.Create(schema,Options).Outcome);Assert.Equal(NativeSchemaOutcome.Unsupported,NativeSchemaNodeDataSession.Create(schema,Options).Outcome);}
+    public void OriginalSkuCompiles()
+    {
+        var schema = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData/Schemas/sku.xsd"));
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        using var scalarSession = scalar.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.NotNull(scalarSession);
+
+        var nodeData = NativeSchemaNodeDataSession.Create(schema, Options);
+        using var nodeDataSession = nodeData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, nodeData.Outcome);
+        Assert.NotNull(nodeDataSession);
+    }
 }

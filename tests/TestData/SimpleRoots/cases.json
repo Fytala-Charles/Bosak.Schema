@@ -256,14 +256,14 @@
     },
     {
       "id": "SR-024",
-      "purpose": "Original digit escape remains unsupported",
+      "purpose": "Original digit escape accepts decimal digits",
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"[A-Z]{3}-\\d{4}\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"S\"/></xs:schema>",
       "instance": "<r>ABC-1234</r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": "NotRun",
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Valid",
       "scalarFamily": "string",
       "placement": "named",
-      "selectedValue": null
+      "selectedValue": "ABC-1234"
     },
     {
       "id": "SR-025",

@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 01-12-2026     | Verify digit escapes in positive and negative character classes                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -25,4 +26,19 @@ public sealed class NativePatternAutomatonCoreTests
     [Theory][InlineData("()*","",true)][InlineData("(a|aa)*b","aaaaab",true)][InlineData("(a|aa)*b","aaaaa",false)][InlineData(".","\U00010400",true)][InlineData(".","e\u0301",false)]
     public void PureAutomaton(string pattern,string input,bool expected)
     {var compiled=NativePattern.Compile(pattern,new(default));Assert.Equal(expected,compiled.Match(input,new(default)));}
+    /// <summary>Checks category membership when a digit escape participates in a character class.</summary>
+    /// <param name="pattern">Bounded character class.</param>
+    /// <param name="input">Single Unicode scalar to match.</param>
+    /// <param name="expected">Expected class membership.</param>
+    [Theory]
+    [InlineData(@"[\dA-Z]", "\U0001D7CF", true)]
+    [InlineData(@"[\dA-Z]", "B", true)]
+    [InlineData(@"[\dA-Z]", "\u00B2", false)]
+    [InlineData(@"[^\d]", "\u0661", false)]
+    [InlineData(@"[^\d]", "\u00B2", true)]
+    public void DigitEscapeInCharacterClass(string pattern, string input, bool expected)
+    {
+        var compiled = NativePattern.Compile(pattern, new(default));
+        Assert.Equal(expected, compiled.Match(input, new(default)));
+    }
 }

@@ -1656,3 +1656,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Approved 0.56.0 scope
 
 1 December 2026. The owner approved the bounded scope, public invoice gate and observed namespaced decimal behavior. The beta designation remains open. [Approval and release gates](beta-release-scope/RELEASE-056.md)
+
+## Unicode digit escape candidate (1 December 2026)
+
+The Unicode digit escape implementation is in the isolated `experiment/schema-unicode-digit-pattern` worktree at base `c90177d6c524c1063fa521c37495819f38c469b3`. The original SKU moved from Unsupported to Valid in both catalog facades. Frozen pilot, structural and datatype result rows match the prior qualification. [Scope and evidence](unicode-digit-pattern/README.md).

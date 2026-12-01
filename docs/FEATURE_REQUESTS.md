@@ -1486,3 +1486,7 @@ Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XS
 ## Bounded chameleon source contexts (29 November 2026)
 
 Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md).
+
+## Unicode digit escape candidate (1 December 2026)
+
+The Unicode digit escape closes the SKU refusal recorded during 0.56.0 qualification in the isolated candidate. The existing bounded native profile covers the escape in patterns and character classes. [Scope and evidence](unicode-digit-pattern/README.md).
