@@ -1556,3 +1556,7 @@ A document root declared as xs:anyType can select a supported built-in atomic si
 ## Extended sequence terminal occurrences (1 December 2026)
 
 A single simple-valued sequence particle can declare a large or unbounded maximum. An instance with more than 16 occurrences receives a representation-capacity diagnostic. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+Integer-family simple-type restrictions can use supported assertions against $value. False assertions and dynamic type errors yield Invalid. [Scope and evidence](integer-assertion-facets/README.md).

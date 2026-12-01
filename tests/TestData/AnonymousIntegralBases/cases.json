@@ -2944,10 +2944,10 @@
     },
     {
       "id": "AI-095",
-      "contract": "assertion stays excluded integer",
+      "contract": "constant function remains outside the integer assertion grammar",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:simpleType name='T'><xs:restriction ><xs:simpleType><xs:restriction base='xs:integer'></xs:restriction></xs:simpleType><xs:assertion test='true()'/></xs:restriction></xs:simpleType><xs:element name='a' type='T'/></xs:schema>",
       "instance": "<a>+001</a>",
-      "compile": "Invalid",
+      "compile": "Unsupported",
       "outcome": "Valid",
       "rootScalar": true,
       "rootNilled": false,

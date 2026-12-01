@@ -1,0 +1,65 @@
+{
+  "baselineSourceCandidateDllSha256": "ec1bf328d68b3f60f44d35447dbdaa36056019112c095111923f09fdf2aa0067",
+  "candidateDllSha256": "1f1ba2556736d0503563d599113156e3b1febcc89d36d37f1c2507b2ee40d277",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "Assert/assert_020/assert_020_2",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "Assert/assert_020/assert_020_2",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [
+        {
+          "before": {
+            "id": "Assert/assert_022/assert_022_2",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "Assert/assert_022/assert_022_2",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  }
+}

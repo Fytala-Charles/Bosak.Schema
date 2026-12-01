@@ -46,3 +46,7 @@ The original dtZ86723 case advances from Unsupported to its expected Invalid res
 ## Extended sequence terminal occurrences (1 December 2026)
 
 The frozen datatype cohort now has 589 matches and nine Unsupported. Three original sequence-particle cases moved from compile Unsupported to assessment Invalid. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+The bounded integer assertion facet candidate adds two structural sample matches from XSD 1.1 Datatypes ?4.3.15. Other datatype families and general XPath expressions remain open. [Scope and evidence](integer-assertion-facets/README.md).

@@ -50,6 +50,7 @@
 //                      | Charles Korthout | 0.36 | 27-11-2026     | Preserve original anonymous compound restriction bases and inherited facets.             |
 //                      | Charles Korthout | 0.37 | 27-11-2026     | Preserve anonymous decimal/text bases and original facet source identities.              |
 //                      | Charles Korthout | 0.38 | 28-11-2026 | Admit original named integer bases through existing exact inherited facets. |
+//                      | Charles Korthout | 0.39  | 01-12-2026     | Carry integer assertion facets through named restrictions                                |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -150,6 +151,7 @@ internal sealed partial class NativeDecimalSchema
         {
             foreach (var facet in Elements(restriction))
             {
+                if (facet.Name == Xs + "assertion") continue;
                 Require(facet.Name.Namespace == Xs && facet.Name.LocalName is "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive" or "totalDigits" or "fractionDigits" or "enumeration",
                     "Excluded integer facet syntax.", NativeDecimalUnsupportedReason.ValueType);
                 Attributes(facet, "value");

@@ -1504,3 +1504,7 @@ The document root assessment can route an anyType declaration to the selected bu
 ## Extended sequence terminal occurrences (1 December 2026)
 
 Single simple-valued sequence particles can retain extended schema maxima with an explicit 16-occurrence assessment limit. Static nested budgets use the capped assessed size. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+Simple-type integer facets use the existing bounded assertion evaluator with a typed value binding and no dynamic context item. Facet inheritance preserves conjunction. [Scope and evidence](integer-assertion-facets/README.md).

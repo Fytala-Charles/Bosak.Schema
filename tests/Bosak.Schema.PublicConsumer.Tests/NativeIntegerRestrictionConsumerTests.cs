@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 24-11-2026     | Reconcile original Boolean alias and read Boolean rather than integer facts |
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      | Charles Korthout | 0.4 | 26-11-2026     | Reconcile measured original numeric pattern outcomes without changing inputs |
+//                      | Charles Korthout | 0.5   | 01-12-2026     | Verify exact inherited integer assertion facets and context refusal                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -79,5 +80,75 @@ public sealed class NativeIntegerRestrictionConsumerTests
     {
         using var session=NativeSchemaSession.Create(Schema,Options(export:10)).Value!;using var cancelled=new CancellationTokenSource();cancelled.Cancel();Assert.Throws<OperationCanceledException>(()=>session.Assess("<r><v>1</v></r>",Context,cancelled.Token));
         var document=session.Assess("<r><v>1</v></r>",Context).Value!;Assert.Throws<NotSupportedException>(()=>document.ExportXml());Assert.Equal(BigInteger.One,document.ReadScalar(0).IntegerValue);document.Dispose();Assert.Throws<ObjectDisposedException>(()=>document.ReadScalar(0));using var recovered=session.Assess("<r><v>2</v></r>",Context).Value!;Assert.Equal(new BigInteger(2),recovered.ReadScalar(0).IntegerValue);
+    }
+    /// <summary>Checks assertion inheritance and exact value binding through both public facades.</summary>
+    /// <param name="predicate">Local integer assertion expression.</param>
+    /// <param name="lexical">Original integer text.</param>
+    /// <param name="expected">Expected assessment outcome.</param>
+    [Theory]
+    [InlineData("$value eq 9007199254740994", " +09007199254740994 ", NativeSchemaOutcome.Valid)]
+    [InlineData("$value eq 9007199254740994", "9007199254740992", NativeSchemaOutcome.Invalid)]
+    [InlineData("$value eq 9007199254740993", "9007199254740993", NativeSchemaOutcome.Invalid)]
+    [InlineData("$value mod 0 = 0", "9007199254740994", NativeSchemaOutcome.Invalid)]
+    public void IntegerAssertionFacetsBindExactValues(string predicate, string lexical, NativeSchemaOutcome expected)
+    {
+        var schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Even"><xs:restriction base="xs:integer">
+                <xs:assertion test="$value mod 2 = 0"/>
+              </xs:restriction></xs:simpleType>
+              <xs:simpleType name="Selected"><xs:restriction base="Even">
+                <xs:assertion test="LOCAL"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="v" type="Selected"/>
+            </xs:schema>
+            """.Replace("LOCAL", predicate, StringComparison.Ordinal);
+        var xml = "<v>" + lexical + "<!-- retained --></v>";
+
+        var scalar = NativeSchemaSession.Create(schema, Options());
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, Context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(expected, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema, Options());
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, Context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(expected, dataResult.Outcome);
+
+        if (expected == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal("9007199254740994", Text(scalarDocument.ReadRootScalar()));
+            Assert.Equal("9007199254740994", Text(dataDocument.ReadElement([])));
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+        }
+    }
+
+    /// <summary>Refuses a context-item expression in a simple-type assertion facet.</summary>
+    [Fact]
+    public void IntegerAssertionFacetRejectsContextItem()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="v"><xs:simpleType><xs:restriction base="xs:integer">
+                <xs:assertion test=". eq 7"/>
+              </xs:restriction></xs:simpleType></xs:element>
+            </xs:schema>
+            """;
+        var scalar = NativeSchemaSession.Create(schema, Options());
+        var data = NativeSchemaNodeDataSession.Create(schema, Options());
+        Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, data.Outcome);
+        Assert.Equal(NativeSchemaUnsupportedReason.AssertionGrammar, Assert.Single(scalar.Diagnostics).UnsupportedReason);
+        Assert.Equal(NativeSchemaUnsupportedReason.AssertionGrammar, Assert.Single(data.Diagnostics).UnsupportedReason);
     }
 }

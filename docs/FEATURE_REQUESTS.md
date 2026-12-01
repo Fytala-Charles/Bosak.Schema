@@ -1514,3 +1514,7 @@ The bounded native root profile admits built-in atomic xsi:type selection under 
 ## Extended sequence terminal occurrences (1 December 2026)
 
 The bounded native sequence profile admits large finite and unbounded maxima on single simple-valued particles. Three original datatype instances reach their expected Invalid outcome. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+The bounded native integer profile admits simple-type assertion facets in its existing integer expression grammar. Two unchanged IBM conformance cases now validate. [Scope and evidence](integer-assertion-facets/README.md).

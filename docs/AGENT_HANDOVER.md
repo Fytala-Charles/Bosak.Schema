@@ -1684,3 +1684,7 @@ The anyType scalar root candidate follows the local block and subtraction candid
 ## Extended sequence terminal occurrences (1 December 2026)
 
 The extended sequence terminal candidate follows 8d8eb775678a70106e90a1a3707222de21010dd1. Both catalog facades match three newly assessed datatype cases. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+The integer assertion facet candidate follows cfb358dd1d9254c7c6155efaa2f6eefa7aa74410. Both catalog facades validate the original IBM equality and modulo cases. [Scope and evidence](integer-assertion-facets/README.md).

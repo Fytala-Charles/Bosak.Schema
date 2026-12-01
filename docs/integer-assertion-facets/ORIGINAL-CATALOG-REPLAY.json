@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Assert/assert_020/assert_020_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_020_2",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_020/assert_020_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_020_2",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_022/assert_022_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_022_2",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_022/assert_022_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_022_2",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]
