@@ -14,9 +14,14 @@ The fresh Release source suite passed **31,537** tests. The exact-package suite 
 
 A fresh consumer restored the qualified package and nine signed Core dependencies from an isolated offline feed with an empty package cache. The build had zero warnings. Both invoice facades passed again with verified binary hashes. A separate retained-caller smoke test qualified the invoice root while keeping its children unqualified. The revised invoice assessed Valid and preserved exact decimal values 10 and 5. This rehearses installation of the qualified baseline. The final versioned release package still needs its own hosted preparation and registry verification. [Clean restore receipt](CLEAN-RESTORE.json)
 
-## Decisions before release
+## Approved scope
 
-1. Confirm whether the public invoice is sufficient as the consumer release gate or supply a consumer-owned corpus. A new corpus needs exact schema and instance inputs, expected outcomes and permission to use them in the qualification evidence.
-2. Review and accept the observed namespace behavior. Review and merge the bounded candidate through PR #128.
-3. Decide the prerelease designation from the agreed consumer and compatibility results. Pin the merged source, approved package version, dependencies and release controller. The existing controller is pinned to the historical `0.5.0-beta.1` package version.
-4. Prepare the versioned artifact and run the exact-package gate against it. Review the artifact hash before publication, then verify registry installation and the smoke workflow. [Publication precedent](../BETA1_RELEASE.md)
+On 1 December 2026 the owner approved the bounded 0.56.0 profile and the public invoice as its initial consumer release gate. The approved namespace behavior admits a qualified decimal invoice root, preserves exact values and returns Invalid for the unqualified instance against the namespaced schema. SKU and orders remain recorded boundary probes. The beta designation remains open.
+
+## Remaining release steps
+
+1. Merge PR #128 after hosted checks pass on the exact reviewed head. Record the merged source revision.
+2. Decide the prerelease designation and pin the approved package version, dependencies and release controller. The existing controller is pinned to the historical `0.5.0-beta.1` package version.
+3. Prepare the versioned artifact and run the exact-package gate against it. Review its hash and obtain publication approval, then verify registry installation and the invoice workflow. [Publication precedent](../BETA1_RELEASE.md)
+
+[Package preparation preflight](PACKAGE-PREFLIGHT.md)

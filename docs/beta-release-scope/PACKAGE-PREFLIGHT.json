@@ -1,0 +1,22 @@
+﻿{
+    "package":  "Bosak.Schema.0.56.0-alpha.0.118.nupkg",
+    "repositoryCommit":  "d3bfa3a093874f01c8913d538b9f02207bd9772c",
+    "sha256":  "c9b006781b0c524e7a7cb92e337a872a7ce75fd3cbcd405ac6fb6ba1cfb1cd30",
+    "schemaDllSha256":  "396451aa7eabf8db2bbbe1433c54ebd19c90f6563c043f243d11ae3a883c18c1",
+    "invoice":  {
+                    "originalInvoice":  true,
+                    "bothFacades":  true,
+                    "exactValues":  [
+                                        "10",
+                                        "5"
+                                    ],
+                    "originalXml":  true,
+                    "capacityRecovery":  true,
+                    "cancellationRecovery":  true,
+                    "expiredReadsRefused":  true,
+                    "detachedValuesRetained":  true
+                },
+    "earlierQualifiedPackageRepositoryCommit":  "83b0279ac7ff3d046a614731cd1219606a575258",
+    "coreVersion":  "1.86.0",
+    "prereleaseVersionSource":  "MinVer produced the archive version despite the attempted PackageVersion override"
+}

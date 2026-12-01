@@ -1652,3 +1652,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## 0.56.0 qualification gates
 
 1 December 2026. Fresh Release source, exact-package consumer, frozen upstream replay and invoice checks passed. PR #128 has green hosted checks on the scoped candidate. The consumer corpus and packaging designation remain open. [Qualification and release gates](beta-release-scope/RELEASE-056.md)
+
+## Approved 0.56.0 scope
+
+1 December 2026. The owner approved the bounded scope, public invoice gate and observed namespaced decimal behavior. The beta designation remains open. [Approval and release gates](beta-release-scope/RELEASE-056.md)

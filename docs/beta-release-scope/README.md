@@ -1,6 +1,6 @@
 # Bosak.Schema beta support contract
 
-**Draft for review · 1 December 2026.** Proposed baseline is unpublished development 0.56 at `e024c7441de6510bcc9625746b98559e6f1f6d97` with signed Bosak Core 1.86.0. The target release line is 0.56.0. The package version and prerelease designation remain release decisions. [Baseline qualification](../chameleon-context/LOCAL-QUALIFICATION.json)
+**Scope approved · 1 December 2026.** Baseline is unpublished development 0.56 at `e024c7441de6510bcc9625746b98559e6f1f6d97` with signed Bosak Core 1.86.0. The target release line is 0.56.0. The package version and prerelease designation remain release decisions. [Baseline qualification](../chameleon-context/LOCAL-QUALIFICATION.json)
 
 | Area | Proposed beta contract |
 |---|---|
@@ -23,7 +23,7 @@
 
 Invoice is the supported workflow. SKU and orders serve as boundary probes using public authored fixtures. Their refusal is recorded and would become a release blocker if a selected consumer workflow requires native support for them. The request embeds the original schema text from the checked-in [invoice](../suffix-instance-type-refusal/invoice/invoice.xsd), [SKU](../../tests/TestData/Schemas/sku.xsd), and [orders](../../tests/TestData/Schemas/orders.xsd) fixtures. The original [invoice XML](../suffix-instance-type-refusal/invoice/invoice.xml) is preserved. The negative invoice, SKU item and order instance are authored controls. [Replay request](REQUEST.json) · [Eight facade outcomes](RESULTS.json)
 
-The replay checked the package, Schema DLL and resolved signed Core DLL hashes against the 0.56 qualification record. It supplements the recorded invoice typed reads, cancellation, capacity recovery and lifetime checks. A representative consumer-owned corpus and acceptance of the measured compatibility change are still required before freezing the scope. [Published beta compatibility review](COMPATIBILITY.md)
+The replay checked the package, Schema DLL and resolved signed Core DLL hashes against the 0.56 qualification record. It supplements the recorded invoice typed reads, cancellation, capacity recovery and lifetime checks. The owner accepted the observed namespace behavior and selected the public invoice as the initial consumer release gate. [Published beta compatibility review](COMPATIBILITY.md)
 
 ## Release gate
 
