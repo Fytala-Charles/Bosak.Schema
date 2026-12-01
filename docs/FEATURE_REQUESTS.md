@@ -1522,3 +1522,7 @@ The bounded native integer profile admits simple-type assertion facets in its ex
 ## String assertion facets (1 December 2026)
 
 The bounded native string profile admits equality, inequality, normalize-space and ends-with assertion forms. Four original structural cases now match. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+The bounded native anyType profile admits default and fixed literals for supported roots and sequence terminals. Four original structural cases now match. [Scope and evidence](anytype-provided-value-constraints/README.md).

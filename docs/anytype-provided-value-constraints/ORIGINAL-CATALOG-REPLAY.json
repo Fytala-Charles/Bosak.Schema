@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ElemDecl/valueconstraint00402m3/Positive",
+    "stage": "frozen-structural",
+    "caseId": "Positive",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "ElemDecl/valueconstraint00402m3/Positive",
+    "stage": "frozen-structural",
+    "caseId": "Positive",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "ElemDecl/valueconstraint00401m3/Positive",
+    "stage": "frozen-structural",
+    "caseId": "Positive",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "ElemDecl/valueconstraint00401m3/Positive",
+    "stage": "frozen-structural",
+    "caseId": "Positive",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "MS-Additional2006-07-15/isDefault070/isDefault070.i",
+    "stage": "frozen-structural",
+    "caseId": "isDefault070.i",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-Additional2006-07-15/isDefault070/isDefault070.i",
+    "stage": "frozen-structural",
+    "caseId": "isDefault070.i",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-Additional2006-07-15/isDefault071/isDefault071.v",
+    "stage": "frozen-structural",
+    "caseId": "isDefault071.v",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "MS-Additional2006-07-15/isDefault071/isDefault071.v",
+    "stage": "frozen-structural",
+    "caseId": "isDefault071.v",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

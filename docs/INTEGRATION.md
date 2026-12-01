@@ -1564,3 +1564,7 @@ Integer-family simple-type restrictions can use supported assertions against $va
 ## String assertion facets (1 December 2026)
 
 String-family simple-type restrictions can assert comparisons or suffix checks against $value. Explicit normalize-space affects the assertion and leaves the typed string unchanged. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+Supported anyType roots and sequence terminals validate supplied fixed text and permit supplied content with a default. Empty content requiring insertion remains Unsupported. [Scope and evidence](anytype-provided-value-constraints/README.md).

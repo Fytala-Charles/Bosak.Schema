@@ -1,0 +1,97 @@
+{
+  "baselineSourceCandidateDllSha256": "1ec3b187f11086f6a86ec1b8e82a55e5f66f49921b30dbc470fd6db3eda94a29",
+  "candidateDllSha256": "1eff7a054665daad8c835df6339d4dbdebc1f7b83e9de25ebb382415a341ffde",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00402m3/Positive",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00402m3/Positive",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00401m3/Positive",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00401m3/Positive",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [
+        {
+          "before": {
+            "id": "MS-Additional2006-07-15/isDefault070/isDefault070.i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "MS-Additional2006-07-15/isDefault070/isDefault070.i",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "MS-Additional2006-07-15/isDefault071/isDefault071.v",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "MS-Additional2006-07-15/isDefault071/isDefault071.v",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  }
+}

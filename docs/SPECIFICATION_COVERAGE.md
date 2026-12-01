@@ -54,3 +54,7 @@ The bounded integer assertion facet candidate adds two structural sample matches
 ## String assertion facets (1 December 2026)
 
 The frozen structural cohort now has 81 matches and 48 Unsupported. Four original string assertion cases moved to their expected assessment outcome. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+The frozen structural cohort now has 85 matches and 44 Unsupported after admitting provided-content constraints on supported anyType declarations. [Scope and evidence](anytype-provided-value-constraints/README.md).

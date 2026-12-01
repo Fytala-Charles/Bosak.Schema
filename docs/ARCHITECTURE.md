@@ -1512,3 +1512,7 @@ Simple-type integer facets use the existing bounded assertion evaluator with a t
 ## String assertion facets (1 December 2026)
 
 String assertion facets share bounded tokenization with integer assertions and evaluate the typed text using codepoint equality and suffix matching. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+Supported anyType declarations retain bounded raw lexical value constraints. Mixed anyType assessment checks provided fixed text and continues using original nodes. [Scope and evidence](anytype-provided-value-constraints/README.md).
