@@ -1580,3 +1580,7 @@ A global substitution group member without its own type can use a single same-na
 ## Closed sequence substitution (1 December 2026)
 
 A supported sequence reference can assess direct same-type substitution members. The actual matched declaration supplies value constraints and abstractness, while occurrence bounds come from the reference. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+Supported choice and all references can assess direct same-type substitution members. A head and its member share one reference particle and keep their own declarations. [Scope and evidence](choice-all-substitution-members/README.md).

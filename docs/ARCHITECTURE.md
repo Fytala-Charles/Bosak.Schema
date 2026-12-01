@@ -1528,3 +1528,7 @@ Global substitution member type defaulting resolves a single closed simple head 
 ## Closed sequence substitution (1 December 2026)
 
 Supported sequence particles use a closed map of direct substituting declarations and retain their existing shared occurrence planning. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+Supported sequence, choice and all particles share closed name-to-declaration matching. Choice and all retain independent particle occurrence handling. [Scope and evidence](choice-all-substitution-members/README.md).

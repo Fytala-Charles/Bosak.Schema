@@ -100,6 +100,7 @@
 //                      | Charles Korthout | 1.61  | 01-12-2026     | Guard anyType constraints when an atomic override is requested                           |
 //                      | Charles Korthout | 1.62  | 01-12-2026     | Compile and retain bounded assertions over integer list content                          |
 //                      | Charles Korthout | 1.63  | 01-12-2026     | Store direct sequence alternatives with original global declarations                     |
+//                      | Charles Korthout | 1.64  | 01-12-2026     | Unify direct particle declaration matching across compositors                            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1048,6 +1049,12 @@ internal sealed class NativeDeclaration(string name, NativeType type, int minOcc
     internal NativeDecimalSchema? Container { get; init; }
     internal ImmutableDictionary<XName, NativeDeclaration> SubstitutionMembers { get; init; } =
         ImmutableDictionary<XName, NativeDeclaration>.Empty;
+    internal NativeDeclaration? MatchParticleName(XName name) =>
+        name == ExpandedName ? this : SubstitutionMembers.GetValueOrDefault(name);
+
+    internal bool RegisterParticleNames(HashSet<XName> names) =>
+        names.Add(ExpandedName) && SubstitutionMembers.Keys.All(names.Add);
+
     internal bool IsAttribute { get; } = isAttribute;
     internal NativeDeclaration CanonicalDeclaration => referencedDeclaration ?? this;
     internal string Name { get; } = name;

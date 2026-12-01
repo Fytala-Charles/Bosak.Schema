@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Exercise independent global substitution member assessment                               |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Verify closed sequence substitution and shared occurrence bounds                         |
+//                      | Charles Korthout | 0.4  | 01-12-2026     | Verify shared substitution particle identity in choice and all                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -164,5 +165,90 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             Assert.Null(scalarDocument);
             Assert.Null(dataDocument);
         }
+    }
+
+    /// <summary>Checks member substitution under existing choice and all cardinality rules.</summary>
+    /// <param name="all">Selects all instead of choice.</param>
+    /// <param name="children">Original child XML.</param>
+    /// <param name="outcome">Expected assessment.</param>
+    [Theory]
+    [InlineData(true, "<other>true</other><member>false</member>", NativeSchemaOutcome.Valid)]
+    [InlineData(true, "<member>false</member><head>true</head><other>true</other>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, "<other>true</other>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, "<member>true</member><other>true</other>", NativeSchemaOutcome.Invalid)]
+    [InlineData(false, "<head>true</head><member>false</member>", NativeSchemaOutcome.Valid)]
+    [InlineData(false, "<member>false</member><other>true</other>", NativeSchemaOutcome.Invalid)]
+    [InlineData(false, "<member>false</member><head>true</head><member>false</member>", NativeSchemaOutcome.Invalid)]
+    public void ChoiceAndAllTrackTheMatchedParticle(bool all, string children, NativeSchemaOutcome outcome)
+    {
+        var compositor = all ? "all" : "choice";
+        var maximum = all ? 1 : 2;
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:boolean" fixed="true"/>
+              <xs:element name="member" type="xs:boolean" substitutionGroup="head" fixed="false"/>
+              <xs:element name="r"><xs:complexType><xs:{compositor}>
+                <xs:element ref="head" maxOccurs="{maximum}"/>
+                <xs:element name="other" type="xs:boolean"/>
+              </xs:{compositor}></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var xml = "<r>" + children + "</r>";
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, dataResult.Outcome);
+
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal(2, scalarDocument.ScalarCount);
+            Assert.True(scalarDocument.ReadScalar(0).BooleanValue);
+            Assert.False(scalarDocument.ReadScalar(1).BooleanValue);
+            Assert.True(dataDocument.ReadElement([0]).BooleanValue);
+            Assert.False(dataDocument.ReadElement([1]).BooleanValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(dataDocument.ExportXml())));
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+        }
+    }
+
+    /// <summary>Rejects two particles that can both attribute the same original member name.</summary>
+    /// <param name="compositor">Choice or all.</param>
+    [Theory]
+    [InlineData("choice")]
+    [InlineData("all")]
+    public void ChoiceAndAllRejectCompetingSubstitutionNames(string compositor)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:boolean"/>
+              <xs:element name="member" type="xs:boolean" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:{compositor}>
+                <xs:element ref="head"/>
+                <xs:element ref="member"/>
+              </xs:{compositor}></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Invalid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Invalid, data.Outcome);
+        Assert.Null(scalar.Value);
+        Assert.Null(data.Value);
     }
 }

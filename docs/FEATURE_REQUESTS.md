@@ -1538,3 +1538,7 @@ The bounded native global declaration profile admits untyped members with a simp
 ## Closed sequence substitution (1 December 2026)
 
 The bounded native sequence profile now supports same-type direct substitution members. Both original authored controls are admitted. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+The bounded native choice and all profiles now accept direct same-type substitution members on global references. [Scope and evidence](choice-all-substitution-members/README.md).

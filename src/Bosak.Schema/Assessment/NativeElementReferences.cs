@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Carry extended scalar sequence maxima on canonical element references                    |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Keep head particles outside the substitution member type slice                           |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Bind closed substitution members to admitted sequence references                         |
+//                      | Charles Korthout | 0.5  | 01-12-2026     | Resolve closed substitution members for all admitted reference particles                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,10 +26,9 @@ namespace Bosak.Schema;
 internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> resolve, IReadOnlyDictionary<XName, ImmutableArray<XName>> substitutionMembers)
 {
  internal NativeDecimalSchema Resolve(XName name)=>resolve(name);
- internal ImmutableDictionary<XName, NativeDeclaration> ResolveSubstitutionMembers(XName head, bool allowed)
+ internal ImmutableDictionary<XName, NativeDeclaration> ResolveSubstitutionMembers(XName head)
  {
   if (!substitutionMembers.TryGetValue(head, out var names)) return ImmutableDictionary<XName, NativeDeclaration>.Empty;
-  NativeDecimalSchema.Require(allowed, "Substitution is outside this compositor profile.", NativeDecimalUnsupportedReason.DeclarationShape);
   return names.ToImmutableDictionary(name => name, name => Resolve(name).Root);
  }
  internal static NativeElementDeclarations? For(XElement source)=>source.AncestorsAndSelf()
@@ -37,7 +37,7 @@ internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> 
 
 internal sealed partial class NativeDecimalSchema
 {
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false,bool allowSubstitution = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -50,7 +50,7 @@ internal sealed partial class NativeDecimalSchema
   var context=NativeElementDeclarations.For(source);Require(context is not null,"Element reference context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);
   var name=XName.Get(parts[^1],ns!);
   var plan=context!.Resolve(name);var global=plan.Root;
-  var members=context.ResolveSubstitutionMembers(name,allowSubstitution);
+  var members=context.ResolveSubstitutionMembers(name);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);

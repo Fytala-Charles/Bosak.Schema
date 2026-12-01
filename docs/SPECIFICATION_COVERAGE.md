@@ -70,3 +70,7 @@ The frozen structural cohort now has 89 matches and 40 Unsupported after admitti
 ## Closed sequence substitution (1 December 2026)
 
 The native profile implements direct same-type substitution for non-overlapping sequence references. Frozen structural counts remain at 89 matches and 40 Unsupported. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+The native profile implements direct same-type substitution for supported non-overlapping sequence, choice and all references. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](choice-all-substitution-members/README.md).

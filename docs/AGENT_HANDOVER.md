@@ -1708,3 +1708,7 @@ The substitution member type candidate follows 6f41c4359c649eb98b7041768c6cc5d13
 ## Closed sequence substitution (1 December 2026)
 
 The sequence substitution candidate follows 13c3be19ef3760c7ce93ba390b93978706f91d5e. The frozen results reproduce the baseline. Both catalog facades validate the original authored substitution cases. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+The choice/all substitution candidate follows f1db79d50810340cf172f2f71be34e1014793686. Frozen rows reproduce the baseline, and focused catalog cases verify both facades. [Scope and evidence](choice-all-substitution-members/README.md).

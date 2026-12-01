@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
 //                      | Charles Korthout | 0.22  | 01-12-2026     | Check shared head type and independent member declaration identity                       |
 //                      | Charles Korthout | 0.23  | 01-12-2026     | Prove actual substitution member declaration attribution                                 |
+//                      | Charles Korthout | 0.24  | 01-12-2026     | Prove actual substitution attribution in choice and all                                  |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -91,6 +92,32 @@ public sealed class NativeGlobalElementReferencesIdentityTests
         Assert.Same(member, fact.Declaration);
         Assert.NotSame(head, fact.Declaration);
         Assert.Equal("member", fact.NativeDeclaration!.Name);
+        Assert.True(fixture.Read(fact.Node).BooleanValue);
+    }
+
+    /// <summary>Preserves the actual member through choice and all attribution.</summary>
+    /// <param name="compositor">Choice or all.</param>
+    [Theory]
+    [InlineData("choice")]
+    [InlineData("all")]
+    public void ChoiceAndAllSubstitutionPublishActualMemberDeclaration(string compositor)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:boolean" abstract="true"/>
+              <xs:element name="member" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:{compositor}>
+                <xs:element ref="head"/>
+              </xs:{compositor}></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        using var fixture = new Fixture(schema, "<r><member>true</member></r>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = fixture.Input.FactsFor((NativeSessionNode)fixture.Element([0]))!;
+        var member = fixture.Provider.ResolveElementDeclaration(new("", "member"), default).Value;
+        var head = fixture.Provider.ResolveElementDeclaration(new("", "head"), default).Value;
+        Assert.Same(member, fact.Declaration);
+        Assert.NotSame(head, fact.Declaration);
         Assert.True(fixture.Read(fact.Node).BooleanValue);
     }
 }

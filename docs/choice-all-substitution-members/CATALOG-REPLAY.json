@@ -1,0 +1,82 @@
+[
+  {
+    "id": "all",
+    "stage": "substitution-compositor",
+    "caseId": "valid",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-compositor",
+    "caseId": "valid",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-compositor",
+    "caseId": "invalid",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-compositor",
+    "caseId": "invalid",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-compositor",
+    "caseId": "valid",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-compositor",
+    "caseId": "valid",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-compositor",
+    "caseId": "invalid",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-compositor",
+    "caseId": "invalid",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

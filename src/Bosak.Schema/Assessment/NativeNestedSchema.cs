@@ -63,6 +63,7 @@
 //                      | Charles Korthout | 0.47  | 01-12-2026     | Retain typed integer list assertions across nested and named owners                      |
 //                      | Charles Korthout | 0.48  | 01-12-2026     | Resolve global member type defaults from a single closed simple head                     |
 //                      | Charles Korthout | 0.49  | 01-12-2026     | Match closed same-type members and preserve actual declaration attribution               |
+//                      | Charles Korthout | 0.50  | 01-12-2026     | Share particle matching and registration with choice and all groups                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -246,7 +247,7 @@ internal sealed partial class NativeDecimalSchema
             var names = new HashSet<XName>();
             void RegisterNames(NativeDeclaration particle)
             {
-                Require(names.Add(particle.ExpandedName) && particle.SubstitutionMembers.Keys.All(names.Add),
+                Require(particle.RegisterParticleNames(names),
                     "Overlapping expanded sequence particle names are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
 
@@ -262,7 +263,7 @@ internal sealed partial class NativeDecimalSchema
                     children.Add(sharedParticle); continue;
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended, allowSubstitution: true) is { } reference)
+                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -426,8 +427,7 @@ internal sealed partial class NativeDecimalSchema
             var count = 0;
             while (index < nodes.Length)
             {
-                var nodeName = nodes[index].Name;
-                var actual = nodeName == child.ExpandedName ? child : child.SubstitutionMembers.GetValueOrDefault(nodeName);
+                var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
                 Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ScalarSequenceOccurrenceLimit,
