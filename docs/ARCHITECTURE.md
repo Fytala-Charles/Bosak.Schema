@@ -1524,3 +1524,7 @@ Bounded simple-content list assertions run over the native typed integer items a
 ## Global substitution member type inheritance (1 December 2026)
 
 Global substitution member type defaulting resolves a single closed simple head and retains distinct declaration authority. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+Supported sequence particles use a closed map of direct substituting declarations and retain their existing shared occurrence planning. [Scope and evidence](sequence-substitution-members/README.md).

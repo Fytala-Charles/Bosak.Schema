@@ -14,23 +14,30 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Carry extended scalar sequence maxima on canonical element references                    |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Keep head particles outside the substitution member type slice                           |
+//                      | Charles Korthout | 0.4  | 01-12-2026     | Bind closed substitution members to admitted sequence references                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
+using System.Collections.Immutable;
 using System.Xml;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 
-internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> resolve, IReadOnlySet<XName> substitutionHeads)
+internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> resolve, IReadOnlyDictionary<XName, ImmutableArray<XName>> substitutionMembers)
 {
  internal NativeDecimalSchema Resolve(XName name)=>resolve(name);
- internal bool IsSubstitutionHead(XName name)=>substitutionHeads.Contains(name);
+ internal ImmutableDictionary<XName, NativeDeclaration> ResolveSubstitutionMembers(XName head, bool allowed)
+ {
+  if (!substitutionMembers.TryGetValue(head, out var names)) return ImmutableDictionary<XName, NativeDeclaration>.Empty;
+  NativeDecimalSchema.Require(allowed, "Substitution is outside this compositor profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+  return names.ToImmutableDictionary(name => name, name => Resolve(name).Root);
+ }
  internal static NativeElementDeclarations? For(XElement source)=>source.AncestorsAndSelf()
   .Select(e=>e.Annotation<NativeElementDeclarations>()).FirstOrDefault(c=>c is not null);
 }
 
 internal sealed partial class NativeDecimalSchema
 {
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false,bool allowSubstitution = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -42,8 +49,8 @@ internal sealed partial class NativeDecimalSchema
   var ns=parts.Length==1?source.GetDefaultNamespace().NamespaceName:source.GetNamespaceOfPrefix(parts[0])?.NamespaceName;Check(ns is not null,"Unbound element reference prefix.");
   var context=NativeElementDeclarations.For(source);Require(context is not null,"Element reference context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);
   var name=XName.Get(parts[^1],ns!);
-  Require(!context!.IsSubstitutionHead(name),"Substitution in an element particle is outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-  var plan=context.Resolve(name);var global=plan.Root;
+  var plan=context!.Resolve(name);var global=plan.Root;
+  var members=context.ResolveSubstitutionMembers(name,allowSubstitution);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
@@ -51,6 +58,6 @@ internal sealed partial class NativeDecimalSchema
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && !global.Type.IsComplex),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
-   {Container=global.Type.IsComplex?plan:null};
+   {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
 }

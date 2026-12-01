@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Exercise independent global substitution member assessment                               |
+//                      | Charles Korthout | 0.3  | 01-12-2026     | Verify closed sequence substitution and shared occurrence bounds                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -88,13 +89,14 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         }
     }
 
-    /// <summary>Checks missing heads and the boundary for substitution during particle matching.</summary>
+    /// <summary>Checks missing heads, head reference admission and competing sequence names.</summary>
     /// <param name="extra">Root declaration using a head particle, when present.</param>
     /// <param name="headExists">Whether the closed schema provides the head.</param>
     /// <param name="outcome">Expected schema compilation result.</param>
     [Theory]
     [InlineData("", false, NativeSchemaOutcome.Invalid)]
-    [InlineData("<xs:element name='r'><xs:complexType><xs:sequence><xs:element ref='head'/></xs:sequence></xs:complexType></xs:element>", true, NativeSchemaOutcome.Unsupported)]
+    [InlineData("<xs:element name='r'><xs:complexType><xs:sequence><xs:element ref='head'/></xs:sequence></xs:complexType></xs:element>", true, NativeSchemaOutcome.Valid)]
+    [InlineData("<xs:element name='r'><xs:complexType><xs:sequence><xs:element ref='head' minOccurs='0'/><xs:element ref='member'/></xs:sequence></xs:complexType></xs:element>", true, NativeSchemaOutcome.Unsupported)]
     public void MemberAffiliationBoundaries(string extra, bool headExists, NativeSchemaOutcome outcome)
     {
         var schema = MemberSchema.Replace("</xs:schema>", extra + "</xs:schema>", StringComparison.Ordinal);
@@ -104,7 +106,63 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         var data = NativeSchemaNodeDataSession.Create(schema, Options);
         Assert.Equal(outcome, scalar.Outcome);
         Assert.Equal(outcome, data.Outcome);
-        Assert.Null(scalar.Value);
-        Assert.Null(data.Value);
+        using var scalarSession = scalar.Value;
+        using var dataSession = data.Value;
+        Assert.Equal(outcome == NativeSchemaOutcome.Valid, scalarSession is not null);
+        Assert.Equal(outcome == NativeSchemaOutcome.Valid, dataSession is not null);
+    }
+
+    /// <summary>Checks head and member occurrences and the matched declaration's fixed value.</summary>
+    /// <param name="children">Original child XML.</param>
+    /// <param name="outcome">Expected assessment.</param>
+    [Theory]
+    [InlineData("<member>false</member><head>true</head>", NativeSchemaOutcome.Valid)]
+    [InlineData("<member>false</member><head>true</head><member>false</member>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<member>true</member>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<head>false</head>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<other>false</other>", NativeSchemaOutcome.Invalid)]
+    public void SequenceReferencesMatchDirectMembers(string children, NativeSchemaOutcome outcome)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:boolean" fixed="true"/>
+              <xs:element name="member" type="xs:boolean" substitutionGroup="head" fixed="false"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head" maxOccurs="2"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var xml = "<r>" + children + "</r>";
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, dataResult.Outcome);
+
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal(2, scalarDocument.ScalarCount);
+            Assert.False(scalarDocument.ReadScalar(0).BooleanValue);
+            Assert.True(scalarDocument.ReadScalar(1).BooleanValue);
+            Assert.False(dataDocument.ReadElement([0]).BooleanValue);
+            Assert.True(dataDocument.ReadElement([1]).BooleanValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(dataDocument.ExportXml())));
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+        }
     }
 }

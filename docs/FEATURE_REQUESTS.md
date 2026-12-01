@@ -1534,3 +1534,7 @@ The bounded native simple-content profile admits count and universal modulo asse
 ## Global substitution member type inheritance (1 December 2026)
 
 The bounded native global declaration profile admits untyped members with a simple-typed head. Two original structural cases now match. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+The bounded native sequence profile now supports same-type direct substitution members. Both original authored controls are admitted. [Scope and evidence](sequence-substitution-members/README.md).

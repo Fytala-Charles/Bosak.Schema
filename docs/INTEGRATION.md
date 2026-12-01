@@ -1576,3 +1576,7 @@ Supported integer-list simple-content extensions can assert count($value) and a 
 ## Global substitution member type inheritance (1 December 2026)
 
 A global substitution group member without its own type can use a single same-namespace simple-typed head. Particle substitution remains outside the profile. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+A supported sequence reference can assess direct same-type substitution members. The actual matched declaration supplies value constraints and abstractness, while occurrence bounds come from the reference. [Scope and evidence](sequence-substitution-members/README.md).

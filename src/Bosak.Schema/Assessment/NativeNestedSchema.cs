@@ -62,6 +62,7 @@
 //                      | Charles Korthout | 0.46  | 01-12-2026     | Bound extended simple-valued particle occurrences at assessment                          |
 //                      | Charles Korthout | 0.47  | 01-12-2026     | Retain typed integer list assertions across nested and named owners                      |
 //                      | Charles Korthout | 0.48  | 01-12-2026     | Resolve global member type defaults from a single closed simple head                     |
+//                      | Charles Korthout | 0.49  | 01-12-2026     | Match closed same-type members and preserve actual declaration attribution               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -128,8 +129,8 @@ internal sealed partial class NativeDecimalSchema
             cancellationToken.ThrowIfCancellationRequested();
             Require(affiliation.Value.Length <= 256, "Substitution affiliation capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             var token = Collapse(affiliation.Value);
-            Require(token.Length != 0 && !token.Contains(' ') && declaration.Attribute("type") is null && Elements(declaration).Count == 0,
-                "The profile requires a sole substitution head and no explicit member type.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(token.Length != 0 && !token.Contains(' ') && Elements(declaration).Count == 0,
+                "The profile requires a sole substitution head and no inline member type.", NativeDecimalUnsupportedReason.DeclarationShape);
             var head = ResolveTypeName(declaration, "substitutionGroup");
             Require(head.NamespaceName == targetNamespace,
                 "Cross-namespace substitution affiliation is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -154,7 +155,14 @@ internal sealed partial class NativeDecimalSchema
                 Require(!affiliations.ContainsKey(head), "Chained substitution affiliations are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inheritedType = ResolveElement(head).Root.Type;
                 Require(!inheritedType.IsComplex, "The substitution head must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);
-                scalarRoot = new NativeDecimalSchema(ElementDeclaration(element!, name, inheritedType, 1, 1, targetNamespace), [], [], limits);
+                if (element!.Attribute("type") is null)
+                    scalarRoot = new NativeDecimalSchema(ElementDeclaration(element, name, inheritedType, 1, 1, targetNamespace), [], [], limits);
+                else
+                {
+                    scalarRoot = TryCompileSimpleRoot(element, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+                    Require(scalarRoot is not null && ReferenceEquals(scalarRoot.Root.Type, inheritedType),
+                        "An explicit substitution member type must be the same simple type as the head in this profile.", NativeDecimalUnsupportedReason.ValueType);
+                }
             }
             else scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -174,7 +182,9 @@ internal sealed partial class NativeDecimalSchema
             }
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
-        schema.AddAnnotation(new NativeElementDeclarations(ResolveElement, affiliations.Values.ToHashSet()));
+        var substitutionMembers = affiliations.GroupBy(pair => pair.Value, pair => pair.Key)
+            .ToDictionary(group => group.Key, group => group.ToImmutableArray());
+        schema.AddAnnotation(new NativeElementDeclarations(ResolveElement, substitutionMembers));
 
         NativeDecimalSchema Resolve(XName name)
         {
@@ -234,6 +244,12 @@ internal sealed partial class NativeDecimalSchema
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
             bool allowExtended = locals.Length == 1;
             var names = new HashSet<XName>();
+            void RegisterNames(NativeDeclaration particle)
+            {
+                Require(names.Add(particle.ExpandedName) && particle.SubstitutionMembers.Keys.All(names.Add),
+                    "Overlapping expanded sequence particle names are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+
             foreach (var local in locals)
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -242,13 +258,13 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(allowExtended || sharedParticle.MaxOccurs <= ScalarSequenceOccurrenceLimit,
                         "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
-                    Require(names.Add(sharedParticle.ExpandedName), "Duplicate expanded sequence particle names are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    RegisterNames(sharedParticle);
                     children.Add(sharedParticle); continue;
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended) is { } reference)
+                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended, allowSubstitution: true) is { } reference)
                 {
-                    Require(names.Add(reference.ExpandedName), "Duplicate expanded sequence particle names are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
                 }
                 Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed");
@@ -408,20 +424,23 @@ internal sealed partial class NativeDecimalSchema
         foreach (var child in plan.Children)
         {
             var count = 0;
-            while (index < nodes.Length && nodes[index].Name == child.ExpandedName)
+            while (index < nodes.Length)
             {
+                var nodeName = nodes[index].Name;
+                var actual = nodeName == child.ExpandedName ? child : child.SubstitutionMembers.GetValueOrDefault(nodeName);
+                if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
                 Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ScalarSequenceOccurrenceLimit,
                     "Repeated scalar sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];
-                if (child.Container is { } nested) AssessContainer(node, child, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                if (actual.Container is { } nested) AssessContainer(node, actual, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
                 else
                 {
                     InstanceAttributes(node);
                     Check(!node.HasElements, "Scalar leaf contains nested elements.");
                     Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Scalar comments or processing instructions are unsupported.");
-                    states.Add(AssessElementScalar(node, child, patternBudget));
+                    states.Add(AssessElementScalar(node, actual, patternBudget));
                 }
                 Check(++count <= child.MaxOccurs, "Maximum occurrence exceeded.");
             }

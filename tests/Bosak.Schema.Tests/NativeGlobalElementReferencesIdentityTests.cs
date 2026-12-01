@@ -15,6 +15,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
 //                      | Charles Korthout | 0.22  | 01-12-2026     | Check shared head type and independent member declaration identity                       |
+//                      | Charles Korthout | 0.23  | 01-12-2026     | Prove actual substitution member declaration attribution                                 |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -67,5 +68,29 @@ public sealed class NativeGlobalElementReferencesIdentityTests
         Assert.Same(member, state.Declaration);
         Assert.Same(head.Type, state.GoverningType);
         Assert.Equal(NativeOutcome.Invalid, plan.Assess("<member>6</member>").Outcome);
+    }
+
+    /// <summary>A substituted node is attributed to the actual member rather than its head.</summary>
+    [Fact]
+    public void SequenceSubstitutionPublishesActualMemberDeclaration()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:boolean" abstract="true"/>
+              <xs:element name="member" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        using var fixture = new Fixture(schema, "<r><member>true</member></r>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = fixture.Input.FactsFor((NativeSessionNode)fixture.Element([0]))!;
+        var member = fixture.Provider.ResolveElementDeclaration(new("", "member"), default).Value;
+        var head = fixture.Provider.ResolveElementDeclaration(new("", "head"), default).Value;
+        Assert.Same(member, fact.Declaration);
+        Assert.NotSame(head, fact.Declaration);
+        Assert.Equal("member", fact.NativeDeclaration!.Name);
+        Assert.True(fixture.Read(fact.Node).BooleanValue);
     }
 }

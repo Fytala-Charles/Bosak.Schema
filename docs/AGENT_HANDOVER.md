@@ -1704,3 +1704,7 @@ The integer-list assertion candidate follows fde1f36ead256839e9b83e47948bbe5d22c
 ## Global substitution member type inheritance (1 December 2026)
 
 The substitution member type candidate follows 6f41c4359c649eb98b7041768c6cc5d1335db4e4. Both catalog facades match both original typeDef00204m1 cases. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+The sequence substitution candidate follows 13c3be19ef3760c7ce93ba390b93978706f91d5e. The frozen results reproduce the baseline. Both catalog facades validate the original authored substitution cases. [Scope and evidence](sequence-substitution-members/README.md).

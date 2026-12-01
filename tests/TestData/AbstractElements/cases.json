@@ -1622,12 +1622,12 @@
     },
     {
       "id": "AE-090",
-      "contract": "substitution group excluded",
+      "contract": "same-type member of abstract head",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='a' type='xs:decimal' abstract='true' /><xs:element name='b' type='xs:decimal' substitutionGroup='a'/></xs:schema>",
       "instance": "<b>1</b>",
-      "compile": "Unsupported",
+      "compile": "Valid",
       "outcome": "Valid",
-      "rootScalar": false,
+      "rootScalar": true,
       "reads": [],
       "maxString": 1024
     }

@@ -66,3 +66,7 @@ The frozen structural cohort now has 87 matches and 42 Unsupported after admitti
 ## Global substitution member type inheritance (1 December 2026)
 
 The frozen structural cohort now has 89 matches and 40 Unsupported after admitting bounded global substitution member type inheritance. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+The native profile implements direct same-type substitution for non-overlapping sequence references. Frozen structural counts remain at 89 matches and 40 Unsupported. [Scope and evidence](sequence-substitution-members/README.md).
