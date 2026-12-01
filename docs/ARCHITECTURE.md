@@ -1516,3 +1516,7 @@ String assertion facets share bounded tokenization with integer assertions and e
 ## Provided value constraints on xs:anyType (1 December 2026)
 
 Supported anyType declarations retain bounded raw lexical value constraints. Mixed anyType assessment checks provided fixed text and continues using original nodes. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+Bounded simple-content list assertions run over the native typed integer items and are carried with named owner plans. [Scope and evidence](integer-list-content-assertions/README.md).

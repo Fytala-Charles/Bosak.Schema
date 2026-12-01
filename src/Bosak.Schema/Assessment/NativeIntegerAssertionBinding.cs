@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 21-11-2026     | Adopt bounded contextual integer assertion semantics |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Bind integer assertion facets without a dynamic context item                             |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Share assertion facet source and expression validation                                   |
+//                      | Charles Korthout | 0.5  | 01-12-2026     | Bind assertions over admitted integer lists in simple content                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -27,6 +28,7 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private ImmutableArray<NativeIntegerAssertion> integerAssertions = [];
+    private ImmutableArray<NativeIntegerListAssertion> integerListAssertions = [];
     internal ImmutableArray<NativeIntegerAssertion> IntegerAssertions => integerAssertions;
     private static ImmutableArray<NativeIntegerAssertion> CompileIntegerAssertions(
         IEnumerable<XElement> elements, string targetNamespace, string defaultNamespace,
@@ -88,14 +90,39 @@ internal sealed partial class NativeDecimalSchema
         return NativeStringAssertion.Compile(expression);
     }
 
-    private void AssessIntegerAssertions(XElement element, NativeElementState state, CancellationToken token)
+    private static ImmutableArray<NativeIntegerListAssertion> CompileIntegerListAssertions(
+        IReadOnlyCollection<XElement> elements, string targetNamespace, string defaultNamespace,
+        NativeNumericLimits limits, CancellationToken token)
     {
-        if (integerAssertions.IsEmpty) return;
-        var context = new NativeIntegerAssertion.Context(element.Value, state.IntegerValue!.Value);
-        foreach (var assertion in integerAssertions)
+        Require(elements.Count <= 8, "Integer list assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var assertions = ImmutableArray.CreateBuilder<NativeIntegerListAssertion>(elements.Count);
+        foreach (var element in elements)
         {
             token.ThrowIfCancellationRequested();
-            Check(assertion.Evaluate(context), "Integer assertion evaluated false or raised a dynamic/type error.");
+            var expression = ReadAssertionExpression(element);
+            _ = AssertionNamespace(element, targetNamespace, defaultNamespace);
+            assertions.Add(NativeIntegerListAssertion.Compile(expression, limits));
+        }
+        return assertions.ToImmutable();
+    }
+
+    private void AssessSimpleContentAssertions(XElement element, NativeElementState state, CancellationToken token)
+    {
+        if (!integerAssertions.IsEmpty)
+        {
+            var context = new NativeIntegerAssertion.Context(element.Value, state.IntegerValue!.Value);
+            foreach (var assertion in integerAssertions)
+            {
+                token.ThrowIfCancellationRequested();
+                Check(assertion.Evaluate(context), "Integer assertion evaluated false or raised a dynamic/type error.");
+            }
+        }
+
+        foreach (var assertion in integerListAssertions)
+        {
+            token.ThrowIfCancellationRequested();
+            Check(state.IsListValue && assertion.Evaluate(state.Items, token),
+                "Integer list assertion evaluated false or raised a dynamic/type error.");
         }
     }
 }

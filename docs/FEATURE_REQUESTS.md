@@ -1526,3 +1526,7 @@ The bounded native string profile admits equality, inequality, normalize-space a
 ## Provided value constraints on xs:anyType (1 December 2026)
 
 The bounded native anyType profile admits default and fixed literals for supported roots and sequence terminals. Four original structural cases now match. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+The bounded native simple-content profile admits count and universal modulo assertions over integer lists. Two original structural cases now match. [Scope and evidence](integer-list-content-assertions/README.md).

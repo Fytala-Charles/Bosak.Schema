@@ -60,6 +60,7 @@
 //                      | Charles Korthout | 0.40  | 27-11-2026     | Project empty roots containing skipped extras while preserving declared components.       |
 //                      | Charles Korthout | 0.41  | 27-11-2026     | Preserve abstract global declaration enforcement through container references.             |
 //                      | Charles Korthout | 0.46  | 01-12-2026     | Bound extended simple-valued particle occurrences at assessment                          |
+//                      | Charles Korthout | 0.47  | 01-12-2026     | Retain typed integer list assertions across nested and named owners                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -141,7 +142,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(Elements(element).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
             }
             else
             {
@@ -360,7 +361,7 @@ internal sealed partial class NativeDecimalSchema
             var atomicDeclaration = new NativeDeclaration(declaration.Name, contentType, 1, 1, declaration.NamespaceUri);
             var scalarState = AssessScalar(element.Value, atomicDeclaration, patternBudget, element) with { Declaration = declaration, EffectiveType = effectiveType };
             scalarState = scalarState with { NormalizedStringValue = NormalizedScalarText(scalarState, element.Value) };
-            plan.AssessIntegerAssertions(element, scalarState, cancellationToken);
+            plan.AssessSimpleContentAssertions(element, scalarState, cancellationToken);
             states.Add(scalarState);
             cancellationToken.ThrowIfCancellationRequested();
             return;

@@ -58,3 +58,7 @@ The frozen structural cohort now has 81 matches and 48 Unsupported. Four origina
 ## Provided value constraints on xs:anyType (1 December 2026)
 
 The frozen structural cohort now has 85 matches and 44 Unsupported after admitting provided-content constraints on supported anyType declarations. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+The frozen structural cohort now has 87 matches and 42 Unsupported after admitting bounded assertions on integer-list simple content. [Scope and evidence](integer-list-content-assertions/README.md).

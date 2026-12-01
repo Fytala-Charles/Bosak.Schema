@@ -1568,3 +1568,7 @@ String-family simple-type restrictions can assert comparisons or suffix checks a
 ## Provided value constraints on xs:anyType (1 December 2026)
 
 Supported anyType roots and sequence terminals validate supplied fixed text and permit supplied content with a default. Empty content requiring insertion remains Unsupported. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+Supported integer-list simple-content extensions can assert count($value) and a bounded every-item modulo predicate. Item reads preserve ordered typed values and original XML. [Scope and evidence](integer-list-content-assertions/README.md).

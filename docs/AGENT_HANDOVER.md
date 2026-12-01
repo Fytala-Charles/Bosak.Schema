@@ -1696,3 +1696,7 @@ The string assertion facet candidate follows 19b9a072092c13078e19296affc97c79470
 ## Provided value constraints on xs:anyType (1 December 2026)
 
 The anyType supplied value constraint candidate follows ab7ab09598e89a13646245f812ceb03744e36b5e. Both catalog facades match four original default and fixed cases. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+The integer-list assertion candidate follows fde1f36ead256839e9b83e47948bbe5d22c28e8c. Both catalog facades match both original IBM assert_035 cases. [Scope and evidence](integer-list-content-assertions/README.md).

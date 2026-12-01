@@ -98,6 +98,7 @@
 //                      | Charles Korthout | 1.59  | 27-11-2026     | Freeze abstract global declarations and reject direct root use before type selection.     |
 //                      | Charles Korthout | 1.60  | 01-12-2026     | Validate anyType roots using their selected atomic types                                 |
 //                      | Charles Korthout | 1.61  | 01-12-2026     | Guard anyType constraints when an atomic override is requested                           |
+//                      | Charles Korthout | 1.62  | 01-12-2026     | Compile and retain bounded assertions over integer list content                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -301,7 +302,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
                 }
                 else
                 {
@@ -518,7 +519,9 @@ internal sealed partial class NativeDecimalSchema
         Attributes(extension, "base");
         var baseName = ResolveTypeName(extension, "base");
         NativeType? baseType = baseName == Xs + "decimal" ? decimalType : baseName == Xs + "integer" ? integerType : simple.GetValueOrDefault(baseName);
-        if (nestedContext && baseType?.IsInteger != true && Elements(extension).Any(e => e.Name == Xs + "assert"))
+        var extensionMembers = Elements(extension);
+        bool hasListAssertions = baseType?.ListItemType?.IsInteger == true && extensionMembers.Any(e => e.Name == Xs + "assert");
+        if (nestedContext && baseType?.IsInteger != true && !hasListAssertions && extensionMembers.Any(e => e.Name == Xs + "assert"))
             Require(false, "Noninteger nested assertions are outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
         Require(baseType is not null && !baseType.IsBoolean,
             "Only direct admitted decimal simple-content bases are supported.", NativeDecimalUnsupportedReason.ValueType);
@@ -531,7 +534,17 @@ internal sealed partial class NativeDecimalSchema
             return new NativeDecimalSchema(new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
             { integerAssertions = CompileIntegerAssertions(children, targetNamespace, assertionNamespace, limits, cancellationToken) };
         }
-        var extensionMembers = Elements(extension);
+        if (hasListAssertions)
+        {
+            Require(extensionMembers.All(e => e.Name == Xs + "assert"),
+                "Integer list assertions require an extension without application attributes or wildcards.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            var governing = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, governing, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
+            {
+                integerListAssertions = CompileIntegerListAssertions(extensionMembers, targetNamespace, assertionNamespace, limits, cancellationToken)
+            };
+        }
+
         var wildcardSource = extensionMembers.LastOrDefault()?.Name == Xs + "anyAttribute" ? extensionMembers[^1] : null;
         var attributeMembers = wildcardSource is null ? extensionMembers.ToArray() : extensionMembers.Take(extensionMembers.Count - 1).ToArray();
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
@@ -634,7 +647,7 @@ internal sealed partial class NativeDecimalSchema
                 var scalarDeclaration = new NativeDeclaration(selected.Root.Name, contentType, 1, 1, selected.Root.NamespaceUri);
                 var state = AssessScalar(root.Value, scalarDeclaration, patternBudget, root) with { Declaration = selected.Root, EffectiveType = rootType };
                 state = state with { NormalizedStringValue = NormalizedScalarText(state, root.Value) };
-                selected.AssessIntegerAssertions(root, state, cancellationToken);
+                selected.AssessSimpleContentAssertions(root, state, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [state], attributeStates.ToImmutable()));
             }

@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.17   | 26-11-2026     | Preserve bounded exact native duration values and provenance |
 //                      | Charles Korthout | 0.18   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      | Charles Korthout | 0.19 | 26-11-2026     | Preserve numeric complex-pattern refusal including inherited lexical constraints |
+//                      | Charles Korthout | 0.20  | 01-12-2026     | Keep asserted integer lists outside complex restriction support                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -129,7 +130,7 @@ internal sealed partial class NativeDecimalSchema
         }
         if (content!.IsCompound)
         {
-            Require(localAssertions.Length == 0 && basePlan.integerAssertions.IsEmpty, "Compound assertions are outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            Require(localAssertions.Length == 0 && basePlan.integerAssertions.IsEmpty && basePlan.integerListAssertions.IsEmpty, "Compound assertions are outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
             var characters = maxStringCharacters ?? throw new NativeProfileException(NativeOutcome.Unsupported, "Compound character context required.", NativeDecimalUnsupportedReason.ValueType);
             var compilation = patternCompilation ?? throw new NativeProfileException(NativeOutcome.Unsupported, "Compound pattern context required.", NativeDecimalUnsupportedReason.ValueType);
             var compoundAtomic = new NativeType(null, false, targetNamespace, listItemType: content.ListItemType, unionMembers: content.UnionMembers,
