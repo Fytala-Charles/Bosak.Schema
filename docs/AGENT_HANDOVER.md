@@ -1644,3 +1644,11 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Draft scope for the next beta
 
 1 December 2026. The beta scope draft uses the qualified 0.56 candidate. The initial exact-binary corpus covers invoice, SKU and orders through both catalog facades. [Scope and outcomes](beta-release-scope/README.md)
+
+## Published beta compatibility review
+
+1 December 2026. Exact beta.1 and 0.56 packages have zero removed public reflection rows. The retained invoice caller exposes expanded namespaced decimal admission, which requires review before scope freeze. [Compatibility review](beta-release-scope/COMPATIBILITY.md)
+
+## 0.56.0 qualification gates
+
+1 December 2026. Fresh Release source, exact-package consumer, frozen upstream replay and invoice checks passed. PR #128 has green hosted checks on the scoped candidate. The consumer corpus and packaging designation remain open. [Qualification and release gates](beta-release-scope/RELEASE-056.md)
