@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Keep head particles outside the substitution member type slice                           |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Bind closed substitution members to admitted sequence references                         |
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Resolve closed substitution members for all admitted reference particles                 |
+//                      | Charles Korthout | 0.6  | 01-12-2026     | Apply global declaration block controls to head reference expansion                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -35,8 +36,34 @@ internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> 
   .Select(e=>e.Annotation<NativeElementDeclarations>()).FirstOrDefault(c=>c is not null);
 }
 
+[Flags]
+internal enum NativeElementBlock { None = 0, Extension = 1, Restriction = 2, Substitution = 4 }
+
 internal sealed partial class NativeDecimalSchema
 {
+ private static NativeElementBlock ReadElementBlock(XElement source, NativeType type)
+ {
+  if (source.Attribute("block") is not { } attribute) return NativeElementBlock.None;
+  Require(source.Parent?.Name == Xs + "schema" && !type.IsComplex && !type.IsCompound,
+   "Block is supported only on global atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(attribute.Value.Length <= 256, "Element block capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+  var lexical = Collapse(attribute.Value);
+  if (lexical == "#all") return NativeElementBlock.Extension | NativeElementBlock.Restriction | NativeElementBlock.Substitution;
+
+  var flags = NativeElementBlock.None;
+  foreach (var token in lexical.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+  {
+   flags |= token switch
+   {
+    "extension" => NativeElementBlock.Extension,
+    "restriction" => NativeElementBlock.Restriction,
+    "substitution" => NativeElementBlock.Substitution,
+    _ => throw new NativeProfileException(NativeOutcome.Invalid, "Invalid element block token.")
+   };
+  }
+  return flags;
+ }
+
  private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false)
  {
   if(source.Attribute("ref") is null)return null;
@@ -50,7 +77,8 @@ internal sealed partial class NativeDecimalSchema
   var context=NativeElementDeclarations.For(source);Require(context is not null,"Element reference context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);
   var name=XName.Get(parts[^1],ns!);
   var plan=context!.Resolve(name);var global=plan.Root;
-  var members=context.ResolveSubstitutionMembers(name);
+  var members = (global.Block & NativeElementBlock.Substitution) != 0
+   ? ImmutableDictionary<XName, NativeDeclaration>.Empty : context.ResolveSubstitutionMembers(name);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);

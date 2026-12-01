@@ -1532,3 +1532,7 @@ Supported sequence particles use a closed map of direct substituting declaration
 ## Closed choice and all substitution (1 December 2026)
 
 Supported sequence, choice and all particles share closed name-to-declaration matching. Choice and all retain independent particle occurrence handling. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+Global atomic declarations retain explicit block flags on their canonical identity. Reference expansion and instance type selection consume the relevant flags. [Scope and evidence](global-element-substitution-blocks/README.md).

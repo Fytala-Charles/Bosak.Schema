@@ -64,6 +64,7 @@
 //                      | Charles Korthout | 0.48  | 01-12-2026     | Resolve global member type defaults from a single closed simple head                     |
 //                      | Charles Korthout | 0.49  | 01-12-2026     | Match closed same-type members and preserve actual declaration attribution               |
 //                      | Charles Korthout | 0.50  | 01-12-2026     | Share particle matching and registration with choice and all groups                      |
+//                      | Charles Korthout | 0.51  | 01-12-2026     | Admit explicit block attributes on supported global atomic elements                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -91,7 +92,7 @@ internal sealed partial class NativeDecimalSchema
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement) ||
-            schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null)) return true;
+            schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null || e.Attribute("block") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
         if (schema.Elements(Xs + "group").Any()) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -146,7 +147,7 @@ internal sealed partial class NativeDecimalSchema
             if (roots.TryGetValue(key, out var existing)) return existing;
             Require(elementDefinitions.TryGetValue(key, out var element), "Unresolved closed global element.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(visitingElements.Add(key), "Recursive global element graph is outside the finite profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Attributes(element!, "name", "type", "nillable", "default", "fixed", "abstract", "substitutionGroup");
+            Attributes(element!, "name", "type", "nillable", "default", "fixed", "abstract", "substitutionGroup", "block");
             var name = Name(element!);
             NativeDecimalSchema plan;
             NativeDecimalSchema? scalarRoot;
@@ -166,6 +167,8 @@ internal sealed partial class NativeDecimalSchema
                 }
             }
             else scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+            Require(scalarRoot is not null || element!.Attribute("block") is null,
+                "Block is supported only on global atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !HasValueConstraint(element!), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;
@@ -363,7 +366,7 @@ internal sealed partial class NativeDecimalSchema
     {
         cancellationToken.ThrowIfCancellationRequested();
         CheckConcreteDeclaration(declaration);
-        var effectiveType = ResolveInstanceType(element, declaration.Type);
+        var effectiveType = ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, effectiveType) is { } nilled)
         {
             var ownerIndex = states.Count;

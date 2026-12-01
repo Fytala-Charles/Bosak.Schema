@@ -74,3 +74,7 @@ The native profile implements direct same-type substitution for non-overlapping 
 ## Closed choice and all substitution (1 December 2026)
 
 The native profile implements direct same-type substitution for supported non-overlapping sequence, choice and all references. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+The native profile implements explicit block controls on supported global atomic-typed elements. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](global-element-substitution-blocks/README.md).

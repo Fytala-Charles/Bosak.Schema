@@ -1584,3 +1584,7 @@ A supported sequence reference can assess direct same-type substitution members.
 ## Closed choice and all substitution (1 December 2026)
 
 Supported choice and all references can assess direct same-type substitution members. A head and its member share one reference particle and keep their own declarations. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+Supported global atomic elements honor explicit block flags for head substitution and restricted xsi:type overrides. Members remain independently assessable. [Scope and evidence](global-element-substitution-blocks/README.md).

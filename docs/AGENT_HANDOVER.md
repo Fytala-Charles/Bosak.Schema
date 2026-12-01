@@ -1712,3 +1712,7 @@ The sequence substitution candidate follows 13c3be19ef3760c7ce93ba390b93978706f9
 ## Closed choice and all substitution (1 December 2026)
 
 The choice/all substitution candidate follows f1db79d50810340cf172f2f71be34e1014793686. Frozen rows reproduce the baseline, and focused catalog cases verify both facades. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+The global element block candidate follows a0ac84f4b4e48bf2bde269e8b38bd3fb45350c8d. Frozen rows reproduce the baseline, and 18 focused catalog observations verify both facades. [Scope and evidence](global-element-substitution-blocks/README.md).

@@ -101,6 +101,7 @@
 //                      | Charles Korthout | 1.62  | 01-12-2026     | Compile and retain bounded assertions over integer list content                          |
 //                      | Charles Korthout | 1.63  | 01-12-2026     | Store direct sequence alternatives with original global declarations                     |
 //                      | Charles Korthout | 1.64  | 01-12-2026     | Unify direct particle declaration matching across compositors                            |
+//                      | Charles Korthout | 1.65  | 01-12-2026     | Keep block controls on the canonical element declaration                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -597,7 +598,7 @@ internal sealed partial class NativeDecimalSchema
             var root = document.Root!;
             var found = roots.TryGetValue(root.Name, out var selected);
             if (found) CheckConcreteDeclaration(selected!.Root);
-            var rootType = found ? ResolveInstanceType(root, selected!.Root.Type, allowAnyTypeRootScalar: true) : null;
+            var rootType = found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootScalar: true) : null;
             if (found && selected!.Root.Type.IsAnyType && !rootType!.IsAnyType)
             {
                 Require(selected.Root.ValueConstraint is null,
@@ -1057,6 +1058,7 @@ internal sealed class NativeDeclaration(string name, NativeType type, int minOcc
 
     internal bool IsAttribute { get; } = isAttribute;
     internal NativeDeclaration CanonicalDeclaration => referencedDeclaration ?? this;
+    internal NativeElementBlock Block { get; init; }
     internal string Name { get; } = name;
     internal string NamespaceUri { get; } = namespaceUri;
     internal XName ExpandedName { get; } = XName.Get(name, namespaceUri);

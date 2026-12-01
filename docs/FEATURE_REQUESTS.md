@@ -1542,3 +1542,7 @@ The bounded native sequence profile now supports same-type direct substitution m
 ## Closed choice and all substitution (1 December 2026)
 
 The bounded native choice and all profiles now accept direct same-type substitution members on global references. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+The bounded native global atomic profile now honors explicit substitution and restriction block controls. Focused catalog checks cover all three compositors. [Scope and evidence](global-element-substitution-blocks/README.md).

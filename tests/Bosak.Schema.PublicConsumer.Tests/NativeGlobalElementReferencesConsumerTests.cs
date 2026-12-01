@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Exercise independent global substitution member assessment                               |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Verify closed sequence substitution and shared occurrence bounds                         |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Verify shared substitution particle identity in choice and all                           |
+//                      | Charles Korthout | 0.5  | 01-12-2026     | Verify separate substitution and restricted instance type controls                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -248,6 +249,82 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         var data = NativeSchemaNodeDataSession.Create(schema, Options);
         Assert.Equal(NativeSchemaOutcome.Invalid, scalar.Outcome);
         Assert.Equal(NativeSchemaOutcome.Invalid, data.Outcome);
+        Assert.Null(scalar.Value);
+        Assert.Null(data.Value);
+    }
+    private const string Xsi = "http://www.w3.org/2001/XMLSchema-instance";
+    private const string Xsd = "http://www.w3.org/2001/XMLSchema";
+
+    /// <summary>Checks block flags on the canonical global declaration through both facades.</summary>
+    /// <param name="block">Original block lexical value.</param>
+    /// <param name="instance">Original instance.</param>
+    /// <param name="outcome">Expected assessment.</param>
+    [Theory]
+    [InlineData("substitution", "<r><member>x</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("substitution", "<member>x</member>", NativeSchemaOutcome.Valid)]
+    [InlineData("restriction", "<r><member>x</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData(" restriction  substitution ", "<r><member>x</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("substitution", "<r><head xmlns:xsi='" + Xsi + "' xsi:type='D'>x</head></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("extension", "<r><head xmlns:xsi='" + Xsi + "' xsi:type='D'>x</head></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("restriction", "<r><head xmlns:xsi='" + Xsi + "' xsi:type='D'>x</head></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("#all", "<head xmlns:xsi='" + Xsi + "' xmlns:xs='" + Xsd + "' xsi:type='xs:string'>x</head>", NativeSchemaOutcome.Valid)]
+    [InlineData("#all", "<head xmlns:xsi='" + Xsi + "' xsi:type='D'>x</head>", NativeSchemaOutcome.Invalid)]
+    public void GlobalBlockControlsParticleAndTypeSubstitution(string block, string instance, NativeSchemaOutcome outcome)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="D"><xs:restriction base="xs:string">
+                <xs:pattern value="x"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="xs:string" block="{block}"/>
+              <xs:element name="member" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(instance, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(instance, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, dataResult.Outcome);
+
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var nested = XElement.Parse(instance).HasElements;
+            Assert.Equal("x", (nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar()).StringValue);
+            Assert.Equal("x", dataDocument.ReadElement(nested ? [0] : []).StringValue);
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+        }
+    }
+
+    /// <summary>Checks the syntax and supported declaration boundary for block.</summary>
+    /// <param name="schema">Schema to compile.</param>
+    /// <param name="outcome">Expected compile classification.</param>
+    [Theory]
+    [InlineData("<xs:schema xmlns:xs='" + Xsd + "'><xs:element name='r' type='xs:string' block='#all restriction'/></xs:schema>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<xs:schema xmlns:xs='" + Xsd + "'><xs:element name='r' type='xs:anyType' block='#all'/></xs:schema>", NativeSchemaOutcome.Unsupported)]
+    public void GlobalBlockGrammarAndScope(string schema, NativeSchemaOutcome outcome)
+    {
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(outcome, scalar.Outcome);
+        Assert.Equal(outcome, data.Outcome);
         Assert.Null(scalar.Value);
         Assert.Null(data.Value);
     }
