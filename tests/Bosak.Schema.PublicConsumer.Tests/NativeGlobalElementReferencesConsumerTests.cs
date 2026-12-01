@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Verify closed sequence substitution and shared occurrence bounds                         |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Verify shared substitution particle identity in choice and all                           |
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Verify separate substitution and restricted instance type controls                       |
+//                      | Charles Korthout | 0.6  | 01-12-2026     | Test schema block defaults, source agreement and local atomic overrides                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -325,6 +326,113 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         var data = NativeSchemaNodeDataSession.Create(schema, Options);
         Assert.Equal(outcome, scalar.Outcome);
         Assert.Equal(outcome, data.Outcome);
+        Assert.Null(scalar.Value);
+        Assert.Null(data.Value);
+    }
+    /// <summary>Applies an include's agreed default and declaration override through both catalog facades.</summary>
+    /// <param name="includedDefault">Block default in the included schema document.</param>
+    /// <param name="explicitEmpty">Whether the head clears the inherited block.</param>
+    /// <param name="compile">Expected compilation.</param>
+    /// <param name="assessment">Expected assessment if compilation succeeds.</param>
+    [Theory]
+    [InlineData(" substitution ", false, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Invalid)]
+    [InlineData("substitution", true, NativeSchemaOutcome.Valid, NativeSchemaOutcome.Valid)]
+    [InlineData("", false, NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported)]
+    public void CatalogBlockDefaultsAndExplicitEmptyOverride(string includedDefault, bool explicitEmpty,
+        NativeSchemaOutcome compile, NativeSchemaOutcome assessment)
+    {
+        const string rootUri = "https://example.test/root.xsd";
+        const string root = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="substitution">
+              <xs:include schemaLocation="members.xsd"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var explicitBlock = explicitEmpty ? " block=''" : "";
+        var included = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="{includedDefault}">
+              <xs:element name="head" type="xs:string"{explicitBlock}/>
+              <xs:element name="member" substitutionGroup="head"/>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [rootUri] = root,
+            ["https://example.test/members.xsd"] = included
+        };
+
+        var scalar = NativeSchemaSession.Create(rootUri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        Assert.Equal(compile, scalar.Outcome);
+        var data = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+        using var dataSession = data.Value;
+        Assert.Equal(compile, data.Outcome);
+        if (compile == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarSession);
+            Assert.NotNull(dataSession);
+            const string xml = "<r><member>x</member></r>";
+            var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+            var scalarResult = scalarSession.Assess(xml, context);
+            using var scalarDocument = scalarResult.Value;
+            var dataResult = dataSession.Assess(xml, context);
+            using var dataDocument = dataResult.Value;
+            Assert.Equal(assessment, scalarResult.Outcome);
+            Assert.Equal(assessment, dataResult.Outcome);
+        }
+        else
+        {
+            Assert.Null(scalarSession);
+            Assert.Null(dataSession);
+        }
+    }
+
+    /// <summary>Preserves the local atomic declaration's explicit restricted override control.</summary>
+    /// <param name="localBlock">Explicit local block attribute value.</param>
+    /// <param name="expected">Expected assessment.</param>
+    [Theory]
+    [InlineData("", NativeSchemaOutcome.Valid)]
+    [InlineData("restriction", NativeSchemaOutcome.Invalid)]
+    public void LocalAtomicBlockControlsRestrictedOverride(string localBlock, NativeSchemaOutcome expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="substitution">
+              <xs:simpleType name="D"><xs:restriction base="xs:string">
+                <xs:pattern value="x"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element name="local" type="xs:string" block="{localBlock}"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string xml = "<r><local xmlns:xsi='" + Xsi + "' xsi:type='D'>x</local></r>";
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(expected, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(expected, dataResult.Outcome);
+    }
+
+    /// <summary>Refuses a schema default requiring complex derivation controls.</summary>
+    [Fact]
+    public void RestrictionBlockDefaultRemainsOutsideTheProfile()
+    {
+        const string schema = "<xs:schema xmlns:xs='" + Xsd + "' blockDefault='restriction'><xs:element name='r' type='xs:string'/></xs:schema>";
+        var scalar = NativeSchemaSession.Create(schema, Options);
+        var data = NativeSchemaNodeDataSession.Create(schema, Options);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Unsupported, data.Outcome);
         Assert.Null(scalar.Value);
         Assert.Null(data.Value);
     }

@@ -1546,3 +1546,7 @@ The bounded native choice and all profiles now accept direct same-type substitut
 ## Explicit block controls on global atomic elements (1 December 2026)
 
 The bounded native global atomic profile now honors explicit substitution and restriction block controls. Focused catalog checks cover all three compositors. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+The bounded native schema profile admits substitution-only blockDefault and explicit block controls on supported local atomic declarations. [Scope and evidence](schema-substitution-block-default/README.md).

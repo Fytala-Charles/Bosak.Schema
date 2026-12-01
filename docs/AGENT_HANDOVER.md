@@ -1716,3 +1716,7 @@ The choice/all substitution candidate follows f1db79d50810340cf172f2f71be34e1014
 ## Explicit block controls on global atomic elements (1 December 2026)
 
 The global element block candidate follows a0ac84f4b4e48bf2bde269e8b38bd3fb45350c8d. Frozen rows reproduce the baseline, and 18 focused catalog observations verify both facades. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+The substitution block default candidate follows fc3eb2074e4b86b8df8a83b49c0302c1aa049ab1. Frozen rows reproduce the baseline, and six focused catalog observations verify both facades. [Scope and evidence](schema-substitution-block-default/README.md).

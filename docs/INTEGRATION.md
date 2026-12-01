@@ -1588,3 +1588,7 @@ Supported choice and all references can assess direct same-type substitution mem
 ## Explicit block controls on global atomic elements (1 December 2026)
 
 Supported global atomic elements honor explicit block flags for head substitution and restricted xsi:type overrides. Members remain independently assessable. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+A substitution-only blockDefault applies to declarations without block. An explicit empty block clears it. Ordinary same-namespace catalog includes require equivalent defaults. [Scope and evidence](schema-substitution-block-default/README.md).

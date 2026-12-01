@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Retain strict wildcard plans on bounded all/choice roots.                                 |
 //                      | Charles Korthout | 0.8   | 27-11-2026     | Admit text-only anyType alternatives with bounded repeated physical-order values.         |
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Allow head and member names within one selected choice particle                          |
+//                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -52,7 +53,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(reference.MinOccurs == 1 && reference.MaxOccurs is >= 1 and <= 16, "Referenced member occurrence outside compositor profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 children.Add(reference); continue;
             }
-            Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed");
+            Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct choice element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);

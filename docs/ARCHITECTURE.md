@@ -1536,3 +1536,7 @@ Supported sequence, choice and all particles share closed name-to-declaration ma
 ## Explicit block controls on global atomic elements (1 December 2026)
 
 Global atomic declarations retain explicit block flags on their canonical identity. Reference expansion and instance type selection consume the relevant flags. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+Canonical element block flags use an explicit value or the admitted schema default. Closed catalog assembly checks the effective default before flattening ordinary same-namespace includes. [Scope and evidence](schema-substitution-block-default/README.md).

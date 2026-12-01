@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Bind closed substitution members to admitted sequence references                         |
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Resolve closed substitution members for all admitted reference particles                 |
 //                      | Charles Korthout | 0.6  | 01-12-2026     | Apply global declaration block controls to head reference expansion                      |
+//                      | Charles Korthout | 0.7  | 01-12-2026     | Resolve schema substitution defaults and explicit declaration overrides                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -43,9 +44,28 @@ internal sealed partial class NativeDecimalSchema
 {
  private static NativeElementBlock ReadElementBlock(XElement source, NativeType type)
  {
-  if (source.Attribute("block") is not { } attribute) return NativeElementBlock.None;
-  Require(source.Parent?.Name == Xs + "schema" && !type.IsComplex && !type.IsCompound,
-   "Block is supported only on global atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+  if (source.Attribute("block") is not { } attribute)
+  {
+   var schema = source.Ancestors(Xs + "schema").FirstOrDefault();
+   return schema is null ? NativeElementBlock.None : ReadSchemaBlockDefault(schema);
+  }
+
+  Require(!type.IsComplex && !type.IsCompound,
+   "An explicit block is supported only on atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+  return ParseElementBlock(attribute);
+ }
+
+ private static NativeElementBlock ReadSchemaBlockDefault(XElement schema)
+ {
+  if (schema.Attribute("blockDefault") is not { } attribute) return NativeElementBlock.None;
+  var flags = ParseElementBlock(attribute);
+  Require((flags & ~NativeElementBlock.Substitution) == 0,
+   "Only substitution is supported in schema blockDefault.", NativeDecimalUnsupportedReason.DeclarationShape);
+  return flags;
+ }
+
+ private static NativeElementBlock ParseElementBlock(XAttribute attribute)
+ {
   Require(attribute.Value.Length <= 256, "Element block capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
   var lexical = Collapse(attribute.Value);
   if (lexical == "#all") return NativeElementBlock.Extension | NativeElementBlock.Restriction | NativeElementBlock.Substitution;

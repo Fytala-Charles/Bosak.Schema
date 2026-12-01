@@ -78,3 +78,7 @@ The native profile implements direct same-type substitution for supported non-ov
 ## Explicit block controls on global atomic elements (1 December 2026)
 
 The native profile implements explicit block controls on supported global atomic-typed elements. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+The native profile implements substitution-only schema block defaults and explicit local atomic block overrides. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](schema-substitution-block-default/README.md).

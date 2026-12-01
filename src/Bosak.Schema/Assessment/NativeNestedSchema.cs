@@ -65,6 +65,7 @@
 //                      | Charles Korthout | 0.49  | 01-12-2026     | Match closed same-type members and preserve actual declaration attribution               |
 //                      | Charles Korthout | 0.50  | 01-12-2026     | Share particle matching and registration with choice and all groups                      |
 //                      | Charles Korthout | 0.51  | 01-12-2026     | Admit explicit block attributes on supported global atomic elements                      |
+//                      | Charles Korthout | 0.52  | 01-12-2026     | Accept explicit block overrides on admitted atomic sequence elements                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -271,7 +272,7 @@ internal sealed partial class NativeDecimalSchema
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
                 }
-                Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed");
+                Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
                 var name = Name(local);
                 var ns = Form(local, "form", defaultForm) == "qualified" ? targetNamespace : "";
                 Require(names.Add(XName.Get(name, ns)), "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);

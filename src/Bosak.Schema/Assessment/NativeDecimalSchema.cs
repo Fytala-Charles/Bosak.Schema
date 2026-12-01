@@ -102,6 +102,7 @@
 //                      | Charles Korthout | 1.63  | 01-12-2026     | Store direct sequence alternatives with original global declarations                     |
 //                      | Charles Korthout | 1.64  | 01-12-2026     | Unify direct particle declaration matching across compositors                            |
 //                      | Charles Korthout | 1.65  | 01-12-2026     | Keep block controls on the canonical element declaration                                 |
+//                      | Charles Korthout | 1.66  | 01-12-2026     | Admit substitution-only schema defaults and atomic local declarations                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -167,7 +168,11 @@ internal sealed partial class NativeDecimalSchema
             if (mixedProfile) PrepareConditionalInclusion(root, cancellationToken);
             if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken);
             if (mixedProfile) root.AddAnnotation(new NativeValueConstraintCompilation(limits, maxStringCharacters!.Value, cancellationToken));
-            if (mixedProfile) Attributes(root, "version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "defaultAttributes");
+            if (mixedProfile)
+            {
+                Attributes(root, "version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "defaultAttributes", "blockDefault");
+                _ = ReadSchemaBlockDefault(root);
+            }
             else Attributes(root, "version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault");
             var attributeForm = mixedProfile ? Form(root, "attributeFormDefault", "unqualified") : "unqualified";
             Require(root.Attribute("version") is null || (string?)root.Attribute("version") == "1.1", "Only schema version 1.1 is admitted.");
@@ -403,7 +408,7 @@ internal sealed partial class NativeDecimalSchema
         {
             cancellationToken.ThrowIfCancellationRequested();
             Require(declaration.Name == Xs + "element", "Only local decimal elements are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
-            if (stringType is not null) Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed"); else Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form");
+            if (stringType is not null) Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block"); else Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form");
             var inline = Elements(declaration);
             var name = Name(declaration);
             var namespaceUri = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";

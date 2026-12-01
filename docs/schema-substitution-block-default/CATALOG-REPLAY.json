@@ -1,0 +1,62 @@
+[
+  {
+    "id": "inherited",
+    "stage": "substitution-block-default",
+    "caseId": "member",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "inherited",
+    "stage": "substitution-block-default",
+    "caseId": "member",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "cleared",
+    "stage": "substitution-block-default",
+    "caseId": "member",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "cleared",
+    "stage": "substitution-block-default",
+    "caseId": "member",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "conflict",
+    "stage": "substitution-block-default",
+    "caseId": "member",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "conflict",
+    "stage": "substitution-block-default",
+    "caseId": "member",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]
