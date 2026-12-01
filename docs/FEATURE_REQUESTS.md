@@ -1494,3 +1494,7 @@ The Unicode digit escape closes the SKU refusal recorded during 0.56.0 qualifica
 ## XSD word escape candidate (1 December 2026)
 
 The bounded regex candidate covers the XSD word and nonword escapes. The original authored SP-053 instance is admitted through both facades. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded regex candidate now covers all ten multi-character escapes. Original cases SP-052 and NP-067 compile and reach instance assessment. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).

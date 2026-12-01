@@ -1536,3 +1536,7 @@ The Unicode digit escape candidate admits the checked-in SKU schema through `Nat
 ## XSD word escape candidate (1 December 2026)
 
 The bounded regex candidate accepts XSD word and nonword escapes through both public facades. Their categories include combining marks and symbols as word characters, and classify underscore as punctuation. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded regex candidate supports XML name-start, name-character and nondigit pattern escapes and their defined complement behavior. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).

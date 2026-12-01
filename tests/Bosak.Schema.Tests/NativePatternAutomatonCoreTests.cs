@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 01-12-2026     | Verify digit escapes in positive and negative character classes                          |
 //                      | Charles Korthout | 0.3   | 01-12-2026     | Exercise XSD word and nonword Unicode categories                                         |
+//                      | Charles Korthout | 0.4   | 01-12-2026     | Exercise XML name and nondigit escape boundaries                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -59,6 +60,32 @@ public sealed class NativePatternAutomatonCoreTests
     [InlineData(@"[\W]", "\u200D", true)]
     [InlineData(@"[\W]", "\U0001F600", false)]
     public void WordEscapeCategories(string pattern, string input, bool expected)
+    {
+        var compiled = NativePattern.Compile(pattern, new(default));
+        Assert.Equal(expected, compiled.Match(input, new(default)));
+    }
+    /// <summary>Checks name productions and complements across XML scalar boundaries.</summary>
+    /// <param name="pattern">Bounded pattern containing an escape.</param>
+    /// <param name="input">Single Unicode scalar to match.</param>
+    /// <param name="expected">Expected class membership.</param>
+    [Theory]
+    [InlineData(@"\i", ":", true)]
+    [InlineData(@"\i", "0", false)]
+    [InlineData(@"\i", "\U000EFFFF", true)]
+    [InlineData(@"\i", "\U000F0000", false)]
+    [InlineData(@"[\I]", ":", false)]
+    [InlineData(@"[\I]", "0", true)]
+    [InlineData(@"\c", ":", true)]
+    [InlineData(@"\c", "0", true)]
+    [InlineData(@"\c", "\u0301", true)]
+    [InlineData(@"\c", " ", false)]
+    [InlineData(@"[\C]", "-", false)]
+    [InlineData(@"[\C]", " ", true)]
+    [InlineData(@"\D", "1", false)]
+    [InlineData(@"\D", "\u0661", false)]
+    [InlineData(@"\D", "\U0001D7CF", false)]
+    [InlineData(@"\D", "\u00B2", true)]
+    public void NameAndNondigitEscapeCategories(string pattern, string input, bool expected)
     {
         var compiled = NativePattern.Compile(pattern, new(default));
         Assert.Equal(expected, compiled.Match(input, new(default)));

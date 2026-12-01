@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6 | 26-11-2026     | Admit digit escapes only for already validated numeric lexical alphabets |
 //                      | Charles Korthout | 0.7   | 01-12-2026     | Match XSD digit escapes against Unicode decimal digits                                   |
 //                      | Charles Korthout | 0.8   | 01-12-2026     | Support XSD word and nonword escapes                                                     |
+//                      | Charles Korthout | 0.9   | 01-12-2026     | Support the remaining XSD multi-character escapes                                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -61,7 +62,11 @@ internal sealed class NativePattern
     { if (!value) throw new NativeProfileException(NativeOutcome.Invalid, "Malformed bounded XSD pattern.", NativeDecimalUnsupportedReason.ValueType); }
     private static void Unsupported() => throw new NativeProfileException(NativeOutcome.Unsupported,
         "Pattern syntax is outside the finite subset.", NativeDecimalUnsupportedReason.ValueType);
-    private enum MemberKind { Range, Space, NonSpace, DecimalDigit, Word, NonWord }
+    private enum MemberKind
+    {
+        Range, Space, NonSpace, DecimalDigit, NonDecimalDigit, Word, NonWord,
+        NameStart, NonNameStart, NameCharacter, NonNameCharacter
+    }
 
     private sealed record Member(int Low, int High, MemberKind Kind = MemberKind.Range)
     { internal bool Single => Kind == MemberKind.Range && Low == High; }
@@ -78,6 +83,11 @@ internal sealed class NativePattern
                     MemberKind.Space => rune.Value is 0x20 or 9 or 10 or 13,
                     MemberKind.NonSpace => rune.Value is not (0x20 or 9 or 10 or 13),
                     MemberKind.DecimalDigit => Rune.IsDigit(rune),
+                    MemberKind.NonDecimalDigit => !Rune.IsDigit(rune),
+                    MemberKind.NameStart => NativeInterchangeParser.IsXmlNameStart(rune.Value, allowColon: true),
+                    MemberKind.NonNameStart => !NativeInterchangeParser.IsXmlNameStart(rune.Value, allowColon: true),
+                    MemberKind.NameCharacter => NativeInterchangeParser.IsXmlNameCharacter(rune.Value, allowColon: true),
+                    MemberKind.NonNameCharacter => !NativeInterchangeParser.IsXmlNameCharacter(rune.Value, allowColon: true),
                     MemberKind.Word => IsWord(rune),
                     MemberKind.NonWord => !IsWord(rune),
                     _ => rune.Value >= member.Low && rune.Value <= member.High
@@ -224,10 +234,22 @@ internal sealed class NativePattern
                 Valid(index < text.Length); char code = text[index++];
                 if (numericAlphabet && code == 'd') return new(new(0x30, 0x39));
                 if (numericAlphabet && code == 'p' && text.AsSpan(index).StartsWith("{Nd}", StringComparison.Ordinal)) { index += 4; return new(new(0x30, 0x39)); }
-                if (code == 'd') return new(new(0, 0, MemberKind.DecimalDigit));
-                if (code is 'w' or 'W') return new(new(0, 0, code == 'w' ? MemberKind.Word : MemberKind.NonWord));
-                if (code is 'D' or 'i' or 'I' or 'c' or 'C' or 'p' or 'P') Unsupported();
-                if (code is 's' or 'S') return new(new(0, 0, code == 's' ? MemberKind.Space : MemberKind.NonSpace));
+                var kind = code switch
+                {
+                    'd' => MemberKind.DecimalDigit,
+                    'D' => MemberKind.NonDecimalDigit,
+                    'w' => MemberKind.Word,
+                    'W' => MemberKind.NonWord,
+                    'i' => MemberKind.NameStart,
+                    'I' => MemberKind.NonNameStart,
+                    'c' => MemberKind.NameCharacter,
+                    'C' => MemberKind.NonNameCharacter,
+                    's' => MemberKind.Space,
+                    'S' => MemberKind.NonSpace,
+                    _ => MemberKind.Range
+                };
+                if (kind != MemberKind.Range) return new(new(0, 0, kind));
+                if (code is 'p' or 'P') Unsupported();
                 int value = code switch { 'n' => 10, 'r' => 13, 't' => 9, _ => code };
                 Valid("nrt\\|.-^?*+{}()[]".Contains(code)); return new(new(value, value));
             }

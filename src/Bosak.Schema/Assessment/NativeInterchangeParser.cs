@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 26-11-2026     | Support bounded text datatypes and inherited normalization facets |
+//                      | Charles Korthout | 0.3   | 01-12-2026     | Share XML name scalar predicates with XSD patterns                                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -91,16 +92,24 @@ internal static class NativeInterchangeParser
         while (!remaining.IsEmpty)
         {
             if (Rune.DecodeFromUtf16(remaining, out var rune, out var consumed) != System.Buffers.OperationStatus.Done) return false;
-            var c = rune.Value;
-            var start = allowColon && c == ':' || c is '_' or >= 'A' and <= 'Z' or >= 'a' and <= 'z' or
-                >= 0xC0 and <= 0xD6 or >= 0xD8 and <= 0xF6 or >= 0xF8 and <= 0x2FF or
-                >= 0x370 and <= 0x37D or >= 0x37F and <= 0x1FFF or >= 0x200C and <= 0x200D or
-                >= 0x2070 and <= 0x218F or >= 0x2C00 and <= 0x2FEF or >= 0x3001 and <= 0xD7FF or
-                >= 0xF900 and <= 0xFDCF or >= 0xFDF0 and <= 0xFFFD or >= 0x10000 and <= 0xEFFFF;
-            if (!start && (first && !token || c is not ('-' or '.' or >= '0' and <= '9' or 0xB7 or >= 0x300 and <= 0x36F or >= 0x203F and <= 0x2040))) return false;
+            var valid = first && !token
+                ? IsXmlNameStart(rune.Value, allowColon)
+                : IsXmlNameCharacter(rune.Value, allowColon);
+            if (!valid) return false;
             first = false;
             remaining = remaining[consumed..];
         }
         return true;
     }
+
+    internal static bool IsXmlNameStart(int scalar, bool allowColon) =>
+        allowColon && scalar == ':' || scalar is '_' or >= 'A' and <= 'Z' or >= 'a' and <= 'z' or
+            >= 0xC0 and <= 0xD6 or >= 0xD8 and <= 0xF6 or >= 0xF8 and <= 0x2FF or
+            >= 0x370 and <= 0x37D or >= 0x37F and <= 0x1FFF or >= 0x200C and <= 0x200D or
+            >= 0x2070 and <= 0x218F or >= 0x2C00 and <= 0x2FEF or >= 0x3001 and <= 0xD7FF or
+            >= 0xF900 and <= 0xFDCF or >= 0xFDF0 and <= 0xFFFD or >= 0x10000 and <= 0xEFFFF;
+
+    internal static bool IsXmlNameCharacter(int scalar, bool allowColon) =>
+        IsXmlNameStart(scalar, allowColon) ||
+        scalar is '-' or '.' or >= '0' and <= '9' or 0xB7 or >= 0x300 and <= 0x36F or >= 0x203F and <= 0x2040;
 }

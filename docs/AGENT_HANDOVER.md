@@ -1664,3 +1664,7 @@ The Unicode digit escape implementation is in the isolated `experiment/schema-un
 ## XSD word escape candidate (1 December 2026)
 
 The XSD word escape candidate follows the package-qualified Unicode digit escape at 17c764e9f698b3da3a7dc46c2d2fa9d4a3bc5dfa. SP-053 moves from Unsupported at compile time to Valid at assessment in both facades. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The name and nondigit escape candidate follows a16d30ecf12892f41a79d9d296d1b2dcd1dd74f7. The original SP-052 instance validates in both facades and the original NP-067 instance is rejected at assessment. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).

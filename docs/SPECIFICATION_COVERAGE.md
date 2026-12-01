@@ -26,3 +26,7 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## XSD word escape candidate (1 December 2026)
 
 The bounded regex candidate implements XSD 1.1 Datatypes Appendix G.4.2.5 word and nonword escapes. SP-053 is an added authored admission. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded regex candidate covers all ten multi-character escapes defined by XSD 1.1 Datatypes Appendix G.4.2.5. General Unicode category and block escapes and character-class subtraction are separate grammar gaps. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).

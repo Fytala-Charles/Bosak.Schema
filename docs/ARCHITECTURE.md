@@ -1484,3 +1484,7 @@ The bounded native automaton candidate uses a Unicode-scalar decimal-digit predi
 ## XSD word escape candidate (1 December 2026)
 
 The bounded native automaton applies the runtime Unicode category to each scalar for the XSD word and nonword escapes, using the existing per-member work accounting. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded native matcher and native name-family lexical checks share the XML 1.0 name-start and name-character predicates. Pattern name escapes include colon. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
