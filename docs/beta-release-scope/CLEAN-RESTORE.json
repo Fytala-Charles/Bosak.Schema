@@ -1,0 +1,46 @@
+{
+    "date":  "2026-12-01",
+    "pushedHead":  "7a7ed6656cf191ab810ffe82d911774c3983f72f",
+    "workflow":  "Fresh consumer build and invoice smoke from the exact qualified package in an offline feed with an initially empty package cache",
+    "package":  "Bosak.Schema.0.56.0-alpha.0.114.nupkg",
+    "packageSha256":  "e06fbaf105deb0a9a297d63e43fed52bcecebb829d9b3ad58572509b50be1672",
+    "schemaDllSha256":  "035bd009a277fa405bfafa6c3a2b47cbc3ff986c5a02cc847e8778055299a3dd",
+    "resolvedLibraries":  [
+                              "Bosak.Schema/0.56.0-alpha.0.114",
+                              "Bosak.XPath.Api/1.86.0",
+                              "Bosak.XPath.Compiler/1.86.0",
+                              "Bosak.XPath.Core/1.86.0",
+                              "Bosak.XPath.Parser/1.86.0",
+                              "Bosak.XPath.Providers/1.86.0",
+                              "Bosak.XPath.Runtime/1.86.0",
+                              "Bosak.XPath.Standard/1.86.0",
+                              "Bosak.XQuery/1.86.0",
+                              "Bosak.Xslt/1.86.0"
+                          ],
+    "allResolvedLibrariesArePackages":  true,
+    "restoredDllHashesMatched":  true,
+    "candidateBuildWarnings":  0,
+    "invoice":  {
+                    "originalInvoice":  true,
+                    "bothFacades":  true,
+                    "exactValues":  [
+                                        "10",
+                                        "5"
+                                    ],
+                    "originalXml":  true,
+                    "capacityRecovery":  true,
+                    "cancellationRecovery":  true,
+                    "expiredReadsRefused":  true,
+                    "detachedValuesRetained":  true
+                },
+    "namespaceMigrationSmoke":  {
+                                    "facade":  "NativeDecimalSession",
+                                    "candidateSchema":  "Valid",
+                                    "originalUnqualifiedInvoice":  "Invalid",
+                                    "invoiceWithRootNamespace":  "Valid",
+                                    "exactValues":  [
+                                                        "10",
+                                                        "5"
+                                                    ]
+                                }
+}

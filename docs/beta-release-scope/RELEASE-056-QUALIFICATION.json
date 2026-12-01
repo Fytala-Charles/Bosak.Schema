@@ -1,0 +1,25 @@
+{
+    "date":  "2026-12-01",
+    "releaseLine":  "0.56.0",
+    "implementationCommit":  "e024c7441de6510bcc9625746b98559e6f1f6d97",
+    "hostedHead":  "16dfa52b99137fbbc912adff9e4651303f79dcac",
+    "hostedRun":  46609124350,
+    "package":  "Bosak.Schema.0.56.0-alpha.0.114.nupkg",
+    "packageSha256":  "e06fbaf105deb0a9a297d63e43fed52bcecebb829d9b3ad58572509b50be1672",
+    "schemaDllSha256":  "035bd009a277fa405bfafa6c3a2b47cbc3ff986c5a02cc847e8778055299a3dd",
+    "core":  "1.86.0",
+    "sourcePassed":  31537,
+    "internalPassed":  2238,
+    "publicSourcePassed":  29299,
+    "exactPackagePassed":  29299,
+    "frozenReplaySha256":  {
+                               "pilot":  "a91feed39c78c22fc6cd922268c4a7d35555ffe3167a7d8540fff57b830a17c4",
+                               "structural-1":  "0910412d6094b92b9025523d10c10d3b2d472643885f11dd0e76236663d24df2",
+                               "structural-2":  "8f22dfdc274823fa7a52d0bf717ecfbd4c995e6df8be00d546bef39175917c24",
+                               "datatype":  "dcc1d1673754f6fe66cdae9264c3e5b7f0b073980790a756ee182886731f2be2"
+                           },
+    "allFrozenReplayRecordsByteIdentical":  true,
+    "bothExactPackageInvoiceFacadesPassed":  true,
+    "releaseControlsPassed":  54,
+    "workloadIntegrityControlsPassed":  6
+}

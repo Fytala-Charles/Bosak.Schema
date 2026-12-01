@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13   | 25-11-2026     | Share captured original-node atomization for mixed scalar empty transport |
 //                      | Charles Korthout | 0.14   | 25-11-2026     | Add gated immutable item reads and refuse implicit list flattening |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.22  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -68,9 +69,10 @@ internal sealed class NativeDecimalSessionCore : IDisposable
     }
 
     internal static NativeResult<NativeDecimalSessionCore> CreateMixed(string schema, NativeSchemaSessionOptions options,
-        CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null)
+        CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
+        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeDecimalSessionCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = NativeNodeDataCore.CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

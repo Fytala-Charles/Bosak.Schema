@@ -13,3 +13,7 @@ The [updated matrix with separate experimental evidence](conditional-inclusion-f
 ## Bounded schema version filtering (29 November 2026)
 
 Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XSD 1.1 before native schema checks and catalog discovery. The local candidate passes 31,533 source tests and 29,299 overlapping exact-package consumer tests. The original recovered vc004 case passes through both catalog facades. Type and facet availability predicates remain Unsupported on retained nodes. API 55/663 and nine signed Core 1.86.0 payloads match the prior qualified identities. [Scope and qualification](version-filtering/README.md).
+
+## Bounded chameleon source contexts (29 November 2026)
+
+Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md). The bounded profile carries no general XSD 1.1 conformance claim.

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "base": "83b0279ac7ff3d046a614731cd1219606a575258",
+  "mode": "production",
+  "recordedBeforeImplementation": true,
+  "source": {
+    "url": "https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/",
+    "sha256": "5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a",
+    "sections": [
+      "4.2.1",
+      "4.2.3",
+      "4.2.6.2",
+      "F.1"
+    ]
+  },
+  "profile": "Explicit closed native catalog; no-namespace named scalar restrictions and finite includes under a nonempty qualified target namespace.",
+  "deviations": [
+    "Only restriction base QName references are projected. The scalar built-in bases are decimal, integer, string, boolean and QName; custom bases must resolve within the projected library context.",
+    "Lists, unions, anonymous bases, assertions, local declarations, default groups, and chameleon imports are outside this profile. Effective self-import is Invalid.",
+    "Closed URI resolution, original catalog budgets, and the assembled-text ceiling still apply. No ambient schema retrieval.",
+    "QName literals retain source scope. Refuse enumeration values when an aggregate-only prefix binding could change their interpretation.",
+    "Original-source coordinates are private, scoped to one compilation, and retained on the projected canonical scalar type."
+  ],
+  "productionAdoption": true,
+  "experimentalAdoption": false,
+  "reviewedExperiment": "4664c56f8bbfde5d14d80bde466edc40cc221c26",
+  "experimentalPullRequest": 127
+}
