@@ -182,3 +182,7 @@ The original open013 positive case now compiles and validates with its original 
 ## Repeated required sequence particles - 2 December 2026
 
 The required-occurrence change adds authored minimum and maximum coverage. All 748 frozen case observations retain their previous outcomes. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+Both original open007 cases now compile and reach the expected valid and invalid assessments. The other frozen observations retain their outcomes. [Adoption and verification](open007-interleave/ADOPTION.md)

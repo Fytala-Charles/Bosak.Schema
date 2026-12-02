@@ -1359,6 +1359,24 @@
       "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
       "compile": "Valid",
       "outcome": "Invalid"
+    },
+    {
+      "id": "ST-111",
+      "area": "open-content",
+      "contract": "Interleave preserves sequence range with 4 declared children",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- interleaved open content within a counting content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"interleave\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" minOccurs=\"5\" maxOccurs=\"10\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n",
+      "instance": "<doc><a/><extra xmlns=\"http://open.com/\"/><a/><extra xmlns=\"http://open.com/\"/><a/><extra xmlns=\"http://open.com/\"/><a/><extra xmlns=\"http://open.com/\"/></doc>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-112",
+      "area": "open-content",
+      "contract": "Interleave preserves sequence range with 11 declared children",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- interleaved open content within a counting content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"interleave\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" minOccurs=\"5\" maxOccurs=\"10\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n",
+      "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/></doc>",
+      "compile": "Valid",
+      "outcome": "Invalid"
     }
   ]
 }

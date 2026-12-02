@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Assess the unchanged open010 pair through both facades                                  |
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Assess the unchanged open011 and open012 fixtures through both facades                   |
 //                      | Charles Korthout | 0.4   | 02-12-2026     | Verify mixed text and suffix matching in the open013 fixture                           |
+//                      | Charles Korthout | 0.5   | 02-12-2026     | Verify the unchanged open007 interleave fixtures through both facades                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -49,12 +50,17 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData("open013", false, false)]
     [InlineData("open013", true, true)]
     [InlineData("open013", true, false)]
+    [InlineData("open007", false, true)]
+    [InlineData("open007", false, false)]
+    [InlineData("open007", true, true)]
+    [InlineData("open007", true, false)]
     public void FrozenOpenContent(string schemaName, bool data, bool valid)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
         var schema = File.ReadAllText(Path.Combine(path, schemaName + ".xsd"));
         var instanceName = schemaName == "open011" ? "open010" : schemaName;
         var mixed = schemaName == "open013";
+        var interleave = schemaName == "open007";
         var xml = File.ReadAllText(Path.Combine(path, instanceName + (valid || mixed ? ".v1.xml" : ".n1.xml")));
         if (mixed && !valid) xml = xml.Replace("http://open.com/", "urn:outside", StringComparison.Ordinal);
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
@@ -68,7 +74,14 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid && mixed)
+            if (valid && interleave)
+            {
+                Assert.Equal("", Assert.Single(document!.ReadElementItems([0])).StringValue);
+                Assert.Equal("", Assert.Single(document.ReadElementItems([13])).StringValue);
+                Assert.True(XNode.DeepEquals(XElement.Parse(xml, LoadOptions.PreserveWhitespace),
+                    XElement.Parse(document.ExportXml(), LoadOptions.PreserveWhitespace)));
+            }
+            else if (valid && mixed)
             {
                 var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
                 Assert.Equal(original.Value, Assert.Single(document!.ReadElementItems([])).StringValue);
@@ -90,7 +103,13 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid && mixed)
+            if (valid && interleave)
+            {
+                Assert.Equal(14, document!.ScalarCount);
+                Assert.True(XNode.DeepEquals(XElement.Parse(xml, LoadOptions.PreserveWhitespace),
+                    XElement.Parse(document.ExportXml(), LoadOptions.PreserveWhitespace)));
+            }
+            else if (valid && mixed)
             {
                 var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
                 Assert.Equal(original.Value, Assert.Single(document!.ReadRootItems()).StringValue);

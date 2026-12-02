@@ -18,6 +18,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Validate explicitly shadowed schema default open content                                 |
 //                      | Charles Korthout | 0.6   | 02-12-2026     | Resolve appliesToEmpty for a bare empty sequence                                        |
+//                      | Charles Korthout | 0.8   | 02-12-2026     | Share bounded wildcard child assessment with interleave                                |
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -95,33 +96,46 @@ internal sealed partial class NativeDecimalSchema
             Collapse((string?)wildcard.Attribute("processContents") ?? "strict") == "lax";
         return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax));
     }
-    private void AssessStrictSuffix(XElement[] nodes,ref int index,NativeDecimalSchema selected,ImmutableArray<NativeElementState>.Builder states,NativePatternBudget budget,CancellationToken token)
+    private NativeStrictAttributeWildcard? Interleave { get; set; }
+
+    private void AssessStrictSuffix(XElement[] nodes, ref int index, NativeDecimalSchema selected,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
     {
-        while(index<nodes.Length)
+        while (index < nodes.Length)
+            AssessOpenContentChild(nodes[index++], selected.StrictSuffix!.NamespaceConstraint, states, budget, token);
+    }
+
+    private void AssessOpenContentChild(XElement node, NativeStrictAttributeWildcard constraint,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        Check(constraint.AllowsName(node.Name, false), "Element does not match the open content namespace.");
+        Require(node.Attribute(XName.Get("type", "http://www.w3.org/2001/XMLSchema-instance")) is null,
+            "Wildcard instance-type selection is outside this bounded profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (!roots.TryGetValue(node.Name, out var global))
         {
-            token.ThrowIfCancellationRequested();var node=nodes[index++];Check(selected.StrictSuffix!.NamespaceConstraint.AllowsName(node.Name,false),"Element does not match suffix namespace.");
-            Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this bounded profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-            if (!roots.TryGetValue(node.Name, out var global))
+            Check(constraint.IsLax, "Strict suffix has no original global declaration.");
+            Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
+                "Undeclared lax wildcard children must be text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var value = node.Value;
+            Require(value.Length <= maxStringCharacters!.Value, "Lax wildcard string capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var type = NamedTypes.Single(t => t.IsAnyType);
+            states.Add(new NativeElementState(null, null, StringValue: value)
             {
-                Check(selected.StrictSuffix.NamespaceConstraint.IsLax, "Strict suffix has no original global declaration.");
-                Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
-                    "Undeclared lax suffix children must be text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
-                var value = node.Value;
-                Require(value.Length <= maxStringCharacters!.Value, "Lax suffix string capacity exceeded.",
-                    NativeDecimalUnsupportedReason.RepresentationCapacity);
-                var type = NamedTypes.Single(t => t.IsAnyType);
-                states.Add(new NativeElementState(null, null, StringValue: value)
-                {
-                    EffectiveType = type,
-                    ActualAtomicType = UntypedAtomicType!,
-                    OriginalName = node.Name
-                });
-                continue;
-            }
-            Require(!global!.Root.Type.IsComplex && !global.Root.Type.IsCompound,"Strict suffix target must be atomic.",NativeDecimalUnsupportedReason.DeclarationShape);
-            InstanceAttributes(node);Check(!node.HasElements,"Atomic suffix cannot contain elements.");
-            Require(node.Nodes().All(n=>n is XText or XComment or XProcessingInstruction),"Suffix XML node outside profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-            states.Add(AssessElementScalar(node,global.Root,budget));
+                EffectiveType = type,
+                ActualAtomicType = UntypedAtomicType!,
+                OriginalName = node.Name
+            });
+            return;
         }
+
+        Require(!global.Root.Type.IsComplex && !global.Root.Type.IsCompound, "Open content target must be atomic.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        InstanceAttributes(node);
+        Check(!node.HasElements, "Atomic wildcard child cannot contain elements.");
+        Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction),
+            "Wildcard XML node outside profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        states.Add(AssessElementScalar(node, global.Root, budget));
     }
 }

@@ -80,6 +80,7 @@
 //                      | Charles Korthout | 0.64  | 02-12-2026     | Reserve one scalar slot for the parent of an extended mixed sequence                     |
 //                      | Charles Korthout | 0.65  | 02-12-2026     | Compile the bounded mixed root through the existing suffix plan                        |
 //                      | Charles Korthout | 0.66  | 02-12-2026     | Admit bounded minima on nested local sequence particles                                 |
+//                      | Charles Korthout | 0.67  | 02-12-2026     | Compile and assess bounded lax interleave in document order                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -276,6 +277,35 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Element(Xs + "openContent") is { } openContent)
+            {
+                var openMembers = Elements(complex);
+                Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                    Elements(schema).Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
+                    openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
+                    "Interleave owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(openContent, "mode");
+                Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "interleave",
+                    "Only explicit interleave is supported on this owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var wildcard = Single(openContent, "any");
+                Attributes(wildcard, "namespace", "processContents");
+                Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
+                    "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+                Attributes(openMembers[1]);
+                var localParticles = Elements(openMembers[1]);
+                Require(localParticles.All(e => e.Name == Xs + "element" && e.Attribute("ref") is null),
+                    "Interleave requires local element particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var particles = CompileParticles(localParticles.ToArray());
+                Require(particles.Any(p => p.Type.IsAnyType) &&
+                    particles.All(p => p.MaxOccurs <= ScalarSequenceOccurrenceLimit &&
+                        (p.Type.IsAnyType || p.Container is null && !p.Type.IsComplex && !p.Type.IsCompound) &&
+                        !constraint.AllowsName(p.ExpandedName, false)),
+                    "Interleave requires bounded leaf particles disjoint from the wildcard.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, particles, [], limits)
+                    { NestedProfile = true, Interleave = constraint };
+            }
             if (root.Type.MixedContent)
             {
                 var mixedMembers = Elements(complex);
@@ -494,11 +524,20 @@ internal sealed partial class NativeDecimalSchema
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
         states.Add(ContainerValueState(element, declaration, effectiveType));
         var nodes = element.Elements().ToArray(); var index = 0;
+        var interleave = plan.Interleave;
+        Require(interleave is null || nodes.Length <= ScalarSequenceOccurrenceLimit,
+            "Interleave child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         foreach (var child in plan.Children)
         {
             var count = 0;
             while (index < nodes.Length)
             {
+                if (interleave?.AllowsName(nodes[index].Name, false) == true)
+                {
+                    AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
+                    continue;
+                }
+
                 var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
@@ -506,7 +545,12 @@ internal sealed partial class NativeDecimalSchema
                     "Repeated scalar sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];
-                if (actual.Container is { } nested) AssessContainer(node, actual, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                if (actual.Container is { } nested)
+                {
+                    Require(interleave is null || !node.HasElements, "Interleaved anyType particles must be leaves.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    AssessContainer(node, actual, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                }
                 else
                 {
                     InstanceAttributes(node);
@@ -518,6 +562,8 @@ internal sealed partial class NativeDecimalSchema
             }
             Check(count >= child.MinOccurs, "Required child is missing or out of order.");
         }
+        while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
+            AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
         Check(index == nodes.Length, "Unexpected child or sequence order.");
         plan.AssessStructuralAssertions(element, cancellationToken);
     }

@@ -1820,3 +1820,7 @@ The unchanged open013 case now validates through both facades. The next open-con
 ## Repeated required sequence particles - 2 December 2026
 
 The open007 diagnostic copies without interleave now compile at the original 5?10 bounds, with implicit anyType and explicit string controls. The next step is bounded interleave with declared-particle priority and preserved wildcard order. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+The unchanged open007 pair now matches through both facades. The next open-content diagnostic is IBM s3_4_1v03, which combines a named empty complex type, implicit interleave, and a relative target namespace. [Adoption and verification](open007-interleave/ADOPTION.md)

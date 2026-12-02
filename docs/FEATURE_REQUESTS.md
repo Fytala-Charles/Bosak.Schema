@@ -1650,3 +1650,7 @@ The bounded schema-default suffix profile now applies to a sole mixed root with 
 ## Repeated required sequence particles - 2 December 2026
 
 The native local sequence profile now covers repeated required particles. Interleave remains pending for open007. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+The bounded open-content profile now supports explicit lax interleave on a sole inline root with a local sequence containing an anyType particle. [Adoption and verification](open007-interleave/ADOPTION.md)

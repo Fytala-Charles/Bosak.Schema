@@ -1692,3 +1692,7 @@ Both native facades preserve the mixed root text and wildcard child order on exp
 ## Repeated required sequence particles - 2 December 2026
 
 Both native facades can assess bounded local sequence particles with minima above one. Counts below the minimum or above the maximum are rejected. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+Both native facades preserve the original child order under the bounded explicit interleave profile, and reject counts outside the declared sequence bounds. [Adoption and verification](open007-interleave/ADOPTION.md)

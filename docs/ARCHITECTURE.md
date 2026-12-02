@@ -1640,3 +1640,7 @@ The bounded mixed inline root uses the existing suffix plan and the existing mix
 ## Repeated required sequence particles - 2 December 2026
 
 Native local sequence plans retain a required particle count above one within the existing occurrence budget. Flat and nested assessment use their existing counting checks. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+The bounded nested sequence plan consumes interleaved lax wildcard children in document order without advancing particle counts. The wildcard namespace is disjoint from declared names. [Adoption and verification](open007-interleave/ADOPTION.md)
