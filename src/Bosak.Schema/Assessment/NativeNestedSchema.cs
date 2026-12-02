@@ -67,6 +67,7 @@
 //                      | Charles Korthout | 0.51  | 01-12-2026     | Admit explicit block attributes on supported global atomic elements                      |
 //                      | Charles Korthout | 0.52  | 01-12-2026     | Accept explicit block overrides on admitted atomic sequence elements                     |
 //                      | Charles Korthout | 0.53  | 01-12-2026     | Admit direct atomic restriction types on closed global substitution members              |
+//                      | Charles Korthout | 0.54  | 02-12-2026     | Admit recorded transitive atomic restrictions in closed substitution groups              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -164,8 +165,8 @@ internal sealed partial class NativeDecimalSchema
                 else
                 {
                     scalarRoot = TryCompileSimpleRoot(element, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
-                    Require(scalarRoot is not null && IsAdmittedSubstitutionType(scalarRoot.Root.Type, inheritedType),
-                        "An explicit member type must be the head type or its direct atomic restriction.", NativeDecimalUnsupportedReason.ValueType);
+                    Require(scalarRoot is not null && IsAdmittedSubstitutionType(scalarRoot.Root.Type, inheritedType, simple),
+                        "An explicit member type must be the head type or reach it through recorded atomic restrictions.", NativeDecimalUnsupportedReason.ValueType);
                 }
             }
             else scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);

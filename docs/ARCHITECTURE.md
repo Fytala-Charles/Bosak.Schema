@@ -1544,3 +1544,7 @@ Canonical element block flags use an explicit value or the admitted schema defau
 ## Direct restriction substitution members (1 December 2026)
 
 The closed substitution compiler verifies explicit direct atomic restriction identity before retaining the member declaration, and filters particle alternatives by the head block flags. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The closed substitution compiler resolves recorded atomic restriction chains by canonical type identity and uses a visited set. [Scope and evidence](atomic-restriction-chain-substitution/README.md).

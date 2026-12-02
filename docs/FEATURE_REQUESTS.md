@@ -1554,3 +1554,7 @@ The bounded native schema profile admits substitution-only blockDefault and expl
 ## Direct restriction substitution members (1 December 2026)
 
 The bounded native substitution profile now admits direct atomic restriction members and honors restriction blocking during reference matching. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The bounded native substitution profile admits a direct member whose atomic type reaches the head through recorded restrictions. [Scope and evidence](atomic-restriction-chain-substitution/README.md).

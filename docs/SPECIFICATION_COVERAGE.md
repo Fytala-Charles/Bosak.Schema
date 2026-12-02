@@ -86,3 +86,7 @@ The native profile implements substitution-only schema block defaults and explic
 ## Direct restriction substitution members (1 December 2026)
 
 The native profile implements direct atomic restriction substitutions across supported sequence, choice and all references. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The native profile implements transitive recorded atomic type restrictions for direct same-namespace substitution affiliations. [Scope and evidence](atomic-restriction-chain-substitution/README.md).

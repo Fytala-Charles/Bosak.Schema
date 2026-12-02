@@ -1596,3 +1596,7 @@ A substitution-only blockDefault applies to declarations without block. An expli
 ## Direct restriction substitution members (1 December 2026)
 
 A direct substitution member may name an admitted atomic type that immediately restricts the head type. Assessment uses member facets and retains the actual declaration. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+A direct substitution member can use a supported atomic type derived through multiple recorded restriction steps. Head restriction blocking still applies. [Scope and evidence](atomic-restriction-chain-substitution/README.md).

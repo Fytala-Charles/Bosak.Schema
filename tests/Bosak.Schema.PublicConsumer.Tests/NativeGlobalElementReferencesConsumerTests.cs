@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Verify separate substitution and restricted instance type controls                       |
 //                      | Charles Korthout | 0.6  | 01-12-2026     | Test schema block defaults, source agreement and local atomic overrides                  |
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Verify direct restriction member facets and block filtering                              |
+//                      | Charles Korthout | 0.8   | 02-12-2026     | Verify transitive member restrictions through both catalog facades                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -500,5 +501,68 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             Assert.Null(scalarDocument);
             Assert.Null(dataDocument);
         }
+    }
+    /// <summary>Checks member facets and head blocking over a recorded restriction chain.</summary>
+    /// <param name="block">The head's block value.</param>
+    /// <param name="xml">Original instance.</param>
+    /// <param name="outcome">Expected assessment.</param>
+    [Theory]
+    [InlineData("", "<r><member>4</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "<r><member>6</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<r><member>1</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "<r><member>4</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "<member>4</member>", NativeSchemaOutcome.Valid)]
+    [InlineData("restriction", "<r><head>6</head></r>", NativeSchemaOutcome.Valid)]
+    public void AtomicRestrictionChainsInSubstitutionGroups(string block, string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/chain.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Floor"><xs:restriction base="xs:integer">
+                <xs:minInclusive value="2"/>
+              </xs:restriction></xs:simpleType>
+              <xs:simpleType name="Window"><xs:restriction base="Floor">
+                <xs:maxInclusive value="5"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="xs:integer" block="{block}"/>
+              <xs:element name="member" type="Window" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, dataResult.Outcome);
+
+        if (outcome != NativeSchemaOutcome.Valid)
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+            return;
+        }
+
+        Assert.NotNull(scalarDocument);
+        Assert.NotNull(dataDocument);
+        var original = XElement.Parse(xml);
+        var nested = original.HasElements;
+        var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
+        var dataValue = dataDocument.ReadElement(nested ? [0] : []);
+        Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+        Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+        Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
+        Assert.Equal(original.Value, dataValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
     }
 }

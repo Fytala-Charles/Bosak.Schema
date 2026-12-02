@@ -1724,3 +1724,7 @@ The substitution block default candidate follows fc3eb2074e4b86b8df8a83b49c0302c
 ## Direct restriction substitution members (1 December 2026)
 
 The direct restriction substitution candidate follows 5a1fed98e402ef3214a6c8eddf76263a8922671d. Frozen rows reproduce the baseline. Both facades pass focused catalog controls. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The atomic restriction-chain candidate follows 5aa4b55f890c1029f8b6110bc029d8a3d428fd6c. [Scope and evidence](atomic-restriction-chain-substitution/README.md).

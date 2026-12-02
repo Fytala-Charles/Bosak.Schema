@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6  | 01-12-2026     | Apply global declaration block controls to head reference expansion                      |
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Resolve schema substitution defaults and explicit declaration overrides                  |
 //                      | Charles Korthout | 0.8  | 01-12-2026     | Filter direct restricted substitution members using the head block flags                 |
+//                      | Charles Korthout | 0.9  | 02-12-2026     | Follow recorded atomic restriction chains with canonical type identity                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -75,13 +76,22 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static bool IsAdmittedSubstitutionType(NativeType member, NativeType head)
+ private static bool IsAdmittedSubstitutionType(NativeType member, NativeType head,
+  IReadOnlyDictionary<XName, NativeType> simple)
  {
   if (ReferenceEquals(member, head)) return true;
-  if (member.IsComplex || member.IsCompound || head.IsComplex || head.IsCompound) return false;
-  return member.DerivationBase is { } direct
-   ? ReferenceEquals(direct, head)
-   : head.Name is { } name && member.BaseName == XName.Get(name, head.NamespaceUri);
+  if (head.IsComplex || head.IsCompound) return false;
+
+  var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
+  for (NativeType? current = member; current is not null && visited.Add(current);)
+  {
+   if (current.IsComplex || current.IsCompound) return false;
+   if (ReferenceEquals(current, head)) return true;
+   current = current.DerivationBase ??
+    (current.BaseName is { } baseName ? simple.GetValueOrDefault(baseName) : null);
+  }
+
+  return false;
  }
 
  private static NativeElementBlock ParseElementBlock(XAttribute attribute)
