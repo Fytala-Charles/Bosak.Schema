@@ -154,3 +154,51 @@ The native profile implements integer-family xsi:type selection on built-in deci
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 The native profile can assess the original orders catalog within the existing scalar budget. Extended sole scalar sequences under mixed parents reserve one of the 16 slots for the parent. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The explicit mode="none" follow-up adds coverage for closed inline root atomic sequences and leaves all 748 frozen case observations unchanged. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The empty-sequence strict suffix slice adds authored coverage. The 748 frozen case observations retain their previous outcomes. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The empty-sequence lax suffix adds authored coverage. The 748 unchanged frozen observations retain their previous outcomes. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The original open010 pair now compiles and reaches the expected valid and invalid assessments. The existing frozen fixture bytes are retained. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+The original open011 and open012 positive and negative instances now compile and reach their expected assessments. Their original fixture bytes are retained. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The original open013 positive case now compiles and validates with its original mixed XML. Other frozen observations retain their outcomes. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+The required-occurrence change adds authored minimum and maximum coverage. All 748 frozen case observations retain their previous outcomes. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+Both original open007 cases now compile and reach the expected valid and invalid assessments. The other frozen observations retain their outcomes. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The original IBM s3_4_1v03 case now compiles and validates. Other frozen observations retain their outcomes. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The imported empty complex-type slice adds authored catalog coverage. The frozen observations retain their previous outcomes. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+The foreign group import slice adds authored catalog coverage while retaining the existing frozen case outcomes. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+Both original open205 instances now reach their expected assessments through the recovered catalog. The single-text replay retains its existing results for the same cases because it cannot supply the import. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

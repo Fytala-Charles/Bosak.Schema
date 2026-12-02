@@ -11,9 +11,16 @@
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.4   | 02-12-2026     | Assess bounded explicit lax suffixes on empty sequences                                  |
+//                      | Charles Korthout | 0.3   | 02-12-2026     | Admit explicit closed content on bounded sequences                                       |
 //                      | Charles Korthout | 0.2   | 28-11-2026     | Refuse excluded instance type before declaration lookup                                  |
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.5   | 02-12-2026     | Validate explicitly shadowed schema default open content                                 |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Resolve appliesToEmpty for a bare empty sequence                                        |
+//                      | Charles Korthout | 0.8   | 02-12-2026     | Share bounded wildcard child assessment with interleave                                |
+//                      | Charles Korthout | 0.9   | 02-12-2026     | Reuse lax interleave wildcard compilation on named empty owners                        |
+//                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -23,25 +30,122 @@ internal sealed partial class NativeDecimalSchema
     private sealed record NativeSuffixOpenContent(NativeStrictAttributeWildcard NamespaceConstraint);
     private NativeSuffixOpenContent? StrictSuffix { get; set; }
     private static List<XElement> StrictSuffixContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
+    private static void PrepareDefaultOpenContent(List<XElement> globals, string targetNamespace)
+    {
+        if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
+
+        var emptyOwner = FindDefaultOpenContentEmptyOwner(globals);
+        if (emptyOwner is null && globals.Skip(1).Any(e => e.Name != Xs + "element" ||
+            e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
+            return;
+
+        var schemaDefault = globals[0];
+        Attributes(schemaDefault, "mode", "appliesToEmpty");
+        var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
+        Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
+        var appliesToEmpty = Collapse((string?)schemaDefault.Attribute("appliesToEmpty") ?? "false");
+        Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
+        var children = Elements(schemaDefault);
+        Check(children.Count == 1 && children[0].Name == Xs + "any", "Default open content requires one wildcard.");
+        var wildcard = children[0];
+        Attributes(wildcard, "namespace", "processContents");
+        var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        if (emptyOwner is not null)
+        {
+            Require(mode == "suffix" && !constraint.IsSkip, "Empty owner requires a strict or lax schema suffix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            if (appliesToEmpty is "true" or "1" || ReadMixedContent(emptyOwner))
+                emptyOwner.AddAnnotation(new NativeSuffixOpenContent(constraint));
+        }
+        globals.RemoveAt(0);
+    }
+
+    private static XElement? FindDefaultOpenContentEmptyOwner(List<XElement> globals)
+    {
+        if (globals.Count != 2 || globals[1].Name != Xs + "element" ||
+            globals[1].Parent?.Attribute("defaultAttributes") is not null ||
+            Elements(globals[1]) is not { Count: 1 } children)
+            return null;
+
+        var owner = children[0];
+        if (owner.Name != Xs + "complexType" || owner.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "mixed") ||
+            owner.Attribute("mixed") is not null && !ReadMixedContent(owner) ||
+            Elements(owner) is not { Count: 1 } members)
+            return null;
+
+        var sequence = members[0];
+        return sequence.Name == Xs + "sequence" && sequence.Attributes().All(a => a.IsNamespaceDeclaration) &&
+            Elements(sequence).Count == 0 ? owner : null;
+    }
+
     private static NativeSuffixOpenContent? ReadStrictSuffix(XElement complex, string targetNamespace, bool native)
     {
-        var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;
-        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Strict suffix owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
-        Attributes(opens[0],"mode");Require(Collapse((string?)opens[0].Attribute("mode")??"interleave")=="suffix","Only explicit suffix is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);
-        var wildcard=Single(opens[0],"any");Attributes(wildcard,"namespace","processContents");
-        return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard,targetNamespace));
-    }
-    private void AssessStrictSuffix(XElement[] nodes,ref int index,NativeDecimalSchema selected,ImmutableArray<NativeElementState>.Builder states,NativePatternBudget budget,CancellationToken token)
-    {
-        while(index<nodes.Length)
+        var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return complex.Annotation<NativeSuffixOpenContent>();
+        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Open content owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
+        var openContent = opens[0];
+        Attributes(openContent, "mode");
+        var mode = Collapse((string?)openContent.Attribute("mode") ?? "interleave");
+        if (mode == "none")
         {
-            token.ThrowIfCancellationRequested();var node=nodes[index++];Check(selected.StrictSuffix!.NamespaceConstraint.AllowsName(node.Name,false),"Element does not match suffix namespace.");
-            Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this bounded profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-            Check(roots.TryGetValue(node.Name,out var global),"Strict suffix has no original global declaration.");
-            Require(!global!.Root.Type.IsComplex && !global.Root.Type.IsCompound,"Strict suffix target must be atomic.",NativeDecimalUnsupportedReason.DeclarationShape);
-            InstanceAttributes(node);Check(!node.HasElements,"Atomic suffix cannot contain elements.");
-            Require(node.Nodes().All(n=>n is XText or XComment or XProcessingInstruction),"Suffix XML node outside profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-            states.Add(AssessElementScalar(node,global.Root,budget));
+            Check(Elements(openContent).Count == 0, "Open content with mode none cannot contain a wildcard.");
+            return null;
         }
+
+        Require(mode == "suffix", "Only explicit none and suffix are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var wildcard=Single(openContent,"any");Attributes(wildcard,"namespace","processContents");
+        var allowLax = Elements(members[1]).Count == 0 &&
+            Collapse((string?)wildcard.Attribute("processContents") ?? "strict") == "lax";
+        return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax));
+    }
+    private NativeStrictAttributeWildcard? Interleave { get; set; }
+
+    private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace)
+    {
+        var wildcard = Single(openContent, "any");
+        Attributes(wildcard, "namespace", "processContents");
+        Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
+            "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+    }
+
+    private void AssessStrictSuffix(XElement[] nodes, ref int index, NativeDecimalSchema selected,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
+    {
+        while (index < nodes.Length)
+            AssessOpenContentChild(nodes[index++], selected.StrictSuffix!.NamespaceConstraint, states, budget, token);
+    }
+
+    private void AssessOpenContentChild(XElement node, NativeStrictAttributeWildcard constraint,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        Check(constraint.AllowsName(node.Name, false), "Element does not match the open content namespace.");
+        Require(node.Attribute(XName.Get("type", "http://www.w3.org/2001/XMLSchema-instance")) is null,
+            "Wildcard instance-type selection is outside this bounded profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (!roots.TryGetValue(node.Name, out var global))
+        {
+            Check(constraint.IsLax, "Strict suffix has no original global declaration.");
+            Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
+                "Undeclared lax wildcard children must be text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var value = node.Value;
+            Require(value.Length <= maxStringCharacters!.Value, "Lax wildcard string capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var type = NamedTypes.Single(t => t.IsAnyType);
+            states.Add(new NativeElementState(null, null, StringValue: value)
+            {
+                EffectiveType = type,
+                ActualAtomicType = UntypedAtomicType!,
+                OriginalName = node.Name
+            });
+            return;
+        }
+
+        Require(!global.Root.Type.IsComplex && !global.Root.Type.IsCompound, "Open content target must be atomic.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        InstanceAttributes(node);
+        Check(!node.HasElements, "Atomic wildcard child cannot contain elements.");
+        Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction),
+            "Wildcard XML node outside profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        states.Add(AssessElementScalar(node, global.Root, budget));
     }
 }

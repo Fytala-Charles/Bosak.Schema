@@ -1792,3 +1792,59 @@ The integer instance-type candidate follows 0e88c4d5b4df7ed630b5884c3c3b5dc8c029
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 The orders candidate was selected from a clean restore of the published 0.56.0-beta.1 package. The unchanged orders schema and instance advance from Unsupported to Valid in both catalog facades. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The explicit closed-content follow-up is based on 4524099427b58692082dfb7632d2c8be8057dfca. It reconciles the malformed closed-content expectation and adds valid and invalid instance cases through both facades. Replay found no frozen admissions. The next conformance target is to isolate the first compiler refusal on an unchanged lax-suffix fixture and qualify it against both facades. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The strict suffix now survives an empty sequence. The follow-up is bounded lax element projection. Qualify undeclared matching leaves and preserve the original type and validation errors for declared matching children before admitting schema default precedence. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The open010 diagnostic copy with only the schema default removed now yields Valid and Invalid for the original instance pair. Next, implement bounded explicit-over-default precedence and replay the unchanged schema through both facades. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The unchanged open010 positive and negative inputs now match through both facades. The next frozen pair of schemas is open011 and open012, which distinguish appliesToEmpty true from false on a bare empty sequence. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+The unchanged open011 and open012 fixtures now match. The next open-content target is open013, where a mixed owner can inherit its schema default even with appliesToEmpty set to false. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The unchanged open013 case now validates through both facades. The next open-content diagnostic is open007, which combines interleave, occurrence counting and implicit anyType particles. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+The open007 diagnostic copies without interleave now compile at the original 5?10 bounds, with implicit anyType and explicit string controls. The next step is bounded interleave with declared-particle priority and preserved wildcard order. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+The unchanged open007 pair now matches through both facades. The next open-content diagnostic is IBM s3_4_1v03, which combines a named empty complex type, implicit interleave, and a relative target namespace. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The unchanged IBM s3_4_1v03 case now matches. The next open-content cohort case to diagnose is open205, using the recovered import closure and both catalog facades. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Foreign component isolation for open205 - 2 December 2026
+
+The current catalog assembly rejects the root default attribute group reference. Without that reference, imported complex types and attribute groups separately hit the foreign simple-type whitelist. The next implementation target is closed-catalog resolution of named empty complex types under original source namespaces. [Diagnostic and controls](open205-import-diagnostic/README.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The open205 diagnostic variant retaining only the original foreign complex type now assembles and compiles through both catalog facades. Next, isolate qualified foreign attribute-group uses and source-local defaults. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+The open205 diagnostic without the root default now assembles and compiles with both original foreign components. Next, preserve source-local default attributes so the entry default applies to aType and does not apply to the imported bType. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+The unchanged open205 catalog now matches through both facades. Gather the open-content and catalog stack for integration review and decide on the next 0.56 prerelease after qualifying the merged result. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Open-content integration candidate for 0.56 - 2 December 2026
+
+The open-content and catalog stack is ready for consolidated review against main. The qualification dossier records the implementation tree, exact local package identity and catalog replay. [Integration and package evidence](schema-056-open-content-integration/README.md)

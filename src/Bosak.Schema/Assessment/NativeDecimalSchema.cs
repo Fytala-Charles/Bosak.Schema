@@ -105,6 +105,13 @@
 //                      | Charles Korthout | 1.64  | 01-12-2026     | Unify direct particle declaration matching across compositors                            |
 //                      | Charles Korthout | 1.65  | 01-12-2026     | Keep block controls on the canonical element declaration                                 |
 //                      | Charles Korthout | 1.66  | 01-12-2026     | Admit substitution-only schema defaults and atomic local declarations                    |
+//                      | Charles Korthout | 1.67  | 02-12-2026     | Compile empty particles for explicit strict suffixes                                     |
+//                      | Charles Korthout | 1.68  | 02-12-2026     | Resolve explicitly shadowed schema defaults before compiling globals                     |
+//                      | Charles Korthout | 1.69  | 02-12-2026     | Resolve bounded schema defaults on bare empty sequences                                  |
+//                      | Charles Korthout | 1.70  | 02-12-2026     | Preserve mixed root assessment with bounded suffixes                                      |
+//                      | Charles Korthout | 1.71  | 02-12-2026     | Admit repeated required local sequence particles                                        |
+//                      | Charles Korthout | 1.72  | 02-12-2026     | Attach source namespaces to imported empty complex types                                 |
+//                      | Charles Korthout | 1.73  | 02-12-2026     | Attach source namespaces to imported attribute groups                                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -182,6 +189,7 @@ internal sealed partial class NativeDecimalSchema
             var defaultForm = Form(root, "elementFormDefault", "unqualified");
             var assertionNamespace = AssertionNamespace(root, targetNamespace, "");
             var globals = Elements(root);
+            if (mixedProfile && importedTypeNamespaces is null) PrepareDefaultOpenContent(globals, targetNamespace);
             Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (importedTypeNamespaces is not null)
@@ -189,7 +197,8 @@ internal sealed partial class NativeDecimalSchema
                 Require(mixedProfile, "Imported type metadata requires the native scalar profile.");
                 foreach (var entry in importedTypeNamespaces)
                 {
-                    Require(entry.Key >= 0 && entry.Key < globals.Count && globals[entry.Key].Name == Xs + "simpleType", "Invalid private imported-type projection.");
+                    Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType" ||
+                        globals[entry.Key].Name == Xs + "attributeGroup"), "Invalid private imported-type projection.");
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }
@@ -373,12 +382,12 @@ internal sealed partial class NativeDecimalSchema
         return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits) { AttributeUses = uses, NestedProfile = true, structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken) };
     }
 
-    private static NativeDecimalSchema CompileComplexCore(XElement complex, NativeDeclaration root,
+    private static NativeDecimalSchema CompileComplexCore(XElement complex, NativeDeclaration root, bool hasStrictSuffix,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace, NativeType decimalType, NativeType? stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
     {
         var members = StrictSuffixContentMembers(complex);
-        if (stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
+        if (!hasStrictSuffix && stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
         if (stringType is not null && TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
             decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
         if (stringType is not null && TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
@@ -402,7 +411,8 @@ internal sealed partial class NativeDecimalSchema
         var sequence = members[0];
         Attributes(sequence);
         var declarations = Elements(sequence);
-        Require(declarations.Count is >= 1 and <= 16, "Expected one to sixteen decimal declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(declarations.Count <= 16 && (declarations.Count != 0 || hasStrictSuffix),
+            "Expected one to sixteen declarations, or an empty sequence with a strict suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
         var names = new HashSet<string>(StringComparer.Ordinal);
         var maximum = 0;
@@ -426,7 +436,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var min = Occurs(declaration, "minOccurs", 1);
             var max = Occurs(declaration, "maxOccurs", 1);
-            Require(min is 0 or 1 && max is >= 1 and <= 16 && min <= max, "Occurrence limits are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require((stringType is not null || min <= 1) && max is >= 1 and <= 16 && min <= max, "Occurrence limits are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             maximum += max;
             Require(maximum <= 16, "Aggregate maximum exceeds sixteen.", NativeDecimalUnsupportedReason.DeclarationShape);
             children.Add(ElementDeclaration(declaration, name, localType, min, max, namespaceUri));
@@ -687,13 +697,17 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }
-            foreach (var text in root.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only root contains non-whitespace text.");
+            var contentTypeForSuffix = rootType ?? selected.Root.Type;
+            if (!contentTypeForSuffix.MixedContent)
+                foreach (var text in root.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only root contains non-whitespace text.");
             var values = new Dictionary<string, List<XdmExactDecimal>>(StringComparer.Ordinal);
             var strings = new Dictionary<string, List<string>>(StringComparer.Ordinal);
             var elements = ImmutableArray.CreateBuilder<NativeElementState>();
-            elements.Add(new NativeElementState(selected!.Root, null) { EffectiveType = rootType });
+            elements.Add(ContainerValueState(root, selected.Root, contentTypeForSuffix));
             var nodes = root.Elements().ToArray();
-            if(selected.StrictSuffix is not null)Require(nodes.Length<=16,"Strict suffix total value capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+            if (selected.StrictSuffix is not null)
+                Require(nodes.Length <= ExtendedSequenceCapacity(contentTypeForSuffix), "Suffix total value capacity exceeded.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
             var index = 0;
             foreach (var declaration in selected!.Children)
             {

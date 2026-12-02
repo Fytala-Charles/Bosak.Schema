@@ -1,0 +1,45 @@
+{
+  "schemaAssembly": "0.56.0-beta.2.8+61c5dd4e2d819eab58caf34d751b7d3737a303e0",
+  "coreAssembly": "1.86.0+2d353912954f03caa44ba2d6e96a8a6224a077d5",
+  "options": {
+    "nativeDigits": 256,
+    "nativeScale": 256,
+    "stringCharacters": 65536,
+    "exportCharacters": 524288,
+    "openDocuments": 1,
+    "cache": 256,
+    "resultAtoms": 1,
+    "queryDigits": 256,
+    "queryScale": 256
+  },
+  "rows": [
+    {
+      "id": "PopenContent/s3_4_1v03/s3_4_1v03i",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "absolute",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "relative-closed",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    },
+    {
+      "id": "absolute-closed",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    }
+  ]
+}

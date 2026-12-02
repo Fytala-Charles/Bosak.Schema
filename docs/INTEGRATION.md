@@ -1664,3 +1664,51 @@ An xs:decimal declaration can use xsi:type to select an eligible integer type. T
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 A mixed parent with a single simple-valued sequence particle whose maximum is extended can assess up to 15 children. An instance exceeding that capacity returns Unsupported with RepresentationCapacity. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+Both native facades accept explicit mode="none" on supported inline root atomic sequences. Extra children fail instance validation, and an xs:any child under mode="none" fails schema compilation. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+Both native facades accept an inline root with an empty sequence and an explicit strict suffix. A matching child with an original global atomic declaration is assessed using that declaration. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+Both native facades can read matching undeclared text leaves under an explicit lax suffix on a bare empty sequence. Matching declared children retain typed assessment and validation errors. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+Both native facades can assess schemas in the bounded inline-root profile where each owner explicitly overrides the validated schema default. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+Both native facades can assess a single inline root with a bare empty sequence under a strict or lax schema suffix. An applicable default uses the same suffix rules as an explicit declaration. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+Both native facades preserve the mixed root text and wildcard child order on export under the bounded schema-default suffix profile. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+Both native facades can assess bounded local sequence particles with minima above one. Counts below the minimum or above the maximum are rejected. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+Both native facades preserve the original child order under the bounded explicit interleave profile, and reject counts outside the declared sequence bounds. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+Both native facades expose wildcard leaves from admitted named interleave owners. The node-data facade preserves the leaf path through the original owner. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+Both native catalog facades resolve references to an admitted imported empty complex type by its expanded name, even when a local type has the same local name. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+Both native catalog facades accept explicit references to bounded imported attribute groups. Qualified uses and explicit unqualified overrides retain their source names. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+Both native catalog facades accept the original open205 positive input and reject double application of its foreign attributes on the imported owner. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

@@ -658,6 +658,67 @@
         }
       ],
       "hasRootScalar": true
+    },
+    {
+      "id": "foreign-empty-complex-local-collision",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:lib'><xs:import namespace='urn:lib' schemaLocation='lib.xsd'/><xs:complexType name='C'><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='foreign' type='f:C'/><xs:element name='local' type='C'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:lib' attributeFormDefault='qualified'><xs:complexType name='C'/></xs:schema>"
+      },
+      "instance": "<r><foreign/><local><v>value</v></local></r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "value",
+          "path": [
+            1,
+            0
+          ]
+        }
+      ],
+      "hasRootScalar": false
+    },
+    {
+      "id": "foreign-empty-complex-reject-child",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:lib'><xs:import namespace='urn:lib' schemaLocation='lib.xsd'/><xs:complexType name='C'><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='foreign' type='f:C'/><xs:element name='local' type='C'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:lib' attributeFormDefault='qualified'><xs:complexType name='C'/></xs:schema>"
+      },
+      "instance": "<r><foreign><v>wrong</v></foreign><local><v>value</v></local></r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Invalid",
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "foreign-empty-complex-global-use",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:lib'><xs:import namespace='urn:lib' schemaLocation='lib.xsd'/><xs:element name='r' type='f:C'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:lib' attributeFormDefault='qualified'><xs:complexType name='C'/></xs:schema>"
+      },
+      "instance": "<r/>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "foreign-empty-complex-unqualified-reference",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:lib'><xs:import namespace='urn:lib' schemaLocation='lib.xsd'/><xs:element name='r' type='C'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:lib' attributeFormDefault='qualified'><xs:complexType name='C'/></xs:schema>"
+      },
+      "instance": "<r/>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
     }
   ]
 }

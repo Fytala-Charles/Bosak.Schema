@@ -78,6 +78,11 @@
 //                      | Charles Korthout | 0.62  | 02-12-2026     | Describe union membership eligibility for substitution                                     |
 //                      | Charles Korthout | 0.63  | 02-12-2026     | Admit explicit final for list and union element declarations                           |
 //                      | Charles Korthout | 0.64  | 02-12-2026     | Reserve one scalar slot for the parent of an extended mixed sequence                     |
+//                      | Charles Korthout | 0.65  | 02-12-2026     | Compile the bounded mixed root through the existing suffix plan                        |
+//                      | Charles Korthout | 0.66  | 02-12-2026     | Admit bounded minima on nested local sequence particles                                 |
+//                      | Charles Korthout | 0.67  | 02-12-2026     | Compile and assess bounded lax interleave in document order                             |
+//                      | Charles Korthout | 0.68  | 02-12-2026     | Compile implicit lax interleave on named empty complex types                             |
+//                      | Charles Korthout | 0.69  | 02-12-2026     | Resolve imported empty complex types by original expanded name                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -108,11 +113,12 @@ internal sealed partial class NativeDecimalSchema
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
-        if (schema.Elements(Xs + "group").Any()) return true;
+        if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
+            (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
             (e.Parent?.Name == Xs + "sequence" || e.Parent?.Name == Xs + "all" || e.Parent?.Name == Xs + "choice"))) return true;
         var names = types.Where(t => t.Name == Xs + "complexType")
-            .Select(t => XName.Get(Name(t), targetNamespace)).ToHashSet();
+            .Select(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace))).ToHashSet();
         foreach (var local in schema.Descendants(Xs + "element").Where(e => e.Parent?.Name == Xs + "sequence"))
         {
             if (HasExtendedSequenceMaximum(local) || local.Elements(Xs + "complexType").Any()) return true;
@@ -128,7 +134,7 @@ internal sealed partial class NativeDecimalSchema
     {
         // Structural assertions are parsed eagerly on each complex owner below.
         var definitions = types.Where(t => t.Name == Xs + "complexType")
-            .ToDictionary(t => XName.Get(Name(t), targetNamespace));
+            .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var named = new Dictionary<XName, NativeDecimalSchema>();
         var visiting = new HashSet<XName>();
 
@@ -233,7 +239,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(Elements(element).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave };
             }
             else
             {
@@ -252,7 +258,7 @@ internal sealed partial class NativeDecimalSchema
             Require(definitions.TryGetValue(name, out var definition), "Unresolved complex type.", NativeDecimalUnsupportedReason.ValueType);
             Require(visiting.Add(name), "Recursive complex types are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Attributes(definition!, "name", "mixed", "abstract", "defaultAttributesApply");
-            var plan = Complex(definition!, new NativeDeclaration(name.LocalName, MixedComplexType(definition!, name.LocalName, targetNamespace), 1, 1, targetNamespace));
+            var plan = Complex(definition!, new NativeDeclaration(name.LocalName, MixedComplexType(definition!, name.LocalName, name.NamespaceName), 1, 1, name.NamespaceName));
             named.Add(name, plan);
             visiting.Remove(name);
             return plan;
@@ -260,6 +266,11 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (complex.Annotation<NativeSuffixOpenContent>() is not null)
+                return CompileComplex(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+                    decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple,
+                    maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
+
             var apply = ReadDefaultAttributesApply(complex);
             var plan = ApplyDefaultAttributeUses(complex, ComplexCore(complex, root), apply, cancellationToken);
             NestedBudget(plan, cancellationToken);
@@ -269,6 +280,44 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Element(Xs + "openContent") is { } openContent)
+            {
+                var openMembers = Elements(complex);
+                if (complex.Parent == schema && complex.Attribute("name") is not null)
+                {
+                    Require(openMembers.Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                        schema.Attribute("defaultAttributes") is null,
+                        "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(openContent);
+                    return new NativeDecimalSchema(root, [], [], limits)
+                    {
+                        NestedProfile = true,
+                        Interleave = CompileLaxInterleaveWildcard(openContent, targetNamespace)
+                    };
+                }
+
+                Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                    Elements(schema).Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
+                    openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
+                    "Interleave owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(openContent, "mode");
+                Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "interleave",
+                    "Only explicit interleave is supported on this owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var constraint = CompileLaxInterleaveWildcard(openContent, targetNamespace);
+                Attributes(openMembers[1]);
+                var localParticles = Elements(openMembers[1]);
+                Require(localParticles.All(e => e.Name == Xs + "element" && e.Attribute("ref") is null),
+                    "Interleave requires local element particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var particles = CompileParticles(localParticles.ToArray());
+                Require(particles.Any(p => p.Type.IsAnyType) &&
+                    particles.All(p => p.MaxOccurs <= ScalarSequenceOccurrenceLimit &&
+                        (p.Type.IsAnyType || p.Container is null && !p.Type.IsComplex && !p.Type.IsCompound) &&
+                        !constraint.AllowsName(p.ExpandedName, false)),
+                    "Interleave requires bounded leaf particles disjoint from the wildcard.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, particles, [], limits)
+                    { NestedProfile = true, Interleave = constraint };
+            }
             if (root.Type.MixedContent)
             {
                 var mixedMembers = Elements(complex);
@@ -332,7 +381,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(names.Add(XName.Get(name, ns)), "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var min = Occurs(local, "minOccurs", 1);
                 var max = SequenceMaximum(local, allowExtended);
-                Require(min is 0 or 1 && max >= 1 && min <= max &&
+                Require(min <= ScalarSequenceOccurrenceLimit && max >= 1 && min <= max &&
                     (allowExtended || max <= ScalarSequenceOccurrenceLimit),
                     "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
@@ -358,6 +407,8 @@ internal sealed partial class NativeDecimalSchema
                     container = Complex(inline[0], new NativeDeclaration(name, MixedComplexType(inline[0], null, ns), 1, 1, ns));
                     type = container.Root.Type;
                 }
+                Require(min <= 1 || container is null || type.IsAnyType,
+                    "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex,
                     "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -382,7 +433,7 @@ internal sealed partial class NativeDecimalSchema
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
         first.maxStringCharacters = maxStringCharacters;
         if (schema.Descendants(Xs + "complexType").Any(ReadMixedContent)) first.UntypedAtomicType = new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
-        first.CompleteAnyTypeMetadata(schema);
+        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null));
         first.PrepareInstanceTypes();
         return first;
     }
@@ -485,11 +536,20 @@ internal sealed partial class NativeDecimalSchema
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
         states.Add(ContainerValueState(element, declaration, effectiveType));
         var nodes = element.Elements().ToArray(); var index = 0;
+        var interleave = plan.Interleave;
+        Require(interleave is null || nodes.Length <= ScalarSequenceOccurrenceLimit,
+            "Interleave child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         foreach (var child in plan.Children)
         {
             var count = 0;
             while (index < nodes.Length)
             {
+                if (interleave?.AllowsName(nodes[index].Name, false) == true)
+                {
+                    AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
+                    continue;
+                }
+
                 var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
@@ -497,7 +557,12 @@ internal sealed partial class NativeDecimalSchema
                     "Repeated scalar sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];
-                if (actual.Container is { } nested) AssessContainer(node, actual, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                if (actual.Container is { } nested)
+                {
+                    Require(interleave is null || !node.HasElements, "Interleaved anyType particles must be leaves.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    AssessContainer(node, actual, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                }
                 else
                 {
                     InstanceAttributes(node);
@@ -509,6 +574,8 @@ internal sealed partial class NativeDecimalSchema
             }
             Check(count >= child.MinOccurs, "Required child is missing or out of order.");
         }
+        while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
+            AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
         Check(index == nodes.Length, "Unexpected child or sequence order.");
         plan.AssessStructuralAssertions(element, cancellationToken);
     }

@@ -1,0 +1,61 @@
+{
+  "comparisonBase": "0a15a1fca409d6eed3a7c7de066705960c38adb0",
+  "schemaAssemblySha256": "f1b2e1a5c9ee9b1ee2f5acf3284c5d073f3fd9eb4a008a88899d312a7e36be88",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 4,
+      "admissions": [
+        {
+          "id": "Open/open011/open011.v1.xml",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        },
+        {
+          "id": "Open/open011/open011.n1.xml",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "reason": "Unspecified",
+          "error": null
+        },
+        {
+          "id": "Open/open012/open012.v1.xml",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        },
+        {
+          "id": "Open/open012/open012.n1.xml",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "reason": "Unspecified",
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0
+    }
+  ]
+}

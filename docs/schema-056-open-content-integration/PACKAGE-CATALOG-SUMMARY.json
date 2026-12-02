@@ -1,0 +1,203 @@
+{
+  "package": "Bosak.Schema.0.56.0-beta.2.14.nupkg",
+  "packageSha256": "e35bcaf84dbfc8b3ecaa1b53926f687ce7edf28f8ce2de457e7e78d6909dfa9e",
+  "assemblySha256": "62be44bf5c143827499410c2f8b5d67675a420242410eb5237e20dc4a7d3eb14",
+  "recoveredCatalog": {
+    "rows": 50,
+    "outcomes": [
+      {
+        "compile": "Unsupported",
+        "assessment": null,
+        "count": 40
+      },
+      {
+        "compile": "Valid",
+        "assessment": "Invalid",
+        "count": 4
+      },
+      {
+        "compile": "Valid",
+        "assessment": "Valid",
+        "count": 6
+      }
+    ],
+    "historicalComparisons": 50,
+    "changes": [
+      {
+        "id": "CAT-03",
+        "stage": "recovered-closure",
+        "caseId": "VC/vc004/vc004.v1.xml",
+        "data": false,
+        "before": {
+          "assembly": "Valid",
+          "compile": "Unsupported",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "assembly": "Valid",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "id": "CAT-03",
+        "stage": "recovered-closure",
+        "caseId": "VC/vc004/vc004.v1.xml",
+        "data": true,
+        "before": {
+          "assembly": "Valid",
+          "compile": "Unsupported",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "assembly": "Valid",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "id": "CAT-04",
+        "stage": "recovered-closure",
+        "caseId": "Open/open205/open205.n1.xml",
+        "data": false,
+        "before": {
+          "assembly": "Unsupported",
+          "compile": "Unsupported",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "assembly": "Valid",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "id": "CAT-04",
+        "stage": "recovered-closure",
+        "caseId": "Open/open205/open205.n1.xml",
+        "data": true,
+        "before": {
+          "assembly": "Unsupported",
+          "compile": "Unsupported",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "assembly": "Valid",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "id": "CAT-04",
+        "stage": "recovered-closure",
+        "caseId": "Open/open205/open205.v1.xml",
+        "data": false,
+        "before": {
+          "assembly": "Unsupported",
+          "compile": "Unsupported",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "assembly": "Valid",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "id": "CAT-04",
+        "stage": "recovered-closure",
+        "caseId": "Open/open205/open205.v1.xml",
+        "data": true,
+        "before": {
+          "assembly": "Unsupported",
+          "compile": "Unsupported",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "assembly": "Valid",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      }
+    ]
+  },
+  "open205Original": [
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.v1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.v1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.n1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.n1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    }
+  ],
+  "betaScopeRows": 8
+}

@@ -1612,3 +1612,51 @@ Instance-type resolution uses the canonical integer-to-decimal derivation edge a
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 Mixed parents reserve one scalar slot. Compile-time budgeting and the runtime guard use the same remaining capacity for an extended sole scalar sequence. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The native inline global-root atomic sequence compiler treats explicit mode="none" as a closed sequence and creates no wildcard plan. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The flat strict suffix plan can carry zero explicit sequence particles. It retains the existing wildcard assessment and original global atomic declarations. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The explicit lax suffix on a bare empty sequence uses the canonical anyType and untypedAtomic components for matching undeclared text leaves. Known atomic declarations retain their assessment path. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The native global compiler validates a leading default open-content declaration before excluding it from the global list when every owner has explicit open content. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+A validated default suffix for a sole bare empty inline root uses the existing suffix plan when appliesToEmpty is true. When false, the ordinary closed empty plan is used. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The bounded mixed inline root uses the existing suffix plan and the existing mixed container value projection. The scalar budget includes the mixed root. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+Native local sequence plans retain a required particle count above one within the existing occurrence budget. Flat and nested assessment use their existing counting checks. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+The bounded nested sequence plan consumes interleaved lax wildcard children in document order without advancing particle counts. The wildcard namespace is disjoint from declared names. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The named complex type retains its original identity while its bounded interleave plan projects matching wildcard leaves through the canonical untyped components. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The closed catalog carries the declaring namespace of admitted foreign empty complex types into the native named-type table. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+Imported named attribute groups use the declaring namespace and effective attribute form carried by the private catalog projection. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+The closed catalog admits an entry schema default that names a directly imported attribute group. Imported empty complex types retain their own closed attribute set and do not inherit the entry default. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "original-catalog",
+    "stage": "diagnostic",
+    "caseId": "open205.v1.xml",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "original-catalog",
+    "stage": "diagnostic",
+    "caseId": "open205.v1.xml",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "original-catalog",
+    "stage": "diagnostic",
+    "caseId": "open205.n1.xml",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "original-catalog",
+    "stage": "diagnostic",
+    "caseId": "open205.n1.xml",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "without-schema-default",
+    "stage": "diagnostic",
+    "caseId": "open205.v1.xml",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "without-schema-default",
+    "stage": "diagnostic",
+    "caseId": "open205.v1.xml",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "without-schema-default",
+    "stage": "diagnostic",
+    "caseId": "open205.n1.xml",
+    "data": false,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "without-schema-default",
+    "stage": "diagnostic",
+    "caseId": "open205.n1.xml",
+    "data": true,
+    "compile": "Unsupported",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  }
+]

@@ -1622,3 +1622,51 @@ The bounded native profile now supports integer-family xsi:type overrides of bui
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 The bounded native profile admits the original orders catalog, including its mixed NoteType sequence. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The bounded open-content profile now accepts explicit mode="none" on supported inline root sequences. Named, derived, mixed and default open content remain outside this slice. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The bounded strict suffix profile now covers bare empty sequences on inline global roots. Lax processing and schema defaults remain pending for open010. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The bounded open-content profile now supports explicit lax suffixes on bare empty sequences. The schema default in the original open010 fixture remains pending. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The bounded open-content profile now handles explicit-over-default precedence and admits the original open010 conformance pair. Inheriting a default remains pending. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+The bounded schema-default suffix profile now covers both appliesToEmpty outcomes on a bare empty sequence. Mixed, nonempty and multiple-owner inheritance remain pending. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The bounded schema-default suffix profile now applies to a sole mixed root with a bare sequence even when appliesToEmpty is false. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+The native local sequence profile now covers repeated required particles. Interleave remains pending for open007. [Adoption and verification](required-repeated-particles/ADOPTION.md)
+
+## Explicit interleave on a local sequence - 2 December 2026
+
+The bounded open-content profile now supports explicit lax interleave on a sole inline root with a local sequence containing an anyType particle. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The bounded open-content profile now supports implicit lax interleave on otherwise empty named complex types. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The bounded import profile now includes named empty foreign complex types. Foreign attribute groups and catalog defaults remain pending. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+Closed catalogs now support explicit references to foreign groups of direct typed attributes. Catalog-wide default attribute groups remain pending. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+The bounded closed-catalog profile now supports source-local application of a foreign default attribute group for the original open205 case. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
