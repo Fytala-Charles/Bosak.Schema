@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 26-11-2026     | Reconcile measured SC-054 double extension admission; preserve fixture |
 //                      | Charles Korthout | 0.4 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      | Charles Korthout | 0.5   | 27-11-2026     | Reconcile measured strict simple-content wildcard outcome; preserve original stimuli.     |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Verify bounded mixed sequences on the original orders catalog                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -80,11 +81,11 @@ public sealed class NativeSimpleContentConsumerTests
     private static NativeSchemaAssessmentContext Context=>new(DateTimeOffset.UnixEpoch,0);
     /// <summary>The exact isolated PriceType from the public fixture now assesses and retains root attributes.</summary>
     [Fact]
-    public void OriginalPriceTypeSlice_WorksWithoutAcceptingWholeOrdersSchema()
+    public void OriginalPriceTypeSlice_AndWholeOrdersSchemaCompile()
     {
         var folder=Path.Combine(AppContext.BaseDirectory,"TestData","SimpleContent");using var s=NativeSchemaSession.Create(File.ReadAllText(Path.Combine(folder,"price.xsd")),Options()).Value!;using var d=s.Assess(File.ReadAllText(Path.Combine(folder,"price.xml")),Context).Value!;
         Assert.Equal("12.5",Text(d.ReadRootScalar()));Assert.Equal("EUR",d.ReadAttribute(0).Value.StringValue);Assert.Equal(0,d.ScalarCount);
-        var whole=NativeSchemaSession.Create(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","Schemas","orders.xsd")),Options());Assert.Equal(NativeSchemaOutcome.Unsupported,whole.Outcome);Assert.Null(whole.Value);
+        var whole=NativeSchemaSession.Create(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","Schemas","orders.xsd")),Options());using var wholeSession=whole.Value;Assert.Equal(NativeSchemaOutcome.Valid,whole.Outcome);
     }
     /// <summary>Legacy decimal facade remains unchanged and element-only roots still report no root typed scalar.</summary>
     [Fact]
@@ -114,5 +115,52 @@ public sealed class NativeSimpleContentConsumerTests
     {
         using var s=NativeSchemaSession.Create(Schema,Options(output:1)).Value!;using var d=s.Assess("<price currency='EUR'>12.50</price>",Context).Value!;using var cts=new CancellationTokenSource();cts.Cancel();
         Assert.Throws<OperationCanceledException>(()=>d.ReadRootScalar(cts.Token));Assert.Throws<NotSupportedException>(()=>d.ExportXml());Assert.True(d.HasRootScalar);Assert.Equal("12.5",Text(d.ReadRootScalar()));
+    }
+
+    /// <summary>Assesses the unchanged orders catalog through both public facades.</summary>
+    /// <param name="children">The note content, or null for the original order instance.</param>
+    /// <param name="repeat">The number of times to repeat the note content.</param>
+    /// <param name="expected">The expected outcome.</param>
+    [Theory]
+    [InlineData(null, 0, NativeSchemaOutcome.Valid)]
+    [InlineData("", 0, NativeSchemaOutcome.Valid)]
+    [InlineData("<emph>word</emph>", 15, NativeSchemaOutcome.Valid)]
+    [InlineData("<emph>word</emph>", 16, NativeSchemaOutcome.Unsupported)]
+    [InlineData("<unexpected/>", 1, NativeSchemaOutcome.Invalid)]
+    public void OriginalOrdersCatalog_MixedSequenceBudget(string? children, int repeat, NativeSchemaOutcome expected)
+    {
+        const string uri = "https://beta.test/schema.xsd";
+        const string ns = "urn:fytala:bosak:schema:test";
+        var schema = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Schemas", "orders.xsd"));
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var xml = children is null
+            ? $"<order xmlns='{ns}' id='A-1'><item>ABC-1234</item></order>"
+            : $"<note xmlns='{ns}'>before {string.Concat(Enumerable.Repeat(children, repeat))} after</note>";
+        var options = new NativeSchemaSessionOptions(256, 256, 16384, 65536, 1, 256, 16, 256, 1024);
+        var scalar = NativeSchemaSession.Create(uri, catalog, options);
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var scalarResult = scalarSession.Assess(xml, Context);
+        var dataResult = dataSession.Assess(xml, Context);
+        using var scalarDocument = scalarResult.Value;
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(expected, scalarResult.Outcome);
+        Assert.Equal(expected, dataResult.Outcome);
+        if (expected == NativeSchemaOutcome.Unsupported)
+        {
+            Assert.Equal(NativeSchemaUnsupportedReason.RepresentationCapacity, Assert.Single(scalarResult.Diagnostics).UnsupportedReason);
+            Assert.Equal(NativeSchemaUnsupportedReason.RepresentationCapacity, Assert.Single(dataResult.Diagnostics).UnsupportedReason);
+        }
+        if (expected == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
+            Assert.True(XNode.DeepEquals(original, XElement.Parse(scalarDocument.ExportXml(), LoadOptions.PreserveWhitespace)));
+            Assert.True(XNode.DeepEquals(original, XElement.Parse(dataDocument.ExportXml(), LoadOptions.PreserveWhitespace)));
+        }
     }
 }

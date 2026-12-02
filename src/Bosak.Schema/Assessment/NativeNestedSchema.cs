@@ -77,6 +77,7 @@
 //                      | Charles Korthout | 0.61  | 02-12-2026     | Describe recorded simple-type restriction eligibility                                   |
 //                      | Charles Korthout | 0.62  | 02-12-2026     | Describe union membership eligibility for substitution                                     |
 //                      | Charles Korthout | 0.63  | 02-12-2026     | Admit explicit final for list and union element declarations                           |
+//                      | Charles Korthout | 0.64  | 02-12-2026     | Reserve one scalar slot for the parent of an extended mixed sequence                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -271,7 +272,7 @@ internal sealed partial class NativeDecimalSchema
             if (root.Type.MixedContent)
             {
                 var mixedMembers = Elements(complex);
-                Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Only finite sequence mixed content is admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Mixed content requires a supported sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
             if (TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
@@ -386,6 +387,9 @@ internal sealed partial class NativeDecimalSchema
         return first;
     }
 
+    private static int ExtendedSequenceCapacity(NativeType ownerType) =>
+        ScalarSequenceOccurrenceLimit - (ownerType.MixedContent ? 1 : 0);
+
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -404,7 +408,9 @@ internal sealed partial class NativeDecimalSchema
         foreach (var child in plan.Children)
         {
             var budget = child.Container is { } nested ? NestedBudget(nested, cancellationToken) : (Nodes: 1, Scalars: 1, Depth: 1, Attributes: 0);
-            var assessedMaximum = Math.Min(child.MaxOccurs, ScalarSequenceOccurrenceLimit);
+            var assessedMaximum = child.MaxOccurs <= ScalarSequenceOccurrenceLimit
+                ? child.MaxOccurs
+                : ExtendedSequenceCapacity(plan.Root.Type);
             nodes += assessedMaximum * budget.Nodes;
             scalars += assessedMaximum * budget.Scalars;
             depth = Math.Max(depth, 1 + budget.Depth);
@@ -487,7 +493,7 @@ internal sealed partial class NativeDecimalSchema
                 var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
-                Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ScalarSequenceOccurrenceLimit,
+                Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ExtendedSequenceCapacity(plan.Root.Type),
                     "Repeated scalar sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];

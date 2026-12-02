@@ -1608,3 +1608,7 @@ Instance-type selection shares the compound assessment path when the selected me
 ## Integer xsi:type on decimal declarations (2026-12-02)
 
 Instance-type resolution uses the canonical integer-to-decimal derivation edge and retains the integer typed representation for accepted overrides. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).
+
+## Orders catalog mixed-content occurrences (2026-12-02)
+
+Mixed parents reserve one scalar slot. Compile-time budgeting and the runtime guard use the same remaining capacity for an extended sole scalar sequence. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).

@@ -1618,3 +1618,7 @@ The bounded native profile supports union-valued xsi:type selection through unfa
 ## Integer xsi:type on decimal declarations (2026-12-02)
 
 The bounded native profile now supports integer-family xsi:type overrides of built-in decimal. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).
+
+## Orders catalog mixed-content occurrences (2026-12-02)
+
+The bounded native profile admits the original orders catalog, including its mixed NoteType sequence. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).

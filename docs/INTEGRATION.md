@@ -1660,3 +1660,7 @@ A union-typed element can use xsi:type to select an eligible union. The selected
 ## Integer xsi:type on decimal declarations (2026-12-02)
 
 An xs:decimal declaration can use xsi:type to select an eligible integer type. The selected type supplies its lexical rules and bounds, and the original declaration retains its blocking and fixed-value checks. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).
+
+## Orders catalog mixed-content occurrences (2026-12-02)
+
+A mixed parent with a single simple-valued sequence particle whose maximum is extended can assess up to 15 children. An instance exceeding that capacity returns Unsupported with RepresentationCapacity. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
