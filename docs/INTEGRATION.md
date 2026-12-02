@@ -1688,3 +1688,7 @@ Both native facades can assess a single inline root with a bare empty sequence u
 ## Schema default suffix on a mixed root - 2 December 2026
 
 Both native facades preserve the mixed root text and wildcard child order on export under the bounded schema-default suffix profile. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+Both native facades can assess bounded local sequence particles with minima above one. Counts below the minimum or above the maximum are rejected. [Adoption and verification](required-repeated-particles/ADOPTION.md)

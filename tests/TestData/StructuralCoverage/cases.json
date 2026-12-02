@@ -1287,6 +1287,78 @@
       "instance": "<r><v>x</v></r>",
       "compile": "Valid",
       "outcome": "Invalid"
+    },
+    {
+      "id": "ST-103",
+      "area": "sequence-occurrence",
+      "contract": "string with 4 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' type='xs:string' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-104",
+      "area": "sequence-occurrence",
+      "contract": "string with 5 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' type='xs:string' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-105",
+      "area": "sequence-occurrence",
+      "contract": "string with 10 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' type='xs:string' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-106",
+      "area": "sequence-occurrence",
+      "contract": "string with 11 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' type='xs:string' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-107",
+      "area": "sequence-occurrence",
+      "contract": "anyType with 4 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-108",
+      "area": "sequence-occurrence",
+      "contract": "anyType with 5 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-109",
+      "area": "sequence-occurrence",
+      "contract": "anyType with 10 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-110",
+      "area": "sequence-occurrence",
+      "contract": "anyType with 11 occurrences for bounds 5 through 10",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' minOccurs='5' maxOccurs='10'/><xs:element name='end' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><v>x</v><end>last</end></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
     }
   ]
 }

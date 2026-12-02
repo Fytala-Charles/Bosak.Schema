@@ -109,6 +109,7 @@
 //                      | Charles Korthout | 1.68  | 02-12-2026     | Resolve explicitly shadowed schema defaults before compiling globals                     |
 //                      | Charles Korthout | 1.69  | 02-12-2026     | Resolve bounded schema defaults on bare empty sequences                                  |
 //                      | Charles Korthout | 1.70  | 02-12-2026     | Preserve mixed root assessment with bounded suffixes                                      |
+//                      | Charles Korthout | 1.71  | 02-12-2026     | Admit repeated required local sequence particles                                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -432,7 +433,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var min = Occurs(declaration, "minOccurs", 1);
             var max = Occurs(declaration, "maxOccurs", 1);
-            Require(min is 0 or 1 && max is >= 1 and <= 16 && min <= max, "Occurrence limits are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require((stringType is not null || min <= 1) && max is >= 1 and <= 16 && min <= max, "Occurrence limits are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             maximum += max;
             Require(maximum <= 16, "Aggregate maximum exceeds sixteen.", NativeDecimalUnsupportedReason.DeclarationShape);
             children.Add(ElementDeclaration(declaration, name, localType, min, max, namespaceUri));

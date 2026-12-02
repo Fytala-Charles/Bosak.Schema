@@ -178,3 +178,7 @@ The original open011 and open012 positive and negative instances now compile and
 ## Schema default suffix on a mixed root - 2 December 2026
 
 The original open013 positive case now compiles and validates with its original mixed XML. Other frozen observations retain their outcomes. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+The required-occurrence change adds authored minimum and maximum coverage. All 748 frozen case observations retain their previous outcomes. [Adoption and verification](required-repeated-particles/ADOPTION.md)

@@ -1646,3 +1646,7 @@ The bounded schema-default suffix profile now covers both appliesToEmpty outcome
 ## Schema default suffix on a mixed root - 2 December 2026
 
 The bounded schema-default suffix profile now applies to a sole mixed root with a bare sequence even when appliesToEmpty is false. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+The native local sequence profile now covers repeated required particles. Interleave remains pending for open007. [Adoption and verification](required-repeated-particles/ADOPTION.md)

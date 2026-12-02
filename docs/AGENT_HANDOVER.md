@@ -1816,3 +1816,7 @@ The unchanged open011 and open012 fixtures now match. The next open-content targ
 ## Schema default suffix on a mixed root - 2 December 2026
 
 The unchanged open013 case now validates through both facades. The next open-content diagnostic is open007, which combines interleave, occurrence counting and implicit anyType particles. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+The open007 diagnostic copies without interleave now compile at the original 5?10 bounds, with implicit anyType and explicit string controls. The next step is bounded interleave with declared-particle priority and preserved wildcard order. [Adoption and verification](required-repeated-particles/ADOPTION.md)

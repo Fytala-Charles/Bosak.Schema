@@ -1636,3 +1636,7 @@ A validated default suffix for a sole bare empty inline root uses the existing s
 ## Schema default suffix on a mixed root - 2 December 2026
 
 The bounded mixed inline root uses the existing suffix plan and the existing mixed container value projection. The scalar budget includes the mixed root. [Adoption and verification](default-open-mixed/ADOPTION.md)
+
+## Repeated required sequence particles - 2 December 2026
+
+Native local sequence plans retain a required particle count above one within the existing occurrence budget. Flat and nested assessment use their existing counting checks. [Adoption and verification](required-repeated-particles/ADOPTION.md)

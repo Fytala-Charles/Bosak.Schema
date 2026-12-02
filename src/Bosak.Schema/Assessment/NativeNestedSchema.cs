@@ -79,6 +79,7 @@
 //                      | Charles Korthout | 0.63  | 02-12-2026     | Admit explicit final for list and union element declarations                           |
 //                      | Charles Korthout | 0.64  | 02-12-2026     | Reserve one scalar slot for the parent of an extended mixed sequence                     |
 //                      | Charles Korthout | 0.65  | 02-12-2026     | Compile the bounded mixed root through the existing suffix plan                        |
+//                      | Charles Korthout | 0.66  | 02-12-2026     | Admit bounded minima on nested local sequence particles                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -338,7 +339,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(names.Add(XName.Get(name, ns)), "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var min = Occurs(local, "minOccurs", 1);
                 var max = SequenceMaximum(local, allowExtended);
-                Require(min is 0 or 1 && max >= 1 && min <= max &&
+                Require(min <= ScalarSequenceOccurrenceLimit && max >= 1 && min <= max &&
                     (allowExtended || max <= ScalarSequenceOccurrenceLimit),
                     "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
@@ -364,6 +365,8 @@ internal sealed partial class NativeDecimalSchema
                     container = Complex(inline[0], new NativeDeclaration(name, MixedComplexType(inline[0], null, ns), 1, 1, ns));
                     type = container.Root.Type;
                 }
+                Require(min <= 1 || container is null || type.IsAnyType,
+                    "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex,
                     "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
