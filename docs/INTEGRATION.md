@@ -1612,3 +1612,7 @@ A global member can list several substitution heads. When the member omits its t
 ## Inline substitution member types (2026-12-02)
 
 A member can declare an inline atomic restriction. The member?s inline type supplies its facets, and the head?s blocking still controls particle matching. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+A global atomic head with final="restriction" rejects direct affiliations that derive their type by restriction. The block attribute controls whether a qualifying member can match a particle. [Scope and evidence](element-substitution-final/ADOPTION.md).

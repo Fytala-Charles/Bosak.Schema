@@ -102,3 +102,7 @@ The native profile implements nonempty, ordered head lists for bounded same-name
 ## Inline substitution member types (2026-12-02)
 
 The native profile implements inline simple-type precedence over substitution-head inheritance for admitted atomic restriction chains. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The native profile implements explicit element final exclusions for direct, bounded atomic affiliations. The transitive matching rule uses the existing block checks. [Scope and evidence](element-substitution-final/ADOPTION.md).

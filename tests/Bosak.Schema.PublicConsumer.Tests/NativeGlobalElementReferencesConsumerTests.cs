@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Verify affiliation closure and target-head blocking                                      |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Verify multiple heads, order, and converging substitution paths                          |
 //                      | Charles Korthout | 0.11  | 02-12-2026     | Verify inline member restrictions, blocking, and inherited facets                       |
+//                      | Charles Korthout | 0.12  | 02-12-2026     | Distinguish final affiliation exclusions from particle blocking                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -788,5 +789,57 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             Assert.Equal("4", scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
             Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
         }
+    }
+
+    /// <summary>Checks direct affiliation exclusions and independent transitive particle matching.</summary>
+    /// <param name="headAttributes">The final or block attribute on the top head.</param>
+    /// <param name="leafHead">The direct affiliation target for the restriction-derived leaf.</param>
+    /// <param name="outcome">The expected schema or instance outcome.</param>
+    /// <param name="schemaValid">Whether the schema should compile.</param>
+    [Theory]
+    [InlineData("final='restriction'", "head", NativeSchemaOutcome.Invalid, false)]
+    [InlineData("final='#all'", "head", NativeSchemaOutcome.Invalid, false)]
+    [InlineData("final='extension restriction'", "head", NativeSchemaOutcome.Invalid, false)]
+    [InlineData("final='substitution'", "head", NativeSchemaOutcome.Invalid, false)]
+    [InlineData("final='extension'", "head", NativeSchemaOutcome.Valid, true)]
+    [InlineData("final=''", "head", NativeSchemaOutcome.Valid, true)]
+    [InlineData("final='restriction'", "middle", NativeSchemaOutcome.Valid, true)]
+    [InlineData("block='restriction'", "head", NativeSchemaOutcome.Invalid, true)]
+    public void ElementFinalExcludesDirectAffiliations(string headAttributes, string leafHead, NativeSchemaOutcome outcome, bool schemaValid)
+    {
+        const string uri = "https://example.test/element-final.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Bounded"><xs:restriction base="xs:integer">
+                <xs:maxInclusive value="5"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="xs:integer" {headAttributes}/>
+              <xs:element name="middle" substitutionGroup="head"/>
+              <xs:element name="leaf" type="Bounded" substitutionGroup="{leafHead}"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string xml = "<r><leaf>4</leaf></r>";
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        var schemaOutcome = schemaValid ? NativeSchemaOutcome.Valid : outcome;
+        Assert.Equal(schemaOutcome, scalar.Outcome);
+        Assert.Equal(schemaOutcome, data.Outcome);
+        if (!schemaValid) return;
+
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
     }
 }

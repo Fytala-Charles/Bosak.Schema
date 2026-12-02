@@ -1560,3 +1560,7 @@ The closed element compiler walks every affiliation edge and indexes a member on
 ## Inline substitution member types (2026-12-02)
 
 The substitution compiler reuses the existing anonymous simple-type plans and validates their recorded derivation against each head. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The closed element compiler records explicit restriction exclusions separately from the particle blocking flags. It checks each direct affiliation after confirming type eligibility. [Scope and evidence](element-substitution-final/ADOPTION.md).

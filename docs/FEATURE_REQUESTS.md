@@ -1570,3 +1570,7 @@ The bounded native substitution profile now supports multiple same-namespace hea
 ## Inline substitution member types (2026-12-02)
 
 The bounded native substitution profile now admits inline atomic member restrictions with recorded derivations to the affiliated heads. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The bounded native substitution profile now enforces explicit final on global atomic elements. [Scope and evidence](element-substitution-final/ADOPTION.md).
