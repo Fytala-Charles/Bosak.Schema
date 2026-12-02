@@ -1764,3 +1764,7 @@ The list restriction substitution candidate follows 0ee0824413d3d0654987a507daa4
 ## Union restrictions in substitution groups (2026-12-02)
 
 The union restriction candidate follows 7282ed37ebead2b1da7b090c4d40ba51433b5ea7. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+The union membership candidate follows 237559868b5aa6f07fee719436d8b6cc5f56eaff. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](union-membership-substitution/ADOPTION.md).

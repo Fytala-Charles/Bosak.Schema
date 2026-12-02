@@ -126,3 +126,7 @@ The native profile implements substitution across recorded list restrictions and
 ## Union restrictions in substitution groups (2026-12-02)
 
 The native profile implements affiliation through recorded union restriction ancestry. The separate transitive union-membership rule remains outside this slice. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+The native profile implements direct and transitive unfaceted union membership for substitution affiliation. Instance-type override through union membership remains outside this slice. [Scope and evidence](union-membership-substitution/ADOPTION.md).

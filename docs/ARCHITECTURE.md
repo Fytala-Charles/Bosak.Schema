@@ -1584,3 +1584,7 @@ The substitution compiler follows canonical restriction ancestry for both atomic
 ## Union restrictions in substitution groups (2026-12-02)
 
 The substitution compiler follows the canonical base chain for supported simple-type restrictions, including union restrictions. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+Substitution eligibility compares the member?s recorded ancestry with the canonical types reachable through unfaceted unions. [Scope and evidence](union-membership-substitution/ADOPTION.md).

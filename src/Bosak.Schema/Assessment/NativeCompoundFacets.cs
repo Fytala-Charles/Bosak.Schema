@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.6 | 27-11-2026     | Preserve original anonymous compound restriction bases and inherited facets.             |
+//                      | Charles Korthout | 0.7   | 02-12-2026     | Report inherited facet presence for union membership checks                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -34,6 +35,8 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
     private readonly Dictionary<string,int> fixedLengths = new(StringComparer.Ordinal);
     private int Minimum => length ?? minimum ?? parent?.Minimum ?? 0;
     private int Maximum => length ?? maximum ?? parent?.Maximum ?? int.MaxValue;
+    internal bool HasFacets => length is not null || minimum is not null || maximum is not null ||
+        !enumeration.IsEmpty || !patterns.IsEmpty || parent?.HasFacets == true;
     private bool HasPatterns => !patterns.IsEmpty || parent?.HasPatterns == true;
     internal static NativeCompoundFacets Compile(XElement restriction, NativeType baseType, NativeNumericLimits limits,
         int maxCharacters, NativePatternCompilation compilation, XElement? inlineBase = null)

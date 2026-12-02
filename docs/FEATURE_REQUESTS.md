@@ -1594,3 +1594,7 @@ The bounded native substitution profile now admits list restrictions whose ances
 ## Union restrictions in substitution groups (2026-12-02)
 
 The bounded native substitution profile now admits restricted union types whose recorded ancestry reaches the head type. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+The bounded native substitution profile now admits affiliations through unfaceted union membership. [Scope and evidence](union-membership-substitution/ADOPTION.md).

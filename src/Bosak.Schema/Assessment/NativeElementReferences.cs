@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Admit schema block defaults and explicit anyType element overrides                        |
 //                      | Charles Korthout | 0.11  | 02-12-2026     | Allow recorded list restriction chains for substitution                                 |
 //                      | Charles Korthout | 0.12  | 02-12-2026     | Allow recorded union restriction chains for substitution                               |
+//                      | Charles Korthout | 0.13  | 02-12-2026     | Admit substitution through unfaceted union membership                                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -81,16 +82,21 @@ internal sealed partial class NativeDecimalSchema
  {
   if (ReferenceEquals(member, head)) return true;
 
-  var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
-  for (NativeType? current = member; current is not null && visited.Add(current);)
+  var ancestry = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
+  for (NativeType? current = member; current is not null && !current.IsComplex && ancestry.Add(current);)
   {
-   if (current.IsComplex) return false;
    if (ReferenceEquals(current, head)) return true;
    current = current.DerivationBase ??
     (current.BaseName is { } baseName ? simple.GetValueOrDefault(baseName) : null);
   }
 
-  return false;
+  if (!head.IsUnion || head.CompoundFacets?.HasFacets == true) return false;
+  var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
+  return head.UnionMembers.Any(MatchesUnionMember);
+
+  bool MatchesUnionMember(NativeType candidate) => visited.Add(candidate) &&
+   (ancestry.Contains(candidate) || candidate.IsUnion && candidate.CompoundFacets?.HasFacets != true &&
+    candidate.UnionMembers.Any(MatchesUnionMember));
  }
 
  private static NativeElementBlock ParseElementBlock(XAttribute attribute)

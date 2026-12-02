@@ -1636,3 +1636,7 @@ A restricted list can substitute for a head declared with its base list type. Va
 ## Union restrictions in substitution groups (2026-12-02)
 
 A restricted union can substitute for a head declared with its base union type. Assessment applies the matched member?s facets and returns the selected atomic value. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+A union-typed head can accept a member whose type derives from an eligible union member type. Assessment uses the matched element declaration and preserves its typed value. [Scope and evidence](union-membership-substitution/ADOPTION.md).

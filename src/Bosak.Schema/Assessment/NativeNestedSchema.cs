@@ -75,6 +75,7 @@
 //                      | Charles Korthout | 0.59  | 02-12-2026     | Treat empty QName lists as having no substitution affiliations                           |
 //                      | Charles Korthout | 0.60  | 02-12-2026     | Describe list restriction eligibility for substitution                                 |
 //                      | Charles Korthout | 0.61  | 02-12-2026     | Describe recorded simple-type restriction eligibility                                   |
+//                      | Charles Korthout | 0.62  | 02-12-2026     | Describe union membership eligibility for substitution                                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -212,7 +213,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     var headType = ResolveElement(head).Root.Type;
                     Require(!headType.IsComplex && IsAdmittedSubstitutionType(scalarRoot!.Root.Type, headType, simple),
-                        "The member type must be each head type or reach it through recorded simple-type restrictions.", NativeDecimalUnsupportedReason.ValueType);
+                        "The member type must qualify for each head through identity, recorded restriction, or unfaceted union membership.", NativeDecimalUnsupportedReason.ValueType);
                     Check(!restrictionFinal.Contains(head) || ReferenceEquals(scalarRoot!.Root.Type, headType),
                         "The substitution head excludes restriction-derived affiliations.");
                 }

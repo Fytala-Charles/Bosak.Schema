@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 02-12-2026     | Verify empty affiliation lists and ordinary type selection                               |
 //                      | Charles Korthout | 0.16  | 02-12-2026     | Verify list restriction ancestry and substitution item transport                        |
 //                      | Charles Korthout | 0.17  | 02-12-2026     | Verify union restriction ancestry and selected atomic values                            |
+//                      | Charles Korthout | 0.18  | 02-12-2026     | Verify unfaceted union membership and facet boundaries                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1086,7 +1087,7 @@ public sealed class NativeGlobalElementReferencesConsumerTests
     [InlineData("Digits", "restriction", "<r><member>3</member></r>", NativeSchemaOutcome.Invalid)]
     [InlineData("Digits", "restriction", "<member>3</member>", NativeSchemaOutcome.Valid)]
     [InlineData("Separate", "", "", NativeSchemaOutcome.Unsupported)]
-    [InlineData("xs:integer", "", "", NativeSchemaOutcome.Unsupported)]
+    [InlineData("xs:integer", "", "", NativeSchemaOutcome.Valid)]
     public void UnionRestrictionsInSubstitutionGroups(string memberType, string blockDefault, string xml,
         NativeSchemaOutcome outcome)
     {
@@ -1135,6 +1136,75 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             var nested = XElement.Parse(xml).HasElements;
             var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
             var dataValue = dataDocument.ReadElement(nested ? [0] : []);
+            Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+            Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+            Assert.Equal("3", scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
+            Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
+        }
+    }
+
+    /// <summary>Checks membership paths through unions and the facets that close those paths.</summary>
+    /// <param name="headType">The head's declared type.</param>
+    /// <param name="memberType">The member's declared type.</param>
+    /// <param name="blockDefault">The schema block default.</param>
+    /// <param name="xml">The input instance, or an empty string for a compile-only control.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData("Inner", "xs:integer", "", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "xs:unsignedByte", "", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("EmptyRestriction", "xs:integer", "", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "xs:unsignedByte", "", "<r><member>256</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("Outer", "xs:unsignedByte", "restriction", "<r><member>3</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("Faceted", "xs:integer", "", "", NativeSchemaOutcome.Unsupported)]
+    [InlineData("InheritedFacet", "xs:integer", "", "", NativeSchemaOutcome.Unsupported)]
+    [InlineData("ViaFaceted", "xs:integer", "", "", NativeSchemaOutcome.Unsupported)]
+    [InlineData("Outer", "xs:date", "", "", NativeSchemaOutcome.Unsupported)]
+    public void UnionMembershipInSubstitutionGroups(string headType, string memberType, string blockDefault,
+        string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/union-membership-substitution.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="{blockDefault}">
+              <xs:simpleType name="Inner"><xs:union memberTypes="xs:integer xs:boolean"/></xs:simpleType>
+              <xs:simpleType name="Outer"><xs:union memberTypes="xs:string Inner"/></xs:simpleType>
+              <xs:simpleType name="EmptyRestriction"><xs:restriction base="Inner"/></xs:simpleType>
+              <xs:simpleType name="Faceted"><xs:restriction base="Inner">
+                <xs:enumeration value="3"/>
+              </xs:restriction></xs:simpleType>
+              <xs:simpleType name="InheritedFacet"><xs:restriction base="Faceted"/></xs:simpleType>
+              <xs:simpleType name="ViaFaceted"><xs:union memberTypes="xs:string Faceted"/></xs:simpleType>
+              <xs:element name="head" type="{headType}"/>
+              <xs:element name="member" type="{memberType}" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        var schemaOutcome = xml.Length == 0 ? outcome : NativeSchemaOutcome.Valid;
+        Assert.Equal(schemaOutcome, scalar.Outcome);
+        Assert.Equal(schemaOutcome, data.Outcome);
+        if (xml.Length == 0) return;
+
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var scalarValue = scalarDocument.ReadScalar(0);
+            var dataValue = dataDocument.ReadElement([0]);
             Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
             Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
             Assert.Equal("3", scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
