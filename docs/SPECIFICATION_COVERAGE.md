@@ -82,3 +82,7 @@ The native profile implements explicit block controls on supported global atomic
 ## Substitution-only schema block defaults (1 December 2026)
 
 The native profile implements substitution-only schema block defaults and explicit local atomic block overrides. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The native profile implements direct atomic restriction substitutions across supported sequence, choice and all references. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](direct-restriction-substitution-members/README.md).

@@ -1550,3 +1550,7 @@ The bounded native global atomic profile now honors explicit substitution and re
 ## Substitution-only schema block defaults (1 December 2026)
 
 The bounded native schema profile admits substitution-only blockDefault and explicit block controls on supported local atomic declarations. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The bounded native substitution profile now admits direct atomic restriction members and honors restriction blocking during reference matching. [Scope and evidence](direct-restriction-substitution-members/README.md).

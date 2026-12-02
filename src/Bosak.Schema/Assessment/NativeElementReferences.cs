@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Resolve closed substitution members for all admitted reference particles                 |
 //                      | Charles Korthout | 0.6  | 01-12-2026     | Apply global declaration block controls to head reference expansion                      |
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Resolve schema substitution defaults and explicit declaration overrides                  |
+//                      | Charles Korthout | 0.8  | 01-12-2026     | Filter direct restricted substitution members using the head block flags                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -28,10 +29,20 @@ namespace Bosak.Schema;
 internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> resolve, IReadOnlyDictionary<XName, ImmutableArray<XName>> substitutionMembers)
 {
  internal NativeDecimalSchema Resolve(XName name)=>resolve(name);
- internal ImmutableDictionary<XName, NativeDeclaration> ResolveSubstitutionMembers(XName head)
+ internal ImmutableDictionary<XName, NativeDeclaration> ResolveSubstitutionMembers(NativeDeclaration head)
  {
-  if (!substitutionMembers.TryGetValue(head, out var names)) return ImmutableDictionary<XName, NativeDeclaration>.Empty;
-  return names.ToImmutableDictionary(name => name, name => Resolve(name).Root);
+  if ((head.Block & NativeElementBlock.Substitution) != 0 ||
+   !substitutionMembers.TryGetValue(head.ExpandedName, out var names))
+   return ImmutableDictionary<XName, NativeDeclaration>.Empty;
+
+  var members = ImmutableDictionary.CreateBuilder<XName, NativeDeclaration>();
+  foreach (var name in names)
+  {
+   var member = Resolve(name).Root;
+   if ((head.Block & NativeElementBlock.Restriction) == 0 || ReferenceEquals(member.Type, head.Type))
+    members.Add(name, member);
+  }
+  return members.ToImmutable();
  }
  internal static NativeElementDeclarations? For(XElement source)=>source.AncestorsAndSelf()
   .Select(e=>e.Annotation<NativeElementDeclarations>()).FirstOrDefault(c=>c is not null);
@@ -62,6 +73,15 @@ internal sealed partial class NativeDecimalSchema
   Require((flags & ~NativeElementBlock.Substitution) == 0,
    "Only substitution is supported in schema blockDefault.", NativeDecimalUnsupportedReason.DeclarationShape);
   return flags;
+ }
+
+ private static bool IsAdmittedSubstitutionType(NativeType member, NativeType head)
+ {
+  if (ReferenceEquals(member, head)) return true;
+  if (member.IsComplex || member.IsCompound || head.IsComplex || head.IsCompound) return false;
+  return member.DerivationBase is { } direct
+   ? ReferenceEquals(direct, head)
+   : head.Name is { } name && member.BaseName == XName.Get(name, head.NamespaceUri);
  }
 
  private static NativeElementBlock ParseElementBlock(XAttribute attribute)
@@ -97,8 +117,7 @@ internal sealed partial class NativeDecimalSchema
   var context=NativeElementDeclarations.For(source);Require(context is not null,"Element reference context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);
   var name=XName.Get(parts[^1],ns!);
   var plan=context!.Resolve(name);var global=plan.Root;
-  var members = (global.Block & NativeElementBlock.Substitution) != 0
-   ? ImmutableDictionary<XName, NativeDeclaration>.Empty : context.ResolveSubstitutionMembers(name);
+  var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);

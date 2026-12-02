@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.22  | 01-12-2026     | Check shared head type and independent member declaration identity                       |
 //                      | Charles Korthout | 0.23  | 01-12-2026     | Prove actual substitution member declaration attribution                                 |
 //                      | Charles Korthout | 0.24  | 01-12-2026     | Prove actual substitution attribution in choice and all                                  |
+//                      | Charles Korthout | 0.25  | 01-12-2026     | Prove direct restricted member type and declaration identity                             |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -119,5 +120,35 @@ public sealed class NativeGlobalElementReferencesIdentityTests
         Assert.Same(member, fact.Declaration);
         Assert.NotSame(head, fact.Declaration);
         Assert.True(fixture.Read(fact.Node).BooleanValue);
+    }
+
+    /// <summary>Preserves the named member restriction and actual declaration on a substitution.</summary>
+    [Fact]
+    public void SubstitutionPublishesDirectRestrictionType()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Base"><xs:restriction base="xs:integer">
+                <xs:minInclusive value="0"/>
+              </xs:restriction></xs:simpleType>
+              <xs:simpleType name="Small"><xs:restriction base="Base">
+                <xs:maxInclusive value="5"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="Base"/>
+              <xs:element name="member" type="Small" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        using var fixture = new Fixture(schema, "<r><member>3</member></r>");
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var node = (NativeSessionNode)fixture.Element([0]);
+        var fact = fixture.Input.FactsFor(node)!;
+        Assert.Same(fixture.Provider.ResolveElementDeclaration(new("", "member"), default).Value, fact.Declaration);
+        Assert.Same(fixture.Provider.ResolveType(new("", "Small"), default).Value, fact.Type);
+        Assert.Equal("Small", fact.NativeType.Name);
+        Assert.Equal("Base", fact.NativeType.DerivationBase!.Name);
+        Assert.Equal("3", fixture.Read(node).IntegerValue.ToString());
     }
 }

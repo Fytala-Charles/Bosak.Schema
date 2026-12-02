@@ -1540,3 +1540,7 @@ Global atomic declarations retain explicit block flags on their canonical identi
 ## Substitution-only schema block defaults (1 December 2026)
 
 Canonical element block flags use an explicit value or the admitted schema default. Closed catalog assembly checks the effective default before flattening ordinary same-namespace includes. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The closed substitution compiler verifies explicit direct atomic restriction identity before retaining the member declaration, and filters particle alternatives by the head block flags. [Scope and evidence](direct-restriction-substitution-members/README.md).

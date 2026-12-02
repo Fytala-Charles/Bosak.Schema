@@ -1592,3 +1592,7 @@ Supported global atomic elements honor explicit block flags for head substitutio
 ## Substitution-only schema block defaults (1 December 2026)
 
 A substitution-only blockDefault applies to declarations without block. An explicit empty block clears it. Ordinary same-namespace catalog includes require equivalent defaults. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+A direct substitution member may name an admitted atomic type that immediately restricts the head type. Assessment uses member facets and retains the actual declaration. [Scope and evidence](direct-restriction-substitution-members/README.md).

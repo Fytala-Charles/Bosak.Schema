@@ -1,0 +1,482 @@
+[
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence-open",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-derived-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "valid-same-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence-blocked",
+    "stage": "direct-restriction-substitution",
+    "caseId": "invalid-derived-facet",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]
