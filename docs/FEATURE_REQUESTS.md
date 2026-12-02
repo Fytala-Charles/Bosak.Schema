@@ -1630,3 +1630,7 @@ The bounded open-content profile now accepts explicit mode="none" on supported i
 ## Strict suffix on an empty sequence - 2 December 2026
 
 The bounded strict suffix profile now covers bare empty sequences on inline global roots. Lax processing and schema defaults remain pending for open010. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The bounded open-content profile now supports explicit lax suffixes on bare empty sequences. The schema default in the original open010 fixture remains pending. [Adoption and verification](empty-lax-suffix/ADOPTION.md)

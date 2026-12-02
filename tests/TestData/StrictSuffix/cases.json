@@ -2625,6 +2625,126 @@
       "rootNilled": false,
       "rootScalar": false,
       "maxString": 1024
+    },
+    {
+      "id": "SO-061",
+      "contract": "undeclared lax suffix leaf",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><extra>text</extra></a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "text"
+          ],
+          "kind": "String",
+          "name": "",
+          "namespace": "",
+          "index": 0,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-062",
+      "contract": "declared lax suffix child retains its type",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><g>1.5</g></a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "1.5"
+          ],
+          "kind": "Decimal",
+          "name": "",
+          "namespace": "",
+          "index": 0,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-063",
+      "contract": "invalid declared lax suffix child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><g>bad</g></a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-064",
+      "contract": "lax suffix still rejects other namespaces",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><extra xmlns=\"urn:outside\"/></a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-065",
+      "contract": "undeclared lax suffix subtree is outside the profile",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><extra><nested/></extra></a>",
+      "compile": "Valid",
+      "outcome": "Unsupported",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
     }
   ]
 }

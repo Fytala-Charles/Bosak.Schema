@@ -1620,3 +1620,7 @@ The native inline global-root atomic sequence compiler treats explicit mode="non
 ## Strict suffix on an empty sequence - 2 December 2026
 
 The flat strict suffix plan can carry zero explicit sequence particles. It retains the existing wildcard assessment and original global atomic declarations. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The explicit lax suffix on a bare empty sequence uses the canonical anyType and untypedAtomic components for matching undeclared text leaves. Known atomic declarations retain their assessment path. [Adoption and verification](empty-lax-suffix/ADOPTION.md)

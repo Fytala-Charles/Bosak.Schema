@@ -11,6 +11,7 @@
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.4   | 02-12-2026     | Assess bounded explicit lax suffixes on empty sequences                                  |
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Admit explicit closed content on bounded sequences                                       |
 //                      | Charles Korthout | 0.2   | 28-11-2026     | Refuse excluded instance type before declaration lookup                                  |
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
@@ -39,7 +40,9 @@ internal sealed partial class NativeDecimalSchema
 
         Require(mode == "suffix", "Only explicit none and suffix are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard=Single(openContent,"any");Attributes(wildcard,"namespace","processContents");
-        return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard,targetNamespace));
+        var allowLax = Elements(members[1]).Count == 0 &&
+            Collapse((string?)wildcard.Attribute("processContents") ?? "strict") == "lax";
+        return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax));
     }
     private void AssessStrictSuffix(XElement[] nodes,ref int index,NativeDecimalSchema selected,ImmutableArray<NativeElementState>.Builder states,NativePatternBudget budget,CancellationToken token)
     {
@@ -47,7 +50,23 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();var node=nodes[index++];Check(selected.StrictSuffix!.NamespaceConstraint.AllowsName(node.Name,false),"Element does not match suffix namespace.");
             Require(node.Attribute(XName.Get("type","http://www.w3.org/2001/XMLSchema-instance")) is null,"Wildcard instance-type selection is outside this bounded profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-            Check(roots.TryGetValue(node.Name,out var global),"Strict suffix has no original global declaration.");
+            if (!roots.TryGetValue(node.Name, out var global))
+            {
+                Check(selected.StrictSuffix.NamespaceConstraint.IsLax, "Strict suffix has no original global declaration.");
+                Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
+                    "Undeclared lax suffix children must be text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var value = node.Value;
+                Require(value.Length <= maxStringCharacters!.Value, "Lax suffix string capacity exceeded.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var type = NamedTypes.Single(t => t.IsAnyType);
+                states.Add(new NativeElementState(null, null, StringValue: value)
+                {
+                    EffectiveType = type,
+                    ActualAtomicType = UntypedAtomicType!,
+                    OriginalName = node.Name
+                });
+                continue;
+            }
             Require(!global!.Root.Type.IsComplex && !global.Root.Type.IsCompound,"Strict suffix target must be atomic.",NativeDecimalUnsupportedReason.DeclarationShape);
             InstanceAttributes(node);Check(!node.HasElements,"Atomic suffix cannot contain elements.");
             Require(node.Nodes().All(n=>n is XText or XComment or XProcessingInstruction),"Suffix XML node outside profile.",NativeDecimalUnsupportedReason.DeclarationShape);

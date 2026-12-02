@@ -162,3 +162,7 @@ The explicit mode="none" follow-up adds coverage for closed inline root atomic s
 ## Strict suffix on an empty sequence - 2 December 2026
 
 The empty-sequence strict suffix slice adds authored coverage. The 748 frozen case observations retain their previous outcomes. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The empty-sequence lax suffix adds authored coverage. The 748 unchanged frozen observations retain their previous outcomes. [Adoption and verification](empty-lax-suffix/ADOPTION.md)

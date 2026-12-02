@@ -1800,3 +1800,7 @@ The explicit closed-content follow-up is based on 4524099427b58692082dfb7632d2c8
 ## Strict suffix on an empty sequence - 2 December 2026
 
 The strict suffix now survives an empty sequence. The follow-up is bounded lax element projection. Qualify undeclared matching leaves and preserve the original type and validation errors for declared matching children before admitting schema default precedence. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+The open010 diagnostic copy with only the schema default removed now yields Valid and Invalid for the original instance pair. Next, implement bounded explicit-over-default precedence and replay the unchanged schema through both facades. [Adoption and verification](empty-lax-suffix/ADOPTION.md)

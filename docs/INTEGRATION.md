@@ -1672,3 +1672,7 @@ Both native facades accept explicit mode="none" on supported inline root atomic 
 ## Strict suffix on an empty sequence - 2 December 2026
 
 Both native facades accept an inline root with an empty sequence and an explicit strict suffix. A matching child with an original global atomic declaration is assessed using that declaration. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
+
+## Lax suffix on an empty sequence - 2 December 2026
+
+Both native facades can read matching undeclared text leaves under an explicit lax suffix on a bare empty sequence. Matching declared children retain typed assessment and validation errors. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
