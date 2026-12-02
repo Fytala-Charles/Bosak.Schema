@@ -1628,3 +1628,7 @@ The explicit lax suffix on a bare empty sequence uses the canonical anyType and 
 ## Explicit open content precedence - 2 December 2026
 
 The native global compiler validates a leading default open-content declaration before excluding it from the global list when every owner has explicit open content. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+A validated default suffix for a sole bare empty inline root uses the existing suffix plan when appliesToEmpty is true. When false, the ordinary closed empty plan is used. [Adoption and verification](default-open-empty/ADOPTION.md)

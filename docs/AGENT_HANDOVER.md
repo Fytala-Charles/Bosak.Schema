@@ -1808,3 +1808,7 @@ The open010 diagnostic copy with only the schema default removed now yields Vali
 ## Explicit open content precedence - 2 December 2026
 
 The unchanged open010 positive and negative inputs now match through both facades. The next frozen pair of schemas is open011 and open012, which distinguish appliesToEmpty true from false on a bare empty sequence. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+The unchanged open011 and open012 fixtures now match. The next open-content target is open013, where a mixed owner can inherit its schema default even with appliesToEmpty set to false. [Adoption and verification](default-open-empty/ADOPTION.md)

@@ -170,3 +170,7 @@ The empty-sequence lax suffix adds authored coverage. The 748 unchanged frozen o
 ## Explicit open content precedence - 2 December 2026
 
 The original open010 pair now compiles and reaches the expected valid and invalid assessments. The existing frozen fixture bytes are retained. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+The original open011 and open012 positive and negative instances now compile and reach their expected assessments. Their original fixture bytes are retained. [Adoption and verification](default-open-empty/ADOPTION.md)

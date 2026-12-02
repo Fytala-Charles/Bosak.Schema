@@ -1638,3 +1638,7 @@ The bounded open-content profile now supports explicit lax suffixes on bare empt
 ## Explicit open content precedence - 2 December 2026
 
 The bounded open-content profile now handles explicit-over-default precedence and admits the original open010 conformance pair. Inheriting a default remains pending. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+The bounded schema-default suffix profile now covers both appliesToEmpty outcomes on a bare empty sequence. Mixed, nonempty and multiple-owner inheritance remain pending. [Adoption and verification](default-open-empty/ADOPTION.md)

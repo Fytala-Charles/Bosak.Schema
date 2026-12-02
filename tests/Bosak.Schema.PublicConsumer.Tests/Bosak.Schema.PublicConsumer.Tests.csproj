@@ -109,6 +109,7 @@
 <ItemGroup><None Include="../TestData/DefaultOptOutAttributes/**" Link="TestData/DefaultOptOutAttributes/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/AllChoiceDefaultGroups/**" Link="TestData/AllChoiceDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/SimpleContentDefaultGroups/**" Link="TestData/SimpleContentDefaultGroups/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/upstream/saxonData/Open/open011.xsd;../../docs/expanded-conformance/upstream/saxonData/Open/open012.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open010.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/StrictSuffix/**" Link="TestData/StrictSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/SuffixInstanceTypeRefusal/**" Link="TestData/SuffixInstanceTypeRefusal/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>

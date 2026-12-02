@@ -1680,3 +1680,7 @@ Both native facades can read matching undeclared text leaves under an explicit l
 ## Explicit open content precedence - 2 December 2026
 
 Both native facades can assess schemas in the bounded inline-root profile where each owner explicitly overrides the validated schema default. [Adoption and verification](open010-default-precedence/ADOPTION.md)
+
+## Schema default on a bare empty sequence - 2 December 2026
+
+Both native facades can assess a single inline root with a bare empty sequence under a strict or lax schema suffix. An applicable default uses the same suffix rules as an explicit declaration. [Adoption and verification](default-open-empty/ADOPTION.md)

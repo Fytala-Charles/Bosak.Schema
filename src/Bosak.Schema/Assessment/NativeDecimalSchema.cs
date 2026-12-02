@@ -107,6 +107,7 @@
 //                      | Charles Korthout | 1.66  | 01-12-2026     | Admit substitution-only schema defaults and atomic local declarations                    |
 //                      | Charles Korthout | 1.67  | 02-12-2026     | Compile empty particles for explicit strict suffixes                                     |
 //                      | Charles Korthout | 1.68  | 02-12-2026     | Resolve explicitly shadowed schema defaults before compiling globals                     |
+//                      | Charles Korthout | 1.69  | 02-12-2026     | Resolve bounded schema defaults on bare empty sequences                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -184,7 +185,7 @@ internal sealed partial class NativeDecimalSchema
             var defaultForm = Form(root, "elementFormDefault", "unqualified");
             var assertionNamespace = AssertionNamespace(root, targetNamespace, "");
             var globals = Elements(root);
-            if (mixedProfile && importedTypeNamespaces is null) RemoveShadowedDefaultOpenContent(globals, targetNamespace);
+            if (mixedProfile && importedTypeNamespaces is null) PrepareDefaultOpenContent(globals, targetNamespace);
             Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (importedTypeNamespaces is not null)
@@ -381,7 +382,7 @@ internal sealed partial class NativeDecimalSchema
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
     {
         var members = StrictSuffixContentMembers(complex);
-        if (stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
+        if (!hasStrictSuffix && stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
         if (stringType is not null && TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
             decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
         if (stringType is not null && TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,

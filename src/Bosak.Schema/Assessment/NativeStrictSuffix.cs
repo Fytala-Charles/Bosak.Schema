@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Validate explicitly shadowed schema default open content                                 |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Resolve appliesToEmpty for a bare empty sequence                                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -26,11 +27,13 @@ internal sealed partial class NativeDecimalSchema
     private sealed record NativeSuffixOpenContent(NativeStrictAttributeWildcard NamespaceConstraint);
     private NativeSuffixOpenContent? StrictSuffix { get; set; }
     private static List<XElement> StrictSuffixContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
-    private static void RemoveShadowedDefaultOpenContent(List<XElement> globals, string targetNamespace)
+    private static void PrepareDefaultOpenContent(List<XElement> globals, string targetNamespace)
     {
-        if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent" ||
-            globals.Skip(1).Any(e => e.Name != Xs + "element" ||
-                e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
+        if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
+
+        var emptyOwner = FindDefaultOpenContentEmptyOwner(globals);
+        if (emptyOwner is null && globals.Skip(1).Any(e => e.Name != Xs + "element" ||
+            e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
             return;
 
         var schemaDefault = globals[0];
@@ -43,13 +46,37 @@ internal sealed partial class NativeDecimalSchema
         Check(children.Count == 1 && children[0].Name == Xs + "any", "Default open content requires one wildcard.");
         var wildcard = children[0];
         Attributes(wildcard, "namespace", "processContents");
-        _ = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        if (emptyOwner is not null)
+        {
+            Require(mode == "suffix" && !constraint.IsSkip, "Empty owner requires a strict or lax schema suffix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            if (appliesToEmpty is "true" or "1")
+                emptyOwner.AddAnnotation(new NativeSuffixOpenContent(constraint));
+        }
         globals.RemoveAt(0);
+    }
+
+    private static XElement? FindDefaultOpenContentEmptyOwner(List<XElement> globals)
+    {
+        if (globals.Count != 2 || globals[1].Name != Xs + "element" ||
+            globals[1].Parent?.Attribute("defaultAttributes") is not null ||
+            Elements(globals[1]) is not { Count: 1 } children)
+            return null;
+
+        var owner = children[0];
+        if (owner.Name != Xs + "complexType" || owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            Elements(owner) is not { Count: 1 } members)
+            return null;
+
+        var sequence = members[0];
+        return sequence.Name == Xs + "sequence" && sequence.Attributes().All(a => a.IsNamespaceDeclaration) &&
+            Elements(sequence).Count == 0 ? owner : null;
     }
 
     private static NativeSuffixOpenContent? ReadStrictSuffix(XElement complex, string targetNamespace, bool native)
     {
-        var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;
+        var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return complex.Annotation<NativeSuffixOpenContent>();
         Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Open content owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
         var openContent = opens[0];
         Attributes(openContent, "mode");

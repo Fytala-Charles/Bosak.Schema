@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Assess the unchanged open010 pair through both facades                                  |
+//                      | Charles Korthout | 0.3   | 02-12-2026     | Assess the unchanged open011 and open012 fixtures through both facades                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -26,19 +27,29 @@ public sealed class NativeStrictSuffixConsumerTests
 {
     /// <summary>Gets authored original inputs through both owned facades.</summary><returns>Case payload and facade selector.</returns>
     public static IEnumerable<object[]> Cases(){using var p=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","StrictSuffix","cases.json")));foreach(var r in p.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data];}
-    /// <summary>Assesses the unchanged upstream open010 instances through both facades.</summary>
+    /// <summary>Assesses unchanged upstream open-content instances through both facades.</summary>
+    /// <param name="schemaName">The upstream fixture schema name.</param>
     /// <param name="data">Whether to use the node-data facade.</param>
     /// <param name="valid">Whether to use the positive upstream instance.</param>
     [Theory]
-    [InlineData(false, true)]
-    [InlineData(false, false)]
-    [InlineData(true, true)]
-    [InlineData(true, false)]
-    public void Open010(bool data, bool valid)
+    [InlineData("open010", false, true)]
+    [InlineData("open010", false, false)]
+    [InlineData("open010", true, true)]
+    [InlineData("open010", true, false)]
+    [InlineData("open011", false, true)]
+    [InlineData("open011", false, false)]
+    [InlineData("open011", true, true)]
+    [InlineData("open011", true, false)]
+    [InlineData("open012", false, true)]
+    [InlineData("open012", false, false)]
+    [InlineData("open012", true, true)]
+    [InlineData("open012", true, false)]
+    public void FrozenOpenContent(string schemaName, bool data, bool valid)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
-        var schema = File.ReadAllText(Path.Combine(path, "open010.xsd"));
-        var xml = File.ReadAllText(Path.Combine(path, valid ? "open010.v1.xml" : "open010.n1.xml"));
+        var schema = File.ReadAllText(Path.Combine(path, schemaName + ".xsd"));
+        var instanceName = schemaName == "open011" ? "open010" : schemaName;
+        var xml = File.ReadAllText(Path.Combine(path, instanceName + (valid ? ".v1.xml" : ".n1.xml")));
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
         var expected = valid ? "Valid" : "Invalid";
@@ -50,11 +61,12 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid)
+            if (valid && schemaName != "open012")
             {
                 Assert.Equal("1", Assert.Single(document!.ReadElementItems([0])).StringValue);
                 Assert.Equal("1", Assert.Single(document.ReadElementItems([1])).StringValue);
             }
+            else if (valid) Assert.NotNull(document);
             else Assert.Null(document);
         }
         else
@@ -65,11 +77,12 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid)
+            if (valid && schemaName != "open012")
             {
                 Assert.Equal("1", Assert.Single(document!.ReadScalarItems(0)).StringValue);
                 Assert.Equal("1", Assert.Single(document.ReadScalarItems(1)).StringValue);
             }
+            else if (valid) Assert.NotNull(document);
             else Assert.Null(document);
         }
     }
