@@ -1848,3 +1848,7 @@ The unchanged open205 catalog now matches through both facades. Gather the open-
 ## Open-content integration candidate for 0.56 - 2 December 2026
 
 The open-content and catalog stack is ready for consolidated review against main. The qualification dossier records the implementation tree, exact local package identity and catalog replay. [Integration and package evidence](schema-056-open-content-integration/README.md)
+
+## Beta.3 release preparation - 2 December 2026
+
+The open-content and catalog stack merged at af9e89aa and was packaged locally as 0.56.0-beta.3. The next hosted release step uses the matching source tag and this controller revision. [Release qualification](beta-release-scope/RELEASE-056.md)

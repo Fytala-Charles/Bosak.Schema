@@ -43,3 +43,13 @@ The original alpha control asserts Core 1.81.2. The upgrade checkout changes exa
 [PR #140](https://github.com/Fytala-Charles/Bosak.Schema/pull/140) merged as `a426e6331db1a1e830aaf3e2f2724518bacec90e` after hosted verification. The original orders catalog is admitted through both public facades. A mixed note may contain up to 15 children in an extended sole scalar sequence, with the remaining scalar slot reserved for the parent. The runtime reports an explicit capacity refusal above that bound. [Orders conformance evidence](../orders-mixed-occurrences/ADOPTION.md)
 
 The beta.2 controller pins this source and gates 31,845 source and 29,514 package-consumer checks, including the original orders fixture. The retained legacy and alpha upgrade tests and signed Core 1.86.0 dependency checks still apply.
+
+## Open-content and catalog conformance in the beta.3 candidate
+
+[PR #156](https://github.com/Fytala-Charles/Bosak.Schema/pull/156) merged as `af9e89aa2cf88e8c805107128fa97c1d4059568f` after hosted verification. The local package restores as Bosak.Schema 0.56.0-beta.3, with the original open-content fixtures and recovered open205 catalog covered through both native facades.
+
+The controller pins the merged source and expects 31,949 source and 29,616 package-consumer checks. The local package matches 756 frozen and beta-scope observations and 50 recovered-catalog observations. The package-only restore verified the exact Schema DLL and the signatures and payloads of all nine Core 1.86.0 dependencies. [Package summary](../schema-056-beta3/PACKAGE-SUMMARY.json) [Consumer identity](../schema-056-beta3/CONSUMER-IDENTITY.json) [Replay](../schema-056-beta3/REPLAY-SUMMARY.json)
+
+The local package is unsigned. The source tag is local. Hosted preparation and manifest review precede publication.
+
+The complete package-consumer suite passed all 29,616 tests against the local beta.3 artifact. The release controller passed 33 Python and 22 Node checks.
