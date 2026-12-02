@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Resolve schema substitution defaults and explicit declaration overrides                  |
 //                      | Charles Korthout | 0.8  | 01-12-2026     | Filter direct restricted substitution members using the head block flags                 |
 //                      | Charles Korthout | 0.9  | 02-12-2026     | Follow recorded atomic restriction chains with canonical type identity                   |
+//                      | Charles Korthout | 0.10  | 02-12-2026     | Admit schema block defaults and explicit anyType element overrides                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -62,18 +63,15 @@ internal sealed partial class NativeDecimalSchema
    return schema is null ? NativeElementBlock.None : ReadSchemaBlockDefault(schema);
   }
 
-  Require(!type.IsComplex && !type.IsCompound,
-   "An explicit block is supported only on atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(type.IsAnyType || !type.IsComplex && !type.IsCompound,
+   "An explicit block is supported only on atomic or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
   return ParseElementBlock(attribute);
  }
 
  private static NativeElementBlock ReadSchemaBlockDefault(XElement schema)
  {
   if (schema.Attribute("blockDefault") is not { } attribute) return NativeElementBlock.None;
-  var flags = ParseElementBlock(attribute);
-  Require((flags & ~NativeElementBlock.Substitution) == 0,
-   "Only substitution is supported in schema blockDefault.", NativeDecimalUnsupportedReason.DeclarationShape);
-  return flags;
+  return ParseElementBlock(attribute);
  }
 
  private static bool IsAdmittedSubstitutionType(NativeType member, NativeType head,

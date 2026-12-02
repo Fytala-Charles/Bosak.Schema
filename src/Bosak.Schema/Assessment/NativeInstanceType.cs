@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.18  | 01-12-2026     | Admit built-in atomic instance types on anyType roots                                    |
 //                      | Charles Korthout | 0.19  | 01-12-2026     | Reject restricted xsi:type overrides blocked by the original declaration                 |
 //                      | Charles Korthout | 0.20  | 02-12-2026     | Read integer ancestry from the canonical derivation graph                               |
+//                      | Charles Korthout | 0.21  | 02-12-2026     | Apply restriction blocking to atomic overrides on anyType roots                         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -113,7 +114,10 @@ internal sealed partial class NativeDecimalSchema
             if (ns == Xs.NamespaceName && name == "anyType") return declared;
             if (allowAnyTypeRootScalar && ns == Xs.NamespaceName && name is not ("anySimpleType" or "untypedAtomic") &&
                 instanceTypes.TryGetValue(Xs + name, out var atomic) && !atomic.IsComplex && !atomic.IsCompound)
+            {
+                CheckInstanceRestrictionAllowed(declaration);
                 return atomic;
+            }
             throw new NativeProfileException(NativeOutcome.Unsupported,
                 "The anyType instance type is outside the root atomic selection profile.", NativeDecimalUnsupportedReason.ValueType);
         }
@@ -136,8 +140,7 @@ internal sealed partial class NativeDecimalSchema
             Require(!declared.UnionMembers.Any(ContainsSelectedMember), "Union member xsi:type selection awaits qualification.", NativeDecimalUnsupportedReason.ValueType);
         }
         Check(derives, "Instance type does not derive from the declared type.");
-        Check((declaration.CanonicalDeclaration.Block & NativeElementBlock.Restriction) == 0,
-            "The declaration blocks instance type substitution by restriction.");
+        CheckInstanceRestrictionAllowed(declaration);
         Require(!selected.IsComplex && !declared.IsComplex && selected.IsString == declared.IsString &&
             (selected.CalendarKind == declared.CalendarKind || selected.CalendarKind == Bosak.XPath.Core.Xdm.XdmExactCalendarKind.DateTimeStamp && declared.CalendarKind == Bosak.XPath.Core.Xdm.XdmExactCalendarKind.DateTime) && selected.IsDate == declared.IsDate && selected.IsBoolean == declared.IsBoolean && selected.IsInteger == declared.IsInteger,
             "Valid type derivation changes the admitted scalar representation.", NativeDecimalUnsupportedReason.ValueType);
@@ -148,6 +151,10 @@ internal sealed partial class NativeDecimalSchema
         Require(selected.InterchangeKind == declared.InterchangeKind, "Instance type changes interchange representation.", NativeDecimalUnsupportedReason.ValueType);
         return selected;
     }
+
+    private static void CheckInstanceRestrictionAllowed(NativeDeclaration declaration)
+        => Check((declaration.CanonicalDeclaration.Block & NativeElementBlock.Restriction) == 0,
+            "The declaration blocks instance type substitution by restriction.");
 
     private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration, NativePatternBudget patternBudget, NativeType? resolvedType = null)
     {

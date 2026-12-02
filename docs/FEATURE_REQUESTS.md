@@ -1578,3 +1578,7 @@ The bounded native substitution profile now enforces explicit final on global at
 ## Integer substitution under decimal heads (2026-12-02)
 
 The bounded native substitution profile now supports integer-family members for decimal heads. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+The bounded native profile now admits schema-level block defaults for the supported element substitution and atomic instance-type routes. [Scope and evidence](schema-block-default/ADOPTION.md).

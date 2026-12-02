@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.11  | 02-12-2026     | Verify inline member restrictions, blocking, and inherited facets                       |
 //                      | Charles Korthout | 0.12  | 02-12-2026     | Distinguish final affiliation exclusions from particle blocking                           |
 //                      | Charles Korthout | 0.13  | 02-12-2026     | Verify integer-family substitution for decimal heads                                     |
+//                      | Charles Korthout | 0.14  | 02-12-2026     | Verify schema-wide blocking and declaration override precedence                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -326,15 +327,15 @@ public sealed class NativeGlobalElementReferencesConsumerTests
     /// <param name="outcome">Expected compile classification.</param>
     [Theory]
     [InlineData("<xs:schema xmlns:xs='" + Xsd + "'><xs:element name='r' type='xs:string' block='#all restriction'/></xs:schema>", NativeSchemaOutcome.Invalid)]
-    [InlineData("<xs:schema xmlns:xs='" + Xsd + "'><xs:element name='r' type='xs:anyType' block='#all'/></xs:schema>", NativeSchemaOutcome.Unsupported)]
+    [InlineData("<xs:schema xmlns:xs='" + Xsd + "'><xs:element name='r' type='xs:anyType' block='#all'/></xs:schema>", NativeSchemaOutcome.Valid)]
     public void GlobalBlockGrammarAndScope(string schema, NativeSchemaOutcome outcome)
     {
         var scalar = NativeSchemaSession.Create(schema, Options);
         var data = NativeSchemaNodeDataSession.Create(schema, Options);
         Assert.Equal(outcome, scalar.Outcome);
         Assert.Equal(outcome, data.Outcome);
-        Assert.Null(scalar.Value);
-        Assert.Null(data.Value);
+        using var scalarSession = scalar.Value;
+        using var dataSession = data.Value;
     }
     /// <summary>Applies an include's agreed default and declaration override through both catalog facades.</summary>
     /// <param name="includedDefault">Block default in the included schema document.</param>
@@ -431,17 +432,17 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         Assert.Equal(expected, dataResult.Outcome);
     }
 
-    /// <summary>Refuses a schema default requiring complex derivation controls.</summary>
+    /// <summary>Admits a restriction default on a schema declaring only a string element.</summary>
     [Fact]
-    public void RestrictionBlockDefaultRemainsOutsideTheProfile()
+    public void RestrictionBlockDefaultAllowsSchemaCompilation()
     {
         const string schema = "<xs:schema xmlns:xs='" + Xsd + "' blockDefault='restriction'><xs:element name='r' type='xs:string'/></xs:schema>";
         var scalar = NativeSchemaSession.Create(schema, Options);
+        using var scalarSession = scalar.Value;
         var data = NativeSchemaNodeDataSession.Create(schema, Options);
-        Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Outcome);
-        Assert.Equal(NativeSchemaOutcome.Unsupported, data.Outcome);
-        Assert.Null(scalar.Value);
-        Assert.Null(data.Value);
+        using var dataSession = data.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
     }
 
     /// <summary>Checks direct restriction substitution and independent member validation.</summary>
@@ -901,5 +902,59 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             Assert.Equal(value, scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
             Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
         }
+    }
+
+    /// <summary>Checks inherited block flags and explicit overrides for admitted element routes.</summary>
+    /// <param name="defaultValue">The schema block default.</param>
+    /// <param name="elementBlock">The explicit block value when supplied.</param>
+    /// <param name="xml">The document under assessment.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData("restriction", null, "<r><member>x</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", null, "<r><peer>x</peer></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("#all", null, "<r><peer>x</peer></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("extension restriction", "", "<r><member>x</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("extension", null, "<r><member>x</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("restriction", null, "<r><head xsi:type='D'>x</head></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "", "<r><head xsi:type='D'>x</head></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("restriction", null, "<unconstrained xsi:type='xs:string'>x</unconstrained>", NativeSchemaOutcome.Invalid)]
+    [InlineData("#all", "", "<unconstrained xsi:type='xs:string'>x</unconstrained>", NativeSchemaOutcome.Valid)]
+    [InlineData("#all", null, "<unconstrained xsi:type='xs:anyType'/>", NativeSchemaOutcome.Valid)]
+    public void SchemaBlockDefaultAppliesToAdmittedRoutes(string defaultValue, string? elementBlock,
+        string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/block-default.xsd";
+        var explicitBlock = elementBlock is null ? "" : $"block='{elementBlock}'";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="{defaultValue}">
+              <xs:simpleType name="D"><xs:restriction base="xs:string">
+                <xs:pattern value="x"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="xs:string" {explicitBlock}/>
+              <xs:element name="member" type="D" substitutionGroup="head"/>
+              <xs:element name="peer" substitutionGroup="head"/>
+              <xs:element name="unconstrained" type="xs:anyType" {explicitBlock}/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        xml = xml.Insert(xml.IndexOfAny([' ', '>']), $" xmlns:xs='{Xsd}' xmlns:xsi='{Xsi}'");
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
     }
 }

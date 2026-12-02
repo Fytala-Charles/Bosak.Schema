@@ -110,3 +110,7 @@ The native profile implements explicit element final exclusions for direct, boun
 ## Integer substitution under decimal heads (2026-12-02)
 
 The native profile includes the built-in integer-to-decimal restriction edge when validating affiliations and applying head restriction controls. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+The native profile implements schema block defaults for admitted substitution-group matching and atomic instance-type selection. Complex derivation remains outside this slice. [Scope and evidence](schema-block-default/ADOPTION.md).

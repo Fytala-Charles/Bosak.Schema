@@ -1568,3 +1568,7 @@ The closed element compiler records explicit restriction exclusions separately f
 ## Integer substitution under decimal heads (2026-12-02)
 
 The native type graph records the integer-to-decimal restriction on the canonical integer type. Both substitution affiliations and instance-type indexing read that relationship. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+Schema block defaults use the declaration block parser. Atomic instance-type resolution checks the canonical element flags, including for built-in atomic overrides on anyType roots. [Scope and evidence](schema-block-default/ADOPTION.md).

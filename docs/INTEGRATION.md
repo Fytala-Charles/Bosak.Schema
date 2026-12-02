@@ -1620,3 +1620,7 @@ A global atomic head with final="restriction" rejects direct affiliations that d
 ## Integer substitution under decimal heads (2026-12-02)
 
 A decimal head can accept an eligible integer-family member. The member retains its integer lexical rules, bounds, and typed value. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+Set blockDefault on the schema to control element substitutions and restricted atomic instance-type overrides. An explicit block on a supported element declaration replaces that default. [Scope and evidence](schema-block-default/ADOPTION.md).

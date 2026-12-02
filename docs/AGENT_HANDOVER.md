@@ -1748,3 +1748,7 @@ The explicit element final candidate follows db39ae94b2f33203338ee65636a2ae59685
 ## Integer substitution under decimal heads (2026-12-02)
 
 The integer-to-decimal substitution candidate follows f190664290973d1d924246a021af21ac41228285. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+The schema block default candidate follows 8427f2a708e5cacff18ab0fae9a2b5db27250da3. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](schema-block-default/ADOPTION.md).
