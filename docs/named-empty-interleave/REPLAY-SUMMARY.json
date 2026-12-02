@@ -1,0 +1,40 @@
+{
+  "comparisonBase": "2725e612c235fc18ce9e29db350b481e91bd96f5",
+  "schemaAssemblySha256": "8ea18da6999a26432be1c86091e5f47d4baf572f3050f360364358b538426af8",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 1,
+      "admissions": [
+        {
+          "id": "PopenContent/s3_4_1v03/s3_4_1v03i",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0
+    }
+  ]
+}

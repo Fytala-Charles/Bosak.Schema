@@ -1824,3 +1824,7 @@ The open007 diagnostic copies without interleave now compile at the original 5?1
 ## Explicit interleave on a local sequence - 2 December 2026
 
 The unchanged open007 pair now matches through both facades. The next open-content diagnostic is IBM s3_4_1v03, which combines a named empty complex type, implicit interleave, and a relative target namespace. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The unchanged IBM s3_4_1v03 case now matches. The next open-content cohort case to diagnose is open205, using the recovered import closure and both catalog facades. [Adoption and verification](named-empty-interleave/ADOPTION.md)

@@ -81,6 +81,7 @@
 //                      | Charles Korthout | 0.65  | 02-12-2026     | Compile the bounded mixed root through the existing suffix plan                        |
 //                      | Charles Korthout | 0.66  | 02-12-2026     | Admit bounded minima on nested local sequence particles                                 |
 //                      | Charles Korthout | 0.67  | 02-12-2026     | Compile and assess bounded lax interleave in document order                             |
+//                      | Charles Korthout | 0.68  | 02-12-2026     | Compile implicit lax interleave on named empty complex types                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -111,7 +112,7 @@ internal sealed partial class NativeDecimalSchema
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
-        if (schema.Elements(Xs + "group").Any()) return true;
+        if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Element(Xs + "openContent") is not null)) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
             (e.Parent?.Name == Xs + "sequence" || e.Parent?.Name == Xs + "all" || e.Parent?.Name == Xs + "choice"))) return true;
         var names = types.Where(t => t.Name == Xs + "complexType")
@@ -236,7 +237,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(Elements(element).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave };
             }
             else
             {
@@ -280,6 +281,19 @@ internal sealed partial class NativeDecimalSchema
             if (complex.Element(Xs + "openContent") is { } openContent)
             {
                 var openMembers = Elements(complex);
+                if (complex.Parent == schema && complex.Attribute("name") is not null)
+                {
+                    Require(openMembers.Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                        schema.Attribute("defaultAttributes") is null,
+                        "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(openContent);
+                    return new NativeDecimalSchema(root, [], [], limits)
+                    {
+                        NestedProfile = true,
+                        Interleave = CompileLaxInterleaveWildcard(openContent, targetNamespace)
+                    };
+                }
+
                 Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                     Elements(schema).Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
                     openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
@@ -287,11 +301,7 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(openContent, "mode");
                 Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "interleave",
                     "Only explicit interleave is supported on this owner.", NativeDecimalUnsupportedReason.DeclarationShape);
-                var wildcard = Single(openContent, "any");
-                Attributes(wildcard, "namespace", "processContents");
-                Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
-                    "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
-                var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+                var constraint = CompileLaxInterleaveWildcard(openContent, targetNamespace);
                 Attributes(openMembers[1]);
                 var localParticles = Elements(openMembers[1]);
                 Require(localParticles.All(e => e.Name == Xs + "element" && e.Attribute("ref") is null),
@@ -421,7 +431,7 @@ internal sealed partial class NativeDecimalSchema
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
         first.maxStringCharacters = maxStringCharacters;
         if (schema.Descendants(Xs + "complexType").Any(ReadMixedContent)) first.UntypedAtomicType = new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
-        first.CompleteAnyTypeMetadata(schema);
+        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null));
         first.PrepareInstanceTypes();
         return first;
     }

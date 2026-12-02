@@ -186,3 +186,7 @@ The required-occurrence change adds authored minimum and maximum coverage. All 7
 ## Explicit interleave on a local sequence - 2 December 2026
 
 Both original open007 cases now compile and reach the expected valid and invalid assessments. The other frozen observations retain their outcomes. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The original IBM s3_4_1v03 case now compiles and validates. Other frozen observations retain their outcomes. [Adoption and verification](named-empty-interleave/ADOPTION.md)

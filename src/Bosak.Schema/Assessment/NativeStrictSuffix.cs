@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Validate explicitly shadowed schema default open content                                 |
 //                      | Charles Korthout | 0.6   | 02-12-2026     | Resolve appliesToEmpty for a bare empty sequence                                        |
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Share bounded wildcard child assessment with interleave                                |
+//                      | Charles Korthout | 0.9   | 02-12-2026     | Reuse lax interleave wildcard compilation on named empty owners                        |
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -97,6 +98,15 @@ internal sealed partial class NativeDecimalSchema
         return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax));
     }
     private NativeStrictAttributeWildcard? Interleave { get; set; }
+
+    private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace)
+    {
+        var wildcard = Single(openContent, "any");
+        Attributes(wildcard, "namespace", "processContents");
+        Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
+            "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+    }
 
     private void AssessStrictSuffix(XElement[] nodes, ref int index, NativeDecimalSchema selected,
         ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)

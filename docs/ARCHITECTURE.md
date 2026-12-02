@@ -1644,3 +1644,7 @@ Native local sequence plans retain a required particle count above one within th
 ## Explicit interleave on a local sequence - 2 December 2026
 
 The bounded nested sequence plan consumes interleaved lax wildcard children in document order without advancing particle counts. The wildcard namespace is disjoint from declared names. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The named complex type retains its original identity while its bounded interleave plan projects matching wildcard leaves through the canonical untyped components. [Adoption and verification](named-empty-interleave/ADOPTION.md)

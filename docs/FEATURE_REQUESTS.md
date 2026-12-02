@@ -1654,3 +1654,7 @@ The native local sequence profile now covers repeated required particles. Interl
 ## Explicit interleave on a local sequence - 2 December 2026
 
 The bounded open-content profile now supports explicit lax interleave on a sole inline root with a local sequence containing an anyType particle. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+The bounded open-content profile now supports implicit lax interleave on otherwise empty named complex types. [Adoption and verification](named-empty-interleave/ADOPTION.md)

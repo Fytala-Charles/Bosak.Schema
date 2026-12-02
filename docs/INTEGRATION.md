@@ -1696,3 +1696,7 @@ Both native facades can assess bounded local sequence particles with minima abov
 ## Explicit interleave on a local sequence - 2 December 2026
 
 Both native facades preserve the original child order under the bounded explicit interleave profile, and reject counts outside the declared sequence bounds. [Adoption and verification](open007-interleave/ADOPTION.md)
+
+## Implicit lax interleave on a named type - 2 December 2026
+
+Both native facades expose wildcard leaves from admitted named interleave owners. The node-data facade preserves the leaf path through the original owner. [Adoption and verification](named-empty-interleave/ADOPTION.md)

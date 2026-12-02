@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 02-12-2026     | Prove named interleave owner and wildcard child type identity                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Bosak.Schema.Tests.NodeData;
@@ -45,6 +46,30 @@ public sealed class NativeStrictSuffixProofTests
     /// <summary>Failure recovery, XML, cancellation, detached values and document expiry remain original.</summary>
     [Fact]public void Lifetime()
     {using var owner=NativeSchemaSession.Create(S(),Options).Value!;Assert.Equal(NativeSchemaOutcome.Invalid,owner.Assess("<a><v>x</v><g>bad</g></a>",Context).Outcome);var doc=owner.Assess("<a><!--x--><v>x</v><?p x?><g>1.5</g></a>",Context).Value!;var detached=doc.ReadScalar(1);Assert.Contains("<!--x-->",doc.ExportXml());using var cancel=new CancellationTokenSource();cancel.Cancel();Assert.Throws<OperationCanceledException>(()=>doc.ExportXml(cancel.Token));doc.Dispose();Assert.Throws<ObjectDisposedException>(()=>doc.ReadScalar(1));Assert.Equal("1.5",detached.DecimalValue.ToInvariantString(256));using var recovered=owner.Assess("<a><v>x</v></a>",Context).Value!;using var f=new Fixture(S(),"<a><v>x</v><g>1</g></a>",atoms:16);using var other=new Fixture(S(),"<a><v>x</v><g>1</g></a>",atoms:16);var fact=f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;var foreign=other.Input.FactsFor((NativeSessionNode)other.Element([1]))!;Assert.Throws<ArgumentException>(()=>f.Provider.IsSameComponent(fact.Declaration!,foreign.Declaration!,default));f.Input.Dispose();Assert.Throws<ObjectDisposedException>(()=>fact.ReadTypedValue(default));}
+    /// <summary>Named interleave preserves the canonical owner and the undeclared child's actual type.</summary>
+    /// <param name="local">Whether the named type is used by a local particle.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void NamedInterleaveAuthority(bool local)
+    {
+        const string prefix = "<xs:schema xmlns:xs='" + X + "' targetNamespace='urn:proof' xmlns:t='urn:proof'>" +
+            "<xs:complexType name='c'><xs:openContent><xs:any processContents='lax'/></xs:openContent></xs:complexType>";
+        var root = local
+            ? "<xs:element name='r'><xs:complexType><xs:sequence><xs:element name='p' type='t:c'/></xs:sequence></xs:complexType></xs:element>"
+            : "<xs:element name='r' type='t:c'/>";
+        var xml = local ? "<t:r xmlns:t='urn:proof'><p><leaf>1</leaf></p></t:r>" : "<t:r xmlns:t='urn:proof'><leaf>1</leaf></t:r>";
+        using var f = new Fixture(prefix + root + "</xs:schema>", xml);
+        Assert.Equal(SchemaAssessmentStatus.Valid, f.Assessment.Status);
+        var owner = f.Input.FactsFor((NativeSessionNode)f.Element(local ? [0] : []))!;
+        Assert.Same(f.Provider.ResolveType(new("urn:proof", "c"), default).Value, owner.Type);
+        var child = f.Input.FactsFor((NativeSessionNode)f.Element(local ? [0, 0] : [0]))!;
+        Assert.Null(child.Declaration);
+        var item = Assert.Single(child.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(f.Provider.ResolveType(new(X, "untypedAtomic"), default).Value, item.TypeEvidence.ActualType);
+        Assert.Equal("1", item.Value.StringValue);
+    }
+
     /// <summary>Target namespaces preserve original global declaration and atomic type authority.</summary>
     [Fact]public void TargetNamespace()
     {var schema=S().Replace("<xs:schema ","<xs:schema targetNamespace='urn:s' xmlns:t='urn:s' ");using var f=new Fixture(schema,"<t:a xmlns:t='urn:s'><v>prefix</v><t:g>1.5</t:g></t:a>",atoms:16);Assert.Equal(SchemaAssessmentStatus.Valid,f.Assessment.Status);var fact=f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;Assert.Equal("urn:s",fact.NativeDeclaration.NamespaceUri);Assert.Same(fact.Declaration,f.Provider.ResolveElementDeclaration(new("urn:s","g"),default).Value);Assert.Equal("1.5",f.Read(fact.Node).DecimalValue.ToInvariantString(256));}

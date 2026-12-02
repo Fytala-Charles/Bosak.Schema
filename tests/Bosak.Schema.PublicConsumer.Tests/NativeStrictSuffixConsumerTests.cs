@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Assess the unchanged open011 and open012 fixtures through both facades                   |
 //                      | Charles Korthout | 0.4   | 02-12-2026     | Verify mixed text and suffix matching in the open013 fixture                           |
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Verify the unchanged open007 interleave fixtures through both facades                 |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Verify the unchanged named interleave fixture through both facades                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -54,6 +55,10 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData("open007", false, false)]
     [InlineData("open007", true, true)]
     [InlineData("open007", true, false)]
+    [InlineData("s3_4_1v03", false, true)]
+    [InlineData("s3_4_1v03", false, false)]
+    [InlineData("s3_4_1v03", true, true)]
+    [InlineData("s3_4_1v03", true, false)]
     public void FrozenOpenContent(string schemaName, bool data, bool valid)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
@@ -61,7 +66,10 @@ public sealed class NativeStrictSuffixConsumerTests
         var instanceName = schemaName == "open011" ? "open010" : schemaName;
         var mixed = schemaName == "open013";
         var interleave = schemaName == "open007";
-        var xml = File.ReadAllText(Path.Combine(path, instanceName + (valid || mixed ? ".v1.xml" : ".n1.xml")));
+        var namedInterleave = schemaName == "s3_4_1v03";
+        var suffix = namedInterleave ? ".xml" : valid || mixed ? ".v1.xml" : ".n1.xml";
+        var xml = File.ReadAllText(Path.Combine(path, instanceName + suffix));
+        if (namedInterleave && !valid) xml = xml.Replace("<p>", "<p>text", StringComparison.Ordinal);
         if (mixed && !valid) xml = xml.Replace("http://open.com/", "urn:outside", StringComparison.Ordinal);
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
@@ -74,7 +82,13 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid && interleave)
+            if (valid && namedInterleave)
+            {
+                Assert.Equal("1", Assert.Single(document!.ReadElementItems([0, 0])).StringValue);
+                Assert.True(XNode.DeepEquals(XDocument.Parse(xml, LoadOptions.PreserveWhitespace).Root,
+                    XDocument.Parse(document.ExportXml(), LoadOptions.PreserveWhitespace).Root));
+            }
+            else if (valid && interleave)
             {
                 Assert.Equal("", Assert.Single(document!.ReadElementItems([0])).StringValue);
                 Assert.Equal("", Assert.Single(document.ReadElementItems([13])).StringValue);
@@ -103,7 +117,13 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid && interleave)
+            if (valid && namedInterleave)
+            {
+                Assert.Equal("1", Assert.Single(document!.ReadScalarItems(0)).StringValue);
+                Assert.True(XNode.DeepEquals(XDocument.Parse(xml, LoadOptions.PreserveWhitespace).Root,
+                    XDocument.Parse(document.ExportXml(), LoadOptions.PreserveWhitespace).Root));
+            }
+            else if (valid && interleave)
             {
                 Assert.Equal(14, document!.ScalarCount);
                 Assert.True(XNode.DeepEquals(XElement.Parse(xml, LoadOptions.PreserveWhitespace),

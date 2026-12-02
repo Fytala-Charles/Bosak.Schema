@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.22  | 27-11-2026     | Register canonical projection components for empty-owner lax wildcards.                   |
 //                      | Charles Korthout | 0.24  | 02-12-2026     | Register canonical projection components for lax suffix children                        |
+//                      | Charles Korthout | 0.25  | 02-12-2026     | Register canonical wildcard projection for named lax interleave                         |
 //                      | Charles Korthout | 0.23  | 27-11-2026     | Share canonical projection components with bounded empty-owner skip wildcards.            |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -46,9 +47,9 @@ internal sealed partial class NativeDecimalSchema
         return new NativeDecimalSchema(declaration, [], [], limits) { NestedProfile = true };
     }
 
-    private void CompleteAnyTypeMetadata(XElement schema)
+    private void CompleteAnyTypeMetadata(XElement schema, bool hasNamedInterleave = false)
     {
-        if (roots.Values.Any(plan => plan.StrictSuffix?.NamespaceConstraint.IsLax == true) ||
+        if (hasNamedInterleave || roots.Values.Any(plan => plan.StrictSuffix?.NamespaceConstraint.IsLax == true) ||
             schema.Descendants(Xs + "anyAttribute").Any(e => Collapse((string?)e.Attribute("processContents") ?? "strict") is "lax" or "skip"))
         {
             var context = schema.Annotation<NativeAnyTypeCompilation>();
