@@ -1608,3 +1608,7 @@ A reference to a global head can match a member affiliated through intermediate 
 ## Multiple substitution heads (2026-12-02)
 
 A global member can list several substitution heads. When the member omits its type, it inherits the type of the first named head. That type must qualify for each head. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+A member can declare an inline atomic restriction. The member?s inline type supplies its facets, and the head?s blocking still controls particle matching. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).

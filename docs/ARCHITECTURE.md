@@ -1556,3 +1556,7 @@ The closed element compiler indexes each member under every reachable substituti
 ## Multiple substitution heads (2026-12-02)
 
 The closed element compiler walks every affiliation edge and indexes a member once per reachable head, including when several paths converge. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The substitution compiler reuses the existing anonymous simple-type plans and validates their recorded derivation against each head. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).

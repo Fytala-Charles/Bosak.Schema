@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Verify transitive member restrictions through both catalog facades                       |
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Verify affiliation closure and target-head blocking                                      |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Verify multiple heads, order, and converging substitution paths                          |
+//                      | Charles Korthout | 0.11  | 02-12-2026     | Verify inline member restrictions, blocking, and inherited facets                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -717,6 +718,75 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             Assert.NotNull(dataDocument);
             Assert.Equal("4", scalarDocument.ReadScalar(0).IntegerValue.ToString(CultureInfo.InvariantCulture));
             Assert.Equal("4", dataDocument.ReadElement([0]).IntegerValue.ToString(CultureInfo.InvariantCulture));
+        }
+    }
+
+    /// <summary>Checks that an inline restriction supplies the member type and facets.</summary>
+    /// <param name="block">The first head's blocking setting.</param>
+    /// <param name="secondaryType">The second head's declared type.</param>
+    /// <param name="xml">The instance, or an empty string when compilation should refuse.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData("", "xs:integer", "<r><member>4</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "xs:integer", "<r><member>1</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "xs:integer", "<r><member>6</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "xs:integer", "<r><member>4</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "xs:integer", "<member>4</member>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "xs:string", "", NativeSchemaOutcome.Unsupported)]
+    public void InlineSubstitutionMemberType(string block, string secondaryType, string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/inline-member.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Floor"><xs:restriction base="xs:integer">
+                <xs:minInclusive value="2"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="Floor" block="{block}"/>
+              <xs:element name="second" type="{secondaryType}"/>
+              <xs:element name="member" substitutionGroup="head second">
+                <xs:simpleType><xs:restriction base="Floor">
+                  <xs:maxInclusive value="5"/>
+                </xs:restriction></xs:simpleType>
+              </xs:element>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        if (xml.Length == 0)
+        {
+            Assert.Equal(outcome, scalar.Outcome);
+            Assert.Equal(outcome, data.Outcome);
+            return;
+        }
+
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var nested = XElement.Parse(xml).HasElements;
+            var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
+            var dataValue = dataDocument.ReadElement(nested ? [0] : []);
+            Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+            Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+            Assert.Equal("4", scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
+            Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
         }
     }
 }

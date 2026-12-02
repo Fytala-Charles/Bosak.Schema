@@ -70,6 +70,7 @@
 //                      | Charles Korthout | 0.54  | 02-12-2026     | Admit recorded transitive atomic restrictions in closed substitution groups              |
 //                      | Charles Korthout | 0.55  | 02-12-2026     | Resolve bounded transitive substitution affiliations                                     |
 //                      | Charles Korthout | 0.56  | 02-12-2026     | Resolve multiple substitution heads and inherit the first head type                      |
+//                      | Charles Korthout | 0.57  | 02-12-2026     | Admit inline atomic restrictions on substitution members                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -136,8 +137,8 @@ internal sealed partial class NativeDecimalSchema
             cancellationToken.ThrowIfCancellationRequested();
             Require(affiliation.Value.Length <= 256, "Substitution affiliation capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             var tokens = Collapse(affiliation.Value).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            Require(tokens.Length != 0 && Elements(declaration).Count == 0,
-                "The profile requires at least one substitution head and no inline member type.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(tokens.Length != 0,
+                "The profile requires at least one substitution head.", NativeDecimalUnsupportedReason.DeclarationShape);
             var heads = tokens.Select(token => ResolveTypeQName(declaration, token)).ToArray();
             Require(heads.All(head => head.NamespaceName == targetNamespace),
                 "Cross-namespace substitution affiliation is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -190,7 +191,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var firstHeadType = ResolveElement(heads[0]).Root.Type;
                 Require(!firstHeadType.IsComplex, "The substitution head must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);
-                scalarRoot = element!.Attribute("type") is null
+                scalarRoot = element!.Attribute("type") is null && Elements(element).Count == 0
                     ? new NativeDecimalSchema(ElementDeclaration(element, name, firstHeadType, 1, 1, targetNamespace), [], [], limits)
                     : TryCompileSimpleRoot(element, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
                 Require(scalarRoot is not null, "A substitution member must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);

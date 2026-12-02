@@ -98,3 +98,7 @@ The native profile implements transitive substitution affiliation matching for c
 ## Multiple substitution heads (2026-12-02)
 
 The native profile implements nonempty, ordered head lists for bounded same-namespace substitution affiliations and checks type eligibility against every direct head. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The native profile implements inline simple-type precedence over substitution-head inheritance for admitted atomic restriction chains. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).

@@ -1566,3 +1566,7 @@ The bounded native substitution profile now admits transitive same-namespace aff
 ## Multiple substitution heads (2026-12-02)
 
 The bounded native substitution profile now supports multiple same-namespace heads for a global element. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The bounded native substitution profile now admits inline atomic member restrictions with recorded derivations to the affiliated heads. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).

@@ -1736,3 +1736,7 @@ The transitive affiliation candidate follows f83735fc1cc6f5839fbe18e0d3bd50996dc
 ## Multiple substitution heads (2026-12-02)
 
 The multiple-head candidate follows 245d2cfe01cbff21af4a39c883f875bf6917c03c. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The inline substitution member candidate follows 2af61f1d580dc53ff4b31cbb0b2e2cd7278d47a0. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
