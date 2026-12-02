@@ -1676,3 +1676,7 @@ Both native facades accept an inline root with an empty sequence and an explicit
 ## Lax suffix on an empty sequence - 2 December 2026
 
 Both native facades can read matching undeclared text leaves under an explicit lax suffix on a bare empty sequence. Matching declared children retain typed assessment and validation errors. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+Both native facades can assess schemas in the bounded inline-root profile where each owner explicitly overrides the validated schema default. [Adoption and verification](open010-default-precedence/ADOPTION.md)

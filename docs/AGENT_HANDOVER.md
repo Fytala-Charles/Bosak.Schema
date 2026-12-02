@@ -1804,3 +1804,7 @@ The strict suffix now survives an empty sequence. The follow-up is bounded lax e
 ## Lax suffix on an empty sequence - 2 December 2026
 
 The open010 diagnostic copy with only the schema default removed now yields Valid and Invalid for the original instance pair. Next, implement bounded explicit-over-default precedence and replay the unchanged schema through both facades. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The unchanged open010 positive and negative inputs now match through both facades. The next frozen pair of schemas is open011 and open012, which distinguish appliesToEmpty true from false on a bare empty sequence. [Adoption and verification](open010-default-precedence/ADOPTION.md)

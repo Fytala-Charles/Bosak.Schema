@@ -1624,3 +1624,7 @@ The flat strict suffix plan can carry zero explicit sequence particles. It retai
 ## Lax suffix on an empty sequence - 2 December 2026
 
 The explicit lax suffix on a bare empty sequence uses the canonical anyType and untypedAtomic components for matching undeclared text leaves. Known atomic declarations retain their assessment path. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The native global compiler validates a leading default open-content declaration before excluding it from the global list when every owner has explicit open content. [Adoption and verification](open010-default-precedence/ADOPTION.md)

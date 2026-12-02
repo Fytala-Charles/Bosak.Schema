@@ -2745,6 +2745,72 @@
       "rootNilled": false,
       "rootScalar": false,
       "maxString": 1024
+    },
+    {
+      "id": "SO-066",
+      "contract": "explicit lax suffix takes precedence over a different applicable default",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:defaultOpenContent mode='suffix' appliesToEmpty='true'><xs:any namespace='urn:default' processContents='lax'/></xs:defaultOpenContent><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<a><extra>text</extra></a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "text"
+          ],
+          "kind": "String",
+          "name": "",
+          "namespace": "",
+          "index": 0,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-067",
+      "contract": "default may apply to another owner without an explicit override",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:defaultOpenContent mode='suffix' appliesToEmpty='true'><xs:any namespace='urn:default' processContents='lax'/></xs:defaultOpenContent><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##local' processContents='lax'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='other'><xs:complexType><xs:sequence/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<a><extra>text</extra></a>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "text"
+          ],
+          "kind": "String",
+          "name": "",
+          "namespace": "",
+          "index": 0,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
     }
   ]
 }

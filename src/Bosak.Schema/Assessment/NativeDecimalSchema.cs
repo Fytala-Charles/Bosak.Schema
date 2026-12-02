@@ -106,6 +106,7 @@
 //                      | Charles Korthout | 1.65  | 01-12-2026     | Keep block controls on the canonical element declaration                                 |
 //                      | Charles Korthout | 1.66  | 01-12-2026     | Admit substitution-only schema defaults and atomic local declarations                    |
 //                      | Charles Korthout | 1.67  | 02-12-2026     | Compile empty particles for explicit strict suffixes                                     |
+//                      | Charles Korthout | 1.68  | 02-12-2026     | Resolve explicitly shadowed schema defaults before compiling globals                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -183,6 +184,7 @@ internal sealed partial class NativeDecimalSchema
             var defaultForm = Form(root, "elementFormDefault", "unqualified");
             var assertionNamespace = AssertionNamespace(root, targetNamespace, "");
             var globals = Elements(root);
+            if (mixedProfile && importedTypeNamespaces is null) RemoveShadowedDefaultOpenContent(globals, targetNamespace);
             Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (importedTypeNamespaces is not null)

@@ -1634,3 +1634,7 @@ The bounded strict suffix profile now covers bare empty sequences on inline glob
 ## Lax suffix on an empty sequence - 2 December 2026
 
 The bounded open-content profile now supports explicit lax suffixes on bare empty sequences. The schema default in the original open010 fixture remains pending. [Adoption and verification](empty-lax-suffix/ADOPTION.md)
+
+## Explicit open content precedence - 2 December 2026
+
+The bounded open-content profile now handles explicit-over-default precedence and admits the original open010 conformance pair. Inheriting a default remains pending. [Adoption and verification](open010-default-precedence/ADOPTION.md)

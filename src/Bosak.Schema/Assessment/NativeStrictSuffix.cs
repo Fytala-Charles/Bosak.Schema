@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.2   | 28-11-2026     | Refuse excluded instance type before declaration lookup                                  |
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.5   | 02-12-2026     | Validate explicitly shadowed schema default open content                                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -25,6 +26,27 @@ internal sealed partial class NativeDecimalSchema
     private sealed record NativeSuffixOpenContent(NativeStrictAttributeWildcard NamespaceConstraint);
     private NativeSuffixOpenContent? StrictSuffix { get; set; }
     private static List<XElement> StrictSuffixContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
+    private static void RemoveShadowedDefaultOpenContent(List<XElement> globals, string targetNamespace)
+    {
+        if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent" ||
+            globals.Skip(1).Any(e => e.Name != Xs + "element" ||
+                e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
+            return;
+
+        var schemaDefault = globals[0];
+        Attributes(schemaDefault, "mode", "appliesToEmpty");
+        var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
+        Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
+        var appliesToEmpty = Collapse((string?)schemaDefault.Attribute("appliesToEmpty") ?? "false");
+        Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
+        var children = Elements(schemaDefault);
+        Check(children.Count == 1 && children[0].Name == Xs + "any", "Default open content requires one wildcard.");
+        var wildcard = children[0];
+        Attributes(wildcard, "namespace", "processContents");
+        _ = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        globals.RemoveAt(0);
+    }
+
     private static NativeSuffixOpenContent? ReadStrictSuffix(XElement complex, string targetNamespace, bool native)
     {
         var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;

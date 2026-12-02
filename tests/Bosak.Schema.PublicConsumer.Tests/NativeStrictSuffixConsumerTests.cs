@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 02-12-2026     | Assess the unchanged open010 pair through both facades                                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,6 +26,54 @@ public sealed class NativeStrictSuffixConsumerTests
 {
     /// <summary>Gets authored original inputs through both owned facades.</summary><returns>Case payload and facade selector.</returns>
     public static IEnumerable<object[]> Cases(){using var p=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","StrictSuffix","cases.json")));foreach(var r in p.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data];}
+    /// <summary>Assesses the unchanged upstream open010 instances through both facades.</summary>
+    /// <param name="data">Whether to use the node-data facade.</param>
+    /// <param name="valid">Whether to use the positive upstream instance.</param>
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public void Open010(bool data, bool valid)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
+        var schema = File.ReadAllText(Path.Combine(path, "open010.xsd"));
+        var xml = File.ReadAllText(Path.Combine(path, valid ? "open010.v1.xml" : "open010.n1.xml"));
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var expected = valid ? "Valid" : "Invalid";
+        if (data)
+        {
+            var compiled = NativeSchemaNodeDataSession.Create(schema, options);
+            Assert.Equal("Valid", compiled.Outcome.ToString());
+            using var session = Assert.IsType<NativeSchemaNodeDataSession>(compiled.Value);
+            var result = session.Assess(xml, context);
+            Assert.Equal(expected, result.Outcome.ToString());
+            using var document = result.Value;
+            if (valid)
+            {
+                Assert.Equal("1", Assert.Single(document!.ReadElementItems([0])).StringValue);
+                Assert.Equal("1", Assert.Single(document.ReadElementItems([1])).StringValue);
+            }
+            else Assert.Null(document);
+        }
+        else
+        {
+            var compiled = NativeSchemaSession.Create(schema, options);
+            Assert.Equal("Valid", compiled.Outcome.ToString());
+            using var session = Assert.IsType<NativeSchemaSession>(compiled.Value);
+            var result = session.Assess(xml, context);
+            Assert.Equal(expected, result.Outcome.ToString());
+            using var document = result.Value;
+            if (valid)
+            {
+                Assert.Equal("1", Assert.Single(document!.ReadScalarItems(0)).StringValue);
+                Assert.Equal("1", Assert.Single(document.ReadScalarItems(1)).StringValue);
+            }
+            else Assert.Null(document);
+        }
+    }
+
     private static string Text(NativeScalarValue v)=>v.Kind switch{NativeScalarKind.Duration or NativeScalarKind.YearMonthDuration or NativeScalarKind.DayTimeDuration=>v.DurationMonths.ToString(CultureInfo.InvariantCulture)+":"+v.DurationSeconds.ToInvariantString(1024),NativeScalarKind.Float=>FloatingText(v.FloatValue),NativeScalarKind.Double=>FloatingText(v.DoubleValue),NativeScalarKind.Integer=>v.IntegerValue.ToString(CultureInfo.InvariantCulture),NativeScalarKind.Decimal=>v.DecimalValue.ToInvariantString(1024),NativeScalarKind.Boolean=>v.BooleanValue?"true":"false",NativeScalarKind.GYear or NativeScalarKind.GYearMonth or NativeScalarKind.GMonth or NativeScalarKind.GMonthDay or NativeScalarKind.GDay=>v.GregorianValue,NativeScalarKind.Date=>DateText(v),NativeScalarKind.DateTime or NativeScalarKind.Time or NativeScalarKind.DateTimeStamp=>v.CalendarValue.ToInvariantString(1024),NativeScalarKind.AnyUri=>v.UriValue,NativeScalarKind.QName=>"{"+v.QNameValue.NamespaceUri+"}"+v.QNameValue.LocalName,NativeScalarKind.HexBinary or NativeScalarKind.Base64Binary=>Convert.ToHexString(v.BinaryValue.AsSpan()),_=>v.StringValue};
     private static string FloatingText(double number)=>double.IsNaN(number)?"NaN":double.IsPositiveInfinity(number)?"INF":double.IsNegativeInfinity(number)?"-INF":number==0?(BitConverter.DoubleToInt64Bits(number)<0?"-0":"0"):number.ToString("R",CultureInfo.InvariantCulture);
     private static string FloatingText(float number)=>float.IsNaN(number)?"NaN":float.IsPositiveInfinity(number)?"INF":float.IsNegativeInfinity(number)?"-INF":number==0?(BitConverter.SingleToInt32Bits(number)<0?"-0":"0"):number.ToString("R",CultureInfo.InvariantCulture);
