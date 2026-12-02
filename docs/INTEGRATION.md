@@ -1632,3 +1632,7 @@ A global declaration with an empty substitutionGroup list has no affiliations. I
 ## List restrictions in substitution groups (2026-12-02)
 
 A restricted list can substitute for a head declared with its base list type. Validation and typed-item reads use the matched member?s facets and item type. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+A restricted union can substitute for a head declared with its base union type. Assessment applies the matched member?s facets and returns the selected atomic value. [Scope and evidence](union-restriction-substitution/ADOPTION.md).

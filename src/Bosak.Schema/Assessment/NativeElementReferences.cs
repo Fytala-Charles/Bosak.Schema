@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9  | 02-12-2026     | Follow recorded atomic restriction chains with canonical type identity                   |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Admit schema block defaults and explicit anyType element overrides                        |
 //                      | Charles Korthout | 0.11  | 02-12-2026     | Allow recorded list restriction chains for substitution                                 |
+//                      | Charles Korthout | 0.12  | 02-12-2026     | Allow recorded union restriction chains for substitution                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -83,7 +84,7 @@ internal sealed partial class NativeDecimalSchema
   var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
   for (NativeType? current = member; current is not null && visited.Add(current);)
   {
-   if (current.IsComplex || current.IsUnion) return false;
+   if (current.IsComplex) return false;
    if (ReferenceEquals(current, head)) return true;
    current = current.DerivationBase ??
     (current.BaseName is { } baseName ? simple.GetValueOrDefault(baseName) : null);

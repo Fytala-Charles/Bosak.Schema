@@ -1590,3 +1590,7 @@ The bounded native substitution profile now accepts empty and XML-whitespace-onl
 ## List restrictions in substitution groups (2026-12-02)
 
 The bounded native substitution profile now admits list restrictions whose ancestry reaches the head type. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The bounded native substitution profile now admits restricted union types whose recorded ancestry reaches the head type. [Scope and evidence](union-restriction-substitution/ADOPTION.md).

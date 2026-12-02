@@ -122,3 +122,7 @@ The native profile treats a zero-item substitutionGroup QName list as an empty a
 ## List restrictions in substitution groups (2026-12-02)
 
 The native profile implements substitution across recorded list restrictions and applies schema restriction blocking when matching a head particle. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The native profile implements affiliation through recorded union restriction ancestry. The separate transitive union-membership rule remains outside this slice. [Scope and evidence](union-restriction-substitution/ADOPTION.md).

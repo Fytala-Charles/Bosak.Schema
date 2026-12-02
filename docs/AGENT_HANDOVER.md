@@ -1760,3 +1760,7 @@ The empty substitution-head list candidate follows 60f6d79d70fe9b34a817224eeb7ea
 ## List restrictions in substitution groups (2026-12-02)
 
 The list restriction substitution candidate follows 0ee0824413d3d0654987a507daa40dba05ac602a. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The union restriction candidate follows 7282ed37ebead2b1da7b090c4d40ba51433b5ea7. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](union-restriction-substitution/ADOPTION.md).

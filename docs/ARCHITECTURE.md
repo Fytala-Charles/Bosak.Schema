@@ -1580,3 +1580,7 @@ The compiler omits empty QName lists from the affiliation graph and resolves the
 ## List restrictions in substitution groups (2026-12-02)
 
 The substitution compiler follows canonical restriction ancestry for both atomic and list types. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The substitution compiler follows the canonical base chain for supported simple-type restrictions, including union restrictions. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
