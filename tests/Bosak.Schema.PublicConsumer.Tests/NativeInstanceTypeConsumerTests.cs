@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Reconcile measured compound admissions without editing original fixtures |
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Verify atomic instance-type selection through unfaceted unions                         |
 //                      | Charles Korthout | 0.4   | 02-12-2026     | Verify list overrides, typed items, and restriction blocking                             |
+//                      | Charles Korthout | 0.5   | 02-12-2026     | Verify nested union selection, facets, and list-valued results                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -69,7 +70,7 @@ public sealed class NativeInstanceTypeConsumerTests
         Assert.NotNull(detached);Assert.NotEmpty(Text(detached));
     }
 
-    /// <summary>Checks atomic and list union overrides while preserving the original element controls.</summary>
+    /// <summary>Checks atomic, list, and union member overrides while preserving the original element controls.</summary>
     /// <param name="declared">The union type declared on the element.</param>
     /// <param name="requested">The instance-specified type.</param>
     /// <param name="block">The element's explicit block setting.</param>
@@ -90,7 +91,11 @@ public sealed class NativeInstanceTypeConsumerTests
     [InlineData("WithList", "Pair", "", "8 7", true, NativeSchemaOutcome.Valid)]
     [InlineData("WithList", "Pair", "", "7", true, NativeSchemaOutcome.Invalid)]
     [InlineData("WithList", "Numbers", "restriction", "7 8", false, NativeSchemaOutcome.Invalid)]
-    [InlineData("Outer", "Inner", "", "7", false, NativeSchemaOutcome.Unsupported)]
+    [InlineData("Outer", "Inner", "", "7", false, NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "Inner", "restriction", "7", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("Outer", "Faceted", "", "7", false, NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "Faceted", "", "8", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("MixedOuter", "Mixed", "", "8 7", true, NativeSchemaOutcome.Valid)]
     public void UnionMemberOverride(string declared, string requested, string block, string value,
         bool nested, NativeSchemaOutcome outcome)
     {
@@ -110,6 +115,8 @@ public sealed class NativeInstanceTypeConsumerTests
               <xs:simpleType name="Pair"><xs:restriction base="Numbers">
                 <xs:length value="2"/>
               </xs:restriction></xs:simpleType>
+              <xs:simpleType name="Mixed"><xs:union memberTypes="xs:boolean Numbers"/></xs:simpleType>
+              <xs:simpleType name="MixedOuter"><xs:union memberTypes="xs:string Mixed"/></xs:simpleType>
               {declaration}
               <xs:element name="r"><xs:complexType><xs:sequence>
                 {declaration}
@@ -138,7 +145,7 @@ public sealed class NativeInstanceTypeConsumerTests
         {
             Assert.NotNull(scalarDocument);
             Assert.NotNull(dataDocument);
-            if (requested is "Numbers" or "Pair")
+            if (requested is "Numbers" or "Pair" or "Mixed")
             {
                 var scalarItems = nested ? scalarDocument.ReadScalarItems(0) : scalarDocument.ReadRootItems();
                 var dataItems = dataDocument.ReadElementItems(nested ? [0] : []);

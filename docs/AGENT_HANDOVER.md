@@ -1780,3 +1780,7 @@ The union instance-type candidate follows 055a5cba774fd2a5b22cc8061208eec3acf653
 ## List xsi:type selection through union membership (2026-12-02)
 
 The list instance-type candidate follows de8317c4ed9bb19867899a48d7e0c925b04bfbb5. Verification covers both public facades and the existing frozen replays. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+The nested union instance-type candidate follows 5e1101964d16a917985d89175d7e7280e6bd85d4. Verification covers both public facades and the existing frozen replays. [Scope and evidence](nested-union-instance-type/ADOPTION.md).

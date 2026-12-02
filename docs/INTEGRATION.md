@@ -1652,3 +1652,7 @@ A union-typed element can use xsi:type to select an eligible atomic type. The de
 ## List xsi:type selection through union membership (2026-12-02)
 
 A union-typed element can use xsi:type to select an eligible list. The selected list supplies its facets, and the typed-item readers return its items in order. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+A union-typed element can use xsi:type to select an eligible union. The selected union supplies its own facets and determines whether the result is atomic or a list. [Scope and evidence](nested-union-instance-type/ADOPTION.md).

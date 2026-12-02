@@ -1610,3 +1610,7 @@ The bounded native profile supports atomic xsi:type selection through direct and
 ## List xsi:type selection through union membership (2026-12-02)
 
 The bounded native profile supports list xsi:type selection through unfaceted union membership. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+The bounded native profile supports union-valued xsi:type selection through unfaceted union membership. [Scope and evidence](nested-union-instance-type/ADOPTION.md).

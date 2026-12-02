@@ -142,3 +142,7 @@ The native profile implements atomic xsi:type overrides through unfaceted union 
 ## List xsi:type selection through union membership (2026-12-02)
 
 The native profile implements list xsi:type overrides through unfaceted union membership. Union-valued selections through membership remain outside this slice. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+The native profile implements atomic, list, and union xsi:type overrides through unfaceted union membership within the existing native bounds. [Scope and evidence](nested-union-instance-type/ADOPTION.md).

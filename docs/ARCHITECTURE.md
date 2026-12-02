@@ -1600,3 +1600,7 @@ Instance-type selection shares the unfaceted union membership check with substit
 ## List xsi:type selection through union membership (2026-12-02)
 
 Instance-type selection routes an eligible list through the existing compound assessment and typed item readers. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+Instance-type selection shares the compound assessment path when the selected member is itself a union. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
