@@ -1586,3 +1586,7 @@ The bounded native profile now admits schema-level block defaults for the suppor
 ## Empty substitution-head lists (2026-12-02)
 
 The bounded native substitution profile now accepts empty and XML-whitespace-only head lists. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The bounded native substitution profile now admits list restrictions whose ancestry reaches the head type. [Scope and evidence](list-restriction-substitution/ADOPTION.md).

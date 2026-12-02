@@ -73,6 +73,7 @@
 //                      | Charles Korthout | 0.57  | 02-12-2026     | Admit inline atomic restrictions on substitution members                                 |
 //                      | Charles Korthout | 0.58  | 02-12-2026     | Enforce explicit element final on direct substitution affiliations                       |
 //                      | Charles Korthout | 0.59  | 02-12-2026     | Treat empty QName lists as having no substitution affiliations                           |
+//                      | Charles Korthout | 0.60  | 02-12-2026     | Describe list restriction eligibility for substitution                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -210,7 +211,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     var headType = ResolveElement(head).Root.Type;
                     Require(!headType.IsComplex && IsAdmittedSubstitutionType(scalarRoot!.Root.Type, headType, simple),
-                        "The member type must be each head type or reach it through recorded atomic restrictions.", NativeDecimalUnsupportedReason.ValueType);
+                        "The member type must be each head type or reach it through recorded atomic or list restrictions.", NativeDecimalUnsupportedReason.ValueType);
                     Check(!restrictionFinal.Contains(head) || ReferenceEquals(scalarRoot!.Root.Type, headType),
                         "The substitution head excludes restriction-derived affiliations.");
                 }

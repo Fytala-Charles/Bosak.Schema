@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8  | 01-12-2026     | Filter direct restricted substitution members using the head block flags                 |
 //                      | Charles Korthout | 0.9  | 02-12-2026     | Follow recorded atomic restriction chains with canonical type identity                   |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Admit schema block defaults and explicit anyType element overrides                        |
+//                      | Charles Korthout | 0.11  | 02-12-2026     | Allow recorded list restriction chains for substitution                                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -78,12 +79,11 @@ internal sealed partial class NativeDecimalSchema
   IReadOnlyDictionary<XName, NativeType> simple)
  {
   if (ReferenceEquals(member, head)) return true;
-  if (head.IsComplex || head.IsCompound) return false;
 
   var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
   for (NativeType? current = member; current is not null && visited.Add(current);)
   {
-   if (current.IsComplex || current.IsCompound) return false;
+   if (current.IsComplex || current.IsUnion) return false;
    if (ReferenceEquals(current, head)) return true;
    current = current.DerivationBase ??
     (current.BaseName is { } baseName ? simple.GetValueOrDefault(baseName) : null);

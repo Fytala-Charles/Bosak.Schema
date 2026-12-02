@@ -118,3 +118,7 @@ The native profile implements schema block defaults for admitted substitution-gr
 ## Empty substitution-head lists (2026-12-02)
 
 The native profile treats a zero-item substitutionGroup QName list as an empty affiliation set within the existing declaration and lexical bounds. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The native profile implements substitution across recorded list restrictions and applies schema restriction blocking when matching a head particle. [Scope and evidence](list-restriction-substitution/ADOPTION.md).

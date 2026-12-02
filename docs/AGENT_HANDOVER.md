@@ -1756,3 +1756,7 @@ The schema block default candidate follows 8427f2a708e5cacff18ab0fae9a2b5db27250
 ## Empty substitution-head lists (2026-12-02)
 
 The empty substitution-head list candidate follows 60f6d79d70fe9b34a817224eeb7ea6b8738e8c5b. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The list restriction substitution candidate follows 0ee0824413d3d0654987a507daa40dba05ac602a. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](list-restriction-substitution/ADOPTION.md).

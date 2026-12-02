@@ -1628,3 +1628,7 @@ Set blockDefault on the schema to control element substitutions and restricted a
 ## Empty substitution-head lists (2026-12-02)
 
 A global declaration with an empty substitutionGroup list has no affiliations. Its explicit or inline type applies, and the usual anyType default applies when it has neither. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+A restricted list can substitute for a head declared with its base list type. Validation and typed-item reads use the matched member?s facets and item type. [Scope and evidence](list-restriction-substitution/ADOPTION.md).

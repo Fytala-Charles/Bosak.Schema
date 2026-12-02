@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 02-12-2026     | Verify integer-family substitution for decimal heads                                     |
 //                      | Charles Korthout | 0.14  | 02-12-2026     | Verify schema-wide blocking and declaration override precedence                          |
 //                      | Charles Korthout | 0.15  | 02-12-2026     | Verify empty affiliation lists and ordinary type selection                               |
+//                      | Charles Korthout | 0.16  | 02-12-2026     | Verify list restriction ancestry and substitution item transport                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1006,5 +1007,69 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         using var dataDocument = dataResult.Value;
         Assert.Equal(outcome, scalarResult.Outcome);
         Assert.Equal(outcome, dataResult.Outcome);
+    }
+
+    /// <summary>Checks list restriction ancestry, member facets, and item transport.</summary>
+    /// <param name="memberBase">The member type's direct named base.</param>
+    /// <param name="blockDefault">The schema block default.</param>
+    /// <param name="xml">The input instance, or an empty string for a compile-only control.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData("Minimum", "", "<r><member>3 4</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData("Minimum", "", "<r><member>3</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("Minimum", "", "<r><member>3 4 5</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("Minimum", "restriction", "<r><member>3 4</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("Minimum", "restriction", "<member>3 4</member>", NativeSchemaOutcome.Valid)]
+    [InlineData("Unrelated", "", "", NativeSchemaOutcome.Unsupported)]
+    public void ListRestrictionsInSubstitutionGroups(string memberBase, string blockDefault, string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/list-restriction-substitution.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="{blockDefault}">
+              <xs:simpleType name="Numbers"><xs:list itemType="xs:integer"/></xs:simpleType>
+              <xs:simpleType name="Unrelated"><xs:list itemType="xs:integer"/></xs:simpleType>
+              <xs:simpleType name="Minimum"><xs:restriction base="Numbers">
+                <xs:minLength value="2"/>
+              </xs:restriction></xs:simpleType>
+              <xs:simpleType name="Window"><xs:restriction base="{memberBase}">
+                <xs:maxLength value="2"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="Numbers"/>
+              <xs:element name="member" type="Window" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 16384, 65536, 2, 256, maxTypedResultAtoms: 2, 256, 1024);
+        var scalar = NativeSchemaSession.Create(uri, catalog, options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, options);
+        using var dataSession = data.Value;
+        var schemaOutcome = xml.Length == 0 ? outcome : NativeSchemaOutcome.Valid;
+        Assert.Equal(schemaOutcome, scalar.Outcome);
+        Assert.Equal(schemaOutcome, data.Outcome);
+        if (xml.Length == 0) return;
+
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var nested = XElement.Parse(xml).HasElements;
+            var scalarItems = nested ? scalarDocument.ReadScalarItems(0) : scalarDocument.ReadRootItems();
+            var dataItems = dataDocument.ReadElementItems(nested ? [0] : []);
+            Assert.Equal(new[] { "3", "4" }, scalarItems.Select(item => item.IntegerValue.ToString(CultureInfo.InvariantCulture)));
+            Assert.Equal(scalarItems.Select(item => item.IntegerValue), dataItems.Select(item => item.IntegerValue));
+        }
     }
 }

@@ -1576,3 +1576,7 @@ Schema block defaults use the declaration block parser. Atomic instance-type res
 ## Empty substitution-head lists (2026-12-02)
 
 The compiler omits empty QName lists from the affiliation graph and resolves their declarations through the ordinary type selection path. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The substitution compiler follows canonical restriction ancestry for both atomic and list types. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
