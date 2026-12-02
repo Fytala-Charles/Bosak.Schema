@@ -82,6 +82,7 @@
 //                      | Charles Korthout | 0.66  | 02-12-2026     | Admit bounded minima on nested local sequence particles                                 |
 //                      | Charles Korthout | 0.67  | 02-12-2026     | Compile and assess bounded lax interleave in document order                             |
 //                      | Charles Korthout | 0.68  | 02-12-2026     | Compile implicit lax interleave on named empty complex types                             |
+//                      | Charles Korthout | 0.69  | 02-12-2026     | Resolve imported empty complex types by original expanded name                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -112,11 +113,12 @@ internal sealed partial class NativeDecimalSchema
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
-        if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Element(Xs + "openContent") is not null)) return true;
+        if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
+            (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
             (e.Parent?.Name == Xs + "sequence" || e.Parent?.Name == Xs + "all" || e.Parent?.Name == Xs + "choice"))) return true;
         var names = types.Where(t => t.Name == Xs + "complexType")
-            .Select(t => XName.Get(Name(t), targetNamespace)).ToHashSet();
+            .Select(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace))).ToHashSet();
         foreach (var local in schema.Descendants(Xs + "element").Where(e => e.Parent?.Name == Xs + "sequence"))
         {
             if (HasExtendedSequenceMaximum(local) || local.Elements(Xs + "complexType").Any()) return true;
@@ -132,7 +134,7 @@ internal sealed partial class NativeDecimalSchema
     {
         // Structural assertions are parsed eagerly on each complex owner below.
         var definitions = types.Where(t => t.Name == Xs + "complexType")
-            .ToDictionary(t => XName.Get(Name(t), targetNamespace));
+            .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var named = new Dictionary<XName, NativeDecimalSchema>();
         var visiting = new HashSet<XName>();
 
@@ -256,7 +258,7 @@ internal sealed partial class NativeDecimalSchema
             Require(definitions.TryGetValue(name, out var definition), "Unresolved complex type.", NativeDecimalUnsupportedReason.ValueType);
             Require(visiting.Add(name), "Recursive complex types are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Attributes(definition!, "name", "mixed", "abstract", "defaultAttributesApply");
-            var plan = Complex(definition!, new NativeDeclaration(name.LocalName, MixedComplexType(definition!, name.LocalName, targetNamespace), 1, 1, targetNamespace));
+            var plan = Complex(definition!, new NativeDeclaration(name.LocalName, MixedComplexType(definition!, name.LocalName, name.NamespaceName), 1, 1, name.NamespaceName));
             named.Add(name, plan);
             visiting.Remove(name);
             return plan;

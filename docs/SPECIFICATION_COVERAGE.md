@@ -190,3 +190,7 @@ Both original open007 cases now compile and reach the expected valid and invalid
 ## Implicit lax interleave on a named type - 2 December 2026
 
 The original IBM s3_4_1v03 case now compiles and validates. Other frozen observations retain their outcomes. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The imported empty complex-type slice adds authored catalog coverage. The frozen observations retain their previous outcomes. [Adoption and verification](imported-empty-complex/ADOPTION.md)

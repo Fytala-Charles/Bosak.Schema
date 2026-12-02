@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5   | 29-11-2026     | Adopt bounded chameleon source contexts.                                                 |
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Require compatible effective schema block defaults across includes                       |
+//                      | Charles Korthout | 0.8   | 02-12-2026     | Project names of imported empty complex types                                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -96,7 +97,12 @@ internal sealed partial class NativeDecimalSchema
       if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
       Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse((string)member.Attribute("schemaLocation")!);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import,chameleon));continue;
      }
-     Require(!simpleOnly || member.Name==Xs+"simpleType","Foreign libraries admit only named simple-type definitions.",NativeDecimalUnsupportedReason.DeclarationShape);
+     if (simpleOnly && member.Name != Xs + "simpleType")
+     {
+      Require(!chameleon && member.Name == Xs + "complexType" && Elements(member).Count == 0,
+          "Foreign libraries admit named simple types and empty named complex types.", NativeDecimalUnsupportedReason.DeclarationShape);
+      Attributes(member, "name");
+     }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
      if (chameleon)
          {

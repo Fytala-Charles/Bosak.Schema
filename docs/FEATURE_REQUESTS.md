@@ -1658,3 +1658,7 @@ The bounded open-content profile now supports explicit lax interleave on a sole 
 ## Implicit lax interleave on a named type - 2 December 2026
 
 The bounded open-content profile now supports implicit lax interleave on otherwise empty named complex types. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The bounded import profile now includes named empty foreign complex types. Foreign attribute groups and catalog defaults remain pending. [Adoption and verification](imported-empty-complex/ADOPTION.md)

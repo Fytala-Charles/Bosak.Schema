@@ -1832,3 +1832,7 @@ The unchanged IBM s3_4_1v03 case now matches. The next open-content cohort case 
 ## Foreign component isolation for open205 - 2 December 2026
 
 The current catalog assembly rejects the root default attribute group reference. Without that reference, imported complex types and attribute groups separately hit the foreign simple-type whitelist. The next implementation target is closed-catalog resolution of named empty complex types under original source namespaces. [Diagnostic and controls](open205-import-diagnostic/README.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The open205 diagnostic variant retaining only the original foreign complex type now assembles and compiles through both catalog facades. Next, isolate qualified foreign attribute-group uses and source-local defaults. [Adoption and verification](imported-empty-complex/ADOPTION.md)

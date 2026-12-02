@@ -1648,3 +1648,7 @@ The bounded nested sequence plan consumes interleaved lax wildcard children in d
 ## Implicit lax interleave on a named type - 2 December 2026
 
 The named complex type retains its original identity while its bounded interleave plan projects matching wildcard leaves through the canonical untyped components. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Imported named empty complex types - 2 December 2026
+
+The closed catalog carries the declaring namespace of admitted foreign empty complex types into the native named-type table. [Adoption and verification](imported-empty-complex/ADOPTION.md)
