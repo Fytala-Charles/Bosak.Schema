@@ -1776,3 +1776,7 @@ The compound element controls candidate follows 97f84f4bba17800610dc05441e4d8ef3
 ## Atomic xsi:type selection through union membership (2026-12-02)
 
 The union instance-type candidate follows 055a5cba774fd2a5b22cc8061208eec3acf65313. Verification covers both public facades and the existing frozen replays. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+The list instance-type candidate follows de8317c4ed9bb19867899a48d7e0c925b04bfbb5. Verification covers both public facades and the existing frozen replays. [Scope and evidence](list-member-instance-type/ADOPTION.md).

@@ -1596,3 +1596,7 @@ List and union declarations use the existing element blocking flags and direct-a
 ## Atomic xsi:type selection through union membership (2026-12-02)
 
 Instance-type selection shares the unfaceted union membership check with substitution affiliation and validates against the selected atomic type. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+Instance-type selection routes an eligible list through the existing compound assessment and typed item readers. [Scope and evidence](list-member-instance-type/ADOPTION.md).

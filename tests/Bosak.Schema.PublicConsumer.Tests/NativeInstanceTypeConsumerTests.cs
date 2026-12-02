@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 21-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Reconcile measured compound admissions without editing original fixtures |
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Verify atomic instance-type selection through unfaceted unions                         |
+//                      | Charles Korthout | 0.4   | 02-12-2026     | Verify list overrides, typed items, and restriction blocking                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -68,7 +69,7 @@ public sealed class NativeInstanceTypeConsumerTests
         Assert.NotNull(detached);Assert.NotEmpty(Text(detached));
     }
 
-    /// <summary>Checks atomic union overrides while preserving the original element controls.</summary>
+    /// <summary>Checks atomic and list union overrides while preserving the original element controls.</summary>
     /// <param name="declared">The union type declared on the element.</param>
     /// <param name="requested">The instance-specified type.</param>
     /// <param name="block">The element's explicit block setting.</param>
@@ -84,8 +85,13 @@ public sealed class NativeInstanceTypeConsumerTests
     [InlineData("Faceted", "xs:integer", "", "7", false, NativeSchemaOutcome.Invalid)]
     [InlineData("ViaFaceted", "xs:integer", "", "7", true, NativeSchemaOutcome.Invalid)]
     [InlineData("Outer", "xs:date", "", "2026-12-02", false, NativeSchemaOutcome.Invalid)]
-    [InlineData("WithList", "Numbers", "", "7", false, NativeSchemaOutcome.Unsupported)]
-    public void AtomicUnionMemberOverride(string declared, string requested, string block, string value,
+    [InlineData("WithList", "Numbers", "", "7", false, NativeSchemaOutcome.Valid)]
+    [InlineData("WithList", "Numbers", "", "", false, NativeSchemaOutcome.Valid)]
+    [InlineData("WithList", "Pair", "", "8 7", true, NativeSchemaOutcome.Valid)]
+    [InlineData("WithList", "Pair", "", "7", true, NativeSchemaOutcome.Invalid)]
+    [InlineData("WithList", "Numbers", "restriction", "7 8", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("Outer", "Inner", "", "7", false, NativeSchemaOutcome.Unsupported)]
+    public void UnionMemberOverride(string declared, string requested, string block, string value,
         bool nested, NativeSchemaOutcome outcome)
     {
         const string schemaNamespace = "http://www.w3.org/2001/XMLSchema";
@@ -101,6 +107,9 @@ public sealed class NativeInstanceTypeConsumerTests
               <xs:simpleType name="ViaFaceted"><xs:union memberTypes="xs:string Faceted"/></xs:simpleType>
               <xs:simpleType name="Numbers"><xs:list itemType="xs:integer"/></xs:simpleType>
               <xs:simpleType name="WithList"><xs:union memberTypes="xs:string Numbers"/></xs:simpleType>
+              <xs:simpleType name="Pair"><xs:restriction base="Numbers">
+                <xs:length value="2"/>
+              </xs:restriction></xs:simpleType>
               {declaration}
               <xs:element name="r"><xs:complexType><xs:sequence>
                 {declaration}
@@ -110,9 +119,10 @@ public sealed class NativeInstanceTypeConsumerTests
         var instance = $"<value xmlns:xs='{schemaNamespace}' xmlns:xsi='{instanceNamespace}' xsi:type='{requested}'>{value}</value>";
         if (nested) instance = $"<r>{instance}</r>";
 
-        var scalar = NativeSchemaSession.Create(schema, Options());
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 1, 32, maxTypedResultAtoms: 2, 256, 256);
+        var scalar = NativeSchemaSession.Create(schema, options);
         using var scalarSession = scalar.Value;
-        var data = NativeSchemaNodeDataSession.Create(schema, Options());
+        var data = NativeSchemaNodeDataSession.Create(schema, options);
         using var dataSession = data.Value;
         Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
         Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
@@ -128,6 +138,18 @@ public sealed class NativeInstanceTypeConsumerTests
         {
             Assert.NotNull(scalarDocument);
             Assert.NotNull(dataDocument);
+            if (requested is "Numbers" or "Pair")
+            {
+                var scalarItems = nested ? scalarDocument.ReadScalarItems(0) : scalarDocument.ReadRootItems();
+                var dataItems = dataDocument.ReadElementItems(nested ? [0] : []);
+                var expectedValues = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                Assert.All(scalarItems, item => Assert.Equal(NativeScalarKind.Integer, item.Kind));
+                Assert.All(dataItems, item => Assert.Equal(NativeScalarKind.Integer, item.Kind));
+                Assert.Equal(expectedValues, scalarItems.Select(Text));
+                Assert.Equal(expectedValues, dataItems.Select(Text));
+                return;
+            }
+
             var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
             var dataValue = dataDocument.ReadElement(nested ? [0] : []);
             Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);

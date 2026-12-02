@@ -138,3 +138,7 @@ The native profile implements explicit element block and final for admitted list
 ## Atomic xsi:type selection through union membership (2026-12-02)
 
 The native profile implements atomic xsi:type overrides through unfaceted union membership. List and union selections through membership remain outside this slice. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+The native profile implements list xsi:type overrides through unfaceted union membership. Union-valued selections through membership remain outside this slice. [Scope and evidence](list-member-instance-type/ADOPTION.md).

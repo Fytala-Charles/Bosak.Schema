@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.20  | 02-12-2026     | Read integer ancestry from the canonical derivation graph                               |
 //                      | Charles Korthout | 0.21  | 02-12-2026     | Apply restriction blocking to atomic overrides on anyType roots                         |
 //                      | Charles Korthout | 0.22  | 02-12-2026     | Admit atomic xsi:type selection through unfaceted union membership                       |
+//                      | Charles Korthout | 0.23  | 02-12-2026     | Admit list xsi:type selection through unfaceted union membership                         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -136,7 +137,7 @@ internal sealed partial class NativeDecimalSchema
         if (!derives && !selected.IsComplex && HasUnfacetedUnionMembership(declared, visited))
         {
             CheckInstanceRestrictionAllowed(declaration);
-            Require(!selected.IsCompound, "Compound union member xsi:type selection awaits qualification.", NativeDecimalUnsupportedReason.ValueType);
+            Require(!selected.IsUnion, "Union-valued xsi:type selection through membership awaits qualification.", NativeDecimalUnsupportedReason.ValueType);
             return selected;
         }
         Check(derives, "Instance type does not derive from the declared type.");

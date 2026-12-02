@@ -1648,3 +1648,7 @@ List and union heads can declare block for particle matching and final for direc
 ## Atomic xsi:type selection through union membership (2026-12-02)
 
 A union-typed element can use xsi:type to select an eligible atomic type. The declaration?s restriction block and the selected type?s lexical and value constraints apply. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+A union-typed element can use xsi:type to select an eligible list. The selected list supplies its facets, and the typed-item readers return its items in order. [Scope and evidence](list-member-instance-type/ADOPTION.md).
