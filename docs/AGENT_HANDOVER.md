@@ -1828,3 +1828,7 @@ The unchanged open007 pair now matches through both facades. The next open-conte
 ## Implicit lax interleave on a named type - 2 December 2026
 
 The unchanged IBM s3_4_1v03 case now matches. The next open-content cohort case to diagnose is open205, using the recovered import closure and both catalog facades. [Adoption and verification](named-empty-interleave/ADOPTION.md)
+
+## Foreign component isolation for open205 - 2 December 2026
+
+The current catalog assembly rejects the root default attribute group reference. Without that reference, imported complex types and attribute groups separately hit the foreign simple-type whitelist. The next implementation target is closed-catalog resolution of named empty complex types under original source namespaces. [Diagnostic and controls](open205-import-diagnostic/README.md)
