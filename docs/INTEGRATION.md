@@ -1664,3 +1664,7 @@ An xs:decimal declaration can use xsi:type to select an eligible integer type. T
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 A mixed parent with a single simple-valued sequence particle whose maximum is extended can assess up to 15 children. An instance exceeding that capacity returns Unsupported with RepresentationCapacity. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+Both native facades accept explicit mode="none" on supported inline root atomic sequences. Extra children fail instance validation, and an xs:any child under mode="none" fails schema compilation. [Adoption and verification](closed-open-content/ADOPTION.md)

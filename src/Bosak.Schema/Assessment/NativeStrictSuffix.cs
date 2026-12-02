@@ -11,6 +11,7 @@
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.3   | 02-12-2026     | Admit explicit closed content on bounded sequences                                       |
 //                      | Charles Korthout | 0.2   | 28-11-2026     | Refuse excluded instance type before declaration lookup                                  |
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
@@ -26,9 +27,18 @@ internal sealed partial class NativeDecimalSchema
     private static NativeSuffixOpenContent? ReadStrictSuffix(XElement complex, string targetNamespace, bool native)
     {
         var members=Elements(complex);var opens=members.Where(e=>e.Name==Xs+"openContent").ToArray();if(opens.Length==0)return null;
-        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Strict suffix owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
-        Attributes(opens[0],"mode");Require(Collapse((string?)opens[0].Attribute("mode")??"interleave")=="suffix","Only explicit suffix is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);
-        var wildcard=Single(opens[0],"any");Attributes(wildcard,"namespace","processContents");
+        Require(native && opens.Length==1 && members.Count==2 && ReferenceEquals(members[0],opens[0]) && members[1].Name==Xs+"sequence" && complex.Parent?.Name==Xs+"element" && complex.Parent.Parent?.Name==Xs+"schema" && complex.Attribute("name") is null && complex.Attribute("mixed") is null && complex.Attribute("defaultAttributesApply") is null && complex.Ancestors(Xs+"schema").All(s=>s.Attribute("defaultAttributes") is null),"Open content owner outside inline atomic sequence scope.",NativeDecimalUnsupportedReason.DeclarationShape);
+        var openContent = opens[0];
+        Attributes(openContent, "mode");
+        var mode = Collapse((string?)openContent.Attribute("mode") ?? "interleave");
+        if (mode == "none")
+        {
+            Check(Elements(openContent).Count == 0, "Open content with mode none cannot contain a wildcard.");
+            return null;
+        }
+
+        Require(mode == "suffix", "Only explicit none and suffix are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var wildcard=Single(openContent,"any");Attributes(wildcard,"namespace","processContents");
         return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard,targetNamespace));
     }
     private void AssessStrictSuffix(XElement[] nodes,ref int index,NativeDecimalSchema selected,ImmutableArray<NativeElementState>.Builder states,NativePatternBudget budget,CancellationToken token)

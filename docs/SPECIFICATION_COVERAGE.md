@@ -154,3 +154,7 @@ The native profile implements integer-family xsi:type selection on built-in deci
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 The native profile can assess the original orders catalog within the existing scalar budget. Extended sole scalar sequences under mixed parents reserve one of the 16 slots for the parent. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The explicit mode="none" follow-up adds coverage for closed inline root atomic sequences and leaves all 748 frozen case observations unchanged. [Adoption and verification](closed-open-content/ADOPTION.md)

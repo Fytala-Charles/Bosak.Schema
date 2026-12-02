@@ -1612,3 +1612,7 @@ Instance-type resolution uses the canonical integer-to-decimal derivation edge a
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 Mixed parents reserve one scalar slot. Compile-time budgeting and the runtime guard use the same remaining capacity for an extended sole scalar sequence. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The native inline global-root atomic sequence compiler treats explicit mode="none" as a closed sequence and creates no wildcard plan. [Adoption and verification](closed-open-content/ADOPTION.md)

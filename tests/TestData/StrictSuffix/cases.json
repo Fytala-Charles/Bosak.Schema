@@ -1025,7 +1025,7 @@
       "contract": "excluded mode none",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='none'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
       "instance": "<a/>",
-      "compile": "Unsupported",
+      "compile": "Invalid",
       "outcome": "Valid",
       "reads": [],
       "nilStates": [
@@ -2460,6 +2460,72 @@
           "name": "",
           "namespace": "",
           "index": 2,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-055",
+      "contract": "explicit none retains the declared sequence",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='none'/><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><v>text</v></a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "text"
+          ],
+          "kind": "String",
+          "name": "",
+          "namespace": "",
+          "index": 0,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-056",
+      "contract": "explicit none rejects a globally declared extra child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='  none  '/><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><v>text</v><g>1</g></a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "text"
+          ],
+          "kind": "String",
+          "name": "",
+          "namespace": "",
+          "index": 0,
           "nodeDataOnly": false
         }
       ],

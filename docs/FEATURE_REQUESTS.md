@@ -1622,3 +1622,7 @@ The bounded native profile now supports integer-family xsi:type overrides of bui
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 The bounded native profile admits the original orders catalog, including its mixed NoteType sequence. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The bounded open-content profile now accepts explicit mode="none" on supported inline root sequences. Named, derived, mixed and default open content remain outside this slice. [Adoption and verification](closed-open-content/ADOPTION.md)

@@ -1792,3 +1792,7 @@ The integer instance-type candidate follows 0e88c4d5b4df7ed630b5884c3c3b5dc8c029
 ## Orders catalog mixed-content occurrences (2026-12-02)
 
 The orders candidate was selected from a clean restore of the published 0.56.0-beta.1 package. The unchanged orders schema and instance advance from Unsupported to Valid in both catalog facades. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
+
+## Explicit closed content - 2 December 2026
+
+The explicit closed-content follow-up is based on 4524099427b58692082dfb7632d2c8be8057dfca. It reconciles the malformed closed-content expectation and adds valid and invalid instance cases through both facades. Replay found no frozen admissions. The next conformance target is to isolate the first compiler refusal on an unchanged lax-suffix fixture and qualify it against both facades. [Adoption and verification](closed-open-content/ADOPTION.md)
