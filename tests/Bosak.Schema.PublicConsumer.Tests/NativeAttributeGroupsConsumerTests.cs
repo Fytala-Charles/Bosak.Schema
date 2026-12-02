@@ -17,6 +17,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.4 | 28-11-2026 | Reconcile default-group admission; preserve original inputs and six test names. |
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Verify source-qualified foreign attribute groups through both facades                    |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Verify source-local defaults against both original open205 instances                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -88,6 +89,56 @@ public sealed class NativeAttributeGroupsConsumerTests
    Assert.Equal(2, document!.AttributeCount);
    Assert.Equal("1.25", document.ReadAttribute(0).Value.DecimalValue.ToInvariantString(256));
    Assert.Equal("value", document.ReadAttribute(1).Value.StringValue);
+   Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+  }
+ }
+
+ /// <summary>Checks the unchanged open205 catalog and its positive and negative instances.</summary>
+ /// <param name="data">Whether to use the node-data facade.</param>
+ /// <param name="valid">Whether to use the original positive instance.</param>
+ [Theory]
+ [InlineData(false, true)]
+ [InlineData(false, false)]
+ [InlineData(true, true)]
+ [InlineData(true, false)]
+ public void CatalogSourceDefault(bool data, bool valid)
+ {
+  const string uri = "https://catalog.test/open205.xsd";
+  const string ns = "http://open205x.com/";
+  var path = Path.Combine(AppContext.BaseDirectory, "TestData", "AttributeGroups");
+  var catalog = new Dictionary<string, string>
+  {
+   [uri] = File.ReadAllText(Path.Combine(path, "open205.xsd")),
+   ["https://catalog.test/open205x.xsd"] = File.ReadAllText(Path.Combine(path, "open205x.xsd"))
+  };
+  var xml = File.ReadAllText(Path.Combine(path, valid ? "open205.v1.xml" : "open205.n1.xml"));
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var expected = valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+  if (data)
+  {
+   var compiled = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+   Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+   using var session = compiled.Value!;
+   var result = session.Assess(xml, context);
+   Assert.Equal(expected, result.Outcome);
+   using var document = result.Value;
+   if (!valid) { Assert.Null(document); return; }
+   Assert.Equal("23.45", document!.ReadAttribute([0], ns, "extra-number").DecimalValue.ToInvariantString(256));
+   Assert.Equal(2007, document.ReadAttribute([0], ns, "extra-date").DateValue.Year);
+   Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+  }
+  else
+  {
+   var compiled = NativeSchemaSession.Create(uri, catalog, Options);
+   Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+   using var session = compiled.Value!;
+   var result = session.Assess(xml, context);
+   Assert.Equal(expected, result.Outcome);
+   using var document = result.Value;
+   if (!valid) { Assert.Null(document); return; }
+   Assert.Equal(2, document!.DescendantAttributeCount);
+   Assert.Equal("23.45", document.ReadDescendantAttribute(0).Value.DecimalValue.ToInvariantString(256));
+   Assert.Equal(2007, document.ReadDescendantAttribute(1).Value.DateValue.Year);
    Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
   }
  }

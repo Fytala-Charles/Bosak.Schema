@@ -198,3 +198,7 @@ The imported empty complex-type slice adds authored catalog coverage. The frozen
 ## Imported attribute groups - 2 December 2026
 
 The foreign group import slice adds authored catalog coverage while retaining the existing frozen case outcomes. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+Both original open205 instances now reach their expected assessments through the recovered catalog. The single-text replay retains its existing results for the same cases because it cannot supply the import. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

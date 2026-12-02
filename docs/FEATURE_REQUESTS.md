@@ -1666,3 +1666,7 @@ The bounded import profile now includes named empty foreign complex types. Forei
 ## Imported attribute groups - 2 December 2026
 
 Closed catalogs now support explicit references to foreign groups of direct typed attributes. Catalog-wide default attribute groups remain pending. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+The bounded closed-catalog profile now supports source-local application of a foreign default attribute group for the original open205 case. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Require compatible effective schema block defaults across includes                       |
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Project names of imported empty complex types                                           |
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Preserve original namespace and form on imported attribute groups                        |
+//                      | Charles Korthout | 0.10  | 02-12-2026     | Admit an entry schema default referencing a directly imported group                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -70,7 +71,20 @@ internal sealed partial class NativeDecimalSchema
        child.AddAnnotation(new OriginalSchemaOrdinal(ordinal++));
       PrepareConditionalInclusion(source, token);
      }
-     PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);Attributes(source,"version","xpathDefaultNamespace","targetNamespace","elementFormDefault","attributeFormDefault","blockDefault");Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
+     PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);
+     var allowEntryDefault = allowImports && id == rootId && !source.Elements(Xs + "include").Any() &&
+         source.Elements(Xs + "import").Any();
+     Attributes(source, allowEntryDefault
+         ? ["version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "blockDefault", "defaultAttributes"]
+         : ["version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "blockDefault"]);
+     if (source.Attribute("defaultAttributes") is { } defaultGroup)
+     {
+      var name = ReadDefaultAttributeGroupName(source, defaultGroup);
+      Require(name.NamespaceName.Length != 0 && source.Elements(Xs + "import").Any(e =>
+          Collapse((string?)e.Attribute("namespace") ?? "") == name.NamespaceName),
+          "Catalog entry default must refer to a directly imported group.", NativeDecimalUnsupportedReason.DeclarationShape);
+     }
+     Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
     }
     var sourceNamespace = TargetNamespace(source, true);
     var chameleon = allowImports && !importReference && sourceNamespace.Length == 0 && expectedNamespace is { Length: > 0 };

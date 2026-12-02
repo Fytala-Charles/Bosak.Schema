@@ -1708,3 +1708,7 @@ Both native catalog facades resolve references to an admitted imported empty com
 ## Imported attribute groups - 2 December 2026
 
 Both native catalog facades accept explicit references to bounded imported attribute groups. Qualified uses and explicit unqualified overrides retain their source names. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+Both native catalog facades accept the original open205 positive input and reject double application of its foreign attributes on the imported owner. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

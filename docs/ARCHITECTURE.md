@@ -1656,3 +1656,7 @@ The closed catalog carries the declaring namespace of admitted foreign empty com
 ## Imported attribute groups - 2 December 2026
 
 Imported named attribute groups use the declaring namespace and effective attribute form carried by the private catalog projection. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)
+
+## Source-local catalog default attributes - 2 December 2026
+
+The closed catalog admits an entry schema default that names a directly imported attribute group. Imported empty complex types retain their own closed attribute set and do not inherit the entry default. [Adoption and verification](catalog-source-defaults/ADOPTION.md)

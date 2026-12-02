@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4 | 28-11-2026 | Qualify original default groups on existing noninteger simple-content extensions. |
 //                      | Charles Korthout | 0.5 | 28-11-2026 | Adopt bounded strict suffix application on original inline owners. |
 //                      | Charles Korthout | 0.6   | 02-12-2026     | Pass strict suffix availability into the sequence compiler                               |
+//                      | Charles Korthout | 0.7   | 02-12-2026     | Keep catalog defaults local to the types declared by the entry schema                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -38,6 +39,14 @@ internal sealed partial class NativeDecimalSchema
     {
         if (schema.Attribute("defaultAttributes") is not { } supplied) return;
         token.ThrowIfCancellationRequested();
+        var name = ReadDefaultAttributeGroupName(schema, supplied);
+        var context = NativeAttributeGroups.For(schema);
+        Require(context is not null, "Default attribute-group context unavailable.", NativeDecimalUnsupportedReason.Attributes);
+        schema.AddAnnotation(new NativeDefaultAttributeUses(context!.Resolve(name)));
+    }
+
+    private static XName ReadDefaultAttributeGroupName(XElement schema, XAttribute supplied)
+    {
         Require(supplied.Value.Length <= 256, "Default group QName capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var text = Collapse(supplied.Value); var parts = text.Split(':');
         Check(parts.Length is 1 or 2 && parts.All(p => p.Length != 0), "Invalid default attribute-group QName.");
@@ -46,9 +55,7 @@ internal sealed partial class NativeDecimalSchema
         { throw new NativeProfileException(NativeOutcome.Invalid, "Invalid default attribute-group QName."); }
         var ns = parts.Length == 1 ? schema.GetDefaultNamespace().NamespaceName : schema.GetNamespaceOfPrefix(parts[0])?.NamespaceName;
         Check(ns is not null, "Unbound default attribute-group prefix.");
-        var context = NativeAttributeGroups.For(schema);
-        Require(context is not null, "Default attribute-group context unavailable.", NativeDecimalUnsupportedReason.Attributes);
-        schema.AddAnnotation(new NativeDefaultAttributeUses(context!.Resolve(XName.Get(parts[^1], ns!))));
+        return XName.Get(parts[^1], ns!);
     }
 
     private static bool ReadDefaultAttributesApply(XElement complex)
@@ -65,6 +72,13 @@ internal sealed partial class NativeDecimalSchema
     {
         var context = complex.AncestorsAndSelf().Select(e => e.Annotation<NativeDefaultAttributeUses>()).FirstOrDefault(c => c is not null);
         if (context is null) return plan;
+        if (complex.Annotation<NativeImportedTypeNamespace>() is not null)
+        {
+            // Imported complex types are empty and their source cannot declare defaults.
+            plan.ClosedDefaultAttributeOptOut = true;
+            return plan;
+        }
+
         var members = Elements(complex);
         if (!apply)
         {
