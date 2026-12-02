@@ -1644,3 +1644,7 @@ A union-typed head can accept a member whose type derives from an eligible union
 ## Explicit blocking on list and union elements (2026-12-02)
 
 List and union heads can declare block for particle matching and final for direct affiliation checks. An explicit block value overrides the schema default. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+A union-typed element can use xsi:type to select an eligible atomic type. The declaration?s restriction block and the selected type?s lexical and value constraints apply. [Scope and evidence](union-member-instance-type/ADOPTION.md).

@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.19  | 01-12-2026     | Reject restricted xsi:type overrides blocked by the original declaration                 |
 //                      | Charles Korthout | 0.20  | 02-12-2026     | Read integer ancestry from the canonical derivation graph                               |
 //                      | Charles Korthout | 0.21  | 02-12-2026     | Apply restriction blocking to atomic overrides on anyType roots                         |
+//                      | Charles Korthout | 0.22  | 02-12-2026     | Admit atomic xsi:type selection through unfaceted union membership                       |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -132,12 +133,11 @@ internal sealed partial class NativeDecimalSchema
         var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
         for (NativeType? current = selected; current is not null && visited.Add(current); current = instanceBases.GetValueOrDefault(current))
             if (ReferenceEquals(current, declared)) { derives = true; break; }
-        if (!derives && declared.IsUnion)
+        if (!derives && !selected.IsComplex && HasUnfacetedUnionMembership(declared, visited))
         {
-            var seenMembers = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
-            bool ContainsSelectedMember(NativeType type) => seenMembers.Add(type) &&
-                (visited.Contains(type) || type.IsUnion && type.UnionMembers.Any(ContainsSelectedMember));
-            Require(!declared.UnionMembers.Any(ContainsSelectedMember), "Union member xsi:type selection awaits qualification.", NativeDecimalUnsupportedReason.ValueType);
+            CheckInstanceRestrictionAllowed(declaration);
+            Require(!selected.IsCompound, "Compound union member xsi:type selection awaits qualification.", NativeDecimalUnsupportedReason.ValueType);
+            return selected;
         }
         Check(derives, "Instance type does not derive from the declared type.");
         CheckInstanceRestrictionAllowed(declaration);

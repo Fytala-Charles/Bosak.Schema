@@ -1772,3 +1772,7 @@ The union membership candidate follows 237559868b5aa6f07fee719436d8b6cc5f56eaff.
 ## Explicit blocking on list and union elements (2026-12-02)
 
 The compound element controls candidate follows 97f84f4bba17800610dc05441e4d8ef328213e66. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+The union instance-type candidate follows 055a5cba774fd2a5b22cc8061208eec3acf65313. Verification covers both public facades and the existing frozen replays. [Scope and evidence](union-member-instance-type/ADOPTION.md).

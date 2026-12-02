@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 02-12-2026     | Allow recorded union restriction chains for substitution                               |
 //                      | Charles Korthout | 0.13  | 02-12-2026     | Admit substitution through unfaceted union membership                                    |
 //                      | Charles Korthout | 0.14  | 02-12-2026     | Admit explicit block for list and union element declarations                           |
+//                      | Charles Korthout | 0.15  | 02-12-2026     | Share unfaceted union membership with instance-type selection                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -91,6 +92,11 @@ internal sealed partial class NativeDecimalSchema
     (current.BaseName is { } baseName ? simple.GetValueOrDefault(baseName) : null);
   }
 
+  return HasUnfacetedUnionMembership(head, ancestry);
+ }
+
+ private static bool HasUnfacetedUnionMembership(NativeType head, HashSet<NativeType> ancestry)
+ {
   if (!head.IsUnion || head.CompoundFacets?.HasFacets == true) return false;
   var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
   return head.UnionMembers.Any(MatchesUnionMember);

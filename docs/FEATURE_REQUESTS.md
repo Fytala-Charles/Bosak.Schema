@@ -1602,3 +1602,7 @@ The bounded native substitution profile now admits affiliations through unfacete
 ## Explicit blocking on list and union elements (2026-12-02)
 
 The bounded native substitution profile now admits explicit block and final on list and union heads. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+The bounded native profile supports atomic xsi:type selection through direct and nested unfaceted union membership. [Scope and evidence](union-member-instance-type/ADOPTION.md).

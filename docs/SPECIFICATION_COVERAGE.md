@@ -134,3 +134,7 @@ The native profile implements direct and transitive unfaceted union membership f
 ## Explicit blocking on list and union elements (2026-12-02)
 
 The native profile implements explicit element block and final for admitted list and union declarations. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+The native profile implements atomic xsi:type overrides through unfaceted union membership. List and union selections through membership remain outside this slice. [Scope and evidence](union-member-instance-type/ADOPTION.md).

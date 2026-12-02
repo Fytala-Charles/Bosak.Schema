@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 21-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Reconcile measured compound admissions without editing original fixtures |
+//                      | Charles Korthout | 0.3   | 02-12-2026     | Verify atomic instance-type selection through unfaceted unions                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -65,5 +66,74 @@ public sealed class NativeInstanceTypeConsumerTests
             using var document=result.Value!;Assert.Equal(1,document.ScalarCount);detached=document.ReadScalar(0);var exported=document.ExportXml();Assert.True(XNode.DeepEquals(XElement.Parse(xml),XElement.Parse(exported)));var text=Text(detached);document.Dispose();using var reopened=session.Assess(exported,Context).Value!;Assert.Equal(text,Text(reopened.ReadScalar(0)));
         }
         Assert.NotNull(detached);Assert.NotEmpty(Text(detached));
+    }
+
+    /// <summary>Checks atomic union overrides while preserving the original element controls.</summary>
+    /// <param name="declared">The union type declared on the element.</param>
+    /// <param name="requested">The instance-specified type.</param>
+    /// <param name="block">The element's explicit block setting.</param>
+    /// <param name="value">The element content.</param>
+    /// <param name="nested">Whether to assess a local element.</param>
+    /// <param name="outcome">The expected assessment outcome.</param>
+    [Theory]
+    [InlineData("Inner", "xs:integer", "", "7", false, NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "xs:unsignedByte", "", "7", true, NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "xs:unsignedByte", "substitution", "7", false, NativeSchemaOutcome.Valid)]
+    [InlineData("Outer", "xs:unsignedByte", "", "256", true, NativeSchemaOutcome.Invalid)]
+    [InlineData("Outer", "xs:integer", "restriction", "7", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("Faceted", "xs:integer", "", "7", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("ViaFaceted", "xs:integer", "", "7", true, NativeSchemaOutcome.Invalid)]
+    [InlineData("Outer", "xs:date", "", "2026-12-02", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("WithList", "Numbers", "", "7", false, NativeSchemaOutcome.Unsupported)]
+    public void AtomicUnionMemberOverride(string declared, string requested, string block, string value,
+        bool nested, NativeSchemaOutcome outcome)
+    {
+        const string schemaNamespace = "http://www.w3.org/2001/XMLSchema";
+        const string instanceNamespace = "http://www.w3.org/2001/XMLSchema-instance";
+        var declaration = $"<xs:element name='value' type='{declared}' block='{block}'/>";
+        var schema = $"""
+            <xs:schema xmlns:xs="{schemaNamespace}">
+              <xs:simpleType name="Inner"><xs:union memberTypes="xs:integer xs:boolean"/></xs:simpleType>
+              <xs:simpleType name="Outer"><xs:union memberTypes="xs:string Inner"/></xs:simpleType>
+              <xs:simpleType name="Faceted"><xs:restriction base="Inner">
+                <xs:enumeration value="7"/>
+              </xs:restriction></xs:simpleType>
+              <xs:simpleType name="ViaFaceted"><xs:union memberTypes="xs:string Faceted"/></xs:simpleType>
+              <xs:simpleType name="Numbers"><xs:list itemType="xs:integer"/></xs:simpleType>
+              <xs:simpleType name="WithList"><xs:union memberTypes="xs:string Numbers"/></xs:simpleType>
+              {declaration}
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                {declaration}
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var instance = $"<value xmlns:xs='{schemaNamespace}' xmlns:xsi='{instanceNamespace}' xsi:type='{requested}'>{value}</value>";
+        if (nested) instance = $"<r>{instance}</r>";
+
+        var scalar = NativeSchemaSession.Create(schema, Options());
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(schema, Options());
+        using var dataSession = data.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var scalarResult = scalarSession.Assess(instance, Context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(instance, Context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
+            var dataValue = dataDocument.ReadElement(nested ? [0] : []);
+            Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+            Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+            Assert.Equal(value, Text(scalarValue));
+            Assert.Equal(value, Text(dataValue));
+        }
     }
 }

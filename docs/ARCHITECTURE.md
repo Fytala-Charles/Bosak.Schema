@@ -1592,3 +1592,7 @@ Substitution eligibility compares the member?s recorded ancestry with the canoni
 ## Explicit blocking on list and union elements (2026-12-02)
 
 List and union declarations use the existing element blocking flags and direct-affiliation exclusions. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+Instance-type selection shares the unfaceted union membership check with substitution affiliation and validates against the selected atomic type. [Scope and evidence](union-member-instance-type/ADOPTION.md).
