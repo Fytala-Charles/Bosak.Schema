@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.17 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
 //                      | Charles Korthout | 0.18  | 01-12-2026     | Admit built-in atomic instance types on anyType roots                                    |
 //                      | Charles Korthout | 0.19  | 01-12-2026     | Reject restricted xsi:type overrides blocked by the original declaration                 |
+//                      | Charles Korthout | 0.20  | 02-12-2026     | Read integer ancestry from the canonical derivation graph                               |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -77,7 +78,6 @@ internal sealed partial class NativeDecimalSchema
         foreach (var type in named.Values) AddType(type);
         foreach (var plan in Roots) Visit(plan);
         var bases = ImmutableDictionary.CreateBuilder<NativeType, NativeType>();
-        if (IntegerType is { } integer) bases.Add(integer, DecimalType);
         foreach (var type in all)
         {
             if (type.DerivationBase is { } direct) bases.Add(type, direct);

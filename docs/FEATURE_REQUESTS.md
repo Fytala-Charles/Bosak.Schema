@@ -1574,3 +1574,7 @@ The bounded native substitution profile now admits inline atomic member restrict
 ## Element final for substitution affiliations (2026-12-02)
 
 The bounded native substitution profile now enforces explicit final on global atomic elements. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The bounded native substitution profile now supports integer-family members for decimal heads. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).

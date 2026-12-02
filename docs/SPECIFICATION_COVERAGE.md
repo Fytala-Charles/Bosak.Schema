@@ -106,3 +106,7 @@ The native profile implements inline simple-type precedence over substitution-he
 ## Element final for substitution affiliations (2026-12-02)
 
 The native profile implements explicit element final exclusions for direct, bounded atomic affiliations. The transitive matching rule uses the existing block checks. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The native profile includes the built-in integer-to-decimal restriction edge when validating affiliations and applying head restriction controls. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).

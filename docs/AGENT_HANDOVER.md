@@ -1744,3 +1744,7 @@ The inline substitution member candidate follows 2af61f1d580dc53ff4b31cbb0b2e2cd
 ## Element final for substitution affiliations (2026-12-02)
 
 The explicit element final candidate follows db39ae94b2f33203338ee65636a2ae59685f2312. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The integer-to-decimal substitution candidate follows f190664290973d1d924246a021af21ac41228285. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).

@@ -1616,3 +1616,7 @@ A member can declare an inline atomic restriction. The member?s inline type supp
 ## Element final for substitution affiliations (2026-12-02)
 
 A global atomic head with final="restriction" rejects direct affiliations that derive their type by restriction. The block attribute controls whether a qualifying member can match a particle. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+A decimal head can accept an eligible integer-family member. The member retains its integer lexical rules, bounds, and typed value. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).

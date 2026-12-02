@@ -1564,3 +1564,7 @@ The substitution compiler reuses the existing anonymous simple-type plans and va
 ## Element final for substitution affiliations (2026-12-02)
 
 The closed element compiler records explicit restriction exclusions separately from the particle blocking flags. It checks each direct affiliation after confirming type eligibility. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The native type graph records the integer-to-decimal restriction on the canonical integer type. Both substitution affiliations and instance-type indexing read that relationship. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).

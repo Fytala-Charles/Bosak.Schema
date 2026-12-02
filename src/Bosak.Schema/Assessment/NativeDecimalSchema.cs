@@ -88,6 +88,7 @@
 //                      | Charles Korthout | 1.67  | 28-11-2026     | Adopt bounded version-condition preprocessing                                         |
 //                      | Charles Korthout | 1.68  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 1.69  | 02-12-2026     | Share QName resolution with substitution head lists                                     |
+//                      | Charles Korthout | 1.70  | 02-12-2026     | Record the canonical integer restriction of decimal                                     |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -203,7 +204,7 @@ internal sealed partial class NativeDecimalSchema
             var decimalType = new NativeType("decimal", false, Xs.NamespaceName);
             var stringType = maxStringCharacters is null ? null : new NativeType("string", false, Xs.NamespaceName, isString: true);
             var booleanType = maxStringCharacters is null ? null : new NativeType("boolean", false, Xs.NamespaceName, isBoolean: true);
-            var integerType = maxStringCharacters is null ? null : new NativeType("integer", false, Xs.NamespaceName, isInteger: true);
+            var integerType = maxStringCharacters is null ? null : new NativeType("integer", false, Xs.NamespaceName, isInteger: true, derivationBase: decimalType);
             var named = new Dictionary<XName, NativeDecimalSchema>();
             var simple = CreateBuiltinIntegerTypes(integerType);
             if (maxStringCharacters is not null)

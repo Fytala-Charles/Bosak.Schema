@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Verify multiple heads, order, and converging substitution paths                          |
 //                      | Charles Korthout | 0.11  | 02-12-2026     | Verify inline member restrictions, blocking, and inherited facets                       |
 //                      | Charles Korthout | 0.12  | 02-12-2026     | Distinguish final affiliation exclusions from particle blocking                           |
+//                      | Charles Korthout | 0.13  | 02-12-2026     | Verify integer-family substitution for decimal heads                                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -841,5 +842,64 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         using var dataDocument = dataResult.Value;
         Assert.Equal(outcome, scalarResult.Outcome);
         Assert.Equal(outcome, dataResult.Outcome);
+    }
+
+    /// <summary>Checks integer-family substitution under a decimal head.</summary>
+    /// <param name="memberType">The integer-family type of the member.</param>
+    /// <param name="headAttributes">The head's optional restriction controls.</param>
+    /// <param name="value">The member's lexical value.</param>
+    /// <param name="outcome">The expected instance or schema outcome.</param>
+    /// <param name="schemaValid">Whether the schema should compile.</param>
+    [Theory]
+    [InlineData("integer", "", "255", NativeSchemaOutcome.Valid, true)]
+    [InlineData("integer", "", "255.0", NativeSchemaOutcome.Invalid, true)]
+    [InlineData("unsignedByte", "", "255", NativeSchemaOutcome.Valid, true)]
+    [InlineData("unsignedByte", "", "256", NativeSchemaOutcome.Invalid, true)]
+    [InlineData("unsignedByte", "block='restriction'", "255", NativeSchemaOutcome.Invalid, true)]
+    [InlineData("unsignedByte", "final='restriction'", "255", NativeSchemaOutcome.Invalid, false)]
+    public void IntegerSubstitutionUnderDecimalHead(string memberType, string headAttributes, string value,
+        NativeSchemaOutcome outcome, bool schemaValid)
+    {
+        const string uri = "https://example.test/decimal-head.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:decimal" {headAttributes}/>
+              <xs:element name="member" type="xs:{memberType}" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        var schemaOutcome = schemaValid ? NativeSchemaOutcome.Valid : outcome;
+        Assert.Equal(schemaOutcome, scalar.Outcome);
+        Assert.Equal(schemaOutcome, data.Outcome);
+        if (!schemaValid) return;
+
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var xml = $"<r><member>{value}</member></r>";
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var scalarValue = scalarDocument.ReadScalar(0);
+            var dataValue = dataDocument.ReadElement([0]);
+            Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+            Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+            Assert.Equal(value, scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
+            Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
+        }
     }
 }
