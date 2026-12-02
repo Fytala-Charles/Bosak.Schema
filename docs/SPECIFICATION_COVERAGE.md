@@ -90,3 +90,7 @@ The native profile implements direct atomic restriction substitutions across sup
 ## Atomic restriction-chain substitution (2 December 2026)
 
 The native profile implements transitive recorded atomic type restrictions for direct same-namespace substitution affiliations. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The native profile implements transitive substitution affiliation matching for closed same-namespace chains with one head per member. It applies the referenced head?s blocking and validates using the matched member?s declaration. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).

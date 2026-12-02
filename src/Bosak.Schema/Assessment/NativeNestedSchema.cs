@@ -68,6 +68,7 @@
 //                      | Charles Korthout | 0.52  | 01-12-2026     | Accept explicit block overrides on admitted atomic sequence elements                     |
 //                      | Charles Korthout | 0.53  | 01-12-2026     | Admit direct atomic restriction types on closed global substitution members              |
 //                      | Charles Korthout | 0.54  | 02-12-2026     | Admit recorded transitive atomic restrictions in closed substitution groups              |
+//                      | Charles Korthout | 0.55  | 02-12-2026     | Resolve bounded transitive substitution affiliations                                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -142,6 +143,26 @@ internal sealed partial class NativeDecimalSchema
             Check(head != key, "An element cannot be its own substitution head.");
             affiliations.Add(key, head);
         }
+        var substitutionMembers = new Dictionary<XName, ImmutableArray<XName>.Builder>();
+        foreach (var member in affiliations.Keys)
+        {
+            var visited = new HashSet<XName> { member };
+            var current = member;
+            while (affiliations.TryGetValue(current, out var head))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                Check(elementDefinitions.ContainsKey(head), "The substitution head is absent from the closed schema.");
+                Check(visited.Add(head), "Circular substitution affiliations are invalid.");
+                if (!substitutionMembers.TryGetValue(head, out var alternatives))
+                {
+                    alternatives = ImmutableArray.CreateBuilder<XName>();
+                    substitutionMembers.Add(head, alternatives);
+                }
+                alternatives.Add(member);
+                current = head;
+            }
+        }
+
         var roots = new Dictionary<XName, NativeDecimalSchema>();
         var visitingElements = new HashSet<XName>();
         NativeDecimalSchema ResolveElement(XName key)
@@ -156,8 +177,6 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalSchema? scalarRoot;
             if (affiliations.TryGetValue(key, out var head))
             {
-                Check(elementDefinitions.ContainsKey(head), "The substitution head is absent from the closed schema.");
-                Require(!affiliations.ContainsKey(head), "Chained substitution affiliations are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inheritedType = ResolveElement(head).Root.Type;
                 Require(!inheritedType.IsComplex, "The substitution head must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);
                 if (element!.Attribute("type") is null)
@@ -189,9 +208,8 @@ internal sealed partial class NativeDecimalSchema
             }
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
-        var substitutionMembers = affiliations.GroupBy(pair => pair.Value, pair => pair.Key)
-            .ToDictionary(group => group.Key, group => group.ToImmutableArray());
-        schema.AddAnnotation(new NativeElementDeclarations(ResolveElement, substitutionMembers));
+        schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
+            substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
 
         NativeDecimalSchema Resolve(XName name)
         {

@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-11-29*
+*Last updated: 2026-12-02*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1558,3 +1558,7 @@ The bounded native substitution profile now admits direct atomic restriction mem
 ## Atomic restriction-chain substitution (2 December 2026)
 
 The bounded native substitution profile admits a direct member whose atomic type reaches the head through recorded restrictions. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The bounded native substitution profile now admits transitive same-namespace affiliations with a single head per member. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).

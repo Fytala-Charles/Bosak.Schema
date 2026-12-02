@@ -1600,3 +1600,7 @@ A direct substitution member may name an admitted atomic type that immediately r
 ## Atomic restriction-chain substitution (2 December 2026)
 
 A direct substitution member can use a supported atomic type derived through multiple recorded restriction steps. Head restriction blocking still applies. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+A reference to a global head can match a member affiliated through intermediate heads. The referenced head controls blocking, and the matched member supplies the type and value constraints. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).

@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6  | 01-12-2026     | Test schema block defaults, source agreement and local atomic overrides                  |
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Verify direct restriction member facets and block filtering                              |
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Verify transitive member restrictions through both catalog facades                       |
+//                      | Charles Korthout | 0.9   | 02-12-2026     | Verify affiliation closure and target-head blocking                                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -564,5 +565,86 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
         Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
         Assert.Equal(original.Value, dataValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>Checks transitive affiliations and applies blocking to the referenced head.</summary>
+    /// <param name="block">The outer head's blocking setting.</param>
+    /// <param name="xml">The document under assessment.</param>
+    /// <param name="outcome">The expected assessment outcome.</param>
+    [Theory]
+    [InlineData("", "<outer><leaf>4</leaf></outer>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "<outer><leaf>6</leaf></outer>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<inner><leaf>4</leaf></inner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "<outer><leaf>4</leaf></outer>", NativeSchemaOutcome.Invalid)]
+    [InlineData("restriction", "<outer><peer>6</peer></outer>", NativeSchemaOutcome.Valid)]
+    [InlineData("substitution", "<outer><leaf>4</leaf></outer>", NativeSchemaOutcome.Invalid)]
+    [InlineData("substitution", "<leaf>4</leaf>", NativeSchemaOutcome.Valid)]
+    public void TransitiveSubstitutionAffiliations(string block, string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/affiliations.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:simpleType name="Bounded"><xs:restriction base="xs:integer">
+                <xs:maxInclusive value="5"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="xs:integer" block="{block}"/>
+              <xs:element name="middle" type="Bounded" substitutionGroup="head" block="substitution"/>
+              <xs:element name="leaf" substitutionGroup="middle"/>
+              <xs:element name="peer" substitutionGroup="head"/>
+              <xs:element name="outer"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+              <xs:element name="inner"><xs:complexType><xs:sequence>
+                <xs:element ref="middle"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, dataResult.Outcome);
+
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            var original = XElement.Parse(xml);
+            var scalarValue = original.HasElements ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
+            var dataValue = dataDocument.ReadElement(original.HasElements ? [0] : []);
+            Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+            Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+            Assert.Equal(original.Value, dataValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
+            Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
+        }
+    }
+
+    /// <summary>Rejects affiliation paths that cannot terminate at a declared head.</summary>
+    /// <param name="head">The second element's affiliation target.</param>
+    [Theory]
+    [InlineData("first")]
+    [InlineData("missing")]
+    public void InvalidSubstitutionAffiliationPaths(string head)
+    {
+        const string uri = "https://example.test/invalid-affiliations.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="first" type="xs:integer" substitutionGroup="second"/>
+              <xs:element name="second" type="xs:integer" substitutionGroup="{head}"/>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaSession.Create(uri, catalog, Options).Outcome);
+        Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaNodeDataSession.Create(uri, catalog, Options).Outcome);
     }
 }

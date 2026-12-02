@@ -1728,3 +1728,7 @@ The direct restriction substitution candidate follows 5a1fed98e402ef3214a6c8eddf
 ## Atomic restriction-chain substitution (2 December 2026)
 
 The atomic restriction-chain candidate follows 5aa4b55f890c1029f8b6110bc029d8a3d428fd6c. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The transitive affiliation candidate follows f83735fc1cc6f5839fbe18e0d3bd50996dc599bb. Verification uses both native catalog facades and the existing frozen replays. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
