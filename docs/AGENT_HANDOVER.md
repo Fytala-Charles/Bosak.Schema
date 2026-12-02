@@ -1844,3 +1844,7 @@ The open205 diagnostic without the root default now assembles and compiles with 
 ## Source-local catalog default attributes - 2 December 2026
 
 The unchanged open205 catalog now matches through both facades. Gather the open-content and catalog stack for integration review and decide on the next 0.56 prerelease after qualifying the merged result. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## 0.56 open-content integration candidate - 2 December 2026
+
+The open-content and catalog stack is ready for consolidated review against main. The qualification dossier records the implementation tree, exact local package identity and catalog replay. [Integration and package evidence](schema-056-open-content-integration/README.md)
