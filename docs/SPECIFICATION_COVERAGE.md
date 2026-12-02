@@ -174,3 +174,7 @@ The original open010 pair now compiles and reaches the expected valid and invali
 ## Schema default on a bare empty sequence - 2 December 2026
 
 The original open011 and open012 positive and negative instances now compile and reach their expected assessments. Their original fixture bytes are retained. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The original open013 positive case now compiles and validates with its original mixed XML. Other frozen observations retain their outcomes. [Adoption and verification](default-open-mixed/ADOPTION.md)

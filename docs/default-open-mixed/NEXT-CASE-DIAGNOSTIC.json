@@ -1,0 +1,101 @@
+{
+  "schemaAssembly": "0.56.0-beta.2.6+f1a16c0dd9ca23e9cadb125cccd4ce6d6a84f4cb",
+  "coreAssembly": "1.86.0+2d353912954f03caa44ba2d6e96a8a6224a077d5",
+  "options": {
+    "nativeDigits": 256,
+    "nativeScale": 256,
+    "stringCharacters": 65536,
+    "exportCharacters": 524288,
+    "openDocuments": 1,
+    "cache": 256,
+    "resultAtoms": 1,
+    "queryDigits": 256,
+    "queryScale": 256
+  },
+  "rows": [
+    {
+      "id": "Open/open007/open007.v1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "Open/open007/open007.n1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-open-content/open007.v1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-open-content/open007.n1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "explicit-string/open007.v1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "explicit-string/open007.n1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-open-explicit-string/open007.v1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-open-explicit-string/open007.n1.xml",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-open-content-min-one/open007.v1.xml",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    },
+    {
+      "id": "no-open-content-min-one/open007.n1.xml",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    },
+    {
+      "id": "no-open-explicit-string-min-one/open007.v1.xml",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    },
+    {
+      "id": "no-open-explicit-string-min-one/open007.n1.xml",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    }
+  ]
+}

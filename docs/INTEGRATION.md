@@ -1684,3 +1684,7 @@ Both native facades can assess schemas in the bounded inline-root profile where 
 ## Schema default on a bare empty sequence - 2 December 2026
 
 Both native facades can assess a single inline root with a bare empty sequence under a strict or lax schema suffix. An applicable default uses the same suffix rules as an explicit declaration. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+Both native facades preserve the mixed root text and wildcard child order on export under the bounded schema-default suffix profile. [Adoption and verification](default-open-mixed/ADOPTION.md)

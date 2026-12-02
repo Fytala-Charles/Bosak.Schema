@@ -78,6 +78,7 @@
 //                      | Charles Korthout | 0.62  | 02-12-2026     | Describe union membership eligibility for substitution                                     |
 //                      | Charles Korthout | 0.63  | 02-12-2026     | Admit explicit final for list and union element declarations                           |
 //                      | Charles Korthout | 0.64  | 02-12-2026     | Reserve one scalar slot for the parent of an extended mixed sequence                     |
+//                      | Charles Korthout | 0.65  | 02-12-2026     | Compile the bounded mixed root through the existing suffix plan                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -260,6 +261,11 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (complex.Annotation<NativeSuffixOpenContent>() is not null)
+                return CompileComplex(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+                    decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple,
+                    maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
+
             var apply = ReadDefaultAttributesApply(complex);
             var plan = ApplyDefaultAttributeUses(complex, ComplexCore(complex, root), apply, cancellationToken);
             NestedBudget(plan, cancellationToken);

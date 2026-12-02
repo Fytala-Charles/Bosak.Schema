@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Assess the unchanged open010 pair through both facades                                  |
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Assess the unchanged open011 and open012 fixtures through both facades                   |
+//                      | Charles Korthout | 0.4   | 02-12-2026     | Verify mixed text and suffix matching in the open013 fixture                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -44,12 +45,18 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData("open012", false, false)]
     [InlineData("open012", true, true)]
     [InlineData("open012", true, false)]
+    [InlineData("open013", false, true)]
+    [InlineData("open013", false, false)]
+    [InlineData("open013", true, true)]
+    [InlineData("open013", true, false)]
     public void FrozenOpenContent(string schemaName, bool data, bool valid)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
         var schema = File.ReadAllText(Path.Combine(path, schemaName + ".xsd"));
         var instanceName = schemaName == "open011" ? "open010" : schemaName;
-        var xml = File.ReadAllText(Path.Combine(path, instanceName + (valid ? ".v1.xml" : ".n1.xml")));
+        var mixed = schemaName == "open013";
+        var xml = File.ReadAllText(Path.Combine(path, instanceName + (valid || mixed ? ".v1.xml" : ".n1.xml")));
+        if (mixed && !valid) xml = xml.Replace("http://open.com/", "urn:outside", StringComparison.Ordinal);
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
         var expected = valid ? "Valid" : "Invalid";
@@ -61,7 +68,13 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid && schemaName != "open012")
+            if (valid && mixed)
+            {
+                var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
+                Assert.Equal(original.Value, Assert.Single(document!.ReadElementItems([])).StringValue);
+                Assert.True(XNode.DeepEquals(original, XElement.Parse(document.ExportXml(), LoadOptions.PreserveWhitespace)));
+            }
+            else if (valid && schemaName != "open012")
             {
                 Assert.Equal("1", Assert.Single(document!.ReadElementItems([0])).StringValue);
                 Assert.Equal("1", Assert.Single(document.ReadElementItems([1])).StringValue);
@@ -77,7 +90,13 @@ public sealed class NativeStrictSuffixConsumerTests
             var result = session.Assess(xml, context);
             Assert.Equal(expected, result.Outcome.ToString());
             using var document = result.Value;
-            if (valid && schemaName != "open012")
+            if (valid && mixed)
+            {
+                var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
+                Assert.Equal(original.Value, Assert.Single(document!.ReadRootItems()).StringValue);
+                Assert.True(XNode.DeepEquals(original, XElement.Parse(document.ExportXml(), LoadOptions.PreserveWhitespace)));
+            }
+            else if (valid && schemaName != "open012")
             {
                 Assert.Equal("1", Assert.Single(document!.ReadScalarItems(0)).StringValue);
                 Assert.Equal("1", Assert.Single(document.ReadScalarItems(1)).StringValue);

@@ -1632,3 +1632,7 @@ The native global compiler validates a leading default open-content declaration 
 ## Schema default on a bare empty sequence - 2 December 2026
 
 A validated default suffix for a sole bare empty inline root uses the existing suffix plan when appliesToEmpty is true. When false, the ordinary closed empty plan is used. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The bounded mixed inline root uses the existing suffix plan and the existing mixed container value projection. The scalar budget includes the mixed root. [Adoption and verification](default-open-mixed/ADOPTION.md)

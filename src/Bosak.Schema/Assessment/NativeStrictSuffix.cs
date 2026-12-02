@@ -18,6 +18,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Validate explicitly shadowed schema default open content                                 |
 //                      | Charles Korthout | 0.6   | 02-12-2026     | Resolve appliesToEmpty for a bare empty sequence                                        |
+//                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -51,7 +52,7 @@ internal sealed partial class NativeDecimalSchema
         {
             Require(mode == "suffix" && !constraint.IsSkip, "Empty owner requires a strict or lax schema suffix.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            if (appliesToEmpty is "true" or "1")
+            if (appliesToEmpty is "true" or "1" || ReadMixedContent(emptyOwner))
                 emptyOwner.AddAnnotation(new NativeSuffixOpenContent(constraint));
         }
         globals.RemoveAt(0);
@@ -65,7 +66,8 @@ internal sealed partial class NativeDecimalSchema
             return null;
 
         var owner = children[0];
-        if (owner.Name != Xs + "complexType" || owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+        if (owner.Name != Xs + "complexType" || owner.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "mixed") ||
+            owner.Attribute("mixed") is not null && !ReadMixedContent(owner) ||
             Elements(owner) is not { Count: 1 } members)
             return null;
 

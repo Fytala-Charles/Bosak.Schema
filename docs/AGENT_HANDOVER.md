@@ -1812,3 +1812,7 @@ The unchanged open010 positive and negative inputs now match through both facade
 ## Schema default on a bare empty sequence - 2 December 2026
 
 The unchanged open011 and open012 fixtures now match. The next open-content target is open013, where a mixed owner can inherit its schema default even with appliesToEmpty set to false. [Adoption and verification](default-open-empty/ADOPTION.md)
+
+## Schema default suffix on a mixed root - 2 December 2026
+
+The unchanged open013 case now validates through both facades. The next open-content diagnostic is open007, which combines interleave, occurrence counting and implicit anyType particles. [Adoption and verification](default-open-mixed/ADOPTION.md)

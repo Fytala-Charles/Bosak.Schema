@@ -108,6 +108,7 @@
 //                      | Charles Korthout | 1.67  | 02-12-2026     | Compile empty particles for explicit strict suffixes                                     |
 //                      | Charles Korthout | 1.68  | 02-12-2026     | Resolve explicitly shadowed schema defaults before compiling globals                     |
 //                      | Charles Korthout | 1.69  | 02-12-2026     | Resolve bounded schema defaults on bare empty sequences                                  |
+//                      | Charles Korthout | 1.70  | 02-12-2026     | Preserve mixed root assessment with bounded suffixes                                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -692,13 +693,17 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }
-            foreach (var text in root.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only root contains non-whitespace text.");
+            var contentTypeForSuffix = rootType ?? selected.Root.Type;
+            if (!contentTypeForSuffix.MixedContent)
+                foreach (var text in root.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only root contains non-whitespace text.");
             var values = new Dictionary<string, List<XdmExactDecimal>>(StringComparer.Ordinal);
             var strings = new Dictionary<string, List<string>>(StringComparer.Ordinal);
             var elements = ImmutableArray.CreateBuilder<NativeElementState>();
-            elements.Add(new NativeElementState(selected!.Root, null) { EffectiveType = rootType });
+            elements.Add(ContainerValueState(root, selected.Root, contentTypeForSuffix));
             var nodes = root.Elements().ToArray();
-            if(selected.StrictSuffix is not null)Require(nodes.Length<=16,"Strict suffix total value capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+            if (selected.StrictSuffix is not null)
+                Require(nodes.Length <= ExtendedSequenceCapacity(contentTypeForSuffix), "Suffix total value capacity exceeded.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
             var index = 0;
             foreach (var declaration in selected!.Children)
             {
