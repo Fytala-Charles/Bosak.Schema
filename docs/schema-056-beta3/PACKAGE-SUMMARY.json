@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "af9e89aa2cf88e8c805107128fa97c1d4059568f",
+  "package": "Bosak.Schema.0.56.0-beta.3.nupkg",
+  "packageSha256": "655baa5de5e5c4f66c8b1b87b749b85ef3c6d228cbadd5f9d8689b0152ab0e7a",
+  "assemblySha256": "6fb63393b3bc1648d6938528a7b12fd9f9294c9ad3c91362915b052d9a7e46da",
+  "recoveredCatalogObservations": 50,
+  "open205Original": [
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.v1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.v1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.n1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "original-catalog",
+      "stage": "diagnostic",
+      "caseId": "open205.n1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    }
+  ]
+}
