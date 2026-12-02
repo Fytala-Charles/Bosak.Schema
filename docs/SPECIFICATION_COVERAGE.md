@@ -130,3 +130,7 @@ The native profile implements affiliation through recorded union restriction anc
 ## Union membership in substitution groups (2026-12-02)
 
 The native profile implements direct and transitive unfaceted union membership for substitution affiliation. Instance-type override through union membership remains outside this slice. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+The native profile implements explicit element block and final for admitted list and union declarations. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).

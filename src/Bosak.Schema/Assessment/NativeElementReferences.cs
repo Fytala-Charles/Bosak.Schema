@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.11  | 02-12-2026     | Allow recorded list restriction chains for substitution                                 |
 //                      | Charles Korthout | 0.12  | 02-12-2026     | Allow recorded union restriction chains for substitution                               |
 //                      | Charles Korthout | 0.13  | 02-12-2026     | Admit substitution through unfaceted union membership                                    |
+//                      | Charles Korthout | 0.14  | 02-12-2026     | Admit explicit block for list and union element declarations                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -66,8 +67,8 @@ internal sealed partial class NativeDecimalSchema
    return schema is null ? NativeElementBlock.None : ReadSchemaBlockDefault(schema);
   }
 
-  Require(type.IsAnyType || !type.IsComplex && !type.IsCompound,
-   "An explicit block is supported only on atomic or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(type.IsAnyType || !type.IsComplex,
+   "An explicit block is supported only on simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
   return ParseElementBlock(attribute);
  }
 

@@ -76,6 +76,7 @@
 //                      | Charles Korthout | 0.60  | 02-12-2026     | Describe list restriction eligibility for substitution                                 |
 //                      | Charles Korthout | 0.61  | 02-12-2026     | Describe recorded simple-type restriction eligibility                                   |
 //                      | Charles Korthout | 0.62  | 02-12-2026     | Describe union membership eligibility for substitution                                     |
+//                      | Charles Korthout | 0.63  | 02-12-2026     | Admit explicit final for list and union element declarations                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -219,10 +220,10 @@ internal sealed partial class NativeDecimalSchema
                 }
             }
             else scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
-            Require(element!.Attribute("final") is null || scalarRoot is not null && !scalarRoot.Root.Type.IsComplex && !scalarRoot.Root.Type.IsCompound,
-                "Final is supported only on global atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(element!.Attribute("final") is null || scalarRoot is not null && !scalarRoot.Root.Type.IsComplex,
+                "Final is supported only on global simple element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || element!.Attribute("block") is null,
-                "Block is supported only on global atomic element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Block is supported only on global simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !HasValueConstraint(element!), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;

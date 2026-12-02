@@ -1588,3 +1588,7 @@ The substitution compiler follows the canonical base chain for supported simple-
 ## Union membership in substitution groups (2026-12-02)
 
 Substitution eligibility compares the member?s recorded ancestry with the canonical types reachable through unfaceted unions. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+List and union declarations use the existing element blocking flags and direct-affiliation exclusions. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).

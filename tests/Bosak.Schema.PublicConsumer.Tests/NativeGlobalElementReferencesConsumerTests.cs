@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 02-12-2026     | Verify list restriction ancestry and substitution item transport                        |
 //                      | Charles Korthout | 0.17  | 02-12-2026     | Verify union restriction ancestry and selected atomic values                            |
 //                      | Charles Korthout | 0.18  | 02-12-2026     | Verify unfaceted union membership and facet boundaries                                |
+//                      | Charles Korthout | 0.19  | 02-12-2026     | Verify explicit substitution controls on list and union heads                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1210,5 +1211,62 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             Assert.Equal("3", scalarValue.IntegerValue.ToString(CultureInfo.InvariantCulture));
             Assert.Equal(scalarValue.IntegerValue, dataValue.IntegerValue);
         }
+    }
+
+    /// <summary>Checks explicit controls on list- and union-typed substitution heads.</summary>
+    /// <param name="listHead">Whether the head type is a list.</param>
+    /// <param name="headAttributes">The explicit attributes on the head.</param>
+    /// <param name="schemaDefault">The schema block default.</param>
+    /// <param name="xml">The instance, or an empty string when compilation should fail.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData(true, "block='restriction'", "", "<r><member>3</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, "block='restriction'", "", "<r><peer>3</peer></r>", NativeSchemaOutcome.Valid)]
+    [InlineData(false, "block='restriction'", "", "<r><member>3</member></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData(false, "block=''", "#all", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData(true, "final='restriction'", "", "", NativeSchemaOutcome.Invalid)]
+    [InlineData(false, "final='#all'", "", "", NativeSchemaOutcome.Invalid)]
+    [InlineData(true, "final='extension'", "", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData(false, "final='extension'", "", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    public void ExplicitSubstitutionControlsOnCompoundHeads(bool listHead, string headAttributes, string schemaDefault,
+        string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/compound-head-controls.xsd";
+        var typeDefinition = listHead
+            ? "<xs:list itemType='xs:integer'/>"
+            : "<xs:union memberTypes='xs:integer xs:boolean'/>";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" blockDefault="{schemaDefault}">
+              <xs:simpleType name="Base">{typeDefinition}</xs:simpleType>
+              <xs:simpleType name="Digits"><xs:restriction base="Base">
+                <xs:pattern value="[0-9]+"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="head" type="Base" {headAttributes}/>
+              <xs:element name="member" type="Digits" substitutionGroup="head"/>
+              <xs:element name="peer" substitutionGroup="head"/>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        var schemaOutcome = xml.Length == 0 ? outcome : NativeSchemaOutcome.Valid;
+        Assert.Equal(schemaOutcome, scalar.Outcome);
+        Assert.Equal(schemaOutcome, data.Outcome);
+        if (xml.Length == 0) return;
+
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
     }
 }

@@ -1598,3 +1598,7 @@ The bounded native substitution profile now admits restricted union types whose 
 ## Union membership in substitution groups (2026-12-02)
 
 The bounded native substitution profile now admits affiliations through unfaceted union membership. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+The bounded native substitution profile now admits explicit block and final on list and union heads. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).

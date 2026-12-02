@@ -1640,3 +1640,7 @@ A restricted union can substitute for a head declared with its base union type. 
 ## Union membership in substitution groups (2026-12-02)
 
 A union-typed head can accept a member whose type derives from an eligible union member type. Assessment uses the matched element declaration and preserves its typed value. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+List and union heads can declare block for particle matching and final for direct affiliation checks. An explicit block value overrides the schema default. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).

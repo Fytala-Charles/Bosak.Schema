@@ -1768,3 +1768,7 @@ The union restriction candidate follows 7282ed37ebead2b1da7b090c4d40ba51433b5ea7
 ## Union membership in substitution groups (2026-12-02)
 
 The union membership candidate follows 237559868b5aa6f07fee719436d8b6cc5f56eaff. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+The compound element controls candidate follows 97f84f4bba17800610dc05441e4d8ef328213e66. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
