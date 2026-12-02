@@ -158,3 +158,7 @@ The native profile can assess the original orders catalog within the existing sc
 ## Explicit closed content - 2 December 2026
 
 The explicit mode="none" follow-up adds coverage for closed inline root atomic sequences and leaves all 748 frozen case observations unchanged. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The empty-sequence strict suffix slice adds authored coverage. The 748 frozen case observations retain their previous outcomes. [Adoption and verification](empty-strict-suffix/ADOPTION.md)

@@ -1626,3 +1626,7 @@ The bounded native profile admits the original orders catalog, including its mix
 ## Explicit closed content - 2 December 2026
 
 The bounded open-content profile now accepts explicit mode="none" on supported inline root sequences. Named, derived, mixed and default open content remain outside this slice. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The bounded strict suffix profile now covers bare empty sequences on inline global roots. Lax processing and schema defaults remain pending for open010. [Adoption and verification](empty-strict-suffix/ADOPTION.md)

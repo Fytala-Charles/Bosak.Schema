@@ -1668,3 +1668,7 @@ A mixed parent with a single simple-valued sequence particle whose maximum is ex
 ## Explicit closed content - 2 December 2026
 
 Both native facades accept explicit mode="none" on supported inline root atomic sequences. Extra children fail instance validation, and an xs:any child under mode="none" fails schema compilation. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+Both native facades accept an inline root with an empty sequence and an explicit strict suffix. A matching child with an original global atomic declaration is assessed using that declaration. [Adoption and verification](empty-strict-suffix/ADOPTION.md)

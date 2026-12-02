@@ -1796,3 +1796,7 @@ The orders candidate was selected from a clean restore of the published 0.56.0-b
 ## Explicit closed content - 2 December 2026
 
 The explicit closed-content follow-up is based on 4524099427b58692082dfb7632d2c8be8057dfca. It reconciles the malformed closed-content expectation and adds valid and invalid instance cases through both facades. Replay found no frozen admissions. The next conformance target is to isolate the first compiler refusal on an unchanged lax-suffix fixture and qualify it against both facades. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The strict suffix now survives an empty sequence. The follow-up is bounded lax element projection. Qualify undeclared matching leaves and preserve the original type and validation errors for declared matching children before admitting schema default precedence. [Adoption and verification](empty-strict-suffix/ADOPTION.md)

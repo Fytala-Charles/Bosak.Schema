@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Admit original default-group uses on existing bounded all/choice owners. |
 //                      | Charles Korthout | 0.4 | 28-11-2026 | Qualify original default groups on existing noninteger simple-content extensions. |
 //                      | Charles Korthout | 0.5 | 28-11-2026 | Adopt bounded strict suffix application on original inline owners. |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Pass strict suffix availability into the sequence compiler                               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -105,7 +106,7 @@ internal sealed partial class NativeDecimalSchema
     {
         var suffix = ReadStrictSuffix(complex,targetNamespace,stringType is not null);
         var apply = stringType is not null && ReadDefaultAttributesApply(complex);
-        var plan = CompileComplexCore(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+        var plan = CompileComplexCore(complex, root, suffix is not null, targetNamespace, defaultForm, attributeForm, assertionNamespace,
             decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple,
             complexResolver, nestedContext, maxStringCharacters, patternCompilation);
         if(suffix is not null){Require(!plan.NestedProfile && plan.Children.All(c=>!c.Type.IsComplex && !c.Type.IsCompound),"Atomic flat prefix required.",NativeDecimalUnsupportedReason.DeclarationShape);plan.StrictSuffix=suffix;}

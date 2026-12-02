@@ -105,6 +105,7 @@
 //                      | Charles Korthout | 1.64  | 01-12-2026     | Unify direct particle declaration matching across compositors                            |
 //                      | Charles Korthout | 1.65  | 01-12-2026     | Keep block controls on the canonical element declaration                                 |
 //                      | Charles Korthout | 1.66  | 01-12-2026     | Admit substitution-only schema defaults and atomic local declarations                    |
+//                      | Charles Korthout | 1.67  | 02-12-2026     | Compile empty particles for explicit strict suffixes                                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -373,7 +374,7 @@ internal sealed partial class NativeDecimalSchema
         return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits) { AttributeUses = uses, NestedProfile = true, structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken) };
     }
 
-    private static NativeDecimalSchema CompileComplexCore(XElement complex, NativeDeclaration root,
+    private static NativeDecimalSchema CompileComplexCore(XElement complex, NativeDeclaration root, bool hasStrictSuffix,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace, NativeType decimalType, NativeType? stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
     {
@@ -402,7 +403,8 @@ internal sealed partial class NativeDecimalSchema
         var sequence = members[0];
         Attributes(sequence);
         var declarations = Elements(sequence);
-        Require(declarations.Count is >= 1 and <= 16, "Expected one to sixteen decimal declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(declarations.Count <= 16 && (declarations.Count != 0 || hasStrictSuffix),
+            "Expected one to sixteen declarations, or an empty sequence with a strict suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
         var names = new HashSet<string>(StringComparer.Ordinal);
         var maximum = 0;

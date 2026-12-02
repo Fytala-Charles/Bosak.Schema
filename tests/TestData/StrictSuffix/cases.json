@@ -2538,6 +2538,93 @@
       "rootNilled": false,
       "rootScalar": false,
       "maxString": 1024
+    },
+    {
+      "id": "SO-057",
+      "contract": "empty sequence with no suffix children",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a/>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-058",
+      "contract": "empty sequence with a typed suffix child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><g>1.5</g></a>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "target": "element",
+          "path": [
+            0
+          ],
+          "expected": [
+            "1.5"
+          ],
+          "kind": "Decimal",
+          "name": "",
+          "namespace": "",
+          "index": 0,
+          "nodeDataOnly": false
+        }
+      ],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-059",
+      "contract": "empty sequence with an invalid declared suffix child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><g>bad</g></a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
+    },
+    {
+      "id": "SO-060",
+      "contract": "empty sequence with an undeclared suffix child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:element name='a'><xs:complexType><xs:openContent mode='suffix'><xs:any namespace='##any' processContents='strict'/></xs:openContent><xs:sequence/></xs:complexType></xs:element><xs:element name='g' type='xs:decimal'/></xs:schema>",
+      "instance": "<a><unknown/></a>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "reads": [],
+      "nilStates": [
+        {
+          "path": [],
+          "nilled": false
+        }
+      ],
+      "rootNilled": false,
+      "rootScalar": false,
+      "maxString": 1024
     }
   ]
 }

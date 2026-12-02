@@ -1616,3 +1616,7 @@ Mixed parents reserve one scalar slot. Compile-time budgeting and the runtime gu
 ## Explicit closed content - 2 December 2026
 
 The native inline global-root atomic sequence compiler treats explicit mode="none" as a closed sequence and creates no wildcard plan. [Adoption and verification](closed-open-content/ADOPTION.md)
+
+## Strict suffix on an empty sequence - 2 December 2026
+
+The flat strict suffix plan can carry zero explicit sequence particles. It retains the existing wildcard assessment and original global atomic declarations. [Adoption and verification](empty-strict-suffix/ADOPTION.md)
