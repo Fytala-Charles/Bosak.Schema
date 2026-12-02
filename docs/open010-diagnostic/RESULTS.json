@@ -1,0 +1,103 @@
+{
+  "schemaAssembly": "0.56.0-beta.2.1+4524099427b58692082dfb7632d2c8be8057dfca",
+  "coreAssembly": "1.86.0+2d353912954f03caa44ba2d6e96a8a6224a077d5",
+  "options": {
+    "nativeDigits": 256,
+    "nativeScale": 256,
+    "stringCharacters": 65536,
+    "exportCharacters": 524288,
+    "openDocuments": 1,
+    "cache": 256,
+    "resultAtoms": 1,
+    "queryDigits": 256,
+    "queryScale": 256
+  },
+  "rows": [
+    {
+      "id": "original/v1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "original/n1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default/v1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default/n1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default-strict/v1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default-strict/n1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default-nonempty/v1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default-nonempty/n1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "no-default-strict-nonempty/v1",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    },
+    {
+      "id": "no-default-strict-nonempty/n1",
+      "compile": "Valid",
+      "assessment": "Invalid",
+      "reason": "Unspecified",
+      "error": null
+    },
+    {
+      "id": "with-default-strict-nonempty/v1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    },
+    {
+      "id": "with-default-strict-nonempty/n1",
+      "compile": "Unsupported",
+      "assessment": null,
+      "reason": "DeclarationShape",
+      "error": null
+    }
+  ],
+  "testedSourceCommit": "a86c1590",
+  "schemaAssemblySha256": "cb38ac6b8782c23eaae7c26769e2a21708af19b2ebce50eb67aad997812b0809"
+}
