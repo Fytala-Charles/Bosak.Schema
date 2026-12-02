@@ -37,7 +37,7 @@ class ReleaseControls(unittest.TestCase):
         release.save(self.results / "consumer-identity.json", self.identity)
         self.trx("published-control", [23])
         self.trx("published-candidate", [23])
-        release.save(self.results / "published.json", {"baselineCommit": release.ALPHA_SOURCE, "count": 23, "onlySchemaDllChanged": True, "sameCases": True})
+        release.save(self.results / "upgrade-identity.json", self.identity)
         self.alpha = dict(self.identity, packageSha256=release.ALPHA_SHA256, schemaSignatureExitCode=0, core=[dict(row, version=release.ALPHA_CORE_VERSION) for row in self.identity["core"]])
         release.save(self.results / "published-identity.json", self.alpha)
         self.controller = "1" * 40
@@ -99,6 +99,7 @@ class ReleaseControls(unittest.TestCase):
         self.write_package()
         self.identity["packageSha256"] = release.digest(self.package.read_bytes())
         release.save(self.results / "consumer-identity.json", self.identity)
+        release.save(self.results / "upgrade-identity.json", self.identity)
         manifest = self.verify(self.seal())
         self.assertEqual(manifest["package"]["entries"][name], release.digest(self.entries[name]))
 
@@ -211,8 +212,14 @@ class ReleaseControls(unittest.TestCase):
         self.source_patch.start()
 
     def test_missing_published_lane_refuses(self):
-        (self.results / "published.json").unlink()
+        (self.results / "upgrade-identity.json").unlink()
         with self.assertRaises(OSError):
+            self.seal()
+
+    def test_upgrade_dependency_identity_drift_refuses(self):
+        changed = dict(self.identity, core=self.alpha["core"])
+        release.save(self.results / "upgrade-identity.json", changed)
+        with self.assertRaisesRegex(ValueError, "upgrade package/dependency identity mismatch"):
             self.seal()
 
     def test_published_catalog_drift_refuses(self):
@@ -256,26 +263,25 @@ class ReleaseControls(unittest.TestCase):
         self.source_patch.start()
 
     def test_retained_lanes_preserve_original_binaries_and_refuse_reuse(self):
-        for published, label, count, assembly in [(False, "legacy", 124, "Bosak.Schema.Tests.dll"), (True, "published", 23, "Bosak.Schema.PublicConsumer.Tests.dll")]:
-            with self.subTest(label=label):
-                baseline = self.root / label / "baseline"
-                baseline.mkdir(parents=True)
-                (baseline / "Bosak.Schema.dll").write_bytes(b"old-schema")
-                (baseline / assembly).write_bytes(b"retained-tests")
-                (baseline / "fixture.xml").write_bytes(b"unchanged")
-                def launch(args, log):
-                    target = Path(args[2]).parent
-                    self.assertEqual((target / assembly).read_bytes(), b"retained-tests")
-                    self.assertEqual((target / "fixture.xml").read_bytes(), b"unchanged")
-                    lane = "candidate" if target.name == "candidate" else "control"
-                    self.trx(label + "-" + lane, [count])
-                with patch.object(release, "command", side_effect=launch) as launcher:
-                    release.legacy_check(baseline, self.package, self.results, published)
-                    self.assertEqual(launcher.call_count, 2)
-                    with self.assertRaisesRegex(ValueError, "preserved"):
-                        release.legacy_check(baseline, self.package, self.results, published)
-                self.assertEqual((baseline / "Bosak.Schema.dll").read_bytes(), b"old-schema")
-                self.assertEqual(release.read_json(self.results / (label + ".json"))["count"], count)
+        label, count, assembly = "legacy", 124, "Bosak.Schema.Tests.dll"
+        baseline = self.root / label / "baseline"
+        baseline.mkdir(parents=True)
+        (baseline / "Bosak.Schema.dll").write_bytes(b"old-schema")
+        (baseline / assembly).write_bytes(b"retained-tests")
+        (baseline / "fixture.xml").write_bytes(b"unchanged")
+        def launch(args, log):
+            target = Path(args[2]).parent
+            self.assertEqual((target / assembly).read_bytes(), b"retained-tests")
+            self.assertEqual((target / "fixture.xml").read_bytes(), b"unchanged")
+            lane = "candidate" if target.name == "candidate" else "control"
+            self.trx(label + "-" + lane, [count])
+        with patch.object(release, "command", side_effect=launch) as launcher:
+            release.legacy_check(baseline, self.package, self.results)
+            self.assertEqual(launcher.call_count, 2)
+            with self.assertRaisesRegex(ValueError, "preserved"):
+                release.legacy_check(baseline, self.package, self.results)
+        self.assertEqual((baseline / "Bosak.Schema.dll").read_bytes(), b"old-schema")
+        self.assertEqual(release.read_json(self.results / (label + ".json"))["count"], count)
 
     def test_retained_layout_mutation_refuses(self):
         baseline = self.root / "mutation" / "baseline"
@@ -290,7 +296,7 @@ class ReleaseControls(unittest.TestCase):
 
     def test_workflow_beta_pins_and_both_retained_lanes(self):
         workflow = (Path(__file__).resolve().parents[1] / "workflows/release.yml").read_text(encoding="utf-8")
-        for value in ["SOURCE_COMMIT: " + release.SOURCE, "PACKAGE_VERSION: " + release.VERSION, "ref: " + release.ALPHA_SOURCE, "schema_release.py published-consumer", "schema_release.py published --baseline", "schema_release.py legacy --baseline"]:
+        for value in ["SOURCE_COMMIT: " + release.SOURCE, "PACKAGE_VERSION: " + release.VERSION, "ref: " + release.ALPHA_SOURCE, "schema_release.py published-consumer", "schema_release.py upgrade-consumer", "schema_release.py legacy --baseline"]:
             self.assertIn(value, workflow)
 
     def test_registry_existing_auth_failure_or_network_failure_refuse(self):

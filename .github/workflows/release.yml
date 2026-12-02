@@ -99,7 +99,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python controller/.github/scripts/schema_release.py legacy --baseline "$env:RUNNER_TEMP/baseline-build/bin/Bosak.Schema.Tests/release" --package "$env:RUNNER_TEMP/package/Bosak.Schema.$env:PACKAGE_VERSION.nupkg" --results "$env:RUNNER_TEMP/results"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Qualify retained published-alpha public consumer binaries
+      - name: Qualify published-alpha consumer package upgrade
         run: |
           $config = Join-Path $env:RUNNER_TEMP 'Published.NuGet.Config'
           '<configuration><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources></configuration>' | Set-Content -LiteralPath $config -Encoding utf8
@@ -109,7 +109,22 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python controller/.github/scripts/schema_release.py published-consumer --package "$env:RUNNER_TEMP/published-cache/bosak.schema/0.5.0-alpha.0.7/bosak.schema.0.5.0-alpha.0.7.nupkg" --cache "$env:RUNNER_TEMP/published-cache" --output "$env:RUNNER_TEMP/published/bin/Bosak.Schema.PublicConsumer.Tests/release" --assets "$env:RUNNER_TEMP/published/obj/Bosak.Schema.PublicConsumer.Tests/project.assets.json" --results "$env:RUNNER_TEMP/results"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python controller/.github/scripts/schema_release.py published --baseline "$env:RUNNER_TEMP/published/bin/Bosak.Schema.PublicConsumer.Tests/release" --package "$env:RUNNER_TEMP/package/Bosak.Schema.$env:PACKAGE_VERSION.nupkg" --results "$env:RUNNER_TEMP/results"
+          dotnet test published-source/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj -c Release --no-build -p:SchemaConsumerPackageVersion=0.5.0-alpha.0.7 --artifacts-path "$env:RUNNER_TEMP/published" --logger trx --results-directory "$env:RUNNER_TEMP/results/published-control"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Adapt only the expected runtime version in the isolated upgrade checkout.
+          $testFile = 'published-source/tests/Bosak.Schema.PublicConsumer.Tests/NativeDecimalConsumerTests.cs'
+          $testSource = Get-Content -LiteralPath $testFile -Raw
+          $alphaAssertion = 'Assert.Equal(new Version(1, 81, 2, 0), typeof(XdmExactDecimal).Assembly.GetName().Version);'
+          $upgradeAssertion = 'Assert.Equal(new Version(1, 86, 0, 0), typeof(XdmExactDecimal).Assembly.GetName().Version);'
+          if ([regex]::Matches($testSource, [regex]::Escape($alphaAssertion)).Count -ne 1) { throw 'Expected exactly one pinned alpha runtime assertion' }
+          Set-Content -LiteralPath $testFile -Value $testSource.Replace($alphaAssertion, $upgradeAssertion) -NoNewline -Encoding utf8
+          $upgrade = "$env:RUNNER_TEMP/upgrade"
+          $upgradeCache = "$env:RUNNER_TEMP/upgrade-cache"
+          dotnet restore published-source/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj -p:SchemaConsumerPackageVersion=$env:PACKAGE_VERSION --artifacts-path $upgrade --packages $upgradeCache --configfile "$env:RUNNER_TEMP/NuGet.Config"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test published-source/tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj -c Release --no-restore -p:SchemaConsumerPackageVersion=$env:PACKAGE_VERSION --artifacts-path $upgrade --logger trx --results-directory "$env:RUNNER_TEMP/results/published-candidate"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python controller/.github/scripts/schema_release.py upgrade-consumer --package "$env:RUNNER_TEMP/package/Bosak.Schema.$env:PACKAGE_VERSION.nupkg" --cache $upgradeCache --output "$upgrade/bin/Bosak.Schema.PublicConsumer.Tests/release" --assets "$upgrade/obj/Bosak.Schema.PublicConsumer.Tests/project.assets.json" --results "$env:RUNNER_TEMP/results"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Seal qualified immutable package manifest
         run: |

@@ -126,15 +126,14 @@ def seal(directory, root, revision, version, controller, results):
     legacy_control = case_catalog(results / "legacy-control")
     legacy_candidate = case_catalog(results / "legacy-candidate")
     require(len(legacy_control) == len(legacy_candidate) == 1 and len(legacy_control[0]) == 124 and legacy_control == legacy_candidate, "Legacy TRX drift")
-    published = read_json(results / "published.json")
-    require(published.get("baselineCommit") == ALPHA_SOURCE and published.get("count") == 23 and published.get("onlySchemaDllChanged") is True and published.get("sameCases") is True, "Published alpha lane incomplete")
     a, b = case_catalog(results / "published-control"), case_catalog(results / "published-candidate")
     require(len(a) == len(b) == 1 and len(a[0]) == 23 and a == b, "Published alpha TRX drift")
     alpha = read_json(results / "published-identity.json")
     require(alpha.get("packageSha256") == ALPHA_SHA256 and alpha.get("packageOnly") is True and alpha.get("schemaSignatureExitCode") == 0 and len(alpha.get("core", [])) == 9 and {d["id"] for d in alpha["core"]} == CORE_ASSEMBLIES and all(d["version"] == ALPHA_CORE_VERSION and d["identical"] and d["signatureExitCode"] == 0 for d in alpha["core"]), "Published alpha identity incomplete")
     identity = read_json(results / "consumer-identity.json")
     require(identity.get("packageSha256") == package["sha256"] and identity.get("packageOnly") is True and len(identity.get("core", [])) == 9 and {d["id"] for d in identity["core"]} == CORE_ASSEMBLIES and all(d["version"] == CORE_VERSION and d["identical"] and d["signatureExitCode"] == 0 for d in identity["core"]), "Package/dependency identity incomplete")
-    manifest = {"schemaVersion": 1, "repository": REPOSITORY, "sourceCommit": revision, "sourceTree": tree, "sourceTag": TAG, "controllerCommit": controller, "version": version, "package": package, "qualification": {"sourceCases": INTERNAL_CASES + PACKAGE_CASES, "packageCases": PACKAGE_CASES, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": CORE_VERSION, "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}}
+    require(read_json(results / "upgrade-identity.json") == identity, "Published alpha upgrade package/dependency identity mismatch")
+    manifest = {"schemaVersion": 1, "repository": REPOSITORY, "sourceCommit": revision, "sourceTree": tree, "sourceTag": TAG, "controllerCommit": controller, "version": version, "package": package, "qualification": {"sourceCases": INTERNAL_CASES + PACKAGE_CASES, "packageCases": PACKAGE_CASES, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaUpgradeCore": CORE_VERSION, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": CORE_VERSION, "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}}
     save(directory / "release-manifest.json", manifest)
     return digest((directory / "release-manifest.json").read_bytes())
 
@@ -150,7 +149,7 @@ def verify(directory, root, revision, version, controller, expected):
     expected_files = {"release-manifest.json", f"Bosak.Schema.{version}.nupkg"}
     require({f.name for f in directory.iterdir()} == expected_files, "Unexpected artifact set")
     require(package_info(directory / f"Bosak.Schema.{version}.nupkg", root, revision, version) == manifest.get("package"), "Package payload mismatch")
-    require(manifest.get("qualification") == {"sourceCases": INTERNAL_CASES + PACKAGE_CASES, "packageCases": PACKAGE_CASES, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": CORE_VERSION, "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}, "Qualification profile mismatch")
+    require(manifest.get("qualification") == {"sourceCases": INTERNAL_CASES + PACKAGE_CASES, "packageCases": PACKAGE_CASES, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaUpgradeCore": CORE_VERSION, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": CORE_VERSION, "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}, "Qualification profile mismatch")
     return manifest
 
 
@@ -174,8 +173,8 @@ def command(args, log):
         subprocess.run(args, check=True, stdout=output, stderr=subprocess.STDOUT, timeout=180)
 
 
-def legacy_check(baseline, package, results, published=False):
-    label, count, assembly, commit = ("published", 23, "Bosak.Schema.PublicConsumer.Tests.dll", ALPHA_SOURCE) if published else ("legacy", 124, "Bosak.Schema.Tests.dll", LEGACY)
+def legacy_check(baseline, package, results):
+    label, count, assembly, commit = "legacy", 124, "Bosak.Schema.Tests.dll", LEGACY
     root = baseline.parent / (label + "-layouts")
     require(not root.exists(), "Existing legacy layouts must be preserved")
     records = []
@@ -195,7 +194,7 @@ def legacy_check(baseline, package, results, published=False):
     save(results / (label + ".json"), {"baselineCommit": commit, "count": count, "onlySchemaDllChanged": True, "sameCases": True, "inventories": records})
 
 
-def consumer_identity(package, cache, output, assets, results, published=False):
+def consumer_identity(package, cache, output, assets, results, published=False, upgrade=False):
     data = read_json(assets)
     require(not any(item["type"] == "project" for item in data["libraries"].values()), "Consumer source override refused")
     version = ALPHA_VERSION if published else VERSION
@@ -207,6 +206,7 @@ def consumer_identity(package, cache, output, assets, results, published=False):
     require((own / package.name.lower()).read_bytes() == package.read_bytes(), "Cached package mismatch")
     with zipfile.ZipFile(package) as archive:
         require(archive.read("lib/net10.0/Bosak.Schema.dll") == (own / "lib/net10.0/Bosak.Schema.dll").read_bytes() == (output / "Bosak.Schema.dll").read_bytes(), "Runtime Schema mismatch")
+    prefix = "published-" if published else "upgrade-" if upgrade else ""
     rows = []
     for identity in sorted(data["libraries"]):
         if not identity.startswith("Bosak.") or identity.startswith("Bosak.Schema/"):
@@ -219,15 +219,15 @@ def consumer_identity(package, cache, output, assets, results, published=False):
             require(".signature.p7s" in archive.namelist(), "Core signature missing")
             leaf = "lib/net10.0/" + name + ".dll"
             require(archive.read(leaf) == (folder / leaf).read_bytes() == (output / (name + ".dll")).read_bytes(), "Core payload drift")
-        command(["dotnet", "nuget", "verify", "--all", str(archive_path)], results / (("published-" if published else "") + name + ".signature.log"))
+        command(["dotnet", "nuget", "verify", "--all", str(archive_path)], results / (prefix + name + ".signature.log"))
         rows.append({"id": name, "version": version, "identical": True, "signatureExitCode": 0, "archiveSha256": digest(archive_path.read_bytes())})
     require(len(rows) == 9 and {r["id"] for r in rows} == CORE_ASSEMBLIES, "Incomplete Core closure")
-    save(results / ("published-identity.json" if published else "consumer-identity.json"), {"packageSha256": digest(package.read_bytes()), "packageOnly": True, "schemaSignatureExitCode": 0 if published else None, "core": rows})
+    save(results / (prefix + "identity.json" if prefix else "consumer-identity.json"), {"packageSha256": digest(package.read_bytes()), "packageOnly": True, "schemaSignatureExitCode": 0 if published else None, "core": rows})
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=["seal", "verify", "absent", "legacy", "consumer", "published", "published-consumer"])
+    parser.add_argument("operation", choices=["seal", "verify", "absent", "legacy", "consumer", "published-consumer", "upgrade-consumer"])
     for arg in ["directory", "source-root", "source-commit", "version", "controller-commit", "expected-manifest", "results", "baseline", "package", "cache", "output", "assets"]:
         parser.add_argument("--" + arg)
     args = parser.parse_args()
@@ -238,10 +238,10 @@ def main():
         if args.operation == "absent":
             registry_absent(args.version)
         print("Verified reviewed package" + ("; registry version absent" if args.operation == "absent" else ""))
-    elif args.operation in ["legacy", "published"]:
-        legacy_check(Path(args.baseline), Path(args.package), Path(args.results), args.operation == "published")
+    elif args.operation == "legacy":
+        legacy_check(Path(args.baseline), Path(args.package), Path(args.results))
     else:
-        consumer_identity(Path(args.package), Path(args.cache), Path(args.output), Path(args.assets), Path(args.results), args.operation == "published-consumer")
+        consumer_identity(Path(args.package), Path(args.cache), Path(args.output), Path(args.assets), Path(args.results), published=args.operation == "published-consumer", upgrade=args.operation == "upgrade-consumer")
 
 
 if __name__ == "__main__":

@@ -31,3 +31,9 @@ On 1 December 2026 the owner approved the bounded 0.56.0 profile and the public 
 [PR #137](https://github.com/Fytala-Charles/Bosak.Schema/pull/137) merged as `4bacf7d65bac49e2a1c0828f494bef459dc21266` after hosted verification. The planned version is `0.56.0-beta.1` with Core `1.86.0`. The current qualification targets 31,840 source tests and 29,509 package-consumer tests, with the historical retained compatibility lanes still gated. Invoice and SKU are positive catalog probes on this candidate. Orders remains a boundary probe. The earlier scope, package and compatibility receipts describe their original candidates.
 
 The hosted controller pins the merged source and checks the exact package catalog, signed dependency payloads, and package contents. Qualification and review of the hosted artifact and its manifest precede publication.
+
+## Published alpha upgrade qualification
+
+The [first hosted preparation](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/46869335648) passed source, package consumer, and retained legacy tests. Its published-alpha binary swap failed 14 of 23 checks because the old Core 1.81.2 runtime lacks types required by the 0.56 package. The controller now rebuilds the same pinned consumer project against two clean package restores. It compares all 23 results and verifies the candidate upgrade uses the same package and signed Core 1.86.0 payloads as the main consumer suite.
+
+The original alpha control asserts Core 1.81.2. The upgrade checkout changes exactly that assertion to Core 1.86.0. All other checks and the original source revision are preserved.
