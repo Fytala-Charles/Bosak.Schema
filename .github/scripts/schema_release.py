@@ -17,8 +17,12 @@ LEGACY = "c953ebe0057bea1616d3e4f891f7b0a5fc4bd99b"
 ALPHA_SOURCE = "1783d1a99b37e206b10592c24b3a5fa3ac126969"
 ALPHA_VERSION = "0.5.0-alpha.0.7"
 ALPHA_SHA256 = "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722"
-SOURCE = "2a5abf6fb663313dc32bfeca5bbb8740bbe987ae"
-VERSION = "0.5.0-beta.1"
+SOURCE = "4bacf7d65bac49e2a1c0828f494bef459dc21266"
+VERSION = "0.56.0-beta.1"
+CORE_VERSION = "1.86.0"
+ALPHA_CORE_VERSION = "1.81.2"
+INTERNAL_CASES = 2331
+PACKAGE_CASES = 29509
 TAG = "v" + VERSION
 DEPENDENCIES = {"Bosak.XPath.Api", "Bosak.XPath.Providers", "Bosak.Xslt", "Bosak.XQuery"}
 CORE_ASSEMBLIES = DEPENDENCIES | {"Bosak.XPath.Core", "Bosak.XPath.Parser", "Bosak.XPath.Compiler", "Bosak.XPath.Runtime", "Bosak.XPath.Standard"}
@@ -85,12 +89,12 @@ def package_info(path, root, revision, version):
         groups = metadata.findall("n:dependencies/n:group", ns)
         require(len(groups) == 1 and groups[0].attrib.get("targetFramework") == "net10.0", "Wrong framework")
         dependencies = groups[0].findall("n:dependency", ns)
-        require(len(dependencies) == 4 and {d.attrib.get("id") for d in dependencies} == DEPENDENCIES and all(d.attrib.get("version") == "1.81.2" for d in dependencies), "Dependency change refused")
+        require(len(dependencies) == 4 and {d.attrib.get("id") for d in dependencies} == DEPENDENCIES and all(d.attrib.get("version") == CORE_VERSION for d in dependencies), "Dependency change refused")
         require([n for n in names if n.endswith(".dll")] == ["lib/net10.0/Bosak.Schema.dll"], "Extra or missing DLL")
-        allowed = {"Bosak.Schema.nuspec", "_rels/.rels", "[Content_Types].xml", "LICENSE.md", "NOTICE", "NUGET_README.md", "lib/net10.0/Bosak.Schema.dll", "lib/net10.0/Bosak.Schema.xml", "package/services/metadata/core-properties/nuget.psmdcp"}
+        allowed = {"Bosak.Schema.nuspec", "_rels/.rels", "[Content_Types].xml", "LICENSE.md", "NOTICE", "NUGET_README.md", "UNICODE-LICENSE.txt", "lib/net10.0/Bosak.Schema.dll", "lib/net10.0/Bosak.Schema.xml", "package/services/metadata/core-properties/nuget.psmdcp"}
         unexpected = [n for n in names if n not in allowed and not re.fullmatch(r"package/services/metadata/core-properties/[0-9a-f]+\.psmdcp", n)]
         require(not unexpected, "Unexpected package content: " + repr(unexpected))
-        for name, source in [("LICENSE.md", "LICENSE.md"), ("NOTICE", "NOTICE"), ("NUGET_README.md", "docs/NUGET_README.md")]:
+        for name, source in [("LICENSE.md", "LICENSE.md"), ("NOTICE", "NOTICE"), ("NUGET_README.md", "docs/NUGET_README.md"), ("UNICODE-LICENSE.txt", "src/Bosak.Schema/Assessment/Unicode/UNICODE-LICENSE.txt")]:
             require(archive.read(name).replace(b"\r\n", b"\n") == (root / source).read_bytes().replace(b"\r\n", b"\n"), "Source/legal/README mismatch")
         require("lib/net10.0/Bosak.Schema.xml" in names, "XML API documentation missing")
         return {"file": path.name, "bytes": path.stat().st_size, "sha256": digest(path.read_bytes()), "entries": {n: digest(archive.read(n)) for n in names}}
@@ -115,8 +119,8 @@ def seal(directory, root, revision, version, controller, results):
     package = package_info(packages[0], root, revision, version)
     source_cases = case_catalog(results / "source")
     consumer_cases = case_catalog(results / "consumer")
-    require(sorted(map(len, source_cases)) == [33, 312] and len(consumer_cases) == 1 and len(consumer_cases[0]) == 33, "Wrong qualification catalogs")
-    require(consumer_cases[0] == next(rows for rows in source_cases if len(rows) == 33), "Package consumer catalog drift")
+    require(sorted(map(len, source_cases)) == [INTERNAL_CASES, PACKAGE_CASES] and len(consumer_cases) == 1 and len(consumer_cases[0]) == PACKAGE_CASES, "Wrong qualification catalogs")
+    require(consumer_cases[0] == next(rows for rows in source_cases if len(rows) == PACKAGE_CASES), "Package consumer catalog drift")
     legacy = read_json(results / "legacy.json")
     require(legacy.get("baselineCommit") == LEGACY and legacy.get("count") == 124 and legacy.get("onlySchemaDllChanged") is True and legacy.get("sameCases") is True, "Legacy lane incomplete")
     legacy_control = case_catalog(results / "legacy-control")
@@ -127,10 +131,10 @@ def seal(directory, root, revision, version, controller, results):
     a, b = case_catalog(results / "published-control"), case_catalog(results / "published-candidate")
     require(len(a) == len(b) == 1 and len(a[0]) == 23 and a == b, "Published alpha TRX drift")
     alpha = read_json(results / "published-identity.json")
-    require(alpha.get("packageSha256") == ALPHA_SHA256 and alpha.get("packageOnly") is True and alpha.get("schemaSignatureExitCode") == 0 and len(alpha.get("core", [])) == 9 and {d["id"] for d in alpha["core"]} == CORE_ASSEMBLIES and all(d["version"] == "1.81.2" and d["identical"] and d["signatureExitCode"] == 0 for d in alpha["core"]), "Published alpha identity incomplete")
+    require(alpha.get("packageSha256") == ALPHA_SHA256 and alpha.get("packageOnly") is True and alpha.get("schemaSignatureExitCode") == 0 and len(alpha.get("core", [])) == 9 and {d["id"] for d in alpha["core"]} == CORE_ASSEMBLIES and all(d["version"] == ALPHA_CORE_VERSION and d["identical"] and d["signatureExitCode"] == 0 for d in alpha["core"]), "Published alpha identity incomplete")
     identity = read_json(results / "consumer-identity.json")
-    require(identity.get("packageSha256") == package["sha256"] and identity.get("packageOnly") is True and len(identity.get("core", [])) == 9 and {d["id"] for d in identity["core"]} == CORE_ASSEMBLIES and all(d["version"] == "1.81.2" and d["identical"] and d["signatureExitCode"] == 0 for d in identity["core"]), "Package/dependency identity incomplete")
-    manifest = {"schemaVersion": 1, "repository": REPOSITORY, "sourceCommit": revision, "sourceTree": tree, "sourceTag": TAG, "controllerCommit": controller, "version": version, "package": package, "qualification": {"sourceCases": 345, "packageCases": 33, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": "1.81.2", "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}}
+    require(identity.get("packageSha256") == package["sha256"] and identity.get("packageOnly") is True and len(identity.get("core", [])) == 9 and {d["id"] for d in identity["core"]} == CORE_ASSEMBLIES and all(d["version"] == CORE_VERSION and d["identical"] and d["signatureExitCode"] == 0 for d in identity["core"]), "Package/dependency identity incomplete")
+    manifest = {"schemaVersion": 1, "repository": REPOSITORY, "sourceCommit": revision, "sourceTree": tree, "sourceTag": TAG, "controllerCommit": controller, "version": version, "package": package, "qualification": {"sourceCases": INTERNAL_CASES + PACKAGE_CASES, "packageCases": PACKAGE_CASES, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": CORE_VERSION, "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}}
     save(directory / "release-manifest.json", manifest)
     return digest((directory / "release-manifest.json").read_bytes())
 
@@ -146,7 +150,7 @@ def verify(directory, root, revision, version, controller, expected):
     expected_files = {"release-manifest.json", f"Bosak.Schema.{version}.nupkg"}
     require({f.name for f in directory.iterdir()} == expected_files, "Unexpected artifact set")
     require(package_info(directory / f"Bosak.Schema.{version}.nupkg", root, revision, version) == manifest.get("package"), "Package payload mismatch")
-    require(manifest.get("qualification") == {"sourceCases": 345, "packageCases": 33, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": "1.81.2", "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}, "Qualification profile mismatch")
+    require(manifest.get("qualification") == {"sourceCases": INTERNAL_CASES + PACKAGE_CASES, "packageCases": PACKAGE_CASES, "legacyCasesPerLane": 124, "publishedAlphaCasesPerLane": 23, "publishedAlphaSha256": ALPHA_SHA256, "coreDependencies": CORE_VERSION, "coreSignatureAndPayloadIdentity": True, "catalogsOverlap": True}, "Qualification profile mismatch")
     return manifest
 
 
@@ -208,7 +212,7 @@ def consumer_identity(package, cache, output, assets, results, published=False):
         if not identity.startswith("Bosak.") or identity.startswith("Bosak.Schema/"):
             continue
         name, version = identity.split("/")
-        require(version == "1.81.2", "Core version drift")
+        require(version == (ALPHA_CORE_VERSION if published else CORE_VERSION), "Core version drift")
         folder = cache / name.lower() / version
         archive_path = folder / (name.lower() + "." + version + ".nupkg")
         with zipfile.ZipFile(archive_path) as archive:

@@ -25,3 +25,9 @@ On 1 December 2026 the owner approved the bounded 0.56.0 profile and the public 
 3. Prepare the versioned artifact and run the exact-package gate against it. Review its hash and obtain publication approval, then verify registry installation and the invoice workflow. [Publication precedent](../BETA1_RELEASE.md)
 
 [Package preparation preflight](PACKAGE-PREFLIGHT.md)
+
+## Merged beta candidate
+
+[PR #137](https://github.com/Fytala-Charles/Bosak.Schema/pull/137) merged as `4bacf7d65bac49e2a1c0828f494bef459dc21266` after hosted verification. The planned version is `0.56.0-beta.1` with Core `1.86.0`. The current qualification targets 31,840 source tests and 29,509 package-consumer tests, with the historical retained compatibility lanes still gated. Invoice and SKU are positive catalog probes on this candidate. Orders remains a boundary probe. The earlier scope, package and compatibility receipts describe their original candidates.
+
+The hosted controller pins the merged source and checks the exact package catalog, signed dependency payloads, and package contents. Qualification and review of the hosted artifact and its manifest precede publication.

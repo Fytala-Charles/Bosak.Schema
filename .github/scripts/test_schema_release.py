@@ -19,7 +19,8 @@ class ReleaseControls(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.source = self.root / "source"
         (self.source / "docs").mkdir(parents=True)
-        for name in ["LICENSE.md", "NOTICE", "docs/NUGET_README.md"]:
+        (self.source / "src/Bosak.Schema/Assessment/Unicode").mkdir(parents=True)
+        for name in ["LICENSE.md", "NOTICE", "docs/NUGET_README.md", "src/Bosak.Schema/Assessment/Unicode/UNICODE-LICENSE.txt"]:
             (self.source / name).write_text(name, encoding="utf-8")
         self.out = self.root / "package"
         self.out.mkdir()
@@ -27,17 +28,17 @@ class ReleaseControls(unittest.TestCase):
         self.entries = self.contents()
         self.write_package()
         self.results = self.root / "results"
-        self.trx("source", [312, 33])
-        self.trx("consumer", [33])
+        self.trx("source", [release.INTERNAL_CASES, release.PACKAGE_CASES])
+        self.trx("consumer", [release.PACKAGE_CASES])
         self.trx("legacy-control", [124])
         self.trx("legacy-candidate", [124])
         release.save(self.results / "legacy.json", {"baselineCommit": release.LEGACY, "count": 124, "onlySchemaDllChanged": True, "sameCases": True})
-        self.identity = {"packageSha256": release.digest(self.package.read_bytes()), "packageOnly": True, "core": [{"id": name, "version": "1.81.2", "identical": True, "signatureExitCode": 0} for name in sorted(release.CORE_ASSEMBLIES)]}
+        self.identity = {"packageSha256": release.digest(self.package.read_bytes()), "packageOnly": True, "core": [{"id": name, "version": release.CORE_VERSION, "identical": True, "signatureExitCode": 0} for name in sorted(release.CORE_ASSEMBLIES)]}
         release.save(self.results / "consumer-identity.json", self.identity)
         self.trx("published-control", [23])
         self.trx("published-candidate", [23])
         release.save(self.results / "published.json", {"baselineCommit": release.ALPHA_SOURCE, "count": 23, "onlySchemaDllChanged": True, "sameCases": True})
-        self.alpha = dict(self.identity, packageSha256=release.ALPHA_SHA256, schemaSignatureExitCode=0)
+        self.alpha = dict(self.identity, packageSha256=release.ALPHA_SHA256, schemaSignatureExitCode=0, core=[dict(row, version=release.ALPHA_CORE_VERSION) for row in self.identity["core"]])
         release.save(self.results / "published-identity.json", self.alpha)
         self.controller = "1" * 40
         self.tree = "2" * 40
@@ -46,9 +47,9 @@ class ReleaseControls(unittest.TestCase):
         self.addCleanup(self.source_patch.stop)
 
     def contents(self):
-        dependencies = "".join(f'<dependency id="{name}" version="1.81.2"/>' for name in sorted(release.DEPENDENCIES))
+        dependencies = "".join(f'<dependency id="{name}" version="{release.CORE_VERSION}"/>' for name in sorted(release.DEPENDENCIES))
         spec = f'''<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata><id>Bosak.Schema</id><version>{release.VERSION}</version><license type="expression">Apache-2.0</license><readme>NUGET_README.md</readme><repository type="git" url="https://github.com/{release.REPOSITORY}.git" commit="{release.SOURCE}"/><dependencies><group targetFramework="net10.0">{dependencies}</group></dependencies></metadata></package>'''
-        return {"Bosak.Schema.nuspec": spec.encode(), "LICENSE.md": b"LICENSE.md", "NOTICE": b"NOTICE", "NUGET_README.md": b"docs/NUGET_README.md", "lib/net10.0/Bosak.Schema.dll": b"synthetic-not-executable", "lib/net10.0/Bosak.Schema.xml": b"<doc/>"}
+        return {"Bosak.Schema.nuspec": spec.encode(), "LICENSE.md": b"LICENSE.md", "NOTICE": b"NOTICE", "NUGET_README.md": b"docs/NUGET_README.md", "UNICODE-LICENSE.txt": b"src/Bosak.Schema/Assessment/Unicode/UNICODE-LICENSE.txt", "lib/net10.0/Bosak.Schema.dll": b"synthetic-not-executable", "lib/net10.0/Bosak.Schema.xml": b"<doc/>"}
 
     def write_package(self):
         with zipfile.ZipFile(self.package, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -76,7 +77,7 @@ class ReleaseControls(unittest.TestCase):
     def test_qualified_manifest_and_payload_pass_without_launcher(self):
         with patch.object(release.subprocess, "run", side_effect=AssertionError("No process in verification")):
             manifest = self.verify(self.seal().upper())
-        self.assertEqual(manifest["qualification"]["sourceCases"], 345)
+        self.assertEqual(manifest["qualification"]["sourceCases"], 31840)
 
     def test_manifest_hash_tamper_refuses(self):
         original = self.seal()
@@ -144,7 +145,7 @@ class ReleaseControls(unittest.TestCase):
             self.seal()
 
     def test_dependency_change_refuses(self):
-        self.entries["Bosak.Schema.nuspec"] = self.entries["Bosak.Schema.nuspec"].replace(b'"1.81.2"', b'"1.81.17"')
+        self.entries["Bosak.Schema.nuspec"] = self.entries["Bosak.Schema.nuspec"].replace(b'"1.86.0"', b'"1.81.17"')
         self.write_package()
         with self.assertRaisesRegex(ValueError, "Dependency"):
             self.seal()
