@@ -1562,3 +1562,7 @@ The bounded native substitution profile admits a direct member whose atomic type
 ## Transitive substitution affiliations (2026-12-02)
 
 The bounded native substitution profile now admits transitive same-namespace affiliations with a single head per member. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The bounded native substitution profile now supports multiple same-namespace heads for a global element. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).

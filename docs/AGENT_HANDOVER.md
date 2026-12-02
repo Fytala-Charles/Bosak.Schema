@@ -1732,3 +1732,7 @@ The atomic restriction-chain candidate follows 5aa4b55f890c1029f8b6110bc029d8a3d
 ## Transitive substitution affiliations (2026-12-02)
 
 The transitive affiliation candidate follows f83735fc1cc6f5839fbe18e0d3bd50996dc599bb. Verification uses both native catalog facades and the existing frozen replays. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The multiple-head candidate follows 245d2cfe01cbff21af4a39c883f875bf6917c03c. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).

@@ -1552,3 +1552,7 @@ The closed substitution compiler resolves recorded atomic restriction chains by 
 ## Transitive substitution affiliations (2026-12-02)
 
 The closed element compiler indexes each member under every reachable substitution head within the declaration budget. It rejects missing heads and cycles before resolving element plans. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The closed element compiler walks every affiliation edge and indexes a member once per reachable head, including when several paths converge. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).

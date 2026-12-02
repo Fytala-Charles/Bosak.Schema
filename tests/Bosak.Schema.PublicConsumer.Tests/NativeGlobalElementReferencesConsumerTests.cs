@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Verify direct restriction member facets and block filtering                              |
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Verify transitive member restrictions through both catalog facades                       |
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Verify affiliation closure and target-head blocking                                      |
+//                      | Charles Korthout | 0.10  | 02-12-2026     | Verify multiple heads, order, and converging substitution paths                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -646,5 +647,76 @@ public sealed class NativeGlobalElementReferencesConsumerTests
         var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
         Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaSession.Create(uri, catalog, Options).Outcome);
         Assert.Equal(NativeSchemaOutcome.Invalid, NativeSchemaNodeDataSession.Create(uri, catalog, Options).Outcome);
+    }
+
+    /// <summary>Checks ordered head inheritance and matching through multiple affiliation paths.</summary>
+    /// <param name="heads">The head names in lexical order.</param>
+    /// <param name="memberType">The optional explicit member type attribute.</param>
+    /// <param name="xml">The instance, or an empty string when schema compilation should refuse.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData("left right", "", "<t:outer xmlns:t='urn:heads'><t:leaf>4</t:leaf></t:outer>", NativeSchemaOutcome.Valid)]
+    [InlineData("left right", "", "<t:outer xmlns:t='urn:heads'><t:leaf>6</t:leaf></t:outer>", NativeSchemaOutcome.Invalid)]
+    [InlineData("left right left", "", "<t:second xmlns:t='urn:heads'><t:leaf>4</t:leaf></t:second>", NativeSchemaOutcome.Valid)]
+    [InlineData("left&#x9;right", "", "<t:second xmlns:t='urn:heads'><t:leaf>4</t:leaf></t:second>", NativeSchemaOutcome.Valid)]
+    [InlineData("right left", "", "", NativeSchemaOutcome.Unsupported)]
+    [InlineData("right left", "type='t:Bounded'", "<t:second xmlns:t='urn:heads'><t:leaf>4</t:leaf></t:second>", NativeSchemaOutcome.Valid)]
+    [InlineData("left missing", "", "", NativeSchemaOutcome.Invalid)]
+    [InlineData("left cycle", "", "", NativeSchemaOutcome.Invalid)]
+    public void MultipleSubstitutionHeads(string heads, string memberType, string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/multiple-heads.xsd";
+        var qualifiedHeads = string.Join(' ', heads.Split(' ').Select(head => "t:" + head.Replace("&#x9;", "&#x9;t:", StringComparison.Ordinal)));
+        var cycle = heads.EndsWith("cycle", StringComparison.Ordinal)
+            ? "<xs:element name='cycle' type='xs:integer' substitutionGroup='t:leaf'/>"
+            : "";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:heads" targetNamespace="urn:heads">
+              <xs:simpleType name="Bounded"><xs:restriction base="xs:integer">
+                <xs:maxInclusive value="5"/>
+              </xs:restriction></xs:simpleType>
+              <xs:element name="top" type="xs:integer"/>
+              <xs:element name="left" type="t:Bounded" substitutionGroup="t:top"/>
+              <xs:element name="right" type="xs:integer" substitutionGroup="t:top"/>
+              <xs:element name="leaf" {memberType} substitutionGroup="{qualifiedHeads}"/>
+              {cycle}
+              <xs:element name="outer"><xs:complexType><xs:sequence>
+                <xs:element ref="t:top"/>
+              </xs:sequence></xs:complexType></xs:element>
+              <xs:element name="second"><xs:complexType><xs:sequence>
+                <xs:element ref="t:right"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        if (xml.Length == 0)
+        {
+            Assert.Equal(outcome, scalar.Outcome);
+            Assert.Equal(outcome, data.Outcome);
+            return;
+        }
+
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal("4", scalarDocument.ReadScalar(0).IntegerValue.ToString(CultureInfo.InvariantCulture));
+            Assert.Equal("4", dataDocument.ReadElement([0]).IntegerValue.ToString(CultureInfo.InvariantCulture));
+        }
     }
 }

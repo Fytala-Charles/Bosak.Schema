@@ -1604,3 +1604,7 @@ A direct substitution member can use a supported atomic type derived through mul
 ## Transitive substitution affiliations (2026-12-02)
 
 A reference to a global head can match a member affiliated through intermediate heads. The referenced head controls blocking, and the matched member supplies the type and value constraints. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+A global member can list several substitution heads. When the member omits its type, it inherits the type of the first named head. That type must qualify for each head. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).

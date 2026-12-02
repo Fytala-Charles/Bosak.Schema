@@ -94,3 +94,7 @@ The native profile implements transitive recorded atomic type restrictions for d
 ## Transitive substitution affiliations (2026-12-02)
 
 The native profile implements transitive substitution affiliation matching for closed same-namespace chains with one head per member. It applies the referenced head?s blocking and validates using the matched member?s declaration. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The native profile implements nonempty, ordered head lists for bounded same-namespace substitution affiliations and checks type eligibility against every direct head. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
