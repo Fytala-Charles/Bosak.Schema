@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 02-12-2026     | Resolve and compile groups under their original expanded names                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -48,9 +49,9 @@ internal sealed partial class NativeDecimalSchema
   {
    token.ThrowIfCancellationRequested();Attributes(definition,"name");var name=Name(definition,NativeDecimalUnsupportedReason.DeclarationShape);
    Require(name.Length<=256,"Attribute group name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
-   var key=XName.Get(name,targetNamespace);Check(!map.ContainsKey(key),"Duplicate global attribute group.");map.Add(key,definition);
+   var key=XName.Get(name,DefinitionNamespace(definition,targetNamespace));Check(!map.ContainsKey(key),"Duplicate global attribute group.");map.Add(key,definition);
   }
-  var context=new NativeAttributeGroups(map.ToImmutable(),definition=>CompileAttributes(Elements(definition),targetNamespace,
+  var context=new NativeAttributeGroups(map.ToImmutable(),definition=>CompileAttributes(Elements(definition),DefinitionNamespace(definition,targetNamespace),
    attributeForm,decimalType,stringType,booleanType,integerType,simple,token),token);
   schema.AddAnnotation(context);foreach(var key in map.Keys)context.Resolve(key);
  }

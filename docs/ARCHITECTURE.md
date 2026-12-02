@@ -1652,3 +1652,7 @@ The named complex type retains its original identity while its bounded interleav
 ## Imported named empty complex types - 2 December 2026
 
 The closed catalog carries the declaring namespace of admitted foreign empty complex types into the native named-type table. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+Imported named attribute groups use the declaring namespace and effective attribute form carried by the private catalog projection. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)

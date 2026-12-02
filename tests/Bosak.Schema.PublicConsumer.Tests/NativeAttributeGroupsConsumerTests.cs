@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Reconcile original empty-owner admission without changing input or test name |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.4 | 28-11-2026 | Reconcile default-group admission; preserve original inputs and six test names. |
+//                      | Charles Korthout | 0.5   | 02-12-2026     | Verify source-qualified foreign attribute groups through both facades                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -30,6 +31,67 @@ public sealed class NativeAttributeGroupsConsumerTests
  private static NativeSchemaSessionOptions Options=>new(256,256,16384,65536,2,256,1,256,1024);
  /// <summary>Gets authored inputs on both facades and three context timezones.</summary><returns>Original case payloads.</returns>
  public static IEnumerable<object[]> Cases(){using var d=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","AttributeGroups","case-plan.json")));foreach(var r in d.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})foreach(int zone in new[]{-840,0,840})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data,zone];}
+ /// <summary>Checks expanded group lookup and the foreign declaring document's attribute form.</summary>
+ /// <param name="data">Whether to use the node-data facade.</param>
+ /// <param name="includeRequired">Whether the input supplies its required qualified attribute.</param>
+ [Theory]
+ [InlineData(false, true)]
+ [InlineData(false, false)]
+ [InlineData(true, true)]
+ [InlineData(true, false)]
+ public void ForeignGroup(bool data, bool includeRequired)
+ {
+  const string uri = "https://catalog.test/root.xsd";
+  var catalog = new Dictionary<string, string>
+  {
+   [uri] = """
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:f="urn:foreign">
+      <xs:import namespace="urn:foreign" schemaLocation="foreign.xsd"/>
+      <xs:attributeGroup name="G"><xs:attribute name="local" type="xs:string" use="required"/></xs:attributeGroup>
+      <xs:element name="r"><xs:complexType><xs:attributeGroup ref="f:G"/></xs:complexType></xs:element>
+    </xs:schema>
+    """,
+   ["https://catalog.test/foreign.xsd"] = """
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:foreign" attributeFormDefault="qualified">
+      <xs:attributeGroup name="G">
+        <xs:attribute name="number" type="xs:decimal" use="required"/>
+        <xs:attribute name="label" type="xs:string" form="unqualified"/>
+      </xs:attributeGroup>
+    </xs:schema>
+    """
+  };
+  var xml = includeRequired ? "<r xmlns:f='urn:foreign' f:number='1.25' label='value'/>" : "<r label='value'/>";
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var expected = includeRequired ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+  if (data)
+  {
+   var compiled = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+   Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+   using var session = compiled.Value!;
+   var result = session.Assess(xml, context);
+   Assert.Equal(expected, result.Outcome);
+   using var document = result.Value;
+   if (!includeRequired) { Assert.Null(document); return; }
+   Assert.Equal("1.25", document!.ReadAttribute([], "urn:foreign", "number").DecimalValue.ToInvariantString(256));
+   Assert.Equal("value", document.ReadAttribute([], "", "label").StringValue);
+   Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+  }
+  else
+  {
+   var compiled = NativeSchemaSession.Create(uri, catalog, Options);
+   Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+   using var session = compiled.Value!;
+   var result = session.Assess(xml, context);
+   Assert.Equal(expected, result.Outcome);
+   using var document = result.Value;
+   if (!includeRequired) { Assert.Null(document); return; }
+   Assert.Equal(2, document!.AttributeCount);
+   Assert.Equal("1.25", document.ReadAttribute(0).Value.DecimalValue.ToInvariantString(256));
+   Assert.Equal("value", document.ReadAttribute(1).Value.StringValue);
+   Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+  }
+ }
+
  private static void Value(NativeScalarValue value,JsonElement row)
  {
   Assert.Equal(row.GetProperty("expectedKind").GetString(),value.Kind.ToString());var expected=row.GetProperty("expectedValue").GetString();

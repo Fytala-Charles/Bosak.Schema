@@ -194,3 +194,7 @@ The original IBM s3_4_1v03 case now compiles and validates. Other frozen observa
 ## Imported named empty complex types - 2 December 2026
 
 The imported empty complex-type slice adds authored catalog coverage. The frozen observations retain their previous outcomes. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+The foreign group import slice adds authored catalog coverage while retaining the existing frozen case outcomes. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)

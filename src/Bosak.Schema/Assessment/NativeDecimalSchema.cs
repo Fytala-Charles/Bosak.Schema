@@ -111,6 +111,7 @@
 //                      | Charles Korthout | 1.70  | 02-12-2026     | Preserve mixed root assessment with bounded suffixes                                      |
 //                      | Charles Korthout | 1.71  | 02-12-2026     | Admit repeated required local sequence particles                                        |
 //                      | Charles Korthout | 1.72  | 02-12-2026     | Attach source namespaces to imported empty complex types                                 |
+//                      | Charles Korthout | 1.73  | 02-12-2026     | Attach source namespaces to imported attribute groups                                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -196,7 +197,8 @@ internal sealed partial class NativeDecimalSchema
                 Require(mixedProfile, "Imported type metadata requires the native scalar profile.");
                 foreach (var entry in importedTypeNamespaces)
                 {
-                    Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType"), "Invalid private imported-type projection.");
+                    Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType" ||
+                        globals[entry.Key].Name == Xs + "attributeGroup"), "Invalid private imported-type projection.");
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }

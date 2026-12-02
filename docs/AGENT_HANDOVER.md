@@ -1836,3 +1836,7 @@ The current catalog assembly rejects the root default attribute group reference.
 ## Imported named empty complex types - 2 December 2026
 
 The open205 diagnostic variant retaining only the original foreign complex type now assembles and compiles through both catalog facades. Next, isolate qualified foreign attribute-group uses and source-local defaults. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+The open205 diagnostic without the root default now assembles and compiles with both original foreign components. Next, preserve source-local default attributes so the entry default applies to aType and does not apply to the imported bType. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)

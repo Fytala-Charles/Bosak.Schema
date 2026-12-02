@@ -1704,3 +1704,7 @@ Both native facades expose wildcard leaves from admitted named interleave owners
 ## Imported named empty complex types - 2 December 2026
 
 Both native catalog facades resolve references to an admitted imported empty complex type by its expanded name, even when a local type has the same local name. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+Both native catalog facades accept explicit references to bounded imported attribute groups. Qualified uses and explicit unqualified overrides retain their source names. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)

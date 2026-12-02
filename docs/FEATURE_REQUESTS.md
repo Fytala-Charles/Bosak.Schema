@@ -1662,3 +1662,7 @@ The bounded open-content profile now supports implicit lax interleave on otherwi
 ## Imported named empty complex types - 2 December 2026
 
 The bounded import profile now includes named empty foreign complex types. Foreign attribute groups and catalog defaults remain pending. [Adoption and verification](imported-empty-complex/ADOPTION.md)
+
+## Imported attribute groups - 2 December 2026
+
+Closed catalogs now support explicit references to foreign groups of direct typed attributes. Catalog-wide default attribute groups remain pending. [Adoption and verification](foreign-attribute-groups/ADOPTION.md)

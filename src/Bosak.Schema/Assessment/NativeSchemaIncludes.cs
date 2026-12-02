@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.7  | 01-12-2026     | Require compatible effective schema block defaults across includes                       |
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Project names of imported empty complex types                                           |
+//                      | Charles Korthout | 0.9   | 02-12-2026     | Preserve original namespace and form on imported attribute groups                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -99,11 +100,25 @@ internal sealed partial class NativeDecimalSchema
      }
      if (simpleOnly && member.Name != Xs + "simpleType")
      {
-      Require(!chameleon && member.Name == Xs + "complexType" && Elements(member).Count == 0,
-          "Foreign libraries admit named simple types and empty named complex types.", NativeDecimalUnsupportedReason.DeclarationShape);
+      Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
+          member.Name == Xs + "complexType" && Elements(member).Count == 0),
+          "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
      }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
+     if (simpleOnly && member.Name == Xs + "attributeGroup")
+     {
+      var uses = Elements(component);
+      Require(uses.Count != 0, "Imported attribute group must declare attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+      foreach (var use in uses)
+      {
+       token.ThrowIfCancellationRequested();
+       Require(use.Name == Xs + "attribute" && use.Attribute("type") is not null && Elements(use).Count == 0,
+           "Imported groups require direct typed attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+       Attributes(use, "name", "type", "use", "form");
+       if (use.Attribute("form") is null) use.SetAttributeValue("form", af);
+      }
+     }
      if (chameleon)
          {
          var name = ProjectChameleonType(member, component, aggregate!, ns, projectedBases);
