@@ -504,10 +504,11 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'/></xs:schema>",
       "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:string'>text</r>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Valid",
       "placement": "root",
       "maxString": 1024,
-      "read": true
+      "read": true,
+      "expected": "text"
     },
     {
       "id": "AT-045",
@@ -515,7 +516,7 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'/></xs:schema>",
       "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:integer'>text</r>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Invalid",
       "placement": "root",
       "maxString": 1024,
       "read": true
@@ -549,10 +550,11 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType'/></xs:schema>",
       "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:string'>text</r>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Valid",
       "placement": "root",
       "maxString": 1024,
-      "read": true
+      "read": true,
+      "expected": "text"
     },
     {
       "id": "AT-049",
@@ -560,7 +562,7 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType'/></xs:schema>",
       "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:integer'>text</r>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Invalid",
       "placement": "root",
       "maxString": 1024,
       "read": true
@@ -644,47 +646,51 @@
     },
     {
       "id": "AT-057",
-      "contract": "complex nil/constraint excluded  default='x'",
+      "contract": "anyType provided value with default='x'",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' default='x'/></xs:schema>",
       "instance": "<r>x</r>",
-      "compile": "Unsupported",
+      "compile": "Valid",
       "outcome": "Valid",
       "placement": "root",
       "maxString": 1024,
-      "read": true
+      "read": true,
+      "expected": "x"
     },
     {
       "id": "AT-058",
-      "contract": "complex nil/constraint excluded  default='x'",
+      "contract": "anyType provided value with default='x'",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' default='x'/></xs:schema>",
       "instance": "<r>x</r>",
-      "compile": "Unsupported",
+      "compile": "Valid",
       "outcome": "Valid",
       "placement": "root",
       "maxString": 1024,
-      "read": true
+      "read": true,
+      "expected": "x"
     },
     {
       "id": "AT-059",
-      "contract": "complex nil/constraint excluded  fixed='x'",
+      "contract": "anyType provided value with fixed='x'",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' fixed='x'/></xs:schema>",
       "instance": "<r>x</r>",
-      "compile": "Unsupported",
+      "compile": "Valid",
       "outcome": "Valid",
       "placement": "root",
       "maxString": 1024,
-      "read": true
+      "read": true,
+      "expected": "x"
     },
     {
       "id": "AT-060",
-      "contract": "complex nil/constraint excluded  fixed='x'",
+      "contract": "anyType provided value with fixed='x'",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' fixed='x'/></xs:schema>",
       "instance": "<r>x</r>",
-      "compile": "Unsupported",
+      "compile": "Valid",
       "outcome": "Valid",
       "placement": "root",
       "maxString": 1024,
-      "read": true
+      "read": true,
+      "expected": "x"
     },
     {
       "id": "AT-061",
@@ -912,6 +918,118 @@
       "placement": "root",
       "maxString": 1024,
       "read": true
+    },
+    {
+      "id": "AT-AS-001",
+      "contract": "Selected simple type rejects a child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType'/></xs:schema>",
+      "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:int'>7<a/></r>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-AS-002",
+      "contract": "Selected simple type rejects an ordinary attribute",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType'/></xs:schema>",
+      "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:int' a='x'>7</r>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-AS-003",
+      "contract": "Non-root selection is outside the root profile",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='e' type='xs:anyType'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><e xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:int'>7</e></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported",
+      "placement": "leaf",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-AS-004",
+      "contract": "Selected simple type retains declaration nillability",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType'/></xs:schema>",
+      "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:int' xsi:nil='true'/>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-VC-001",
+      "contract": "Default does not constrain supplied text",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' default='x'/></xs:schema>",
+      "instance": "<r> y </r>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": true,
+      "expected": " y "
+    },
+    {
+      "id": "AT-VC-002",
+      "contract": "Fixed comparison preserves lexical whitespace",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' fixed='x'/></xs:schema>",
+      "instance": "<r> x </r>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-VC-003",
+      "contract": "Comment and processing instruction do not affect fixed text",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' fixed='xy'/></xs:schema>",
+      "instance": "<r>x<!-- retained --><?p retained?>y</r>",
+      "compile": "Valid",
+      "outcome": "Valid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": true,
+      "expected": "xy"
+    },
+    {
+      "id": "AT-VC-004",
+      "contract": "Fixed rejects an element child even when its text matches",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' fixed='x'/></xs:schema>",
+      "instance": "<r><a>x</a></r>",
+      "compile": "Valid",
+      "outcome": "Invalid",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-VC-005",
+      "contract": "Absent character content requires augmentation",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' default='x'/></xs:schema>",
+      "instance": "<r><!-- retained --></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
+    },
+    {
+      "id": "AT-VC-006",
+      "contract": "Constrained atomic override is outside the profile",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:anyType' fixed='01'/></xs:schema>",
+      "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:int'>1</r>",
+      "compile": "Valid",
+      "outcome": "Unsupported",
+      "placement": "root",
+      "maxString": 1024,
+      "read": false
     }
   ]
 }

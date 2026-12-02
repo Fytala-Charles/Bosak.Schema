@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 01-12-2026     | Assess the original SKU pattern with Unicode digits                                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -25,6 +26,51 @@ public sealed class NativeStringPatternConsumerTests
 {
     private static NativeSchemaSessionOptions Options => new(256,256,1024,65536,1,32,1,256,256);
     private static NativeSchemaAssessmentContext Context => new(DateTimeOffset.UnixEpoch,0);
+    /// <summary>Assesses the original SKU schema through both catalog facades.</summary>
+    /// <param name="text">Original SKU text or a Unicode or invalid variation.</param>
+    /// <param name="expected">Expected instance assessment.</param>
+    [Theory]
+    [InlineData("ABC-1234", NativeSchemaOutcome.Valid)]
+    [InlineData("ABC-\u0661\u0662\u0663\u0664", NativeSchemaOutcome.Valid)]
+    [InlineData("ABC-\U0001D7CF234", NativeSchemaOutcome.Valid)]
+    [InlineData("ABC-\u00B2234", NativeSchemaOutcome.Invalid)]
+    [InlineData("ABC-123X", NativeSchemaOutcome.Invalid)]
+    [InlineData("ABC-123", NativeSchemaOutcome.Invalid)]
+    public void OriginalSkuDecimalDigits(string text, NativeSchemaOutcome expected)
+    {
+        const string rootUri = "https://example.test/sku.xsd";
+        var schema = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "Schemas", "sku.xsd"));
+        var catalog = new Dictionary<string, string> { [rootUri] = schema };
+        var xml = $"<item xmlns='urn:fytala:bosak:schema:test'>{text}</item>";
+
+        var scalar = NativeSchemaSession.Create(rootUri, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarAssessment = scalarSession.Assess(xml, Context);
+        using var scalarDocument = scalarAssessment.Value;
+        Assert.Equal(expected, scalarAssessment.Outcome);
+
+        var nodeData = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, nodeData.Outcome);
+        using var nodeDataSession = Assert.IsType<NativeSchemaNodeDataSession>(nodeData.Value);
+        var nodeAssessment = nodeDataSession.Assess(xml, Context);
+        using var nodeDocument = nodeAssessment.Value;
+        Assert.Equal(expected, nodeAssessment.Outcome);
+
+        if (expected == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(nodeDocument);
+            Assert.Equal(text, scalarDocument.ReadRootScalar().StringValue);
+            Assert.Equal(text, nodeDocument.ReadElement([]).StringValue);
+        }
+        else
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(nodeDocument);
+        }
+    }
+
     /// <summary>Gets original proposal payloads for both public facades.</summary>
     /// <returns>Identity, JSON and facade selector.</returns>
     public static IEnumerable<object[]> Cases()

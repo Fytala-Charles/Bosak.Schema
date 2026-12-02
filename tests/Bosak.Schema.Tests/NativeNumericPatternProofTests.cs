@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 26-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 01-12-2026     | Verify Unicode Nd beyond the ASCII numeric alphabet                                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -47,7 +48,10 @@ public sealed class NativeNumericPatternProofTests
     {
         var compilation=new NativePatternCompilation(default);var pattern=NativePattern.Compile(@"\p{Nd}{1,3}",compilation,numericAlphabet:true);Assert.True(compilation.States>0);Assert.True(pattern.Match("001",new(default)));Assert.False(pattern.Match("١٢٣",new(default)));
         var error=Assert.Throws<NativeProfileException>(()=>pattern.Match("001",new(default,0)));Assert.Equal(NativeOutcome.Unsupported,error.Outcome);Assert.Equal(NativeDecimalUnsupportedReason.RepresentationCapacity,error.UnsupportedReason);
-        using var cancelled=new CancellationTokenSource();cancelled.Cancel();Assert.Throws<OperationCanceledException>(()=>pattern.Match("001",new(cancelled.Token)));var nonnumeric=Assert.Throws<NativeProfileException>(()=>NativePattern.Compile(@"\p{Nd}",new(default)));Assert.Equal(NativeOutcome.Unsupported,nonnumeric.Outcome);
+        using var cancelled=new CancellationTokenSource();cancelled.Cancel();Assert.Throws<OperationCanceledException>(()=>pattern.Match("001",new(cancelled.Token)));
+        var nonnumeric = NativePattern.Compile(@"\p{Nd}", new(default));
+        Assert.True(nonnumeric.Match("\u0661", new(default)));
+        Assert.False(nonnumeric.Match("\u00B2", new(default)));
     }
     /// <summary>Inherited decimal patterns retain actual base components and conjunctive lexical checks.</summary>
     [Fact]

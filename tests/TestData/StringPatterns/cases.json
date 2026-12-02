@@ -786,14 +786,14 @@
     },
     {
       "id": "SP-049",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "Character-class subtraction excludes a vowel",
       "patterns": [
         "[a-z-[aeiou]]"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"[a-z-[aeiou]]\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Invalid",
       "expectedLexical": null,
       "valuePath": [
         0
@@ -802,15 +802,15 @@
     },
     {
       "id": "SP-050",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "Unicode letter category accepts a letter",
       "patterns": [
         "\\p{L}"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"\\p{L}\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
-      "expectedLexical": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Valid",
+      "expectedLexical": "a",
       "valuePath": [
         0
       ],
@@ -818,14 +818,14 @@
     },
     {
       "id": "SP-051",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "Decimal digit escape rejects a letter",
       "patterns": [
         "\\d"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"\\d\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Invalid",
       "expectedLexical": null,
       "valuePath": [
         0
@@ -834,15 +834,15 @@
     },
     {
       "id": "SP-052",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "XML name-start escape accepts a letter",
       "patterns": [
         "\\i"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"\\i\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
-      "expectedLexical": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Valid",
+      "expectedLexical": "a",
       "valuePath": [
         0
       ],
@@ -850,15 +850,15 @@
     },
     {
       "id": "SP-053",
-      "purpose": "Well-formed XSD syntax outside first subset",
+      "purpose": "XSD word escape accepts a letter",
       "patterns": [
         "\\w"
       ],
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"S\"><xs:restriction base=\"xs:string\"><xs:pattern value=\"\\w\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"v\" type=\"S\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
       "instance": "<r><v>a</v></r>",
-      "expectedCompile": "Unsupported",
-      "expectedAssessment": null,
-      "expectedLexical": null,
+      "expectedCompile": "Valid",
+      "expectedAssessment": "Valid",
+      "expectedLexical": "a",
       "valuePath": [
         0
       ],

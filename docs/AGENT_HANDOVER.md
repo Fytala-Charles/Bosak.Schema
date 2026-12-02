@@ -1656,3 +1656,135 @@ Development 0.56 supports bounded chameleon projection for named scalar restrict
 ## Approved 0.56.0 scope
 
 1 December 2026. The owner approved the bounded scope, public invoice gate and observed namespaced decimal behavior. The beta designation remains open. [Approval and release gates](beta-release-scope/RELEASE-056.md)
+
+## Unicode digit escape candidate (1 December 2026)
+
+The Unicode digit escape implementation is in the isolated `experiment/schema-unicode-digit-pattern` worktree at base `c90177d6c524c1063fa521c37495819f38c469b3`. The original SKU moved from Unsupported to Valid in both catalog facades. Frozen pilot, structural and datatype result rows match the prior qualification. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The XSD word escape candidate follows the package-qualified Unicode digit escape at 17c764e9f698b3da3a7dc46c2d2fa9d4a3bc5dfa. SP-053 moves from Unsupported at compile time to Valid at assessment in both facades. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The name and nondigit escape candidate follows a16d30ecf12892f41a79d9d296d1b2dcd1dd74f7. The original SP-052 instance validates in both facades and the original NP-067 instance is rejected at assessment. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The category escape candidate follows d5536e7eea81210d19bac67be4c7268cdd1fed55. The frozen datatype cohort gains one match, duration_pattern001_1103.v, verified in both catalog facades. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The block and subtraction candidate follows 0a4459744bc4cc5e226df195c1e1694d6a572806. The frozen cohort outcomes reproduce the previous candidate. SP-049 changes from compile Unsupported to assessment Invalid. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The anyType scalar root candidate follows the local block and subtraction candidate. Original dtZ86723 is now Invalid in both catalog facades. Nested and user-defined selections stay outside this profile. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+The extended sequence terminal candidate follows 8d8eb775678a70106e90a1a3707222de21010dd1. Both catalog facades match three newly assessed datatype cases. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+The integer assertion facet candidate follows cfb358dd1d9254c7c6155efaa2f6eefa7aa74410. Both catalog facades validate the original IBM equality and modulo cases. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+The string assertion facet candidate follows 19b9a072092c13078e19296affc97c794704bb87. Both catalog facades match four original string assertion fixtures. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+The anyType supplied value constraint candidate follows ab7ab09598e89a13646245f812ceb03744e36b5e. Both catalog facades match four original default and fixed cases. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+The integer-list assertion candidate follows fde1f36ead256839e9b83e47948bbe5d22c28e8c. Both catalog facades match both original IBM assert_035 cases. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+The substitution member type candidate follows 6f41c4359c649eb98b7041768c6cc5d1335db4e4. Both catalog facades match both original typeDef00204m1 cases. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+The sequence substitution candidate follows 13c3be19ef3760c7ce93ba390b93978706f91d5e. The frozen results reproduce the baseline. Both catalog facades validate the original authored substitution cases. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+The choice/all substitution candidate follows f1db79d50810340cf172f2f71be34e1014793686. Frozen rows reproduce the baseline, and focused catalog cases verify both facades. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+The global element block candidate follows a0ac84f4b4e48bf2bde269e8b38bd3fb45350c8d. Frozen rows reproduce the baseline, and 18 focused catalog observations verify both facades. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+The substitution block default candidate follows fc3eb2074e4b86b8df8a83b49c0302c1aa049ab1. Frozen rows reproduce the baseline, and six focused catalog observations verify both facades. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The direct restriction substitution candidate follows 5a1fed98e402ef3214a6c8eddf76263a8922671d. Frozen rows reproduce the baseline. Both facades pass focused catalog controls. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The atomic restriction-chain candidate follows 5aa4b55f890c1029f8b6110bc029d8a3d428fd6c. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The transitive affiliation candidate follows f83735fc1cc6f5839fbe18e0d3bd50996dc599bb. Verification uses both native catalog facades and the existing frozen replays. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The multiple-head candidate follows 245d2cfe01cbff21af4a39c883f875bf6917c03c. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The inline substitution member candidate follows 2af61f1d580dc53ff4b31cbb0b2e2cd7278d47a0. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The explicit element final candidate follows db39ae94b2f33203338ee65636a2ae59685f2312. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The integer-to-decimal substitution candidate follows f190664290973d1d924246a021af21ac41228285. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+The schema block default candidate follows 8427f2a708e5cacff18ab0fae9a2b5db27250da3. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The empty substitution-head list candidate follows 60f6d79d70fe9b34a817224eeb7ea6b8738e8c5b. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The list restriction substitution candidate follows 0ee0824413d3d0654987a507daa40dba05ac602a. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The union restriction candidate follows 7282ed37ebead2b1da7b090c4d40ba51433b5ea7. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+The union membership candidate follows 237559868b5aa6f07fee719436d8b6cc5f56eaff. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+The compound element controls candidate follows 97f84f4bba17800610dc05441e4d8ef328213e66. Verification covers both public catalog facades and the existing frozen replays. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+The union instance-type candidate follows 055a5cba774fd2a5b22cc8061208eec3acf65313. Verification covers both public facades and the existing frozen replays. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+The list instance-type candidate follows de8317c4ed9bb19867899a48d7e0c925b04bfbb5. Verification covers both public facades and the existing frozen replays. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+The nested union instance-type candidate follows 5e1101964d16a917985d89175d7e7280e6bd85d4. Verification covers both public facades and the existing frozen replays. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+The integer instance-type candidate follows 0e88c4d5b4df7ed630b5884c3c3b5dc8c02940e6. Verification covers both public facades and the existing frozen replays. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

@@ -1,5 +1,10 @@
 # XSD 1.1 implementation coverage
 
+## Unicode digit escape candidate (1 December 2026)
+
+The isolated Unicode digit escape candidate implements XSD 1.1 Datatypes Appendix G `\d` semantics within the bounded pattern grammar. The original SKU catalog gap closes in both facades. The frozen pilot, structural and datatype sample counts reproduce the prior qualification. [Scope and evidence](unicode-digit-pattern/README.md).
+
+
 Updated 28 November 2026. [Current 28-area matrix](suffix-instance-type-refusal/CURRENT-MATRIX.json); earlier dossiers remain historical.
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending.
@@ -17,3 +22,131 @@ Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XS
 ## Bounded chameleon source contexts (29 November 2026)
 
 Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md). The bounded profile carries no general XSD 1.1 conformance claim.
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded regex candidate implements XSD 1.1 Datatypes Appendix G.4.2.5 word and nonword escapes. SP-053 is an added authored admission. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded regex candidate covers all ten multi-character escapes defined by XSD 1.1 Datatypes Appendix G.4.2.5. General Unicode category and block escapes and character-class subtraction are separate grammar gaps. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded regex candidate implements XSD 1.1 Datatypes general-category syntax and scalar membership. The frozen datatype cohort now has 585 matches and 13 Unsupported. Unicode blocks and character-class subtraction remain open. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded regex candidate adds Unicode block escapes and nested character-class subtraction under the existing finite pattern profile. The frozen datatype cohort remains at 585 matches and 13 Unsupported. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The original dtZ86723 case advances from Unsupported to its expected Invalid result. The frozen datatype cohort now has 586 matches and 12 Unsupported. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+The frozen datatype cohort now has 589 matches and nine Unsupported. Three original sequence-particle cases moved from compile Unsupported to assessment Invalid. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+The bounded integer assertion facet candidate adds two structural sample matches from XSD 1.1 Datatypes ?4.3.15. Other datatype families and general XPath expressions remain open. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+The frozen structural cohort now has 81 matches and 48 Unsupported. Four original string assertion cases moved to their expected assessment outcome. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+The frozen structural cohort now has 85 matches and 44 Unsupported after admitting provided-content constraints on supported anyType declarations. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+The frozen structural cohort now has 87 matches and 42 Unsupported after admitting bounded assertions on integer-list simple content. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+The frozen structural cohort now has 89 matches and 40 Unsupported after admitting bounded global substitution member type inheritance. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+The native profile implements direct same-type substitution for non-overlapping sequence references. Frozen structural counts remain at 89 matches and 40 Unsupported. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+The native profile implements direct same-type substitution for supported non-overlapping sequence, choice and all references. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+The native profile implements explicit block controls on supported global atomic-typed elements. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+The native profile implements substitution-only schema block defaults and explicit local atomic block overrides. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The native profile implements direct atomic restriction substitutions across supported sequence, choice and all references. Frozen structural counts stay at 89 matches and 40 Unsupported. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The native profile implements transitive recorded atomic type restrictions for direct same-namespace substitution affiliations. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The native profile implements transitive substitution affiliation matching for closed same-namespace chains with one head per member. It applies the referenced head?s blocking and validates using the matched member?s declaration. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The native profile implements nonempty, ordered head lists for bounded same-namespace substitution affiliations and checks type eligibility against every direct head. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The native profile implements inline simple-type precedence over substitution-head inheritance for admitted atomic restriction chains. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The native profile implements explicit element final exclusions for direct, bounded atomic affiliations. The transitive matching rule uses the existing block checks. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The native profile includes the built-in integer-to-decimal restriction edge when validating affiliations and applying head restriction controls. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+The native profile implements schema block defaults for admitted substitution-group matching and atomic instance-type selection. Complex derivation remains outside this slice. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The native profile treats a zero-item substitutionGroup QName list as an empty affiliation set within the existing declaration and lexical bounds. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The native profile implements substitution across recorded list restrictions and applies schema restriction blocking when matching a head particle. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The native profile implements affiliation through recorded union restriction ancestry. The separate transitive union-membership rule remains outside this slice. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+The native profile implements direct and transitive unfaceted union membership for substitution affiliation. Instance-type override through union membership remains outside this slice. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+The native profile implements explicit element block and final for admitted list and union declarations. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+The native profile implements atomic xsi:type overrides through unfaceted union membership. List and union selections through membership remain outside this slice. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+The native profile implements list xsi:type overrides through unfaceted union membership. Union-valued selections through membership remain outside this slice. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+The native profile implements atomic, list, and union xsi:type overrides through unfaceted union membership within the existing native bounds. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+The native profile implements integer-family xsi:type selection on built-in decimal declarations and compares explicit integer content with fixed decimal values exactly. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

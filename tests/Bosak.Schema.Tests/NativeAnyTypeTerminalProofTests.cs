@@ -15,6 +15,7 @@
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Reconcile measured unknown-lax admissions; original stimuli retained.                     |
+//                      | Charles Korthout | 0.22  | 01-12-2026     | Verify declaration and selected atomic component identity                                 |
 using Bosak.Schema.Tests.NodeData;
 using Bosak.XPath.Core.Schema;
 using Bosak.XPath.Core.Xdm;
@@ -63,5 +64,23 @@ public sealed class NativeAnyTypeTerminalProofTests
     public void RecoveryAndCancellation()
     {
         using var s=NativeSchemaSession.Create(Schema(),new(256,256,1024,65536,2,256,1,256,256)).Value!;var context=new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch,0);using var a=s.Assess("<r>a</r>",context).Value!;var bad=s.Assess("<r><e/></r>",context);Assert.Equal(NativeSchemaOutcome.Valid,bad.Outcome);bad.Value!.Dispose();using var b=s.Assess("<r>b</r>",context).Value!;Assert.Equal("a",a.ReadRootScalar().StringValue);Assert.Equal("b",b.ReadRootScalar().StringValue);using var c=new CancellationTokenSource();c.Cancel();Assert.Throws<OperationCanceledException>(()=>s.Assess("<r/>",context,c.Token));Assert.Throws<OperationCanceledException>(()=>b.ReadRootScalar(c.Token));
+    }
+    /// <summary>Preserves the original declaration while the selected built-in governs the value.</summary>
+    [Fact]
+    public void RootAtomicSelectionPreservesAuthority()
+    {
+        const string xml = "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:int'> +007 </r>";
+        using var fixture = new Fixture(Schema(explicitType: true), xml);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var node = (NativeSessionNode)fixture.Element([]);
+        var fact = fixture.Input.FactsFor(node)!;
+        Assert.True(fact.NativeDeclaration!.Type.IsAnyType);
+        Assert.Equal((X, "int"), node.SchemaTypeAnnotation);
+        Assert.Equal("int", fact.NativeType.Name);
+        Assert.Same(fixture.Provider.ResolveType(new(X, "int"), default).Value, fact.Type);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(fact.Type, atom.TypeEvidence.ActualType);
+        Assert.Equal(NativeScalarKind.Integer, fixture.Read(node).Kind);
+        Assert.Equal("7", fixture.Read(node).IntegerValue.ToString());
     }
 }

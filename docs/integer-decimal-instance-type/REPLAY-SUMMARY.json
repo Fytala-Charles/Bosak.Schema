@@ -1,0 +1,31 @@
+{
+  "comparisonBase": "0e88c4d5b4df7ed630b5884c3c3b5dc8c02940e6",
+  "schemaAssemblySha256": "95c91e5701392b5278b8d3cb7ec59ea74ee1e3d36e82e80597f42233eed7fb6f",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0
+    }
+  ]
+}

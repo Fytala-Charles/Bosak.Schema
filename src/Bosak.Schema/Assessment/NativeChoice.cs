@@ -19,6 +19,8 @@
 //                      | Charles Korthout | 0.6 | 26-11-2026     | Preserve original comment and PI nodes while validating content contributions |
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Retain strict wildcard plans on bounded all/choice roots.                                 |
 //                      | Charles Korthout | 0.8   | 27-11-2026     | Admit text-only anyType alternatives with bounded repeated physical-order values.         |
+//                      | Charles Korthout | 0.9  | 01-12-2026     | Allow head and member names within one selected choice particle                          |
+//                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -47,11 +49,11 @@ internal sealed partial class NativeDecimalSchema
             Require(declaration.Name == Xs + "element", "Choice requires direct scalar element alternatives.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (CompileElementReference(declaration, allowComplex: false) is { } reference)
             {
-                Check(names.Add(reference.ExpandedName), "Competing referenced element particles.");
+                Check(reference.RegisterParticleNames(names), "Competing referenced element particles.");
                 Require(reference.MinOccurs == 1 && reference.MaxOccurs is >= 1 and <= 16, "Referenced member occurrence outside compositor profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 children.Add(reference); continue;
             }
-            Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed");
+            Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct choice element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
@@ -94,23 +96,25 @@ internal sealed partial class NativeDecimalSchema
         Require(owner.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Choice container comments or processing instructions are excluded.");
         var nodes = owner.Elements().ToArray();
         if (nodes.Length == 0) { Check(plan.ChoiceMinimum == 0, "Required choice is empty.");return; }
-        var selected = plan.Children.FirstOrDefault(c => c.ExpandedName == nodes[0].Name);
+        var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
         Check(selected is not null, "No choice alternative matches the original expanded name.");
         Check(nodes.Length >= selected!.MinOccurs && nodes.Length <= selected.MaxOccurs, "Choice selected occurrence violation.");
         foreach(var node in nodes)
         {
-            token.ThrowIfCancellationRequested();Check(node.Name == selected.ExpandedName, "Choice mixes alternatives.");
-            if (selected.Type.IsAnyType)
+            token.ThrowIfCancellationRequested();
+            var actual = selected.MatchParticleName(node.Name);
+            Check(actual is not null, "Choice mixes alternatives.");
+            if (actual!.Type.IsAnyType)
             {
                 Require(node.Attributes().All(a => a.IsNamespaceDeclaration), "Choice anyType terminal attributes await separate qualification.", NativeDecimalUnsupportedReason.Attributes);
                 Require(!node.HasElements, "Choice anyType terminal descendants await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "AnyType alternative XML node is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                states.Add(ContainerValueState(node, selected, selected.Type));
+                states.Add(ContainerValueState(node, actual, actual.Type));
                 continue;
             }
             InstanceAttributes(node);Check(!node.HasElements, "Scalar choice alternative contains elements.");
             Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Scalar choice comments or processing instructions are excluded.");
-            states.Add(AssessElementScalar(node, selected, budget));
+            states.Add(AssessElementScalar(node, actual, budget));
         }
     }
 }

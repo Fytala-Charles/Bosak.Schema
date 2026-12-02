@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 24-11-2026     | Adopt qualified bounded integer enumeration |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.6 | 27-11-2026 | Preserve original anonymous integer base facet sources. |
+//                      | Charles Korthout | 0.7  | 01-12-2026     | Evaluate local and inherited integer assertion facets                                    |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -28,8 +29,12 @@ using System.Xml.Linq;
 namespace Bosak.Schema;
 
 /// <summary>Compiles and enforces bounded exact integer restriction facets.</summary>
-internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive, BigInteger? upper, bool upperExclusive, int? totalDigits, NativeIntegerFacets? parent = null, ImmutableHashSet<BigInteger>? enumeration = null)
+internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive, BigInteger? upper, bool upperExclusive, int? totalDigits, NativeIntegerFacets? parent = null, ImmutableHashSet<BigInteger>? enumeration = null, ImmutableArray<NativeIntegerAssertion> assertions = default)
 {
+    private const int AssertionLimit = 8;
+    private readonly ImmutableArray<NativeIntegerAssertion> localAssertions = assertions.IsDefault ? [] : assertions;
+    private int AssertionCount => localAssertions.Length + (parent?.AssertionCount ?? 0);
+
     internal ImmutableHashSet<BigInteger>? Enumeration => enumeration;
     internal BigInteger? LowerBound => lower ?? parent?.LowerBound;
     internal BigInteger? UpperBound => upper ?? parent?.UpperBound;
@@ -83,8 +88,10 @@ internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive
         var effectiveTotal = own.TotalLimit ?? inherited?.TotalLimit;
         var effectiveFraction = own.FractionLimit ?? inherited?.FractionLimit;
         Valid(effectiveTotal is null || effectiveFraction is null || effectiveFraction <= effectiveTotal);
+        NativeDecimalSchema.Require(own.localAssertions.Length + (inherited?.AssertionCount ?? 0) <= AssertionLimit,
+            "Effective integer assertion facet capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         return new(own.LowerBound, own.LowerExclusive, own.UpperBound, own.UpperExclusive,
-            own.TotalLimit, inherited, own.Enumeration);
+            own.TotalLimit, inherited, own.Enumeration, own.localAssertions);
     }
 
     private static int Compare(BigInteger a, BigInteger b) => a.CompareTo(b);
@@ -95,10 +102,19 @@ internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive
         bool lowerExclusive=false,upperExclusive=false;
         int? total=null;
         var entries=ImmutableHashSet.CreateBuilder<BigInteger>();
+        var assertions = ImmutableArray.CreateBuilder<NativeIntegerAssertion>();
         var sourceEntries=0;
         var seen=new HashSet<string>(StringComparer.Ordinal);
         foreach(var facet in NativeDecimalSchema.Elements(restriction).Where(f => !ReferenceEquals(f, inlineBase) && (!omitPatterns || f.Name != XName.Get("pattern", "http://www.w3.org/2001/XMLSchema"))))
         {
+            if (facet.Name == XName.Get("assertion", "http://www.w3.org/2001/XMLSchema"))
+            {
+                NativeDecimalSchema.Require(assertions.Count < AssertionLimit,
+                    "Integer assertion facet capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                assertions.Add(NativeDecimalSchema.CompileIntegerAssertionFacet(facet, limits));
+                continue;
+            }
+
             NativeDecimalSchema.Require(facet.Name.NamespaceName=="http://www.w3.org/2001/XMLSchema" &&
                 facet.Name.LocalName is "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive" or "totalDigits" or "fractionDigits" or "enumeration",
                 "Unsupported integer facet.",NativeDecimalUnsupportedReason.ValueType);
@@ -148,7 +164,8 @@ internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive
             NativeDecimalSchema.Require(compare<0 || compare==0 && lowerExclusive==upperExclusive,
                 "Inconsistent integer range facets.",NativeDecimalUnsupportedReason.ValueType);
         }
-        return new(lower,lowerExclusive,upper,upperExclusive,total,enumeration:sourceEntries==0?null:entries.ToImmutable());
+        return new(lower,lowerExclusive,upper,upperExclusive,total,enumeration:sourceEntries==0?null:entries.ToImmutable(),
+            assertions: assertions.ToImmutable());
     }
 
     internal bool Accepts(BigInteger value)
@@ -157,7 +174,10 @@ internal sealed class NativeIntegerFacets(BigInteger? lower, bool lowerExclusive
         if (enumeration is not null && !enumeration.Contains(value)) return false;
         if(lower is {} lo && (value<lo || lowerExclusive && value==lo))return false;
         if(upper is {} hi && (value>hi || upperExclusive && value==hi))return false;
-        return totalDigits is not {} digits || BigInteger.Abs(value).ToString(CultureInfo.InvariantCulture).Length<=digits;
+        if (totalDigits is { } digits && BigInteger.Abs(value).ToString(CultureInfo.InvariantCulture).Length > digits) return false;
+        if (localAssertions.IsEmpty) return true;
+        var context = new NativeIntegerAssertion.Context("", value);
+        return localAssertions.All(assertion => assertion.Evaluate(context));
     }
 
     internal static BigInteger ParseValue(string text, NativeNumericLimits limits, NativeOutcome invalidOutcome)

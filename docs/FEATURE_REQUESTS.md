@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-11-29*
+*Last updated: 2026-12-02*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1486,3 +1486,135 @@ Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XS
 ## Bounded chameleon source contexts (29 November 2026)
 
 Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md).
+
+## Unicode digit escape candidate (1 December 2026)
+
+The Unicode digit escape closes the SKU refusal recorded during 0.56.0 qualification in the isolated candidate. The existing bounded native profile covers the escape in patterns and character classes. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded regex candidate covers the XSD word and nonword escapes. The original authored SP-053 instance is admitted through both facades. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded regex candidate now covers all ten multi-character escapes. Original cases SP-052 and NP-067 compile and reach instance assessment. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded regex candidate now covers the 36 XSD Unicode general-category codes and their complements. The original duration pattern example validates. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded regex candidate covers Unicode block escapes and nested character-class subtraction. Original SP-049 compiles and rejects the vowel instance at assessment. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The bounded native root profile admits built-in atomic xsi:type selection under xs:anyType. The original dtZ86723 fixture reaches its expected Invalid result. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+The bounded native sequence profile admits large finite and unbounded maxima on single simple-valued particles. Three original datatype instances reach their expected Invalid outcome. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+The bounded native integer profile admits simple-type assertion facets in its existing integer expression grammar. Two unchanged IBM conformance cases now validate. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+The bounded native string profile admits equality, inequality, normalize-space and ends-with assertion forms. Four original structural cases now match. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+The bounded native anyType profile admits default and fixed literals for supported roots and sequence terminals. Four original structural cases now match. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+The bounded native simple-content profile admits count and universal modulo assertions over integer lists. Two original structural cases now match. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+The bounded native global declaration profile admits untyped members with a simple-typed head. Two original structural cases now match. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+The bounded native sequence profile now supports same-type direct substitution members. Both original authored controls are admitted. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+The bounded native choice and all profiles now accept direct same-type substitution members on global references. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+The bounded native global atomic profile now honors explicit substitution and restriction block controls. Focused catalog checks cover all three compositors. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+The bounded native schema profile admits substitution-only blockDefault and explicit block controls on supported local atomic declarations. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The bounded native substitution profile now admits direct atomic restriction members and honors restriction blocking during reference matching. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The bounded native substitution profile admits a direct member whose atomic type reaches the head through recorded restrictions. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The bounded native substitution profile now admits transitive same-namespace affiliations with a single head per member. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The bounded native substitution profile now supports multiple same-namespace heads for a global element. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The bounded native substitution profile now admits inline atomic member restrictions with recorded derivations to the affiliated heads. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The bounded native substitution profile now enforces explicit final on global atomic elements. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The bounded native substitution profile now supports integer-family members for decimal heads. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+The bounded native profile now admits schema-level block defaults for the supported element substitution and atomic instance-type routes. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The bounded native substitution profile now accepts empty and XML-whitespace-only head lists. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The bounded native substitution profile now admits list restrictions whose ancestry reaches the head type. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The bounded native substitution profile now admits restricted union types whose recorded ancestry reaches the head type. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+The bounded native substitution profile now admits affiliations through unfaceted union membership. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+The bounded native substitution profile now admits explicit block and final on list and union heads. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+The bounded native profile supports atomic xsi:type selection through direct and nested unfaceted union membership. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+The bounded native profile supports list xsi:type selection through unfaceted union membership. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+The bounded native profile supports union-valued xsi:type selection through unfaceted union membership. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+The bounded native profile now supports integer-family xsi:type overrides of built-in decimal. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

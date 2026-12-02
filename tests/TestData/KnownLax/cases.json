@@ -1350,11 +1350,11 @@
     },
     {
       "id": "KL-070",
-      "contract": "non-self anyType xsi:type remains excluded",
+      "contract": "root anyType selects xs:string",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'/></xs:schema>",
       "instance": "<r xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='xs:string'>x</r>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Valid",
       "reads": [],
       "rootScalar": true,
       "maxString": 4096

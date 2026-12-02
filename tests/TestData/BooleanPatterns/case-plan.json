@@ -339,8 +339,8 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='D'><xs:restriction base='xs:boolean'><xs:pattern value='\\p{L}+'/></xs:restriction></xs:simpleType><xs:element name='r' type='D'/></xs:schema>",
       "instance": "<r>true</r>",
       "site": "root",
-      "proposedCompile": "Unsupported",
-      "proposedAssessment": null,
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
       "expectedBoolean": true
     },
     {

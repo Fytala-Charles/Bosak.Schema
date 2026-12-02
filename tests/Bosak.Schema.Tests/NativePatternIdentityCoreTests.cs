@@ -12,6 +12,8 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
+//                      | Charles Korthout | 0.3   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -82,11 +84,11 @@ public sealed class NativePatternIdentityCoreTests
     }
     /// <summary>Unused definitions are parsed eagerly under syntax and profile rules.</summary>
     /// <param name="pattern">Unused source pattern.</param><param name="outcome">Expected compile outcome.</param>
-    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Unsupported")][InlineData("a{17}","Unsupported")]
+    [Theory][InlineData("(","Invalid")][InlineData("\\p{L}","Valid")][InlineData("\\p{IsBasicLatin}","Valid")][InlineData("a{17}","Unsupported")]
     public void UnusedDefinitionsCompileEagerly(string pattern,string outcome)
     {
         var schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='Unused'><xs:restriction base='xs:string'>"+F(pattern)+"</xs:restriction></xs:simpleType><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='v' type='xs:string'/></xs:sequence></xs:complexType></xs:element></xs:schema>";
-        var options=new NativeSchemaSessionOptions(256,256,1024,65536,1,32,1,256,256);var a=NativeSchemaSession.Create(schema,options);var b=NativeSchemaNodeDataSession.Create(schema,options);Assert.Equal(outcome,a.Outcome.ToString());Assert.Equal(outcome,b.Outcome.ToString());Assert.Null(a.Value);Assert.Null(b.Value);
+        var options=new NativeSchemaSessionOptions(256,256,1024,65536,1,32,1,256,256);var a=NativeSchemaSession.Create(schema,options);var b=NativeSchemaNodeDataSession.Create(schema,options);Assert.Equal(outcome,a.Outcome.ToString());Assert.Equal(outcome,b.Outcome.ToString());using var scalar=a.Value;Assert.Equal(outcome=="Valid",scalar is not null);using var nodeData=b.Value;Assert.Equal(outcome=="Valid",nodeData is not null);
     }
     /// <summary>The legacy decimal-only profile does not admit string pattern types.</summary>
     [Fact]

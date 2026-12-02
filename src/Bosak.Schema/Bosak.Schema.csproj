@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Assessment/Unicode/Blocks-17.0.0.txt" LogicalName="Bosak.Schema.Unicode.Blocks.txt" />
+    <EmbeddedResource Include="Assessment/Unicode/UNICODE-LICENSE.txt" LogicalName="Bosak.Schema.Unicode.License.txt" />
+    <None Update="Assessment/Unicode/UNICODE-LICENSE.txt" Pack="true" PackagePath="UNICODE-LICENSE.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Bosak.XPath.Api" Version="1.86.0" />
     <PackageReference Include="Bosak.XPath.Providers" Version="1.86.0" />
     <PackageReference Include="Bosak.Xslt" Version="1.86.0" />

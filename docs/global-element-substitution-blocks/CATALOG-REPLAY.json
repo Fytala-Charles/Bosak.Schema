@@ -1,0 +1,182 @@
+[
+  {
+    "id": "all",
+    "stage": "substitution-block",
+    "caseId": "valid-head",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-block",
+    "caseId": "valid-head",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-block",
+    "caseId": "valid-member-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-block",
+    "caseId": "valid-member-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-block",
+    "caseId": "invalid-member-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "all",
+    "stage": "substitution-block",
+    "caseId": "invalid-member-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-block",
+    "caseId": "valid-head",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-block",
+    "caseId": "valid-head",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-block",
+    "caseId": "valid-member-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-block",
+    "caseId": "valid-member-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-block",
+    "caseId": "invalid-member-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "choice",
+    "stage": "substitution-block",
+    "caseId": "invalid-member-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence",
+    "stage": "substitution-block",
+    "caseId": "valid-head",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence",
+    "stage": "substitution-block",
+    "caseId": "valid-head",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence",
+    "stage": "substitution-block",
+    "caseId": "valid-member-root",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence",
+    "stage": "substitution-block",
+    "caseId": "valid-member-root",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "sequence",
+    "stage": "substitution-block",
+    "caseId": "invalid-member-particle",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "sequence",
+    "stage": "substitution-block",
+    "caseId": "invalid-member-particle",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

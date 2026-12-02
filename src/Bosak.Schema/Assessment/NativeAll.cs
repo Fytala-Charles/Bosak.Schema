@@ -19,6 +19,8 @@
 //                      | Charles Korthout | 0.6 | 26-11-2026     | Preserve original comment and PI nodes while validating content contributions |
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Retain strict wildcard plans on bounded all/choice roots.                                 |
 //                      | Charles Korthout | 0.8   | 27-11-2026     | Admit direct text-only anyType members with original physical-order facts.                |
+//                      | Charles Korthout | 0.9  | 01-12-2026     | Track a head and its substitutes as one all particle                                     |
+//                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -47,11 +49,11 @@ internal sealed partial class NativeDecimalSchema
             Require(declaration.Name == Xs + "element", "All requires direct scalar element members.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (CompileElementReference(declaration, allowComplex: false) is { } reference)
             {
-                Check(names.Add(reference.ExpandedName), "Competing referenced element particles.");
+                Check(reference.RegisterParticleNames(names), "Competing referenced element particles.");
                 Require(reference.MinOccurs is 0 or 1 && reference.MaxOccurs == 1, "Referenced member occurrence outside compositor profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 children.Add(reference); continue;
             }
-            Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed");
+            Attributes(declaration, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct all element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
@@ -97,21 +99,22 @@ internal sealed partial class NativeDecimalSchema
         foreach (var node in nodes)
         {
             token.ThrowIfCancellationRequested();
-            var selected = plan.Children.FirstOrDefault(c => c.ExpandedName == node.Name);
+            var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(node.Name) is not null);
             Check(selected is not null, "No all member matches the original expanded name.");
-            Check(seen.Add(node.Name), "All member occurs more than once.");
-            if (selected!.Type.IsAnyType)
+            Check(seen.Add(selected!.ExpandedName), "All member occurs more than once.");
+            var actual = selected.MatchParticleName(node.Name)!;
+            if (actual.Type.IsAnyType)
             {
                 Require(node.Attributes().All(a => a.IsNamespaceDeclaration), "All anyType terminal attributes await separate qualification.", NativeDecimalUnsupportedReason.Attributes);
                 Require(!node.HasElements, "All anyType terminal descendants await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "AnyType terminal XML node is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                states.Add(ContainerValueState(node, selected, selected.Type));
+                states.Add(ContainerValueState(node, actual, actual.Type));
                 continue;
             }
             InstanceAttributes(node);
             Check(!node.HasElements, "Scalar all member contains elements.");
             Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Scalar all comments or processing instructions are excluded.");
-            states.Add(AssessElementScalar(node, selected!, budget));
+            states.Add(AssessElementScalar(node, actual, budget));
         }
         foreach (var member in plan.Children)
         {

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "Assert/assert_021/assert_021_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_021_2",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_021/assert_021_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_021_2",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_023/assert_023_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_023_2",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_023/assert_023_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_023_2",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_024/assert_024_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_024_2",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "Assert/assert_024/assert_024_2",
+    "stage": "frozen-structural",
+    "caseId": "assert_024_2",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+    "stage": "frozen-structural",
+    "caseId": "d4_3_15ii20i",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "assertion/d4_3_15ii20/d4_3_15ii20i",
+    "stage": "frozen-structural",
+    "caseId": "d4_3_15ii20i",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

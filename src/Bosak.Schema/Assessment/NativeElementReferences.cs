@@ -12,22 +12,121 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2  | 01-12-2026     | Carry extended scalar sequence maxima on canonical element references                    |
+//                      | Charles Korthout | 0.3  | 01-12-2026     | Keep head particles outside the substitution member type slice                           |
+//                      | Charles Korthout | 0.4  | 01-12-2026     | Bind closed substitution members to admitted sequence references                         |
+//                      | Charles Korthout | 0.5  | 01-12-2026     | Resolve closed substitution members for all admitted reference particles                 |
+//                      | Charles Korthout | 0.6  | 01-12-2026     | Apply global declaration block controls to head reference expansion                      |
+//                      | Charles Korthout | 0.7  | 01-12-2026     | Resolve schema substitution defaults and explicit declaration overrides                  |
+//                      | Charles Korthout | 0.8  | 01-12-2026     | Filter direct restricted substitution members using the head block flags                 |
+//                      | Charles Korthout | 0.9  | 02-12-2026     | Follow recorded atomic restriction chains with canonical type identity                   |
+//                      | Charles Korthout | 0.10  | 02-12-2026     | Admit schema block defaults and explicit anyType element overrides                        |
+//                      | Charles Korthout | 0.11  | 02-12-2026     | Allow recorded list restriction chains for substitution                                 |
+//                      | Charles Korthout | 0.12  | 02-12-2026     | Allow recorded union restriction chains for substitution                               |
+//                      | Charles Korthout | 0.13  | 02-12-2026     | Admit substitution through unfaceted union membership                                    |
+//                      | Charles Korthout | 0.14  | 02-12-2026     | Admit explicit block for list and union element declarations                           |
+//                      | Charles Korthout | 0.15  | 02-12-2026     | Share unfaceted union membership with instance-type selection                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
+using System.Collections.Immutable;
 using System.Xml;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 
-internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> resolve)
+internal sealed class NativeElementDeclarations(Func<XName,NativeDecimalSchema> resolve, IReadOnlyDictionary<XName, ImmutableArray<XName>> substitutionMembers)
 {
  internal NativeDecimalSchema Resolve(XName name)=>resolve(name);
+ internal ImmutableDictionary<XName, NativeDeclaration> ResolveSubstitutionMembers(NativeDeclaration head)
+ {
+  if ((head.Block & NativeElementBlock.Substitution) != 0 ||
+   !substitutionMembers.TryGetValue(head.ExpandedName, out var names))
+   return ImmutableDictionary<XName, NativeDeclaration>.Empty;
+
+  var members = ImmutableDictionary.CreateBuilder<XName, NativeDeclaration>();
+  foreach (var name in names)
+  {
+   var member = Resolve(name).Root;
+   if ((head.Block & NativeElementBlock.Restriction) == 0 || ReferenceEquals(member.Type, head.Type))
+    members.Add(name, member);
+  }
+  return members.ToImmutable();
+ }
  internal static NativeElementDeclarations? For(XElement source)=>source.AncestorsAndSelf()
   .Select(e=>e.Annotation<NativeElementDeclarations>()).FirstOrDefault(c=>c is not null);
 }
 
+[Flags]
+internal enum NativeElementBlock { None = 0, Extension = 1, Restriction = 2, Substitution = 4 }
+
 internal sealed partial class NativeDecimalSchema
 {
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex)
+ private static NativeElementBlock ReadElementBlock(XElement source, NativeType type)
+ {
+  if (source.Attribute("block") is not { } attribute)
+  {
+   var schema = source.Ancestors(Xs + "schema").FirstOrDefault();
+   return schema is null ? NativeElementBlock.None : ReadSchemaBlockDefault(schema);
+  }
+
+  Require(type.IsAnyType || !type.IsComplex,
+   "An explicit block is supported only on simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+  return ParseElementBlock(attribute);
+ }
+
+ private static NativeElementBlock ReadSchemaBlockDefault(XElement schema)
+ {
+  if (schema.Attribute("blockDefault") is not { } attribute) return NativeElementBlock.None;
+  return ParseElementBlock(attribute);
+ }
+
+ private static bool IsAdmittedSubstitutionType(NativeType member, NativeType head,
+  IReadOnlyDictionary<XName, NativeType> simple)
+ {
+  if (ReferenceEquals(member, head)) return true;
+
+  var ancestry = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
+  for (NativeType? current = member; current is not null && !current.IsComplex && ancestry.Add(current);)
+  {
+   if (ReferenceEquals(current, head)) return true;
+   current = current.DerivationBase ??
+    (current.BaseName is { } baseName ? simple.GetValueOrDefault(baseName) : null);
+  }
+
+  return HasUnfacetedUnionMembership(head, ancestry);
+ }
+
+ private static bool HasUnfacetedUnionMembership(NativeType head, HashSet<NativeType> ancestry)
+ {
+  if (!head.IsUnion || head.CompoundFacets?.HasFacets == true) return false;
+  var visited = new HashSet<NativeType>(ReferenceEqualityComparer.Instance);
+  return head.UnionMembers.Any(MatchesUnionMember);
+
+  bool MatchesUnionMember(NativeType candidate) => visited.Add(candidate) &&
+   (ancestry.Contains(candidate) || candidate.IsUnion && candidate.CompoundFacets?.HasFacets != true &&
+    candidate.UnionMembers.Any(MatchesUnionMember));
+ }
+
+ private static NativeElementBlock ParseElementBlock(XAttribute attribute)
+ {
+  Require(attribute.Value.Length <= 256, "Element block capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+  var lexical = Collapse(attribute.Value);
+  if (lexical == "#all") return NativeElementBlock.Extension | NativeElementBlock.Restriction | NativeElementBlock.Substitution;
+
+  var flags = NativeElementBlock.None;
+  foreach (var token in lexical.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+  {
+   flags |= token switch
+   {
+    "extension" => NativeElementBlock.Extension,
+    "restriction" => NativeElementBlock.Restriction,
+    "substitution" => NativeElementBlock.Substitution,
+    _ => throw new NativeProfileException(NativeOutcome.Invalid, "Invalid element block token.")
+   };
+  }
+  return flags;
+ }
+
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -38,12 +137,16 @@ internal sealed partial class NativeDecimalSchema
   try{foreach(var part in parts)XmlConvert.VerifyNCName(part);}catch(Exception e) when(e is XmlException or ArgumentException){throw new NativeProfileException(NativeOutcome.Invalid,"Invalid element reference QName.");}
   var ns=parts.Length==1?source.GetDefaultNamespace().NamespaceName:source.GetNamespaceOfPrefix(parts[0])?.NamespaceName;Check(ns is not null,"Unbound element reference prefix.");
   var context=NativeElementDeclarations.For(source);Require(context is not null,"Element reference context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);
-  var plan=context!.Resolve(XName.Get(parts[^1],ns!));var global=plan.Root;
+  var name=XName.Get(parts[^1],ns!);
+  var plan=context!.Resolve(name);var global=plan.Root;
+  var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-  var min=Occurs(source,"minOccurs",1);var max=Occurs(source,"maxOccurs",1);
-  Require(min is 0 or 1 && max is >=1 and <=16 && min<=max,"Element reference occurrence outside the finite profile.",NativeDecimalUnsupportedReason.DeclarationShape);
+  var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
+  Require(min is 0 or 1 && max>=1 && min<=max &&
+   (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && !global.Type.IsComplex),
+   "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
-   {Container=global.Type.IsComplex?plan:null};
+   {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
 }

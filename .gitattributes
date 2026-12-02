@@ -440,3 +440,6 @@ docs/conditional-inclusion-feasibility/** -text whitespace=cr-at-eol
 docs/chameleon-context-preflight/** -text whitespace=cr-at-eol
 # Unified patch context lines deliberately retain their required leading space.
 docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitespace=cr-at-eol,-blank-at-eol
+
+# Preserve the pinned Unicode block data and accompanying license byte-for-byte.
+/src/Bosak.Schema/Assessment/Unicode/*.txt -text

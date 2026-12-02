@@ -1,0 +1,22 @@
+[
+  {
+    "id": "MS-DataTypes2006-07-15/duration_pattern001_1103/duration_pattern001_1103.v",
+    "stage": "frozen-datatype",
+    "caseId": "duration_pattern001_1103.v",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/duration_pattern001_1103/duration_pattern001_1103.v",
+    "stage": "frozen-datatype",
+    "caseId": "duration_pattern001_1103.v",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

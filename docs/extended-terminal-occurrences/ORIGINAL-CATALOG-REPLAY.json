@@ -1,0 +1,62 @@
+[
+  {
+    "id": "MS-DataTypes2006-07-15/anyURI_b005_1355/anyURI_b005_1355.i",
+    "stage": "frozen-datatype",
+    "caseId": "anyURI_b005_1355.i",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/anyURI_b005_1355/anyURI_b005_1355.i",
+    "stage": "frozen-datatype",
+    "caseId": "anyURI_b005_1355.i",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/string_pattern002_1031/string_pattern002_1031.i",
+    "stage": "frozen-datatype",
+    "caseId": "string_pattern002_1031.i",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/string_pattern002_1031/string_pattern002_1031.i",
+    "stage": "frozen-datatype",
+    "caseId": "string_pattern002_1031.i",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/time_minInclusive006_1163/time_minInclusive006_1163.i",
+    "stage": "frozen-datatype",
+    "caseId": "time_minInclusive006_1163.i",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/time_minInclusive006_1163/time_minInclusive006_1163.i",
+    "stage": "frozen-datatype",
+    "caseId": "time_minInclusive006_1163.i",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Invalid",
+    "xmlEqual": null,
+    "error": null
+  }
+]

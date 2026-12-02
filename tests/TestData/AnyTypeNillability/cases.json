@@ -3224,7 +3224,7 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='a' nillable='true' /></xs:schema>",
       "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:nil='true' xmlns:xs='http://www.w3.org/2001/XMLSchema' xsi:type='xs:decimal'></a>",
       "compile": "Valid",
-      "outcome": "Unsupported",
+      "outcome": "Valid",
       "rootScalar": false,
       "rootNilled": true,
       "nilStates": [
@@ -3394,10 +3394,10 @@
     },
     {
       "id": "AN-103",
-      "contract": "anyType value constraints excluded default='x'",
+      "contract": "anyType nil with default='x'",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='a' nillable='true' default='x'/></xs:schema>",
       "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:nil='true' ></a>",
-      "compile": "Unsupported",
+      "compile": "Valid",
       "outcome": "Valid",
       "rootScalar": false,
       "rootNilled": true,
@@ -3423,11 +3423,11 @@
     },
     {
       "id": "AN-104",
-      "contract": "anyType value constraints excluded fixed='x'",
+      "contract": "anyType nil with fixed='x'",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='a' nillable='true' fixed='x'/></xs:schema>",
       "instance": "<a xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:nil='true' ></a>",
-      "compile": "Unsupported",
-      "outcome": "Valid",
+      "compile": "Valid",
+      "outcome": "Invalid",
       "rootScalar": false,
       "rootNilled": true,
       "nilStates": [

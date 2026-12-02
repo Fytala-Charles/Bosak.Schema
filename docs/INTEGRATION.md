@@ -1528,3 +1528,135 @@ Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XS
 ## Bounded chameleon source contexts (29 November 2026)
 
 Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md).
+
+## Unicode digit escape candidate (1 December 2026)
+
+The Unicode digit escape candidate admits the checked-in SKU schema through `NativeSchemaSession` and `NativeSchemaNodeDataSession`. String pattern `\d` accepts Unicode decimal digits and the resulting scalar preserves the original string. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded regex candidate accepts XSD word and nonword escapes through both public facades. Their categories include combining marks and symbols as word characters, and classify underscore as punctuation. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded regex candidate supports XML name-start, name-character and nondigit pattern escapes and their defined complement behavior. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded regex candidate supports positive and complement Unicode category escapes in patterns and classes. Classification uses the runtime Unicode database. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded regex candidate supports positive and complement Unicode block escapes and character-class subtraction. Block names use the case-sensitive XSD grammar and the embedded Unicode 17.0.0 table. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+A document root declared as xs:anyType can select a supported built-in atomic simple type through xsi:type. The selected type governs the value and rejects element children and ordinary attributes. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+A single simple-valued sequence particle can declare a large or unbounded maximum. An instance with more than 16 occurrences receives a representation-capacity diagnostic. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+Integer-family simple-type restrictions can use supported assertions against $value. False assertions and dynamic type errors yield Invalid. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+String-family simple-type restrictions can assert comparisons or suffix checks against $value. Explicit normalize-space affects the assertion and leaves the typed string unchanged. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+Supported anyType roots and sequence terminals validate supplied fixed text and permit supplied content with a default. Empty content requiring insertion remains Unsupported. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+Supported integer-list simple-content extensions can assert count($value) and a bounded every-item modulo predicate. Item reads preserve ordered typed values and original XML. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+A global substitution group member without its own type can use a single same-namespace simple-typed head. Particle substitution remains outside the profile. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+A supported sequence reference can assess direct same-type substitution members. The actual matched declaration supplies value constraints and abstractness, while occurrence bounds come from the reference. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+Supported choice and all references can assess direct same-type substitution members. A head and its member share one reference particle and keep their own declarations. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+Supported global atomic elements honor explicit block flags for head substitution and restricted xsi:type overrides. Members remain independently assessable. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+A substitution-only blockDefault applies to declarations without block. An explicit empty block clears it. Ordinary same-namespace catalog includes require equivalent defaults. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+A direct substitution member may name an admitted atomic type that immediately restricts the head type. Assessment uses member facets and retains the actual declaration. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+A direct substitution member can use a supported atomic type derived through multiple recorded restriction steps. Head restriction blocking still applies. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+A reference to a global head can match a member affiliated through intermediate heads. The referenced head controls blocking, and the matched member supplies the type and value constraints. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+A global member can list several substitution heads. When the member omits its type, it inherits the type of the first named head. That type must qualify for each head. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+A member can declare an inline atomic restriction. The member?s inline type supplies its facets, and the head?s blocking still controls particle matching. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+A global atomic head with final="restriction" rejects direct affiliations that derive their type by restriction. The block attribute controls whether a qualifying member can match a particle. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+A decimal head can accept an eligible integer-family member. The member retains its integer lexical rules, bounds, and typed value. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+Set blockDefault on the schema to control element substitutions and restricted atomic instance-type overrides. An explicit block on a supported element declaration replaces that default. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+A global declaration with an empty substitutionGroup list has no affiliations. Its explicit or inline type applies, and the usual anyType default applies when it has neither. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+A restricted list can substitute for a head declared with its base list type. Validation and typed-item reads use the matched member?s facets and item type. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+A restricted union can substitute for a head declared with its base union type. Assessment applies the matched member?s facets and returns the selected atomic value. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+A union-typed head can accept a member whose type derives from an eligible union member type. Assessment uses the matched element declaration and preserves its typed value. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+List and union heads can declare block for particle matching and final for direct affiliation checks. An explicit block value overrides the schema default. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+A union-typed element can use xsi:type to select an eligible atomic type. The declaration?s restriction block and the selected type?s lexical and value constraints apply. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+A union-typed element can use xsi:type to select an eligible list. The selected list supplies its facets, and the typed-item readers return its items in order. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+A union-typed element can use xsi:type to select an eligible union. The selected union supplies its own facets and determines whether the result is atomic or a list. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+An xs:decimal declaration can use xsi:type to select an eligible integer type. The selected type supplies its lexical rules and bounds, and the original declaration retains its blocking and fixed-value checks. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

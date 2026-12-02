@@ -1,0 +1,64 @@
+{
+  "baselineSourceCandidateDllSha256": "7dc9e748986e9b16bb2637c4f341911012771a34bbcb7f8322cb0e1392eb03f0",
+  "candidateDllSha256": "ff644eb205cae9feac2438854d5d9c11efe1a7a9b8f64b9f46fbe0cf91b035b4",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [
+        {
+          "before": {
+            "id": "ElemDecl/typedef00204m/typeDef00204m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "Attributes",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/typedef00204m/typeDef00204m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/typedef00204m/typeDef00204m1_n",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "Attributes",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/typedef00204m/typeDef00204m1_n",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        }
+      ],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  }
+}

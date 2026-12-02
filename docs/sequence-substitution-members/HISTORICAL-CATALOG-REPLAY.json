@@ -1,0 +1,42 @@
+[
+  {
+    "id": "substitution-separate",
+    "stage": "substitution-historical-authored",
+    "caseId": "substitution-separate",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "substitution-separate",
+    "stage": "substitution-historical-authored",
+    "caseId": "substitution-separate",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "AE-090",
+    "stage": "substitution-historical-authored",
+    "caseId": "AE-090",
+    "data": false,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "AE-090",
+    "stage": "substitution-historical-authored",
+    "caseId": "AE-090",
+    "data": true,
+    "compile": "Valid",
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

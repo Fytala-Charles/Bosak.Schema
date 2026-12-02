@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Preserve original comment and PI nodes while validating content contributions |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.4 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
+//                      | Charles Korthout | 0.5  | 01-12-2026     | Capture explicit block flags with original element declarations                          |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 namespace Bosak.Schema;
@@ -29,7 +30,7 @@ internal sealed partial class NativeDecimalSchema
  private static bool ReadNillable(XElement source)=>source.Attribute("nillable") is { } flag && NilBoolean(flag.Value);
  private static NativeDeclaration ElementDeclaration(XElement source,string name,NativeType type,int min,int max,string ns,NativeDecimalSchema? container=null)
  {
-  var nil=ReadNillable(source);Require(!nil || !type.IsComplex || type.IsAnyType,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);return new NativeDeclaration(name,type,min,max,ns){IsNillable=nil,Container=container,ValueConstraint=CompileValueConstraint(source,type)};
+  var nil=ReadNillable(source);Require(!nil || !type.IsComplex || type.IsAnyType,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);return new NativeDeclaration(name,type,min,max,ns){IsNillable=nil,Container=container,Block=ReadElementBlock(source,type),ValueConstraint=CompileValueConstraint(source,type)};
  }
  private static NativeElementState? NilledState(XElement element,NativeDeclaration declaration,NativeType selected)
  {

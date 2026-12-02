@@ -1476,3 +1476,135 @@ Development 0.55 applies bounded minVersion and maxVersion filtering at fixed XS
 ## Bounded chameleon source contexts (29 November 2026)
 
 Development 0.56 supports bounded chameleon projection for named scalar restrictions in explicit closed catalogs. The source URI and effective namespace govern reuse. Canonical projected types retain a private original-source coordinate. Version filtering precedes projection, and QName literals retain their source scope. [Scope and adoption](chameleon-context/README.md).
+
+## Unicode digit escape candidate (1 December 2026)
+
+The bounded native automaton candidate uses a Unicode-scalar decimal-digit predicate for `\d`. It charges the existing per-character-class-member work budget and keeps the ASCII fast path for numeric lexical alphabets. [Scope and evidence](unicode-digit-pattern/README.md).
+
+## XSD word escape candidate (1 December 2026)
+
+The bounded native automaton applies the runtime Unicode category to each scalar for the XSD word and nonword escapes, using the existing per-member work accounting. [Scope and evidence](word-pattern-escapes/README.md).
+
+## XSD name and nondigit escape candidate (1 December 2026)
+
+The bounded native matcher and native name-family lexical checks share the XML 1.0 name-start and name-character predicates. Pattern name escapes include colon. [Scope and evidence](name-and-nondigit-pattern-escapes/README.md).
+
+## XSD Unicode general-category escape candidate (1 December 2026)
+
+The bounded native matcher compiles each Unicode category or category group into a membership mask, with scalar classification and existing per-member work accounting. [Scope and evidence](unicode-general-category-patterns/README.md).
+
+## XSD Unicode block and class subtraction candidate (1 December 2026)
+
+The bounded native matcher now resolves blocks through an embedded Unicode table and models subtraction as a bounded nested class with shared matching work accounting. [Unicode block evidence](unicode-block-patterns/README.md) ? [Subtraction evidence](character-class-subtraction/README.md).
+
+## Atomic xsi:type selection on anyType roots (1 December 2026)
+
+The document root assessment can route an anyType declaration to the selected built-in atomic validator. Original declaration identity and nillability are retained. [Scope and evidence](anytype-root-scalar-selection/README.md).
+
+## Extended sequence terminal occurrences (1 December 2026)
+
+Single simple-valued sequence particles can retain extended schema maxima with an explicit 16-occurrence assessment limit. Static nested budgets use the capped assessed size. [Scope and evidence](extended-terminal-occurrences/README.md).
+
+## Integer assertion facets (1 December 2026)
+
+Simple-type integer facets use the existing bounded assertion evaluator with a typed value binding and no dynamic context item. Facet inheritance preserves conjunction. [Scope and evidence](integer-assertion-facets/README.md).
+
+## String assertion facets (1 December 2026)
+
+String assertion facets share bounded tokenization with integer assertions and evaluate the typed text using codepoint equality and suffix matching. [Scope and evidence](string-assertion-facets/README.md).
+
+## Provided value constraints on xs:anyType (1 December 2026)
+
+Supported anyType declarations retain bounded raw lexical value constraints. Mixed anyType assessment checks provided fixed text and continues using original nodes. [Scope and evidence](anytype-provided-value-constraints/README.md).
+
+## Integer-list simple-content assertions (1 December 2026)
+
+Bounded simple-content list assertions run over the native typed integer items and are carried with named owner plans. [Scope and evidence](integer-list-content-assertions/README.md).
+
+## Global substitution member type inheritance (1 December 2026)
+
+Global substitution member type defaulting resolves a single closed simple head and retains distinct declaration authority. [Scope and evidence](substitution-member-root-type/README.md).
+
+## Closed sequence substitution (1 December 2026)
+
+Supported sequence particles use a closed map of direct substituting declarations and retain their existing shared occurrence planning. [Scope and evidence](sequence-substitution-members/README.md).
+
+## Closed choice and all substitution (1 December 2026)
+
+Supported sequence, choice and all particles share closed name-to-declaration matching. Choice and all retain independent particle occurrence handling. [Scope and evidence](choice-all-substitution-members/README.md).
+
+## Explicit block controls on global atomic elements (1 December 2026)
+
+Global atomic declarations retain explicit block flags on their canonical identity. Reference expansion and instance type selection consume the relevant flags. [Scope and evidence](global-element-substitution-blocks/README.md).
+
+## Substitution-only schema block defaults (1 December 2026)
+
+Canonical element block flags use an explicit value or the admitted schema default. Closed catalog assembly checks the effective default before flattening ordinary same-namespace includes. [Scope and evidence](schema-substitution-block-default/README.md).
+
+## Direct restriction substitution members (1 December 2026)
+
+The closed substitution compiler verifies explicit direct atomic restriction identity before retaining the member declaration, and filters particle alternatives by the head block flags. [Scope and evidence](direct-restriction-substitution-members/README.md).
+
+## Atomic restriction-chain substitution (2 December 2026)
+
+The closed substitution compiler resolves recorded atomic restriction chains by canonical type identity and uses a visited set. [Scope and evidence](atomic-restriction-chain-substitution/README.md).
+
+## Transitive substitution affiliations (2026-12-02)
+
+The closed element compiler indexes each member under every reachable substitution head within the declaration budget. It rejects missing heads and cycles before resolving element plans. [Scope and evidence](substitution-affiliation-chains/ADOPTION.md).
+
+## Multiple substitution heads (2026-12-02)
+
+The closed element compiler walks every affiliation edge and indexes a member once per reachable head, including when several paths converge. [Scope and evidence](multiple-substitution-heads/ADOPTION.md).
+
+## Inline substitution member types (2026-12-02)
+
+The substitution compiler reuses the existing anonymous simple-type plans and validates their recorded derivation against each head. [Scope and evidence](inline-substitution-member-types/ADOPTION.md).
+
+## Element final for substitution affiliations (2026-12-02)
+
+The closed element compiler records explicit restriction exclusions separately from the particle blocking flags. It checks each direct affiliation after confirming type eligibility. [Scope and evidence](element-substitution-final/ADOPTION.md).
+
+## Integer substitution under decimal heads (2026-12-02)
+
+The native type graph records the integer-to-decimal restriction on the canonical integer type. Both substitution affiliations and instance-type indexing read that relationship. [Scope and evidence](integer-decimal-substitution/ADOPTION.md).
+
+## Schema-wide element blocking (2026-12-02)
+
+Schema block defaults use the declaration block parser. Atomic instance-type resolution checks the canonical element flags, including for built-in atomic overrides on anyType roots. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The compiler omits empty QName lists from the affiliation graph and resolves their declarations through the ordinary type selection path. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).
+
+## List restrictions in substitution groups (2026-12-02)
+
+The substitution compiler follows canonical restriction ancestry for both atomic and list types. [Scope and evidence](list-restriction-substitution/ADOPTION.md).
+
+## Union restrictions in substitution groups (2026-12-02)
+
+The substitution compiler follows the canonical base chain for supported simple-type restrictions, including union restrictions. [Scope and evidence](union-restriction-substitution/ADOPTION.md).
+
+## Union membership in substitution groups (2026-12-02)
+
+Substitution eligibility compares the member?s recorded ancestry with the canonical types reachable through unfaceted unions. [Scope and evidence](union-membership-substitution/ADOPTION.md).
+
+## Explicit blocking on list and union elements (2026-12-02)
+
+List and union declarations use the existing element blocking flags and direct-affiliation exclusions. [Scope and evidence](compound-element-substitution-controls/ADOPTION.md).
+
+## Atomic xsi:type selection through union membership (2026-12-02)
+
+Instance-type selection shares the unfaceted union membership check with substitution affiliation and validates against the selected atomic type. [Scope and evidence](union-member-instance-type/ADOPTION.md).
+
+## List xsi:type selection through union membership (2026-12-02)
+
+Instance-type selection routes an eligible list through the existing compound assessment and typed item readers. [Scope and evidence](list-member-instance-type/ADOPTION.md).
+
+## Union-valued xsi:type through union membership (2026-12-02)
+
+Instance-type selection shares the compound assessment path when the selected member is itself a union. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+Instance-type resolution uses the canonical integer-to-decimal derivation edge and retains the integer typed representation for accepted overrides. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

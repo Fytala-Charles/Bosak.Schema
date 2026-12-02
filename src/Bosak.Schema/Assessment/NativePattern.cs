@@ -17,10 +17,17 @@
 //                      | Charles Korthout | 0.4   | 24-11-2026     | Share schema base-literal pattern work and cancellation across date types |
 //                      | Charles Korthout | 0.5   | 25-11-2026     | Preserve bounded list/union types and ordered selected member facts |
 //                      | Charles Korthout | 0.6 | 26-11-2026     | Admit digit escapes only for already validated numeric lexical alphabets |
+//                      | Charles Korthout | 0.7   | 01-12-2026     | Match XSD digit escapes against Unicode decimal digits                                   |
+//                      | Charles Korthout | 0.8   | 01-12-2026     | Support XSD word and nonword escapes                                                     |
+//                      | Charles Korthout | 0.9   | 01-12-2026     | Support the remaining XSD multi-character escapes                                        |
+//                      | Charles Korthout | 0.10  | 01-12-2026     | Support Unicode general categories and complements                                       |
+//                      | Charles Korthout | 0.11  | 01-12-2026     | Support bounded nested character-class subtraction                                      |
+//                      | Charles Korthout | 0.12  | 01-12-2026     | Support Unicode block names and their complements                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Text;
 namespace Bosak.Schema;
 
@@ -56,24 +63,62 @@ internal sealed class NativePattern
         "Pattern representation/work capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
     private static void Valid(bool value)
     { if (!value) throw new NativeProfileException(NativeOutcome.Invalid, "Malformed bounded XSD pattern.", NativeDecimalUnsupportedReason.ValueType); }
-    private static void Unsupported() => throw new NativeProfileException(NativeOutcome.Unsupported,
-        "Pattern syntax is outside the finite subset.", NativeDecimalUnsupportedReason.ValueType);
-    private sealed record Member(int Low, int High, int Mode = 0)
-    { internal bool Single => Mode == 0 && Low == High; }
-    private sealed record Set(ImmutableArray<Member> Members, bool Negative = false)
+    private enum MemberKind
     {
-        internal bool Match(int value, NativePatternBudget budget)
+        Range, Space, NonSpace, DecimalDigit, NonDecimalDigit, Word, NonWord,
+        NameStart, NonNameStart, NameCharacter, NonNameCharacter, Category, NonCategory,
+        Block, NonBlock, LegacyPrivateUseBlock, NonLegacyPrivateUseBlock
+    }
+
+    private sealed record Member(int Low, int High, MemberKind Kind = MemberKind.Range, int CategoryMask = 0)
+    { internal bool Single => Kind == MemberKind.Range && Low == High; }
+    private sealed record Set(ImmutableArray<Member> Members, bool Negative = false, Set? Excluded = null)
+    {
+        internal bool Match(Rune rune, NativePatternBudget budget)
         {
             bool found = false;
             foreach (var member in Members)
             {
-                budget.Tick(); bool space = value is 0x20 or 9 or 10 or 13;
-                if (member.Mode == 1 ? space : member.Mode == 2 ? !space : value >= member.Low && value <= member.High)
+                budget.Tick();
+                bool matches = member.Kind switch
+                {
+                    MemberKind.Space => rune.Value is 0x20 or 9 or 10 or 13,
+                    MemberKind.NonSpace => rune.Value is not (0x20 or 9 or 10 or 13),
+                    MemberKind.DecimalDigit => Rune.IsDigit(rune),
+                    MemberKind.NonDecimalDigit => !Rune.IsDigit(rune),
+                    MemberKind.NameStart => NativeInterchangeParser.IsXmlNameStart(rune.Value, allowColon: true),
+                    MemberKind.NonNameStart => !NativeInterchangeParser.IsXmlNameStart(rune.Value, allowColon: true),
+                    MemberKind.NameCharacter => NativeInterchangeParser.IsXmlNameCharacter(rune.Value, allowColon: true),
+                    MemberKind.NonNameCharacter => !NativeInterchangeParser.IsXmlNameCharacter(rune.Value, allowColon: true),
+                    MemberKind.Category => (member.CategoryMask & CategoryBit(Rune.GetUnicodeCategory(rune))) != 0,
+                    MemberKind.NonCategory => (member.CategoryMask & CategoryBit(Rune.GetUnicodeCategory(rune))) == 0,
+                    MemberKind.Block => rune.Value >= member.Low && rune.Value <= member.High,
+                    MemberKind.NonBlock => rune.Value < member.Low || rune.Value > member.High,
+                    MemberKind.LegacyPrivateUseBlock => IsLegacyPrivateUse(rune.Value),
+                    MemberKind.NonLegacyPrivateUseBlock => !IsLegacyPrivateUse(rune.Value),
+                    MemberKind.Word => IsWord(rune),
+                    MemberKind.NonWord => !IsWord(rune),
+                    _ => rune.Value >= member.Low && rune.Value <= member.High
+                };
+                if (matches)
                 { found = true; break; }
             }
-            return Negative ? !found : found;
+            return (Negative ? !found : found) && !(Excluded?.Match(rune, budget) ?? false);
         }
+
+        private static bool IsLegacyPrivateUse(int value) => value is
+            >= 0xE000 and <= 0xF8FF or >= 0xF0000 and <= 0xFFFFD or >= 0x100000 and <= 0x10FFFD;
+
+        // XSD word characters comprise the Unicode Letter, Mark, Number and Symbol categories.
+        private static bool IsWord(Rune rune) => Rune.GetUnicodeCategory(rune) is
+            >= UnicodeCategory.UppercaseLetter and <= UnicodeCategory.OtherNumber
+            or >= UnicodeCategory.MathSymbol and <= UnicodeCategory.OtherSymbol;
     }
+    private static int CategoryBit(UnicodeCategory category) => 1 << (int)category;
+
+    private static int CategoryRange(UnicodeCategory first, UnicodeCategory last) =>
+        (CategoryBit(last) - CategoryBit(first)) | CategoryBit(last);
+
     private abstract record Tree;
     private sealed record Empty : Tree;
     private sealed record Atom(Set Characters) : Tree;
@@ -143,7 +188,7 @@ internal sealed class NativePattern
             {
                 budget.Tick();
                 if (!active[i] || states[i].Characters is not { } set) continue;
-                if (set.Match(rune.Value, budget)) next.Add(states[i].Next);
+                if (set.Match(rune, budget)) next.Add(states[i].Next);
             }
             if (next.Count == 0) return false;
             active = Closure(next);
@@ -205,8 +250,22 @@ internal sealed class NativePattern
                 Valid(index < text.Length); char code = text[index++];
                 if (numericAlphabet && code == 'd') return new(new(0x30, 0x39));
                 if (numericAlphabet && code == 'p' && text.AsSpan(index).StartsWith("{Nd}", StringComparison.Ordinal)) { index += 4; return new(new(0x30, 0x39)); }
-                if (code is 'd' or 'D' or 'w' or 'W' or 'i' or 'I' or 'c' or 'C' or 'p' or 'P') Unsupported();
-                if (code is 's' or 'S') return new(new(0, 0, code == 's' ? 1 : 2));
+                var kind = code switch
+                {
+                    'd' => MemberKind.DecimalDigit,
+                    'D' => MemberKind.NonDecimalDigit,
+                    'w' => MemberKind.Word,
+                    'W' => MemberKind.NonWord,
+                    'i' => MemberKind.NameStart,
+                    'I' => MemberKind.NonNameStart,
+                    'c' => MemberKind.NameCharacter,
+                    'C' => MemberKind.NonNameCharacter,
+                    's' => MemberKind.Space,
+                    'S' => MemberKind.NonSpace,
+                    _ => MemberKind.Range
+                };
+                if (kind != MemberKind.Range) return new(new(0, 0, kind));
+                if (code is 'p' or 'P') return Category(code == 'P');
                 int value = code switch { 'n' => 10, 'r' => 13, 't' => 9, _ => code };
                 Valid("nrt\\|.-^?*+{}()[]".Contains(code)); return new(new(value, value));
             }
@@ -214,24 +273,108 @@ internal sealed class NativePattern
             Valid(Rune.TryGetRuneAt(text, index, out var rune)); index += rune.Utf16SequenceLength;
             return new(new(rune.Value, rune.Value), rune.Value == '-');
         }
+        private Part Category(bool complement)
+        {
+            Valid(Take('{'));
+            int end = text.IndexOf('}', index);
+            Valid(end >= 0);
+            var name = text.AsSpan(index, end - index);
+            index = end + 1;
+
+            int mask = name switch
+            {
+                "L" => CategoryRange(UnicodeCategory.UppercaseLetter, UnicodeCategory.OtherLetter),
+                "Lu" => CategoryBit(UnicodeCategory.UppercaseLetter),
+                "Ll" => CategoryBit(UnicodeCategory.LowercaseLetter),
+                "Lt" => CategoryBit(UnicodeCategory.TitlecaseLetter),
+                "Lm" => CategoryBit(UnicodeCategory.ModifierLetter),
+                "Lo" => CategoryBit(UnicodeCategory.OtherLetter),
+                "M" => CategoryRange(UnicodeCategory.NonSpacingMark, UnicodeCategory.EnclosingMark),
+                "Mn" => CategoryBit(UnicodeCategory.NonSpacingMark),
+                "Mc" => CategoryBit(UnicodeCategory.SpacingCombiningMark),
+                "Me" => CategoryBit(UnicodeCategory.EnclosingMark),
+                "N" => CategoryRange(UnicodeCategory.DecimalDigitNumber, UnicodeCategory.OtherNumber),
+                "Nd" => CategoryBit(UnicodeCategory.DecimalDigitNumber),
+                "Nl" => CategoryBit(UnicodeCategory.LetterNumber),
+                "No" => CategoryBit(UnicodeCategory.OtherNumber),
+                "P" => CategoryRange(UnicodeCategory.ConnectorPunctuation, UnicodeCategory.OtherPunctuation),
+                "Pc" => CategoryBit(UnicodeCategory.ConnectorPunctuation),
+                "Pd" => CategoryBit(UnicodeCategory.DashPunctuation),
+                "Ps" => CategoryBit(UnicodeCategory.OpenPunctuation),
+                "Pe" => CategoryBit(UnicodeCategory.ClosePunctuation),
+                "Pi" => CategoryBit(UnicodeCategory.InitialQuotePunctuation),
+                "Pf" => CategoryBit(UnicodeCategory.FinalQuotePunctuation),
+                "Po" => CategoryBit(UnicodeCategory.OtherPunctuation),
+                "Z" => CategoryRange(UnicodeCategory.SpaceSeparator, UnicodeCategory.ParagraphSeparator),
+                "Zs" => CategoryBit(UnicodeCategory.SpaceSeparator),
+                "Zl" => CategoryBit(UnicodeCategory.LineSeparator),
+                "Zp" => CategoryBit(UnicodeCategory.ParagraphSeparator),
+                "S" => CategoryRange(UnicodeCategory.MathSymbol, UnicodeCategory.OtherSymbol),
+                "Sm" => CategoryBit(UnicodeCategory.MathSymbol),
+                "Sc" => CategoryBit(UnicodeCategory.CurrencySymbol),
+                "Sk" => CategoryBit(UnicodeCategory.ModifierSymbol),
+                "So" => CategoryBit(UnicodeCategory.OtherSymbol),
+                "C" => CategoryBit(UnicodeCategory.Control) | CategoryBit(UnicodeCategory.Format) |
+                    CategoryBit(UnicodeCategory.PrivateUse) | CategoryBit(UnicodeCategory.OtherNotAssigned),
+                "Cc" => CategoryBit(UnicodeCategory.Control),
+                "Cf" => CategoryBit(UnicodeCategory.Format),
+                "Co" => CategoryBit(UnicodeCategory.PrivateUse),
+                "Cn" => CategoryBit(UnicodeCategory.OtherNotAssigned),
+                _ => 0
+            };
+            if (mask == 0 && name.Length > 2 && name.StartsWith("Is", StringComparison.Ordinal) &&
+                name[2..].IndexOfAnyExcept("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-") < 0)
+                return Block(name[2..], complement);
+            Valid(mask != 0);
+            return new(new(0, 0, complement ? MemberKind.NonCategory : MemberKind.Category, mask));
+        }
+
+        private static Part Block(ReadOnlySpan<char> name, bool complement)
+        {
+            if (name.SequenceEqual("PrivateUse"))
+                return new(new(0, 0, complement ? MemberKind.NonLegacyPrivateUseBlock : MemberKind.LegacyPrivateUseBlock));
+            if (NativeUnicodeBlocks.TryGet(name, out var range))
+                return new(new(range.Low, range.High, complement ? MemberKind.NonBlock : MemberKind.Block));
+
+            // Both forms of an unknown block escape match every scalar under the XSD default.
+            return new(new(0, 0x10FFFF, MemberKind.Block));
+        }
+
+        private bool SubtractionAhead => Current == '-' && index + 1 < text.Length && text[index + 1] == '[';
+
         private Set Class()
         {
-            bool negative = Take('^'); var members = ImmutableArray.CreateBuilder<Member>();
-            while (index < text.Length && Current != ']')
+            bool negative = Take('^');
+            var members = ImmutableArray.CreateBuilder<Member>();
+            while (index < text.Length && Current != ']' && !SubtractionAhead)
             {
-                compilation.Check(); if (Current == '-' && index + 1 < text.Length && text[index + 1] == '[') Unsupported();
+                compilation.Check();
                 var first = Character();
-                if (first.Value.Single && Current == '-' && index + 1 < text.Length && text[index + 1] != ']')
+                if (first.Value.Single && Current == '-' && index + 1 < text.Length &&
+                    text[index + 1] != ']' && !SubtractionAhead &&
+                    !text.AsSpan(index).StartsWith("--[", StringComparison.Ordinal))
                 {
-                    if (text[index + 1] == '[' || text[index + 1] == '-' && index + 2 < text.Length && text[index + 2] == '[') Unsupported();
-                    index++; var last = Character();
-                    Valid(first.Value.Single && last.Value.Single && !first.RawDash && !last.RawDash && first.Value.Low <= last.Value.Low);
+                    index++;
+                    var last = Character();
+                    Valid(last.Value.Single && !first.RawDash && !last.RawDash && first.Value.Low <= last.Value.Low);
                     members.Add(new(first.Value.Low, last.Value.Low));
                 }
                 else members.Add(first.Value);
                 Capacity(members.Count <= 16);
             }
-            Valid(members.Count != 0 && Take(']')); return new(members.ToImmutable(), negative);
+
+            Valid(members.Count != 0);
+            Set? excluded = null;
+            if (SubtractionAhead)
+            {
+                Capacity(++depth <= 8);
+                index += 2;
+                excluded = Class();
+                depth--;
+            }
+
+            Valid(Take(']'));
+            return new(members.ToImmutable(), negative, excluded);
         }
     }
 }

@@ -249,8 +249,8 @@
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='A'><xs:restriction base='xs:boolean'></xs:restriction></xs:simpleType><xs:simpleType name='D'><xs:restriction base='A'><xs:pattern value='\\d+'/></xs:restriction></xs:simpleType><xs:element name='r' type='D'/></xs:schema>",
       "instance": "<r>true</r>",
       "site": "root",
-      "proposedCompile": "Unsupported",
-      "proposedAssessment": null,
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Invalid",
       "expectedBoolean": true
     },
     {

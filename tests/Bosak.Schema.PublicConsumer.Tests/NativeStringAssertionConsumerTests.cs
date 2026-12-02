@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 01-12-2026     | Verify string assertion facets and typed whitespace through both facades                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -93,5 +94,62 @@ public sealed class NativeStringAssertionConsumerTests
         using var cancelled=new CancellationTokenSource();cancelled.Cancel();
         if(nodeData){using var session=NativeSchemaNodeDataSession.Create(schema,Options()).Value!;Assert.Throws<OperationCanceledException>(()=>session.Assess("<r><v>A</v></r>",Context,cancelled.Token));Assert.Null(session.Assess("<r><v>A</v><v>A</v></r>",Context).Value);using var doc=session.Assess("<r><v>A</v></r>",Context).Value!;Assert.Equal("A",doc.ReadElement([0]).StringValue);}
         else{using var session=NativeSchemaSession.Create(schema,Options()).Value!;Assert.Throws<OperationCanceledException>(()=>session.Assess("<r><v>A</v></r>",Context,cancelled.Token));var invalid=session.Assess("<r><v>A</v><v>A</v></r>",Context);Assert.Equal(NativeSchemaOutcome.Invalid,invalid.Outcome);Assert.Null(invalid.Value);using var doc=session.Assess("<r><v>A</v></r>",Context).Value!;Assert.Equal("A",doc.ReadScalar(0).StringValue);}
+    }
+    /// <summary>Checks value-only string assertions and original scalar projections in both facades.</summary>
+    /// <param name="baseName">Built-in string-family base.</param>
+    /// <param name="predicate">Local assertion expression.</param>
+    /// <param name="text">Original text.</param>
+    /// <param name="expectedValue">Expected typed value, or null for a rejected instance.</param>
+    [Theory]
+    [InlineData("string", "$value eq '100'", "100", "100")]
+    [InlineData("string", "$value = '100'", " 100 ", null)]
+    [InlineData("string", "normalize-space($value) = '100'", "\t 100 \n", "\t 100 \n")]
+    [InlineData("token", "$value eq 'a b'", "\t a \t b \n", "a b")]
+    [InlineData("string", "ends-with($value, 'xyz')", "xyZ", null)]
+    [InlineData("string", "ends-with($value, '')", "anything", "anything")]
+    [InlineData("string", "$value = 'can''t'", "can't", "can't")]
+    [InlineData("string", "$value = 'forbidden'", "forbidden", null)]
+    public void StringAssertionFacetsBindTypedValues(string baseName, string predicate, string text, string? expectedValue)
+    {
+        XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+        var schema = new XElement(xs + "schema", new XAttribute(XNamespace.Xmlns + "xs", xs.NamespaceName),
+            new XElement(xs + "simpleType", new XAttribute("name", "Base"),
+                new XElement(xs + "restriction", new XAttribute("base", $"xs:{baseName}"),
+                    new XElement(xs + "assertion", new XAttribute("test", "normalize-space($value) ne 'forbidden'")))),
+            new XElement(xs + "simpleType", new XAttribute("name", "Checked"),
+                new XElement(xs + "restriction", new XAttribute("base", "Base"),
+                    new XElement(xs + "assertion", new XAttribute("test", predicate)))),
+            new XElement(xs + "element", new XAttribute("name", "v"), new XAttribute("type", "Checked")));
+        var xml = new XElement("v", text, new XComment("retained")).ToString(SaveOptions.DisableFormatting);
+        var expected = expectedValue is null ? NativeSchemaOutcome.Invalid : NativeSchemaOutcome.Valid;
+
+        var scalar = NativeSchemaSession.Create(schema.ToString(), Options());
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(scalar.Value);
+        var scalarResult = scalarSession.Assess(xml, Context);
+        using var scalarDocument = scalarResult.Value;
+        Assert.Equal(expected, scalarResult.Outcome);
+
+        var data = NativeSchemaNodeDataSession.Create(schema.ToString(), Options());
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(data.Value);
+        var dataResult = dataSession.Assess(xml, Context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(expected, dataResult.Outcome);
+
+        if (expectedValue is null)
+        {
+            Assert.Null(scalarDocument);
+            Assert.Null(dataDocument);
+        }
+        else
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
+            Assert.Equal(expectedValue, scalarDocument.ReadRootScalar().StringValue);
+            Assert.Equal(expectedValue, dataDocument.ReadElement([]).StringValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml, LoadOptions.PreserveWhitespace),
+                XElement.Parse(dataDocument.ExportXml(), LoadOptions.PreserveWhitespace)));
+        }
     }
 }

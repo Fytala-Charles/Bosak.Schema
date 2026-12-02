@@ -19,6 +19,8 @@
 //                      | Charles Korthout | 0.6   | 26-11-2026     | Preserve bounded exact native duration values and provenance |
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      | Charles Korthout | 0.8 | 26-11-2026     | Keep identity value constraints outside the admitted provided-value profile |
+//                      | Charles Korthout | 0.9  | 01-12-2026     | Capture bounded lexical value constraints for anyType                                    |
+//                      | Charles Korthout | 0.10  | 02-12-2026     | Compare fixed decimal values with selected integer values exactly                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -43,8 +45,15 @@ internal sealed partial class NativeDecimalSchema
  {
   var fixedValue=source.Attribute("fixed");var defaultValue=source.Attribute("default");Check(fixedValue is null || defaultValue is null,"Default and fixed are mutually exclusive.");if(fixedValue is null && defaultValue is null)return null;
   Require(!ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
-  Require(!type.IsComplex,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+  Require(!type.IsComplex || type.IsAnyType,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
+  if (type.IsAnyType)
+  {
+   Require(text.Length <= context.MaxStringCharacters, "AnyType value constraint literal capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+   return new(fixedValue is not null, Decimal: null, Text: text, Boolean: null, Integer: null,
+    Date: null, Calendar: null, Interchange: null, Compound: null, Uri: null, Floating: null, Duration: null, Gregorian: null);
+  }
+
   // This scratch declaration is only a pure literal parser input, never registered or issued as a component.
   var scratch=new NativeDeclaration("literal",type,1,1);var parser=new NativeDecimalSchema(scratch,[],[],context.Limits){maxStringCharacters=context.MaxStringCharacters};var value=parser.AssessScalar(text,scratch,context.PatternBudget,source);
   return new(fixedValue is not null,value.TypedValue,value.StringValue,value.BooleanValue,value.IntegerValue,value.DateValue,value.CalendarValue,value.InterchangeValue,type.IsCompound?value:null,value.UriValue,value.FloatingValue,value.DurationValue,value.GregorianValue);
@@ -62,7 +71,11 @@ internal sealed partial class NativeDecimalSchema
   if(expected.Floating is { } floating && actual.FloatingValue is { } otherFloating)return floating.SameSchemaValue(otherFloating);
   if(expected.Compound is { } compound)return NativeCompoundEquality.Equal(compound,actual);
   if(expected.Interchange is { } interchange && actual.InterchangeValue is { } otherInterchange)return interchange.ValueEquals(otherInterchange);
-  if(expected.Decimal is { } a && actual.TypedValue is { } b)return a.Coefficient==b.Coefficient && a.Scale==b.Scale;
+  if(expected.Decimal is { } a)
+  {
+   if(actual.TypedValue is { } b)return a.Coefficient==b.Coefficient && a.Scale==b.Scale;
+   if(actual.IntegerValue is { } whole)return a.Coefficient==whole*System.Numerics.BigInteger.Pow(10,a.Scale);
+  }
   if(expected.Text is { } x && actual.StringValue is { } y)return string.Equals(x,y,StringComparison.Ordinal);
   if(expected.Boolean is { } logical && actual.BooleanValue is { } otherLogical)return logical==otherLogical;
   if(expected.Integer is { } integer && actual.IntegerValue is { } otherInteger)return integer==otherInteger;

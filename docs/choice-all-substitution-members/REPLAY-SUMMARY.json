@@ -1,0 +1,31 @@
+{
+  "baselineSourceCandidateDllSha256": "65671980c7398ad0bd6e31e20463c98f12df73ffc94dd4c10eca0f33b56c0204",
+  "candidateDllSha256": "3e8b15a4fe715672bb4af6640fea4f0ed2e18348594dac843eb2a192d14a58fe",
+  "cohorts": {
+    "pilot": {
+      "rows": 21,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded1": {
+      "rows": 68,
+      "changes": [],
+      "errors": 0
+    },
+    "expanded2": {
+      "rows": 61,
+      "changes": [],
+      "errors": 0
+    },
+    "datatype": {
+      "rows": 598,
+      "changes": [],
+      "errors": 0
+    },
+    "beta-scope": {
+      "rows": 8,
+      "changes": [],
+      "errors": 0
+    }
+  }
+}
