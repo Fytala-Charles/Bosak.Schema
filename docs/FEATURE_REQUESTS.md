@@ -1582,3 +1582,7 @@ The bounded native substitution profile now supports integer-family members for 
 ## Schema-wide element blocking (2026-12-02)
 
 The bounded native profile now admits schema-level block defaults for the supported element substitution and atomic instance-type routes. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The bounded native substitution profile now accepts empty and XML-whitespace-only head lists. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).

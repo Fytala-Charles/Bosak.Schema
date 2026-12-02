@@ -1624,3 +1624,7 @@ A decimal head can accept an eligible integer-family member. The member retains 
 ## Schema-wide element blocking (2026-12-02)
 
 Set blockDefault on the schema to control element substitutions and restricted atomic instance-type overrides. An explicit block on a supported element declaration replaces that default. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+A global declaration with an empty substitutionGroup list has no affiliations. Its explicit or inline type applies, and the usual anyType default applies when it has neither. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).

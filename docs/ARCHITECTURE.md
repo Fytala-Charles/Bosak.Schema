@@ -1572,3 +1572,7 @@ The native type graph records the integer-to-decimal restriction on the canonica
 ## Schema-wide element blocking (2026-12-02)
 
 Schema block defaults use the declaration block parser. Atomic instance-type resolution checks the canonical element flags, including for built-in atomic overrides on anyType roots. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The compiler omits empty QName lists from the affiliation graph and resolves their declarations through the ordinary type selection path. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).

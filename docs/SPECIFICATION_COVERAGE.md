@@ -114,3 +114,7 @@ The native profile includes the built-in integer-to-decimal restriction edge whe
 ## Schema-wide element blocking (2026-12-02)
 
 The native profile implements schema block defaults for admitted substitution-group matching and atomic instance-type selection. Complex derivation remains outside this slice. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The native profile treats a zero-item substitutionGroup QName list as an empty affiliation set within the existing declaration and lexical bounds. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).

@@ -1752,3 +1752,7 @@ The integer-to-decimal substitution candidate follows f190664290973d1d924246a021
 ## Schema-wide element blocking (2026-12-02)
 
 The schema block default candidate follows 8427f2a708e5cacff18ab0fae9a2b5db27250da3. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](schema-block-default/ADOPTION.md).
+
+## Empty substitution-head lists (2026-12-02)
+
+The empty substitution-head list candidate follows 60f6d79d70fe9b34a817224eeb7ea6b8738e8c5b. Verification exercises both public catalog facades and the existing frozen replays. [Scope and evidence](empty-substitution-head-lists/ADOPTION.md).

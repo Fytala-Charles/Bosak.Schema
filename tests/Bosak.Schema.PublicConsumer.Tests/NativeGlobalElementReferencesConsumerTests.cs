@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 02-12-2026     | Distinguish final affiliation exclusions from particle blocking                           |
 //                      | Charles Korthout | 0.13  | 02-12-2026     | Verify integer-family substitution for decimal heads                                     |
 //                      | Charles Korthout | 0.14  | 02-12-2026     | Verify schema-wide blocking and declaration override precedence                          |
+//                      | Charles Korthout | 0.15  | 02-12-2026     | Verify empty affiliation lists and ordinary type selection                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -940,6 +941,55 @@ public sealed class NativeGlobalElementReferencesConsumerTests
             </xs:schema>
             """;
         xml = xml.Insert(xml.IndexOfAny([' ', '>']), $" xmlns:xs='{Xsd}' xmlns:xsi='{Xsi}'");
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var scalar = NativeSchemaSession.Create(uri, catalog, Options);
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+        using var dataSession = data.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalarResult = scalarSession.Assess(xml, context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(xml, context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+    }
+
+    /// <summary>Checks that an empty head list leaves the ordinary type and particle rules in force.</summary>
+    /// <param name="list">The empty or whitespace-only QName list.</param>
+    /// <param name="xml">The document under assessment.</param>
+    /// <param name="outcome">The expected outcome.</param>
+    [Theory]
+    [InlineData("", "<standalone>3</standalone>", NativeSchemaOutcome.Valid)]
+    [InlineData(" &#x9;&#xD;&#xA; ", "<standalone>three</standalone>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<r><standalone>3</standalone></r>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", "<r><member>3</member></r>", NativeSchemaOutcome.Valid)]
+    [InlineData(" &#x9; ", "<unconstrained extra='value'><unknown/></unconstrained>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "<inline>3</inline>", NativeSchemaOutcome.Valid)]
+    [InlineData("", "<inline>4</inline>", NativeSchemaOutcome.Invalid)]
+    public void EmptySubstitutionHeadList(string list, string xml, NativeSchemaOutcome outcome)
+    {
+        const string uri = "https://example.test/empty-head-list.xsd";
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="head" type="xs:integer"/>
+              <xs:element name="member" substitutionGroup="head"/>
+              <xs:element name="standalone" type="xs:integer" substitutionGroup="{list}"/>
+              <xs:element name="unconstrained" substitutionGroup="{list}"/>
+              <xs:element name="inline" substitutionGroup="{list}">
+                <xs:simpleType><xs:restriction base="xs:integer">
+                  <xs:maxInclusive value="3"/>
+                </xs:restriction></xs:simpleType>
+              </xs:element>
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                <xs:element ref="head"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
         var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
         var scalar = NativeSchemaSession.Create(uri, catalog, Options);
         using var scalarSession = scalar.Value;

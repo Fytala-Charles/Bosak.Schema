@@ -72,6 +72,7 @@
 //                      | Charles Korthout | 0.56  | 02-12-2026     | Resolve multiple substitution heads and inherit the first head type                      |
 //                      | Charles Korthout | 0.57  | 02-12-2026     | Admit inline atomic restrictions on substitution members                                 |
 //                      | Charles Korthout | 0.58  | 02-12-2026     | Enforce explicit element final on direct substitution affiliations                       |
+//                      | Charles Korthout | 0.59  | 02-12-2026     | Treat empty QName lists as having no substitution affiliations                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Xml.Linq;
@@ -148,8 +149,7 @@ internal sealed partial class NativeDecimalSchema
             cancellationToken.ThrowIfCancellationRequested();
             Require(affiliation.Value.Length <= 256, "Substitution affiliation capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             var tokens = Collapse(affiliation.Value).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            Require(tokens.Length != 0,
-                "The profile requires at least one substitution head.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (tokens.Length == 0) continue;
             var heads = tokens.Select(token => ResolveTypeQName(declaration, token)).ToArray();
             Require(heads.All(head => head.NamespaceName == targetNamespace),
                 "Cross-namespace substitution affiliation is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
