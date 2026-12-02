@@ -1788,3 +1788,7 @@ The nested union instance-type candidate follows 5e1101964d16a917985d89175d7e728
 ## Integer xsi:type on decimal declarations (2026-12-02)
 
 The integer instance-type candidate follows 0e88c4d5b4df7ed630b5884c3c3b5dc8c02940e6. Verification covers both public facades and the existing frozen replays. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).
+
+## Orders catalog mixed-content occurrences (2026-12-02)
+
+The orders candidate was selected from a clean restore of the published 0.56.0-beta.1 package. The unchanged orders schema and instance advance from Unsupported to Valid in both catalog facades. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).

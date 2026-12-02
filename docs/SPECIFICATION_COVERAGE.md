@@ -150,3 +150,7 @@ The native profile implements atomic, list, and union xsi:type overrides through
 ## Integer xsi:type on decimal declarations (2026-12-02)
 
 The native profile implements integer-family xsi:type selection on built-in decimal declarations and compares explicit integer content with fixed decimal values exactly. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).
+
+## Orders catalog mixed-content occurrences (2026-12-02)
+
+The native profile can assess the original orders catalog within the existing scalar budget. Extended sole scalar sequences under mixed parents reserve one of the 16 slots for the parent. [Scope and evidence](orders-mixed-occurrences/ADOPTION.md).
