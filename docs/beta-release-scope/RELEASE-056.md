@@ -37,3 +37,9 @@ The hosted controller pins the merged source and checks the exact package catalo
 The [first hosted preparation](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/46869335648) passed source, package consumer, and retained legacy tests. Its published-alpha binary swap failed 14 of 23 checks because the old Core 1.81.2 runtime lacks types required by the 0.56 package. The controller now rebuilds the same pinned consumer project against two clean package restores. It compares all 23 results and verifies the candidate upgrade uses the same package and signed Core 1.86.0 payloads as the main consumer suite.
 
 The original alpha control asserts Core 1.81.2. The upgrade checkout changes exactly that assertion to Core 1.86.0. All other checks and the original source revision are preserved.
+
+## Orders workflow in 0.56.0-beta.2
+
+[PR #140](https://github.com/Fytala-Charles/Bosak.Schema/pull/140) merged as `a426e6331db1a1e830aaf3e2f2724518bacec90e` after hosted verification. The original orders catalog is admitted through both public facades. A mixed note may contain up to 15 children in an extended sole scalar sequence, with the remaining scalar slot reserved for the parent. The runtime reports an explicit capacity refusal above that bound. [Orders conformance evidence](../orders-mixed-occurrences/ADOPTION.md)
+
+The beta.2 controller pins this source and gates 31,845 source and 29,514 package-consumer checks, including the original orders fixture. The retained legacy and alpha upgrade tests and signed Core 1.86.0 dependency checks still apply.
