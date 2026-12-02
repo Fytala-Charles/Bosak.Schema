@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      | Charles Korthout | 0.8 | 26-11-2026     | Keep identity value constraints outside the admitted provided-value profile |
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Capture bounded lexical value constraints for anyType                                    |
+//                      | Charles Korthout | 0.10  | 02-12-2026     | Compare fixed decimal values with selected integer values exactly                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -70,7 +71,11 @@ internal sealed partial class NativeDecimalSchema
   if(expected.Floating is { } floating && actual.FloatingValue is { } otherFloating)return floating.SameSchemaValue(otherFloating);
   if(expected.Compound is { } compound)return NativeCompoundEquality.Equal(compound,actual);
   if(expected.Interchange is { } interchange && actual.InterchangeValue is { } otherInterchange)return interchange.ValueEquals(otherInterchange);
-  if(expected.Decimal is { } a && actual.TypedValue is { } b)return a.Coefficient==b.Coefficient && a.Scale==b.Scale;
+  if(expected.Decimal is { } a)
+  {
+   if(actual.TypedValue is { } b)return a.Coefficient==b.Coefficient && a.Scale==b.Scale;
+   if(actual.IntegerValue is { } whole)return a.Coefficient==whole*System.Numerics.BigInteger.Pow(10,a.Scale);
+  }
   if(expected.Text is { } x && actual.StringValue is { } y)return string.Equals(x,y,StringComparison.Ordinal);
   if(expected.Boolean is { } logical && actual.BooleanValue is { } otherLogical)return logical==otherLogical;
   if(expected.Integer is { } integer && actual.IntegerValue is { } otherInteger)return integer==otherInteger;

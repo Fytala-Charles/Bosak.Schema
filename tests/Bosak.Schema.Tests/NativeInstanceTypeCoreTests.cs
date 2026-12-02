@@ -17,6 +17,7 @@
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
+//                      | Charles Korthout | 0.22  | 02-12-2026     | Verify declaration identity and provenance for integer overrides                         |
 
 using System.Collections.Immutable;
 using System.Globalization;
@@ -159,11 +160,31 @@ public sealed class NativeInstanceTypeCoreTests
     {
         var p=Payload();p.Schema=p.Schema.Replace("<xs:element name='v' type='xs:decimal'/>","<xs:element name='v'><xs:simpleType><xs:restriction base='xs:decimal'><xs:maxInclusive value='20'/></xs:restriction></xs:simpleType></xs:element>",StringComparison.Ordinal);using var f=new Fixture(p.Schema,p.Xml);Assert.Equal(SchemaAssessmentStatus.Invalid,f.Assessment.Status);Assert.Empty(f.Assessment.Facts);
     }
-    /// <summary>Legitimate cross-family derivation is deferred rather than misclassified as invalid.</summary>
-    [Fact]
-    public void DecimalToNamedInteger_IsValidDerivationButUnsupportedRepresentation()
+    /// <summary>Checks decimal declaration identity and selected integer provenance.</summary>
+    /// <param name="named">Whether to request the named integer restriction.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void DecimalToInteger_PreservesDeclarationAndSelectedType(bool named)
     {
-        var p=Payload("integer");p.Schema=p.Schema.Replace("name='v' type='xs:integer'","name='v' type='xs:decimal'",StringComparison.Ordinal);using var f=new Fixture(p.Schema,p.Xml);Assert.Equal(SchemaAssessmentStatus.Unsupported,f.Assessment.Status);Assert.Equal(NativeDecimalUnsupportedReason.ValueType,f.Assessment.UnsupportedReason);Assert.False(f.Input.IsAssessed);
+        var payload = named ? Payload("integer") : Payload(request: "xs:integer");
+        payload.Schema = payload.Schema.Replace("name='v' type='xs:integer'", "name='v' type='xs:decimal'", StringComparison.Ordinal);
+        using var fixture = new Fixture(payload.Schema, payload.Xml);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var node = fixture.Element([0]);
+        var fact = fixture.Input.FactsFor((NativeSessionNode)node)!;
+        Assert.Equal("decimal", fact.NativeDeclaration.Type.Name);
+        Assert.Equal((named ? Ns : Xs, named ? "Limited" : "integer"), node.SchemaTypeAnnotation!.Value);
+        Assert.Equal("9", Text(fixture.Read(node)));
+        fixture.Run(operation =>
+        {
+            var value = fixture.Evaluate(operation, node);
+            Assert.True(SchemaAtomics.TryGetProvenance(value, out var evidence));
+            Assert.Same(fact.Type, evidence!.DeclaredType);
+            Assert.Same(fact.Type, evidence.ActualType);
+            Assert.Same(fixture.Assessment.Origin, evidence.OriginalAssessment);
+            return 0;
+        });
     }
     /// <summary>Known complex simple-content derivation from decimal is deferred, not falsely unrelated.</summary>
     [Fact]
@@ -186,7 +207,7 @@ public sealed class NativeInstanceTypeCoreTests
     /// <summary>Unsupported and invalid requests publish neither partial node facts nor a snapshot.</summary>
     /// <param name="request">Requested QName.</param>
     /// <param name="expected">Expected status.</param>
-    [Theory][InlineData("missing:Type",SchemaAssessmentStatus.Invalid)][InlineData("xs:date",SchemaAssessmentStatus.Invalid)][InlineData("xs:integer",SchemaAssessmentStatus.Unsupported)]
+    [Theory][InlineData("missing:Type",SchemaAssessmentStatus.Invalid)][InlineData("xs:date",SchemaAssessmentStatus.Invalid)][InlineData("xs:NOTATION",SchemaAssessmentStatus.Unsupported)]
     public void RefusedRequests_PublishNothing(string request,SchemaAssessmentStatus expected)
     {
         var p=Payload(request:request);using var f=new Fixture(p.Schema,p.Xml);Assert.Equal(expected,f.Assessment.Status);Assert.False(f.Input.IsAssessed);Assert.Null(f.Snapshot);Assert.Null(f.Assessment.Evidence);Assert.Empty(f.Assessment.Facts);

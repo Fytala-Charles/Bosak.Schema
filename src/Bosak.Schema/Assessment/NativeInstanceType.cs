@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.22  | 02-12-2026     | Admit atomic xsi:type selection through unfaceted union membership                       |
 //                      | Charles Korthout | 0.23  | 02-12-2026     | Admit list xsi:type selection through unfaceted union membership                         |
 //                      | Charles Korthout | 0.24  | 02-12-2026     | Admit union xsi:type selection through unfaceted union membership                        |
+//                      | Charles Korthout | 0.25  | 02-12-2026     | Admit integer-family instance types on built-in decimal declarations                    |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -142,6 +143,8 @@ internal sealed partial class NativeDecimalSchema
         }
         Check(derives, "Instance type does not derive from the declared type.");
         CheckInstanceRestrictionAllowed(declaration);
+        if (selected.IsInteger && !selected.IsComplex && ReferenceEquals(declared, DecimalType)) return selected;
+
         Require(!selected.IsComplex && !declared.IsComplex && selected.IsString == declared.IsString &&
             (selected.CalendarKind == declared.CalendarKind || selected.CalendarKind == Bosak.XPath.Core.Xdm.XdmExactCalendarKind.DateTimeStamp && declared.CalendarKind == Bosak.XPath.Core.Xdm.XdmExactCalendarKind.DateTime) && selected.IsDate == declared.IsDate && selected.IsBoolean == declared.IsBoolean && selected.IsInteger == declared.IsInteger,
             "Valid type derivation changes the admitted scalar representation.", NativeDecimalUnsupportedReason.ValueType);

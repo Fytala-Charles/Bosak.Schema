@@ -1784,3 +1784,7 @@ The list instance-type candidate follows de8317c4ed9bb19867899a48d7e0c925b04bfbb
 ## Union-valued xsi:type through union membership (2026-12-02)
 
 The nested union instance-type candidate follows 5e1101964d16a917985d89175d7e7280e6bd85d4. Verification covers both public facades and the existing frozen replays. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+The integer instance-type candidate follows 0e88c4d5b4df7ed630b5884c3c3b5dc8c02940e6. Verification covers both public facades and the existing frozen replays. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

@@ -1604,3 +1604,7 @@ Instance-type selection routes an eligible list through the existing compound as
 ## Union-valued xsi:type through union membership (2026-12-02)
 
 Instance-type selection shares the compound assessment path when the selected member is itself a union. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+Instance-type resolution uses the canonical integer-to-decimal derivation edge and retains the integer typed representation for accepted overrides. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

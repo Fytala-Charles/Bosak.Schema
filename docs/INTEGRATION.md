@@ -1656,3 +1656,7 @@ A union-typed element can use xsi:type to select an eligible list. The selected 
 ## Union-valued xsi:type through union membership (2026-12-02)
 
 A union-typed element can use xsi:type to select an eligible union. The selected union supplies its own facets and determines whether the result is atomic or a list. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+An xs:decimal declaration can use xsi:type to select an eligible integer type. The selected type supplies its lexical rules and bounds, and the original declaration retains its blocking and fixed-value checks. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

@@ -146,3 +146,7 @@ The native profile implements list xsi:type overrides through unfaceted union me
 ## Union-valued xsi:type through union membership (2026-12-02)
 
 The native profile implements atomic, list, and union xsi:type overrides through unfaceted union membership within the existing native bounds. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+The native profile implements integer-family xsi:type selection on built-in decimal declarations and compares explicit integer content with fixed decimal values exactly. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

@@ -1614,3 +1614,7 @@ The bounded native profile supports list xsi:type selection through unfaceted un
 ## Union-valued xsi:type through union membership (2026-12-02)
 
 The bounded native profile supports union-valued xsi:type selection through unfaceted union membership. [Scope and evidence](nested-union-instance-type/ADOPTION.md).
+
+## Integer xsi:type on decimal declarations (2026-12-02)
+
+The bounded native profile now supports integer-family xsi:type overrides of built-in decimal. [Scope and evidence](integer-decimal-instance-type/ADOPTION.md).

@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 02-12-2026     | Verify atomic instance-type selection through unfaceted unions                         |
 //                      | Charles Korthout | 0.4   | 02-12-2026     | Verify list overrides, typed items, and restriction blocking                             |
 //                      | Charles Korthout | 0.5   | 02-12-2026     | Verify nested union selection, facets, and list-valued results                           |
+//                      | Charles Korthout | 0.6   | 02-12-2026     | Verify integer-family overrides on decimal elements                                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -53,7 +54,7 @@ public sealed class NativeInstanceTypeConsumerTests
     [Theory][MemberData(nameof(Cases))]
     public void ProposalPayloads_ExecuteActualNativeSelection(string id,string payload,bool nodeData)
     {
-        Assert.StartsWith("XT-",id);using var data=JsonDocument.Parse(payload);var row=data.RootElement;var schema=row.GetProperty("schema").GetString()!;var xml=row.GetProperty("instance").GetString()!;var expected=row.GetProperty("proposedAssessment").GetString()!.Split('/');var compile=id=="XT-051"?"Valid":row.GetProperty("expectedCompile").GetString();var path=row.TryGetProperty("path",out var pathRow)?pathRow.EnumerateArray().Select(n=>n.GetInt32()).ToArray():new[]{0};
+        Assert.StartsWith("XT-",id);using var data=JsonDocument.Parse(payload);var row=data.RootElement;var schema=row.GetProperty("schema").GetString()!;var xml=row.GetProperty("instance").GetString()!;var expected=id is "XT-029" or "XT-047"?new[]{"Valid"}:row.GetProperty("proposedAssessment").GetString()!.Split('/');var compile=id=="XT-051"?"Valid":row.GetProperty("expectedCompile").GetString();var path=row.TryGetProperty("path",out var pathRow)?pathRow.EnumerateArray().Select(n=>n.GetInt32()).ToArray():new[]{0};
         NativeScalarValue? detached=null;
         if(nodeData)
         {
@@ -157,6 +158,64 @@ public sealed class NativeInstanceTypeConsumerTests
                 return;
             }
 
+            var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
+            var dataValue = dataDocument.ReadElement(nested ? [0] : []);
+            Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
+            Assert.Equal(NativeScalarKind.Integer, dataValue.Kind);
+            Assert.Equal(value, Text(scalarValue));
+            Assert.Equal(value, Text(dataValue));
+        }
+    }
+
+    /// <summary>Checks integer selection, original blocking, and exact decimal fixed values.</summary>
+    /// <param name="requested">The instance-specified integer type.</param>
+    /// <param name="attributes">The declaration's additional attributes.</param>
+    /// <param name="value">The original lexical value.</param>
+    /// <param name="nested">Whether to assess a local element.</param>
+    /// <param name="outcome">The expected assessment outcome.</param>
+    [Theory]
+    [InlineData("integer", "", "7", false, NativeSchemaOutcome.Valid)]
+    [InlineData("unsignedByte", "", "255", true, NativeSchemaOutcome.Valid)]
+    [InlineData("unsignedByte", "", "256", true, NativeSchemaOutcome.Invalid)]
+    [InlineData("integer", "", "7.0", false, NativeSchemaOutcome.Invalid)]
+    [InlineData("integer", "block='restriction'", "7", true, NativeSchemaOutcome.Invalid)]
+    [InlineData("integer", "fixed='7.00'", "7", true, NativeSchemaOutcome.Valid)]
+    [InlineData("integer", "fixed='7.5'", "7", false, NativeSchemaOutcome.Invalid)]
+    public void IntegerOverrideOfDecimal(string requested, string attributes, string value, bool nested,
+        NativeSchemaOutcome outcome)
+    {
+        const string schemaNamespace = "http://www.w3.org/2001/XMLSchema";
+        const string instanceNamespace = "http://www.w3.org/2001/XMLSchema-instance";
+        var declaration = $"<xs:element name='value' type='xs:decimal' {attributes}/>";
+        var schema = $"""
+            <xs:schema xmlns:xs="{schemaNamespace}">
+              {declaration}
+              <xs:element name="r"><xs:complexType><xs:sequence>
+                {declaration}
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var instance = $"<value xmlns:xs='{schemaNamespace}' xmlns:xsi='{instanceNamespace}' xsi:type='xs:{requested}'>{value}</value>";
+        if (nested) instance = $"<r>{instance}</r>";
+
+        var scalar = NativeSchemaSession.Create(schema, Options());
+        using var scalarSession = scalar.Value;
+        var data = NativeSchemaNodeDataSession.Create(schema, Options());
+        using var dataSession = data.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+        Assert.NotNull(scalarSession);
+        Assert.NotNull(dataSession);
+        var scalarResult = scalarSession.Assess(instance, Context);
+        using var scalarDocument = scalarResult.Value;
+        var dataResult = dataSession.Assess(instance, Context);
+        using var dataDocument = dataResult.Value;
+        Assert.Equal(outcome, scalarResult.Outcome);
+        Assert.Equal(outcome, dataResult.Outcome);
+        if (outcome == NativeSchemaOutcome.Valid)
+        {
+            Assert.NotNull(scalarDocument);
+            Assert.NotNull(dataDocument);
             var scalarValue = nested ? scalarDocument.ReadScalar(0) : scalarDocument.ReadRootScalar();
             var dataValue = dataDocument.ReadElement(nested ? [0] : []);
             Assert.Equal(NativeScalarKind.Integer, scalarValue.Kind);
