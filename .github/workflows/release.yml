@@ -26,8 +26,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_COMMIT: 2a5abf6fb663313dc32bfeca5bbb8740bbe987ae
-  PACKAGE_VERSION: 0.5.0-beta.1
+  SOURCE_COMMIT: 4bacf7d65bac49e2a1c0828f494bef459dc21266
+  PACKAGE_VERSION: 0.56.0-beta.1
 
 defaults:
   run:
@@ -38,7 +38,7 @@ jobs:
     name: prepare
     if: github.repository == 'Fytala-Charles/Bosak.Schema' && github.ref == 'refs/heads/main' && !inputs.publish
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
