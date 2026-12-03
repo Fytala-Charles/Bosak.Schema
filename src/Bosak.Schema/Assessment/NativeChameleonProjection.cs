@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.3   | 03-12-2026     | Qualify empty chameleon owners with a lax attribute wildcard                             |
+//                      | Charles Korthout | 0.4   | 03-12-2026     | Admit chameleon owners with an optional lax element wildcard                            |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -26,6 +27,9 @@ internal sealed partial class NativeDecimalSchema
         Attributes(original, "name");
         var complex = Single(original, "complexType");
         Attributes(complex);
+        if (ReadOptionalElementWildcard(complex, effectiveNamespace) is not null)
+            return XName.Get(Name(original), effectiveNamespace);
+
         var members = Elements(complex);
         Require(members.Count == 2 && members[0].Name == Xs + "sequence" &&
             members[1].Name == Xs + "anyAttribute",

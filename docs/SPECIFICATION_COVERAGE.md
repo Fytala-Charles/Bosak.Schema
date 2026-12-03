@@ -206,3 +206,7 @@ Both original open205 instances now reach their expected assessments through the
 ## Chameleon attribute wildcard - 3 December 2026
 
 Both original wild011 instances now compile and reach the expected assessments through the recovered catalog. The single-document outcomes remain unchanged. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+Both original wild012 instances now reach their expected assessments through the recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-wild012/ADOPTION.md)

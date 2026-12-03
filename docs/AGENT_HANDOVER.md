@@ -1860,3 +1860,7 @@ The signed package matched all 806 preparation replay observations. The wild011 
 ## Chameleon attribute wildcard - 3 December 2026
 
 The unchanged wild011 pair now matches through both catalog facades. Next isolate the closed-catalog and element-wildcard requirements of wild012. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+The unchanged wild012 pair now matches. Next qualify ctE018 chameleon projection for named simple-content extensions and local attribute groups. Its inline diagnostic validates through both facades. [Adoption and verification](chameleon-wild012/ADOPTION.md)

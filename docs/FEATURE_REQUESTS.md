@@ -1674,3 +1674,7 @@ The bounded closed-catalog profile now supports source-local application of a fo
 ## Chameleon attribute wildcard - 3 December 2026
 
 The chameleon include profile now covers the original wild011 attribute wildcard pair. Element wildcard particles remain pending. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+The bounded chameleon lane now covers the original wild012 element wildcard pair. [Adoption and verification](chameleon-wild012/ADOPTION.md)

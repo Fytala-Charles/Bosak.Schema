@@ -1664,3 +1664,7 @@ The closed catalog admits an entry schema default that names a directly imported
 ## Chameleon attribute wildcard - 3 December 2026
 
 The closed catalog composes a bounded chameleon global wildcard owner in the entry namespace and records its original source coordinates in the assembly. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+The optional element wildcard uses the existing bounded lax value assessment and keeps its one-child occurrence limit separate from open content. [Adoption and verification](chameleon-wild012/ADOPTION.md)

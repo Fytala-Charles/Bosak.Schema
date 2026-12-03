@@ -51,6 +51,6 @@
 <ItemGroup><None Include="../TestData/DateSimpleContent/*" CopyToOutputDirectory="Always" Link="TestData/DateSimpleContent/%(Filename)%(Extension)" /></ItemGroup>
 <ItemGroup><None Include="../TestData/DateEnumeration/*" CopyToOutputDirectory="Always" Link="TestData/DateEnumeration/%(Filename)%(Extension)"/></ItemGroup>
   <ItemGroup>
-    <None Include="../../docs/catalog-dependency-recovery/upstream/saxonData/Wild/wild011*.xsd;../../docs/expanded-conformance/upstream/saxonData/Wild/wild009.*.xml" Link="TestData/ChameleonWildcard/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/catalog-dependency-recovery/upstream/saxonData/Wild/wild011*.xsd;../../docs/catalog-dependency-recovery/upstream/saxonData/Wild/wild012*.xsd;../../docs/expanded-conformance/upstream/saxonData/Wild/wild009.*.xml;../../docs/expanded-conformance/upstream/saxonData/Wild/wild010.*.xml" Link="TestData/ChameleonWildcard/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.6   | 02-12-2026     | Resolve appliesToEmpty for a bare empty sequence                                        |
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Share bounded wildcard child assessment with interleave                                |
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Reuse lax interleave wildcard compilation on named empty owners                        |
+//                      | Charles Korthout | 0.10  | 03-12-2026     | Compile optional lax element wildcard particles                                         |
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -98,6 +99,31 @@ internal sealed partial class NativeDecimalSchema
         return new NativeSuffixOpenContent(CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax));
     }
     private NativeStrictAttributeWildcard? Interleave { get; set; }
+    private NativeStrictAttributeWildcard? OptionalElementWildcard { get; set; }
+
+    private static NativeStrictAttributeWildcard? ReadOptionalElementWildcard(XElement complex, string targetNamespace)
+    {
+        if (Elements(complex) is not { Count: 1 } members || members[0].Name != Xs + "sequence" ||
+            Elements(members[0]) is not { Count: 1 } particles || particles[0].Name != Xs + "any")
+            return null;
+
+        Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent?.Name == Xs + "schema" &&
+            complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
+            complex.Parent.Parent.Attribute("defaultAttributes") is null,
+            "Optional element wildcard requires an inline global owner.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Attributes(members[0]);
+        var wildcard = particles[0];
+        Attributes(wildcard, "notNamespace", "processContents", "minOccurs", "maxOccurs");
+        Require(Occurs(wildcard, "minOccurs", 1) == 0 && Occurs(wildcard, "maxOccurs", 1) == 1 &&
+            wildcard.Attribute("notNamespace") is not null &&
+            Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
+            "Element wildcard must be optional, lax and negatively namespace constrained.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var constraintSource = new XElement(wildcard);
+        constraintSource.Attribute("minOccurs")?.Remove();
+        constraintSource.Attribute("maxOccurs")?.Remove();
+        return CompileStrictAttributeWildcard(constraintSource, targetNamespace, allowLax: true);
+    }
 
     private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace)
     {

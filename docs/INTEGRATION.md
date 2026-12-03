@@ -1716,3 +1716,7 @@ Both native catalog facades accept the original open205 positive input and rejec
 ## Chameleon attribute wildcard - 3 December 2026
 
 Both native catalog facades accept the bounded empty chameleon owner and evaluate its negative attribute namespace constraint against the effective namespace. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+Both native facades accept a sole optional lax negative wildcard on a supported inline root, including the bounded chameleon include route. [Adoption and verification](chameleon-wild012/ADOPTION.md)

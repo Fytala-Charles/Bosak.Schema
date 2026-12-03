@@ -1377,6 +1377,51 @@
       "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/></doc>",
       "compile": "Valid",
       "outcome": "Invalid"
+    },
+    {
+      "id": "ST-113",
+      "area": "element-wildcard",
+      "contract": "Optional negative wildcard empty",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:root'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' maxOccurs='1' notNamespace='##targetNamespace ##local ##local' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='urn:root'></r:r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-114",
+      "area": "element-wildcard",
+      "contract": "Optional negative wildcard <other xmlns='urn:other'>text</other>",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:root'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' maxOccurs='1' notNamespace='##targetNamespace ##local ##local' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='urn:root'><other xmlns='urn:other'>text</other></r:r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-115",
+      "area": "element-wildcard",
+      "contract": "Optional negative wildcard <r:other/>",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:root'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' maxOccurs='1' notNamespace='##targetNamespace ##local ##local' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='urn:root'><r:other/></r:r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-116",
+      "area": "element-wildcard",
+      "contract": "Optional negative wildcard <other/>",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:root'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' maxOccurs='1' notNamespace='##targetNamespace ##local ##local' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='urn:root'><other/></r:r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-117",
+      "area": "element-wildcard",
+      "contract": "Optional negative wildcard <one xmlns='urn:other'/><two xmlns='urn:other'/>",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='urn:root'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' maxOccurs='1' notNamespace='##targetNamespace ##local ##local' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='urn:root'><one xmlns='urn:other'/><two xmlns='urn:other'/></r:r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
     }
   ]
 }

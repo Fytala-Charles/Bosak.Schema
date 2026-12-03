@@ -112,6 +112,7 @@
 //                      | Charles Korthout | 1.71  | 02-12-2026     | Admit repeated required local sequence particles                                        |
 //                      | Charles Korthout | 1.72  | 02-12-2026     | Attach source namespaces to imported empty complex types                                 |
 //                      | Charles Korthout | 1.73  | 02-12-2026     | Attach source namespaces to imported attribute groups                                    |
+//                      | Charles Korthout | 1.74  | 03-12-2026     | Compile and assess an optional lax element wildcard particle                            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -387,6 +388,8 @@ internal sealed partial class NativeDecimalSchema
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
     {
         var members = StrictSuffixContentMembers(complex);
+        if (stringType is not null && ReadOptionalElementWildcard(complex, targetNamespace) is { } optionalWildcard)
+            return new NativeDecimalSchema(root, [], [], limits) { OptionalElementWildcard = optionalWildcard };
         if (!hasStrictSuffix && stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
         if (stringType is not null && TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
             decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
@@ -709,7 +712,14 @@ internal sealed partial class NativeDecimalSchema
                 Require(nodes.Length <= ExtendedSequenceCapacity(contentTypeForSuffix), "Suffix total value capacity exceeded.",
                     NativeDecimalUnsupportedReason.RepresentationCapacity);
             var index = 0;
-            foreach (var declaration in selected!.Children)
+            if (selected.OptionalElementWildcard is { } elementWildcard)
+            {
+                Check(nodes.Length <= 1, "Optional element wildcard allows at most one child.");
+                if (nodes.Length == 1)
+                    AssessOpenContentChild(nodes[index++], elementWildcard, elements, patternBudget, cancellationToken);
+            }
+
+            foreach (var declaration in selected.Children)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var present = new List<XdmExactDecimal>();
