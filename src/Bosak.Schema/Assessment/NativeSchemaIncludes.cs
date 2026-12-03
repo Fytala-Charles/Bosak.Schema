@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.11  | 03-12-2026     | Compose bounded chameleon elements under the entry schema namespace                      |
 //                      | Charles Korthout | 0.12  | 03-12-2026     | Compose chameleon simple-content extensions and attribute groups                         |
 //                      | Charles Korthout | 0.13  | 03-12-2026     | Retain original chameleon global attribute coordinates                                  |
+//                      | Charles Korthout | 0.14  | 03-12-2026     | Allow unused location-free imports in a bounded single-document catalog                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -125,9 +126,28 @@ internal sealed partial class NativeDecimalSchema
      if(include || import && allowImports)
      {
       Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
-      if(import){Require(member.Attribute("namespace") is not null,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);expected=Collapse((string)member.Attribute("namespace")!);Require(expected.Length!=0,"No-namespace imports are outside this profile.",NativeDecimalUnsupportedReason.Namespace);NamespaceUri(expected);Check(expected!=ns,"A schema cannot import its own target namespace.");Require(!chameleon,"Imports from projected libraries are outside this experiment.",NativeDecimalUnsupportedReason.DeclarationShape);}
-      if(include)Check(member.Attribute("schemaLocation") is not null,"Include requires schemaLocation.");else Require(member.Attribute("schemaLocation") is not null,"Closed import requires a catalog location.",NativeDecimalUnsupportedReason.DeclarationShape);
-      Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse((string)member.Attribute("schemaLocation")!);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import,chameleon));continue;
+      var suppliedLocation = member.Attribute("schemaLocation");
+      if (import)
+      {
+       Require(member.Attribute("namespace") is not null, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
+       expected = Collapse((string)member.Attribute("namespace")!);
+       Require(expected.Length != 0, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
+       NamespaceUri(expected, allowRelative: suppliedLocation is null);
+       Check(expected != ns, "A schema cannot import its own target namespace.");
+       Require(!chameleon, "Imports from projected libraries are outside this experiment.", NativeDecimalUnsupportedReason.DeclarationShape);
+       if (suppliedLocation is null)
+       {
+        Require(id == rootId && catalog.Count == 1 && members.All(e =>
+            (e.Name == Xs + "import" && e.Attribute("schemaLocation") is null) ||
+            (e.Name == Xs + "element" && e.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                Elements(e).Count == 0)),
+            "Closed import requires a catalog location when components may be referenced.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        continue;
+       }
+      }
+      else Check(suppliedLocation is not null, "Include requires schemaLocation.");
+      Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse(suppliedLocation!.Value);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import,chameleon));continue;
      }
      if (simpleOnly && member.Name != Xs + "simpleType")
      {

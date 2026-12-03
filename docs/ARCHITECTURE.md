@@ -1680,3 +1680,7 @@ The bounded text restriction plan builds its effective attribute uses from inher
 ## Chameleon restriction attribute references - 3 December 2026
 
 The closed catalog projects bounded chameleon global attributes and simple-content derivation references into the entry namespace, retaining the original source coordinates in the private assembly. [Adoption and verification](chameleon-cte019/ADOPTION.md)
+
+## Unused location-free imports - 3 December 2026
+
+The closed catalog admits an unused location-free import in a single entry document with bare global element declarations. It uses no namespace-based acquisition. [Adoption and verification](location-free-import/ADOPTION.md)

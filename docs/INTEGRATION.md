@@ -1732,3 +1732,7 @@ Both native facades expose explicit and inherited attributes on the supported te
 ## Chameleon restriction attribute references - 3 December 2026
 
 Both native catalog facades assess the original qualified integer and ID attributes on the ctE019 restriction. [Adoption and verification](chameleon-cte019/ADOPTION.md)
+
+## Unused location-free imports - 3 December 2026
+
+Both native facades accept the bounded unused import while retaining literal namespace comparison for the entry element. [Adoption and verification](location-free-import/ADOPTION.md)
