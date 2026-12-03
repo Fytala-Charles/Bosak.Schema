@@ -1,0 +1,232 @@
+{
+  "package": "Bosak.Schema.0.56.0-beta.3.7.nupkg",
+  "sha256": "02e330f8912e09ed55451980ef56d53c068592a2f7b5acd0df3143122cb30f0d",
+  "identity": {
+    "core": [
+      {
+        "archiveSha256": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+        "id": "Bosak.XPath.Api",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+        "id": "Bosak.XPath.Compiler",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+        "id": "Bosak.XPath.Core",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+        "id": "Bosak.XPath.Parser",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+        "id": "Bosak.XPath.Providers",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+        "id": "Bosak.XPath.Runtime",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+        "id": "Bosak.XPath.Standard",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+        "id": "Bosak.XQuery",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40",
+        "id": "Bosak.Xslt",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      }
+    ],
+    "packageOnly": true,
+    "packageSha256": "02e330f8912e09ed55451980ef56d53c068592a2f7b5acd0df3143122cb30f0d",
+    "schemaSignatureExitCode": null
+  },
+  "catalogAdmissions": [
+    {
+      "id": "CAT-01",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild012/wild012.v1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-01",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild012/wild012.v1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-01",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild012/wild012.n1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "CAT-01",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild012/wild012.n1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "CAT-02",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild011/wild011.v1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-02",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild011/wild011.v1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-02",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild011/wild011.n1.xml",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "CAT-02",
+      "stage": "recovered-closure",
+      "caseId": "Wild/wild011/wild011.n1.xml",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "CAT-06",
+      "stage": "recovered-closure",
+      "caseId": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-06",
+      "stage": "recovered-closure",
+      "caseId": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-07",
+      "stage": "recovered-closure",
+      "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "CAT-07",
+      "stage": "recovered-closure",
+      "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    }
+  ]
+}

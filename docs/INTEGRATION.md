@@ -1712,3 +1712,23 @@ Both native catalog facades accept explicit references to bounded imported attri
 ## Source-local catalog default attributes - 2 December 2026
 
 Both native catalog facades accept the original open205 positive input and reject double application of its foreign attributes on the imported owner. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+Both native catalog facades accept the bounded empty chameleon owner and evaluate its negative attribute namespace constraint against the effective namespace. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+Both native facades accept a sole optional lax negative wildcard on a supported inline root, including the bounded chameleon include route. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+Both native facades can assess a named simple-content extension with a local attribute group supplied by a supported chameleon source. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+Both native facades expose explicit and inherited attributes on the supported text restriction path and assess each against its original type. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+Both native catalog facades assess the original qualified integer and ID attributes on the ctE019 restriction. [Adoption and verification](chameleon-cte019/ADOPTION.md)

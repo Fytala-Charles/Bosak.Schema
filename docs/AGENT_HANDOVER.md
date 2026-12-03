@@ -1852,3 +1852,31 @@ The open-content and catalog stack is ready for consolidated review against main
 ## Beta.3 release preparation - 2 December 2026
 
 The open-content and catalog stack merged at af9e89aa and was packaged locally as 0.56.0-beta.3. The next hosted release step uses the matching source tag and this controller revision. [Release qualification](beta-release-scope/RELEASE-056.md)
+
+## Published beta.3 conformance baseline - 3 December 2026
+
+The signed package matched all 806 preparation replay observations. The wild011 pair is the next conformance target. The inline diagnostic isolates chameleon assembly while preserving the original instance bytes. [Published baseline](schema-beta3-published-baseline/README.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+The unchanged wild011 pair now matches through both catalog facades. Next isolate the closed-catalog and element-wildcard requirements of wild012. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+The unchanged wild012 pair now matches. Next qualify ctE018 chameleon projection for named simple-content extensions and local attribute groups. Its inline diagnostic validates through both facades. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The unchanged ctE018 fixture now validates through both catalog facades. Next isolate ctE019 simple-content restriction attribute uses in a single document before widening chameleon projection. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+The ctE019 inline control now validates with both original attributes. Next project the recovered source?s global attribute declarations and extension and restriction references, preserving qualified names and source coordinates. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The unchanged ctE019 catalog now matches. Nine of the eleven original recovered case IDs reach expected outcomes. Review and integrate the chameleon stack before qualifying beta.4. The remaining schE4 and anyURI_a002 cases need separate namespace and catalog policy review. [Adoption and verification](chameleon-cte019/ADOPTION.md)
+
+## Chameleon integration candidate for beta.4 - 3 December 2026
+
+The chameleon stack is ready for consolidated review. The local package replay confirms six new recovered upstream cases through both native facades. [Integration and package evidence](schema-056-chameleon-integration/README.md)

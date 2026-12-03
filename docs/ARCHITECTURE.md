@@ -1660,3 +1660,23 @@ Imported named attribute groups use the declaring namespace and effective attrib
 ## Source-local catalog default attributes - 2 December 2026
 
 The closed catalog admits an entry schema default that names a directly imported attribute group. Imported empty complex types retain their own closed attribute set and do not inherit the entry default. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+The closed catalog composes a bounded chameleon global wildcard owner in the entry namespace and records its original source coordinates in the assembly. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+The optional element wildcard uses the existing bounded lax value assessment and keeps its one-child occurrence limit separate from open content. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The closed catalog projects a bounded chameleon simple-content extension and its direct attribute group. The private assembly keeps their source coordinates and the projected attributes keep source-local form. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+The bounded text restriction plan builds its effective attribute uses from inherited global references and explicit references to the same canonical declarations. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The closed catalog projects bounded chameleon global attributes and simple-content derivation references into the entry namespace, retaining the original source coordinates in the private assembly. [Adoption and verification](chameleon-cte019/ADOPTION.md)

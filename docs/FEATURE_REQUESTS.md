@@ -1670,3 +1670,23 @@ Closed catalogs now support explicit references to foreign groups of direct type
 ## Source-local catalog default attributes - 2 December 2026
 
 The bounded closed-catalog profile now supports source-local application of a foreign default attribute group for the original open205 case. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+The chameleon include profile now covers the original wild011 attribute wildcard pair. Element wildcard particles remain pending. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+The bounded chameleon lane now covers the original wild012 element wildcard pair. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The bounded chameleon lane now covers the original ctE018 simple-content extension. Restriction attribute uses for ctE019 remain pending. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+Text simple-content restrictions now support reference-only redeclarations of optional global attributes already used by the base. The ctE019 catalog still requires chameleon projection. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The bounded chameleon lane now covers the original ctE019 simple-content restriction with global attribute references. [Adoption and verification](chameleon-cte019/ADOPTION.md)

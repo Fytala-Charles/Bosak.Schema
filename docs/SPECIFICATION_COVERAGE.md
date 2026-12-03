@@ -202,3 +202,23 @@ The foreign group import slice adds authored catalog coverage while retaining th
 ## Source-local catalog default attributes - 2 December 2026
 
 Both original open205 instances now reach their expected assessments through the recovered catalog. The single-text replay retains its existing results for the same cases because it cannot supply the import. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+Both original wild011 instances now compile and reach the expected assessments through the recovered catalog. The single-document outcomes remain unchanged. [Adoption and verification](chameleon-wild011/ADOPTION.md)
+
+## Chameleon element wildcard - 3 December 2026
+
+Both original wild012 instances now reach their expected assessments through the recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The original ctE018 fixture now reaches the expected valid assessment through its recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+The ctE019 inline control qualifies restriction attribute uses. Original frozen case outcomes remain unchanged pending chameleon projection. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The original ctE019 instance now reaches the expected valid assessment through its recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-cte019/ADOPTION.md)
