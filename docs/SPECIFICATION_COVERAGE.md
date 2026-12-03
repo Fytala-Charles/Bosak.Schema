@@ -246,3 +246,7 @@ Across 806 frozen observations, 16 move from assembly refusal to compilation ref
 ## Unresolved relative import - 3 December 2026
 
 The 806 frozen observations retain their compile and assessment outcomes. Four anyURI_a002 observations advance from assembly refusal to compilation refusal at the notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Native conditional type assignment preflight - 3 December 2026
+
+Both original typeAlternatives_005 cases remain unsupported on published beta.5 through both native facades. Independent declaration controls expose support needed for a scalar child alternative and an inheritable parent attribute. The implementation contract records a selector-sensitive control in addition to the upstream outcomes. [Scope and evidence](cta-inherited-scalar/NEXT-CONTRACT.md)

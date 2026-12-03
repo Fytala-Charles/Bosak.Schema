@@ -1,0 +1,27 @@
+{
+  "version": "0.56.0-beta.5",
+  "sourceCommit": "fec4733ae24507553ab8e61090528ded9125b35e",
+  "sourceTree": "301479d7cae6a734643870d096b74b2ea72905e0",
+  "controllerCommit": "3fb02490b2aab2c18c071b62ccc22113ea59b552",
+  "sourceTag": "v0.56.0-beta.5",
+  "preparationRun": 47146033039,
+  "publicationRun": 47168294918,
+  "manifestSha256": "3c57239f3ecf972109a17550ef1a970ac8d88371d3081e594e2988553ac029a4",
+  "preparedPackageSha256": "53e648b7986ef48ece5f427de69cc4548f02c4f80ea8d0b4329ef9aa2c50b4bb",
+  "registryPackageSha256": "98d00cabddbac3630fda60f3f228435483f4e50728356c301ec1ad5f079fc38b",
+  "registryRepositorySignatureVerified": true,
+  "reviewedEntriesMatchRegistry": true,
+  "qualification": {
+    "catalogsOverlap": true,
+    "coreDependencies": "1.86.0",
+    "coreSignatureAndPayloadIdentity": true,
+    "legacyCasesPerLane": 124,
+    "packageCases": 29746,
+    "publishedAlphaCasesPerLane": 23,
+    "publishedAlphaSha256": "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722",
+    "publishedAlphaUpgradeCore": "1.86.0",
+    "sourceCases": 32099
+  },
+  "nuget": "https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.5",
+  "githubRelease": "https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.5"
+}

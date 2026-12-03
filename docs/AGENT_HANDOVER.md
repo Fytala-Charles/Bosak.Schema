@@ -1912,3 +1912,7 @@ Both native facades validate the original anyURI_a002 instance with full composi
 ## Schema 0.56.0-beta.5 controller - 3 December 2026
 
 The release controller pins `fec4733ae24507553ab8e61090528ded9125b35e` and 32,099 source and 29,746 public consumer checks. The local beta.5 preview passed package-only qualification and frozen replay. The hosted preparation must produce the independently reviewed manifest before publication. [Release scope](beta-release-scope/RELEASE-056.md)
+
+## Published beta.5 and native conditional type assignment - 3 December 2026
+
+Beta.5 publication and registry identity are recorded. The unchanged typeAlternatives_005 cases are co-blocked by a local scalar alternative and its parent's inheritable attribute. The planned slice includes a negative-integer discriminator that the original fixture pair cannot supply. [Publication](schema-056-beta5/PUBLICATION.json) [Next contract](cta-inherited-scalar/NEXT-CONTRACT.md)
