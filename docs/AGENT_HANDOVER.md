@@ -1908,3 +1908,7 @@ The isolated anyURI_a002 include control assesses the original instance through 
 ## Unresolved relative import - 3 December 2026
 
 Both native facades validate the original anyURI_a002 instance with full composition when only the notation public identifier is changed or omitted. Review the upstream expectation against the XML public identifier grammar before considering any additional behavior. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Schema 0.56.0-beta.5 controller - 3 December 2026
+
+The release controller pins `fec4733ae24507553ab8e61090528ded9125b35e` and 32,099 source and 29,746 public consumer checks. The local beta.5 preview passed package-only qualification and frozen replay. The hosted preparation must produce the independently reviewed manifest before publication. [Release scope](beta-release-scope/RELEASE-056.md)

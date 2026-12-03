@@ -65,3 +65,9 @@ Nine of the eleven original recovered case IDs now match through both facades. T
 The exact package and source tag are local. Hosted preparation and manifest review precede publication.
 
 The complete package-consumer suite passed all 29,626 tests against the local beta.4 package. The release controller passed 33 Python and 22 Node checks.
+
+## Catalog composition in the beta.5 candidate
+
+The controller pins the qualified merged source `fec4733ae24507553ab8e61090528ded9125b35e` and expects 32,099 source and 29,746 package-only consumer results. The native catalog accepts bounded unused location-free imports, literal relative wildcard namespaces, unused notation declarations, empty redefine, unresolved include, and unresolved relative import. The unchanged anyURI_a002 catalog assembles and reaches the unsupported notation public identifier. [Merged source CI](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47119630789) [Notation review](../unused-notation/ADOPTION.md)
+
+A local preview of 0.56.0-beta.5 passed 2,353 internal tests, all 29,746 package-only tests, and 806 conformance observations against the reviewed candidate. Its package-only identity verified the exact Schema DLL and all nine signed Core 1.86.0 payloads. Hosted preparation applies the existing legacy and published-alpha compatibility gates and produces its own manifest for review. [Preview identity](../schema-056-beta5/PREVIEW-CONSUMER-IDENTITY.json) [Preview replay](../schema-056-beta5/PREVIEW-REPLAY.json)
