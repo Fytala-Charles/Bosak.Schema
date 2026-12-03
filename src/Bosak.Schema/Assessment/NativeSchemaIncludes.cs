@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.12  | 03-12-2026     | Compose chameleon simple-content extensions and attribute groups                         |
 //                      | Charles Korthout | 0.13  | 03-12-2026     | Retain original chameleon global attribute coordinates                                  |
 //                      | Charles Korthout | 0.14  | 03-12-2026     | Allow unused location-free imports in a bounded single-document catalog                 |
+//                      | Charles Korthout | 0.15  | 03-12-2026     | Compose empty redefine directives through the closed catalog                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -123,9 +124,10 @@ internal sealed partial class NativeDecimalSchema
     foreach(var member in members)
     {
      token.ThrowIfCancellationRequested();var include=member.Name==Xs+"include";var import=member.Name==Xs+"import";
-     if(include || import && allowImports)
+     var emptyRedefine = allowImports && member.Name == Xs + "redefine";
+     if(include || import && allowImports || emptyRedefine)
      {
-      Attributes(member,include?["schemaLocation"]:["namespace","schemaLocation"]);var expected=ns;
+      Attributes(member,import?["namespace","schemaLocation"]:["schemaLocation"]);var expected=ns;
       var suppliedLocation = member.Attribute("schemaLocation");
       if (import)
       {
@@ -146,8 +148,17 @@ internal sealed partial class NativeDecimalSchema
         continue;
        }
       }
-      else Check(suppliedLocation is not null, "Include requires schemaLocation.");
-      Require(Elements(member).Count==0,"Composition metadata is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);var location=Collapse(suppliedLocation!.Value);Require(location.Length is >0 and <=1024 && Uri.TryCreate(new Uri(id,UriKind.Absolute),location,out var resolved) && resolved.IsAbsoluteUri && resolved.Fragment.Length==0,"Composition URI is outside the closed catalog profile.",NativeDecimalUnsupportedReason.DeclarationShape);references.Add((Identifier(new Uri(new Uri(id),location).AbsoluteUri).AbsoluteUri,expected,simpleOnly || import,import,chameleon));continue;
+      else Check(suppliedLocation is not null, emptyRedefine ? "Redefine requires schemaLocation." : "Include requires schemaLocation.");
+      Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+      var location = Collapse(suppliedLocation!.Value);
+      var baseUri = new Uri(id, UriKind.Absolute);
+      Require(location.Length is > 0 and <= 1024 && Uri.TryCreate(baseUri, location, out var resolved) &&
+          resolved.IsAbsoluteUri && resolved.Fragment.Length == 0,
+          "Composition URI is outside the closed catalog profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+      var referenceId = Identifier(new Uri(baseUri, location).AbsoluteUri).AbsoluteUri;
+      if (emptyRedefine && !catalog.ContainsKey(referenceId)) continue;
+      references.Add((referenceId, expected, simpleOnly || import, import, chameleon));
+      continue;
      }
      if (simpleOnly && member.Name != Xs + "simpleType")
      {

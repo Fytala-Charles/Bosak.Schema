@@ -1692,3 +1692,7 @@ Wildcard namespace sets carry the admitted relative target namespace as a litera
 ## Unused notation declarations - 3 December 2026
 
 The native compiler checks unused global notation declarations. It keeps identifiers inert and does not expose notation values or PSVI. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The closed-catalog assembler handles empty redefine with the same bounded catalog traversal as include when its location resolves. Missing keys contribute no components. [Adoption and verification](empty-redefine/ADOPTION.md)

@@ -1702,3 +1702,7 @@ The bounded native wildcard profile now accepts a literal equal to the relative 
 ## Unused notation declarations - 3 December 2026
 
 The bounded native profile covers unused notation with an XML public identifier or a system identifier. Seven original NOTATION datatype cases now reach the value-type refusal. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The isolated anyURI_a002 empty redefine control now compiles and validates through both native facades. [Adoption and verification](empty-redefine/ADOPTION.md)

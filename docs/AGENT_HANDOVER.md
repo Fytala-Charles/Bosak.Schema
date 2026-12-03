@@ -1896,3 +1896,7 @@ The anyURI_a002 diagnostic retaining the wildcard owner now validates. Review re
 ## Unused notation declarations - 3 December 2026
 
 Both notation diagnostics validate the original anyURI_a002 instance with either an ASCII public identifier or the original system identifier alone. The unchanged catalog remains unsupported. Review empty redefine as the next independent composition contract, and review the original Unicode public identifier expectation separately. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The empty redefine control assesses the original anyURI_a002 instance through both native facades. Next review optional unresolved include under the closed-catalog policy. Relative import and the original notation public identifier still need separate review. [Adoption and verification](empty-redefine/ADOPTION.md)

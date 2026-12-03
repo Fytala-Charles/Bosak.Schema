@@ -234,3 +234,7 @@ The wildcard slice adds authored relative-namespace coverage. Original frozen ca
 ## Unused notation declarations - 3 December 2026
 
 The 806 frozen observations retain their validation outcomes. Seven NOTATION datatype observations change first-refusal reason from DeclarationShape to ValueType. The original anyURI_a002 catalog remains unsupported. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The 806 frozen observations match the notation candidate exactly. The unchanged anyURI_a002 catalog remains unsupported. [Adoption and verification](empty-redefine/ADOPTION.md)

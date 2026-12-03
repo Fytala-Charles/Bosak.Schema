@@ -2,6 +2,79 @@
   "contract": "docs/simple-type-imports/CONTRACT.md",
   "cases": [
     {
+      "id": "empty-redefine-missing",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:redefine schemaLocation='lib.xsd'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "ok",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    {
+      "id": "empty-redefine-resolved",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:redefine schemaLocation='lib.xsd'/><xs:element name='r' type='T'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='T'><xs:restriction base='xs:string'/></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "ok",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    {
+      "id": "empty-redefine-missing-location",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:redefine/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Invalid",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "empty-redefine-named-component",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:redefine schemaLocation='lib.xsd'><xs:simpleType name='T'/></xs:redefine><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "empty-redefine-fragment",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:redefine schemaLocation='lib.xsd#part'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
       "id": "foreign-decimal",
       "rootUri": "https://catalog.test/root.xsd",
       "documents": {

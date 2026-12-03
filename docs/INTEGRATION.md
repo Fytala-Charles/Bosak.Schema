@@ -1744,3 +1744,7 @@ Both native facades distinguish a literal relative target namespace from other l
 ## Unused notation declarations - 3 December 2026
 
 Both native facades can compile schemas with supported unused notation declarations. Notation identifiers do not trigger resource retrieval. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The native catalog facades accept empty redefine with a location permitted by the closed-catalog URI policy. If the location matches a supplied document, the facades apply the existing include compatibility checks. [Adoption and verification](empty-redefine/ADOPTION.md)
