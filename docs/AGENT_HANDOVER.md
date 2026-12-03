@@ -1876,3 +1876,7 @@ The ctE019 inline control now validates with both original attributes. Next proj
 ## Chameleon restriction attribute references - 3 December 2026
 
 The unchanged ctE019 catalog now matches. Nine of the eleven original recovered case IDs reach expected outcomes. Review and integrate the chameleon stack before qualifying beta.4. The remaining schE4 and anyURI_a002 cases need separate namespace and catalog policy review. [Adoption and verification](chameleon-cte019/ADOPTION.md)
+
+## Chameleon integration candidate for beta.4 - 3 December 2026
+
+The chameleon stack is ready for consolidated review. The local package replay confirms six new recovered upstream cases through both native facades. [Integration and package evidence](schema-056-chameleon-integration/README.md)
