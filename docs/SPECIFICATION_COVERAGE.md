@@ -238,3 +238,7 @@ The 806 frozen observations retain their validation outcomes. Seven NOTATION dat
 ## Empty redefine - 3 December 2026
 
 The 806 frozen observations match the notation candidate exactly. The unchanged anyURI_a002 catalog remains unsupported. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+Across 806 frozen observations, 16 move from assembly refusal to compilation refusal. Compile and assessment outcomes retain their prior values. [Adoption and verification](unresolved-include/ADOPTION.md)

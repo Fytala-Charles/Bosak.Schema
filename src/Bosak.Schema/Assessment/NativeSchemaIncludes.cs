@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.13  | 03-12-2026     | Retain original chameleon global attribute coordinates                                  |
 //                      | Charles Korthout | 0.14  | 03-12-2026     | Allow unused location-free imports in a bounded single-document catalog                 |
 //                      | Charles Korthout | 0.15  | 03-12-2026     | Compose empty redefine directives through the closed catalog                            |
+//                      | Charles Korthout | 0.16  | 03-12-2026     | Omit unresolved includes in native closed catalogs                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -156,7 +157,7 @@ internal sealed partial class NativeDecimalSchema
           resolved.IsAbsoluteUri && resolved.Fragment.Length == 0,
           "Composition URI is outside the closed catalog profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       var referenceId = Identifier(new Uri(baseUri, location).AbsoluteUri).AbsoluteUri;
-      if (emptyRedefine && !catalog.ContainsKey(referenceId)) continue;
+      if (allowImports && !import && !catalog.ContainsKey(referenceId)) continue;
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon));
       continue;
      }

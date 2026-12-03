@@ -1748,3 +1748,7 @@ Both native facades can compile schemas with supported unused notation declarati
 ## Empty redefine - 3 December 2026
 
 The native catalog facades accept empty redefine with a location permitted by the closed-catalog URI policy. If the location matches a supplied document, the facades apply the existing include compatibility checks. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+Native catalog requests can compile with an unmatched include when the assembled declarations suffice. A referenced but undeclared component still prevents compilation. [Adoption and verification](unresolved-include/ADOPTION.md)

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "retain-only-include",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": false,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "retain-only-include",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": true,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

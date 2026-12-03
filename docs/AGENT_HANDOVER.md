@@ -1900,3 +1900,7 @@ Both notation diagnostics validate the original anyURI_a002 instance with either
 ## Empty redefine - 3 December 2026
 
 The empty redefine control assesses the original anyURI_a002 instance through both native facades. Next review optional unresolved include under the closed-catalog policy. Relative import and the original notation public identifier still need separate review. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+The isolated anyURI_a002 include control assesses the original instance through both native facades. Review the relative namespace in the unresolved import next. The original Unicode notation public identifier still needs separate review. [Adoption and verification](unresolved-include/ADOPTION.md)

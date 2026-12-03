@@ -1696,3 +1696,7 @@ The native compiler checks unused global notation declarations. It keeps identif
 ## Empty redefine - 3 December 2026
 
 The closed-catalog assembler handles empty redefine with the same bounded catalog traversal as include when its location resolves. Missing keys contribute no components. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+Native catalog traversal omits include references whose canonical keys are absent. Present targets still enter the existing bounded compilation path. [Adoption and verification](unresolved-include/ADOPTION.md)

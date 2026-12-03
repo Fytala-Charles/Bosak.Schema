@@ -1706,3 +1706,7 @@ The bounded native profile covers unused notation with an XML public identifier 
 ## Empty redefine - 3 December 2026
 
 The isolated anyURI_a002 empty redefine control now compiles and validates through both native facades. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+Both native facades validate the isolated anyURI_a002 include control. The original fixture still depends on relative import and notation review. [Adoption and verification](unresolved-include/ADOPTION.md)

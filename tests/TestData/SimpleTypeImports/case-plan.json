@@ -2,6 +2,80 @@
   "contract": "docs/simple-type-imports/CONTRACT.md",
   "cases": [
     {
+      "id": "unresolved-include-unused",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:include schemaLocation='lib.xsd'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "ok",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    {
+      "id": "unresolved-include-needed",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:include schemaLocation='lib.xsd'/><xs:element name='r' type='T'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "unresolved-include-present",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:include schemaLocation='lib.xsd'/><xs:element name='r' type='T'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:simpleType name='T'><xs:restriction base='xs:string'/></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "ok",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    {
+      "id": "unresolved-include-malformed-target",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:include schemaLocation='lib.xsd'/><xs:element name='r' type='xs:string'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Invalid",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "unresolved-include-fragment",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:include schemaLocation='lib.xsd#part'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
       "id": "empty-redefine-missing",
       "rootUri": "https://catalog.test/root.xsd",
       "documents": {

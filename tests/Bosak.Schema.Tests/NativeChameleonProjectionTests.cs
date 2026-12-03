@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5   | 03-12-2026     | Verify ctE018 source coordinates and original typed attributes                           |
 //                      | Charles Korthout | 0.6   | 03-12-2026     | Verify ctE019 restriction attributes in an inline diagnostic schema                     |
 //                      | Charles Korthout | 0.7   | 03-12-2026     | Verify original ctE019 catalog and projected global attribute coordinates                |
+//                      | Charles Korthout | 0.8   | 03-12-2026     | Verify missing includes still refuse unresolved component references                    |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 using Xunit;
@@ -175,7 +176,14 @@ public sealed class NativeChameleonProjectionTests
         Assert.Equal(NativeSchemaOutcome.Valid, valid.Outcome);
         valid.Value!.Dispose();
         Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.AssembleIncludes(Root, catalog, default).Outcome);
-        Assert.Equal(NativeOutcome.Unsupported, NativeDecimalSchema.AssembleCatalog(Root, Catalog(root), default).Outcome);
+        var incompleteCatalog = Catalog(root);
+        var omitted = NativeDecimalSchema.AssembleCatalog(Root, incompleteCatalog, default);
+        Assert.Equal(NativeOutcome.Valid, omitted.Outcome);
+        Assert.Empty(XElement.Parse(omitted.Value!.Text).Elements(XName.Get("include", "http://www.w3.org/2001/XMLSchema")));
+        var incomplete = NativeSchemaSession.Create(Root, incompleteCatalog, Options);
+        using var incompleteSession = incomplete.Value;
+        Assert.Equal(NativeSchemaOutcome.Unsupported, incomplete.Outcome);
+        Assert.Null(incompleteSession);
         Assert.Equal(NativeOutcome.Invalid, NativeDecimalSchema.AssembleCatalog(Root,
             Catalog(root, ("library.xsd", Schema(scalar, "targetNamespace='urn:other'"))), default).Outcome);
         Assert.Equal(NativeOutcome.Invalid, NativeDecimalSchema.AssembleCatalog(Root,
