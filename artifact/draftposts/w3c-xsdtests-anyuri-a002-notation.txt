@@ -1,0 +1,9 @@
+Title: anyURI_a002 uses non-ASCII characters in a notation public identifier
+
+The [anyURI_a002 schema](https://github.com/w3c/xsdtests/blob/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd) supplies the same non-ASCII string for the notation's `public` and `system` attributes. The [test metadata](https://github.com/w3c/xsdtests/blob/7bc3365c652a322f3d762021b3879eb92dae7e30/msMeta/DataTypes_w3c.xml) expects both the schema and the instance to be valid. This is present on `master` at `7bc3365c652a322f3d762021b3879eb92dae7e30`.
+
+XSD 1.1 Structures ?3.14.2 maps the `public` attribute to the notation component's public identifier. ?3.14.1 defines that property by reference to XML's public-identifier grammar. XML 1.0 and 1.1 production 13 exclude U+540D, U+524D, U+7A7A, and U+9593, the first four characters of the fixture's public identifier. The notation's `system` attribute carries the `anyURI` value. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/) [XML 1.0 production 13](https://www.w3.org/TR/2008/REC-xml-20081126/#NT-PubidChar) [XML 1.1 production 13](https://www.w3.org/TR/2006/REC-xml11-20060816/#NT-PubidChar)
+
+Would you accept changing only `public` to `image/jpeg`? The existing non-ASCII `system` value, other URI fields, instance, and valid expectations would all be preserved.
+
+In Bosak.Schema, both native facades assembled the current fixture and reached the public-identifier check, which returned Unsupported. With the proposed one-attribute change, both compiled the schema and validated the original instance. [Patch and replay](https://github.com/Fytala-Charles/Bosak.Schema/tree/3a3bb4c3/docs/anyuri-notation-review)
