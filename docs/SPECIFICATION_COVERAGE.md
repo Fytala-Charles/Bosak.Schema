@@ -226,3 +226,7 @@ The original ctE019 instance now reaches the expected valid assessment through i
 ## Unused location-free imports - 3 December 2026
 
 The original schE4 valid case now matches through both facades and both recovered-catalog trial modes. [Adoption and verification](location-free-import/ADOPTION.md)
+
+## Literal relative wildcard namespaces - 3 December 2026
+
+The wildcard slice adds authored relative-namespace coverage. Original frozen case outcomes remain unchanged. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)

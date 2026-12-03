@@ -1684,3 +1684,7 @@ The closed catalog projects bounded chameleon global attributes and simple-conte
 ## Unused location-free imports - 3 December 2026
 
 The closed catalog admits an unused location-free import in a single entry document with bare global element declarations. It uses no namespace-based acquisition. [Adoption and verification](location-free-import/ADOPTION.md)
+
+## Literal relative wildcard namespaces - 3 December 2026
+
+Wildcard namespace sets carry the admitted relative target namespace as a literal string for matching. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)

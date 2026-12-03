@@ -1422,6 +1422,51 @@
       "instance": "<r:r xmlns:r='urn:root'><one xmlns='urn:other'/><two xmlns='urn:other'/></r:r>",
       "compile": "Valid",
       "outcome": "Invalid"
+    },
+    {
+      "id": "ST-118",
+      "area": "wildcard-namespace",
+      "contract": "literal relative attribute namespace",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative/name'><xs:element name='r'><xs:complexType><xs:sequence/><xs:anyAttribute namespace='relative/name' processContents='lax'/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='relative/name' r:code='x'/>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-119",
+      "area": "wildcard-namespace",
+      "contract": "relative spelling does not alias target",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative/name'><xs:element name='r'><xs:complexType><xs:sequence/><xs:anyAttribute namespace='relative/name' processContents='lax'/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='relative/name' xmlns:a='./relative/name' a:code='x'/>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-120",
+      "area": "wildcard-namespace",
+      "contract": "relative literal excludes target child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative/name'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' notNamespace='relative/name' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='relative/name'><r:child/></r:r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-121",
+      "area": "wildcard-namespace",
+      "contract": "relative literal allows a different namespace",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative/name'><xs:element name='r'><xs:complexType><xs:sequence><xs:any minOccurs='0' notNamespace='relative/name' processContents='lax'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='relative/name'><child xmlns='./relative/name'>text</child></r:r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-122",
+      "area": "wildcard-namespace",
+      "contract": "unrelated relative token remains outside scope",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative/name'><xs:element name='r'><xs:complexType><xs:sequence/><xs:anyAttribute namespace='./relative/name' processContents='lax'/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r:r xmlns:r='relative/name'/>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

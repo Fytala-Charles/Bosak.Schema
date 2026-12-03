@@ -1694,3 +1694,7 @@ The bounded chameleon lane now covers the original ctE019 simple-content restric
 ## Unused location-free imports - 3 December 2026
 
 The bounded closed-catalog profile now covers the original schE4 location-free import. [Adoption and verification](location-free-import/ADOPTION.md)
+
+## Literal relative wildcard namespaces - 3 December 2026
+
+The bounded native wildcard profile now accepts a literal equal to the relative target namespace. The original anyURI_a002 catalog still needs composition policy decisions. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)

@@ -1736,3 +1736,7 @@ Both native catalog facades assess the original qualified integer and ID attribu
 ## Unused location-free imports - 3 December 2026
 
 Both native facades accept the bounded unused import while retaining literal namespace comparison for the entry element. [Adoption and verification](location-free-import/ADOPTION.md)
+
+## Literal relative wildcard namespaces - 3 December 2026
+
+Both native facades distinguish a literal relative target namespace from other lexical spellings in positive and negative wildcard constraints. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
