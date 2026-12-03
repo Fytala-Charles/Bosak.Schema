@@ -1852,3 +1852,7 @@ The open-content and catalog stack is ready for consolidated review against main
 ## Beta.3 release preparation - 2 December 2026
 
 The open-content and catalog stack merged at af9e89aa and was packaged locally as 0.56.0-beta.3. The next hosted release step uses the matching source tag and this controller revision. [Release qualification](beta-release-scope/RELEASE-056.md)
+
+## Published beta.3 conformance baseline - 3 December 2026
+
+The signed package matched all 806 preparation replay observations. The wild011 pair is the next conformance target. The inline diagnostic isolates chameleon assembly while preserving the original instance bytes. [Published baseline](schema-beta3-published-baseline/README.md)

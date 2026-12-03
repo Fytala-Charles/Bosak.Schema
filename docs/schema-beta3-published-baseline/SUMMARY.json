@@ -1,0 +1,30 @@
+{
+  "packageSha256": "1794ed538c14f7c83b3ab95bf8a4657c75946d035d738f71ed0913f4f5f44426",
+  "assemblySha256": "c77d3d68f8d9897edf25bd74cceb60b4edbbe061095554fb73e7a4df001504fc",
+  "matches": [
+    {
+      "suite": "pilot",
+      "observations": 21
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61
+    },
+    {
+      "suite": "datatype",
+      "observations": 598
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8
+    },
+    {
+      "suite": "recovered",
+      "observations": 50
+    }
+  ]
+}
