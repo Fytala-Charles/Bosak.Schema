@@ -1,0 +1,66 @@
+{
+  "upstreamDefault": "refs/heads/master",
+  "revision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "frozenComparison": "Equal after CRLF-to-LF normalization",
+  "upstreamSha256": {
+    "metadata": "20cefe2551319c1658e16e59604f3152f7c619f0e991045a0cd5e680e5cc616b",
+    "schema": "6fe2295e58bc2c226444741bfb0db225a1903e6a0aadfe87502f5e8fbf095ab7",
+    "instance": "07fbb087f162aa3ca46a31534c5c82d15f6a5f9f9a7a05bffd11990d36f4ddf2"
+  },
+  "proposedSchemaSha256": "41cca91725849ae9325bf6ac64998df46ecc0a42e7f7849e86a8a87c9f1bbb95",
+  "schemaAssemblySha256": "6dc57a08325ec9a4a0f683afcc25a8bfa0296bb4636b279e23ca3fc0ae794f6d",
+  "observations": [
+    {
+      "id": "upstream-original",
+      "stage": "recovered-closure",
+      "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "upstream-original",
+      "stage": "recovered-closure",
+      "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "proposed-ascii-public",
+      "stage": "recovered-closure",
+      "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "proposed-ascii-public",
+      "stage": "recovered-closure",
+      "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    }
+  ]
+}

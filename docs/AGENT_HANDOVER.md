@@ -1908,3 +1908,7 @@ The isolated anyURI_a002 include control assesses the original instance through 
 ## Unresolved relative import - 3 December 2026
 
 Both native facades validate the original anyURI_a002 instance with full composition when only the notation public identifier is changed or omitted. Review the upstream expectation against the XML public identifier grammar before considering any additional behavior. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## anyURI_a002 notation fixture review - 3 December 2026
+
+The fetched upstream default still expects anyURI_a002 to be valid. A controlled edit of its public identifier passes both facades. The proposed one-attribute correction is ready for upstream discussion. [Review and evidence](anyuri-notation-review/REVIEW.md)

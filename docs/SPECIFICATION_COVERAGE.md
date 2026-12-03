@@ -246,3 +246,7 @@ Across 806 frozen observations, 16 move from assembly refusal to compilation ref
 ## Unresolved relative import - 3 December 2026
 
 The 806 frozen observations retain their compile and assessment outcomes. Four anyURI_a002 observations advance from assembly refusal to compilation refusal at the notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## anyURI_a002 notation fixture review - 3 December 2026
+
+The upstream anyURI_a002 metadata and input remain frozen. The review identifies a discrepancy between the existing valid expectation and the XML public-identifier repertoire. [Review and evidence](anyuri-notation-review/REVIEW.md)
