@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 27-11-2026     | Skip matched empty-owner extras without applying global validation or declarations.      |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.8 | 28-11-2026 | Retain original strict suffix source members alongside attribute tails. |
+//                      | Charles Korthout | 0.9   | 03-12-2026     | Match a literal relative target namespace without normalization                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -71,7 +72,9 @@ internal sealed partial class NativeDecimalSchema
             else if (token == "##local") namespaces.Add("");
             else
             {
-                Require(!token.StartsWith("##", StringComparison.Ordinal) && Uri.TryCreate(token, UriKind.Absolute, out _), "Namespace token is outside the bounded wildcard profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(!token.StartsWith("##", StringComparison.Ordinal) &&
+                    (token == targetNamespace || Uri.TryCreate(token, UriKind.Absolute, out _)),
+                    "Namespace token is outside the bounded wildcard profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 namespaces.Add(token);
             }
         }

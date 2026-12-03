@@ -1888,3 +1888,7 @@ The chameleon stack merged at 45c0b1e3. The exact local beta.4 package reproduce
 ## Unused location-free imports - 3 December 2026
 
 The unchanged schE4 fixture now validates. Ten of eleven recovered original IDs match. The remaining anyURI_a002 case requires separate review of relative wildcard namespaces and unresolved composition hints. [Adoption and verification](location-free-import/ADOPTION.md)
+
+## Literal relative wildcard namespaces - 3 December 2026
+
+The anyURI_a002 diagnostic retaining the wildcard owner now validates. Review relative imports, unavailable locations, empty redefine, and unused notation as separate contracts before broadening assembly. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
