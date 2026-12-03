@@ -1,0 +1,94 @@
+{
+  "schemaAssemblySha256": "6dc57a08325ec9a4a0f683afcc25a8bfa0296bb4636b279e23ca3fc0ae794f6d",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 4,
+      "assemblyTransitions": [
+        {
+          "id": "CAT-08",
+          "stage": "frozen-root-only",
+          "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-08",
+          "stage": "frozen-root-only",
+          "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-08",
+          "stage": "recovered-closure",
+          "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-08",
+          "stage": "recovered-closure",
+          "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

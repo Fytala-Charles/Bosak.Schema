@@ -1904,3 +1904,7 @@ The empty redefine control assesses the original anyURI_a002 instance through bo
 ## Unresolved include - 3 December 2026
 
 The isolated anyURI_a002 include control assesses the original instance through both native facades. Review the relative namespace in the unresolved import next. The original Unicode notation public identifier still needs separate review. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+Both native facades validate the original anyURI_a002 instance with full composition when only the notation public identifier is changed or omitted. Review the upstream expectation against the XML public identifier grammar before considering any additional behavior. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

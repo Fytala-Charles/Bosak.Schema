@@ -242,3 +242,7 @@ The 806 frozen observations match the notation candidate exactly. The unchanged 
 ## Unresolved include - 3 December 2026
 
 Across 806 frozen observations, 16 move from assembly refusal to compilation refusal. Compile and assessment outcomes retain their prior values. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+The 806 frozen observations retain their compile and assessment outcomes. Four anyURI_a002 observations advance from assembly refusal to compilation refusal at the notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

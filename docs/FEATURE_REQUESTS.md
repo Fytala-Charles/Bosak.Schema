@@ -1710,3 +1710,7 @@ The isolated anyURI_a002 empty redefine control now compiles and validates throu
 ## Unresolved include - 3 December 2026
 
 Both native facades validate the isolated anyURI_a002 include control. The original fixture still depends on relative import and notation review. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+The unchanged anyURI_a002 catalog now assembles under both native facades. Compilation reaches the unsupported Unicode notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

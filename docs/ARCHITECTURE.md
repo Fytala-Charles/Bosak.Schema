@@ -1700,3 +1700,7 @@ The closed-catalog assembler handles empty redefine with the same bounded catalo
 ## Unresolved include - 3 December 2026
 
 Native catalog traversal omits include references whose canonical keys are absent. Present targets still enter the existing bounded compilation path. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+Native catalog traversal can omit an unresolved import with a literal relative namespace. Present targets still require the existing absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

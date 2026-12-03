@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.14  | 03-12-2026     | Allow unused location-free imports in a bounded single-document catalog                 |
 //                      | Charles Korthout | 0.15  | 03-12-2026     | Compose empty redefine directives through the closed catalog                            |
 //                      | Charles Korthout | 0.16  | 03-12-2026     | Omit unresolved includes in native closed catalogs                                     |
+//                      | Charles Korthout | 0.17  | 03-12-2026     | Omit unresolved relative imports in native closed catalogs                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -135,7 +136,7 @@ internal sealed partial class NativeDecimalSchema
        Require(member.Attribute("namespace") is not null, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
        expected = Collapse((string)member.Attribute("namespace")!);
        Require(expected.Length != 0, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
-       NamespaceUri(expected, allowRelative: suppliedLocation is null);
+       NamespaceUri(expected, allowRelative: true);
        Check(expected != ns, "A schema cannot import its own target namespace.");
        Require(!chameleon, "Imports from projected libraries are outside this experiment.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (suppliedLocation is null)
@@ -157,7 +158,12 @@ internal sealed partial class NativeDecimalSchema
           resolved.IsAbsoluteUri && resolved.Fragment.Length == 0,
           "Composition URI is outside the closed catalog profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       var referenceId = Identifier(new Uri(baseUri, location).AbsoluteUri).AbsoluteUri;
-      if (allowImports && !import && !catalog.ContainsKey(referenceId)) continue;
+      if (import)
+      {
+       if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
+       NamespaceUri(expected);
+      }
+      else if (allowImports && !catalog.ContainsKey(referenceId)) continue;
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon));
       continue;
      }

@@ -2,6 +2,85 @@
   "contract": "docs/simple-type-imports/CONTRACT.md",
   "cases": [
     {
+      "id": "unresolved-relative-import-unused",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='\u540d\u524d\u7a7a\u9593URI1'><xs:import namespace='\u540d\u524d\u7a7a\u9593URI1' schemaLocation='\u540d\u524d\u7a7a\u9593URI'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "ok",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    {
+      "id": "unresolved-relative-import-needed",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='relative'><xs:import namespace='relative' schemaLocation='lib.xsd'/><xs:element name='r' type='f:T'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "unresolved-relative-import-present",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='relative'><xs:import namespace='relative' schemaLocation='lib.xsd'/><xs:element name='r' type='xs:string'/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative'><xs:simpleType name='T'><xs:restriction base='xs:string'/></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "unresolved-relative-import-self",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' targetNamespace='relative' xmlns:f='relative'><xs:import namespace='relative' schemaLocation='lib.xsd'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Invalid",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "unresolved-relative-import-fragment",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='relative'><xs:import namespace='relative' schemaLocation='lib.xsd#part'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
+      "id": "unresolved-relative-import-absolute-missing",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:f='urn:foreign'><xs:import namespace='urn:foreign' schemaLocation='lib.xsd'/><xs:element name='r' type='xs:string'/></xs:schema>"
+      },
+      "instance": "<r>ok</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
       "id": "unresolved-include-unused",
       "rootUri": "https://catalog.test/root.xsd",
       "documents": {

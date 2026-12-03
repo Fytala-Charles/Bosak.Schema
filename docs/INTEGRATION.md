@@ -1752,3 +1752,7 @@ The native catalog facades accept empty redefine with a location permitted by th
 ## Unresolved include - 3 December 2026
 
 Native catalog requests can compile with an unmatched include when the assembled declarations suffice. A referenced but undeclared component still prevents compilation. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+A nonempty relative import namespace with a supplied, unmatched catalog location can compile when the assembled declarations suffice. Matching a supplied catalog key still requires an absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
