@@ -1682,3 +1682,7 @@ The bounded chameleon lane now covers the original wild012 element wildcard pair
 ## Chameleon simple-content extension - 3 December 2026
 
 The bounded chameleon lane now covers the original ctE018 simple-content extension. Restriction attribute uses for ctE019 remain pending. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+Text simple-content restrictions now support reference-only redeclarations of optional global attributes already used by the base. The ctE019 catalog still requires chameleon projection. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)

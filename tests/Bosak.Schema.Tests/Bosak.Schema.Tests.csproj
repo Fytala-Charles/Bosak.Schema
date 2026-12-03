@@ -53,5 +53,6 @@
   <ItemGroup>
     <None Include="../../docs/catalog-dependency-recovery/upstream/saxonData/Wild/wild011*.xsd;../../docs/catalog-dependency-recovery/upstream/saxonData/Wild/wild012*.xsd;../../docs/expanded-conformance/upstream/saxonData/Wild/wild009.*.xml;../../docs/expanded-conformance/upstream/saxonData/Wild/wild010.*.xml" Link="TestData/ChameleonWildcard/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../docs/catalog-dependency-recovery/upstream/msData/complexType/ctE018_*.xsd;../../docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE018.xml" Link="TestData/ChameleonExtension/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/catalog-dependency-recovery/upstream/msData/complexType/ctE019_*.xsd;../../docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE019.xml" Link="TestData/ChameleonRestriction/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

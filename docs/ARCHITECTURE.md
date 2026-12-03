@@ -1672,3 +1672,7 @@ The optional element wildcard uses the existing bounded lax value assessment and
 ## Chameleon simple-content extension - 3 December 2026
 
 The closed catalog projects a bounded chameleon simple-content extension and its direct attribute group. The private assembly keeps their source coordinates and the projected attributes keep source-local form. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+The bounded text restriction plan builds its effective attribute uses from inherited global references and explicit references to the same canonical declarations. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)

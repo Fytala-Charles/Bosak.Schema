@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3   | 03-12-2026     | Verify original chameleon attribute wildcard fixtures and source coordinates             |
 //                      | Charles Korthout | 0.4   | 03-12-2026     | Verify unchanged chameleon element wildcard fixtures                                     |
 //                      | Charles Korthout | 0.5   | 03-12-2026     | Verify ctE018 source coordinates and original typed attributes                           |
+//                      | Charles Korthout | 0.6   | 03-12-2026     | Verify ctE019 restriction attributes in an inline diagnostic schema                     |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 using Xunit;
@@ -297,6 +298,54 @@ public sealed class NativeChameleonProjectionTests
             using var document = result.Value;
             if (!valid) { Assert.Null(document); return; }
             Assert.Equal(System.Numerics.BigInteger.One, document!.ReadAttribute(0).Value.IntegerValue);
+            Assert.Equal("b", document.ReadAttribute(1).Value.StringValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+        }
+    }
+
+    /// <summary>Verifies explicit and inherited attribute uses in the ctE019 inline control.</summary>
+    /// <param name="data">Whether to use the node-data facade.</param>
+    /// <param name="valid">Whether to use the original valid instance or an invalid ID control.</param>
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public void InlineRestrictionAttributeReferences(bool data, bool valid)
+    {
+        var directory = Path.Combine(AppContext.BaseDirectory, "TestData", "ChameleonRestriction");
+        var root = XElement.Load(Path.Combine(directory, "ctE019_a.xsd"));
+        var source = XElement.Load(Path.Combine(directory, "ctE019_b.xsd"));
+        root.Element(XName.Get("include", Xsd))!.ReplaceWith(source.Elements());
+        var schema = root.ToString(SaveOptions.DisableFormatting);
+        var xml = File.ReadAllText(Path.Combine(directory, "ctE019.xml"));
+        if (!valid) xml = xml.Replace("attrTest2=\"b\"", "attrTest2=\"1bad\"", StringComparison.Ordinal);
+        var expected = valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+
+        if (data)
+        {
+            var compiled = NativeSchemaNodeDataSession.Create(schema, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var session = compiled.Value!;
+            var result = session.Assess(xml, Context);
+            Assert.Equal(expected, result.Outcome);
+            using var document = result.Value;
+            if (!valid) { Assert.Null(document); return; }
+            Assert.Equal(System.Numerics.BigInteger.One, document!.ReadAttribute([], "a", "attrTest1").IntegerValue);
+            Assert.Equal("b", document.ReadAttribute([], "a", "attrTest2").StringValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+        }
+        else
+        {
+            var compiled = NativeSchemaSession.Create(schema, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var session = compiled.Value!;
+            var result = session.Assess(xml, Context);
+            Assert.Equal(expected, result.Outcome);
+            using var document = result.Value;
+            if (!valid) { Assert.Null(document); return; }
+            Assert.Equal(2, document!.AttributeCount);
+            Assert.Equal(System.Numerics.BigInteger.One, document.ReadAttribute(0).Value.IntegerValue);
             Assert.Equal("b", document.ReadAttribute(1).Value.StringValue);
             Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
         }

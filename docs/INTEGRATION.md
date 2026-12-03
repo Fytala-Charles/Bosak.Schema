@@ -1724,3 +1724,7 @@ Both native facades accept a sole optional lax negative wildcard on a supported 
 ## Chameleon simple-content extension - 3 December 2026
 
 Both native facades can assess a named simple-content extension with a local attribute group supplied by a supported chameleon source. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+Both native facades expose explicit and inherited attributes on the supported text restriction path and assess each against its original type. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "CAT-06-inline-control",
+    "stage": "diagnostic-inline",
+    "caseId": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+    "data": false,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "CAT-06-inline-control",
+    "stage": "diagnostic-inline",
+    "caseId": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+    "data": true,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "CAT-07-inline-control",
+    "stage": "diagnostic-inline",
+    "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+    "data": false,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "CAT-07-inline-control",
+    "stage": "diagnostic-inline",
+    "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+    "data": true,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]

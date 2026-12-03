@@ -1868,3 +1868,7 @@ The unchanged wild012 pair now matches. Next qualify ctE018 chameleon projection
 ## Chameleon simple-content extension - 3 December 2026
 
 The unchanged ctE018 fixture now validates through both catalog facades. Next isolate ctE019 simple-content restriction attribute uses in a single document before widening chameleon projection. [Adoption and verification](chameleon-cte018/ADOPTION.md)
+
+## Text restriction attribute references - 3 December 2026
+
+The ctE019 inline control now validates with both original attributes. Next project the recovered source?s global attribute declarations and extension and restriction references, preserving qualified names and source coordinates. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
