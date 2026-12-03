@@ -1670,3 +1670,7 @@ Closed catalogs now support explicit references to foreign groups of direct type
 ## Source-local catalog default attributes - 2 December 2026
 
 The bounded closed-catalog profile now supports source-local application of a foreign default attribute group for the original open205 case. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+The chameleon include profile now covers the original wild011 attribute wildcard pair. Element wildcard particles remain pending. [Adoption and verification](chameleon-wild011/ADOPTION.md)

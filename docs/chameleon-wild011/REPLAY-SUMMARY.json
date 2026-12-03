@@ -1,0 +1,94 @@
+{
+  "schemaAssemblySha256": "c85a9c30f7856dd9a9c59c64244a68326954134ca3a0aef32b2073dc44c30423",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 4,
+      "admissions": [
+        {
+          "id": "CAT-02",
+          "stage": "recovered-closure",
+          "caseId": "Wild/wild011/wild011.v1.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "CAT-02",
+          "stage": "recovered-closure",
+          "caseId": "Wild/wild011/wild011.v1.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "CAT-02",
+          "stage": "recovered-closure",
+          "caseId": "Wild/wild011/wild011.n1.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "CAT-02",
+          "stage": "recovered-closure",
+          "caseId": "Wild/wild011/wild011.n1.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

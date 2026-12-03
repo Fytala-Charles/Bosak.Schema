@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.8   | 02-12-2026     | Project names of imported empty complex types                                           |
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Preserve original namespace and form on imported attribute groups                        |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Admit an entry schema default referencing a directly imported group                      |
+//                      | Charles Korthout | 0.11  | 03-12-2026     | Compose bounded chameleon elements under the entry schema namespace                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -29,7 +30,11 @@ using System.Xml.Linq;
 namespace Bosak.Schema;
 
 internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,string> SimpleTypeNamespaces,
-    ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins);
+    ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins)
+{
+ internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonElementOrigins { get; init; }
+     = ImmutableDictionary<XName, NativeChameleonOrigin>.Empty;
+}
 internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdinal, string EffectiveNamespace);
 internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
 
@@ -58,7 +63,8 @@ internal sealed partial class NativeDecimalSchema
    {
     token.ThrowIfCancellationRequested();ArgumentNullException.ThrowIfNull(pair.Key);ArgumentNullException.ThrowIfNull(pair.Value);var id=Identifier(pair.Key).AbsoluteUri;Require(pair.Value.Length<=32768,"Schema document character ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);var bytes=Utf8.GetByteCount(pair.Value);Require(bytes<=32768,"Schema document byte ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);total+=bytes;Require(total<=65536 && catalog.Count<8,"Closed schema catalog byte/count ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);Require(catalog.TryAdd(id,pair.Value),"Duplicate canonical schema document identifier.",NativeDecimalUnsupportedReason.DeclarationShape);
    }
-   var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
+   var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();
+   var elementOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
@@ -135,9 +141,17 @@ internal sealed partial class NativeDecimalSchema
      }
      if (chameleon)
          {
-         var name = ProjectChameleonType(member, component, aggregate!, ns, projectedBases);
          var origin = new NativeChameleonOrigin(id, member.Annotation<OriginalSchemaOrdinal>()!.Value, ns);
-         Require(origins.TryAdd(name, origin), "Duplicate projected type.", NativeDecimalUnsupportedReason.DeclarationShape);
+         if (member.Name == Xs + "element" && ns == target && sourceBlockDefault == blockDefault)
+         {
+             var name = CheckChameleonWildcardOwner(member, ns);
+             Check(elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
+         }
+         else
+         {
+             var name = ProjectChameleonType(member, component, aggregate!, ns, projectedBases);
+             Require(origins.TryAdd(name, origin), "Duplicate projected type.", NativeDecimalUnsupportedReason.DeclarationShape);
+         }
      }
      if(simpleOnly && ns!=target)namespaces.Add(aggregate!.Elements().Count(),ns);aggregate!.Add(component);
     }
@@ -145,7 +159,7 @@ internal sealed partial class NativeDecimalSchema
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
-   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()));
+   var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()) { ChameleonElementOrigins = elementOrigins.ToImmutable() });
   }
   catch(NativeProfileException error){return NativeResult<NativeSchemaAssembly>.Failure(error.Outcome,error.Message,error.UnsupportedReason);}
   catch(EncoderFallbackException){return NativeResult<NativeSchemaAssembly>.Failure(NativeOutcome.Invalid,"Invalid Unicode schema catalog text.");}

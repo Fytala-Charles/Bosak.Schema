@@ -202,3 +202,7 @@ The foreign group import slice adds authored catalog coverage while retaining th
 ## Source-local catalog default attributes - 2 December 2026
 
 Both original open205 instances now reach their expected assessments through the recovered catalog. The single-text replay retains its existing results for the same cases because it cannot supply the import. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+Both original wild011 instances now compile and reach the expected assessments through the recovered catalog. The single-document outcomes remain unchanged. [Adoption and verification](chameleon-wild011/ADOPTION.md)

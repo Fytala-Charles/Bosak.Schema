@@ -1856,3 +1856,7 @@ The open-content and catalog stack merged at af9e89aa and was packaged locally a
 ## Published beta.3 conformance baseline - 3 December 2026
 
 The signed package matched all 806 preparation replay observations. The wild011 pair is the next conformance target. The inline diagnostic isolates chameleon assembly while preserving the original instance bytes. [Published baseline](schema-beta3-published-baseline/README.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+The unchanged wild011 pair now matches through both catalog facades. Next isolate the closed-catalog and element-wildcard requirements of wild012. [Adoption and verification](chameleon-wild011/ADOPTION.md)

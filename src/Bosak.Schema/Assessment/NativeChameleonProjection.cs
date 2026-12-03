@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
+//                      | Charles Korthout | 0.3   | 03-12-2026     | Qualify empty chameleon owners with a lax attribute wildcard                             |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -20,6 +21,27 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
+    private static XName CheckChameleonWildcardOwner(XElement original, string effectiveNamespace)
+    {
+        Attributes(original, "name");
+        var complex = Single(original, "complexType");
+        Attributes(complex);
+        var members = Elements(complex);
+        Require(members.Count == 2 && members[0].Name == Xs + "sequence" &&
+            members[1].Name == Xs + "anyAttribute",
+            "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        Attributes(members[0]);
+        var wildcard = members[1];
+        Attributes(wildcard, "notNamespace", "processContents");
+        Require(Elements(members[0]).Count == 0 && Elements(wildcard).Count == 0 &&
+            wildcard.Attribute("notNamespace") is not null &&
+            Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
+            "Chameleon owner requires an empty sequence and a lax negative attribute wildcard.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        return XName.Get(Name(original), effectiveNamespace);
+    }
+
     private static XName ProjectChameleonType(
         XElement original, XElement projection, XElement aggregate, string effectiveNamespace,
         HashSet<XName> projectedBases)

@@ -1712,3 +1712,7 @@ Both native catalog facades accept explicit references to bounded imported attri
 ## Source-local catalog default attributes - 2 December 2026
 
 Both native catalog facades accept the original open205 positive input and reject double application of its foreign attributes on the imported owner. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+Both native catalog facades accept the bounded empty chameleon owner and evaluate its negative attribute namespace constraint against the effective namespace. [Adoption and verification](chameleon-wild011/ADOPTION.md)

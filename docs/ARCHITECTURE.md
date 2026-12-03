@@ -1660,3 +1660,7 @@ Imported named attribute groups use the declaring namespace and effective attrib
 ## Source-local catalog default attributes - 2 December 2026
 
 The closed catalog admits an entry schema default that names a directly imported attribute group. Imported empty complex types retain their own closed attribute set and do not inherit the entry default. [Adoption and verification](catalog-source-defaults/ADOPTION.md)
+
+## Chameleon attribute wildcard - 3 December 2026
+
+The closed catalog composes a bounded chameleon global wildcard owner in the entry namespace and records its original source coordinates in the assembly. [Adoption and verification](chameleon-wild011/ADOPTION.md)

@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 29-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Verify original coordinates on canonical types and facts.                               |
+//                      | Charles Korthout | 0.3   | 03-12-2026     | Verify original chameleon attribute wildcard fixtures and source coordinates             |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 using Xunit;
@@ -184,5 +185,51 @@ public sealed class NativeChameleonProjectionTests
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
         Assert.ThrowsAny<OperationCanceledException>(() => NativeSchemaSession.Create(Root, catalog, Options, cancellation.Token));
+    }
+
+    /// <summary>Assesses unchanged wild011 fixtures using the recovered chameleon source.</summary>
+    /// <param name="data">Whether to use the node-data facade.</param>
+    /// <param name="valid">Whether to use the positive upstream instance.</param>
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public void OriginalChameleonWildcard(bool data, bool valid)
+    {
+        const string dependency = "https://projection.test/wild011inc.xsd";
+        const string ns = "http://eden.com/";
+        var directory = Path.Combine(AppContext.BaseDirectory, "TestData", "ChameleonWildcard");
+        var catalog = Catalog(File.ReadAllText(Path.Combine(directory, "wild011.xsd")),
+            ("wild011inc.xsd", File.ReadAllText(Path.Combine(directory, "wild011inc.xsd"))));
+        var assembly = NativeDecimalSchema.AssembleCatalog(Root, catalog, default);
+        Assert.Equal(NativeOutcome.Valid, assembly.Outcome);
+        Assert.Equal(new NativeChameleonOrigin(dependency, 0, ns),
+            assembly.Value!.ChameleonElementOrigins[XName.Get("eden", ns)]);
+
+        var xml = File.ReadAllText(Path.Combine(directory, valid ? "wild009.v1.xml" : "wild009.n1.xml"));
+        var expected = valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+        if (data)
+        {
+            var compiled = NativeSchemaNodeDataSession.Create(Root, catalog, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var session = compiled.Value!;
+            var result = session.Assess(xml, Context);
+            Assert.Equal(expected, result.Outcome);
+            using var document = result.Value;
+            if (valid) Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document!.ExportXml())));
+            else Assert.Null(document);
+        }
+        else
+        {
+            var compiled = NativeSchemaSession.Create(Root, catalog, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var session = compiled.Value!;
+            var result = session.Assess(xml, Context);
+            Assert.Equal(expected, result.Outcome);
+            using var document = result.Value;
+            if (valid) Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document!.ExportXml())));
+            else Assert.Null(document);
+        }
     }
 }
