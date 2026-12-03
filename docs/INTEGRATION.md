@@ -1740,3 +1740,7 @@ Both native facades accept the bounded unused import while retaining literal nam
 ## Literal relative wildcard namespaces - 3 December 2026
 
 Both native facades distinguish a literal relative target namespace from other lexical spellings in positive and negative wildcard constraints. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
+
+## Unused notation declarations - 3 December 2026
+
+Both native facades can compile schemas with supported unused notation declarations. Notation identifiers do not trigger resource retrieval. [Adoption and verification](unused-notation/ADOPTION.md)

@@ -230,3 +230,7 @@ The original schE4 valid case now matches through both facades and both recovere
 ## Literal relative wildcard namespaces - 3 December 2026
 
 The wildcard slice adds authored relative-namespace coverage. Original frozen case outcomes remain unchanged. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
+
+## Unused notation declarations - 3 December 2026
+
+The 806 frozen observations retain their validation outcomes. Seven NOTATION datatype observations change first-refusal reason from DeclarationShape to ValueType. The original anyURI_a002 catalog remains unsupported. [Adoption and verification](unused-notation/ADOPTION.md)

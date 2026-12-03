@@ -1,0 +1,77 @@
+{
+  "schemaAssemblySha256": "4b4c8c1d624b19df17496f088f63622c357fdd132a1d681a53a983313c3ab9bc",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "outcomeChanges": 0,
+      "reasonChanges": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "outcomeChanges": 0,
+      "reasonChanges": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "outcomeChanges": 0,
+      "reasonChanges": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "outcomeChanges": 0,
+      "reasonChanges": [
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_enumeration003_1385/NOTATION_enumeration003_1385.i",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_enumeration004_1386/NOTATION_enumeration004_1386.v",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_length002_1373/NOTATION_length002_1373.v",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_maxLength002_1380/NOTATION_maxLength002_1380.v",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_minLength004_1378/NOTATION_minLength004_1378.v",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_minLength002_1376/NOTATION_minLength002_1376.v",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_pattern001_1382/NOTATION_pattern001_1382.v",
+          "before": "DeclarationShape",
+          "after": "ValueType"
+        }
+      ]
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "outcomeChanges": 0,
+      "reasonChanges": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "outcomeChanges": 0,
+      "reasonChanges": []
+    }
+  ]
+}

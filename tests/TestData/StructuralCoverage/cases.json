@@ -1467,6 +1467,51 @@
       "instance": "<r:r xmlns:r='relative/name'/>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "ST-123",
+      "area": "notation",
+      "contract": "unused public notation",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:notation name='n' public='image/jpeg'/><xs:element name='r' type='xs:string'/></xs:schema>",
+      "instance": "<r>text</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-124",
+      "area": "notation",
+      "contract": "unused relative Unicode system identifier",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:notation name='n' system='名前URI'/><xs:element name='r' type='xs:string'/></xs:schema>",
+      "instance": "<r>text</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "ST-125",
+      "area": "notation",
+      "contract": "missing notation identifiers",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:notation name='n'/><xs:element name='r' type='xs:string'/></xs:schema>",
+      "instance": "<r>text</r>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-126",
+      "area": "notation",
+      "contract": "duplicate notation name",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:notation name='n' system='a'/><xs:notation name='n' system='b'/><xs:element name='r' type='xs:string'/></xs:schema>",
+      "instance": "<r>text</r>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "ST-127",
+      "area": "notation",
+      "contract": "notation public identifier outside XML repertoire",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:notation name='n' public='名前URI' system='名前URI'/><xs:element name='r' type='xs:string'/></xs:schema>",
+      "instance": "<r>text</r>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

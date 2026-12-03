@@ -1688,3 +1688,7 @@ The closed catalog admits an unused location-free import in a single entry docum
 ## Literal relative wildcard namespaces - 3 December 2026
 
 Wildcard namespace sets carry the admitted relative target namespace as a literal string for matching. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
+
+## Unused notation declarations - 3 December 2026
+
+The native compiler checks unused global notation declarations. It keeps identifiers inert and does not expose notation values or PSVI. [Adoption and verification](unused-notation/ADOPTION.md)
