@@ -222,3 +222,7 @@ The ctE019 inline control qualifies restriction attribute uses. Original frozen 
 ## Chameleon restriction attribute references - 3 December 2026
 
 The original ctE019 instance now reaches the expected valid assessment through its recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-cte019/ADOPTION.md)
+
+## Unused location-free imports - 3 December 2026
+
+The original schE4 valid case now matches through both facades and both recovered-catalog trial modes. [Adoption and verification](location-free-import/ADOPTION.md)

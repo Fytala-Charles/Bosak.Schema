@@ -1884,3 +1884,7 @@ The chameleon stack is ready for consolidated review. The local package replay c
 ## Beta.4 release preparation - 3 December 2026
 
 The chameleon stack merged at 45c0b1e3. The exact local beta.4 package reproduces the integrated conformance outcomes and uses the reviewed Core dependency pins. [Release qualification](beta-release-scope/RELEASE-056.md)
+
+## Unused location-free imports - 3 December 2026
+
+The unchanged schE4 fixture now validates. Ten of eleven recovered original IDs match. The remaining anyURI_a002 case requires separate review of relative wildcard namespaces and unresolved composition hints. [Adoption and verification](location-free-import/ADOPTION.md)

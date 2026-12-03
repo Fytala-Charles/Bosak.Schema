@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
+//                      | Charles Korthout | 0.3   | 03-12-2026     | Verify the unchanged location-free import and lexical namespace                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -39,5 +40,46 @@ public sealed class NativeSimpleTypeImportsConsumerTests
   using var d=JsonDocument.Parse(json);var r=d.RootElement;r=NativeMarkupLegacyVerification.Reconcile(r,nameof(NativeSimpleTypeImportsConsumerTests));var rootUri=r.GetProperty("rootUri").GetString()!;var catalog=r.GetProperty("documents").EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString()!,StringComparer.Ordinal);var xml=r.GetProperty("instance").GetString()!;var compile=r.GetProperty("proposedCompile").GetString();var outcome=r.GetProperty("proposedAssessment").GetString();var values=r.GetProperty("values").EnumerateArray().ToArray();var context=new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch,zone);
   if(data){var c=NativeSchemaNodeDataSession.Create(rootUri,catalog,Options);Assert.True(compile==c.Outcome.ToString(),id+":compile:"+c.Outcome+":"+JsonSerializer.Serialize(c.Diagnostics));using var s=c.Value;if(s is null)return;var a=s.Assess(xml,context);Assert.True(outcome==a.Outcome.ToString(),id+":assessment:"+a.Outcome);using var document=a.Value;if(document is null)return;foreach(var v in values)Value(document.ReadElement(v.GetProperty("path").EnumerateArray().Select(x=>x.GetInt32()).ToImmutableArray()),v);Assert.True(XNode.DeepEquals(XElement.Parse(xml),XElement.Parse(document.ExportXml())));}
   else{var c=NativeSchemaSession.Create(rootUri,catalog,Options);Assert.True(compile==c.Outcome.ToString(),id+":compile:"+c.Outcome+":"+JsonSerializer.Serialize(c.Diagnostics));using var s=c.Value;if(s is null)return;var a=s.Assess(xml,context);Assert.True(outcome==a.Outcome.ToString(),id+":assessment:"+a.Outcome);using var document=a.Value;if(document is null)return;var root=r.GetProperty("hasRootScalar").GetBoolean();Assert.Equal(root,document.HasRootScalar);Assert.Equal(root?0:values.Length,document.ScalarCount);for(int i=0;i<values.Length;i++)Value(root?document.ReadRootScalar():document.ReadScalar(i),values[i]);Assert.True(XNode.DeepEquals(XElement.Parse(xml),XElement.Parse(document.ExportXml())));}
+ }
+
+ /// <summary>Validates the original schE4 input and checks literal namespace matching.</summary>
+ /// <param name="data">Whether to use the node-data facade.</param>
+ /// <param name="valid">Whether to use the original instance or a different namespace.</param>
+ [Theory]
+ [InlineData(false, true)]
+ [InlineData(false, false)]
+ [InlineData(true, true)]
+ [InlineData(true, false)]
+ public void LocationFreeImport(bool data, bool valid)
+ {
+  const string uri = "https://catalog.test/schE4.xsd";
+  var path = Path.Combine(AppContext.BaseDirectory, "TestData", "LocationFreeImports");
+  var catalog = new Dictionary<string, string> { [uri] = File.ReadAllText(Path.Combine(path, "schE4.xsd")) };
+  var xml = File.ReadAllText(Path.Combine(path, "schE4.xml"));
+  if (!valid) xml = xml.Replace("xmlns:a=\"ns-a\"", "xmlns:a=\"ns-b\"", StringComparison.Ordinal);
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var expected = valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+  if (data)
+  {
+   var compiled = NativeSchemaNodeDataSession.Create(uri, catalog, Options);
+   Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+   using var session = compiled.Value!;
+   var result = session.Assess(xml, context);
+   Assert.Equal(expected, result.Outcome);
+   using var document = result.Value;
+   if (valid) Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document!.ExportXml())));
+   else Assert.Null(document);
+  }
+  else
+  {
+   var compiled = NativeSchemaSession.Create(uri, catalog, Options);
+   Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+   using var session = compiled.Value!;
+   var result = session.Assess(xml, context);
+   Assert.Equal(expected, result.Outcome);
+   using var document = result.Value;
+   if (valid) Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document!.ExportXml())));
+   else Assert.Null(document);
+  }
  }
 }

@@ -1,0 +1,94 @@
+{
+  "schemaAssemblySha256": "111da74f20d0e079ce22d817feea223781d7e6547ac7ffd5c71e5f82c9c1665a",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 4,
+      "admissions": [
+        {
+          "id": "CAT-05",
+          "stage": "frozen-root-only",
+          "caseId": "MS-Schema2006-07-15/schE4/schE4.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "CAT-05",
+          "stage": "frozen-root-only",
+          "caseId": "MS-Schema2006-07-15/schE4/schE4.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "CAT-05",
+          "stage": "recovered-closure",
+          "caseId": "MS-Schema2006-07-15/schE4/schE4.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "CAT-05",
+          "stage": "recovered-closure",
+          "caseId": "MS-Schema2006-07-15/schE4/schE4.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

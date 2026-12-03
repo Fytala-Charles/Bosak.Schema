@@ -1690,3 +1690,7 @@ Text simple-content restrictions now support reference-only redeclarations of op
 ## Chameleon restriction attribute references - 3 December 2026
 
 The bounded chameleon lane now covers the original ctE019 simple-content restriction with global attribute references. [Adoption and verification](chameleon-cte019/ADOPTION.md)
+
+## Unused location-free imports - 3 December 2026
+
+The bounded closed-catalog profile now covers the original schE4 location-free import. [Adoption and verification](location-free-import/ADOPTION.md)
