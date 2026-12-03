@@ -1,0 +1,7 @@
+diff --git a/msData/datatypes/Facets/anyURI/anyURI_a002.xsd b/msData/datatypes/Facets/anyURI/anyURI_a002.xsd
+index 19b67c95..5a3a4dde 100644
+--- a/msData/datatypes/Facets/anyURI/anyURI_a002.xsd
++++ b/msData/datatypes/Facets/anyURI/anyURI_a002.xsd
+@@ -8 +8 @@
+-	<xsd:notation public="名前空間URI2" system="名前空間URI2" name="n1"/>
++	<xsd:notation public="image/jpeg" system="名前空間URI2" name="n1"/>

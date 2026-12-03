@@ -11,3 +11,9 @@ Set only the notation's `public` attribute to `image/jpeg`. Preserve the non-ASC
 Both Bosak native facades assembled the freshly fetched original schema and returned Unsupported at its notation public identifier. With the proposed single-attribute edit, both compiled the complete catalog, validated the original instance, and exported equivalent XML. These are local observations on the recorded candidate binary. [Recorded hashes and replay](REVIEW-EVIDENCE.json)
 
 Retain the frozen test and current engine behavior while seeking upstream agreement. Refresh the upstream default branch again before any submission, as required by the contribution workflow. [W3C test-suite process](https://github.com/w3c/xsdtests/tree/7bc3365c652a322f3d762021b3879eb92dae7e30#process)
+
+## Prepared patch
+
+The local contribution branch `fix/anyuri-a002-public-id` starts at the refreshed W3C default revision recorded above. The patch changes one line in the schema, passes the Git diff and reverse-application checks, and reproduces the corrected schema hash from both facade replays. [Upstream patch](UPSTREAM.patch)
+
+The patch has zero context lines so it carries no unrelated upstream whitespace. Check it from the pinned upstream tree with `git apply --unidiff-zero --check UPSTREAM.patch`.
