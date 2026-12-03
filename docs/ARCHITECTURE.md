@@ -1668,3 +1668,7 @@ The closed catalog composes a bounded chameleon global wildcard owner in the ent
 ## Chameleon element wildcard - 3 December 2026
 
 The optional element wildcard uses the existing bounded lax value assessment and keeps its one-child occurrence limit separate from open content. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The closed catalog projects a bounded chameleon simple-content extension and its direct attribute group. The private assembly keeps their source coordinates and the projected attributes keep source-local form. [Adoption and verification](chameleon-cte018/ADOPTION.md)

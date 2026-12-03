@@ -1864,3 +1864,7 @@ The unchanged wild011 pair now matches through both catalog facades. Next isolat
 ## Chameleon element wildcard - 3 December 2026
 
 The unchanged wild012 pair now matches. Next qualify ctE018 chameleon projection for named simple-content extensions and local attribute groups. Its inline diagnostic validates through both facades. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The unchanged ctE018 fixture now validates through both catalog facades. Next isolate ctE019 simple-content restriction attribute uses in a single document before widening chameleon projection. [Adoption and verification](chameleon-cte018/ADOPTION.md)

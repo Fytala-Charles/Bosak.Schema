@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Verify original coordinates on canonical types and facts.                               |
 //                      | Charles Korthout | 0.3   | 03-12-2026     | Verify original chameleon attribute wildcard fixtures and source coordinates             |
 //                      | Charles Korthout | 0.4   | 03-12-2026     | Verify unchanged chameleon element wildcard fixtures                                     |
+//                      | Charles Korthout | 0.5   | 03-12-2026     | Verify ctE018 source coordinates and original typed attributes                           |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 using Xunit;
@@ -246,6 +247,58 @@ public sealed class NativeChameleonProjectionTests
             using var document = result.Value;
             if (valid) Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document!.ExportXml())));
             else Assert.Null(document);
+        }
+    }
+
+    /// <summary>Assesses the original ctE018 catalog and checks typed attributes and source coordinates.</summary>
+    /// <param name="data">Whether to use the node-data facade.</param>
+    /// <param name="valid">Whether to use the original valid instance or an invalid integer control.</param>
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public void OriginalChameleonExtension(bool data, bool valid)
+    {
+        const string dependency = "https://projection.test/ctE018_b.xsd";
+        var directory = Path.Combine(AppContext.BaseDirectory, "TestData", "ChameleonExtension");
+        var catalog = Catalog(File.ReadAllText(Path.Combine(directory, "ctE018_a.xsd")),
+            ("ctE018_b.xsd", File.ReadAllText(Path.Combine(directory, "ctE018_b.xsd"))));
+        var assembly = NativeDecimalSchema.AssembleCatalog(Root, catalog, default);
+        Assert.Equal(NativeOutcome.Valid, assembly.Outcome);
+        Assert.Equal(new NativeChameleonOrigin(dependency, 1, "a"),
+            assembly.Value!.ChameleonComplexTypeOrigins[XName.Get("fooType", "a")]);
+        Assert.Equal(new NativeChameleonOrigin(dependency, 2, "a"),
+            assembly.Value.ChameleonAttributeGroupOrigins[XName.Get("grp", "a")]);
+
+        var xml = File.ReadAllText(Path.Combine(directory, "ctE018.xml"));
+        if (!valid) xml = xml.Replace("attrTest1=\"1\"", "attrTest1=\"bad\"", StringComparison.Ordinal);
+        var expected = valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+        if (data)
+        {
+            var compiled = NativeSchemaNodeDataSession.Create(Root, catalog, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var session = compiled.Value!;
+            var result = session.Assess(xml, Context);
+            Assert.Equal(expected, result.Outcome);
+            using var document = result.Value;
+            if (!valid) { Assert.Null(document); return; }
+            Assert.Equal(System.Numerics.BigInteger.One, document!.ReadAttribute([], "", "attrTest1").IntegerValue);
+            Assert.Equal("b", document.ReadAttribute([], "", "attrTest2").StringValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
+        }
+        else
+        {
+            var compiled = NativeSchemaSession.Create(Root, catalog, Options);
+            Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
+            using var session = compiled.Value!;
+            var result = session.Assess(xml, Context);
+            Assert.Equal(expected, result.Outcome);
+            using var document = result.Value;
+            if (!valid) { Assert.Null(document); return; }
+            Assert.Equal(System.Numerics.BigInteger.One, document!.ReadAttribute(0).Value.IntegerValue);
+            Assert.Equal("b", document.ReadAttribute(1).Value.StringValue);
+            Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(document.ExportXml())));
         }
     }
 }

@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.3   | 03-12-2026     | Qualify empty chameleon owners with a lax attribute wildcard                             |
 //                      | Charles Korthout | 0.4   | 03-12-2026     | Admit chameleon owners with an optional lax element wildcard                            |
+//                      | Charles Korthout | 0.5   | 03-12-2026     | Project named simple-content extensions and local attribute groups                       |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -44,6 +45,72 @@ internal sealed partial class NativeDecimalSchema
             "Chameleon owner requires an empty sequence and a lax negative attribute wildcard.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         return XName.Get(Name(original), effectiveNamespace);
+    }
+
+    private static XName ProjectChameleonExtension(XElement original, XElement projection, string effectiveNamespace)
+    {
+        Attributes(original, "name");
+        var content = Single(original, "simpleContent");
+        Attributes(content);
+        var extension = Single(content, "extension");
+        Attributes(extension, "base");
+        var group = Single(extension, "attributeGroup");
+        Attributes(group, "ref");
+        Require(Elements(group).Count == 0, "Chameleon group reference must be empty.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+
+        var baseName = ResolveTypeName(extension, "base");
+        var groupName = AttributeReferenceName(group);
+        var source = original.Parent!;
+        Require(baseName.Namespace == XNamespace.None && groupName.Namespace == XNamespace.None &&
+            source.Elements(Xs + "simpleType").Any(t => (string?)t.Attribute("name") == baseName.LocalName) &&
+            source.Elements(Xs + "attributeGroup").Any(g => (string?)g.Attribute("name") == groupName.LocalName),
+            "Chameleon extension base and group must originate in the same source.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var prefix = BindChameleonNamespace(projection, effectiveNamespace);
+        var projectedExtension = projection.Element(Xs + "simpleContent")!.Element(Xs + "extension")!;
+        projectedExtension.SetAttributeValue("base", prefix + ":" + baseName.LocalName);
+        projectedExtension.Element(Xs + "attributeGroup")!.SetAttributeValue("ref", prefix + ":" + groupName.LocalName);
+        return XName.Get(Name(original), effectiveNamespace);
+    }
+
+    private static XName ProjectChameleonAttributeGroup(XElement original, XElement projection,
+        string effectiveNamespace, string attributeForm)
+    {
+        Attributes(original, "name");
+        var uses = Elements(original);
+        Require(uses.Count is > 0 and <= 16, "Chameleon attribute group size is outside the profile.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var projectedUses = Elements(projection);
+        for (var index = 0; index < uses.Count; index++)
+        {
+            var use = uses[index];
+            Require(use.Name == Xs + "attribute" && Elements(use).Count == 0,
+                "Chameleon group requires direct typed attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(use, "name", "type", "use", "form");
+            Require(ResolveTypeName(use).Namespace == Xs, "Chameleon group requires built-in attribute types.",
+                NativeDecimalUnsupportedReason.ValueType);
+            if (use.Attribute("form") is null) projectedUses[index].SetAttributeValue("form", attributeForm);
+        }
+
+        return XName.Get(Name(original), effectiveNamespace);
+    }
+
+    private static string BindChameleonNamespace(XElement projection, string effectiveNamespace)
+    {
+        var attributes = projection.DescendantsAndSelf().Attributes().ToArray();
+        var suffix = 0;
+        string prefix;
+        do
+        {
+            prefix = "chameleon" + suffix++;
+        }
+        while (attributes.Any(attribute =>
+            (attribute.IsNamespaceDeclaration && attribute.Name.LocalName == prefix) ||
+            attribute.Value.Contains(prefix + ":", StringComparison.Ordinal)));
+
+        projection.Add(new XAttribute(XNamespace.Xmlns + prefix, effectiveNamespace));
+        return prefix;
     }
 
     private static XName ProjectChameleonType(
@@ -80,18 +147,7 @@ internal sealed partial class NativeDecimalSchema
         var baseName = ResolveTypeName(restriction, "base");
         if (baseName.Namespace == XNamespace.None)
         {
-            var attributes = projection.DescendantsAndSelf().Attributes().ToArray();
-            var suffix = 0;
-            string prefix;
-            do
-            {
-                prefix = "chameleon" + suffix++;
-            }
-            while (attributes.Any(attribute =>
-                (attribute.IsNamespaceDeclaration && attribute.Name.LocalName == prefix) ||
-                attribute.Value.Contains(prefix + ":", StringComparison.Ordinal)));
-
-            projection.Add(new XAttribute(XNamespace.Xmlns + prefix, effectiveNamespace));
+            var prefix = BindChameleonNamespace(projection, effectiveNamespace);
             projection.Element(Xs + "restriction")!.SetAttributeValue("base", prefix + ":" + baseName.LocalName);
             baseName = XName.Get(baseName.LocalName, effectiveNamespace);
         }

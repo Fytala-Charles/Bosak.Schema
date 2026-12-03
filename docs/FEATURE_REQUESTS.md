@@ -1678,3 +1678,7 @@ The chameleon include profile now covers the original wild011 attribute wildcard
 ## Chameleon element wildcard - 3 December 2026
 
 The bounded chameleon lane now covers the original wild012 element wildcard pair. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The bounded chameleon lane now covers the original ctE018 simple-content extension. Restriction attribute uses for ctE019 remain pending. [Adoption and verification](chameleon-cte018/ADOPTION.md)

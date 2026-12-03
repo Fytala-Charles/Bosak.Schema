@@ -210,3 +210,7 @@ Both original wild011 instances now compile and reach the expected assessments t
 ## Chameleon element wildcard - 3 December 2026
 
 Both original wild012 instances now reach their expected assessments through the recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+The original ctE018 fixture now reaches the expected valid assessment through its recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-cte018/ADOPTION.md)

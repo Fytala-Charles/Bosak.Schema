@@ -1720,3 +1720,7 @@ Both native catalog facades accept the bounded empty chameleon owner and evaluat
 ## Chameleon element wildcard - 3 December 2026
 
 Both native facades accept a sole optional lax negative wildcard on a supported inline root, including the bounded chameleon include route. [Adoption and verification](chameleon-wild012/ADOPTION.md)
+
+## Chameleon simple-content extension - 3 December 2026
+
+Both native facades can assess a named simple-content extension with a local attribute group supplied by a supported chameleon source. [Adoption and verification](chameleon-cte018/ADOPTION.md)
