@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Admit an entry schema default referencing a directly imported group                      |
 //                      | Charles Korthout | 0.11  | 03-12-2026     | Compose bounded chameleon elements under the entry schema namespace                      |
 //                      | Charles Korthout | 0.12  | 03-12-2026     | Compose chameleon simple-content extensions and attribute groups                         |
+//                      | Charles Korthout | 0.13  | 03-12-2026     | Retain original chameleon global attribute coordinates                                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -38,6 +39,8 @@ internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,
  internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonComplexTypeOrigins { get; init; }
      = ImmutableDictionary<XName, NativeChameleonOrigin>.Empty;
  internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonAttributeGroupOrigins { get; init; }
+     = ImmutableDictionary<XName, NativeChameleonOrigin>.Empty;
+ internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonAttributeOrigins { get; init; }
      = ImmutableDictionary<XName, NativeChameleonOrigin>.Empty;
 }
 internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdinal, string EffectiveNamespace);
@@ -71,7 +74,8 @@ internal sealed partial class NativeDecimalSchema
    var seen=new HashSet<(string SourceUri,string EffectiveNamespace)>();var origins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var projectedBases=new HashSet<XName>();
    var elementOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var complexTypeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
-   var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
+   var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
+   var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
    {
@@ -155,15 +159,20 @@ internal sealed partial class NativeDecimalSchema
              Check(elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
          }
          else if (ns == target && sourceBlockDefault == blockDefault && member.Name == Xs + "complexType" &&
-             member.Element(Xs + "simpleContent")?.Element(Xs + "extension") is not null)
+             member.Element(Xs + "simpleContent") is not null)
          {
-             var name = ProjectChameleonExtension(member, component, ns);
+             var name = ProjectChameleonSimpleContent(member, component, ns);
              Check(complexTypeOrigins.TryAdd(name, origin), "Duplicate projected complex type.");
          }
          else if (ns == target && sourceBlockDefault == blockDefault && member.Name == Xs + "attributeGroup")
          {
              var name = ProjectChameleonAttributeGroup(member, component, ns, af);
              Check(attributeGroupOrigins.TryAdd(name, origin), "Duplicate projected attribute group.");
+         }
+         else if (ns == target && sourceBlockDefault == blockDefault && member.Name == Xs + "attribute")
+         {
+             var name = CheckChameleonGlobalAttribute(member, ns);
+             Check(attributeOrigins.TryAdd(name, origin), "Duplicate projected global attribute.");
          }
          else
          {
@@ -180,7 +189,8 @@ internal sealed partial class NativeDecimalSchema
    var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()) {
        ChameleonElementOrigins = elementOrigins.ToImmutable(),
        ChameleonComplexTypeOrigins = complexTypeOrigins.ToImmutable(),
-       ChameleonAttributeGroupOrigins = attributeGroupOrigins.ToImmutable()
+       ChameleonAttributeGroupOrigins = attributeGroupOrigins.ToImmutable(),
+       ChameleonAttributeOrigins = attributeOrigins.ToImmutable()
    });
   }
   catch(NativeProfileException error){return NativeResult<NativeSchemaAssembly>.Failure(error.Outcome,error.Message,error.UnsupportedReason);}

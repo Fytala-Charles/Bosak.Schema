@@ -1872,3 +1872,7 @@ The unchanged ctE018 fixture now validates through both catalog facades. Next is
 ## Text restriction attribute references - 3 December 2026
 
 The ctE019 inline control now validates with both original attributes. Next project the recovered source?s global attribute declarations and extension and restriction references, preserving qualified names and source coordinates. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The unchanged ctE019 catalog now matches. Nine of the eleven original recovered case IDs reach expected outcomes. Review and integrate the chameleon stack before qualifying beta.4. The remaining schE4 and anyURI_a002 cases need separate namespace and catalog policy review. [Adoption and verification](chameleon-cte019/ADOPTION.md)

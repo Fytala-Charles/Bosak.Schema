@@ -1,0 +1,68 @@
+{
+  "schemaAssemblySha256": "dd217a6d51f3a8ae01cd609039c64e143d14acbafe5cedb589f737c3d47c79ec",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 2,
+      "admissions": [
+        {
+          "id": "CAT-07",
+          "stage": "recovered-closure",
+          "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "CAT-07",
+          "stage": "recovered-closure",
+          "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

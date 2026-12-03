@@ -218,3 +218,7 @@ The original ctE018 fixture now reaches the expected valid assessment through it
 ## Text restriction attribute references - 3 December 2026
 
 The ctE019 inline control qualifies restriction attribute uses. Original frozen case outcomes remain unchanged pending chameleon projection. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The original ctE019 instance now reaches the expected valid assessment through its recovered catalog. Other frozen outcomes match the preceding candidate. [Adoption and verification](chameleon-cte019/ADOPTION.md)

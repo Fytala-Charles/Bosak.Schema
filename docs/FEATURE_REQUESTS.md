@@ -1686,3 +1686,7 @@ The bounded chameleon lane now covers the original ctE018 simple-content extensi
 ## Text restriction attribute references - 3 December 2026
 
 Text simple-content restrictions now support reference-only redeclarations of optional global attributes already used by the base. The ctE019 catalog still requires chameleon projection. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The bounded chameleon lane now covers the original ctE019 simple-content restriction with global attribute references. [Adoption and verification](chameleon-cte019/ADOPTION.md)

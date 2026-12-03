@@ -1676,3 +1676,7 @@ The closed catalog projects a bounded chameleon simple-content extension and its
 ## Text restriction attribute references - 3 December 2026
 
 The bounded text restriction plan builds its effective attribute uses from inherited global references and explicit references to the same canonical declarations. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+The closed catalog projects bounded chameleon global attributes and simple-content derivation references into the entry namespace, retaining the original source coordinates in the private assembly. [Adoption and verification](chameleon-cte019/ADOPTION.md)

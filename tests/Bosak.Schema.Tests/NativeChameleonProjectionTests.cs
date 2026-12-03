@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4   | 03-12-2026     | Verify unchanged chameleon element wildcard fixtures                                     |
 //                      | Charles Korthout | 0.5   | 03-12-2026     | Verify ctE018 source coordinates and original typed attributes                           |
 //                      | Charles Korthout | 0.6   | 03-12-2026     | Verify ctE019 restriction attributes in an inline diagnostic schema                     |
+//                      | Charles Korthout | 0.7   | 03-12-2026     | Verify original ctE019 catalog and projected global attribute coordinates                |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 using Xunit;
@@ -311,20 +312,54 @@ public sealed class NativeChameleonProjectionTests
     [InlineData(false, false)]
     [InlineData(true, true)]
     [InlineData(true, false)]
-    public void InlineRestrictionAttributeReferences(bool data, bool valid)
+    public void InlineRestrictionAttributeReferences(bool data, bool valid) =>
+        AssessRestrictionAttributeReferences(data, valid, useCatalog: false);
+
+    /// <summary>Verifies the original ctE019 catalog and global attribute provenance.</summary>
+    /// <param name="data">Whether to use the node-data facade.</param>
+    /// <param name="valid">Whether to use the original valid instance or an invalid ID control.</param>
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public void OriginalRestrictionAttributeReferences(bool data, bool valid) =>
+        AssessRestrictionAttributeReferences(data, valid, useCatalog: true);
+
+    private static void AssessRestrictionAttributeReferences(bool data, bool valid, bool useCatalog)
     {
+        const string dependency = "https://projection.test/ctE019_b.xsd";
         var directory = Path.Combine(AppContext.BaseDirectory, "TestData", "ChameleonRestriction");
-        var root = XElement.Load(Path.Combine(directory, "ctE019_a.xsd"));
-        var source = XElement.Load(Path.Combine(directory, "ctE019_b.xsd"));
-        root.Element(XName.Get("include", Xsd))!.ReplaceWith(source.Elements());
-        var schema = root.ToString(SaveOptions.DisableFormatting);
+        var rootText = File.ReadAllText(Path.Combine(directory, "ctE019_a.xsd"));
+        var sourceText = File.ReadAllText(Path.Combine(directory, "ctE019_b.xsd"));
+        var catalog = Catalog(rootText, ("ctE019_b.xsd", sourceText));
+        var schema = rootText;
+        if (useCatalog)
+        {
+            var assembly = NativeDecimalSchema.AssembleCatalog(Root, catalog, default);
+            Assert.Equal(NativeOutcome.Valid, assembly.Outcome);
+            Assert.Equal(new NativeChameleonOrigin(dependency, 2, "a"),
+                assembly.Value!.ChameleonComplexTypeOrigins[XName.Get("fooType", "a")]);
+            Assert.Equal(new NativeChameleonOrigin(dependency, 3, "a"),
+                assembly.Value.ChameleonAttributeOrigins[XName.Get("attrTest1", "a")]);
+            Assert.Equal(new NativeChameleonOrigin(dependency, 4, "a"),
+                assembly.Value.ChameleonAttributeOrigins[XName.Get("attrTest2", "a")]);
+        }
+        else
+        {
+            var root = XElement.Parse(rootText);
+            var source = XElement.Parse(sourceText);
+            root.Element(XName.Get("include", Xsd))!.ReplaceWith(source.Elements());
+            schema = root.ToString(SaveOptions.DisableFormatting);
+        }
         var xml = File.ReadAllText(Path.Combine(directory, "ctE019.xml"));
         if (!valid) xml = xml.Replace("attrTest2=\"b\"", "attrTest2=\"1bad\"", StringComparison.Ordinal);
         var expected = valid ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
 
         if (data)
         {
-            var compiled = NativeSchemaNodeDataSession.Create(schema, Options);
+            var compiled = useCatalog ? NativeSchemaNodeDataSession.Create(Root, catalog, Options)
+                : NativeSchemaNodeDataSession.Create(schema, Options);
             Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
             using var session = compiled.Value!;
             var result = session.Assess(xml, Context);
@@ -337,7 +372,8 @@ public sealed class NativeChameleonProjectionTests
         }
         else
         {
-            var compiled = NativeSchemaSession.Create(schema, Options);
+            var compiled = useCatalog ? NativeSchemaSession.Create(Root, catalog, Options)
+                : NativeSchemaSession.Create(schema, Options);
             Assert.Equal(NativeSchemaOutcome.Valid, compiled.Outcome);
             using var session = compiled.Value!;
             var result = session.Assess(xml, Context);

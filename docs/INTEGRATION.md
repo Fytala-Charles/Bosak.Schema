@@ -1728,3 +1728,7 @@ Both native facades can assess a named simple-content extension with a local att
 ## Text restriction attribute references - 3 December 2026
 
 Both native facades expose explicit and inherited attributes on the supported text restriction path and assess each against its original type. [Adoption and verification](simple-restriction-attributes/ADOPTION.md)
+
+## Chameleon restriction attribute references - 3 December 2026
+
+Both native catalog facades assess the original qualified integer and ID attributes on the ctE019 restriction. [Adoption and verification](chameleon-cte019/ADOPTION.md)
