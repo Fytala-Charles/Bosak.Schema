@@ -53,3 +53,15 @@ The controller pins the merged source and expects 31,949 source and 29,616 packa
 The local package is unsigned. The source tag is local. Hosted preparation and manifest review precede publication.
 
 The complete package-consumer suite passed all 29,616 tests against the local beta.3 artifact. The release controller passed 33 Python and 22 Node checks.
+
+## Chameleon conformance in the beta.4 candidate
+
+[PR #164](https://github.com/Fytala-Charles/Bosak.Schema/pull/164) merged at `45c0b1e351158b753a5369cf461a4ccfcc7bb814` after hosted verification. The local beta.4 package covers six new recovered upstream cases in wild011, wild012, ctE018 and ctE019 through both catalog facades.
+
+The controller pins the merged source and gates 31,979 source and 29,626 package-consumer checks. The exact local package matches 756 frozen and beta-scope observations and 50 recovered-catalog observations. The package-only restore verified the Schema DLL and all nine signed Core 1.86.0 dependency payloads. [Consumer identity](../schema-056-beta4/CONSUMER-IDENTITY.json) [Replay](../schema-056-beta4/REPLAY-SUMMARY.json)
+
+Nine of the eleven original recovered case IDs now match through both facades. The schE4 diagnostic exposes a location-free import refusal after making both namespaces absolute in a control. The original cases retain their namespace strings and conditions. [schE4 controls](../schema-056-beta4/SCH-E4-CONTROLS.json)
+
+The exact package and source tag are local. Hosted preparation and manifest review precede publication.
+
+The complete package-consumer suite passed all 29,626 tests against the local beta.4 package. The release controller passed 33 Python and 22 Node checks.

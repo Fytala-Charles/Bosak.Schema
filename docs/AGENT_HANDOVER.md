@@ -1880,3 +1880,7 @@ The unchanged ctE019 catalog now matches. Nine of the eleven original recovered 
 ## Chameleon integration candidate for beta.4 - 3 December 2026
 
 The chameleon stack is ready for consolidated review. The local package replay confirms six new recovered upstream cases through both native facades. [Integration and package evidence](schema-056-chameleon-integration/README.md)
+
+## Beta.4 release preparation - 3 December 2026
+
+The chameleon stack merged at 45c0b1e3. The exact local beta.4 package reproduces the integrated conformance outcomes and uses the reviewed Core dependency pins. [Release qualification](beta-release-scope/RELEASE-056.md)
