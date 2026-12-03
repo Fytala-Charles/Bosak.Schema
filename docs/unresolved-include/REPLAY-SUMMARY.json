@@ -1,0 +1,218 @@
+{
+  "schemaAssemblySha256": "8dda1f319e7e0b107e55f3c99343b6e030d404e94b6358ce497e18e0cea22f20",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "compileOrAssessmentChanges": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "compileOrAssessmentChanges": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "compileOrAssessmentChanges": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "compileOrAssessmentChanges": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "compileOrAssessmentChanges": 0,
+      "assemblyTransitions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "compileOrAssessmentChanges": 0,
+      "assemblyTransitions": [
+        {
+          "id": "CAT-01",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild012/wild012.v1.xml",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-01",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild012/wild012.v1.xml",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-01",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild012/wild012.n1.xml",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-01",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild012/wild012.n1.xml",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-02",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild011/wild011.v1.xml",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-02",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild011/wild011.v1.xml",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-02",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild011/wild011.n1.xml",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-02",
+          "stage": "frozen-root-only",
+          "caseId": "Wild/wild011/wild011.n1.xml",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-03",
+          "stage": "frozen-root-only",
+          "caseId": "VC/vc004/vc004.v1.xml",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-03",
+          "stage": "frozen-root-only",
+          "caseId": "VC/vc004/vc004.v1.xml",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "At least one root declaration is required."
+        },
+        {
+          "id": "CAT-06",
+          "stage": "frozen-root-only",
+          "caseId": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "Unresolved root complex type."
+        },
+        {
+          "id": "CAT-06",
+          "stage": "frozen-root-only",
+          "caseId": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "Unresolved root complex type."
+        },
+        {
+          "id": "CAT-07",
+          "stage": "frozen-root-only",
+          "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "Unresolved root complex type."
+        },
+        {
+          "id": "CAT-07",
+          "stage": "frozen-root-only",
+          "caseId": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "Unresolved root complex type."
+        },
+        {
+          "id": "CONTROL-missing",
+          "stage": "control",
+          "caseId": "missing",
+          "data": false,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "Unresolved root complex type."
+        },
+        {
+          "id": "CONTROL-missing",
+          "stage": "control",
+          "caseId": "missing",
+          "data": true,
+          "beforeAssembly": "Unsupported",
+          "beforeDiagnostic": "Schema document is absent from the closed catalog.",
+          "afterAssembly": "Valid",
+          "afterCompile": "Unsupported",
+          "afterDiagnostic": "Unresolved root complex type."
+        }
+      ]
+    }
+  ]
+}

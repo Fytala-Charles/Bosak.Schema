@@ -113,6 +113,7 @@
 //                      | Charles Korthout | 1.72  | 02-12-2026     | Attach source namespaces to imported empty complex types                                 |
 //                      | Charles Korthout | 1.73  | 02-12-2026     | Attach source namespaces to imported attribute groups                                    |
 //                      | Charles Korthout | 1.74  | 03-12-2026     | Compile and assess an optional lax element wildcard particle                            |
+//                      | Charles Korthout | 1.75  | 03-12-2026     | Validate unused notation declarations in the native profile                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -191,8 +192,9 @@ internal sealed partial class NativeDecimalSchema
             var assertionNamespace = AssertionNamespace(root, targetNamespace, "");
             var globals = Elements(root);
             if (mixedProfile && importedTypeNamespaces is null) PrepareDefaultOpenContent(globals, targetNamespace);
-            Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group")),
+            Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group" || e.Name == Xs + "notation")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (mixedProfile) ValidateUnusedNotations(globals, cancellationToken);
             if (importedTypeNamespaces is not null)
             {
                 Require(mixedProfile, "Imported type metadata requires the native scalar profile.");
@@ -352,6 +354,28 @@ internal sealed partial class NativeDecimalSchema
         catch (NativeProfileException ex)
         {
             return NativeResult<NativeDecimalSchema>.Failure(ex.Outcome, ex.Message, ex.UnsupportedReason);
+        }
+    }
+
+    private static void ValidateUnusedNotations(IEnumerable<XElement> globals, CancellationToken cancellationToken)
+    {
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var notation in globals.Where(e => e.Name == Xs + "notation"))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            Attributes(notation, "name", "public", "system");
+            var name = Name(notation, NativeDecimalUnsupportedReason.DeclarationShape);
+            Check(names.Add(name), "Duplicate global notation.");
+            Check(Elements(notation).Count == 0, "Notation content must contain only an admitted annotation.");
+            var publicId = notation.Attribute("public");
+            var systemId = notation.Attribute("system");
+            Check(publicId is not null || systemId is not null, "Notation requires a public or system identifier.");
+            if (publicId is not null)
+            {
+                const string punctuation = "-'()+,./:=?;!*#@$_% ";
+                Require(Collapse(publicId.Value).All(ch => char.IsAsciiLetterOrDigit(ch) || punctuation.Contains(ch)),
+                    "Notation public identifier is outside the XML repertoire.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
         }
     }
 

@@ -1698,3 +1698,19 @@ The bounded closed-catalog profile now covers the original schE4 location-free i
 ## Literal relative wildcard namespaces - 3 December 2026
 
 The bounded native wildcard profile now accepts a literal equal to the relative target namespace. The original anyURI_a002 catalog still needs composition policy decisions. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
+
+## Unused notation declarations - 3 December 2026
+
+The bounded native profile covers unused notation with an XML public identifier or a system identifier. Seven original NOTATION datatype cases now reach the value-type refusal. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The isolated anyURI_a002 empty redefine control now compiles and validates through both native facades. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+Both native facades validate the isolated anyURI_a002 include control. The original fixture still depends on relative import and notation review. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+The unchanged anyURI_a002 catalog now assembles under both native facades. Compilation reaches the unsupported Unicode notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

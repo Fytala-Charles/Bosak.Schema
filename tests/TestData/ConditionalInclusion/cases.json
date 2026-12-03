@@ -1447,12 +1447,20 @@
     },
     {
       "id": "CI-067",
-      "contract": "catalog retained absent include refuses",
+      "contract": "catalog omits retained unresolved include",
       "schema": "https://conditional.test/root.xsd",
       "instance": "<a>1.5</a>",
-      "compile": "Unsupported",
-      "outcome": null,
-      "reads": [],
+      "compile": "Valid",
+      "outcome": "Valid",
+      "reads": [
+        {
+          "path": [],
+          "target": "element",
+          "index": 0,
+          "kind": "Decimal",
+          "expected": ["1.5"]
+        }
+      ],
       "nilStates": [
         {
           "path": [],

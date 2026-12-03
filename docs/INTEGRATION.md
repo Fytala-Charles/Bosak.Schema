@@ -1740,3 +1740,19 @@ Both native facades accept the bounded unused import while retaining literal nam
 ## Literal relative wildcard namespaces - 3 December 2026
 
 Both native facades distinguish a literal relative target namespace from other lexical spellings in positive and negative wildcard constraints. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
+
+## Unused notation declarations - 3 December 2026
+
+Both native facades can compile schemas with supported unused notation declarations. Notation identifiers do not trigger resource retrieval. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The native catalog facades accept empty redefine with a location permitted by the closed-catalog URI policy. If the location matches a supplied document, the facades apply the existing include compatibility checks. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+Native catalog requests can compile with an unmatched include when the assembled declarations suffice. A referenced but undeclared component still prevents compilation. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+A nonempty relative import namespace with a supplied, unmatched catalog location can compile when the assembled declarations suffice. Matching a supplied catalog key still requires an absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

@@ -1892,3 +1892,19 @@ The unchanged schE4 fixture now validates. Ten of eleven recovered original IDs 
 ## Literal relative wildcard namespaces - 3 December 2026
 
 The anyURI_a002 diagnostic retaining the wildcard owner now validates. Review relative imports, unavailable locations, empty redefine, and unused notation as separate contracts before broadening assembly. [Adoption and verification](relative-wildcard-namespace/ADOPTION.md)
+
+## Unused notation declarations - 3 December 2026
+
+Both notation diagnostics validate the original anyURI_a002 instance with either an ASCII public identifier or the original system identifier alone. The unchanged catalog remains unsupported. Review empty redefine as the next independent composition contract, and review the original Unicode public identifier expectation separately. [Adoption and verification](unused-notation/ADOPTION.md)
+
+## Empty redefine - 3 December 2026
+
+The empty redefine control assesses the original anyURI_a002 instance through both native facades. Next review optional unresolved include under the closed-catalog policy. Relative import and the original notation public identifier still need separate review. [Adoption and verification](empty-redefine/ADOPTION.md)
+
+## Unresolved include - 3 December 2026
+
+The isolated anyURI_a002 include control assesses the original instance through both native facades. Review the relative namespace in the unresolved import next. The original Unicode notation public identifier still needs separate review. [Adoption and verification](unresolved-include/ADOPTION.md)
+
+## Unresolved relative import - 3 December 2026
+
+Both native facades validate the original anyURI_a002 instance with full composition when only the notation public identifier is changed or omitted. Review the upstream expectation against the XML public identifier grammar before considering any additional behavior. [Adoption and verification](unresolved-relative-import/ADOPTION.md)

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "original-public",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": false,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Unsupported",
+    "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "original-public",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": true,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Unsupported",
+    "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+    "assessment": null,
+    "xmlEqual": null,
+    "error": null
+  },
+  {
+    "id": "ascii-public",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": false,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "ascii-public",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": true,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "system-only",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": false,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  },
+  {
+    "id": "system-only",
+    "stage": "diagnostic",
+    "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+    "data": true,
+    "assembly": "Valid",
+    "assemblyDiagnostic": null,
+    "compile": "Valid",
+    "nativeDiagnostic": null,
+    "assessment": "Valid",
+    "xmlEqual": true,
+    "error": null
+  }
+]
