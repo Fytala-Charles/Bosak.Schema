@@ -1738,3 +1738,7 @@ Both native facades qualify the isolated repeated Meeting owner with the origina
 ## Finite inherited integer type table - 4 December 2026
 
 The finite two-Meeting control qualifies inherited integer selection through both native facades. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+Both native facades validate the unchanged s3_12v11 inherited integer alternative case. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

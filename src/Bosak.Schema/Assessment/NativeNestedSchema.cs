@@ -89,6 +89,7 @@
 //                      | Charles Korthout | 0.73  | 04-12-2026     | Select an inline extension using an inherited Boolean cast                               |
 //                      | Charles Korthout | 0.74  | 04-12-2026     | Bound extended repetitions of an admitted complex sequence particle                    |
 //                      | Charles Korthout | 0.75  | 04-12-2026     | Select finite anyType leaf alternatives from inherited integer values                  |
+//                      | Charles Korthout | 0.76  | 04-12-2026     | Allow the admitted integer CTA table on bounded extended owners                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -383,11 +384,10 @@ internal sealed partial class NativeDecimalSchema
             if (alternative is not null && locals[0].Elements(Xs + "alternative").Skip(1).Any())
             {
                 Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent?.Name == Xs + "sequence" &&
-                    Occurs(complex.Parent, "maxOccurs", 1) <= ScalarSequenceOccurrenceLimit &&
                     complex.Attributes().All(a => a.IsNamespaceDeclaration) && schema.Attribute("defaultAttributes") is null &&
                     sequence.Name == Xs + "sequence" && locals[0].Parent == sequence && members.Count == 2 &&
                     tail.Uses.Length == 1 && members[1].Name == Xs + "attribute" && members[1] == tail.Uses[0],
-                    "Inherited integer alternatives require a finite local sequence owner and one attribute.",
+                    "Inherited integer alternatives require a local sequence owner and one attribute.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 inheritable = members[1];
                 integerSelectors = CompileInheritedIntegerAlternatives(locals[0], inheritable);
@@ -662,7 +662,6 @@ internal sealed partial class NativeDecimalSchema
                     container.AttributeWildcard is null && container.Interleave is null &&
                     container.ChoiceMinimum is null && container.AllMinimum is null &&
                     container.inheritedComplexAlternative is null && container.inheritedScalarAlternative is null &&
-                    container.inheritedIntegerAlternatives is null &&
                     container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
                     ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                     (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType),

@@ -1728,3 +1728,7 @@ The sole extended complex particle stores a compile-time repetition capacity fro
 ## Finite inherited integer type table - 4 December 2026
 
 A finite nested owner evaluates the type table from its assessed integer attribute and reuses the anyType declaration when applying the selected scalar type. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The extended sequence budget admits the bounded inherited integer table because each branch and fallback contributes at most one value per repeated owner. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

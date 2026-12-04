@@ -1780,3 +1780,7 @@ The native catalog can assess an extended maximum on one bounded complex sequenc
 ## Finite inherited integer type table - 4 December 2026
 
 The bounded native table selects string at or below 10 and integer above 10 for one text-only anyType child. An absent parent attribute leaves the declared type in effect. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The bounded native integer table works on extended sole complex particles under the existing per-document capacity. The selected type and original declaration remain separately available in native facts. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

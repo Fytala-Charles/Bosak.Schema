@@ -1,0 +1,58 @@
+{
+  "schemaAssemblySha256": "fed482ab43301201036561eec5a633786058b237c80afdf6d1fc73fa7c1d1343",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 1,
+      "changes": [
+        {
+          "before": {
+            "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "changes": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "changes": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "changes": []
+    }
+  ]
+}

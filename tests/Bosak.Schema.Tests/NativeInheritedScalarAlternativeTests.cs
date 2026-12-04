@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.3   | 04-12-2026     | Verify original facts across Boolean complex type selection                              |
 //                      | Charles Korthout | 0.4   | 04-12-2026     | Verify declaration identity across extended complex occurrences                         |
 //                      | Charles Korthout | 0.5   | 04-12-2026     | Check scalar and fallback type facts across inherited integer selection                  |
+//                      | Charles Korthout | 0.6   | 04-12-2026     | Verify selector facts on both finite and extended repetitions                           |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -181,13 +182,16 @@ public sealed class NativeInheritedScalarAlternativeTests
     }
 
     /// <summary>Checks isolated owner values and physical leaf identity through the type table.</summary>
-    [Fact]
-    public void IntegerAlternativesPreserveDeclarationAndSeparateOwnerContext()
+    /// <param name="maximum">The finite or unbounded schema maximum.</param>
+    [Theory]
+    [InlineData("3")]
+    [InlineData("unbounded")]
+    public void IntegerAlternativesPreserveDeclarationAndSeparateOwnerContext(string maximum)
     {
-        const string schema = """
+        var schema = $$"""
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
               <xs:element name="root"><xs:complexType><xs:sequence>
-                <xs:element name="owner" maxOccurs="3"><xs:complexType>
+                <xs:element name="owner" maxOccurs="{{maximum}}"><xs:complexType>
                   <xs:sequence><xs:element name="v" type="xs:anyType">
                     <xs:alternative test="@code &lt;= 10" type="xs:string"/>
                     <xs:alternative test="@code > 10" type="xs:integer"/>

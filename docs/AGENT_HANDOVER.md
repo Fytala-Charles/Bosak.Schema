@@ -1948,3 +1948,7 @@ The repeated complex occurrence slice qualifies the isolated unbounded Meeting o
 ## Finite inherited integer type table - 4 December 2026
 
 The finite integer selector qualifies both branches and missing-value fallback. Next combine the table with the qualified extended complex occurrence and replay the unchanged s3_12v11 case. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The inherited CTA batch now matches five original outcomes across typeAlternatives_005, typeAlternatives_004 and s3_12v11. Consolidate the verified stack for review before opening another conformance round. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

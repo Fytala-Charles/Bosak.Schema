@@ -282,3 +282,7 @@ The isolated repeated owner control now validates through both facades and the 8
 ## Finite inherited integer type table - 4 December 2026
 
 The finite control verifies threshold behavior and independent owner context. All 806 frozen observations retain their previous outcomes. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The unchanged s3_12v11 case becomes Valid. The other 805 frozen observations match the finite-selector candidate. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
