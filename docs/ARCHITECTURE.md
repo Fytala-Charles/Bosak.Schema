@@ -1744,3 +1744,7 @@ String assertion predicates use the existing bounded integer and double parsers,
 ## Complex simple-content castability - 4 December 2026
 
 The named complex simple-content restriction binds one castability assertion through the shared string facet compiler and retains the base plan’s canonical attribute use. Catalog assembly checks the assertion target prefix in its original source. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+Each fixed local declaration holds its own ordered type table. The sequence assessor picks a compiled simple-content plan from the original attribute value and retains the original declaration in the assessed facts. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)

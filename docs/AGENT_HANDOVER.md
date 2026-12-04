@@ -1972,3 +1972,7 @@ Integer and double castability on typed strings is qualified using the existing 
 ## Complex simple-content castability - 4 December 2026
 
 Both direct cta0042 complex restriction controls qualify with the facet and inherited attribute in place. The local candidate is based on `fd488dd6`. Next qualify the ordered lexical attribute type table on distinct-name positions before verifying the same-name sequence in the upstream case. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+The local candidate follows pushed commit `1318a762`. Next qualify fixed-one same-name positions whose ordered type tables are equivalent, preserving each physical declaration and checking the unchanged cta0042 fixture. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)

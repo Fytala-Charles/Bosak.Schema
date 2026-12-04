@@ -1754,3 +1754,7 @@ Bounded castability predicates are available through both native simple-type fac
 ## Complex simple-content castability - 4 December 2026
 
 Both native facades qualify the isolated cta0042 restrictions with the original inherited attribute and their integer or double assertion facet. The upstream case still requires local type alternative routing. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+The bounded CTA profile now qualifies two ordered lexical tests on distinct-name positions. The unchanged cta0042 fixture reaches the duplicate-name guard. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)

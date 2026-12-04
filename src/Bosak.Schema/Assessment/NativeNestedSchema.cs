@@ -90,6 +90,7 @@
 //                      | Charles Korthout | 0.74  | 04-12-2026     | Bound extended repetitions of an admitted complex sequence particle                    |
 //                      | Charles Korthout | 0.75  | 04-12-2026     | Select finite anyType leaf alternatives from inherited integer values                  |
 //                      | Charles Korthout | 0.76  | 04-12-2026     | Allow the admitted integer CTA table on bounded extended owners                        |
+//                      | Charles Korthout | 0.77  | 04-12-2026     | Select bounded local lexical alternatives before attribute validation                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -410,7 +411,11 @@ internal sealed partial class NativeDecimalSchema
                 !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null && alternative is null &&
                 members.Count == 1 && sequence.Name == Xs + "sequence" &&
                 locals.Length == 1 && locals[0].Parent == sequence;
-            var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0]);
+            var directLexicalSequence = locals.Length > 1 && members.Count == 1 && !root.Type.MixedContent &&
+                sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
+                schema.Attribute("defaultAttributes") is null;
+            var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
+                directLexicalSequence);
             int? complexCapacity = null;
             if (allowExtendedComplex && children[0].MaxOccurs > ScalarSequenceOccurrenceLimit &&
                 children[0].Container is { } repeated && !children[0].Type.IsAnyType)
@@ -591,7 +596,42 @@ internal sealed partial class NativeDecimalSchema
             return new InheritedScalarAlternative(attributeName, match.Groups["value"].Value, selectedType);
         }
 
-        ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null, bool allowExtendedComplex = false, XElement? integerAlternativeChild = null)
+        ImmutableArray<NativeLocalTypeAlternative> CompileLocalTypeAlternatives(
+            XElement local, IReadOnlyList<XElement> alternatives, NativeDecimalSchema? fallback, int min, int max)
+        {
+            Require(min == 1 && max == 1 && !ReadNillable(local) && !HasValueConstraint(local) &&
+                local.Attribute("block") is null && fallback is not null &&
+                fallback.Root.Type is { Name: not null, IsComplexRestriction: false, ContentType: { IsString: true } } &&
+                fallback.AttributeUses is [{ Name: "type", NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } use] &&
+                use.Type.Name == "integer" && use.Type.NamespaceUri == Xs.NamespaceName && fallback.AttributeWildcard is null,
+                "Local alternatives require a fixed string-content position with an optional integer type attribute.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+
+            var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>(alternatives.Count);
+            foreach (var alternative in alternatives)
+            {
+                Attributes(alternative, "test", "type");
+                var test = (string?)alternative.Attribute("test") ?? "";
+                Require(test.Length <= 128, "Local alternative test capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedAttributeEquality.Match(test);
+                var value = match.Groups["value"].Value;
+                Require(match.Success && match.Groups["name"].Value == "type" && value.Length == 1 &&
+                    char.IsAsciiDigit(value[0]) && alternative.Attribute("type") is not null && Elements(alternative).Count == 0,
+                    "Local alternatives require named targets and lexical type equality.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                var name = ResolveTypeName(alternative);
+                Require(definitions.ContainsKey(name), "Local alternative target is outside the profile.", NativeDecimalUnsupportedReason.ValueType);
+                var branch = Resolve(name);
+                Require(ReferenceEquals(branch.Root.Type.DerivationBase, fallback!.Root.Type),
+                    "Local alternative target must derive directly from the declared type.", NativeDecimalUnsupportedReason.ValueType);
+                Require(branch.Root.Type.IsComplexRestriction && branch.AttributeUses.SequenceEqual(fallback!.AttributeUses),
+                    "Local alternative must retain the original simple-content attribute use.", NativeDecimalUnsupportedReason.ValueType);
+                branches.Add(new NativeLocalTypeAlternative(value, branch));
+            }
+            return branches.MoveToImmutable();
+        }
+
+        ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
+            bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -631,6 +671,8 @@ internal sealed partial class NativeDecimalSchema
                     (allowExtended || max <= ScalarSequenceOccurrenceLimit),
                     "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
+                var lexicalTable = directLexicalSequence && inline.Count == 2 && inline.All(e => e.Name == Xs + "alternative") &&
+                    local.Attribute("type") is not null;
                 NativeDecimalSchema? container = null;
                 NativeType type;
                 if (local == integerAlternativeChild || IsAnyTypeElement(local))
@@ -639,7 +681,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 else if (local.Attribute("type") is not null)
                 {
-                    Require(inline.Count == 0 || inline.Count == 1 && inline[0] == admittedAlternative,
+                    Require(inline.Count == 0 || lexicalTable || inline.Count == 1 && inline[0] == admittedAlternative,
                         "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     var typeName = ResolveTypeName(local);
                     if (definitions.ContainsKey(typeName)) { container = Resolve(typeName); type = container.Root.Type; }
@@ -668,7 +710,8 @@ internal sealed partial class NativeDecimalSchema
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
-                var particle = ElementDeclaration(local, name, type, min, max, ns, container);
+                var table = lexicalTable ? CompileLocalTypeAlternatives(local, inline, container, min, max) : [];
+                var particle = ElementDeclaration(local, name, type, min, max, ns, container, table);
                 compilingParticles.Remove(local); particles.Add(local, particle); children.Add(particle);
             }
             return children.ToImmutable();
@@ -860,9 +903,17 @@ internal sealed partial class NativeDecimalSchema
                         Require(leaf is null || !leaf.HasElements && leaf.Attributes().All(IsAdmittedInstanceAttribute),
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }
-                    AssessContainer(node, actual, selectedContainer ?? nested, states, attributes, childPath,
+                    var conditionalPlan = selectedContainer;
+                    if (!actual.LocalTypeAlternatives.IsEmpty)
+                    {
+                        Require(node.Attribute(Xsi + "type") is null, "Instance type overrides on local alternatives are outside the profile.",
+                            NativeDecimalUnsupportedReason.ValueType);
+                        var lexicalType = (string?)node.Attribute("type");
+                        conditionalPlan = actual.LocalTypeAlternatives.FirstOrDefault(branch => branch.Value == lexicalType)?.Plan;
+                    }
+                    AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
-                        conditionalType: selectedContainer?.Root.Type);
+                        conditionalType: conditionalPlan?.Root.Type);
                 }
                 else
                 {

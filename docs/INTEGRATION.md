@@ -1796,3 +1796,7 @@ Native string restrictions admit $value castable as xs:integer and $value castab
 ## Complex simple-content castability - 4 December 2026
 
 The bounded named complex restriction accepts one integer or double castability assertion over its string content with the inherited optional integer attribute. The string value and original attribute declaration are preserved in native facts. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+A local sequence position in the bounded profile selects the first matching branch using the XML attribute value. For example, `01` goes to the declared fallback when the table tests for `1`. The chosen plan still validates the attribute as an integer. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)

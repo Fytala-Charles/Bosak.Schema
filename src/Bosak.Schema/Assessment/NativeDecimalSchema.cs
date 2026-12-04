@@ -115,6 +115,7 @@
 //                      | Charles Korthout | 1.74  | 03-12-2026     | Compile and assess an optional lax element wildcard particle                            |
 //                      | Charles Korthout | 1.75  | 03-12-2026     | Validate unused notation declarations in the native profile                             |
 //                      | Charles Korthout | 1.76  | 03-12-2026     | Compile the scoped inheritable string attribute use                                     |
+//                      | Charles Korthout | 1.77  | 04-12-2026     | Store ordered lexical type alternatives on the original declaration                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1106,9 +1107,12 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal bool HasNoTypedValue { get; } = hasNoTypedValue;
     internal string NamespaceUri { get; } = namespaceUri;
 }
+internal sealed record NativeLocalTypeAlternative(string Value, NativeDecimalSchema Plan);
+
 internal sealed class NativeDeclaration(string name, NativeType type, int minOccurs, int maxOccurs, string namespaceUri = "", bool isAttribute = false, NativeDeclaration? referencedDeclaration = null)
 {
     internal NativeDecimalSchema? Container { get; init; }
+    internal ImmutableArray<NativeLocalTypeAlternative> LocalTypeAlternatives { get; init; } = [];
     internal ImmutableDictionary<XName, NativeDeclaration> SubstitutionMembers { get; init; } =
         ImmutableDictionary<XName, NativeDeclaration>.Empty;
     internal NativeDeclaration? MatchParticleName(XName name) =>

@@ -302,3 +302,7 @@ The string castability controls cover lexical, scope and capacity boundaries. Al
 ## Complex simple-content castability - 4 December 2026
 
 Both native facades validate the castable controls and reject the noncastable controls. The original cta0042 remains Unsupported and all 806 frozen observations match the previous candidate. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+Both native facades select the integer and double branches, preserve lexical fallback and honor first-match ordering. The original fixture remains Unsupported at the same-name guard and all 806 frozen observations match. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
