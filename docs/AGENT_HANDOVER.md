@@ -1940,3 +1940,7 @@ Both typeAlternatives_004 cases now match. The next original inherited CTA candi
 ## Inherited integer alternative preflight - 4 December 2026
 
 The s3_12v11 diagnostics isolate a capacity boundary. With CTA and inheritance removed, finite repeated Meeting owners work through 16, while 17 and unbounded are refused. Qualify bounded assessment of the repeated owner before adding integer selection. [Contract and evidence](cta-inherited-integer/NEXT-CONTRACT.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The repeated complex occurrence slice qualifies the isolated unbounded Meeting owner. Next qualify inherited integer selection on the finite two-Meeting control before combining it with the unbounded original. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)

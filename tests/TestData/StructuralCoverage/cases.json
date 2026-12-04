@@ -3,6 +3,83 @@
   "behavioralContractsNotFeatures": true,
   "cases": [
     {
+      "id": "extended-complex-occurrence-scalar-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-scalar-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner><owner code0=\"16\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-finite-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='17'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-finite-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='17'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner><owner code0=\"16\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-finite-above-declaration",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='17'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner><owner code0=\"16\"><v>123</v></owner><owner code0=\"17\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "extended-complex-occurrence-attributes-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/><xs:attribute name='code1' type='xs:integer'/><xs:attribute name='code2' type='xs:integer'/><xs:attribute name='code3' type='xs:integer'/><xs:attribute name='code4' type='xs:integer'/><xs:attribute name='code5' type='xs:integer'/><xs:attribute name='code6' type='xs:integer'/><xs:attribute name='code7' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-attributes-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/><xs:attribute name='code1' type='xs:integer'/><xs:attribute name='code2' type='xs:integer'/><xs:attribute name='code3' type='xs:integer'/><xs:attribute name='code4' type='xs:integer'/><xs:attribute name='code5' type='xs:integer'/><xs:attribute name='code6' type='xs:integer'/><xs:attribute name='code7' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-anytype-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:anyType'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>abc</v></owner><owner code0=\"1\"><v>abc</v></owner><owner code0=\"2\"><v>abc</v></owner><owner code0=\"3\"><v>abc</v></owner><owner code0=\"4\"><v>abc</v></owner><owner code0=\"5\"><v>abc</v></owner><owner code0=\"6\"><v>abc</v></owner><owner code0=\"7\"><v>abc</v></owner><owner code0=\"8\"><v>abc</v></owner><owner code0=\"9\"><v>abc</v></owner><owner code0=\"10\"><v>abc</v></owner><owner code0=\"11\"><v>abc</v></owner><owner code0=\"12\"><v>abc</v></owner><owner code0=\"13\"><v>abc</v></owner><owner code0=\"14\"><v>abc</v></owner><owner code0=\"15\"><v>abc</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-anytype-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:anyType'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>abc</v></owner><owner code0=\"1\"><v>abc</v></owner><owner code0=\"2\"><v>abc</v></owner><owner code0=\"3\"><v>abc</v></owner><owner code0=\"4\"><v>abc</v></owner><owner code0=\"5\"><v>abc</v></owner><owner code0=\"6\"><v>abc</v></owner><owner code0=\"7\"><v>abc</v></owner><owner code0=\"8\"><v>abc</v></owner><owner code0=\"9\"><v>abc</v></owner><owner code0=\"10\"><v>abc</v></owner><owner code0=\"11\"><v>abc</v></owner><owner code0=\"12\"><v>abc</v></owner><owner code0=\"13\"><v>abc</v></owner><owner code0=\"14\"><v>abc</v></owner><owner code0=\"15\"><v>abc</v></owner><owner code0=\"16\"><v>abc</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-anytype-child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:anyType'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v><nested/></v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-multiple-particles",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/><xs:element name='w' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner></r>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
       "id": "inherited-boolean-cta-true-odd",
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
       "instance": "<X a=\"true\"><A><B>11</B></A></X>",

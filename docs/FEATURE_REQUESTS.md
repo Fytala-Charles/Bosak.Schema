@@ -1730,3 +1730,7 @@ Both native facades qualify the isolated assertion-only extension derived from t
 ## Inherited Boolean complex alternative - 4 December 2026
 
 Both native facades match the unchanged typeAlternatives_004 valid and invalid outcomes through the bounded inherited Boolean CTA profile. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Extended complex occurrence - 4 December 2026
+
+Both native facades qualify the isolated repeated Meeting owner with the original instance and its alternatives and inheritance removed. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)

@@ -274,3 +274,7 @@ The frozen set of 806 observations adds two original matches for typeAlternative
 ## Inherited integer alternative preflight - 4 December 2026
 
 The original s3_12v11 remains Unsupported through both native facades. Independent controls isolate the CTA owner check, inheritable attribute refusal, and complex occurrence limit. [Contract and evidence](cta-inherited-integer/NEXT-CONTRACT.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The isolated repeated owner control now validates through both facades and the 806 frozen observations match the Boolean CTA candidate. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)

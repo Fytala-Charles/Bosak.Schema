@@ -16,6 +16,7 @@
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.2   | 04-12-2026     | Verify assertion extension base and particle identity                                     |
 //                      | Charles Korthout | 0.3   | 04-12-2026     | Verify original facts across Boolean complex type selection                              |
+//                      | Charles Korthout | 0.4   | 04-12-2026     | Verify declaration identity across extended complex occurrences                         |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -142,5 +143,39 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Same(before[1].GoverningType, after[1].GoverningType.DerivationBase);
         Assert.Null(after[1].GoverningType.Name);
         Assert.Empty(Assert.Single(selected.Value.Attributes).OwnerElementPath);
+    }
+
+    /// <summary>Checks that repeated owners share declarations and keep separate attribute facts.</summary>
+    [Fact]
+    public void ExtendedComplexOccurrencePreservesOriginalFacts()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="owner" maxOccurs="unbounded"><xs:complexType>
+                  <xs:sequence><xs:element name="v" type="xs:integer"/></xs:sequence>
+                  <xs:attribute name="code" type="xs:integer"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var owner = Assert.Single(plan.Children);
+        var leaf = Assert.Single(owner.Container!.Children);
+        Assert.Equal(int.MaxValue, owner.MaxOccurs);
+
+        var result = plan.Assess("<root><owner code='1'><v>11</v></owner><owner code='2'><v>22</v></owner></root>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        Assert.Same(owner, document.Elements[1].Declaration);
+        Assert.Same(owner, document.Elements[3].Declaration);
+        Assert.Same(leaf, document.Elements[2].Declaration);
+        Assert.Same(leaf, document.Elements[4].Declaration);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+        Assert.Same(document.Attributes[0].Declaration, document.Attributes[1].Declaration);
+        Assert.NotEqual(document.Attributes[0].IntegerValue, document.Attributes[1].IntegerValue);
     }
 }

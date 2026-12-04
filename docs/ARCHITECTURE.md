@@ -1720,3 +1720,7 @@ The assertion-only extension shares the base sequence particle, retains its stru
 ## Inherited Boolean complex alternative - 4 December 2026
 
 The native sequence plan selects an inline assertion extension from a bounded inherited Boolean cast. Assessment retains the original child and base particle declarations and exposes the selected anonymous governing type. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The sole extended complex particle stores a compile-time repetition capacity from its subtree budget. Runtime enforces the declared maximum separately and keeps original particle identity. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
