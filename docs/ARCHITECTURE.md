@@ -1708,3 +1708,7 @@ Native catalog traversal can omit an unresolved import with a literal relative n
 ## Inherited scalar type alternatives - 3 December 2026
 
 The native sequence plan keeps a bounded inherited selector separate from the original child declaration. Assessment resolves the governing scalar type from the parent attribute before validating each child. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Integer child parity assertion - 4 December 2026
+
+Native sequence plans can carry a parity check compiled against one required integer child. It reads the exact scalar from the completed child assessment. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)

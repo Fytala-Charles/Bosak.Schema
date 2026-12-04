@@ -1760,3 +1760,7 @@ A nonempty relative import namespace with a supplied, unmatched catalog location
 ## Inherited scalar type alternatives - 3 December 2026
 
 Both native facades can select nonNegativeInteger for a local integer sequence child using an explicit inheritable string attribute on the immediate parent. Export preserves the original XML attributes. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The native nested sequence profile accepts child-name mod 2 = 0 on a single required local integer child without changing its exported XML. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)

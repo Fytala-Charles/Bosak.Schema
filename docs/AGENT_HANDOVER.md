@@ -1924,3 +1924,7 @@ The first inherited scalar CTA slice qualifies both unchanged typeAlternatives_0
 ## Inherited complex type alternative preflight - 4 December 2026
 
 The typeAlternatives_004 probe separates extension and typed-child assertion refusals. Start with the direct integer parity assertion, then qualify assertion-only extension and inherited Boolean selection. [Contract and evidence](cta-inherited-complex/NEXT-CONTRACT.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The direct parity assertion is qualified independently of CTA. Next qualify an assertion-only extension of the named sequence type, preserving its original particle declaration. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)

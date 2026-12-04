@@ -1718,3 +1718,7 @@ The unchanged anyURI_a002 catalog now assembles under both native facades. Compi
 ## Inherited scalar type alternatives - 3 December 2026
 
 The bounded native CTA profile now matches both original typeAlternatives_005 outcomes through both catalog facades. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The isolated integer parity assertion now distinguishes both odd and even values through the native catalog facades. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)

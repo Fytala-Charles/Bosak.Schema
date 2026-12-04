@@ -3,6 +3,104 @@
   "behavioralContractsNotFeatures": true,
   "cases": [
     {
+      "id": "integer-parity-even",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-odd",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>11</B></A>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-negative-even",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>-12</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-negative-odd",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>-11</B></A>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-zero",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>+000</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-wide",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>+111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-lexical",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>2.0</B></A>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-missing",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A/>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-capacity",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</B></A>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "integer-parity-wrong-name",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='C mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-optional",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer' minOccurs='0'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-repeated",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer' maxOccurs='2'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-different-divisor",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 3 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-qualified",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:parity' targetNamespace='urn:parity' elementFormDefault='qualified'><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' xpathDefaultNamespace='##targetNamespace'/></xs:complexType><xs:element name='A' type='t:T'/></xs:schema>",
+      "instance": "<A xmlns='urn:parity'><B>12</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
       "id": "CTA-inherited-inherited-negative",
       "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
       "instance": "<Example kind=\"NNI\"><x>1</x><x>-1</x></Example>",

@@ -258,3 +258,7 @@ Across 806 frozen observations, both typeAlternatives_005 cases now match. Two t
 ## Inherited complex type alternative preflight - 4 December 2026
 
 Both original typeAlternatives_004 outcomes still stop at the scalar alternative type check. The isolated controls identify independent limits in complex extension, assertion grammar, and inheritable attribute handling. [Contract and evidence](cta-inherited-complex/NEXT-CONTRACT.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The direct parity controls now match through both facades. The 806 frozen replay observations retain their previous results, including the original typeAlternatives_004 refusal. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
