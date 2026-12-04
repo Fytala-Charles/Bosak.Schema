@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.8 | 28-11-2026 | Admit original binary and QName bases with original facet namespace scopes. |
 //                      | Charles Korthout | 0.9 | 28-11-2026 | Admit original URI/text-derived bases with lexical and identity authority. |
 //                      | Charles Korthout | 0.10 | 28-11-2026 | Admit original floating bases with existing IEEE value/facet ancestry. |
+//                      | Charles Korthout | 0.11  | 04-12-2026     | Carry native numeric limits into text facets                                              |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 using Bosak.XPath.Core.Xdm;
@@ -38,7 +39,7 @@ internal sealed partial class NativeDecimalSchema
                 floatingFacets: NativeFloatingFacets.Compile(restriction, floatingKind, maxCharacters, compilation, baseType.FloatingFacets, inlineSource));
         if (baseType.IsUri)
             return new NativeType(name, false, ns, isUri: true, textKind: NativeTextKind.Token, derivationBase: baseType,
-                textFacets: NativeTextFacets.Compile(restriction, baseType, maxCharacters, compilation, inlineSource));
+                textFacets: NativeTextFacets.Compile(restriction, baseType, maxCharacters, compilation, limits, inlineSource));
         if (baseType.InterchangeKind is { } interchangeKind)
             return new NativeType(name, false, ns, interchangeKind: interchangeKind, derivationBase: baseType,
                 interchangeFacets: NativeInterchangeFacets.Compile(restriction, interchangeKind, maxCharacters, compilation, baseType.InterchangeFacets, inlineSource));
@@ -80,7 +81,7 @@ internal sealed partial class NativeDecimalSchema
         }
         if (baseType.IsString && !baseType.IsUri)
             return new NativeType(name, false, ns, isString: true, textKind: baseType.TextKind, derivationBase: baseType,
-                textFacets: NativeTextFacets.Compile(restriction, baseType, maxCharacters, compilation, inlineSource));
+                textFacets: NativeTextFacets.Compile(restriction, baseType, maxCharacters, compilation, limits, inlineSource));
         return null;
     }
 }

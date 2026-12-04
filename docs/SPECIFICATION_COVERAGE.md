@@ -286,3 +286,19 @@ The finite control verifies threshold behavior and independent owner context. Al
 ## Extended inherited integer alternatives - 4 December 2026
 
 The unchanged s3_12v11 case becomes Valid. The other 805 frozen observations match the finite-selector candidate. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## cta0042 preflight - 4 December 2026
+
+The original remains Unsupported through both beta.6 facades. Isolated controls identify same-name position and attributed simple-content restriction gaps. [Contract and evidence](cta0042-beta6/NEXT-CONTRACT.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+The isolated cta0042 restrictions without assertion facets compile and validate. The original fixture retains its refusal and the 806 frozen observations match beta.6. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+The string castability controls cover lexical, scope and capacity boundaries. All 806 frozen observations match the previous candidate. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+Both native facades validate the castable controls and reject the noncastable controls. The original cta0042 remains Unsupported and all 806 frozen observations match the previous candidate. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)

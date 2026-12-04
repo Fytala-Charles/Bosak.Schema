@@ -1,0 +1,167 @@
+[
+  {
+    "id": "original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n"
+    },
+    "original": true,
+    "cases": [
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "same-name-base-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zing\" />\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "same-name",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "distinct-base-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zing\" />\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        </xs:element>\n    <xs:element name=\"b\" type=\"zz\">\n        </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "distinct",
+        "instance": "<root><a type=\"1\">42</a><b type=\"2\">93.7</b></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "zz-integer",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zz-integer\" />\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\" />\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "castable",
+        "instance": "<root type=\"1\">42</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "noncastable",
+        "instance": "<root type=\"1\">abc</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "zz-integer-literal-assertion",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zz-integer\" />\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value = 'sentinel'\" />\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "literal",
+        "instance": "<root type=\"1\">sentinel</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "zz-double",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zz-double\" />\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\" />\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "castable",
+        "instance": "<root type=\"1\">93.7</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "noncastable",
+        "instance": "<root type=\"1\">abc</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "zz-double-literal-assertion",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zz-double\" />\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value = 'sentinel'\" />\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "literal",
+        "instance": "<root type=\"1\">sentinel</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "zz-integer-without-facet",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zz-integer\" />\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            \n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "castable",
+        "instance": "<root type=\"1\">42</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "zz-double-without-facet",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\n\n<xs:element name=\"root\" type=\"zz-double\" />\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\" />\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            \n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "castable",
+        "instance": "<root type=\"1\">93.7</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

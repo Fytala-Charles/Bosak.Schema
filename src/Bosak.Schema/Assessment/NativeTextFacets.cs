@@ -16,6 +16,8 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.3 | 27-11-2026     | Preserve anonymous decimal/text bases and original facet source identities.              |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Apply conjunctive bounded string-family assertion facets                                 |
+//                      | Charles Korthout | 0.5   | 04-12-2026     | Pass numeric limits to string assertion predicates                                        |
+//                      | Charles Korthout | 0.6   | 04-12-2026     | Pass the complex castability profile to the assertion binder                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -40,7 +42,7 @@ internal sealed class NativeTextFacets(NativeTextFacets? parent,int whitespace,b
     private int? MinFacet=>minimum??parent?.MinFacet;
     private int? MaxFacet=>maximum??parent?.MaxFacet;
     private ImmutableDictionary<string,int> FixedLengths=>fixedLengths;
-    internal static NativeTextFacets Compile(XElement restriction,NativeType baseType,int capacity,NativePatternCompilation compilation,XElement? inlineBase=null)
+    internal static NativeTextFacets Compile(XElement restriction,NativeType baseType,int capacity,NativePatternCompilation compilation,NativeNumericLimits limits,XElement? inlineBase=null, bool complexCastability = false)
     {
         var parent=baseType.TextFacets;var white=baseType.TextWhitespace;var fixedWhite=parent?.FixedWhitespace??false;
         int? length=null,minimum=null,maximum=null;
@@ -65,7 +67,7 @@ internal sealed class NativeTextFacets(NativeTextFacets? parent,int whitespace,b
             {
                 NativeDecimalSchema.Require(assertions.Count + (parent?.AssertionCount ?? 0) < AssertionLimit,
                     "Effective string assertion facet capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-                assertions.Add(NativeDecimalSchema.CompileStringAssertionFacet(facet));
+                assertions.Add(NativeDecimalSchema.CompileStringAssertionFacet(facet, limits, capacity, complexCastability));
                 continue;
             }
             NativeDecimalSchema.Require(facet.Name.NamespaceName=="http://www.w3.org/2001/XMLSchema" && name is "length" or "minLength" or "maxLength" or "enumeration" or "pattern" or "whiteSpace","Excluded text facet.",NativeDecimalUnsupportedReason.ValueType);

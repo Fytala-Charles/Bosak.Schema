@@ -19,6 +19,8 @@
 //                      | Charles Korthout | 0.4   | 04-12-2026     | Verify declaration identity across extended complex occurrences                         |
 //                      | Charles Korthout | 0.5   | 04-12-2026     | Check scalar and fallback type facts across inherited integer selection                  |
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Verify selector facts on both finite and extended repetitions                           |
+//                      | Charles Korthout | 0.7   | 04-12-2026     | Verify retained string restriction attribute and type identity                          |
+//                      | Charles Korthout | 0.8   | 04-12-2026     | Verify castability preserves the original attribute declaration                          |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -222,5 +224,43 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
         Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
         Assert.Equal(2, document.Attributes.Length);
+    }
+
+    /// <summary>Checks that string restriction retains its canonical optional attribute use.</summary>
+    [Theory]
+    [InlineData(null, " raw ")]
+    [InlineData("integer", " +42 ")]
+    [InlineData("double", " 4.2E1 ")]
+    public void StringRestrictionRetainsOriginalAttributeUse(string? castTarget, string text)
+    {
+        var facet = castTarget is null ? "" : $"<xs:assertion test='$value castable as xs:{castTarget}'/>";
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:integer"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:complexType name="Derived"><xs:simpleContent><xs:restriction base="Base">{{facet}}</xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:element name="base" type="Base"/>
+              <xs:element name="derived" type="Derived"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var basePlan = Assert.Single(plan.Roots, root => root.Root.Name == "base");
+        var derivedPlan = Assert.Single(plan.Roots, root => root.Root.Name == "derived");
+        var original = Assert.Single(basePlan.AttributeUses);
+        Assert.Same(original, Assert.Single(derivedPlan.AttributeUses));
+        Assert.Same(basePlan.Root.Type, derivedPlan.Root.Type.DerivationBase);
+        Assert.Same(basePlan.Root.Type.ContentType, derivedPlan.Root.Type.ContentType!.DerivationBase);
+
+        var result = plan.Assess($"<derived type='01'>{text}</derived>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        Assert.Same(original, Assert.Single(result.Value!.Attributes).Declaration);
+        Assert.Equal(text, Assert.Single(result.Value.Elements).StringValue);
+        Assert.Equal(NativeOutcome.Valid, plan.Assess($"<derived>{text}</derived>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess($"<derived type='bad'>{text}</derived>").Outcome);
+        if (castTarget is not null)
+            Assert.Equal(NativeOutcome.Invalid, plan.Assess("<derived type='01'>raw</derived>").Outcome);
     }
 }

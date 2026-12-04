@@ -1732,3 +1732,15 @@ A finite nested owner evaluates the type table from its assessed integer attribu
 ## Extended inherited integer alternatives - 4 December 2026
 
 The extended sequence budget admits the bounded inherited integer table because each branch and fallback contributes at most one value per repeated owner. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+A bounded named string simple-content restriction retains the compiled optional integer attribute use from its base and creates a separate governing type and atomic restriction. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+String assertion predicates use the existing bounded integer and double parsers, and the catalog checks their target prefix before assembly. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+The named complex simple-content restriction binds one castability assertion through the shared string facet compiler and retains the base plan’s canonical attribute use. Catalog assembly checks the assertion target prefix in its original source. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)

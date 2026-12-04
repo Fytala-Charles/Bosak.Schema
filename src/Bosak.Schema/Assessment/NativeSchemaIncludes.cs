@@ -29,6 +29,8 @@
 //                      | Charles Korthout | 0.15  | 03-12-2026     | Compose empty redefine directives through the closed catalog                            |
 //                      | Charles Korthout | 0.16  | 03-12-2026     | Omit unresolved includes in native closed catalogs                                     |
 //                      | Charles Korthout | 0.17  | 03-12-2026     | Omit unresolved relative imports in native closed catalogs                             |
+//                      | Charles Korthout | 0.18  | 04-12-2026     | Verify castability target names before combining catalog sources                          |
+//                      | Charles Korthout | 0.19  | 04-12-2026     | Check original cast target bindings for complex simple content                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -173,6 +175,13 @@ internal sealed partial class NativeDecimalSchema
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
+     }
+     if (allowImports)
+     {
+      foreach (var facet in member.Descendants(Xs + "assertion"))
+       if (facet.Parent?.Name == Xs + "restriction" && (facet.Parent.Parent?.Name == Xs + "simpleType" ||
+           facet.Parent.Parent?.Name == Xs + "simpleContent"))
+        NativeStringAssertion.ValidateOriginalCastTarget(facet);
      }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
      if (simpleOnly && member.Name == Xs + "attributeGroup")

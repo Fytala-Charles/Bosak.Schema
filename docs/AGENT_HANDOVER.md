@@ -1956,3 +1956,19 @@ The inherited CTA batch now matches five original outcomes across typeAlternativ
 ## Schema 0.56.0-beta.6 controller - 4 December 2026
 
 The controller pins c07077b635756b9b566244504ccb07fed0bf6099 and 32,246 source and 29,886 package-only checks. The local beta.6 preview passed package-only qualification and frozen replay. Hosted preparation and manifest review precede publication. [Release scope](beta-release-scope/RELEASE-056.md)
+
+## Published beta.6 and cta0042 preflight - 4 December 2026
+
+Beta.6 publication is recorded. The next CTA preflight isolates same-name positions, assertion facets and inherited base attribute uses in cta0042. Start with the named string simple-content restriction retaining its original base attribute. [Publication](schema-056-beta6/PUBLICATION.json) [Contract and evidence](cta0042-beta6/NEXT-CONTRACT.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+The cta0042 attribute-retention slice qualifies both direct restriction controls. Next qualify castability predicates and attach the resulting assertion facets in a bounded follow-up. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+Integer and double castability on typed strings is qualified using the existing simple-type assertion path. Next attach these predicates to the cta0042 complex simple-content restrictions while retaining the base attribute. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+Both direct cta0042 complex restriction controls qualify with the facet and inherited attribute in place. The local candidate is based on `fd488dd6`. Next qualify the ordered lexical attribute type table on distinct-name positions before verifying the same-name sequence in the upstream case. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)

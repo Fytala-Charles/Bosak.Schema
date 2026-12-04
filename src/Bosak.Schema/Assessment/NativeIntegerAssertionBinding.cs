@@ -16,6 +16,8 @@
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Bind integer assertion facets without a dynamic context item                             |
 //                      | Charles Korthout | 0.4  | 01-12-2026     | Share assertion facet source and expression validation                                   |
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Bind assertions over admitted integer lists in simple content                            |
+//                      | Charles Korthout | 0.6   | 04-12-2026     | Bind string castability in the facet scope                                                |
+//                      | Charles Korthout | 0.7   | 04-12-2026     | Bind string castability in a complex restriction                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -79,15 +81,19 @@ internal sealed partial class NativeDecimalSchema
         return expression!;
     }
 
-    internal static NativeStringAssertion CompileStringAssertionFacet(XElement element)
+    internal static NativeStringAssertion CompileStringAssertionFacet(XElement element, NativeNumericLimits limits, int capacity, bool complexCastability)
     {
-        RequireSimpleTypeAssertionFacet(element);
+        if (complexCastability)
+            Require(element.Parent?.Name == Xs + "restriction" && element.Parent.Parent?.Name == Xs + "simpleContent",
+                "Complex assertion facet must belong to a simple-content restriction.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        else
+            RequireSimpleTypeAssertionFacet(element);
         var expression = ReadAssertionExpression(element);
         var schema = element.Ancestors(Xs + "schema").FirstOrDefault();
         var target = Collapse((string?)schema?.Attribute("targetNamespace") ?? "");
         var defaultNamespace = schema is null ? "" : AssertionNamespace(schema, target, "");
         _ = AssertionNamespace(element, target, defaultNamespace);
-        return NativeStringAssertion.Compile(expression);
+        return NativeStringAssertion.Compile(element, expression, limits, capacity, complexCastability);
     }
 
     private static ImmutableArray<NativeIntegerListAssertion> CompileIntegerListAssertions(

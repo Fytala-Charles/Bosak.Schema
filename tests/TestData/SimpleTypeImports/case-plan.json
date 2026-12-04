@@ -2,6 +2,38 @@
   "contract": "docs/simple-type-imports/CONTRACT.md",
   "cases": [
     {
+      "id": "string-castability-original-binding",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:d=\"http://www.w3.org/2001/XMLSchema\"><xs:include schemaLocation=\"lib.xsd\"/><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:d=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as d:integer\"/></xs:restriction></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>+42</r>",
+      "proposedCompile": "Valid",
+      "proposedAssessment": "Valid",
+      "values": [
+        {
+          "kind": "String",
+          "value": "+42",
+          "path": []
+        }
+      ],
+      "hasRootScalar": true
+    },
+    {
+      "id": "string-castability-entry-only-binding",
+      "rootUri": "https://catalog.test/root.xsd",
+      "documents": {
+        "https://catalog.test/root.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:d=\"http://www.w3.org/2001/XMLSchema\"><xs:include schemaLocation=\"lib.xsd\"/><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+        "https://catalog.test/lib.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as d:integer\"/></xs:restriction></xs:simpleType></xs:schema>"
+      },
+      "instance": "<r>+42</r>",
+      "proposedCompile": "Unsupported",
+      "proposedAssessment": null,
+      "values": [],
+      "hasRootScalar": false
+    },
+    {
       "id": "unresolved-relative-import-unused",
       "rootUri": "https://catalog.test/root.xsd",
       "documents": {

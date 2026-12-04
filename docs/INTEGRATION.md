@@ -1784,3 +1784,15 @@ The bounded native table selects string at or below 10 and integer above 10 for 
 ## Extended inherited integer alternatives - 4 December 2026
 
 The bounded native integer table works on extended sole complex particles under the existing per-document capacity. The selected type and original declaration remain separately available in native facts. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+The bounded named restriction preserves the original optional integer attribute and validates its supplied lexical value through the normal attribute path. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+Native string restrictions admit $value castable as xs:integer and $value castable as xs:double with an in-scope schema namespace prefix. Malformed lexical values make the predicate false and parser capacity refusals propagate. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+The bounded named complex restriction accepts one integer or double castability assertion over its string content with the inherited optional integer attribute. The string value and original attribute declaration are preserved in native facts. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
