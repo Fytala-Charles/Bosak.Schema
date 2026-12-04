@@ -1980,3 +1980,7 @@ The local candidate follows pushed commit `1318a762`. Next qualify fixed-one sam
 ## Fixed-one same-name type tables - 4 December 2026
 
 The local candidate follows pushed commit `1184b2dc`. Both facades validate the unchanged cta0042 and the frozen replay records one admission. Next isolate typeAlternatives_006_2 into global Boolean-cast selection and complex-content restriction controls. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Global Boolean type alternative preflight - 4 December 2026
+
+Using the Schema assembly qualified at `59700979`, both facades confirm separate compile refusals for the global selector and the named complex-content restriction in `typeAlternatives_006_2`. The base and flat derived sequence controls behave as expected. Next qualify the restriction independently. [Contract and evidence](cta-boolean-global/NEXT-CONTRACT.md)

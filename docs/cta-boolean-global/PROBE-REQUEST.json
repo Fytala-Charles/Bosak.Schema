@@ -1,0 +1,159 @@
+[
+  {
+    "id": "original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n"
+    },
+    "original": true,
+    "cases": [
+      {
+        "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "global-selector-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"X\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n           \n</xs:schema>\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "global-boolean-true",
+        "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "global-boolean-false",
+        "instance": "<test minimal=\"false\"><c>fallback</c></test>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "global-boolean-absent",
+        "instance": "<test/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "direct-derived",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "retains-boolean",
+        "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-missing-b",
+        "instance": "<test minimal=\"true\"><a>hello</a></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-omitted-c",
+        "instance": "<test><a>hello</a><b>world</b><c>extra</c></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-malformed-boolean",
+        "instance": "<test minimal=\"bad\"><a>hello</a><b>world</b></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "direct-base",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n           \n</xs:schema>\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "allows-optional-children",
+        "instance": "<test minimal=\"false\"><c>fallback</c></test>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "allows-empty",
+        "instance": "<test/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-malformed-boolean",
+        "instance": "<test minimal=\"bad\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "flattened-derived",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     \n\t   \n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n\t \n   </xs:complexType>\n           \n</xs:schema>\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "accepts-original-instance",
+        "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "accepts-absent-attribute",
+        "instance": "<test><a>hello</a><b>world</b></test>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-missing-b",
+        "instance": "<test minimal=\"true\"><a>hello</a></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-omitted-c",
+        "instance": "<test><a>hello</a><b>world</b><c>extra</c></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-reversed-order",
+        "instance": "<test><b>world</b><a>hello</a></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "rejects-malformed-boolean",
+        "instance": "<test minimal=\"bad\"><a>hello</a><b>world</b></test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

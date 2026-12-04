@@ -310,3 +310,7 @@ Both native facades select the integer and double branches, preserve lexical fal
 ## Fixed-one same-name type tables - 4 December 2026
 
 The original cta0042 validates with equivalent XML through both native facades. Exactly one of 806 frozen observations changed. Authored controls verify positional identity, branch-sensitive failure, conflicting tables, missing and excess children, and the optional-position refusal. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Global Boolean type alternative preflight - 4 December 2026
+
+Both facades confirm independent compile gaps for global Boolean-cast selection and named complex-content restriction. The original `typeAlternatives_006_2` stops at the restriction. [Contract and evidence](cta-boolean-global/NEXT-CONTRACT.md)
