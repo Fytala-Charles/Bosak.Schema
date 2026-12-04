@@ -1804,3 +1804,7 @@ A local sequence position in the bounded profile selects the first matching bran
 ## Fixed-one same-name type tables - 4 December 2026
 
 A direct fixed-one sequence can bind separate original declarations for the same expanded name when their lexical type tables are equivalent. Governing types and attribute ownership follow the position of each instance element. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+A named element-only restriction in the bounded profile can make retained string children required and omit optional base positions. The base’s optional unqualified Boolean attribute is retained and validated through the original declaration. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)

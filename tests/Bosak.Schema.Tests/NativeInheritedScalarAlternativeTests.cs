@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.7   | 04-12-2026     | Verify retained string restriction attribute and type identity                          |
 //                      | Charles Korthout | 0.8   | 04-12-2026     | Verify castability preserves the original attribute declaration                          |
 //                      | Charles Korthout | 0.9   | 04-12-2026     | Verify original same-name position and selected type identities                          |
+//                      | Charles Korthout | 0.10  | 04-12-2026     | Verify named sequence restriction component identity                                    |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -302,6 +303,45 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Same(document.Attributes[0].Declaration, document.Attributes[1].Declaration);
         Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
         Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+    }
+
+    /// <summary>Checks that a named sequence restriction retains the base attribute and its own child declaration.</summary>
+    [Fact]
+    public void NamedSequenceRestrictionRetainsOriginalComponents()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base">
+                <xs:sequence>
+                  <xs:element name="a" type="xs:string" minOccurs="0"/>
+                  <xs:element name="b" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+                <xs:attribute name="minimal" type="xs:boolean"/>
+              </xs:complexType>
+              <xs:complexType name="Derived"><xs:complexContent><xs:restriction base="Base">
+                <xs:sequence><xs:element name="a" type="xs:string"/></xs:sequence>
+              </xs:restriction></xs:complexContent></xs:complexType>
+              <xs:element name="base" type="Base"/>
+              <xs:element name="derived" type="Derived"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var basePlan = Assert.Single(plan.Roots, root => root.Root.Name == "base");
+        var derivedPlan = Assert.Single(plan.Roots, root => root.Root.Name == "derived");
+        var particle = Assert.Single(derivedPlan.Children);
+        var attribute = Assert.Single(basePlan.AttributeUses);
+        Assert.Same(basePlan.Root.Type, derivedPlan.Root.Type.DerivationBase);
+        Assert.NotSame(basePlan.Children[0], particle);
+        Assert.Same(basePlan.Children[0].Type, particle.Type);
+        Assert.Same(attribute, Assert.Single(derivedPlan.AttributeUses));
+
+        var result = plan.Assess("<derived minimal='1'><a>value</a></derived>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        Assert.Same(derivedPlan.Root.Type, result.Value!.Elements[0].GoverningType);
+        Assert.Same(particle, result.Value.Elements[1].Declaration);
+        Assert.Same(attribute, Assert.Single(result.Value.Attributes).Declaration);
     }
 
 }

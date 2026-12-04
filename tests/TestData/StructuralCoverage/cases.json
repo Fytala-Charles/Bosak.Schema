@@ -2303,6 +2303,78 @@
       "instance": "<root><b/><a/></root>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "complex-sequence-restriction-retains-boolean",
+      "area": "complex-content",
+      "contract": "retains boolean",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-missing-b",
+      "area": "complex-content",
+      "contract": "rejects missing b",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"true\"><a>hello</a></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-omitted-c",
+      "area": "complex-content",
+      "contract": "rejects omitted c",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><a>hello</a><b>world</b><c>extra</c></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-malformed-boolean",
+      "area": "complex-content",
+      "contract": "rejects malformed boolean",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"bad\"><a>hello</a><b>world</b></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-allows-absent-inherited-attribute",
+      "area": "complex-content",
+      "contract": "allows absent inherited attribute",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><a>hello</a><b>world</b></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-reversed-instance-order",
+      "area": "complex-content",
+      "contract": "rejects reversed instance order",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><b>world</b><a>hello</a></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-omitted-required-base-particle",
+      "area": "complex-content",
+      "contract": "rejects omitted required base particle",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test/>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-added-particle",
+      "area": "complex-content",
+      "contract": "rejects added particle",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"z\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test/>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
     }
   ]
 }

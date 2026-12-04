@@ -92,6 +92,7 @@
 //                      | Charles Korthout | 0.76  | 04-12-2026     | Allow the admitted integer CTA table on bounded extended owners                        |
 //                      | Charles Korthout | 0.77  | 04-12-2026     | Select bounded local lexical alternatives before attribute validation                    |
 //                      | Charles Korthout | 0.78  | 04-12-2026     | Keep fixed-one same-name positions with equivalent local type tables                     |
+//                      | Charles Korthout | 0.79  | 04-12-2026     | Compile bounded named element-only sequence restrictions                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -140,12 +141,18 @@ internal sealed partial class NativeDecimalSchema
 
     internal bool NestedProfile { get; private set; }
 
+    private static XElement? NamedSequenceRestriction(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        type.Element(Xs + "complexContent")?.Element(Xs + "restriction") is { } restriction &&
+        restriction.Element(Xs + "sequence") is not null ? restriction : null;
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement) ||
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
+        if (types.Any(t => NamedSequenceRestriction(t) is not null)) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -367,6 +374,8 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } choice) return choice;
             var members = Elements(complex);
+            if (members is [var restrictedContent] && NamedSequenceRestriction(complex) is { } restriction)
+                return CompileSequenceRestriction(complex, restrictedContent, restriction, root);
             if (members is [var content] && content.Name == Xs + "complexContent" &&
                 content.Element(Xs + "extension")?.Element(Xs + "assert") is not null)
                 return CompileAssertionExtension(complex, content, root);
@@ -453,6 +462,71 @@ internal sealed partial class NativeDecimalSchema
             };
             NestedBudget(plan, cancellationToken);
             return plan;
+        }
+
+        NativeDecimalSchema CompileSequenceRestriction(XElement complex, XElement content, XElement restriction, NativeDeclaration root)
+        {
+            Require(complex.Parent == schema && schema.Attribute("defaultAttributes") is null,
+                "Sequence restriction requires a named owner without default attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(complex, "name");
+            Attributes(content);
+            Attributes(restriction, "base");
+            var sequence = Single(restriction, "sequence");
+            Require(Elements(content).Count == 1 && Elements(restriction).Count == 1,
+                "Sequence restriction requires only a direct sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            var baseName = ResolveTypeName(restriction, "base");
+            Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
+                Elements(baseDefinition) is [var baseSequence, var baseAttribute] &&
+                baseSequence.Name == Xs + "sequence" && baseAttribute.Name == Xs + "attribute",
+                "Sequence restriction requires a direct sequence base with one attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(baseDefinition!, "name");
+            var baseMembers = Elements(baseDefinition!);
+            Attributes(baseMembers[1], "name", "type", "use", "form");
+            ReadRestrictionSequence(baseMembers[0]);
+            var basePlan = Resolve(baseName);
+            Require(basePlan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } use] &&
+                ReferenceEquals(use.Type, booleanType),
+                "Sequence restriction requires an optional unqualified Boolean base attribute.", NativeDecimalUnsupportedReason.Attributes);
+
+            var children = CompileParticles(ReadRestrictionSequence(sequence));
+            var position = 0;
+            foreach (var baseChild in basePlan.Children)
+            {
+                if (position < children.Length && children[position].ExpandedName == baseChild.ExpandedName)
+                {
+                    Check(children[position].MinOccurs >= baseChild.MinOccurs, "Restriction relaxes a required base particle.");
+                    position++;
+                }
+                else Check(baseChild.MinOccurs == 0, "Restriction omits a required base particle.");
+            }
+            Check(position == children.Length, "Restriction adds or reorders a sequence particle.");
+
+            var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                derivationBase: basePlan.Root.Type, isComplexRestriction: true);
+            return new NativeDecimalSchema(
+                new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), children, [], limits)
+            {
+                NestedProfile = true,
+                AttributeUses = basePlan.AttributeUses
+            };
+        }
+
+        XElement[] ReadRestrictionSequence(XElement sequence)
+        {
+            Attributes(sequence);
+            var locals = Elements(sequence).ToArray();
+            foreach (var local in locals)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                Require(local.Name == Xs + "element" && local.Attribute("type") is not null &&
+                    ResolveTypeName(local) == Xs + "string" && Elements(local).Count == 0 &&
+                    Occurs(local, "maxOccurs", 1) == 1,
+                    "Sequence restriction supports only local string particles with maximum one.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form");
+            }
+            return locals;
         }
 
         NativeDecimalSchema CompileAssertionExtension(XElement complex, XElement content, NativeDeclaration root, bool inlineAlternative = false)

@@ -1752,3 +1752,7 @@ Each fixed local declaration holds its own ordered type table. The sequence asse
 ## Fixed-one same-name type tables - 4 December 2026
 
 The sequence compiler admits matching expanded names for fixed-one local positions with the same declared type and equivalent ordered lexical tables. The assessor consumes one element for each position and retains the original declaration for each assessed fact. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+A bounded named complex-content restriction compiles its own local sequence, checks that the sequence narrows the named base, and reuses the base plan’s optional Boolean attribute use. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)

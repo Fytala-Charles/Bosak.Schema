@@ -1762,3 +1762,7 @@ The bounded CTA profile now qualifies two ordered lexical tests on distinct-name
 ## Fixed-one same-name type tables - 4 December 2026
 
 The unchanged W3C cta0042 now validates through both native facades. The remaining CTA refusal in the expanded replay is typeAlternatives_006_2, which combines a global Boolean cast selector with a named complex-content restriction. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+The isolated named restriction from typeAlternatives_006_2 is qualified. The unchanged upstream fixture now reaches the global selector refusal. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)

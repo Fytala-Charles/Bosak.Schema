@@ -314,3 +314,7 @@ The original cta0042 validates with equivalent XML through both native facades. 
 ## Global Boolean type alternative preflight - 4 December 2026
 
 Both facades confirm independent compile gaps for global Boolean-cast selection and named complex-content restriction. The original `typeAlternatives_006_2` stops at the restriction. [Contract and evidence](cta-boolean-global/NEXT-CONTRACT.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+Both native facades qualify the isolated complex-content restriction and reject an added particle or omission of a required base particle. The original typeAlternatives_006_2 reaches the global selector refusal and all 806 frozen observations match. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
