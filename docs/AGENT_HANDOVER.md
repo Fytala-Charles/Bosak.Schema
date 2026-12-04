@@ -1952,3 +1952,7 @@ The finite integer selector qualifies both branches and missing-value fallback. 
 ## Extended inherited integer alternatives - 4 December 2026
 
 The inherited CTA batch now matches five original outcomes across typeAlternatives_005, typeAlternatives_004 and s3_12v11. Consolidate the verified stack for review before opening another conformance round. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## Schema 0.56.0-beta.6 controller - 4 December 2026
+
+The controller pins c07077b635756b9b566244504ccb07fed0bf6099 and 32,246 source and 29,886 package-only checks. The local beta.6 preview passed package-only qualification and frozen replay. Hosted preparation and manifest review precede publication. [Release scope](beta-release-scope/RELEASE-056.md)
