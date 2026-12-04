@@ -1704,3 +1704,7 @@ Native catalog traversal omits include references whose canonical keys are absen
 ## Unresolved relative import - 3 December 2026
 
 Native catalog traversal can omit an unresolved import with a literal relative namespace. Present targets still require the existing absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+The native sequence plan keeps a bounded inherited selector separate from the original child declaration. Assessment resolves the governing scalar type from the parent attribute before validating each child. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)

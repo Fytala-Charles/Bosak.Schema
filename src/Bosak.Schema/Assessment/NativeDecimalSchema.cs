@@ -114,6 +114,7 @@
 //                      | Charles Korthout | 1.73  | 02-12-2026     | Attach source namespaces to imported attribute groups                                    |
 //                      | Charles Korthout | 1.74  | 03-12-2026     | Compile and assess an optional lax element wildcard particle                            |
 //                      | Charles Korthout | 1.75  | 03-12-2026     | Validate unused notation declarations in the native profile                             |
+//                      | Charles Korthout | 1.76  | 03-12-2026     | Compile the scoped inheritable string attribute use                                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -492,7 +493,8 @@ internal sealed partial class NativeDecimalSchema
 
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
-        NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken)
+        NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
+        XElement? inheritableAttribute = null)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -538,7 +540,9 @@ internal sealed partial class NativeDecimalSchema
                     global.NamespaceUri, isAttribute: true, referencedDeclaration: global) { ValueConstraint = CompileAttributeConstraint(attribute, global.Type, global) });
                 continue;
             }
-            Attributes(attribute, "name", "type", "use", "form", "default", "fixed");
+            Attributes(attribute, attribute == inheritableAttribute
+                ? ["name", "type", "use", "form", "inheritable"]
+                : ["name", "type", "use", "form", "default", "fixed"]);
             AttributeConstraintRepresentation(attribute);
             Require(Elements(attribute).Count == 0 || attribute.Attribute("type") is null && Elements(attribute).Count == 1 && Elements(attribute)[0].Name == Xs + "simpleType", "Attribute children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             var name = Name(attribute, NativeDecimalUnsupportedReason.DeclarationShape);

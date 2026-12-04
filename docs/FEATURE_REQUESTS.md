@@ -1714,3 +1714,7 @@ Both native facades validate the isolated anyURI_a002 include control. The origi
 ## Unresolved relative import - 3 December 2026
 
 The unchanged anyURI_a002 catalog now assembles under both native facades. Compilation reaches the unsupported Unicode notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+The bounded native CTA profile now matches both original typeAlternatives_005 outcomes through both catalog facades. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)

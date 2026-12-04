@@ -1916,3 +1916,7 @@ The release controller pins `fec4733ae24507553ab8e61090528ded9125b35e` and 32,09
 ## Published beta.5 and native conditional type assignment - 3 December 2026
 
 Beta.5 publication and registry identity are recorded. The unchanged typeAlternatives_005 cases are co-blocked by a local scalar alternative and its parent's inheritable attribute. The planned slice includes a negative-integer discriminator that the original fixture pair cannot supply. [Publication](schema-056-beta5/PUBLICATION.json) [Next contract](cta-inherited-scalar/NEXT-CONTRACT.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+The first inherited scalar CTA slice qualifies both unchanged typeAlternatives_005 cases. The adjacent typeAlternatives_004 fixtures combine an inherited Boolean cast, an inline complex extension and a structural assertion. Review those contracts independently before extending this route. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)

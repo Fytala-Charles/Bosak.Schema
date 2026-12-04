@@ -1,0 +1,70 @@
+{
+  "schemaAssemblySha256": "8b8abe1856030b857bf5515a174a67ce0d378e795886edae2847982eb89a5a5e",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "deltas": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "deltas": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 4,
+      "deltas": [
+        {
+          "id": "CTA/typeAlternatives_005/typeAlternatives_005_2",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        },
+        {
+          "id": "CTA/typeAlternatives_005/typeAlternatives_005_3",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "reason": "Unspecified",
+          "error": null
+        },
+        {
+          "id": "CTA/typeAlternatives_004/typeAlternatives_004_2",
+          "compile": "Unsupported",
+          "assessment": null,
+          "reason": "ValueType",
+          "error": null
+        },
+        {
+          "id": "CTA/typeAlternatives_004/typeAlternatives_004_3",
+          "compile": "Unsupported",
+          "assessment": null,
+          "reason": "ValueType",
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "deltas": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "deltas": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "deltas": []
+    }
+  ]
+}

@@ -1756,3 +1756,7 @@ Native catalog requests can compile with an unmatched include when the assembled
 ## Unresolved relative import - 3 December 2026
 
 A nonempty relative import namespace with a supplied, unmatched catalog location can compile when the assembled declarations suffice. Matching a supplied catalog key still requires an absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+Both native facades can select nonNegativeInteger for a local integer sequence child using an explicit inheritable string attribute on the immediate parent. Export preserves the original XML attributes. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)

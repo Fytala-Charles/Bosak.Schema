@@ -250,3 +250,7 @@ The 806 frozen observations retain their compile and assessment outcomes. Four a
 ## Native conditional type assignment preflight - 3 December 2026
 
 Both original typeAlternatives_005 cases remain unsupported on published beta.5 through both native facades. Independent declaration controls expose support needed for a scalar child alternative and an inheritable parent attribute. The implementation contract records a selector-sensitive control in addition to the upstream outcomes. [Scope and evidence](cta-inherited-scalar/NEXT-CONTRACT.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+Across 806 frozen observations, both typeAlternatives_005 cases now match. Two typeAlternatives_004 cases remain Unsupported and move from DeclarationShape to ValueType. All other outcomes and first-refusal reasons match. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
