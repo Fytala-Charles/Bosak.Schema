@@ -1768,3 +1768,7 @@ The native nested sequence profile accepts child-name mod 2 = 0 on a single requ
 ## Assertion-only complex extension - 4 December 2026
 
 A named complex type can extend a bounded named integer sequence with a parity assertion alone. The derived type keeps the base child declaration and applies the parity test during assessment. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+An admitted Boolean discriminator can select an inline parity extension on a fixed local complex child. The inherited value stays in the selector context and child export preserves its physical attributes. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)

@@ -266,3 +266,7 @@ The direct parity controls now match through both facades. The 806 frozen replay
 ## Assertion-only complex extension - 4 December 2026
 
 The named extension controls match through both facades and all 806 frozen observations agree with the preceding parity candidate. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+The frozen set of 806 observations adds two original matches for typeAlternatives_004. Authored controls verify the selected extension and declared fallback independently. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)

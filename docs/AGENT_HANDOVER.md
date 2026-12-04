@@ -1932,3 +1932,7 @@ The direct parity assertion is qualified independently of CTA. Next qualify an a
 ## Assertion-only complex extension - 4 December 2026
 
 The isolated assertion-only extension qualifies odd and even cases with shared base particle identity. Next qualify inherited Boolean selection and reuse the extension semantics for the original inline alternative. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+Both typeAlternatives_004 cases now match. The next original inherited CTA candidate, s3_12v11, combines a repeated complex owner, inherited integer comparisons and two anyType alternatives. Isolate those boundaries before widening the implementation. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)

@@ -15,6 +15,7 @@
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.2   | 04-12-2026     | Verify assertion extension base and particle identity                                     |
+//                      | Charles Korthout | 0.3   | 04-12-2026     | Verify original facts across Boolean complex type selection                              |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -100,5 +101,46 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Equal(NativeOutcome.Valid, result.Outcome);
         Assert.Same(derivedPlan.Root.Type, result.Value!.Elements[0].GoverningType);
         Assert.Same(originalChild, result.Value.Elements[1].Declaration);
+    }
+
+    /// <summary>Checks original particle identities through both complex branches.</summary>
+    [Fact]
+    public void BooleanAlternativePreservesBothDeclarations()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base">
+                <xs:sequence><xs:element name="B" type="xs:integer"/></xs:sequence>
+              </xs:complexType>
+              <xs:element name="X">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="A" type="Base">
+                      <xs:alternative test="@a cast as xs:boolean">
+                        <xs:complexType><xs:complexContent>
+                          <xs:extension base="Base"><xs:assert test="B mod 2 = 0"/></xs:extension>
+                        </xs:complexContent></xs:complexType>
+                      </xs:alternative>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="a" type="xs:boolean" inheritable="true"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var fallback = plan.Assess("<X a='false'><A><B>11</B></A></X>");
+        var selected = plan.Assess("<X a='true'><A><B>12</B></A></X>");
+        Assert.Equal(NativeOutcome.Valid, fallback.Outcome);
+        Assert.Equal(NativeOutcome.Valid, selected.Outcome);
+        var before = fallback.Value!.Elements;
+        var after = selected.Value!.Elements;
+        Assert.Same(before[1].Declaration, after[1].Declaration);
+        Assert.Same(before[2].Declaration, after[2].Declaration);
+        Assert.Same(before[1].GoverningType, after[1].GoverningType.DerivationBase);
+        Assert.Null(after[1].GoverningType.Name);
+        Assert.Empty(Assert.Single(selected.Value.Attributes).OwnerElementPath);
     }
 }

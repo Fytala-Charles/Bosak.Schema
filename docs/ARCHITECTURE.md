@@ -1716,3 +1716,7 @@ Native sequence plans can carry a parity check compiled against one required int
 ## Assertion-only complex extension - 4 December 2026
 
 The assertion-only extension shares the base sequence particle, retains its structural assertions, and records the original type as its direct derivation base. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+The native sequence plan selects an inline assertion extension from a bounded inherited Boolean cast. Assessment retains the original child and base particle declarations and exposes the selected anonymous governing type. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)

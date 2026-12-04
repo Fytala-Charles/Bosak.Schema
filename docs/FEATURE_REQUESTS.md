@@ -1726,3 +1726,7 @@ The isolated integer parity assertion now distinguishes both odd and even values
 ## Assertion-only complex extension - 4 December 2026
 
 Both native facades qualify the isolated assertion-only extension derived from typeAlternatives_004. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+Both native facades match the unchanged typeAlternatives_004 valid and invalid outcomes through the bounded inherited Boolean CTA profile. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
