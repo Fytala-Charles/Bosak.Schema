@@ -270,3 +270,7 @@ The named extension controls match through both facades and all 806 frozen obser
 ## Inherited Boolean complex alternative - 4 December 2026
 
 The frozen set of 806 observations adds two original matches for typeAlternatives_004. Authored controls verify the selected extension and declared fallback independently. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Inherited integer alternative preflight - 4 December 2026
+
+The original s3_12v11 remains Unsupported through both native facades. Independent controls isolate the CTA owner check, inheritable attribute refusal, and complex occurrence limit. [Contract and evidence](cta-inherited-integer/NEXT-CONTRACT.md)

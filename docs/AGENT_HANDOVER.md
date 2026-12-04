@@ -1936,3 +1936,7 @@ The isolated assertion-only extension qualifies odd and even cases with shared b
 ## Inherited Boolean complex alternative - 4 December 2026
 
 Both typeAlternatives_004 cases now match. The next original inherited CTA candidate, s3_12v11, combines a repeated complex owner, inherited integer comparisons and two anyType alternatives. Isolate those boundaries before widening the implementation. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Inherited integer alternative preflight - 4 December 2026
+
+The s3_12v11 diagnostics isolate a capacity boundary. With CTA and inheritance removed, finite repeated Meeting owners work through 16, while 17 and unbounded are refused. Qualify bounded assessment of the repeated owner before adding integer selection. [Contract and evidence](cta-inherited-integer/NEXT-CONTRACT.md)
