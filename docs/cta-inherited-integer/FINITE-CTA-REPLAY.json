@@ -1,0 +1,41 @@
+{
+  "schemaAssemblySha256": "d09d1f82f69db090d15d5b24b986bd902e1972e351c55dd8792b598c6907f0fa",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "admissions": []
+    }
+  ]
+}

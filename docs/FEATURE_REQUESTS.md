@@ -1734,3 +1734,7 @@ Both native facades match the unchanged typeAlternatives_004 valid and invalid o
 ## Extended complex occurrence - 4 December 2026
 
 Both native facades qualify the isolated repeated Meeting owner with the original instance and its alternatives and inheritance removed. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The finite two-Meeting control qualifies inherited integer selection through both native facades. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)

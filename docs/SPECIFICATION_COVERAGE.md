@@ -278,3 +278,7 @@ The original s3_12v11 remains Unsupported through both native facades. Independe
 ## Extended complex occurrence - 4 December 2026
 
 The isolated repeated owner control now validates through both facades and the 806 frozen observations match the Boolean CTA candidate. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The finite control verifies threshold behavior and independent owner context. All 806 frozen observations retain their previous outcomes. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)

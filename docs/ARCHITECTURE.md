@@ -1724,3 +1724,7 @@ The native sequence plan selects an inline assertion extension from a bounded in
 ## Extended complex occurrence - 4 December 2026
 
 The sole extended complex particle stores a compile-time repetition capacity from its subtree budget. Runtime enforces the declared maximum separately and keeps original particle identity. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+A finite nested owner evaluates the type table from its assessed integer attribute and reuses the anyType declaration when applying the selected scalar type. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)

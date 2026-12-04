@@ -1,0 +1,9 @@
+# Adopted finite inherited integer type table
+
+Adopts XSD 1.1 Structures (5 April 2012, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a), sections 3.3.4.1, 3.3.5.6, 3.3.6.1 and 3.12.2–3.12.4. The XPath 2.0 Recommendation of 14 December 2010 defines the general comparison in section 3.5.2. [XSD Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/) [XPath 2.0](https://www.w3.org/TR/2010/REC-xpath20-20101214/#id-general-comparisons)
+
+The finite slice admits one fixed, text-only child declared as anyType inside an anonymous immediate owner with a finite occurrence limit. One optional unqualified inheritable integer attribute supplies two complementary ordered tests at threshold 10. The first selects string at or below 10, and the second selects integer above 10. The original fixture's selectors compare an untyped attribute to a numeric literal. This bounded implementation compares the assessed exact integer at this fixed, small threshold, where the admitted integer lexical forms give the same branch outcome. Missing attributes select the declared anyType fallback. Malformed supplied attributes still fail parent validation. Arbitrary threshold tests, explicit defaults, child attributes or xsi:type, and extended repetitions of this CTA owner remain outside the slice.
+
+Both facades validate the original instance against the finite schema control. A nonnumeric leaf above 10 is Invalid. At 10 it is Valid, and a missing discriminator after an integer-selecting Meeting uses the anyType fallback. The unchanged unbounded schema still returns Unsupported. The frozen replay preserves 806 observations. [Controls](FINITE-CTA-CONTROLS.json) [Frozen replay](FINITE-CTA-REPLAY.json)
+
+All 32,233 Release tests passed (2,359 internal and 29,874 public). Eleven authored cases run through both facades and one internal check verifies declaration, governing and fallback atomic type facts, and independent owner attribute paths.

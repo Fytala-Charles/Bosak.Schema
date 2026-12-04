@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.2   | 04-12-2026     | Verify assertion extension base and particle identity                                     |
 //                      | Charles Korthout | 0.3   | 04-12-2026     | Verify original facts across Boolean complex type selection                              |
 //                      | Charles Korthout | 0.4   | 04-12-2026     | Verify declaration identity across extended complex occurrences                         |
+//                      | Charles Korthout | 0.5   | 04-12-2026     | Check scalar and fallback type facts across inherited integer selection                  |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -177,5 +178,45 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
         Assert.Same(document.Attributes[0].Declaration, document.Attributes[1].Declaration);
         Assert.NotEqual(document.Attributes[0].IntegerValue, document.Attributes[1].IntegerValue);
+    }
+
+    /// <summary>Checks isolated owner values and physical leaf identity through the type table.</summary>
+    [Fact]
+    public void IntegerAlternativesPreserveDeclarationAndSeparateOwnerContext()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="owner" maxOccurs="3"><xs:complexType>
+                  <xs:sequence><xs:element name="v" type="xs:anyType">
+                    <xs:alternative test="@code &lt;= 10" type="xs:string"/>
+                    <xs:alternative test="@code > 10" type="xs:integer"/>
+                  </xs:element></xs:sequence>
+                  <xs:attribute name="code" type="xs:integer" inheritable="true"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        const string instance = "<root><owner code='1'><v>abc</v></owner><owner code='11'><v>123</v></owner><owner><v>raw</v></owner></root>";
+        var result = plan.Assess(instance);
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        var states = document.Elements;
+        Assert.Same(states[2].Declaration, states[4].Declaration);
+        Assert.Same(states[2].Declaration, states[6].Declaration);
+        Assert.Same(states[2].Declaration!.Type, states[6].GoverningType);
+        Assert.Equal("string", states[2].GoverningType.Name);
+        Assert.Equal("integer", states[4].GoverningType.Name);
+        var options = new NativeSchemaSessionOptions(256, 256, 16384, 65536, 2, 256, 16, 256, 1024);
+        using var core = NativeNodeDataCore.Create(schema, options).Value!;
+        using var assessed = core.Assess(instance, DateTimeOffset.UnixEpoch, 0).Value!;
+        var fallbackValue = Assert.Single(assessed.Assessment.ElementFacts[6].ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", fallbackValue.Value.SchemaTypeName);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+        Assert.Equal(2, document.Attributes.Length);
     }
 }

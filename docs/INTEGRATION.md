@@ -1776,3 +1776,7 @@ An admitted Boolean discriminator can select an inline parity extension on a fix
 ## Extended complex occurrence - 4 December 2026
 
 The native catalog can assess an extended maximum on one bounded complex sequence owner. An exceeded finite maximum is Invalid, and exceeding native capacity within the declared maximum is Unsupported. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The bounded native table selects string at or below 10 and integer above 10 for one text-only anyType child. An absent parent attribute leaves the declared type in effect. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)

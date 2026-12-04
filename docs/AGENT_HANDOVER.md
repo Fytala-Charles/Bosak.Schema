@@ -1944,3 +1944,7 @@ The s3_12v11 diagnostics isolate a capacity boundary. With CTA and inheritance r
 ## Extended complex occurrence - 4 December 2026
 
 The repeated complex occurrence slice qualifies the isolated unbounded Meeting owner. Next qualify inherited integer selection on the finite two-Meeting control before combining it with the unbounded original. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The finite integer selector qualifies both branches and missing-value fallback. Next combine the table with the qualified extended complex occurrence and replay the unchanged s3_12v11 case. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
