@@ -1976,3 +1976,7 @@ Both direct cta0042 complex restriction controls qualify with the facet and inhe
 ## Ordered local lexical type alternatives - 4 December 2026
 
 The local candidate follows pushed commit `1318a762`. Next qualify fixed-one same-name positions whose ordered type tables are equivalent, preserving each physical declaration and checking the unchanged cta0042 fixture. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The local candidate follows pushed commit `1184b2dc`. Both facades validate the unchanged cta0042 and the frozen replay records one admission. Next isolate typeAlternatives_006_2 into global Boolean-cast selection and complex-content restriction controls. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)

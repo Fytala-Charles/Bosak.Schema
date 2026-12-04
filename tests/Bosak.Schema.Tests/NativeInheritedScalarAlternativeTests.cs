@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Verify selector facts on both finite and extended repetitions                           |
 //                      | Charles Korthout | 0.7   | 04-12-2026     | Verify retained string restriction attribute and type identity                          |
 //                      | Charles Korthout | 0.8   | 04-12-2026     | Verify castability preserves the original attribute declaration                          |
+//                      | Charles Korthout | 0.9   | 04-12-2026     | Verify original same-name position and selected type identities                          |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -263,4 +264,44 @@ public sealed class NativeInheritedScalarAlternativeTests
         if (castTarget is not null)
             Assert.Equal(NativeOutcome.Invalid, plan.Assess("<derived type='01'>raw</derived>").Outcome);
     }
+    /// <summary>Checks that same-name positions retain distinct declarations and their selected types.</summary>
+    [Fact]
+    public void SameNamePositionsRetainSeparateDeclarations()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:integer"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:complexType name="Int"><xs:simpleContent><xs:restriction base="Base">
+                <xs:assertion test="$value castable as xs:integer"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:complexType name="Double"><xs:simpleContent><xs:restriction base="Base">
+                <xs:assertion test="$value castable as xs:double"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="a" type="Base"><xs:alternative test="@type='1'" type="Int"/><xs:alternative test="@type='2'" type="Double"/></xs:element>
+                <xs:element name="a" type="Base"><xs:alternative test="@type='1'" type="Int"/><xs:alternative test="@type='2'" type="Double"/></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var result = plan.Assess("<root><a type='1'>42</a><a type='2'>93.7</a></root>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        var first = document.Elements[1];
+        var second = document.Elements[2];
+        Assert.Same(plan.Children[0], first.Declaration);
+        Assert.Same(plan.Children[1], second.Declaration);
+        Assert.NotSame(first.Declaration, second.Declaration);
+        Assert.Same(first.Declaration!.Type, second.Declaration!.Type);
+        Assert.Equal("Int", first.GoverningType.Name);
+        Assert.Equal("Double", second.GoverningType.Name);
+        Assert.Same(document.Attributes[0].Declaration, document.Attributes[1].Declaration);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+    }
+
 }

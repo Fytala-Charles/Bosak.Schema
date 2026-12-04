@@ -1748,3 +1748,7 @@ The named complex simple-content restriction binds one castability assertion thr
 ## Ordered local lexical type alternatives - 4 December 2026
 
 Each fixed local declaration holds its own ordered type table. The sequence assessor picks a compiled simple-content plan from the original attribute value and retains the original declaration in the assessed facts. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The sequence compiler admits matching expanded names for fixed-one local positions with the same declared type and equivalent ordered lexical tables. The assessor consumes one element for each position and retains the original declaration for each assessed fact. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)

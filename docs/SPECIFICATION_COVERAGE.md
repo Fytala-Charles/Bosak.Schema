@@ -306,3 +306,7 @@ Both native facades validate the castable controls and reject the noncastable co
 ## Ordered local lexical type alternatives - 4 December 2026
 
 Both native facades select the integer and double branches, preserve lexical fallback and honor first-match ordering. The original fixture remains Unsupported at the same-name guard and all 806 frozen observations match. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The original cta0042 validates with equivalent XML through both native facades. Exactly one of 806 frozen observations changed. Authored controls verify positional identity, branch-sensitive failure, conflicting tables, missing and excess children, and the optional-position refusal. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)

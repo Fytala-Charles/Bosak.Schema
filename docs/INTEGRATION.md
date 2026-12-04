@@ -1800,3 +1800,7 @@ The bounded named complex restriction accepts one integer or double castability 
 ## Ordered local lexical type alternatives - 4 December 2026
 
 A local sequence position in the bounded profile selects the first matching branch using the XML attribute value. For example, `01` goes to the declared fallback when the table tests for `1`. The chosen plan still validates the attribute as an integer. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+A direct fixed-one sequence can bind separate original declarations for the same expanded name when their lexical type tables are equivalent. Governing types and attribute ownership follow the position of each instance element. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)

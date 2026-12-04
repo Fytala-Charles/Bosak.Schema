@@ -91,6 +91,7 @@
 //                      | Charles Korthout | 0.75  | 04-12-2026     | Select finite anyType leaf alternatives from inherited integer values                  |
 //                      | Charles Korthout | 0.76  | 04-12-2026     | Allow the admitted integer CTA table on bounded extended owners                        |
 //                      | Charles Korthout | 0.77  | 04-12-2026     | Select bounded local lexical alternatives before attribute validation                    |
+//                      | Charles Korthout | 0.78  | 04-12-2026     | Keep fixed-one same-name positions with equivalent local type tables                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -637,6 +638,7 @@ internal sealed partial class NativeDecimalSchema
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
             bool allowExtended = locals.Length == 1;
             var names = new HashSet<XName>();
+            var lexicalDeclarations = new Dictionary<XName, NativeDeclaration>();
             void RegisterNames(NativeDeclaration particle)
             {
                 Require(particle.RegisterParticleNames(names),
@@ -664,7 +666,8 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form", "nillable", "default", "fixed", "block");
                 var name = Name(local);
                 var ns = Form(local, "form", defaultForm) == "qualified" ? targetNamespace : "";
-                Require(names.Add(XName.Get(name, ns)), "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var expandedName = XName.Get(name, ns);
+                var duplicate = !names.Add(expandedName);
                 var min = Occurs(local, "minOccurs", 1);
                 var max = SequenceMaximum(local, allowExtended);
                 Require(min <= ScalarSequenceOccurrenceLimit && max >= 1 && min <= max &&
@@ -673,6 +676,8 @@ internal sealed partial class NativeDecimalSchema
                 var inline = Elements(local);
                 var lexicalTable = directLexicalSequence && inline.Count == 2 && inline.All(e => e.Name == Xs + "alternative") &&
                     local.Attribute("type") is not null;
+                Require(!duplicate || lexicalTable && lexicalDeclarations.ContainsKey(expandedName),
+                    "Duplicate expanded local name.", NativeDecimalUnsupportedReason.DeclarationShape);
                 NativeDecimalSchema? container = null;
                 NativeType type;
                 if (local == integerAlternativeChild || IsAnyTypeElement(local))
@@ -712,6 +717,12 @@ internal sealed partial class NativeDecimalSchema
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var table = lexicalTable ? CompileLocalTypeAlternatives(local, inline, container, min, max) : [];
                 var particle = ElementDeclaration(local, name, type, min, max, ns, container, table);
+                if (lexicalTable && !lexicalDeclarations.TryAdd(expandedName, particle))
+                {
+                    var first = lexicalDeclarations[expandedName];
+                    Check(ReferenceEquals(first.Type, particle.Type) && first.LocalTypeAlternatives.SequenceEqual(table),
+                        "Same-name local declarations require equivalent type tables.");
+                }
                 compilingParticles.Remove(local); particles.Add(local, particle); children.Add(particle);
             }
             return children.ToImmutable();
@@ -926,6 +937,7 @@ internal sealed partial class NativeDecimalSchema
                     states.Add(AssessElementScalar(node, actual, patternBudget, inheritedType));
                 }
                 Check(++count <= child.MaxOccurs, "Maximum occurrence exceeded.");
+                if (!child.LocalTypeAlternatives.IsEmpty) break;
             }
             Check(count >= child.MinOccurs, "Required child is missing or out of order.");
         }
