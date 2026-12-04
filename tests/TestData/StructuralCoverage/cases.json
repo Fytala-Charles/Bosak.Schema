@@ -2375,6 +2375,87 @@
       "instance": "<test/>",
       "compile": "Invalid",
       "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-original",
+      "area": "type-alternatives",
+      "contract": "original",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-one-selects-restriction",
+      "area": "type-alternatives",
+      "contract": "one selects restriction",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"1\"><c>base-only</c></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-true-selects-restriction",
+      "area": "type-alternatives",
+      "contract": "true selects restriction",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\" true \"><a>hello</a></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-false-selects-base",
+      "area": "type-alternatives",
+      "contract": "false selects base",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"false\"><c>fallback</c></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-zero-selects-base",
+      "area": "type-alternatives",
+      "contract": "zero selects base",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"0\"><d>fallback</d></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-absent-selects-base",
+      "area": "type-alternatives",
+      "contract": "absent selects base",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><b>fallback</b></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-malformed-attribute",
+      "area": "type-alternatives",
+      "contract": "malformed attribute",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"True\"><c>base-only</c></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-instance-type-outside-profile",
+      "area": "type-alternatives",
+      "contract": "instance type outside profile",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"X\" minimal=\"true\"><a>hello</a><b>world</b></test>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "global-boolean-cta-unbound-cast-prefix",
+      "area": "type-alternatives",
+      "contract": "unbound cast prefix",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as missing:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test/>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

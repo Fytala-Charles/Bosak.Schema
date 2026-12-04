@@ -116,6 +116,7 @@
 //                      | Charles Korthout | 1.75  | 03-12-2026     | Validate unused notation declarations in the native profile                             |
 //                      | Charles Korthout | 1.76  | 03-12-2026     | Compile the scoped inheritable string attribute use                                     |
 //                      | Charles Korthout | 1.77  | 04-12-2026     | Store ordered lexical type alternatives on the original declaration                      |
+//                      | Charles Korthout | 1.78  | 04-12-2026     | Assess a selected global sequence while retaining the original root declaration          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -649,7 +650,9 @@ internal sealed partial class NativeDecimalSchema
             var root = document.Root!;
             var found = roots.TryGetValue(root.Name, out var selected);
             if (found) CheckConcreteDeclaration(selected!.Root);
-            var rootType = found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootScalar: true) : null;
+            var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
+            var rootType = conditionalRoot?.Root.Type ??
+                (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootScalar: true) : null);
             if (found && selected!.Root.Type.IsAnyType && !rootType!.IsAnyType)
             {
                 Require(selected.Root.ValueConstraint is null,
@@ -725,7 +728,8 @@ internal sealed partial class NativeDecimalSchema
             if (selected.NestedProfile)
             {
                 var nestedElements = ImmutableArray.CreateBuilder<NativeElementState>();
-                AssessContainer(root, selected.Root, selected, nestedElements, attributeStates, [], cancellationToken, patternBudget, isRoot: true);
+                AssessContainer(root, selected.Root, conditionalRoot ?? selected, nestedElements, attributeStates, [],
+                    cancellationToken, patternBudget, isRoot: true, conditionalType: conditionalRoot?.Root.Type);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }

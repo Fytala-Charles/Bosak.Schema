@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.8   | 04-12-2026     | Verify castability preserves the original attribute declaration                          |
 //                      | Charles Korthout | 0.9   | 04-12-2026     | Verify original same-name position and selected type identities                          |
 //                      | Charles Korthout | 0.10  | 04-12-2026     | Verify named sequence restriction component identity                                    |
+//                      | Charles Korthout | 0.11  | 04-12-2026     | Verify global Boolean selection preserves root and attribute identity                   |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -323,6 +324,9 @@ public sealed class NativeInheritedScalarAlternativeTests
               </xs:restriction></xs:complexContent></xs:complexType>
               <xs:element name="base" type="Base"/>
               <xs:element name="derived" type="Derived"/>
+              <xs:element name="conditional" type="Base">
+                <xs:alternative test="@minimal cast as xs:boolean" type="Derived"/>
+              </xs:element>
             </xs:schema>
             """;
         var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
@@ -342,6 +346,21 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Same(derivedPlan.Root.Type, result.Value!.Elements[0].GoverningType);
         Assert.Same(particle, result.Value.Elements[1].Declaration);
         Assert.Same(attribute, Assert.Single(result.Value.Attributes).Declaration);
+
+        var conditional = Assert.Single(plan.Roots, root => root.Root.Name == "conditional");
+        var selected = plan.Assess("<conditional minimal='1'><a>value</a></conditional>");
+        Assert.Equal(NativeOutcome.Valid, selected.Outcome);
+        Assert.Same(conditional.Root, selected.Value!.Elements[0].Declaration);
+        Assert.Same(derivedPlan.Root.Type, selected.Value.Elements[0].GoverningType);
+        Assert.Same(particle, selected.Value.Elements[1].Declaration);
+        Assert.Same(attribute, Assert.Single(selected.Value.Attributes).Declaration);
+
+        var fallback = plan.Assess("<conditional minimal='0'><b>value</b></conditional>");
+        Assert.Equal(NativeOutcome.Valid, fallback.Outcome);
+        Assert.Same(conditional.Root, fallback.Value!.Elements[0].Declaration);
+        Assert.Same(basePlan.Root.Type, fallback.Value.Elements[0].GoverningType);
+        Assert.Same(basePlan.Children[1], fallback.Value.Elements[1].Declaration);
+        Assert.Same(attribute, Assert.Single(fallback.Value.Attributes).Declaration);
     }
 
 }

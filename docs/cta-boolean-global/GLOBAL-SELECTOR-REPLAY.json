@@ -1,0 +1,49 @@
+{
+  "schemaAssemblySha256": "a77540d5f92ae8bc4ca5acd2befc31f8fb3cc9f8d5711c4e4a5d2b123493a930",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 1,
+      "admissions": [
+        {
+          "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "admissions": []
+    }
+  ]
+}

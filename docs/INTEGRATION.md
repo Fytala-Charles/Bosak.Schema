@@ -1808,3 +1808,7 @@ A direct fixed-one sequence can bind separate original declarations for the same
 ## Named element-only sequence restriction - 4 December 2026
 
 A named element-only restriction in the bounded profile can make retained string children required and omit optional base positions. The base’s optional unqualified Boolean attribute is retained and validated through the original declaration. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+A typed root with the bounded Boolean-cast alternative selects its named restriction for true or 1. False, 0 and absence use the declared type. The original root and attribute declarations remain available with the governing type. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

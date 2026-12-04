@@ -1756,3 +1756,7 @@ The sequence compiler admits matching expanded names for fixed-one local positio
 ## Named element-only sequence restriction - 4 December 2026
 
 A bounded named complex-content restriction compiles its own local sequence, checks that the sequence narrows the named base, and reuses the base plan’s optional Boolean attribute use. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+Global Boolean selection chooses the sequence plan before assessment, using the original root attribute. Core projection registers the selected plan’s source child declarations and keeps the declared root component. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

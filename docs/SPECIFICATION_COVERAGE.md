@@ -318,3 +318,7 @@ Both facades confirm independent compile gaps for global Boolean-cast selection 
 ## Named element-only sequence restriction - 4 December 2026
 
 Both native facades qualify the isolated complex-content restriction and reject an added particle or omission of a required base particle. The original typeAlternatives_006_2 reaches the global selector refusal and all 806 frozen observations match. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+Both native facades validate the original typeAlternatives_006_2 with equivalent XML. It is the only change in 806 frozen observations relative to the preceding restriction candidate. Authored controls verify both branches and the profile boundaries. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

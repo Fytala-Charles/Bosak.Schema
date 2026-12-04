@@ -1988,3 +1988,7 @@ Using the Schema assembly qualified at `59700979`, both facades confirm separate
 ## Named element-only sequence restriction - 4 December 2026
 
 The local sequence restriction candidate follows pushed probe commit `0cdbbd50`. Next qualify global Boolean-cast selection between the named base and restriction, then rerun the unchanged upstream case. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+The local global-selector candidate follows pushed restriction commit `4b463dc6`. Both facades validate the unchanged typeAlternatives_006_2. Next compare the combined CTA changes against the signed beta.6 baseline and run release-readiness qualification. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

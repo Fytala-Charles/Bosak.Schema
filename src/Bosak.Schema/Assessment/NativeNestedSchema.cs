@@ -93,6 +93,7 @@
 //                      | Charles Korthout | 0.77  | 04-12-2026     | Select bounded local lexical alternatives before attribute validation                    |
 //                      | Charles Korthout | 0.78  | 04-12-2026     | Keep fixed-one same-name positions with equivalent local type tables                     |
 //                      | Charles Korthout | 0.79  | 04-12-2026     | Compile bounded named element-only sequence restrictions                                 |
+//                      | Charles Korthout | 0.80  | 04-12-2026     | Compile a bounded Boolean-cast alternative on a global declaration                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -114,6 +115,18 @@ internal sealed partial class NativeDecimalSchema
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private sealed record InheritedComplexAlternative(XName Attribute, NativeDecimalSchema Plan);
     private InheritedComplexAlternative? inheritedComplexAlternative;
+    private InheritedComplexAlternative? globalBooleanAlternative;
+    internal NativeDecimalSchema? GlobalBooleanAlternativePlan => globalBooleanAlternative?.Plan;
+
+    private NativeDecimalSchema? SelectGlobalBooleanAlternative(XElement element)
+    {
+        if (globalBooleanAlternative is not { } alternative) return null;
+        Require(element.Attribute(Xsi + "type") is null,
+            "Instance type overrides on global alternatives are outside the profile.", NativeDecimalUnsupportedReason.ValueType);
+        return element.Attribute(alternative.Attribute) is { } attribute && Collapse(attribute.Value) is "true" or "1"
+            ? alternative.Plan
+            : null;
+    }
     internal NativeType? InheritedComplexAlternativeType => inheritedComplexAlternative?.Plan.Root.Type;
     private static readonly Regex IntegerParityExpression = new(
         """\A[ \t\r\n]*(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+mod[ \t\r\n]+2[ \t\r\n]*=[ \t\r\n]*0[ \t\r\n]*\z""",
@@ -271,7 +284,9 @@ internal sealed partial class NativeDecimalSchema
                         "The substitution head excludes restriction-derived affiliations.");
                 }
             }
-            else scalarRoot = TryCompileSimpleRoot(element!, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+            else scalarRoot = element!.Element(Xs + "alternative") is null
+                ? TryCompileSimpleRoot(element, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits)
+                : null;
             Require(element!.Attribute("final") is null || scalarRoot is not null && !scalarRoot.Root.Type.IsComplex,
                 "Final is supported only on global simple element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || element!.Attribute("block") is null,
@@ -281,10 +296,13 @@ internal sealed partial class NativeDecimalSchema
             if (scalarRoot is not null) plan = scalarRoot;
             else if (element!.Attribute("type") is not null)
             {
-                Require(Elements(element).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var members = Elements(element);
+                Require(members.Count == 0 || members is [var alternative] && alternative.Name == Xs + "alternative",
+                    "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
+                var selector = members.Count == 1 ? CompileGlobalBooleanAlternative(element, members[0], shared) : null;
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
             }
             else
             {
@@ -576,6 +594,30 @@ internal sealed partial class NativeDecimalSchema
             return true;
         }
 
+        InheritedComplexAlternative CompileGlobalBooleanAlternative(XElement declaration, XElement alternative, NativeDecimalSchema fallback)
+        {
+            Attributes(declaration, "name", "type");
+            Attributes(alternative, "test", "type");
+            Require(alternative.Attribute("type") is not null && Elements(alternative).Count == 0,
+                "Global alternatives require one tested named type.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var test = (string?)alternative.Attribute("test") ?? "";
+            Require(test.Length <= 1024, "Alternative test exceeds the native character ceiling.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var match = InheritedBooleanCast.Match(test);
+            Require(match.Success && alternative.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs,
+                "Expected a Boolean cast of a local attribute.", NativeDecimalUnsupportedReason.AssertionGrammar);
+
+            var branch = Resolve(ResolveTypeName(alternative));
+            Require(branch.Root.Type is { IsComplexRestriction: true, ContentType: null } &&
+                ReferenceEquals(branch.Root.Type.DerivationBase, fallback.Root.Type) &&
+                fallback.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } use] &&
+                use.Name == match.Groups["name"].Value && ReferenceEquals(use.Type, booleanType) &&
+                branch.AttributeUses.SequenceEqual(fallback.AttributeUses),
+                "Global alternative requires a direct sequence restriction that retains the tested Boolean attribute.",
+                NativeDecimalUnsupportedReason.ValueType);
+            return new InheritedComplexAlternative(XName.Get(match.Groups["name"].Value), branch);
+        }
+
         InheritedComplexAlternative CompileInheritedComplexAlternative(XElement child, XElement alternative, XElement attribute)
         {
             Attributes(child, "name", "type", "minOccurs", "maxOccurs", "form");
@@ -860,6 +902,8 @@ internal sealed partial class NativeDecimalSchema
     {
         cancellationToken.ThrowIfCancellationRequested();
         CheckConcreteDeclaration(declaration);
+        Require(isRoot || plan.globalBooleanAlternative is null,
+            "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, effectiveType) is { } nilled)
         {

@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.17  | 03-12-2026     | Omit unresolved relative imports in native closed catalogs                             |
 //                      | Charles Korthout | 0.18  | 04-12-2026     | Verify castability target names before combining catalog sources                          |
 //                      | Charles Korthout | 0.19  | 04-12-2026     | Check original cast target bindings for complex simple content                           |
+//                      | Charles Korthout | 0.20  | 04-12-2026     | Verify Boolean cast prefix against the original catalog source                           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -175,6 +176,18 @@ internal sealed partial class NativeDecimalSchema
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
+     }
+     if (member.Name == Xs + "element")
+     {
+      foreach (var alternative in member.Elements(Xs + "alternative"))
+      {
+       var test = (string?)alternative.Attribute("test") ?? "";
+       if (test.Length > 1024) continue;
+       var match = InheritedBooleanCast.Match(test);
+       Require(!match.Success || alternative.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs,
+        "Expected an original schema namespace binding on the Boolean cast.", NativeDecimalUnsupportedReason.AssertionGrammar);
+       if (match.Success && alternative.Attribute("type") is not null) _ = ResolveTypeName(alternative);
+      }
      }
      if (allowImports)
      {

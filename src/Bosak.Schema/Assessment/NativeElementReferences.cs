@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 02-12-2026     | Admit substitution through unfaceted union membership                                    |
 //                      | Charles Korthout | 0.14  | 02-12-2026     | Admit explicit block for list and union element declarations                           |
 //                      | Charles Korthout | 0.15  | 02-12-2026     | Share unfaceted union membership with instance-type selection                            |
+//                      | Charles Korthout | 0.16  | 04-12-2026     | Keep conditional global declarations in the document-root profile                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -139,6 +140,8 @@ internal sealed partial class NativeDecimalSchema
   var context=NativeElementDeclarations.For(source);Require(context is not null,"Element reference context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);
   var name=XName.Get(parts[^1],ns!);
   var plan=context!.Resolve(name);var global=plan.Root;
+  Require(plan.globalBooleanAlternative is null,"References to global alternatives are outside the profile.",
+   NativeDecimalUnsupportedReason.DeclarationShape);
   var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);

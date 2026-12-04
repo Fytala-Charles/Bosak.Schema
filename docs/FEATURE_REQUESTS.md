@@ -1766,3 +1766,7 @@ The unchanged W3C cta0042 now validates through both native facades. The remaini
 ## Named element-only sequence restriction - 4 December 2026
 
 The isolated named restriction from typeAlternatives_006_2 is qualified. The unchanged upstream fixture now reaches the global selector refusal. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+The unchanged typeAlternatives_006_2 fixture now validates through both native facades. Both CTA refusals identified in the beta.6 expanded replay have qualified fixes. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
