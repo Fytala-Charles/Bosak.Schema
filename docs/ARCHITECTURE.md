@@ -1712,3 +1712,7 @@ The native sequence plan keeps a bounded inherited selector separate from the or
 ## Integer child parity assertion - 4 December 2026
 
 Native sequence plans can carry a parity check compiled against one required integer child. It reads the exact scalar from the completed child assessment. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+The assertion-only extension shares the base sequence particle, retains its structural assertions, and records the original type as its direct derivation base. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)

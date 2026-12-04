@@ -1722,3 +1722,7 @@ The bounded native CTA profile now matches both original typeAlternatives_005 ou
 ## Integer child parity assertion - 4 December 2026
 
 The isolated integer parity assertion now distinguishes both odd and even values through the native catalog facades. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+Both native facades qualify the isolated assertion-only extension derived from typeAlternatives_004. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)

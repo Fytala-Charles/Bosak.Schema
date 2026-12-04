@@ -85,6 +85,7 @@
 //                      | Charles Korthout | 0.69  | 02-12-2026     | Resolve imported empty complex types by original expanded name                          |
 //                      | Charles Korthout | 0.70  | 03-12-2026     | Select a bounded scalar type using an inherited root attribute                          |
 //                      | Charles Korthout | 0.71  | 04-12-2026     | Assess bounded parity assertions on original integer sequence children                  |
+//                      | Charles Korthout | 0.72  | 04-12-2026     | Preserve base sequence declarations through assertion-only extension                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -104,6 +105,7 @@ internal sealed partial class NativeDecimalSchema
         """\A[ \t\r\n]*(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+mod[ \t\r\n]+2[ \t\r\n]*=[ \t\r\n]*0[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private bool assertEvenIntegerChild;
+    private bool canExtendIntegerSequence;
 
     private static bool HasExtendedSequenceMaximum(XElement element)
     {
@@ -130,7 +132,8 @@ internal sealed partial class NativeDecimalSchema
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
             (e.Parent?.Name == Xs + "sequence" || e.Parent?.Name == Xs + "all" || e.Parent?.Name == Xs + "choice"))) return true;
         if (schema.Descendants(Xs + "assert").Any(assertion =>
-            assertion.Parent?.Name == Xs + "complexType" && assertion.Parent.Element(Xs + "sequence") is not null &&
+            (assertion.Parent?.Name == Xs + "complexType" && assertion.Parent.Element(Xs + "sequence") is not null ||
+                assertion.Parent?.Name == Xs + "extension" && assertion.Parent.Parent?.Name == Xs + "complexContent") &&
             assertion.Attribute("test") is { Value.Length: <= 512 } test && IntegerParityExpression.IsMatch(test.Value)))
             return true;
         var names = types.Where(t => t.Name == Xs + "complexType")
@@ -345,6 +348,9 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } choice) return choice;
             var members = Elements(complex);
+            if (members is [var content] && content.Name == Xs + "complexContent" &&
+                content.Element(Xs + "extension")?.Element(Xs + "assert") is not null)
+                return CompileAssertionExtension(complex, content, root);
             if (members.Count == 1 && members[0].Name == Xs + "simpleContent")
                 return CompileComplex(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                     decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple, requested => definitions.ContainsKey(requested) ? Resolve(requested) : null, nestedContext: true, maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
@@ -371,24 +377,12 @@ internal sealed partial class NativeDecimalSchema
             Require(!members.Any(a => a.Name == Xs + "assert") || !members.Any(IsAttributeUseMember), "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
                 decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable);
-            var parity = false;
-            if (tail.Assertions is [var assertion] && assertion.Attribute("test") is { Value.Length: <= 512 } test)
-            {
-                var match = IntegerParityExpression.Match(test.Value);
-                if (match.Success)
-                {
-                    Attributes(assertion, "test", "xpathDefaultNamespace");
-                    var childName = XName.Get(match.Groups["name"].Value,
-                        AssertionNamespace(assertion, targetNamespace, assertionNamespace));
-                    Require(sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
-                        locals[0].Attribute("ref") is null && selector is null && attributes.IsEmpty && tail.Wildcard is null &&
-                        !root.Type.MixedContent && Elements(assertion).Count == 0 &&
-                        children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: null } child] &&
-                        ReferenceEquals(child.Type, integerType) && child.ValueConstraint is null && child.ExpandedName == childName,
-                        "Integer parity requires one matching, required local integer child.", NativeDecimalUnsupportedReason.AssertionGrammar);
-                    parity = true;
-                }
-            }
+            var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
+                locals[0].Attribute("ref") is null && selector is null && attributes.IsEmpty && tail.Wildcard is null &&
+                !root.Type.MixedContent &&
+                children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: null } child] &&
+                ReferenceEquals(child.Type, integerType) && child.ValueConstraint is null;
+            var parity = tail.Assertions is [var assertion] && TryCompileIntegerParity(assertion, children, parityEligible);
             var plan = new NativeDecimalSchema(root, children, [], limits)
             {
                 AttributeUses = attributes,
@@ -396,10 +390,56 @@ internal sealed partial class NativeDecimalSchema
                 NestedProfile = true,
                 structuralAssertions = parity ? [] : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken),
                 assertEvenIntegerChild = parity,
+                canExtendIntegerSequence = parityEligible,
                 inheritedScalarAlternative = selector
             };
             NestedBudget(plan, cancellationToken);
             return plan;
+        }
+
+        NativeDecimalSchema CompileAssertionExtension(XElement complex, XElement content, NativeDeclaration root)
+        {
+            Require(complex.Parent == schema && complex.Attribute("name") is not null &&
+                complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                schema.Attribute("defaultAttributes") is null && Elements(content) is [var member] &&
+                member.Name == Xs + "extension",
+                "Assertion-only extension requires a named element-only owner.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(content);
+            var extension = content.Element(Xs + "extension")!;
+            Attributes(extension, "base");
+            var baseName = ResolveTypeName(extension, "base");
+            var basePlan = Resolve(baseName);
+            Require(Elements(extension) is [var assertion] && assertion.Name == Xs + "assert" &&
+                basePlan.canExtendIntegerSequence && basePlan.AttributeUses.IsEmpty &&
+                TryCompileIntegerParity(assertion, basePlan.Children, eligible: true),
+                "Extension requires only a parity assertion over the inherited integer sequence.",
+                NativeDecimalUnsupportedReason.AssertionGrammar);
+
+            var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                baseName: baseName, derivationBase: basePlan.Root.Type);
+            return new NativeDecimalSchema(
+                new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
+                basePlan.Children, [], limits)
+            {
+                NestedProfile = true,
+                structuralAssertions = basePlan.structuralAssertions,
+                assertEvenIntegerChild = true
+            };
+        }
+
+        bool TryCompileIntegerParity(XElement assertion, ImmutableArray<NativeDeclaration> children, bool eligible)
+        {
+            if (assertion.Attribute("test") is not { Value.Length: <= 512 } test) return false;
+            var match = IntegerParityExpression.Match(test.Value);
+            if (!match.Success) return false;
+
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            var childName = XName.Get(match.Groups["name"].Value,
+                AssertionNamespace(assertion, targetNamespace, assertionNamespace));
+            Require(eligible && Elements(assertion).Count == 0 && children[0].ExpandedName == childName,
+                "Integer parity requires one matching, required local integer child.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            return true;
         }
 
         InheritedScalarAlternative CompileInheritedScalarAlternative(XElement child, XElement alternative, XElement attribute)

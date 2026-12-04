@@ -1928,3 +1928,7 @@ The typeAlternatives_004 probe separates extension and typed-child assertion ref
 ## Integer child parity assertion - 4 December 2026
 
 The direct parity assertion is qualified independently of CTA. Next qualify an assertion-only extension of the named sequence type, preserving its original particle declaration. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+The isolated assertion-only extension qualifies odd and even cases with shared base particle identity. Next qualify inherited Boolean selection and reuse the extension semantics for the original inline alternative. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)

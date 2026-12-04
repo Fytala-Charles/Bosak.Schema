@@ -1764,3 +1764,7 @@ Both native facades can select nonNegativeInteger for a local integer sequence c
 ## Integer child parity assertion - 4 December 2026
 
 The native nested sequence profile accepts child-name mod 2 = 0 on a single required local integer child without changing its exported XML. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+A named complex type can extend a bounded named integer sequence with a parity assertion alone. The derived type keeps the base child declaration and applies the parity test during assessment. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)

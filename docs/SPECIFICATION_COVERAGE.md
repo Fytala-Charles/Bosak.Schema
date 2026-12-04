@@ -262,3 +262,7 @@ Both original typeAlternatives_004 outcomes still stop at the scalar alternative
 ## Integer child parity assertion - 4 December 2026
 
 The direct parity controls now match through both facades. The 806 frozen replay observations retain their previous results, including the original typeAlternatives_004 refusal. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+The named extension controls match through both facades and all 806 frozen observations agree with the preceding parity candidate. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)

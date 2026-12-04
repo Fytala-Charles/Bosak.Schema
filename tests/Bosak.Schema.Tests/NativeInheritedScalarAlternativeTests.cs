@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 03-12-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
+//                      | Charles Korthout | 0.2   | 04-12-2026     | Verify assertion extension base and particle identity                                     |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -66,5 +67,38 @@ public sealed class NativeInheritedScalarAlternativeTests
         });
         if (selected) Assert.Empty(Assert.Single(document.Attributes).OwnerElementPath);
         else Assert.Empty(document.Attributes);
+    }
+
+    /// <summary>Checks that assertion-only extension shares the original base particle.</summary>
+    [Fact]
+    public void AssertionExtensionPreservesBaseParticle()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base">
+                <xs:sequence><xs:element name="B" type="xs:integer"/></xs:sequence>
+              </xs:complexType>
+              <xs:complexType name="Derived">
+                <xs:complexContent>
+                  <xs:extension base="Base"><xs:assert test="B mod 2 = 0"/></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+              <xs:element name="base" type="Base"/>
+              <xs:element name="derived" type="Derived"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var basePlan = Assert.Single(plan.Roots, root => root.Root.Name == "base");
+        var derivedPlan = Assert.Single(plan.Roots, root => root.Root.Name == "derived");
+        var originalChild = Assert.Single(basePlan.Children);
+
+        Assert.Same(basePlan.Root.Type, derivedPlan.Root.Type.DerivationBase);
+        Assert.Same(originalChild, Assert.Single(derivedPlan.Children));
+        var result = plan.Assess("<derived><B>12</B></derived>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        Assert.Same(derivedPlan.Root.Type, result.Value!.Elements[0].GoverningType);
+        Assert.Same(originalChild, result.Value.Elements[1].Declaration);
     }
 }
