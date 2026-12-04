@@ -1756,3 +1756,31 @@ Native catalog requests can compile with an unmatched include when the assembled
 ## Unresolved relative import - 3 December 2026
 
 A nonempty relative import namespace with a supplied, unmatched catalog location can compile when the assembled declarations suffice. Matching a supplied catalog key still requires an absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+Both native facades can select nonNegativeInteger for a local integer sequence child using an explicit inheritable string attribute on the immediate parent. Export preserves the original XML attributes. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The native nested sequence profile accepts child-name mod 2 = 0 on a single required local integer child without changing its exported XML. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+A named complex type can extend a bounded named integer sequence with a parity assertion alone. The derived type keeps the base child declaration and applies the parity test during assessment. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+An admitted Boolean discriminator can select an inline parity extension on a fixed local complex child. The inherited value stays in the selector context and child export preserves its physical attributes. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The native catalog can assess an extended maximum on one bounded complex sequence owner. An exceeded finite maximum is Invalid, and exceeding native capacity within the declared maximum is Unsupported. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The bounded native table selects string at or below 10 and integer above 10 for one text-only anyType child. An absent parent attribute leaves the declared type in effect. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The bounded native integer table works on extended sole complex particles under the existing per-document capacity. The selected type and original declaration remain separately available in native facts. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

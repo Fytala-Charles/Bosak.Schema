@@ -246,3 +246,43 @@ Across 806 frozen observations, 16 move from assembly refusal to compilation ref
 ## Unresolved relative import - 3 December 2026
 
 The 806 frozen observations retain their compile and assessment outcomes. Four anyURI_a002 observations advance from assembly refusal to compilation refusal at the notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Native conditional type assignment preflight - 3 December 2026
+
+Both original typeAlternatives_005 cases remain unsupported on published beta.5 through both native facades. Independent declaration controls expose support needed for a scalar child alternative and an inheritable parent attribute. The implementation contract records a selector-sensitive control in addition to the upstream outcomes. [Scope and evidence](cta-inherited-scalar/NEXT-CONTRACT.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+Across 806 frozen observations, both typeAlternatives_005 cases now match. Two typeAlternatives_004 cases remain Unsupported and move from DeclarationShape to ValueType. All other outcomes and first-refusal reasons match. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Inherited complex type alternative preflight - 4 December 2026
+
+Both original typeAlternatives_004 outcomes still stop at the scalar alternative type check. The isolated controls identify independent limits in complex extension, assertion grammar, and inheritable attribute handling. [Contract and evidence](cta-inherited-complex/NEXT-CONTRACT.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The direct parity controls now match through both facades. The 806 frozen replay observations retain their previous results, including the original typeAlternatives_004 refusal. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+The named extension controls match through both facades and all 806 frozen observations agree with the preceding parity candidate. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+The frozen set of 806 observations adds two original matches for typeAlternatives_004. Authored controls verify the selected extension and declared fallback independently. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Inherited integer alternative preflight - 4 December 2026
+
+The original s3_12v11 remains Unsupported through both native facades. Independent controls isolate the CTA owner check, inheritable attribute refusal, and complex occurrence limit. [Contract and evidence](cta-inherited-integer/NEXT-CONTRACT.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The isolated repeated owner control now validates through both facades and the 806 frozen observations match the Boolean CTA candidate. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The finite control verifies threshold behavior and independent owner context. All 806 frozen observations retain their previous outcomes. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The unchanged s3_12v11 case becomes Valid. The other 805 frozen observations match the finite-selector candidate. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

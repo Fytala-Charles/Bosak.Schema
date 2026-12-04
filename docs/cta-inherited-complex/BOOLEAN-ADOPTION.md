@@ -1,0 +1,9 @@
+# Adopted inherited Boolean complex alternative
+
+Adopts XSD 1.1 Structures (5 April 2012, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a), sections 3.3.4.1, 3.3.5.6, 3.3.6.1 and 3.12.2?3.12.4 for inheritance, selection and substitutability, and XPath 2.0 (14 December 2010), section 3.10.2 for casts. [XSD Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/) [XPath 2.0](https://www.w3.org/TR/2010/REC-xpath20-20101214/#id-cast)
+
+The slice admits one direct required local complex child with a named fallback and one inline assertion-only extension derived directly from that fallback. Its selector has the form @attribute cast as prefix:boolean, with an explicit optional unqualified inheritable xs:boolean attribute on the immediate parent. True and 1 select the extension. False, 0 and absence use the fallback. Whitespace follows the Boolean lexical rules. Malformed supplied attributes still fail ordinary parent assessment. The child's own application attributes and xsi:type, unrelated alternatives, and multi-level inheritance remain outside the selector contract.
+
+Both facades match both unchanged typeAlternatives_004 outcomes. The positive selected-branch control validates an even integer and preserves the original XML. The fallback control validates an odd integer with the discriminator absent. The provider registers the anonymous governing type before assessment. Element A and its child B retain their original declaration identities, and the selected type links to the fallback. Across 806 frozen observations, the two original cases are the only outcome changes. [Controls](BOOLEAN-CONTROLS.json) [Frozen replay](BOOLEAN-REPLAY.json)
+
+All 32,187 Release tests passed (2,357 internal and 29,830 public). Twelve authored cases exercise both facades and one internal check verifies declaration and governing-type identity.

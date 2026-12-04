@@ -1,0 +1,226 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 03 December 2026
+// PURPOSE              : Verifies governing type and declaration identity for an inherited selector.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : license.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 03-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+//                      | Charles Korthout | 0.2   | 04-12-2026     | Verify assertion extension base and particle identity                                     |
+//                      | Charles Korthout | 0.3   | 04-12-2026     | Verify original facts across Boolean complex type selection                              |
+//                      | Charles Korthout | 0.4   | 04-12-2026     | Verify declaration identity across extended complex occurrences                         |
+//                      | Charles Korthout | 0.5   | 04-12-2026     | Check scalar and fallback type facts across inherited integer selection                  |
+//                      | Charles Korthout | 0.6   | 04-12-2026     | Verify selector facts on both finite and extended repetitions                           |
+using Xunit;
+
+namespace Bosak.Schema.Tests;
+
+/// <summary>Verifies conditional governing types without changing original declarations.</summary>
+public sealed class NativeInheritedScalarAlternativeTests
+{
+    private const string Schema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="Example">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="x" type="xs:integer" maxOccurs="unbounded">
+                  <xs:alternative test="@kind = 'NNI'" type="xs:nonNegativeInteger"/>
+                </xs:element>
+              </xs:sequence>
+              <xs:attribute name="kind" type="xs:string" inheritable="true"/>
+            </xs:complexType>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks original declaration identity, governing type and physical attributes.</summary>
+    /// <param name="selected">Whether the inherited attribute selects the alternative type.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void GoverningTypePreservesDeclaration(bool selected)
+    {
+        var compiled = NativeDecimalSchema.Compile(Schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var declaration = Assert.Single(plan.Children);
+        Assert.Equal("integer", declaration.Type.Name);
+
+        var openingTag = selected ? "<Example kind='NNI'>" : "<Example>";
+        var result = plan.Assess(openingTag + "<x>1</x><x>2</x></Example>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        var governingName = selected ? "nonNegativeInteger" : "integer";
+        var governingType = Assert.Single(plan.NamedTypes, type =>
+            type.NamespaceUri == "http://www.w3.org/2001/XMLSchema" && type.Name == governingName);
+
+        var children = document.Elements.Skip(1).ToArray();
+        Assert.Equal(2, children.Length);
+        Assert.All(children, child =>
+        {
+            Assert.Same(declaration, child.Declaration);
+            Assert.Same(governingType, child.GoverningType);
+        });
+        if (selected) Assert.Empty(Assert.Single(document.Attributes).OwnerElementPath);
+        else Assert.Empty(document.Attributes);
+    }
+
+    /// <summary>Checks that assertion-only extension shares the original base particle.</summary>
+    [Fact]
+    public void AssertionExtensionPreservesBaseParticle()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base">
+                <xs:sequence><xs:element name="B" type="xs:integer"/></xs:sequence>
+              </xs:complexType>
+              <xs:complexType name="Derived">
+                <xs:complexContent>
+                  <xs:extension base="Base"><xs:assert test="B mod 2 = 0"/></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+              <xs:element name="base" type="Base"/>
+              <xs:element name="derived" type="Derived"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var basePlan = Assert.Single(plan.Roots, root => root.Root.Name == "base");
+        var derivedPlan = Assert.Single(plan.Roots, root => root.Root.Name == "derived");
+        var originalChild = Assert.Single(basePlan.Children);
+
+        Assert.Same(basePlan.Root.Type, derivedPlan.Root.Type.DerivationBase);
+        Assert.Same(originalChild, Assert.Single(derivedPlan.Children));
+        var result = plan.Assess("<derived><B>12</B></derived>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        Assert.Same(derivedPlan.Root.Type, result.Value!.Elements[0].GoverningType);
+        Assert.Same(originalChild, result.Value.Elements[1].Declaration);
+    }
+
+    /// <summary>Checks original particle identities through both complex branches.</summary>
+    [Fact]
+    public void BooleanAlternativePreservesBothDeclarations()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base">
+                <xs:sequence><xs:element name="B" type="xs:integer"/></xs:sequence>
+              </xs:complexType>
+              <xs:element name="X">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="A" type="Base">
+                      <xs:alternative test="@a cast as xs:boolean">
+                        <xs:complexType><xs:complexContent>
+                          <xs:extension base="Base"><xs:assert test="B mod 2 = 0"/></xs:extension>
+                        </xs:complexContent></xs:complexType>
+                      </xs:alternative>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="a" type="xs:boolean" inheritable="true"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var fallback = plan.Assess("<X a='false'><A><B>11</B></A></X>");
+        var selected = plan.Assess("<X a='true'><A><B>12</B></A></X>");
+        Assert.Equal(NativeOutcome.Valid, fallback.Outcome);
+        Assert.Equal(NativeOutcome.Valid, selected.Outcome);
+        var before = fallback.Value!.Elements;
+        var after = selected.Value!.Elements;
+        Assert.Same(before[1].Declaration, after[1].Declaration);
+        Assert.Same(before[2].Declaration, after[2].Declaration);
+        Assert.Same(before[1].GoverningType, after[1].GoverningType.DerivationBase);
+        Assert.Null(after[1].GoverningType.Name);
+        Assert.Empty(Assert.Single(selected.Value.Attributes).OwnerElementPath);
+    }
+
+    /// <summary>Checks that repeated owners share declarations and keep separate attribute facts.</summary>
+    [Fact]
+    public void ExtendedComplexOccurrencePreservesOriginalFacts()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="owner" maxOccurs="unbounded"><xs:complexType>
+                  <xs:sequence><xs:element name="v" type="xs:integer"/></xs:sequence>
+                  <xs:attribute name="code" type="xs:integer"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var owner = Assert.Single(plan.Children);
+        var leaf = Assert.Single(owner.Container!.Children);
+        Assert.Equal(int.MaxValue, owner.MaxOccurs);
+
+        var result = plan.Assess("<root><owner code='1'><v>11</v></owner><owner code='2'><v>22</v></owner></root>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        Assert.Same(owner, document.Elements[1].Declaration);
+        Assert.Same(owner, document.Elements[3].Declaration);
+        Assert.Same(leaf, document.Elements[2].Declaration);
+        Assert.Same(leaf, document.Elements[4].Declaration);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+        Assert.Same(document.Attributes[0].Declaration, document.Attributes[1].Declaration);
+        Assert.NotEqual(document.Attributes[0].IntegerValue, document.Attributes[1].IntegerValue);
+    }
+
+    /// <summary>Checks isolated owner values and physical leaf identity through the type table.</summary>
+    /// <param name="maximum">The finite or unbounded schema maximum.</param>
+    [Theory]
+    [InlineData("3")]
+    [InlineData("unbounded")]
+    public void IntegerAlternativesPreserveDeclarationAndSeparateOwnerContext(string maximum)
+    {
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="owner" maxOccurs="{{maximum}}"><xs:complexType>
+                  <xs:sequence><xs:element name="v" type="xs:anyType">
+                    <xs:alternative test="@code &lt;= 10" type="xs:string"/>
+                    <xs:alternative test="@code > 10" type="xs:integer"/>
+                  </xs:element></xs:sequence>
+                  <xs:attribute name="code" type="xs:integer" inheritable="true"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        const string instance = "<root><owner code='1'><v>abc</v></owner><owner code='11'><v>123</v></owner><owner><v>raw</v></owner></root>";
+        var result = plan.Assess(instance);
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        var states = document.Elements;
+        Assert.Same(states[2].Declaration, states[4].Declaration);
+        Assert.Same(states[2].Declaration, states[6].Declaration);
+        Assert.Same(states[2].Declaration!.Type, states[6].GoverningType);
+        Assert.Equal("string", states[2].GoverningType.Name);
+        Assert.Equal("integer", states[4].GoverningType.Name);
+        var options = new NativeSchemaSessionOptions(256, 256, 16384, 65536, 2, 256, 16, 256, 1024);
+        using var core = NativeNodeDataCore.Create(schema, options).Value!;
+        using var assessed = core.Assess(instance, DateTimeOffset.UnixEpoch, 0).Value!;
+        var fallbackValue = Assert.Single(assessed.Assessment.ElementFacts[6].ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", fallbackValue.Value.SchemaTypeName);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+        Assert.Equal(2, document.Attributes.Length);
+    }
+}

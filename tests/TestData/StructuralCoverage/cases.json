@@ -3,6 +3,496 @@
   "behavioralContractsNotFeatures": true,
   "cases": [
     {
+      "id": "extended-integer-cta-original",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-integer-cta-maximum",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"10\"><beverage>boundary</beverage></Meeting></t:root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-integer-cta-above-budget",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"10\"><beverage>boundary</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting></t:root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-integer-cta-last-integer-refusal",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"11\"><beverage>bad</beverage></Meeting></t:root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "extended-integer-cta-finite-above-declaration",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"17\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>raw</beverage></Meeting><Meeting end-time=\"10\"><beverage>boundary</beverage></Meeting><Meeting end-time=\"1\"><beverage>text</beverage></Meeting><Meeting end-time=\"11\"><beverage>12</beverage></Meeting></t:root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "extended-integer-cta-missing-context",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"11\"><beverage>123</beverage></Meeting><Meeting><beverage>abc</beverage></Meeting></t:root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-integer-cta-below-and-above",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting xmlns=\"\" end-time=\"11\"><beverage>123</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-integer-cta-above-nonnumeric",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting xmlns=\"\" end-time=\"11\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-integer-cta-boundary",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"10\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-integer-cta-below-negative",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"-12\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-integer-cta-signed-whitespace",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\" +0011 \"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-integer-cta-missing-after-high",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"11\"><beverage>123</beverage></Meeting><Meeting xmlns=\"\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-integer-cta-high-after-missing",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\"><beverage>abc</beverage></Meeting><Meeting xmlns=\"\" end-time=\"11\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-integer-cta-malformed",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"11.0\"><beverage>123</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-integer-cta-large",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-integer-cta-child-markup",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"1\"><beverage><child/></beverage></Meeting></root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "inherited-integer-cta-order-refused",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
+      "instance": "<root xmlns=\"http://xstest-tns\"><Meeting xmlns=\"\" end-time=\"1\"><beverage>abc</beverage></Meeting></root>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "extended-complex-occurrence-scalar-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-scalar-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner><owner code0=\"16\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-finite-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='17'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-finite-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='17'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner><owner code0=\"16\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-finite-above-declaration",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='17'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner><owner code0=\"9\"><v>123</v></owner><owner code0=\"10\"><v>123</v></owner><owner code0=\"11\"><v>123</v></owner><owner code0=\"12\"><v>123</v></owner><owner code0=\"13\"><v>123</v></owner><owner code0=\"14\"><v>123</v></owner><owner code0=\"15\"><v>123</v></owner><owner code0=\"16\"><v>123</v></owner><owner code0=\"17\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "extended-complex-occurrence-attributes-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/><xs:attribute name='code1' type='xs:integer'/><xs:attribute name='code2' type='xs:integer'/><xs:attribute name='code3' type='xs:integer'/><xs:attribute name='code4' type='xs:integer'/><xs:attribute name='code5' type='xs:integer'/><xs:attribute name='code6' type='xs:integer'/><xs:attribute name='code7' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-attributes-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/><xs:attribute name='code1' type='xs:integer'/><xs:attribute name='code2' type='xs:integer'/><xs:attribute name='code3' type='xs:integer'/><xs:attribute name='code4' type='xs:integer'/><xs:attribute name='code5' type='xs:integer'/><xs:attribute name='code6' type='xs:integer'/><xs:attribute name='code7' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner><owner code0=\"1\"><v>123</v></owner><owner code0=\"2\"><v>123</v></owner><owner code0=\"3\"><v>123</v></owner><owner code0=\"4\"><v>123</v></owner><owner code0=\"5\"><v>123</v></owner><owner code0=\"6\"><v>123</v></owner><owner code0=\"7\"><v>123</v></owner><owner code0=\"8\"><v>123</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-anytype-within",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:anyType'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>abc</v></owner><owner code0=\"1\"><v>abc</v></owner><owner code0=\"2\"><v>abc</v></owner><owner code0=\"3\"><v>abc</v></owner><owner code0=\"4\"><v>abc</v></owner><owner code0=\"5\"><v>abc</v></owner><owner code0=\"6\"><v>abc</v></owner><owner code0=\"7\"><v>abc</v></owner><owner code0=\"8\"><v>abc</v></owner><owner code0=\"9\"><v>abc</v></owner><owner code0=\"10\"><v>abc</v></owner><owner code0=\"11\"><v>abc</v></owner><owner code0=\"12\"><v>abc</v></owner><owner code0=\"13\"><v>abc</v></owner><owner code0=\"14\"><v>abc</v></owner><owner code0=\"15\"><v>abc</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "extended-complex-occurrence-anytype-above-budget",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:anyType'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>abc</v></owner><owner code0=\"1\"><v>abc</v></owner><owner code0=\"2\"><v>abc</v></owner><owner code0=\"3\"><v>abc</v></owner><owner code0=\"4\"><v>abc</v></owner><owner code0=\"5\"><v>abc</v></owner><owner code0=\"6\"><v>abc</v></owner><owner code0=\"7\"><v>abc</v></owner><owner code0=\"8\"><v>abc</v></owner><owner code0=\"9\"><v>abc</v></owner><owner code0=\"10\"><v>abc</v></owner><owner code0=\"11\"><v>abc</v></owner><owner code0=\"12\"><v>abc</v></owner><owner code0=\"13\"><v>abc</v></owner><owner code0=\"14\"><v>abc</v></owner><owner code0=\"15\"><v>abc</v></owner><owner code0=\"16\"><v>abc</v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-anytype-child",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:anyType'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v><nested/></v></owner></r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "extended-complex-occurrence-multiple-particles",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r'><xs:complexType><xs:sequence><xs:element name='owner' maxOccurs='unbounded'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/><xs:element name='w' type='xs:integer'/></xs:sequence><xs:attribute name='code0' type='xs:integer'/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "instance": "<r><owner code0=\"0\"><v>123</v></owner></r>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "inherited-boolean-cta-true-odd",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"true\"><A><B>11</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-boolean-cta-true-even",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"true\"><A><B>12</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-boolean-cta-false-odd",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"false\"><A><B>11</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-boolean-cta-absent-odd",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X><A><B>11</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-boolean-cta-one-odd",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"1\"><A><B>11</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-boolean-cta-zero-odd",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"0\"><A><B>11</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "inherited-boolean-cta-whitespace",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\" true \"><A><B>11</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-boolean-cta-malformed",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"TRUE\"><A><B>12</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "inherited-boolean-cta-instance-type",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X a=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><A xsi:type=\"Base\"><B>12</B></A></X>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "inherited-boolean-cta-missing-inheritance",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"false\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "inherited-boolean-cta-wrong-cast",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:string\"><xs:complexType><xs:complexContent><xs:extension base=\"Base\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "inherited-boolean-cta-unrelated-base",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"X\"><xs:complexType><xs:sequence><xs:element name=\"A\" type=\"Base\"><xs:alternative test=\"@a cast as xs:boolean\"><xs:complexType><xs:complexContent><xs:extension base=\"Other\"><xs:assert test=\"B mod 2 = 0\"/></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence><xs:attribute name=\"a\" type=\"xs:boolean\" inheritable=\"true\"/></xs:complexType></xs:element><xs:complexType name=\"Base\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType><xs:complexType name=\"Other\"><xs:sequence><xs:element name=\"B\" type=\"xs:integer\"/></xs:sequence></xs:complexType></xs:schema>",
+      "instance": "<X/>",
+      "compile": "Invalid",
+      "outcome": null
+    },
+    {
+      "id": "assertion-extension-even",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived><B>12</B></derived>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "assertion-extension-odd",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived><B>11</B></derived>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "assertion-extension-base-odd",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<base><B>11</B></base>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "assertion-extension-inherited-false",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test=\"namespace-uri() = 'urn:other'\"/></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived><B>12</B></derived>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "assertion-extension-added-content",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:sequence><xs:element name='C' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "assertion-extension-added-attribute",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:attribute name='code' type='xs:string'/><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "assertion-extension-repeated-base",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer' maxOccurs='2'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "assertion-extension-wrong-name",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Base'><xs:assert test='C mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "assertion-extension-cycle",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence></xs:complexType><xs:complexType name='Derived'><xs:complexContent><xs:extension base='Derived'><xs:assert test='B mod 2 = 0'/></xs:extension></xs:complexContent></xs:complexType><xs:element name='base' type='Base'/><xs:element name='derived' type='Derived'/></xs:schema>",
+      "instance": "<derived/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-even",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-odd",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>11</B></A>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-negative-even",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>-12</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-negative-odd",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>-11</B></A>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-zero",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>+000</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-wide",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>+111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111112</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "integer-parity-lexical",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>2.0</B></A>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-missing",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A/>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "integer-parity-capacity",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</B></A>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "integer-parity-wrong-name",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='C mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-optional",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer' minOccurs='0'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-repeated",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer' maxOccurs='2'/></xs:sequence><xs:assert test='B mod 2 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-different-divisor",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' ><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 3 = 0' /></xs:complexType><xs:element name='A' type='T'/></xs:schema>",
+      "instance": "<A><B>12</B></A>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "integer-parity-qualified",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:t='urn:parity' targetNamespace='urn:parity' elementFormDefault='qualified'><xs:complexType name='T'><xs:sequence><xs:element name='B' type='xs:integer'/></xs:sequence><xs:assert test='B mod 2 = 0' xpathDefaultNamespace='##targetNamespace'/></xs:complexType><xs:element name='A' type='t:T'/></xs:schema>",
+      "instance": "<A xmlns='urn:parity'><B>12</B></A>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "CTA-inherited-inherited-negative",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example kind=\"NNI\"><x>1</x><x>-1</x></Example>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "CTA-inherited-inherited-positive",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example kind=\"NNI\"><x>1</x><x>0</x></Example>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "CTA-inherited-missing-inherited-fallback",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example><x>-1</x></Example>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "CTA-inherited-lexical-fallback",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example kind=\" NNI \"><x>-1</x></Example>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "CTA-inherited-unrelated-type",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:string\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "CTA-inherited-child-instance-type",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"true\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example kind=\"NNI\"><x xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xsi:type=\"xs:integer\">1</x></Example>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "CTA-inherited-noninheritable",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"Example\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"xs:integer\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'NNI'\" type=\"xs:nonNegativeInteger\"/></xs:element></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" inheritable=\"false\"/></xs:complexType></xs:element></xs:schema>",
+      "instance": "<Example/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
       "id": "ST-001",
       "area": "empty-content",
       "contract": "<xs:all/> named=False Valid:<r/>",

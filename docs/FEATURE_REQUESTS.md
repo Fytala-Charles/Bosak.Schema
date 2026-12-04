@@ -1714,3 +1714,31 @@ Both native facades validate the isolated anyURI_a002 include control. The origi
 ## Unresolved relative import - 3 December 2026
 
 The unchanged anyURI_a002 catalog now assembles under both native facades. Compilation reaches the unsupported Unicode notation public identifier. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+The bounded native CTA profile now matches both original typeAlternatives_005 outcomes through both catalog facades. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The isolated integer parity assertion now distinguishes both odd and even values through the native catalog facades. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+Both native facades qualify the isolated assertion-only extension derived from typeAlternatives_004. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+Both native facades match the unchanged typeAlternatives_004 valid and invalid outcomes through the bounded inherited Boolean CTA profile. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Extended complex occurrence - 4 December 2026
+
+Both native facades qualify the isolated repeated Meeting owner with the original instance and its alternatives and inheritance removed. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The finite two-Meeting control qualifies inherited integer selection through both native facades. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+Both native facades validate the unchanged s3_12v11 inherited integer alternative case. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

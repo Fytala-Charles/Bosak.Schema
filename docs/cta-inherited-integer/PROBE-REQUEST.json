@@ -1,0 +1,276 @@
+[
+  {
+    "id": "unbounded-inheritable-type-table",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": true,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unbounded-inheritable-fallback-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unbounded-ordinary-type-table",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unbounded-ordinary-fallback-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-inheritable-type-table",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-inheritable-fallback-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-ordinary-type-table",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-ordinary-fallback-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v11/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:string\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "text",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "numeric-lexical",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"11\"><beverage>123</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-integer",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:integer\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "numeric",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"11\"><beverage>123</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "noninteger",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"11\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fallback-anytype",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "low-nonnumeric",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "high-nonnumeric",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"11\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-maximum-2",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"2\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "count-2",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-3",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-maximum-16",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"16\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "count-16",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-17",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-maximum-17",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v11.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"17\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              \n                              \n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "count-2",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting><Meeting end-time=\"1\"><beverage>abc</beverage></Meeting></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

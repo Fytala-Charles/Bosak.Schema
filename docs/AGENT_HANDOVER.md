@@ -1912,3 +1912,43 @@ Both native facades validate the original anyURI_a002 instance with full composi
 ## Schema 0.56.0-beta.5 controller - 3 December 2026
 
 The release controller pins `fec4733ae24507553ab8e61090528ded9125b35e` and 32,099 source and 29,746 public consumer checks. The local beta.5 preview passed package-only qualification and frozen replay. The hosted preparation must produce the independently reviewed manifest before publication. [Release scope](beta-release-scope/RELEASE-056.md)
+
+## Published beta.5 and native conditional type assignment - 3 December 2026
+
+Beta.5 publication and registry identity are recorded. The unchanged typeAlternatives_005 cases are co-blocked by a local scalar alternative and its parent's inheritable attribute. The planned slice includes a negative-integer discriminator that the original fixture pair cannot supply. [Publication](schema-056-beta5/PUBLICATION.json) [Next contract](cta-inherited-scalar/NEXT-CONTRACT.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+The first inherited scalar CTA slice qualifies both unchanged typeAlternatives_005 cases. The adjacent typeAlternatives_004 fixtures combine an inherited Boolean cast, an inline complex extension and a structural assertion. Review those contracts independently before extending this route. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Inherited complex type alternative preflight - 4 December 2026
+
+The typeAlternatives_004 probe separates extension and typed-child assertion refusals. Start with the direct integer parity assertion, then qualify assertion-only extension and inherited Boolean selection. [Contract and evidence](cta-inherited-complex/NEXT-CONTRACT.md)
+
+## Integer child parity assertion - 4 December 2026
+
+The direct parity assertion is qualified independently of CTA. Next qualify an assertion-only extension of the named sequence type, preserving its original particle declaration. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+The isolated assertion-only extension qualifies odd and even cases with shared base particle identity. Next qualify inherited Boolean selection and reuse the extension semantics for the original inline alternative. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+Both typeAlternatives_004 cases now match. The next original inherited CTA candidate, s3_12v11, combines a repeated complex owner, inherited integer comparisons and two anyType alternatives. Isolate those boundaries before widening the implementation. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Inherited integer alternative preflight - 4 December 2026
+
+The s3_12v11 diagnostics isolate a capacity boundary. With CTA and inheritance removed, finite repeated Meeting owners work through 16, while 17 and unbounded are refused. Qualify bounded assessment of the repeated owner before adding integer selection. [Contract and evidence](cta-inherited-integer/NEXT-CONTRACT.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The repeated complex occurrence slice qualifies the isolated unbounded Meeting owner. Next qualify inherited integer selection on the finite two-Meeting control before combining it with the unbounded original. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+The finite integer selector qualifies both branches and missing-value fallback. Next combine the table with the qualified extended complex occurrence and replay the unchanged s3_12v11 case. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The inherited CTA batch now matches five original outcomes across typeAlternatives_005, typeAlternatives_004 and s3_12v11. Consolidate the verified stack for review before opening another conformance round. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

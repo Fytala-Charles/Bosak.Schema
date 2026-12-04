@@ -1704,3 +1704,31 @@ Native catalog traversal omits include references whose canonical keys are absen
 ## Unresolved relative import - 3 December 2026
 
 Native catalog traversal can omit an unresolved import with a literal relative namespace. Present targets still require the existing absolute import namespace. [Adoption and verification](unresolved-relative-import/ADOPTION.md)
+
+## Inherited scalar type alternatives - 3 December 2026
+
+The native sequence plan keeps a bounded inherited selector separate from the original child declaration. Assessment resolves the governing scalar type from the parent attribute before validating each child. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Integer child parity assertion - 4 December 2026
+
+Native sequence plans can carry a parity check compiled against one required integer child. It reads the exact scalar from the completed child assessment. [Adoption and verification](cta-inherited-complex/PARITY-ADOPTION.md)
+
+## Assertion-only complex extension - 4 December 2026
+
+The assertion-only extension shares the base sequence particle, retains its structural assertions, and records the original type as its direct derivation base. [Adoption and verification](cta-inherited-complex/EXTENSION-ADOPTION.md)
+
+## Inherited Boolean complex alternative - 4 December 2026
+
+The native sequence plan selects an inline assertion extension from a bounded inherited Boolean cast. Assessment retains the original child and base particle declarations and exposes the selected anonymous governing type. [Adoption and verification](cta-inherited-complex/BOOLEAN-ADOPTION.md)
+
+## Extended complex occurrence - 4 December 2026
+
+The sole extended complex particle stores a compile-time repetition capacity from its subtree budget. Runtime enforces the declared maximum separately and keeps original particle identity. [Adoption and verification](cta-inherited-integer/OCCURRENCE-ADOPTION.md)
+
+## Finite inherited integer type table - 4 December 2026
+
+A finite nested owner evaluates the type table from its assessed integer attribute and reuses the anyType declaration when applying the selected scalar type. [Adoption and verification](cta-inherited-integer/FINITE-CTA-ADOPTION.md)
+
+## Extended inherited integer alternatives - 4 December 2026
+
+The extended sequence budget admits the bounded inherited integer table because each branch and fallback contributes at most one value per repeated owner. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)

@@ -83,8 +83,17 @@
 //                      | Charles Korthout | 0.67  | 02-12-2026     | Compile and assess bounded lax interleave in document order                             |
 //                      | Charles Korthout | 0.68  | 02-12-2026     | Compile implicit lax interleave on named empty complex types                             |
 //                      | Charles Korthout | 0.69  | 02-12-2026     | Resolve imported empty complex types by original expanded name                          |
+//                      | Charles Korthout | 0.70  | 03-12-2026     | Select a bounded scalar type using an inherited root attribute                          |
+//                      | Charles Korthout | 0.71  | 04-12-2026     | Assess bounded parity assertions on original integer sequence children                  |
+//                      | Charles Korthout | 0.72  | 04-12-2026     | Preserve base sequence declarations through assertion-only extension                     |
+//                      | Charles Korthout | 0.73  | 04-12-2026     | Select an inline extension using an inherited Boolean cast                               |
+//                      | Charles Korthout | 0.74  | 04-12-2026     | Bound extended repetitions of an admitted complex sequence particle                    |
+//                      | Charles Korthout | 0.75  | 04-12-2026     | Select finite anyType leaf alternatives from inherited integer values                  |
+//                      | Charles Korthout | 0.76  | 04-12-2026     | Allow the admitted integer CTA table on bounded extended owners                        |
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Numerics;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 namespace Bosak.Schema;
@@ -92,6 +101,28 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private const int ScalarSequenceOccurrenceLimit = 16;
+    private static readonly Regex InheritedAttributeEquality = new(
+        """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*=[ \t\r\n]*(?:'(?<value>[^'"]*)'|"(?<value>[^'"]*)")[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private sealed record InheritedScalarAlternative(XName Attribute, string Value, NativeType Type);
+    private InheritedScalarAlternative? inheritedScalarAlternative;
+    private static readonly Regex InheritedBooleanCast = new(
+        """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+cast[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):boolean[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private sealed record InheritedComplexAlternative(XName Attribute, NativeDecimalSchema Plan);
+    private InheritedComplexAlternative? inheritedComplexAlternative;
+    internal NativeType? InheritedComplexAlternativeType => inheritedComplexAlternative?.Plan.Root.Type;
+    private static readonly Regex IntegerParityExpression = new(
+        """\A[ \t\r\n]*(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+mod[ \t\r\n]+2[ \t\r\n]*=[ \t\r\n]*0[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private bool assertEvenIntegerChild;
+    private bool canExtendIntegerSequence;
+    private int? extendedComplexCapacity;
+    private static readonly Regex InheritedIntegerComparison = new(
+        """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*(?<operator><=|>)[ \t\r\n]*10[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private sealed record InheritedIntegerAlternatives(XName Attribute, NativeType String, NativeType Integer);
+    private InheritedIntegerAlternatives? inheritedIntegerAlternatives;
 
     private static bool HasExtendedSequenceMaximum(XElement element)
     {
@@ -117,6 +148,11 @@ internal sealed partial class NativeDecimalSchema
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
             (e.Parent?.Name == Xs + "sequence" || e.Parent?.Name == Xs + "all" || e.Parent?.Name == Xs + "choice"))) return true;
+        if (schema.Descendants(Xs + "assert").Any(assertion =>
+            (assertion.Parent?.Name == Xs + "complexType" && assertion.Parent.Element(Xs + "sequence") is not null ||
+                assertion.Parent?.Name == Xs + "extension" && assertion.Parent.Parent?.Name == Xs + "complexContent") &&
+            assertion.Attribute("test") is { Value.Length: <= 512 } test && IntegerParityExpression.IsMatch(test.Value)))
+            return true;
         var names = types.Where(t => t.Name == Xs + "complexType")
             .Select(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace))).ToHashSet();
         foreach (var local in schema.Descendants(Xs + "element").Where(e => e.Parent?.Name == Xs + "sequence"))
@@ -239,7 +275,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(Elements(element).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild };
             }
             else
             {
@@ -329,6 +365,9 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } choice) return choice;
             var members = Elements(complex);
+            if (members is [var content] && content.Name == Xs + "complexContent" &&
+                content.Element(Xs + "extension")?.Element(Xs + "assert") is not null)
+                return CompileAssertionExtension(complex, content, root);
             if (members.Count == 1 && members[0].Name == Xs + "simpleContent")
                 return CompileComplex(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                     decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple, requested => definitions.ContainsKey(requested) ? Resolve(requested) : null, nestedContext: true, maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
@@ -337,16 +376,222 @@ internal sealed partial class NativeDecimalSchema
                 "Expected an element-only sequence and root attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
             var sequence = members[0];
             var locals = modelGroups.Expand(sequence).ToArray();
-            var children = CompileParticles(locals);
+            var alternative = locals.Length == 1 ? locals[0].Element(Xs + "alternative") : null;
+            XElement? inheritable = null;
+            InheritedScalarAlternative? selector = null;
+            InheritedComplexAlternative? complexSelector = null;
+            InheritedIntegerAlternatives? integerSelectors = null;
+            if (alternative is not null && locals[0].Elements(Xs + "alternative").Skip(1).Any())
+            {
+                Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent?.Name == Xs + "sequence" &&
+                    complex.Attributes().All(a => a.IsNamespaceDeclaration) && schema.Attribute("defaultAttributes") is null &&
+                    sequence.Name == Xs + "sequence" && locals[0].Parent == sequence && members.Count == 2 &&
+                    tail.Uses.Length == 1 && members[1].Name == Xs + "attribute" && members[1] == tail.Uses[0],
+                    "Inherited integer alternatives require a local sequence owner and one attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                inheritable = members[1];
+                integerSelectors = CompileInheritedIntegerAlternatives(locals[0], inheritable);
+            }
+            else if (alternative is not null)
+            {
+                Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                    complex.Attributes().All(a => a.IsNamespaceDeclaration) && schema.Attribute("defaultAttributes") is null &&
+                    locals[0].Parent == sequence && members.Count == 2 && tail.Uses.Length == 1 &&
+                    members[1].Name == Xs + "attribute" && members[1] == tail.Uses[0],
+                    "Inherited scalar alternatives require an anonymous root sequence and one attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                inheritable = members[1];
+                if (alternative.Element(Xs + "complexType") is not null)
+                    complexSelector = CompileInheritedComplexAlternative(locals[0], alternative, inheritable);
+                else
+                    selector = CompileInheritedScalarAlternative(locals[0], alternative, inheritable);
+            }
+            var allowExtendedComplex = complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null && alternative is null &&
+                members.Count == 1 && sequence.Name == Xs + "sequence" &&
+                locals.Length == 1 && locals[0].Parent == sequence;
+            var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0]);
+            int? complexCapacity = null;
+            if (allowExtendedComplex && children[0].MaxOccurs > ScalarSequenceOccurrenceLimit &&
+                children[0].Container is { } repeated && !children[0].Type.IsAnyType)
+            {
+                var budget = NestedBudget(repeated, cancellationToken);
+                // The admitted anyType leaf can contribute one value even when its plan has no scalar particles.
+                var scalars = Math.Max(1, budget.Scalars);
+                var attributeCapacity = budget.Attributes == 0 ? 64 : 64 / budget.Attributes;
+                complexCapacity = Math.Min(63 / budget.Nodes, Math.Min(16 / scalars, attributeCapacity));
+                Require(budget.Depth < 4 && complexCapacity >= children[0].MinOccurs,
+                    "Repeated complex sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            }
             Require(!members.Any(a => a.Name == Xs + "assert") || !members.Any(IsAttributeUseMember), "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
-                decimalType, stringType, booleanType, integerType, simple, cancellationToken);
-            var plan = new NativeDecimalSchema(root, children, [], limits) { AttributeUses = attributes, CompiledAttributeWildcard = tail.Wildcard, NestedProfile = true, structuralAssertions = CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken) };
+                decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable);
+            var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
+                locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
+                !root.Type.MixedContent &&
+                children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: null } child] &&
+                ReferenceEquals(child.Type, integerType) && child.ValueConstraint is null;
+            var parity = tail.Assertions is [var assertion] && TryCompileIntegerParity(assertion, children, parityEligible);
+            var plan = new NativeDecimalSchema(root, children, [], limits)
+            {
+                AttributeUses = attributes,
+                CompiledAttributeWildcard = tail.Wildcard,
+                NestedProfile = true,
+                structuralAssertions = parity ? [] : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken),
+                assertEvenIntegerChild = parity,
+                canExtendIntegerSequence = parityEligible,
+                extendedComplexCapacity = complexCapacity,
+                inheritedScalarAlternative = selector,
+                inheritedComplexAlternative = complexSelector,
+                inheritedIntegerAlternatives = integerSelectors
+            };
             NestedBudget(plan, cancellationToken);
             return plan;
         }
 
-        ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals)
+        NativeDecimalSchema CompileAssertionExtension(XElement complex, XElement content, NativeDeclaration root, bool inlineAlternative = false)
+        {
+            Require((inlineAlternative
+                    ? complex.Parent?.Name == Xs + "alternative" && complex.Attributes().All(a => a.IsNamespaceDeclaration)
+                    : complex.Parent == schema && complex.Attribute("name") is not null &&
+                        complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name")) &&
+                schema.Attribute("defaultAttributes") is null && Elements(content) is [var member] &&
+                member.Name == Xs + "extension",
+                "Assertion-only extension requires an admitted element-only owner.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(content);
+            var extension = content.Element(Xs + "extension")!;
+            Attributes(extension, "base");
+            var baseName = ResolveTypeName(extension, "base");
+            var basePlan = Resolve(baseName);
+            Require(Elements(extension) is [var assertion] && assertion.Name == Xs + "assert" &&
+                basePlan.canExtendIntegerSequence && basePlan.AttributeUses.IsEmpty &&
+                TryCompileIntegerParity(assertion, basePlan.Children, eligible: true),
+                "Extension requires only a parity assertion over the inherited integer sequence.",
+                NativeDecimalUnsupportedReason.AssertionGrammar);
+
+            var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                baseName: baseName, derivationBase: basePlan.Root.Type);
+            return new NativeDecimalSchema(
+                new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
+                basePlan.Children, [], limits)
+            {
+                NestedProfile = true,
+                structuralAssertions = basePlan.structuralAssertions,
+                assertEvenIntegerChild = true
+            };
+        }
+
+        bool TryCompileIntegerParity(XElement assertion, ImmutableArray<NativeDeclaration> children, bool eligible)
+        {
+            if (assertion.Attribute("test") is not { Value.Length: <= 512 } test) return false;
+            var match = IntegerParityExpression.Match(test.Value);
+            if (!match.Success) return false;
+
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            var childName = XName.Get(match.Groups["name"].Value,
+                AssertionNamespace(assertion, targetNamespace, assertionNamespace));
+            Require(eligible && Elements(assertion).Count == 0 && children[0].ExpandedName == childName,
+                "Integer parity requires one matching, required local integer child.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            return true;
+        }
+
+        InheritedComplexAlternative CompileInheritedComplexAlternative(XElement child, XElement alternative, XElement attribute)
+        {
+            Attributes(child, "name", "type", "minOccurs", "maxOccurs", "form");
+            Attributes(alternative, "test");
+            var inline = alternative.Element(Xs + "complexType");
+            var content = inline?.Element(Xs + "complexContent");
+            Require(Occurs(child, "minOccurs", 1) == 1 && Occurs(child, "maxOccurs", 1) == 1 &&
+                child.Attribute("type") is not null && content is not null &&
+                Elements(alternative).Count == 1 && Elements(inline!).Count == 1,
+                "Boolean alternatives require one local complex child and an inline extension.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+
+            var attributeName = CompileInheritedSelectorAttribute(attribute, Xs + "boolean");
+            var test = (string?)alternative.Attribute("test") ?? "";
+            Require(test.Length <= 1024, "Alternative test exceeds the native character ceiling.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var match = InheritedBooleanCast.Match(test);
+            Require(match.Success && match.Groups["name"].Value == attributeName.LocalName &&
+                alternative.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs,
+                "Expected a Boolean cast of the inherited attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            var fallback = Resolve(ResolveTypeName(child));
+            var inlineType = new NativeType(null, true);
+            var plan = CompileAssertionExtension(inline!, content!,
+                new NativeDeclaration(Name(child), inlineType, 1, 1), inlineAlternative: true);
+            Check(ReferenceEquals(plan.Root.Type.DerivationBase, fallback.Root.Type),
+                "The inline extension must derive directly from the alternative fallback.");
+            return new InheritedComplexAlternative(attributeName, plan);
+        }
+
+        InheritedIntegerAlternatives CompileInheritedIntegerAlternatives(XElement child, XElement attribute)
+        {
+            Attributes(child, "name", "type", "minOccurs", "maxOccurs", "form");
+            var alternatives = Elements(child);
+            Require(child.Attribute("type") is not null && ResolveTypeName(child) == Xs + "anyType" &&
+                Occurs(child, "minOccurs", 1) == 1 && Occurs(child, "maxOccurs", 1) == 1 &&
+                alternatives.Count == 2 && alternatives.All(a => a.Name == Xs + "alternative"),
+                "Integer selectors require two ordered alternatives on a fixed anyType leaf.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var attributeName = CompileInheritedSelectorAttribute(attribute, Xs + "integer");
+            ValidateComparison(alternatives[0], "<=", "string");
+            ValidateComparison(alternatives[1], ">", "integer");
+            return new InheritedIntegerAlternatives(attributeName, stringType, integerType);
+
+            void ValidateComparison(XElement alternative, string comparison, string typeName)
+            {
+                Attributes(alternative, "test", "type");
+                var test = (string?)alternative.Attribute("test") ?? "";
+                Require(test.Length <= 1024, "Alternative test exceeds the native character ceiling.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedIntegerComparison.Match(test);
+                Require(match.Success && match.Groups["name"].Value == attributeName.LocalName &&
+                    match.Groups["operator"].Value == comparison && Elements(alternative).Count == 0 &&
+                    alternative.Attribute("type") is not null && ResolveTypeName(alternative) == Xs + typeName,
+                    "Integer alternatives require the admitted ordered comparisons and scalar types.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+        }
+
+        XName CompileInheritedSelectorAttribute(XElement attribute, XName expectedType)
+        {
+            Attributes(attribute, "name", "type", "use", "form", "inheritable");
+            var attributeName = Name(attribute, NativeDecimalUnsupportedReason.DeclarationShape);
+            var inherited = Collapse((string?)attribute.Attribute("inheritable") ?? "");
+            Require(inherited is "true" or "1" &&
+                (attribute.Attribute("use") is null || Collapse(attribute.Attribute("use")!.Value) == "optional") &&
+                Form(attribute, "form", attributeForm) == "unqualified" &&
+                attribute.Attribute("type") is not null && ResolveTypeName(attribute) == expectedType &&
+                Elements(attribute).Count == 0,
+                "The selector requires one optional unqualified inheritable attribute of the admitted type.",
+                NativeDecimalUnsupportedReason.Attributes);
+            return XName.Get(attributeName);
+        }
+
+        InheritedScalarAlternative CompileInheritedScalarAlternative(XElement child, XElement alternative, XElement attribute)
+        {
+            Attributes(child, "name", "type", "minOccurs", "maxOccurs", "form");
+            Attributes(alternative, "test", "type");
+            Require(Elements(alternative).Count == 0 &&
+                child.Attribute("type") is not null && ResolveTypeName(child) == Xs + "integer" &&
+                alternative.Attribute("type") is not null && ResolveTypeName(alternative) == Xs + "nonNegativeInteger",
+                "Only the nonNegativeInteger alternative on an integer scalar is supported.",
+                NativeDecimalUnsupportedReason.ValueType);
+            var attributeName = CompileInheritedSelectorAttribute(attribute, Xs + "string");
+            var test = (string?)alternative.Attribute("test") ?? "";
+            Require(test.Length <= 1024, "Alternative test exceeds the native character ceiling.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var match = InheritedAttributeEquality.Match(test);
+            Require(match.Success && match.Groups["name"].Value == attributeName.LocalName,
+                "Expected equality between the inherited attribute and a string literal.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var selectedType = ResolveScalarType(alternative, decimalType, stringType, booleanType, integerType, simple);
+            return new InheritedScalarAlternative(attributeName, match.Groups["value"].Value, selectedType);
+        }
+
+        ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null, bool allowExtendedComplex = false, XElement? integerAlternativeChild = null)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -364,7 +609,8 @@ internal sealed partial class NativeDecimalSchema
                 Require(local.Name == Xs + "element", "Only local element particles are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (particles.TryGetValue(local, out var sharedParticle))
                 {
-                    Require(allowExtended || sharedParticle.MaxOccurs <= ScalarSequenceOccurrenceLimit,
+                    Require(sharedParticle.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
+                        allowExtended && (sharedParticle.Container is null || allowExtendedComplex),
                         "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                     RegisterNames(sharedParticle);
                     children.Add(sharedParticle); continue;
@@ -387,13 +633,14 @@ internal sealed partial class NativeDecimalSchema
                 var inline = Elements(local);
                 NativeDecimalSchema? container = null;
                 NativeType type;
-                if (IsAnyTypeElement(local))
+                if (local == integerAlternativeChild || IsAnyTypeElement(local))
                 {
                     container = CompileAnyTypeTerminal(local, name, 1, 1, ns, limits); type = container.Root.Type;
                 }
                 else if (local.Attribute("type") is not null)
                 {
-                    Require(inline.Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Require(inline.Count == 0 || inline.Count == 1 && inline[0] == admittedAlternative,
+                        "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     var typeName = ResolveTypeName(local);
                     if (definitions.ContainsKey(typeName)) { container = Resolve(typeName); type = container.Root.Type; }
                     else type = ResolveScalarType(local, decimalType, stringType, booleanType, integerType, simple);
@@ -409,8 +656,16 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex,
-                    "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex ||
+                    allowExtendedComplex && container is not null && local.Element(Xs + "complexType") is not null &&
+                    !type.MixedContent && !container.ClosedDefaultAttributeOptOut &&
+                    container.AttributeWildcard is null && container.Interleave is null &&
+                    container.ChoiceMinimum is null && container.AllMinimum is null &&
+                    container.inheritedComplexAlternative is null && container.inheritedScalarAlternative is null &&
+                    container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
+                    ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
+                    (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType),
+                    "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var particle = ElementDeclaration(local, name, type, min, max, ns, container);
@@ -461,9 +716,9 @@ internal sealed partial class NativeDecimalSchema
             var budget = child.Container is { } nested ? NestedBudget(nested, cancellationToken) : (Nodes: 1, Scalars: 1, Depth: 1, Attributes: 0);
             var assessedMaximum = child.MaxOccurs <= ScalarSequenceOccurrenceLimit
                 ? child.MaxOccurs
-                : ExtendedSequenceCapacity(plan.Root.Type);
+                : plan.extendedComplexCapacity ?? ExtendedSequenceCapacity(plan.Root.Type);
             nodes += assessedMaximum * budget.Nodes;
-            scalars += assessedMaximum * budget.Scalars;
+            scalars += assessedMaximum * (plan.extendedComplexCapacity is null ? budget.Scalars : Math.Max(1, budget.Scalars));
             depth = Math.Max(depth, 1 + budget.Depth);
             attributes += assessedMaximum * budget.Attributes;
             Require(nodes <= 64 && scalars <= 16 && depth <= 4 && attributes <= 64, "Expanded nested representation ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -473,11 +728,11 @@ internal sealed partial class NativeDecimalSchema
 
     private void AssessContainer(XElement element, NativeDeclaration declaration, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
-        ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true)
+        ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         CheckConcreteDeclaration(declaration);
-        var effectiveType = ResolveInstanceType(element, declaration);
+        var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, effectiveType) is { } nilled)
         {
             var ownerIndex = states.Count;
@@ -490,6 +745,7 @@ internal sealed partial class NativeDecimalSchema
             AssessKnownLax(element, declaration, effectiveType, states, attributes, ownerPath, cancellationToken, patternBudget, allowDeclarationAbsent);
             return;
         }
+        BigInteger? inheritedInteger = null;
         if (!isRoot)
         {
             if (!plan.ClosedDefaultAttributeOptOut && plan.AttributeUses.IsEmpty && plan.Root.Type.ContentType?.IsDate != true && plan.AttributeWildcard is null) InstanceAttributes(element);
@@ -502,7 +758,14 @@ internal sealed partial class NativeDecimalSchema
                     cancellationToken.ThrowIfCancellationRequested();
                     var attribute = element.Attribute(use.ExpandedName);
                     Check(attribute is not null || use.MinOccurs == 0, "Required descendant attribute is missing.");
-                    if (attribute is not null) attributes.Add(AssessAttributeValue(attribute.Value, use, patternBudget, element) with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
+                    if (attribute is not null)
+                    {
+                        var state = AssessAttributeValue(attribute.Value, use, patternBudget, element) with
+                            { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count };
+                        attributes.Add(state);
+                        if (use.ExpandedName == plan.inheritedIntegerAlternatives?.Attribute)
+                            inheritedInteger = state.IntegerValue;
+                    }
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
                 AssessStrictAttributeExtras(element, plan, attributes, ownerPath, states.Count, cancellationToken, patternBudget);
@@ -536,11 +799,26 @@ internal sealed partial class NativeDecimalSchema
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
         states.Add(ContainerValueState(element, declaration, effectiveType));
         var nodes = element.Elements().ToArray(); var index = 0;
+        var selector = plan.inheritedScalarAlternative;
+        var inheritedType = selector is not null && (string?)element.Attribute(selector.Attribute) == selector.Value
+            ? selector.Type
+            : null;
+        var complexSelector = plan.inheritedComplexAlternative;
+        var selectedContainer = complexSelector is not null &&
+            Collapse((string?)element.Attribute(complexSelector.Attribute) ?? "") is "true" or "1"
+            ? complexSelector.Plan
+            : null;
+        var integerSelectors = plan.inheritedIntegerAlternatives;
+        var selectedAtomicType = integerSelectors is not null && inheritedInteger is { } integer
+            ? integer <= 10 ? integerSelectors.String : integerSelectors.Integer
+            : null;
         var interleave = plan.Interleave;
         Require(interleave is null || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Interleave child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         foreach (var child in plan.Children)
         {
+            if (plan.extendedComplexCapacity is not null)
+                Check(nodes.Length <= child.MaxOccurs, "Maximum occurrence exceeded.");
             var count = 0;
             while (index < nodes.Length)
             {
@@ -553,22 +831,48 @@ internal sealed partial class NativeDecimalSchema
                 var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
-                Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ExtendedSequenceCapacity(plan.Root.Type),
-                    "Repeated scalar sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
+                    count < (plan.extendedComplexCapacity ?? ExtendedSequenceCapacity(plan.Root.Type)),
+                    "Repeated sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];
-                if (actual.Container is { } nested)
+                if (integerSelectors is not null)
+                {
+                    Require(!node.HasElements && node.Attributes().All(IsAdmittedInstanceAttribute) &&
+                        node.Attribute(Xsi + "type") is null && node.Attribute(Xsi + "nil") is null,
+                        "Integer alternatives require an original text-only leaf without instance overrides.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                }
+                if (selectedAtomicType is not null)
+                {
+                    states.Add(AssessElementScalar(node, actual, patternBudget, selectedAtomicType));
+                }
+                else if (actual.Container is { } nested)
                 {
                     Require(interleave is null || !node.HasElements, "Interleaved anyType particles must be leaves.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
-                    AssessContainer(node, actual, nested, states, attributes, childPath, cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                    Require(complexSelector is null || node.Attribute(Xsi + "type") is null,
+                        "Instance type overrides on inherited alternatives are outside the profile.",
+                        NativeDecimalUnsupportedReason.ValueType);
+                    if (plan.extendedComplexCapacity is not null && nested.Children[0].Type.IsAnyType)
+                    {
+                        var leaf = node.Element(nested.Children[0].ExpandedName);
+                        Require(leaf is null || !leaf.HasElements && leaf.Attributes().All(IsAdmittedInstanceAttribute),
+                            "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    }
+                    AssessContainer(node, actual, selectedContainer ?? nested, states, attributes, childPath,
+                        cancellationToken, patternBudget, allowDeclarationAbsent: false,
+                        conditionalType: selectedContainer?.Root.Type);
                 }
                 else
                 {
                     InstanceAttributes(node);
                     Check(!node.HasElements, "Scalar leaf contains nested elements.");
                     Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Scalar comments or processing instructions are unsupported.");
-                    states.Add(AssessElementScalar(node, actual, patternBudget));
+                    Require(selector is null || node.Attribute(Xsi + "type") is null,
+                        "Instance type overrides on inherited alternatives are outside the profile.",
+                        NativeDecimalUnsupportedReason.ValueType);
+                    states.Add(AssessElementScalar(node, actual, patternBudget, inheritedType));
                 }
                 Check(++count <= child.MaxOccurs, "Maximum occurrence exceeded.");
             }
@@ -577,6 +881,8 @@ internal sealed partial class NativeDecimalSchema
         while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
         Check(index == nodes.Length, "Unexpected child or sequence order.");
+        if (plan.assertEvenIntegerChild)
+            Check(states[^1].IntegerValue is { IsEven: true }, "Integer parity assertion evaluated false.");
         plan.AssessStructuralAssertions(element, cancellationToken);
     }
 }
