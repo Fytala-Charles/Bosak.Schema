@@ -1920,3 +1920,7 @@ Beta.5 publication and registry identity are recorded. The unchanged typeAlterna
 ## Inherited scalar type alternatives - 3 December 2026
 
 The first inherited scalar CTA slice qualifies both unchanged typeAlternatives_005 cases. The adjacent typeAlternatives_004 fixtures combine an inherited Boolean cast, an inline complex extension and a structural assertion. Review those contracts independently before extending this route. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Inherited complex type alternative preflight - 4 December 2026
+
+The typeAlternatives_004 probe separates extension and typed-child assertion refusals. Start with the direct integer parity assertion, then qualify assertion-only extension and inherited Boolean selection. [Contract and evidence](cta-inherited-complex/NEXT-CONTRACT.md)

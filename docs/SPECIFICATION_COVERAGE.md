@@ -254,3 +254,7 @@ Both original typeAlternatives_005 cases remain unsupported on published beta.5 
 ## Inherited scalar type alternatives - 3 December 2026
 
 Across 806 frozen observations, both typeAlternatives_005 cases now match. Two typeAlternatives_004 cases remain Unsupported and move from DeclarationShape to ValueType. All other outcomes and first-refusal reasons match. [Adoption and verification](cta-inherited-scalar/ADOPTION.md)
+
+## Inherited complex type alternative preflight - 4 December 2026
+
+Both original typeAlternatives_004 outcomes still stop at the scalar alternative type check. The isolated controls identify independent limits in complex extension, assertion grammar, and inheritable attribute handling. [Contract and evidence](cta-inherited-complex/NEXT-CONTRACT.md)
