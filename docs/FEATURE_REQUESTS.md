@@ -1806,3 +1806,7 @@ The no-key controls for s3_11_2v04i and s3_11_2ii05i qualify at their original u
 ## Root key over a child and attribute - 5 December 2026
 
 The unchanged W3C s3_11_2v04i and s3_11_2ii05i cases now match through both native facades. The remaining cases in this test set use keyref. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The no-constraint controls for s3_11_2v05i and s3_11_2ii06i now qualify at their original unbounded maxima. The unchanged originals retain the multiple identity-constraint refusal. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)

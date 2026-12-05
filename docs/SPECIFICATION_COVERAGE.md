@@ -358,3 +358,7 @@ Both native facades qualify the isolated repeated attributed particle. All 806 f
 ## Root key over a child and attribute - 5 December 2026
 
 Both native facades match the original mixed-key outcomes. The controls verify integer alias comparison, field order, required attribute presence and the catalog boundary. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+Both native facades qualify the isolated unbounded particle pair, distinguish schema validity from native capacity, and retain all 806 frozen observations. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)

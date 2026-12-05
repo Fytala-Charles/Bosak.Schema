@@ -102,6 +102,7 @@
 //                      | Charles Korthout | 0.86  | 05-12-2026     | Bind root key fields to the required scalar children and assess typed keys               |
 //                      | Charles Korthout | 0.87  | 05-12-2026     | Reserve one optional integer attribute per repeated named sequence                      |
 //                      | Charles Korthout | 0.88  | 05-12-2026     | Bind mixed key fields and require integer attributes on each selected owner              |
+//                      | Charles Korthout | 0.89  | 05-12-2026     | Apply one shared scalar budget to the qualified pair of repeated named particles         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -201,6 +202,7 @@ internal sealed partial class NativeDecimalSchema
     private bool assertEvenIntegerChild;
     private bool canExtendIntegerSequence;
     private int? extendedComplexCapacity;
+    private bool sharedSequenceBudget;
     private static readonly Regex InheritedIntegerComparison = new(
         """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*(?<operator><=|>)[ \t\r\n]*10[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
@@ -658,15 +660,20 @@ internal sealed partial class NativeDecimalSchema
                 else
                     selector = CompileInheritedScalarAlternative(locals[0], alternative, inheritable);
             }
-            var allowExtendedComplex = complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+            var directRootSequence = complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                 !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null && alternative is null &&
-                members.Count == 1 && sequence.Name == Xs + "sequence" &&
-                locals.Length == 1 && locals[0].Parent == sequence;
+                members.Count == 1 && sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence);
+            var allowExtendedComplex = directRootSequence && locals.Length == 1;
+            var sharedBudget = directRootSequence && locals.Length == 2 && locals.Any(HasExtendedSequenceMaximum);
             var directLexicalSequence = locals.Length > 1 && members.Count == 1 && !root.Type.MixedContent &&
                 sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
                 schema.Attribute("defaultAttributes") is null;
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
-                directLexicalSequence);
+                directLexicalSequence, sharedBudget);
+            if (sharedBudget)
+                Require(AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
+                    AdmitsSharedSequenceParticle(locals[1], children[1], ["int", "string", "float", "int"]),
+                    "Shared occurrence requires the admitted pair of named scalar sequences.", NativeDecimalUnsupportedReason.DeclarationShape);
             int? complexCapacity = null;
             if (allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
@@ -698,6 +705,7 @@ internal sealed partial class NativeDecimalSchema
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
                 extendedComplexCapacity = complexCapacity,
+                sharedSequenceBudget = sharedBudget,
                 inheritedScalarAlternative = selector,
                 inheritedComplexAlternative = complexSelector,
                 inheritedIntegerAlternatives = integerSelectors
@@ -1000,12 +1008,27 @@ internal sealed partial class NativeDecimalSchema
             plan.Children.Count(child => ReferenceEquals(child.Type, integerType)) == 1 &&
             plan.Children.Count(child => ReferenceEquals(child.Type, stringType)) == 1;
 
+        static bool AdmitsSharedSequenceParticle(XElement local, NativeDeclaration owner, string[] terminalTypes) =>
+            local.Attribute("ref") is null && local.Attribute("type") is not null && local.Attribute("block") is null &&
+            owner is { IsNillable: false, ValueConstraint: null, Container: { } plan } &&
+            owner.Type is { Name: not null, ContentType: null, MixedContent: false, EmptyContent: false } &&
+            !plan.ClosedDefaultAttributeOptOut && plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null &&
+            plan.Interleave is null && plan.ChoiceMinimum is null && plan.AllMinimum is null &&
+            plan.assertions.IsEmpty && plan.integerAssertions.IsEmpty && plan.integerListAssertions.IsEmpty &&
+            plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+            plan.Children.Select(child => child.Type.Name).SequenceEqual(terminalTypes) &&
+            plan.Children.All(child =>
+                child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null } &&
+                child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
+                child.SubstitutionMembers.IsEmpty);
+
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
-            bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false)
+            bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
+            bool sharedBudget = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
-            bool allowExtended = locals.Length == 1;
+            bool allowExtended = locals.Length == 1 || sharedBudget;
             var names = new HashSet<XName>();
             var lexicalDeclarations = new Dictionary<XName, NativeDeclaration>();
             void RegisterNames(NativeDeclaration particle)
@@ -1072,7 +1095,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex ||
+                Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
                     allowExtendedComplex && container is not null &&
                     !type.MixedContent && !container.ClosedDefaultAttributeOptOut &&
                     container.AttributeWildcard is null && container.Interleave is null &&
@@ -1135,6 +1158,8 @@ internal sealed partial class NativeDecimalSchema
             var maximum = plan.Children.Max(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
+        if (plan.sharedSequenceBudget)
+            return (1 + ScalarSequenceOccurrenceLimit + ScalarSequenceOccurrenceLimit / 3, ScalarSequenceOccurrenceLimit, 3, 0);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
         foreach (var child in plan.Children)
         {
@@ -1150,6 +1175,28 @@ internal sealed partial class NativeDecimalSchema
         return (nodes, scalars, depth, attributes);
     }
 
+    private void CheckSharedSequenceBudget(XElement[] nodes, CancellationToken token)
+    {
+        var next = 0;
+        var scalars = 0;
+        foreach (var child in Children)
+        {
+            var start = next;
+            while (next < nodes.Length && nodes[next].Name == child.ExpandedName)
+            {
+                token.ThrowIfCancellationRequested();
+                next++;
+            }
+            var count = next - start;
+            Check(count >= child.MinOccurs, "Required child is missing or out of order.");
+            Check(count <= child.MaxOccurs, "Maximum occurrence exceeded.");
+            scalars += count * child.Container!.Children.Length;
+        }
+        Check(next == nodes.Length, "Unexpected child or sequence order.");
+        Require(scalars <= ScalarSequenceOccurrenceLimit, "Shared sequence capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+    }
+
     private void AssessContainer(XElement element, NativeDeclaration declaration, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
         ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null)
@@ -1158,6 +1205,8 @@ internal sealed partial class NativeDecimalSchema
         CheckConcreteDeclaration(declaration);
         Require(isRoot || plan.globalBooleanAlternative is null,
             "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(isRoot || !plan.sharedSequenceBudget,
+            "Shared occurrence below the document root is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.HasRootIdentityConstraint,
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
@@ -1227,6 +1276,7 @@ internal sealed partial class NativeDecimalSchema
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
         states.Add(ContainerValueState(element, declaration, effectiveType));
         var nodes = element.Elements().ToArray(); var index = 0;
+        if (plan.sharedSequenceBudget) plan.CheckSharedSequenceBudget(nodes, cancellationToken);
         var selector = plan.inheritedScalarAlternative;
         var inheritedType = selector is not null && (string?)element.Attribute(selector.Attribute) == selector.Value
             ? selector.Type

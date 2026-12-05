@@ -1796,3 +1796,7 @@ The repeated named two-child plan reserves one attribute slot for the optional l
 ## Root key over a child and attribute - 5 December 2026
 
 Mixed root keys bind the local attribute to its canonical declaration and join its assessed value to the required integer child using the selected owner index. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The qualified root sequence checks particle order and schema occurrence limits, then charges both named particles against one scalar budget before producing typed facts. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)

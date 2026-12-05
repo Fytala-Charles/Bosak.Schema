@@ -1848,3 +1848,7 @@ The bounded named two-child particle admits one optional unqualified integer att
 ## Root key over a child and attribute - 5 December 2026
 
 A root key can pair the required integer child with the admitted unqualified integer attribute. The key requires an attribute value on every selected owner even when the schema declares the attribute optional. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The bounded department and employee sequence shapes charge three and four scalar slots per occurrence against one sixteen-slot document budget. A finite maximum remains independently enforced. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)

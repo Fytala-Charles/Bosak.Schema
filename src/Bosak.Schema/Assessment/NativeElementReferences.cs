@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.17  | 05-12-2026     | Keep the integer uniqueness profile confined to document roots                           |
 //                      | Charles Korthout | 0.18  | 05-12-2026     | Keep attribute uniqueness in the document-root profile                                   |
 //                      | Charles Korthout | 0.19  | 05-12-2026     | Keep admitted identity constraints confined to document roots                            |
+//                      | Charles Korthout | 0.20  | 05-12-2026     | Keep shared occurrence budgeting confined to document roots                              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -146,6 +147,8 @@ internal sealed partial class NativeDecimalSchema
   Require(plan.globalBooleanAlternative is null,"References to global alternatives are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!plan.HasRootIdentityConstraint,"References to global identity constraints are outside the profile.",
+   NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(!plan.sharedSequenceBudget,"References to global shared occurrence are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
   var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);

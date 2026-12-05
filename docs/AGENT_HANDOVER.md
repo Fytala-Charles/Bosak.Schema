@@ -2064,3 +2064,7 @@ The local mixed-key candidate follows pushed repetition commit `9070a876`. Next 
 ## Department and employee keyref preflight - 5 December 2026
 
 Both facades qualify the isolated finite department and employee sequences. The originals require shared budgeting for multiple unbounded named particles, root binding of two keys, and keyref resolution. Start with shared occurrence budgeting. [Probe evidence and contract](schema-identity-unique-preflight/KEYREF-NEXT-CONTRACT.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The local shared occurrence candidate follows pushed probe commit `07f7941f`. Next qualify two independently scoped root keys over the department and employee integer fields before binding their keyref. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
