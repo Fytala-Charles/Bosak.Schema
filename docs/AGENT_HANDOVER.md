@@ -2024,3 +2024,7 @@ The pinned W3C test set has three remaining unique cases with compound fields. B
 ## Optional attributes on named integer content - 5 December 2026
 
 The local attributed-integer candidate follows pushed probe commit `547de335`. Next qualify the sole unbounded named simple-content particle under the existing node, scalar and attribute budgets before implementing compound uniqueness. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+The local named repetition slice follows pushed commit `bffc7138`. All three original compound cases now reach the unique constraint check. Next qualify two-field tuples over the selected children, starting with the two attribute fields. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)

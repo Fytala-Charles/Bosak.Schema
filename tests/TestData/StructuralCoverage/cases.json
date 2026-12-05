@@ -2573,6 +2573,78 @@
       "instance": "<root xmlns=\"a\"><Number id_1=\"1\">3</Number></root>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "repeated-named-content-s3_11_2v02i",
+      "area": "simple-content",
+      "contract": "s3_11_2v02i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v02.xsd\">\n\t<Number id_1=\"2\" id_2=\"a\">3</Number>\t\n\t<Number id_1=\"2\" id_2=\"c\">2</Number> \n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-named-content-s3_11_2ii02i",
+      "area": "simple-content",
+      "contract": "s3_11_2ii02i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii02.xsd\">\n\t<Number id_1=\"1\" id_2=\"a\"></Number>\t\n\t<Number id_1=\"1\" id_2=\"a\"></Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_2\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-named-content-s3_11_2ii03i",
+      "area": "simple-content",
+      "contract": "s3_11_2ii03i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii03.xsd\">\n\t<Number id_1=\"2\" id_2=\"a\">3</Number>\t\n\t<Number id_1=\"2\" id_2=\"a\">3</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-named-content-sixteen-attributed-values",
+      "area": "simple-content",
+      "contract": "sixteen attributed values",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"0\" id_2=\"label\">0</Number><Number id_1=\"1\" id_2=\"label\">1</Number><Number id_1=\"2\" id_2=\"label\">2</Number><Number id_1=\"3\" id_2=\"label\">3</Number><Number id_1=\"4\" id_2=\"label\">4</Number><Number id_1=\"5\" id_2=\"label\">5</Number><Number id_1=\"6\" id_2=\"label\">6</Number><Number id_1=\"7\" id_2=\"label\">7</Number><Number id_1=\"8\" id_2=\"label\">8</Number><Number id_1=\"9\" id_2=\"label\">9</Number><Number id_1=\"10\" id_2=\"label\">10</Number><Number id_1=\"11\" id_2=\"label\">11</Number><Number id_1=\"12\" id_2=\"label\">12</Number><Number id_1=\"13\" id_2=\"label\">13</Number><Number id_1=\"14\" id_2=\"label\">14</Number><Number id_1=\"15\" id_2=\"label\">15</Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-named-content-seventeen-exceeds-capacity",
+      "area": "simple-content",
+      "contract": "seventeen exceeds capacity",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"0\" id_2=\"label\">0</Number><Number id_1=\"1\" id_2=\"label\">1</Number><Number id_1=\"2\" id_2=\"label\">2</Number><Number id_1=\"3\" id_2=\"label\">3</Number><Number id_1=\"4\" id_2=\"label\">4</Number><Number id_1=\"5\" id_2=\"label\">5</Number><Number id_1=\"6\" id_2=\"label\">6</Number><Number id_1=\"7\" id_2=\"label\">7</Number><Number id_1=\"8\" id_2=\"label\">8</Number><Number id_1=\"9\" id_2=\"label\">9</Number><Number id_1=\"10\" id_2=\"label\">10</Number><Number id_1=\"11\" id_2=\"label\">11</Number><Number id_1=\"12\" id_2=\"label\">12</Number><Number id_1=\"13\" id_2=\"label\">13</Number><Number id_1=\"14\" id_2=\"label\">14</Number><Number id_1=\"15\" id_2=\"label\">15</Number><Number id_1=\"16\" id_2=\"label\">16</Number></root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "repeated-named-content-missing-required-particle",
+      "area": "simple-content",
+      "contract": "missing required particle",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"/>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "repeated-named-content-excess-finite-occurrence",
+      "area": "simple-content",
+      "contract": "excess finite occurrence",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"17\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"0\" id_2=\"label\">0</Number><Number id_1=\"1\" id_2=\"label\">1</Number><Number id_1=\"2\" id_2=\"label\">2</Number><Number id_1=\"3\" id_2=\"label\">3</Number><Number id_1=\"4\" id_2=\"label\">4</Number><Number id_1=\"5\" id_2=\"label\">5</Number><Number id_1=\"6\" id_2=\"label\">6</Number><Number id_1=\"7\" id_2=\"label\">7</Number><Number id_1=\"8\" id_2=\"label\">8</Number><Number id_1=\"9\" id_2=\"label\">9</Number><Number id_1=\"10\" id_2=\"label\">10</Number><Number id_1=\"11\" id_2=\"label\">11</Number><Number id_1=\"12\" id_2=\"label\">12</Number><Number id_1=\"13\" id_2=\"label\">13</Number><Number id_1=\"14\" id_2=\"label\">14</Number><Number id_1=\"15\" id_2=\"label\">15</Number><Number id_1=\"16\" id_2=\"label\">16</Number><Number id_1=\"17\" id_2=\"label\">17</Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "repeated-named-content-late-invalid-attribute",
+      "area": "simple-content",
+      "contract": "late invalid attribute",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"0\" id_2=\"label\">0</Number><Number id_1=\"1\" id_2=\"label\">1</Number><Number id_1=\"2\" id_2=\"label\">2</Number><Number id_1=\"3\" id_2=\"label\">3</Number><Number id_1=\"4\" id_2=\"label\">4</Number><Number id_1=\"5\" id_2=\"label\">5</Number><Number id_1=\"6\" id_2=\"label\">6</Number><Number id_1=\"7\" id_2=\"label\">7</Number><Number id_1=\"8\" id_2=\"label\">8</Number><Number id_1=\"9\" id_2=\"label\">9</Number><Number id_1=\"10\" id_2=\"label\">10</Number><Number id_1=\"11\" id_2=\"label\">11</Number><Number id_1=\"12\" id_2=\"label\">12</Number><Number id_1=\"13\" id_2=\"label\">13</Number><Number id_1=\"14\" id_2=\"label\">14</Number><Number id_1=\"bad\" id_2=\"label\">15</Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
     }
   ]
 }

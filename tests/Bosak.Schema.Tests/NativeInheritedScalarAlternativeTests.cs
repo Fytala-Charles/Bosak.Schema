@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.10  | 04-12-2026     | Verify named sequence restriction component identity                                    |
 //                      | Charles Korthout | 0.11  | 04-12-2026     | Verify global Boolean selection preserves root and attribute identity                   |
 //                      | Charles Korthout | 0.12  | 05-12-2026     | Verify attributed integer content values and original owner identity                     |
+//                      | Charles Korthout | 0.13  | 05-12-2026     | Verify declaration identity under extended named repetition                             |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -365,17 +366,20 @@ public sealed class NativeInheritedScalarAlternativeTests
     }
 
     /// <summary>Checks separate typed values and declaration identity for an integer-content particle.</summary>
-    [Fact]
-    public void NamedIntegerContentRetainsAttributeOwners()
+    /// <param name="maximum">The declared maximum occurrence.</param>
+    [Theory]
+    [InlineData("2")]
+    [InlineData("unbounded")]
+    public void NamedIntegerContentRetainsAttributeOwners(string maximum)
     {
-        const string schema = """
+        var schema = $$"""
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
               <xs:complexType name="Entry"><xs:simpleContent><xs:extension base="xs:integer">
                 <xs:attribute name="code" type="xs:integer"/>
                 <xs:attribute name="label" type="xs:string"/>
               </xs:extension></xs:simpleContent></xs:complexType>
               <xs:element name="root"><xs:complexType><xs:sequence>
-                <xs:element name="entry" type="Entry" maxOccurs="2"/>
+                <xs:element name="entry" type="Entry" maxOccurs="{{maximum}}"/>
               </xs:sequence></xs:complexType></xs:element>
             </xs:schema>
             """;

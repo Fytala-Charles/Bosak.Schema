@@ -330,3 +330,7 @@ Both original integer uniqueness cases are admitted. The frozen replay changes e
 ## Optional attributes on named integer content - 5 December 2026
 
 Both attributed integer controls qualify through both native facades. All 806 frozen observations match the preceding candidate and the unchanged compound fixtures stop at extended occurrence. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+Both native facades qualify the isolated repeated-content controls, including sixteen attributed values, capacity refusal at seventeen and schema maximum enforcement. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)

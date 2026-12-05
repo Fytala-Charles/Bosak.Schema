@@ -95,6 +95,7 @@
 //                      | Charles Korthout | 0.79  | 04-12-2026     | Compile bounded named element-only sequence restrictions                                 |
 //                      | Charles Korthout | 0.80  | 04-12-2026     | Compile a bounded Boolean-cast alternative on a global declaration                       |
 //                      | Charles Korthout | 0.81  | 05-12-2026     | Compile root-scoped uniqueness for native integer children                               |
+//                      | Charles Korthout | 0.82  | 05-12-2026     | Budget repeated attributed integer-content and empty particles                                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -806,6 +807,18 @@ internal sealed partial class NativeDecimalSchema
             return branches.MoveToImmutable();
         }
 
+        bool AdmitsRepeatedNamedContent(XElement local, NativeDecimalSchema plan) =>
+            local.Attribute("type") is not null && local.Attribute("block") is null && !HasValueConstraint(local) &&
+            plan.Root.Type is { Name: not null, IsComplexRestriction: false } type &&
+            (type.EmptyContent || ReferenceEquals(type.ContentType, integerType)) &&
+            plan.Children.IsEmpty && plan.assertions.IsEmpty && plan.integerAssertions.IsEmpty &&
+            plan.integerListAssertions.IsEmpty && plan.structuralAssertions.IsEmpty &&
+            plan.AttributeUses.Length == 2 &&
+            plan.AttributeUses.All(use => use is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } &&
+                ReferenceEquals(use, use.CanonicalDeclaration)) &&
+            plan.AttributeUses.Count(use => ReferenceEquals(use.Type, integerType)) == 1 &&
+            plan.AttributeUses.Count(use => ReferenceEquals(use.Type, stringType)) == 1;
+
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false)
         {
@@ -879,14 +892,16 @@ internal sealed partial class NativeDecimalSchema
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || container is null && !type.IsComplex ||
-                    allowExtendedComplex && container is not null && local.Element(Xs + "complexType") is not null &&
+                    allowExtendedComplex && container is not null &&
                     !type.MixedContent && !container.ClosedDefaultAttributeOptOut &&
                     container.AttributeWildcard is null && container.Interleave is null &&
                     container.ChoiceMinimum is null && container.AllMinimum is null &&
                     container.inheritedComplexAlternative is null && container.inheritedScalarAlternative is null &&
-                    container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
-                    ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
-                    (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType),
+                    (local.Element(Xs + "complexType") is not null &&
+                        container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
+                        ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
+                        (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
+                     AdmitsRepeatedNamedContent(local, container)),
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -1087,9 +1102,9 @@ internal sealed partial class NativeDecimalSchema
                     Require(complexSelector is null || node.Attribute(Xsi + "type") is null,
                         "Instance type overrides on inherited alternatives are outside the profile.",
                         NativeDecimalUnsupportedReason.ValueType);
-                    if (plan.extendedComplexCapacity is not null && nested.Children[0].Type.IsAnyType)
+                    if (plan.extendedComplexCapacity is not null && nested.Children is [var terminal] && terminal.Type.IsAnyType)
                     {
-                        var leaf = node.Element(nested.Children[0].ExpandedName);
+                        var leaf = node.Element(terminal.ExpandedName);
                         Require(leaf is null || !leaf.HasElements && leaf.Attributes().All(IsAdmittedInstanceAttribute),
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }

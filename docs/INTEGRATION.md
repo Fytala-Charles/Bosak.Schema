@@ -1820,3 +1820,7 @@ A root can declare one unique constraint on a qualified integer child sequence u
 ## Optional attributes on named integer content - 5 December 2026
 
 A bounded named integer simple-content type accepts one optional unqualified integer attribute and one optional unqualified string attribute. The typed content and attributes retain their original declaration identities. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+A sole bounded-profile sequence particle with named integer simple content or empty content can declare an extended maximum. With the two supported attributes the assessment covers up to sixteen occurrences. A larger valid sequence receives the existing representation capacity refusal. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)

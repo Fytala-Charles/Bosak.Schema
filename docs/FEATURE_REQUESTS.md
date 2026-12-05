@@ -1778,3 +1778,7 @@ Both native facades match the expected outcomes of the unchanged W3C s3_11_2v01i
 ## Optional attributes on named integer content - 5 December 2026
 
 The two attributed integer simple-content controls now validate through both native facades. All three original compound uniqueness fixtures reach the extended occurrence guard. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+The three unchanged compound uniqueness fixtures reach the unique constraint boundary. All three corresponding controls with the constraint removed validate at their original unbounded occurrence. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)

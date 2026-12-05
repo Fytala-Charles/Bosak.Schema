@@ -1768,3 +1768,7 @@ The bounded root unique constraint resolves the selector in schema scope, then c
 ## Optional attributes on named integer content - 5 December 2026
 
 The named integer simple-content extension compiles its optional integer and string attributes through the existing attribute declaration compiler and owner-aware assessment path. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+Extended occurrence of a sole named attributed integer-content or empty-content particle uses the existing node, scalar and attribute budget calculation. The anyType-specific child check only runs when the nested plan has the relevant terminal. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
