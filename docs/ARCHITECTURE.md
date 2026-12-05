@@ -1780,3 +1780,7 @@ The root unique plan binds its two attribute fields to original declarations. As
 ## Root uniqueness with an integer attribute and self field - 5 December 2026
 
 Mixed unique tuples combine the selected child’s assessed integer value with its integer attribute using the same owner index. Both fields reuse the existing typed facts before document projection. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+A sole repeated named sequence with one required integer and one required string child uses the existing node, scalar and attribute budget. The assessment keeps the schema maximum separately from the native capacity. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)

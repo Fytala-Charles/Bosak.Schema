@@ -2040,3 +2040,7 @@ The local mixed-field uniqueness candidate follows pushed commit `909ce3b4`. Bot
 ## Combined unique qualification - 5 December 2026
 
 The local beta.8 preview from pushed source commit `427a32df` matches all five original unique outcomes through both native facades. Exactly two of 806 frozen observations changed against signed beta.7. The first key controls isolate extended occurrence of a named element-only particle with two scalar children. [Comparison and next contract](schema-identity-unique-preflight/COMBINED-QUALIFICATION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+The local two-child repetition candidate follows pushed qualification commit `437394f3`. Both key prerequisites validate when only the key declaration is removed. Next qualify a root key selector and required child fields against the original W3C cases. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)

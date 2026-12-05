@@ -1832,3 +1832,7 @@ The bounded root unique selector can compare an optional integer and optional st
 ## Root uniqueness with an integer attribute and self field - 5 December 2026
 
 A two-field root unique constraint can pair an optional unqualified integer attribute with the integer simple content selected by a self field. Either field order is supported and a missing attribute omits that tuple. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+The bounded repeated named element-only shape accepts up to eight instances of its two-child sequence. A schema-valid ninth occurrence exceeds native capacity. Counts beyond a finite schema maximum are invalid. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)

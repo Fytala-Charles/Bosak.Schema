@@ -342,3 +342,7 @@ Both native facades match the original two-attribute outcomes. The authored cont
 ## Root uniqueness with an integer attribute and self field - 5 December 2026
 
 Both native facades reject the original s3_11_2ii03i duplicate. Controls confirm that integer aliases collide in both positions, different values remain distinct, and fields from an incomplete tuple are omitted. The 806 frozen observations match the previous candidate. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+Both native facades qualify the isolated repeated two-child controls and distinguish schema occurrence violations from native capacity. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)

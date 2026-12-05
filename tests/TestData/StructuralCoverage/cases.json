@@ -2789,6 +2789,96 @@
       "instance": "<root xmlns=\"a\"><Number id_1=\"01\" id_2=\"first\">+002</Number><Number id_1=\"1\" id_2=\"second\">2</Number></root>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "repeated-two-scalar-s3_11_2v03i",
+      "area": "sequence",
+      "contract": "s3_11_2v03i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v03.xsd\">\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>a</Numname>\n\t</Number>\t\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>ab</Numname>\n\t</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-two-scalar-s3_11_2ii04i",
+      "area": "sequence",
+      "contract": "s3_11_2ii04i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii04.xsd\">\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>a</Numname>\n\t</Number>\t\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>a</Numname>\n\t</Number>\n</root>\n\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key selection expressions_1\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-two-scalar-eight-uses-sixteen-scalars",
+      "area": "sequence",
+      "contract": "eight uses sixteen scalars",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number><Number><Numid>1</Numid><Numname>name1</Numname></Number><Number><Numid>2</Numid><Numname>name2</Numname></Number><Number><Numid>3</Numid><Numname>name3</Numname></Number><Number><Numid>4</Numid><Numname>name4</Numname></Number><Number><Numid>5</Numid><Numname>name5</Numname></Number><Number><Numid>6</Numid><Numname>name6</Numname></Number><Number><Numid>7</Numid><Numname>name7</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-two-scalar-nine-exceeds-capacity",
+      "area": "sequence",
+      "contract": "nine exceeds capacity",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number><Number><Numid>1</Numid><Numname>name1</Numname></Number><Number><Numid>2</Numid><Numname>name2</Numname></Number><Number><Numid>3</Numid><Numname>name3</Numname></Number><Number><Numid>4</Numid><Numname>name4</Numname></Number><Number><Numid>5</Numid><Numname>name5</Numname></Number><Number><Numid>6</Numid><Numname>name6</Numname></Number><Number><Numid>7</Numid><Numname>name7</Numname></Number><Number><Numid>8</Numid><Numname>name8</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "repeated-two-scalar-finite-eight-within-budget",
+      "area": "sequence",
+      "contract": "finite eight within budget",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"10\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number><Number><Numid>1</Numid><Numname>name1</Numname></Number><Number><Numid>2</Numid><Numname>name2</Numname></Number><Number><Numid>3</Numid><Numname>name3</Numname></Number><Number><Numid>4</Numid><Numname>name4</Numname></Number><Number><Numid>5</Numid><Numname>name5</Numname></Number><Number><Numid>6</Numid><Numname>name6</Numname></Number><Number><Numid>7</Numid><Numname>name7</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "repeated-two-scalar-finite-nine-exceeds-capacity",
+      "area": "sequence",
+      "contract": "finite nine exceeds capacity",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"10\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number><Number><Numid>1</Numid><Numname>name1</Numname></Number><Number><Numid>2</Numid><Numname>name2</Numname></Number><Number><Numid>3</Numid><Numname>name3</Numname></Number><Number><Numid>4</Numid><Numname>name4</Numname></Number><Number><Numid>5</Numid><Numname>name5</Numname></Number><Number><Numid>6</Numid><Numname>name6</Numname></Number><Number><Numid>7</Numid><Numname>name7</Numname></Number><Number><Numid>8</Numid><Numname>name8</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "repeated-two-scalar-finite-eleven-exceeds-schema-maximum",
+      "area": "sequence",
+      "contract": "finite eleven exceeds schema maximum",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"10\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number><Number><Numid>1</Numid><Numname>name1</Numname></Number><Number><Numid>2</Numid><Numname>name2</Numname></Number><Number><Numid>3</Numid><Numname>name3</Numname></Number><Number><Numid>4</Numid><Numname>name4</Numname></Number><Number><Numid>5</Numid><Numname>name5</Numname></Number><Number><Numid>6</Numid><Numname>name6</Numname></Number><Number><Numid>7</Numid><Numname>name7</Numname></Number><Number><Numid>8</Numid><Numname>name8</Numname></Number><Number><Numid>9</Numid><Numname>name9</Numname></Number><Number><Numid>10</Numid><Numname>name10</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "repeated-two-scalar-last-integer-invalid",
+      "area": "sequence",
+      "contract": "last integer invalid",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number><Number><Numid>1</Numid><Numname>name1</Numname></Number><Number><Numid>2</Numid><Numname>name2</Numname></Number><Number><Numid>3</Numid><Numname>name3</Numname></Number><Number><Numid>4</Numid><Numname>name4</Numname></Number><Number><Numid>5</Numid><Numname>name5</Numname></Number><Number><Numid>6</Numid><Numname>name6</Numname></Number><Number><Numid>bad</Numid><Numname>name7</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "repeated-two-scalar-missing-required-field",
+      "area": "sequence",
+      "contract": "missing required field",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>1</Numid></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "repeated-two-scalar-optional-inner-outside-profile",
+      "area": "sequence",
+      "contract": "optional inner outside profile",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" minOccurs=\"0\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number></root>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

@@ -1790,3 +1790,7 @@ The unchanged W3C s3_11_2v02i and s3_11_2ii02i cases match through both native f
 ## Root uniqueness with an integer attribute and self field - 5 December 2026
 
 The unchanged W3C s3_11_2ii03i case is now rejected for duplicate unique tuples through both facades. This qualifies all five unique fixtures in the pinned test set. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+The no-key controls for s3_11_2v03i and s3_11_2ii04i qualify at their original unbounded maximum. The unchanged originals retain the key declaration refusal. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)

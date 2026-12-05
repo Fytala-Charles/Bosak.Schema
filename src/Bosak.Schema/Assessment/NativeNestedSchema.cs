@@ -98,6 +98,7 @@
 //                      | Charles Korthout | 0.82  | 05-12-2026     | Budget repeated attributed integer-content and empty particles                                           |
 //                      | Charles Korthout | 0.83  | 05-12-2026     | Bind two unique attribute fields to their canonical declarations                         |
 //                      | Charles Korthout | 0.84  | 05-12-2026     | Bind and assess unique integer attribute and self-field tuples                           |
+//                      | Charles Korthout | 0.85  | 05-12-2026     | Budget repeated named sequences with two required scalar children                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -583,15 +584,16 @@ internal sealed partial class NativeDecimalSchema
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence);
             int? complexCapacity = null;
-            if (allowExtendedComplex && children[0].MaxOccurs > ScalarSequenceOccurrenceLimit &&
-                children[0].Container is { } repeated && !children[0].Type.IsAnyType)
+            if (allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
+                (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
             {
                 var budget = NestedBudget(repeated, cancellationToken);
                 // The admitted anyType leaf can contribute one value even when its plan has no scalar particles.
                 var scalars = Math.Max(1, budget.Scalars);
                 var attributeCapacity = budget.Attributes == 0 ? 64 : 64 / budget.Attributes;
-                complexCapacity = Math.Min(63 / budget.Nodes, Math.Min(16 / scalars, attributeCapacity));
-                Require(budget.Depth < 4 && complexCapacity >= children[0].MinOccurs,
+                var capacity = Math.Min(63 / budget.Nodes, Math.Min(16 / scalars, attributeCapacity));
+                if (children[0].MaxOccurs > capacity) complexCapacity = capacity;
+                Require(budget.Depth < 4 && capacity >= children[0].MinOccurs,
                     "Repeated complex sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             }
             Require(!members.Any(a => a.Name == Xs + "assert") || !members.Any(IsAttributeUseMember), "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
@@ -897,6 +899,20 @@ internal sealed partial class NativeDecimalSchema
             plan.AttributeUses.Count(use => ReferenceEquals(use.Type, integerType)) == 1 &&
             plan.AttributeUses.Count(use => ReferenceEquals(use.Type, stringType)) == 1;
 
+        bool AdmitsRepeatedNamedSequence(XElement local, NativeDecimalSchema plan) =>
+            local.Attribute("ref") is null && local.Attribute("type") is not null &&
+            local.Attribute("block") is null && !HasValueConstraint(local) &&
+            plan.Root.Type is { Name: not null, ContentType: null, MixedContent: false, EmptyContent: false } &&
+            !plan.ClosedDefaultAttributeOptOut && plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null &&
+            plan.Interleave is null && plan.ChoiceMinimum is null && plan.AllMinimum is null &&
+            plan.assertions.IsEmpty && plan.integerAssertions.IsEmpty && plan.integerListAssertions.IsEmpty &&
+            plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+            plan.Children.Length == 2 && plan.Children.All(child =>
+                child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null } &&
+                ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty) &&
+            plan.Children.Count(child => ReferenceEquals(child.Type, integerType)) == 1 &&
+            plan.Children.Count(child => ReferenceEquals(child.Type, stringType)) == 1;
+
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false)
         {
@@ -979,7 +995,7 @@ internal sealed partial class NativeDecimalSchema
                         container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
                         ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                         (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
-                     AdmitsRepeatedNamedContent(local, container)),
+                     AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container)),
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -1036,9 +1052,8 @@ internal sealed partial class NativeDecimalSchema
         foreach (var child in plan.Children)
         {
             var budget = child.Container is { } nested ? NestedBudget(nested, cancellationToken) : (Nodes: 1, Scalars: 1, Depth: 1, Attributes: 0);
-            var assessedMaximum = child.MaxOccurs <= ScalarSequenceOccurrenceLimit
-                ? child.MaxOccurs
-                : plan.extendedComplexCapacity ?? ExtendedSequenceCapacity(plan.Root.Type);
+            var assessedMaximum = plan.extendedComplexCapacity ??
+                (child.MaxOccurs <= ScalarSequenceOccurrenceLimit ? child.MaxOccurs : ExtendedSequenceCapacity(plan.Root.Type));
             nodes += assessedMaximum * budget.Nodes;
             scalars += assessedMaximum * (plan.extendedComplexCapacity is null ? budget.Scalars : Math.Max(1, budget.Scalars));
             depth = Math.Max(depth, 1 + budget.Depth);
@@ -1157,8 +1172,9 @@ internal sealed partial class NativeDecimalSchema
                 var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
-                Require(child.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
-                    count < (plan.extendedComplexCapacity ?? ExtendedSequenceCapacity(plan.Root.Type)),
+                Require(plan.extendedComplexCapacity is { } capacity
+                    ? count < capacity
+                    : child.MaxOccurs <= ScalarSequenceOccurrenceLimit || count < ExtendedSequenceCapacity(plan.Root.Type),
                     "Repeated sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var childPath = ownerPath.Add(index);
                 var node = nodes[index++];
