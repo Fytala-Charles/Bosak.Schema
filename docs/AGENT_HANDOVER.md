@@ -2060,3 +2060,7 @@ The local attributed repetition candidate follows pushed probe commit `6e659cc4`
 ## Root key over a child and attribute - 5 December 2026
 
 The local mixed-key candidate follows pushed repetition commit `9070a876`. Next isolate s3_11_2v05i and s3_11_2ii06i, whose root has two unbounded named particles, two keys and a keyref. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Department and employee keyref preflight - 5 December 2026
+
+Both facades qualify the isolated finite department and employee sequences. The originals require shared budgeting for multiple unbounded named particles, root binding of two keys, and keyref resolution. Start with shared occurrence budgeting. [Probe evidence and contract](schema-identity-unique-preflight/KEYREF-NEXT-CONTRACT.md)
