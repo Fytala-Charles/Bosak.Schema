@@ -11,3 +11,7 @@ All 30,010 package-only consumer tests passed, including 124 additions since bet
 ## Scope for the release controller
 
 Prepare a beta.7 controller change with the accepted source commit, version, measured suite counts and reviewed package identity. The hosted preparation must produce fresh source and package catalogs, rerun the legacy and published-alpha compatibility lanes, and seal the exact preparation artifact before publication is considered.
+
+The controller draft pins `91940af1` and expects 2,365 internal and 30,010 consumer cases. The source branch must land on main with the qualified pin in its history, and the reviewed `v0.56.0-beta.7` tag must reference that pin. The controller runs preparation from main with publication disabled. If the source lands through a squash merge, update the source pin and verify the resulting tree before dispatch. [Source PR](https://github.com/Fytala-Charles/Bosak.Schema/pull/172)
+
+Local controller checks passed 33 Python and 22 Node tests. The legacy compatibility lane passed 124 cases in both layouts with only the Schema DLL replaced. The published-alpha lane passed 23 cases on both restores. The upgrade uses the controller's existing isolated change to the expected Core version, and its package and dependency payloads match the beta.7 package-only run. [Local compatibility receipt](CONTROLLER-LOCAL-CHECKS.json)
