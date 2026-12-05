@@ -1,0 +1,26 @@
+{
+  "version": "0.56.0-beta.7",
+  "sourceCommit": "91940af1c721e99b3d13ed3228e0ae95336376a1",
+  "sourceTree": "718152f45993df2995d69c64dcdd48b4d65c60ad",
+  "controllerCommit": "c94003c74705cfc160329e920c95f28b0386482a",
+  "sourceTag": "v0.56.0-beta.7",
+  "preparationRun": 47484932981,
+  "publicationRun": 47487628221,
+  "manifestSha256": "4d24907c052582ae2dd84c3267921b18478781c1e77c7d07b15152695507e247",
+  "preparedPackageSha256": "61532d11731bd301e9dedb52dc2f2b0a9c918e4c5b61b29d1b7bbc699fe82da6",
+  "registryPackageSha256": "e31c7a5c783c49426e970035236447cacfcacaa217766a63ddd8b5b45ec93f92",
+  "registryRepositorySignatureVerified": true,
+  "reviewedEntriesMatchRegistry": true,
+  "qualification": {
+    "catalogsOverlap": true,
+    "coreDependencies": "1.86.0",
+    "coreSignatureAndPayloadIdentity": true,
+    "legacyCasesPerLane": 124,
+    "packageCases": 30010,
+    "publishedAlphaCasesPerLane": 23,
+    "publishedAlphaSha256": "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722",
+    "publishedAlphaUpgradeCore": "1.86.0",
+    "sourceCases": 32375
+  },
+  "nuget": "https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7"
+}
