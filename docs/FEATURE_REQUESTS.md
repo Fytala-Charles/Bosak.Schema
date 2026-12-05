@@ -1830,3 +1830,7 @@ The expanded W3C shared-sequence profile now covers the third, attribute-backed 
 ## Two references on the expanded shared root - 5 December 2026
 
 Both original W3C fixtures now receive their expected assessment outcome with all three keys and both references present on the shared root. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The structural prerequisite for W3C idZ008.i is implemented. Its scoped key and nested reference remain pending. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)

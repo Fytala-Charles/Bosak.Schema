@@ -1820,3 +1820,7 @@ The shared root identity plan can bind a third key to the first owner’s origin
 ## Two references on the expanded shared root - 5 December 2026
 
 The expanded root identity plan resolves two references to separate compiled key sets and validates each reference after collecting all typed keys. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The direct root sequence plan admits depth five for the closed optional-container pattern with two required anyType leaves. Existing node, scalar and attribute budgets continue to apply. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)

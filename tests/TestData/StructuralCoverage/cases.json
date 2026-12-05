@@ -3590,6 +3590,78 @@
       "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v06.xsd\">\n\t  <dept id=\"1\">\n            <Deptno>10</Deptno>\n            <Dname>Accounting</Dname>\n            <Loc>Dallas</Loc>\n      </dept>\n      <dept id=\"2\">\n            <Deptno>20</Deptno>\n            <Dname>Production</Dname>\n            <Loc>New York</Loc>\n      </dept>\n      <Employee>\n            <Empno>1001</Empno>\n            <Ename>Jag</Ename>\n            <Sal>2500</Sal>\n            <Deptno>10</Deptno>\n\t\t\t<ID>1</ID>\n      </Employee>\n      <Employee>\n            <Empno>1002</Empno>\n            <Ename>Win</Ename>\n            <Sal>2600</Sal>\n            <Deptno>20</Deptno>\n\t\t\t<ID>2</ID>\n      </Employee>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : key/keyref selection expressions_2\n-->",
       "compile": "Invalid",
       "outcome": "Invalid"
+    },
+    {
+      "id": "nested-keyref-structure-idZ008",
+      "area": "identity-constraints",
+      "contract": "original document with the schema constraints removed",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "nested-keyref-structure-omit-outer",
+      "area": "identity-constraints",
+      "contract": "outer container is optional",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "<root xmlns=\"foo\"/>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "nested-keyref-structure-omit-inner",
+      "area": "identity-constraints",
+      "contract": "inner container is optional",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "<root xmlns=\"foo\"><A/></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "nested-keyref-structure-missing-sibling",
+      "area": "identity-constraints",
+      "contract": "the inner sibling is required",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "nested-keyref-structure-reordered",
+      "area": "identity-constraints",
+      "contract": "the two inner particles retain order",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A22>YYY</A22><A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "nested-keyref-structure-six-levels",
+      "area": "identity-constraints",
+      "contract": "an extra container exceeds the bounded depth",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\"><xsd:complexType><xsd:sequence><xsd:element name=\"extra\"/></xsd:sequence></xsd:complexType></xsd:element>\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "nested-keyref-structure-repeated-outer",
+      "area": "identity-constraints",
+      "contract": "an outer sequence with a larger maximum is outside the profile",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\" maxOccurs=\"2\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "nested-keyref-structure-dynamic-depth",
+      "area": "identity-constraints",
+      "contract": "an anyType descendant cannot exceed the bounded input depth",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3><extra/></A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Unsupported"
     }
   ]
 }

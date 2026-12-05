@@ -108,6 +108,7 @@
 //                      | Charles Korthout | 0.92  | 05-12-2026     | Admit expanded named sequences under shared occurrence.                                  |
 //                      | Charles Korthout | 0.93  | 05-12-2026     | Assess the attribute-backed third root key.                                              |
 //                      | Charles Korthout | 0.94  | 05-12-2026     | Validate both root references against separate key sets.                                 |
+//                      | Charles Korthout | 0.95  | 05-12-2026     | Admit the bounded depth-five sequence with anyType leaves.                               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -257,6 +258,7 @@ internal sealed partial class NativeDecimalSchema
     private bool canExtendIntegerSequence;
     private int? extendedComplexCapacity;
     private bool sharedSequenceBudget;
+    private bool boundedDeepSequence;
     private static readonly Regex InheritedIntegerComparison = new(
         """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*(?<operator><=|>)[ \t\r\n]*10[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
@@ -878,6 +880,7 @@ internal sealed partial class NativeDecimalSchema
                 canExtendIntegerSequence = parityEligible,
                 extendedComplexCapacity = complexCapacity,
                 sharedSequenceBudget = sharedBudget,
+                boundedDeepSequence = directRootSequence && AdmitsBoundedDeepSequence(children),
                 inheritedScalarAlternative = selector,
                 inheritedComplexAlternative = complexSelector,
                 inheritedIntegerAlternatives = integerSelectors
@@ -1318,6 +1321,29 @@ internal sealed partial class NativeDecimalSchema
         return first;
     }
 
+    private static bool AdmitsBoundedDeepSequence(ImmutableArray<NativeDeclaration> children)
+    {
+        return children is [{ MinOccurs: 0 } outer] && ClosedContainer(outer) &&
+            outer.Container!.Children is [{ MinOccurs: 0 } inner] && ClosedContainer(inner) &&
+            inner.Container!.Children is [{ MinOccurs: 1 } required, var sibling] && ClosedContainer(required) &&
+            required.Container!.Children is [var leaf] && AnyTypeLeaf(leaf) && AnyTypeLeaf(sibling);
+
+        static bool SingletonLocal(NativeDeclaration use) =>
+            use is { MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
+            ReferenceEquals(use, use.CanonicalDeclaration) && use.SubstitutionMembers.IsEmpty;
+
+        static bool ClosedContainer(NativeDeclaration use) =>
+            SingletonLocal(use) && use.Type is { Name: null, MixedContent: false, ContentType: null, EmptyContent: false } &&
+            use.Container is { NestedProfile: true, ChoiceMinimum: null, AllMinimum: null, Interleave: null,
+                StrictSuffix: null, OptionalElementWildcard: null, AttributeWildcard: null } plan &&
+            plan.AttributeUses.IsEmpty && plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+            plan.inheritedScalarAlternative is null && plan.inheritedComplexAlternative is null &&
+            plan.inheritedIntegerAlternatives is null;
+
+        static bool AnyTypeLeaf(NativeDeclaration use) =>
+            SingletonLocal(use) && use.MinOccurs == 1 && use.Type.IsAnyType;
+    }
+
     private static int ExtendedSequenceCapacity(NativeType ownerType) =>
         ScalarSequenceOccurrenceLimit - (ownerType.MixedContent ? 1 : 0);
 
@@ -1343,6 +1369,7 @@ internal sealed partial class NativeDecimalSchema
                 ownerCapacity * attributesPerOwner);
         }
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
+        var depthLimit = plan.boundedDeepSequence ? 5 : 4;
         foreach (var child in plan.Children)
         {
             var budget = child.Container is { } nested ? NestedBudget(nested, cancellationToken) : (Nodes: 1, Scalars: 1, Depth: 1, Attributes: 0);
@@ -1352,7 +1379,7 @@ internal sealed partial class NativeDecimalSchema
             scalars += assessedMaximum * (plan.extendedComplexCapacity is null ? budget.Scalars : Math.Max(1, budget.Scalars));
             depth = Math.Max(depth, 1 + budget.Depth);
             attributes += assessedMaximum * budget.Attributes;
-            Require(nodes <= 64 && scalars <= 16 && depth <= 4 && attributes <= 64, "Expanded nested representation ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(nodes <= 64 && scalars <= 16 && depth <= depthLimit && attributes <= 64, "Expanded nested representation ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return (nodes, scalars, depth, attributes);
     }

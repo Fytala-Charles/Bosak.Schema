@@ -1872,3 +1872,7 @@ With three admitted root keys, the first owner’s optional unqualified integer 
 ## Two references on the expanded shared root - 5 December 2026
 
 Both native assessment facades can enforce two root references from distinct required integer children to the element-backed and attribute-backed keys on the first owner. Matching uses the referenced key’s typed value set. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+Both native assessment facades can assess the bounded five-level sequence shape with text-only anyType terminals using the existing canonical anyType projection. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)

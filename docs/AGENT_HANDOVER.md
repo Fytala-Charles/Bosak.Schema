@@ -2096,3 +2096,7 @@ The local two-reference candidate follows pushed attribute-key commit `22b85cfa`
 ## Identity-constraint package qualification - 5 December 2026
 
 The two-reference implementation is pushed at 88b998f9. The fresh local beta.8 preview passes 30,262 package-only tests, retains the signed beta.7 public surface and reproduces all 13 expected pinned identity-constraint outcomes. Next qualify the constraint-free structure of the unsupported nested idZ008 case before binding the cross-scope keyref. [Package and probe evidence](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-PACKAGE-QUALIFICATION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The local idZ008 structural candidate follows pushed package qualification commit `a1846313`. Next isolate the scoped key on the outer optional container and verify its field semantics before implementing the reference on the inner container. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)

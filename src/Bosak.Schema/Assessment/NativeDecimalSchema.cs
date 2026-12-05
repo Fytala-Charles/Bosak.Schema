@@ -125,6 +125,7 @@
 //                      | Charles Korthout | 1.84  | 05-12-2026     | Supply assessed attribute facts for root key tuples                                      |
 //                      | Charles Korthout | 1.85  | 05-12-2026     | Validate both shared root keys before returning document facts                           |
 //                      | Charles Korthout | 1.86  | 05-12-2026     | Pass assessed attributes to shared root identity checks.                                 |
+//                      | Charles Korthout | 1.87  | 05-12-2026     | Select the root plan before applying the input depth budget.                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -670,9 +671,10 @@ internal sealed partial class NativeDecimalSchema
         {
             var patternBudget = new NativePatternBudget(cancellationToken);
             var document = Parse(instance, 65536, cancellationToken);
-            if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType)) CheckKnownLaxInput(document, cancellationToken);
             var root = document.Root!;
             var found = roots.TryGetValue(root.Name, out var selected);
+            if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
+                CheckKnownLaxInput(document, selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??

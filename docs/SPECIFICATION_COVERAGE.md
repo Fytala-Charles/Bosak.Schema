@@ -382,3 +382,7 @@ Both facades qualify the three root keys from `s3_11_2v06i` and `s3_11_2ii07i` w
 ## Two references on the expanded shared root - 5 December 2026
 
 The unchanged W3C `s3_11_2v06i` and `s3_11_2ii07i` fixtures now assess as Valid and Invalid respectively through both facades at xsdtests revision `7bc3365c652a322f3d762021b3879eb92dae7e30`. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The W3C idZ008.i instance is admitted when both schema identity constraints are removed. The original schema still requires local identity constraints and reference lookup across scopes. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
