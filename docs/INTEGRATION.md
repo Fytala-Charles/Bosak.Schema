@@ -1852,3 +1852,7 @@ A root key can pair the required integer child with the admitted unqualified int
 ## Shared occurrence budget for two named sequences - 5 December 2026
 
 The bounded department and employee sequence shapes charge three and four scalar slots per occurrence against one sixteen-slot document budget. A finite maximum remains independently enforced. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The bounded shared sequence accepts two root keys, each with a required built-in int child field on its own selected owner. Equal values are allowed across the two different keys. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)

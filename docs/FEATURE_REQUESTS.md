@@ -1810,3 +1810,7 @@ The unchanged W3C s3_11_2v04i and s3_11_2ii05i cases now match through both nati
 ## Shared occurrence budget for two named sequences - 5 December 2026
 
 The no-constraint controls for s3_11_2v05i and s3_11_2ii06i now qualify at their original unbounded maxima. The unchanged originals retain the multiple identity-constraint refusal. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The two root keys in s3_11_2v05i and s3_11_2ii06i qualify in the controls with keyref removed. The unchanged originals retain the keyref declaration refusal. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)

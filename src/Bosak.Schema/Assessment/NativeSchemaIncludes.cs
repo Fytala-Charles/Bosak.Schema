@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.22  | 05-12-2026     | Validate the source QName for selectors on attribute tuples                              |
 //                      | Charles Korthout | 0.23  | 05-12-2026     | Validate selector and key field QNames against the original catalog source               |
 //                      | Charles Korthout | 0.24  | 05-12-2026     | Validate source prefixes on child fields and defer local attribute binding               |
+//                      | Charles Korthout | 0.25  | 05-12-2026     | Validate original QName bindings for both root keys when assembling catalogs             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -181,9 +182,11 @@ internal sealed partial class NativeDecimalSchema
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
      }
-     if (RootIdentityConstraint(member) is { } constraint && Elements(constraint) is { Count: 2 or 3 } identityMembers &&
-         identityMembers[0].Name == Xs + "selector" && identityMembers.Skip(1).All(field => field.Name == Xs + "field"))
+     foreach (var constraint in RootIdentityConstraints(member))
      {
+      var identityMembers = Elements(constraint);
+      if (identityMembers.Count is not (2 or 3) || identityMembers[0].Name != Xs + "selector" ||
+          identityMembers.Skip(1).Any(field => field.Name != Xs + "field")) continue;
       var isKey = constraint.Name == Xs + "key";
       _ = ResolveIdentityConstraintName(identityMembers[0], isKey);
       if (isKey)

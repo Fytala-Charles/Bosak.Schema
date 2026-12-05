@@ -103,6 +103,7 @@
 //                      | Charles Korthout | 0.87  | 05-12-2026     | Reserve one optional integer attribute per repeated named sequence                      |
 //                      | Charles Korthout | 0.88  | 05-12-2026     | Bind mixed key fields and require integer attributes on each selected owner              |
 //                      | Charles Korthout | 0.89  | 05-12-2026     | Apply one shared scalar budget to the qualified pair of repeated named particles         |
+//                      | Charles Korthout | 0.90  | 05-12-2026     | Compile and assess independent integer keys for the shared sequence                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -129,7 +130,26 @@ internal sealed partial class NativeDecimalSchema
     private bool rootIntegerUnique;
     private (NativeDeclaration Integer, NativeDeclaration? Text)? rootAttributeUnique;
     private (int IntegerOffset, int? TextOffset, NativeDeclaration? Attribute)? rootKey;
-    private bool HasRootIdentityConstraint => rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null;
+    private sealed record SharedRootKey(NativeDeclaration Owner, int FieldOffset);
+    private ImmutableArray<SharedRootKey> sharedRootKeys = [];
+    private bool HasRootIdentityConstraint =>
+        rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty;
+
+    private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements, CancellationToken token)
+    {
+        foreach (var key in sharedRootKeys)
+        {
+            var values = new HashSet<BigInteger>();
+            for (var index = 1; index < elements.Count; index++)
+            {
+                token.ThrowIfCancellationRequested();
+                if (!ReferenceEquals(elements[index].Declaration, key.Owner)) continue;
+                var value = elements[index + key.FieldOffset].IntegerValue;
+                Check(value.HasValue, "Key requires every selected field.");
+                Check(values.Add(value!.Value), "Key constraint has a duplicate value.");
+            }
+        }
+    }
 
     private void AssessRootKey(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken cancellationToken)
@@ -228,10 +248,18 @@ internal sealed partial class NativeDecimalSchema
         type.Element(Xs + "complexContent")?.Element(Xs + "restriction") is { } restriction &&
         restriction.Element(Xs + "sequence") is not null ? restriction : null;
 
-    private static XElement? RootIdentityConstraint(XElement element) =>
-        element.Name == Xs + "element" && element.Attribute("type") is null &&
-        element.Elements().Take(3).ToArray() is [var complex, var constraint] && complex.Name == Xs + "complexType" &&
-        (constraint.Name == Xs + "unique" || constraint.Name == Xs + "key") ? constraint : null;
+    private static XElement[] RootIdentityConstraints(XElement element)
+    {
+        if (element.Name != Xs + "element" || element.Attribute("type") is not null) return [];
+        return element.Elements().Take(4).ToArray() switch
+        {
+            [var complex, var constraint] when complex.Name == Xs + "complexType" &&
+                (constraint.Name == Xs + "unique" || constraint.Name == Xs + "key") => [constraint],
+            [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
+                first.Name == Xs + "key" && second.Name == Xs + "key" => [first, second],
+            _ => []
+        };
+    }
 
     private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false)
     {
@@ -262,7 +290,7 @@ internal sealed partial class NativeDecimalSchema
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
         if (types.Any(t => NamedSequenceRestriction(t) is not null) ||
-            schema.Elements(Xs + "element").Any(e => RootIdentityConstraint(e) is not null)) return true;
+            schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0)) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -404,16 +432,57 @@ internal sealed partial class NativeDecimalSchema
             }
             else
             {
-                var constraint = RootIdentityConstraint(element!);
-                var complex = constraint is null ? Single(element!, "complexType") : element!.Element(Xs + "complexType")!;
+                var constraints = RootIdentityConstraints(element!);
+                var complex = constraints.Length == 0 ? Single(element!, "complexType") : element!.Element(Xs + "complexType")!;
                 Attributes(complex, "mixed", "defaultAttributesApply");
                 plan = Complex(complex, new NativeDeclaration(name, MixedComplexType(complex, null, targetNamespace), 1, 1, targetNamespace));
-                if (constraint is not null) CompileRootIdentityConstraint(element!, complex, constraint, plan);
+                if (constraints is [var constraint]) CompileRootIdentityConstraint(element!, complex, constraint, plan);
+                else if (constraints.Length == 2) CompileSharedRootKeys(element!, complex, constraints, plan);
             }
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
             substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
+
+        void CompileSharedRootKeys(XElement element, XElement complex, XElement[] constraints, NativeDecimalSchema plan)
+        {
+            Attributes(element, "name");
+            Attributes(complex);
+            Require(plan.sharedSequenceBudget, "Two root keys require the admitted shared sequence.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var first = BindSharedRootKey(constraints[0], plan.Children);
+            var second = BindSharedRootKey(constraints[1], plan.Children);
+            Require(!ReferenceEquals(first.Owner, second.Owner), "The two root keys require distinct owners.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.sharedRootKeys = [first, second];
+        }
+
+        SharedRootKey BindSharedRootKey(XElement constraint, ImmutableArray<NativeDeclaration> owners)
+        {
+            Attributes(constraint, "name");
+            Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+            var members = Elements(constraint);
+            Require(members.Count == 2 && members[0].Name == Xs + "selector" && members[1].Name == Xs + "field",
+                "Shared root key requires one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var selector = members[0];
+            var field = members[1];
+            Attributes(selector, "xpath");
+            Attributes(field, "xpath");
+            Require(Elements(selector).Count == 0 && Elements(field).Count == 0,
+                "Shared root key requires plain selector and field declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var ownerName = ResolveIdentityConstraintName(selector, allowDescendantSelector: true);
+            var owner = owners.FirstOrDefault(child => child.ExpandedName == ownerName);
+            Require(owner is not null && owners.All(candidate =>
+                    candidate.Container!.Children.All(child => child.ExpandedName != ownerName)),
+                "Shared root key selector must select only one direct owner particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            var fieldName = ResolveIdentityConstraintName(field);
+            var terminals = owner!.Container!.Children;
+            var declaration = terminals.FirstOrDefault(child => child.ExpandedName == fieldName);
+            Require(declaration?.Type is { Name: "int" } type && type.NamespaceUri == Xs.NamespaceName,
+                "Shared root key field must select a required built-in int child.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new SharedRootKey(owner, terminals.IndexOf(declaration!) + 1);
+        }
 
         void CompileRootIdentityConstraint(XElement element, XElement complex, XElement constraint, NativeDecimalSchema plan)
         {

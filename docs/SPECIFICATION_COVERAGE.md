@@ -362,3 +362,7 @@ Both native facades match the original mixed-key outcomes. The controls verify i
 ## Shared occurrence budget for two named sequences - 5 December 2026
 
 Both native facades qualify the isolated unbounded particle pair, distinguish schema validity from native capacity, and retain all 806 frozen observations. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+Both native facades match the key-only controls, isolate duplicates to their own key and preserve the original QName binding. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)

@@ -1800,3 +1800,7 @@ Mixed root keys bind the local attribute to its canonical declaration and join i
 ## Shared occurrence budget for two named sequences - 5 December 2026
 
 The qualified root sequence checks particle order and schema occurrence limits, then charges both named particles against one scalar budget before producing typed facts. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The shared root sequence binds one integer field for each named owner and validates the two key sets independently against existing element facts. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)

@@ -2068,3 +2068,7 @@ Both facades qualify the isolated finite department and employee sequences. The 
 ## Shared occurrence budget for two named sequences - 5 December 2026
 
 The local shared occurrence candidate follows pushed probe commit `07f7941f`. Next qualify two independently scoped root keys over the department and employee integer fields before binding their keyref. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The local two-root-key candidate follows pushed shared occurrence commit `a402a743`. Next bind the employee keyref to the named department key and validate employee department membership. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
