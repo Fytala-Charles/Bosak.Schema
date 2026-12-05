@@ -1802,3 +1802,7 @@ The unchanged W3C s3_11_2v03i and s3_11_2ii04i cases now match through both nati
 ## Extended named two-child occurrence with an optional attribute - 5 December 2026
 
 The no-key controls for s3_11_2v04i and s3_11_2ii05i qualify at their original unbounded maximum, with the original optional integer attribute. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+The unchanged W3C s3_11_2v04i and s3_11_2ii05i cases now match through both native facades. The remaining cases in this test set use keyref. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)

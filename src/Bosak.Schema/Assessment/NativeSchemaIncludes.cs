@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.21  | 05-12-2026     | Validate the unique selector prefix in its original catalog scope                        |
 //                      | Charles Korthout | 0.22  | 05-12-2026     | Validate the source QName for selectors on attribute tuples                              |
 //                      | Charles Korthout | 0.23  | 05-12-2026     | Validate selector and key field QNames against the original catalog source               |
+//                      | Charles Korthout | 0.24  | 05-12-2026     | Validate source prefixes on child fields and defer local attribute binding               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -186,7 +187,9 @@ internal sealed partial class NativeDecimalSchema
       var isKey = constraint.Name == Xs + "key";
       _ = ResolveIdentityConstraintName(identityMembers[0], isKey);
       if (isKey)
-       foreach (var field in identityMembers.Skip(1)) _ = ResolveIdentityConstraintName(field);
+       foreach (var field in identityMembers.Skip(1))
+        if (!Collapse((string?)field.Attribute("xpath") ?? "").StartsWith('@'))
+         _ = ResolveIdentityConstraintName(field);
      }
      if (member.Name == Xs + "element")
      {

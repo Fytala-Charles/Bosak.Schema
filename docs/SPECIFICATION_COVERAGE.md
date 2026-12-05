@@ -354,3 +354,7 @@ Both native facades accept s3_11_2v03i and reject the duplicate in s3_11_2ii04i.
 ## Extended named two-child occurrence with an optional attribute - 5 December 2026
 
 Both native facades qualify the isolated repeated attributed particle. All 806 frozen observations match, and the unchanged original mixed keys still reach the attribute field refusal. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+Both native facades match the original mixed-key outcomes. The controls verify integer alias comparison, field order, required attribute presence and the catalog boundary. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)

@@ -1844,3 +1844,7 @@ A root key can select the sole named repeated two-child sequence and compare the
 ## Extended named two-child occurrence with an optional attribute - 5 December 2026
 
 The bounded named two-child particle admits one optional unqualified integer attribute. The two scalar children still limit assessment to eight occurrences under the existing native budget. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+A root key can pair the required integer child with the admitted unqualified integer attribute. The key requires an attribute value on every selected owner even when the schema declares the attribute optional. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)

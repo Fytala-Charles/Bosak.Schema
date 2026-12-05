@@ -122,6 +122,7 @@
 //                      | Charles Korthout | 1.81  | 05-12-2026     | Check assessed attribute tuples before issuing document facts                            |
 //                      | Charles Korthout | 1.82  | 05-12-2026     | Pass existing typed child values to mixed unique assessment                              |
 //                      | Charles Korthout | 1.83  | 05-12-2026     | Check typed root keys before returning assessed document facts                           |
+//                      | Charles Korthout | 1.84  | 05-12-2026     | Supply assessed attribute facts for root key tuples                                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -763,7 +764,7 @@ internal sealed partial class NativeDecimalSchema
                     }
                 }
                 selected.AssessRootAttributeUnique(nestedElements, attributeStates, cancellationToken);
-                selected.AssessRootKey(nestedElements, cancellationToken);
+                selected.AssessRootKey(nestedElements, attributeStates, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }

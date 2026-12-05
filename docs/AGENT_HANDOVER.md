@@ -2056,3 +2056,7 @@ Both facades isolate the mixed key attribute-field rejection in catalog assembly
 ## Extended named two-child occurrence with an optional attribute - 5 December 2026
 
 The local attributed repetition candidate follows pushed probe commit `6e659cc4`. Next allow a direct unqualified integer attribute through the key field binder, pair it with the required integer child on the same owner, and enforce key field presence. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+The local mixed-key candidate follows pushed repetition commit `9070a876`. Next isolate s3_11_2v05i and s3_11_2ii06i, whose root has two unbounded named particles, two keys and a keyref. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)

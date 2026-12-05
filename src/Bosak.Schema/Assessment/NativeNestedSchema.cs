@@ -101,6 +101,7 @@
 //                      | Charles Korthout | 0.85  | 05-12-2026     | Budget repeated named sequences with two required scalar children                        |
 //                      | Charles Korthout | 0.86  | 05-12-2026     | Bind root key fields to the required scalar children and assess typed keys               |
 //                      | Charles Korthout | 0.87  | 05-12-2026     | Reserve one optional integer attribute per repeated named sequence                      |
+//                      | Charles Korthout | 0.88  | 05-12-2026     | Bind mixed key fields and require integer attributes on each selected owner              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -126,21 +127,35 @@ internal sealed partial class NativeDecimalSchema
     private InheritedComplexAlternative? globalBooleanAlternative;
     private bool rootIntegerUnique;
     private (NativeDeclaration Integer, NativeDeclaration? Text)? rootAttributeUnique;
-    private (int IntegerOffset, int? TextOffset)? rootKey;
+    private (int IntegerOffset, int? TextOffset, NativeDeclaration? Attribute)? rootKey;
     private bool HasRootIdentityConstraint => rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null;
 
-    private void AssessRootKey(ImmutableArray<NativeElementState>.Builder elements, CancellationToken cancellationToken)
+    private void AssessRootKey(ImmutableArray<NativeElementState>.Builder elements,
+        ImmutableArray<NativeElementState>.Builder attributes, CancellationToken cancellationToken)
     {
         if (rootKey is not { } fields) return;
-        var values = new HashSet<(BigInteger Integer, string? Text)>();
+        BigInteger?[]? attributeValues = null;
+        if (fields.Attribute is { } declaration)
+        {
+            attributeValues = new BigInteger?[elements.Count];
+            foreach (var attribute in attributes)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (ReferenceEquals(attribute.Declaration, declaration))
+                    attributeValues[attribute.OwnerElementIndex] = attribute.IntegerValue;
+            }
+        }
+        var values = new HashSet<(BigInteger Integer, string? Text, BigInteger? Attribute)>();
         // Each selected owner contributes its own state followed by two required scalar child states.
         for (var index = 1; index < elements.Count; index += 3)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var integer = elements[index + fields.IntegerOffset].IntegerValue;
             var text = fields.TextOffset is { } offset ? elements[index + offset].StringValue : null;
-            Check(integer.HasValue && (fields.TextOffset is null || text is not null), "Key requires every selected field.");
-            Check(values.Add((integer!.Value, text)), "Key constraint has a duplicate value tuple.");
+            var attribute = attributeValues?[index];
+            Check(integer.HasValue && (fields.TextOffset is null || text is not null) &&
+                (fields.Attribute is null || attribute.HasValue), "Key requires every selected field.");
+            Check(values.Add((integer!.Value, text, attribute)), "Key constraint has a duplicate value tuple.");
         }
     }
 
@@ -441,22 +456,22 @@ internal sealed partial class NativeDecimalSchema
             Require(container is not null && AdmitsRepeatedNamedContent(local, container) &&
                 container.AttributeWildcard is null && !container.ClosedDefaultAttributeOptOut,
                 "Attribute uniqueness requires an admitted named attributed particle.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var firstPath = ReadUniqueField(members[1]);
-            var secondPath = ReadUniqueField(members[2]);
+            var firstPath = ReadIdentityField(members[1]);
+            var secondPath = ReadIdentityField(members[2]);
             if (firstPath == "." || secondPath == ".")
             {
                 Require(ReferenceEquals(child.Type.ContentType, integerType) && firstPath != secondPath,
                     "Unique self field requires built-in integer content and an integer attribute.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
-                var integerField = BindUniqueAttribute(firstPath == "." ? secondPath : firstPath, container!.AttributeUses);
+                var integerField = BindIdentityAttribute(firstPath == "." ? secondPath : firstPath, container!.AttributeUses);
                 Require(ReferenceEquals(integerField.Type, integerType),
                     "Unique self field requires an integer attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
                 plan.rootAttributeUnique = (integerField, null);
                 return;
             }
 
-            var first = BindUniqueAttribute(firstPath, container!.AttributeUses);
-            var second = BindUniqueAttribute(secondPath, container.AttributeUses);
+            var first = BindIdentityAttribute(firstPath, container!.AttributeUses);
+            var second = BindIdentityAttribute(secondPath, container.AttributeUses);
             Require(!ReferenceEquals(first, second),
                 "Unique requires separate integer and string attribute fields.", NativeDecimalUnsupportedReason.DeclarationShape);
             plan.rootAttributeUnique = first.Type.IsInteger ? (first, second) : (second, first);
@@ -465,17 +480,25 @@ internal sealed partial class NativeDecimalSchema
         void CompileRootKey(XElement local, NativeDeclaration owner, List<XElement> members, NativeDecimalSchema plan)
         {
             var container = owner.Container;
-            Require(container is not null && container.AttributeUses.IsEmpty && AdmitsRepeatedNamedSequence(local, container) &&
+            Require(container is not null && AdmitsRepeatedNamedSequence(local, container) &&
                 container.Children.All(child => child.ExpandedName != owner.ExpandedName),
                 "Key selector requires a sole named two-child sequence and cannot select a field child.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             var terminals = container!.Children;
             int integerOffset = 0;
             int? textOffset = null;
+            NativeDeclaration? attributeField = null;
             foreach (var field in members.Skip(1))
             {
-                Attributes(field, "xpath");
-                Require(Elements(field).Count == 0, "Key field children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var path = ReadIdentityField(field);
+                if (path.StartsWith('@'))
+                {
+                    Require(attributeField is null, "Key admits one integer attribute field.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    attributeField = BindIdentityAttribute(path, container.AttributeUses);
+                    Require(ReferenceEquals(attributeField.Type, integerType),
+                        "Key attribute field must have built-in integer type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    continue;
+                }
                 var name = ResolveIdentityConstraintName(field);
                 var offset = terminals[0].ExpandedName == name ? 1 : terminals[1].ExpandedName == name ? 2 : 0;
                 Require(offset != 0, "Key field must select a required child.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -491,24 +514,26 @@ internal sealed partial class NativeDecimalSchema
                 }
             }
             Require(integerOffset != 0, "Key requires an integer child field.", NativeDecimalUnsupportedReason.DeclarationShape);
-            plan.rootKey = (integerOffset, textOffset);
+            Require(container.AttributeUses.IsEmpty || attributeField is not null,
+                "Key on an attributed sequence must use its integer attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.rootKey = (integerOffset, textOffset, attributeField);
         }
 
-        string ReadUniqueField(XElement field)
+        string ReadIdentityField(XElement field)
         {
             Attributes(field, "xpath");
             var path = Collapse((string?)field.Attribute("xpath") ?? "");
             Require(path.Length <= 256 && Elements(field).Count == 0,
-                "Unique field is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Identity constraint field is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             return path;
         }
 
-        NativeDeclaration BindUniqueAttribute(string path, ImmutableArray<NativeDeclaration> uses)
+        NativeDeclaration BindIdentityAttribute(string path, ImmutableArray<NativeDeclaration> uses)
         {
             Require(path.Length > 1 && path[0] == '@',
-                "Unique field must name a direct unqualified attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Identity constraint field must name a direct unqualified attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
             var use = uses.FirstOrDefault(candidate => candidate.Name == path[1..]);
-            Require(use is not null, "Unique field must name a declared attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(use is not null, "Identity constraint field must name a declared attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
             return use!;
         }
 

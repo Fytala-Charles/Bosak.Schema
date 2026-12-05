@@ -1792,3 +1792,7 @@ The root key compiler binds qualified field names to required child positions of
 ## Extended named two-child occurrence with an optional attribute - 5 December 2026
 
 The repeated named two-child plan reserves one attribute slot for the optional local integer attribute, using the existing per-document budget and original-state owner index. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+Mixed root keys bind the local attribute to its canonical declaration and join its assessed value to the required integer child using the selected owner index. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
