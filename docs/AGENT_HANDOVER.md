@@ -2048,3 +2048,7 @@ The local two-child repetition candidate follows pushed qualification commit `43
 ## Root keys over required scalar children - 5 December 2026
 
 The local root key slice follows pushed repetition commit `a41a8765`. Next isolate mixed child and attribute keys in s3_11_2v04i and s3_11_2ii05i before adding keyref. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Mixed child-and-attribute key preflight - 5 December 2026
+
+Both facades isolate the mixed key attribute-field rejection in catalog assembly and the optional integer attribute restriction on the unbounded named particle. The finite controls verify that the attribute is optional before the key is applied. Next qualify the repeated attributed particle. [Probe evidence and contract](schema-identity-unique-preflight/MIXED-KEY-NEXT-CONTRACT.md)
