@@ -1788,3 +1788,7 @@ A sole repeated named sequence with one required integer and one required string
 ## Root keys over required scalar children - 5 December 2026
 
 The root key compiler binds qualified field names to required child positions of the admitted named sequence. Assessment compares the existing scalar values before issuing document facts. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The repeated named two-child plan reserves one attribute slot for the optional local integer attribute, using the existing per-document budget and original-state owner index. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)

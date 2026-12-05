@@ -100,6 +100,7 @@
 //                      | Charles Korthout | 0.84  | 05-12-2026     | Bind and assess unique integer attribute and self-field tuples                           |
 //                      | Charles Korthout | 0.85  | 05-12-2026     | Budget repeated named sequences with two required scalar children                        |
 //                      | Charles Korthout | 0.86  | 05-12-2026     | Bind root key fields to the required scalar children and assess typed keys               |
+//                      | Charles Korthout | 0.87  | 05-12-2026     | Reserve one optional integer attribute per repeated named sequence                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -464,7 +465,7 @@ internal sealed partial class NativeDecimalSchema
         void CompileRootKey(XElement local, NativeDeclaration owner, List<XElement> members, NativeDecimalSchema plan)
         {
             var container = owner.Container;
-            Require(container is not null && AdmitsRepeatedNamedSequence(local, container) &&
+            Require(container is not null && container.AttributeUses.IsEmpty && AdmitsRepeatedNamedSequence(local, container) &&
                 container.Children.All(child => child.ExpandedName != owner.ExpandedName),
                 "Key selector requires a sole named two-child sequence and cannot select a field child.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
@@ -961,7 +962,10 @@ internal sealed partial class NativeDecimalSchema
             local.Attribute("ref") is null && local.Attribute("type") is not null &&
             local.Attribute("block") is null && !HasValueConstraint(local) &&
             plan.Root.Type is { Name: not null, ContentType: null, MixedContent: false, EmptyContent: false } &&
-            !plan.ClosedDefaultAttributeOptOut && plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null &&
+            !plan.ClosedDefaultAttributeOptOut && plan.AttributeWildcard is null &&
+            (plan.AttributeUses.IsEmpty ||
+             plan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } use] &&
+             ReferenceEquals(use.Type, integerType) && ReferenceEquals(use, use.CanonicalDeclaration)) &&
             plan.Interleave is null && plan.ChoiceMinimum is null && plan.AllMinimum is null &&
             plan.assertions.IsEmpty && plan.integerAssertions.IsEmpty && plan.integerListAssertions.IsEmpty &&
             plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&

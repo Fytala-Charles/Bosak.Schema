@@ -2052,3 +2052,7 @@ The local root key slice follows pushed repetition commit `a41a8765`. Next isola
 ## Mixed child-and-attribute key preflight - 5 December 2026
 
 Both facades isolate the mixed key attribute-field rejection in catalog assembly and the optional integer attribute restriction on the unbounded named particle. The finite controls verify that the attribute is optional before the key is applied. Next qualify the repeated attributed particle. [Probe evidence and contract](schema-identity-unique-preflight/MIXED-KEY-NEXT-CONTRACT.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The local attributed repetition candidate follows pushed probe commit `6e659cc4`. Next allow a direct unqualified integer attribute through the key field binder, pair it with the required integer child on the same owner, and enforce key field presence. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)

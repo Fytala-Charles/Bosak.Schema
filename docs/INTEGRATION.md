@@ -1840,3 +1840,7 @@ The bounded repeated named element-only shape accepts up to eight instances of i
 ## Root keys over required scalar children - 5 December 2026
 
 A root key can select the sole named repeated two-child sequence and compare the required integer child alone or together with the required string child. The descendant selector abbreviation is admitted when it can match only those sequence owners. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The bounded named two-child particle admits one optional unqualified integer attribute. The two scalar children still limit assessment to eight occurrences under the existing native budget. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)

@@ -350,3 +350,7 @@ Both native facades qualify the isolated repeated two-child controls and disting
 ## Root keys over required scalar children - 5 December 2026
 
 Both native facades accept s3_11_2v03i and reject the duplicate in s3_11_2ii04i. Controls cover typed duplicate comparison, omitted required fields, catalog QName binding and selector scope. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+Both native facades qualify the isolated repeated attributed particle. All 806 frozen observations match, and the unchanged original mixed keys still reach the attribute field refusal. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
