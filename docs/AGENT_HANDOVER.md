@@ -2016,3 +2016,7 @@ Both facades reproduce the native compile refusal for s3_11_2v01i and s3_11_2ii0
 ## Root integer uniqueness - 5 December 2026
 
 The local integer uniqueness slice qualifies both unchanged W3C cases on the beta.7 baseline. Next review the remaining unique fixtures and isolate which can reuse this check with additional selector namespace bindings. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Compound uniqueness preflight - 5 December 2026
+
+The pinned W3C test set has three remaining unique cases with compound fields. Both facades isolate two prerequisites before tuple comparison, namely attributes on integer simple-content extensions and bounded processing of repeated named simple-content elements. Start with the integer extension and finite controls. [Compound probe evidence and contract](schema-identity-unique-preflight/COMPOUND-NEXT-CONTRACT.md)
