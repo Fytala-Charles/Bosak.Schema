@@ -2036,3 +2036,7 @@ The local two-attribute uniqueness slice follows pushed repetition commit `d05ea
 ## Root uniqueness with an integer attribute and self field - 5 December 2026
 
 The local mixed-field uniqueness candidate follows pushed commit `909ce3b4`. Both facades now match all five original unique fixtures in the pinned set. Next compare the combined slice against signed beta.7, including the three compound originals, before changing key or keyref behavior. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Combined unique qualification - 5 December 2026
+
+The local beta.8 preview from pushed source commit `427a32df` matches all five original unique outcomes through both native facades. Exactly two of 806 frozen observations changed against signed beta.7. The first key controls isolate extended occurrence of a named element-only particle with two scalar children. [Comparison and next contract](schema-identity-unique-preflight/COMBINED-QUALIFICATION.md)
