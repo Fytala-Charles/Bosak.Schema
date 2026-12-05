@@ -1,0 +1,26 @@
+{
+  "candidatePackageSha256": "956a86e1713a9614348a430d672885052638619f99f1b9a4e5bf742516034cd0",
+  "legacy": {
+    "commit": "c953ebe0057bea1616d3e4f891f7b0a5fc4bd99b",
+    "passedPerLane": 124,
+    "onlySchemaDllChanged": true
+  },
+  "publishedAlpha": {
+    "commit": "1783d1a99b37e206b10592c24b3a5fa3ac126969",
+    "archiveSha256": "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722",
+    "signatureVerified": true,
+    "passedPerLane": 23,
+    "upgradeIdentityMatchesConsumer": true,
+    "expectedCoreVersionChanged": "1.81.2 to 1.86.0"
+  },
+  "trxSha256": {
+    "legacy-control": "9f14601e0cc599aff534f25fdf5587b7da794c16b609922ca34cbb8e3e1ab6ba",
+    "legacy-candidate": "1e61d28962b3aa574172536547f1dd15733aa92e6fecf6aea7cd5d98336348f3",
+    "published-control": "6cf0650780d8d4f834e049599da485cd5794194695670ab2b4fc51a01fb6bc1b",
+    "published-qualified": "18d64f37064337c7694a66f2ece20bd62d6f05ea35432d60be8b316a0ae7168e"
+  },
+  "controllerChecks": {
+    "python": 33,
+    "node": 22
+  }
+}

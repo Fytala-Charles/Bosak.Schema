@@ -1996,3 +1996,7 @@ The local global-selector candidate follows pushed restriction commit `4b463dc6`
 ## Local beta.7 package readiness - 4 December 2026
 
 The local beta.7 preview from pushed source commit `91940af1` preserves the reflected API and signed Core dependency closure. Comparing the exact package assemblies admits only cta0042.v01 and typeAlternatives_006_2 in 806 frozen observations. [Readiness and remaining controller work](schema-056-beta7-readiness/README.md)
+
+## Beta.7 controller draft - 5 December 2026
+
+Readiness evidence is on the source branch at `88c03ec6`. The separate release-controller draft pins the qualified source at `91940af1` and adopts the measured test counts. Hosted preparation requires the source and controller on main and the reviewed source tag. [Readiness and controller gates](schema-056-beta7-readiness/README.md)
