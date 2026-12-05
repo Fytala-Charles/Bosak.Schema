@@ -85,3 +85,7 @@ The local preview passed 2,360 internal tests and 29,886 package-only tests. Its
 ## Published beta.6 baseline
 
 NuGet accepted the reviewed beta.6 package. A fresh registry download passed repository-signature verification and matched every reviewed package entry. [Publication receipt](../schema-056-beta6/PUBLICATION.json) [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.6) [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.6)
+
+## Local beta.7 package readiness - 4 December 2026
+
+The local beta.7 preview advances two conditional type assignment cases from Unsupported to Valid against the signed beta.6 baseline. The readiness dossier records the package identity and compatibility checks. [Local readiness](../schema-056-beta7-readiness/README.md)

@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "version": "0.56.0-beta.6",
+    "packageSha256": "9f3d4496011b7a0bdd88edc442a7d3b14002915d323c4a09d3d87f673bedee95",
+    "assemblySha256": "b0b15e8b435bda321dfd8512007bac3ea6a996d60cb32abff6a76fd1a9f23874",
+    "repositorySignatureVerified": true
+  },
+  "candidate": {
+    "version": "0.56.0-beta.7",
+    "packageSha256": "956a86e1713a9614348a430d672885052638619f99f1b9a4e5bf742516034cd0",
+    "assemblySha256": "a7e6353ef8fcd7546b47dbaecb42a0e2d4a99038f2208ef14416546ef3ad1872",
+    "sourceCommit": "91940af1c721e99b3d13ed3228e0ae95336376a1",
+    "signed": false
+  },
+  "suites": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "CTA/cta0042/cta0042.v01",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "CTA/cta0042/cta0042.v01",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changes": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changes": []
+    }
+  ]
+}

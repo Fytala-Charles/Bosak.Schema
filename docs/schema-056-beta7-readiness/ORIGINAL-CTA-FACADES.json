@@ -1,0 +1,116 @@
+[
+  {
+    "lane": "signed-beta6",
+    "rows": [
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "stage": "diagnostic",
+        "caseId": "CTA/cta0042/cta0042.v01",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Inline and named types cannot coexist.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "stage": "diagnostic",
+        "caseId": "CTA/cta0042/cta0042.v01",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Inline and named types cannot coexist.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "stage": "diagnostic",
+        "caseId": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected sequence, admitted attributes then zero to eight assertions.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "stage": "diagnostic",
+        "caseId": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected sequence, admitted attributes then zero to eight assertions.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "lane": "local-beta7",
+    "rows": [
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "stage": "diagnostic",
+        "caseId": "CTA/cta0042/cta0042.v01",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      },
+      {
+        "id": "CTA/cta0042/cta0042.v01",
+        "stage": "diagnostic",
+        "caseId": "CTA/cta0042/cta0042.v01",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      },
+      {
+        "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "stage": "diagnostic",
+        "caseId": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      },
+      {
+        "id": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "stage": "diagnostic",
+        "caseId": "CTA/typeAlternatives_006/typeAlternatives_006_2",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      }
+    ]
+  }
+]
