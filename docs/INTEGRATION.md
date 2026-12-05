@@ -1824,3 +1824,7 @@ A bounded named integer simple-content type accepts one optional unqualified int
 ## Extended named content occurrence - 5 December 2026
 
 A sole bounded-profile sequence particle with named integer simple content or empty content can declare an extended maximum. With the two supported attributes the assessment covers up to sixteen occurrences. A larger valid sequence receives the existing representation capacity refusal. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+The bounded root unique selector can compare an optional integer and optional string attribute on the same selected child. Missing fields omit the tuple. Empty strings participate, and integer lexical aliases compare as the same value. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)

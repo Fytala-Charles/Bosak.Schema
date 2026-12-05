@@ -96,6 +96,7 @@
 //                      | Charles Korthout | 0.80  | 04-12-2026     | Compile a bounded Boolean-cast alternative on a global declaration                       |
 //                      | Charles Korthout | 0.81  | 05-12-2026     | Compile root-scoped uniqueness for native integer children                               |
 //                      | Charles Korthout | 0.82  | 05-12-2026     | Budget repeated attributed integer-content and empty particles                                           |
+//                      | Charles Korthout | 0.83  | 05-12-2026     | Bind two unique attribute fields to their canonical declarations                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -120,6 +121,31 @@ internal sealed partial class NativeDecimalSchema
     private InheritedComplexAlternative? inheritedComplexAlternative;
     private InheritedComplexAlternative? globalBooleanAlternative;
     private bool rootIntegerUnique;
+    private (NativeDeclaration Integer, NativeDeclaration Text)? rootAttributeUnique;
+    private bool HasRootUnique => rootIntegerUnique || rootAttributeUnique is not null;
+
+    private void AssessRootAttributeUnique(int ownerCount, ImmutableArray<NativeElementState>.Builder attributes,
+        CancellationToken cancellationToken)
+    {
+        if (rootAttributeUnique is not { } fields) return;
+        var owners = new (BigInteger? Integer, string? Text)[ownerCount];
+        foreach (var attribute in attributes)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ref var owner = ref owners[attribute.OwnerElementIndex];
+            if (ReferenceEquals(attribute.Declaration, fields.Integer))
+                owner.Integer = attribute.IntegerValue;
+            else if (ReferenceEquals(attribute.Declaration, fields.Text))
+                owner.Text = attribute.StringValue;
+        }
+        var values = new HashSet<(BigInteger, string)>();
+        foreach (var owner in owners)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (owner.Integer is { } integer && owner.Text is { } text)
+                Check(values.Add((integer, text)), "Unique constraint has a duplicate attribute tuple.");
+        }
+    }
     internal NativeDecimalSchema? GlobalBooleanAlternativePlan => globalBooleanAlternative?.Plan;
 
     private NativeDecimalSchema? SelectGlobalBooleanAlternative(XElement element)
@@ -340,38 +366,66 @@ internal sealed partial class NativeDecimalSchema
                 var complex = unique is null ? Single(element!, "complexType") : element!.Element(Xs + "complexType")!;
                 Attributes(complex, "mixed", "defaultAttributesApply");
                 plan = Complex(complex, new NativeDeclaration(name, MixedComplexType(complex, null, targetNamespace), 1, 1, targetNamespace));
-                if (unique is not null) CompileRootIntegerUnique(element!, complex, unique, plan);
+                if (unique is not null) CompileRootUnique(element!, complex, unique, plan);
             }
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
             substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
 
-        void CompileRootIntegerUnique(XElement element, XElement complex, XElement unique, NativeDecimalSchema plan)
+        void CompileRootUnique(XElement element, XElement complex, XElement unique, NativeDecimalSchema plan)
         {
             Attributes(element, "name");
             Attributes(complex);
             Attributes(unique, "name");
             Check(uniqueNames.Add(Name(unique)), "Duplicate identity-constraint name.");
-            Require(schema.Attribute("defaultAttributes") is null && Elements(complex) is [var sequence] &&
-                sequence.Name == Xs + "sequence" && Elements(sequence) is [var local] &&
-                local.Name == Xs + "element" && local.Attribute("ref") is null &&
-                plan.Children is [{ IsNillable: false, ValueConstraint: null, Container: null } child] &&
-                ReferenceEquals(child.Type, integerType),
-                "Unique requires one direct built-in integer particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(schema.Attribute("defaultAttributes") is null &&
+                plan.Children is [{ IsNillable: false, ValueConstraint: null }],
+                "Unique requires one direct particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var sequence = Single(complex, "sequence");
+            var local = Single(sequence, "element");
+            Require(local.Attribute("ref") is null, "Unique requires a local particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var child = plan.Children[0];
             var members = Elements(unique);
-            Require(members is [var selectorMember, var fieldMember] &&
-                selectorMember.Name == Xs + "selector" && fieldMember.Name == Xs + "field",
-                "Unique requires one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(members.Count is 2 or 3 && members[0].Name == Xs + "selector" &&
+                members.Skip(1).All(field => field.Name == Xs + "field"),
+                "Unique requires one selector and one or two fields.", NativeDecimalUnsupportedReason.DeclarationShape);
             var selector = members[0];
-            var field = members[1];
             Attributes(selector, "xpath");
+            Require(Elements(selector).Count == 0 && ResolveIntegerUniqueSelector(selector) == child.ExpandedName,
+                "Unique requires a matching child selector.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            if (members.Count == 2)
+            {
+                var field = members[1];
+                Attributes(field, "xpath");
+                Require(child.Container is null && ReferenceEquals(child.Type, integerType) &&
+                    Elements(field).Count == 0 && Collapse((string?)field.Attribute("xpath") ?? "") == ".",
+                    "Unique requires a direct built-in integer particle and self field.", NativeDecimalUnsupportedReason.DeclarationShape);
+                plan.rootIntegerUnique = true;
+                return;
+            }
+
+            var container = child.Container;
+            Require(container is not null && AdmitsRepeatedNamedContent(local, container) &&
+                container.AttributeWildcard is null && !container.ClosedDefaultAttributeOptOut,
+                "Attribute uniqueness requires an admitted named attributed particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var first = BindUniqueAttribute(members[1], container!.AttributeUses);
+            var second = BindUniqueAttribute(members[2], container.AttributeUses);
+            Require(!ReferenceEquals(first, second),
+                "Unique requires separate integer and string attribute fields.", NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.rootAttributeUnique = first.Type.IsInteger ? (first, second) : (second, first);
+        }
+
+        NativeDeclaration BindUniqueAttribute(XElement field, ImmutableArray<NativeDeclaration> uses)
+        {
             Attributes(field, "xpath");
-            Require(Elements(selector).Count == 0 && Elements(field).Count == 0 &&
-                Collapse((string?)field.Attribute("xpath") ?? "") == "." &&
-                ResolveIntegerUniqueSelector(selector) == plan.Children[0].ExpandedName,
-                "Unique requires a matching child selector and self field.", NativeDecimalUnsupportedReason.DeclarationShape);
-            plan.rootIntegerUnique = true;
+            var path = Collapse((string?)field.Attribute("xpath") ?? "");
+            Require(path.Length is > 1 and <= 256 && path[0] == '@' && Elements(field).Count == 0,
+                "Unique field must name a direct unqualified attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var use = uses.FirstOrDefault(candidate => candidate.Name == path[1..]);
+            Require(use is not null, "Unique field must name a declared attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return use!;
         }
 
         NativeDecimalSchema Resolve(XName name)
@@ -978,7 +1032,7 @@ internal sealed partial class NativeDecimalSchema
         CheckConcreteDeclaration(declaration);
         Require(isRoot || plan.globalBooleanAlternative is null,
             "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-        Require(isRoot || !plan.rootIntegerUnique,
+        Require(isRoot || !plan.HasRootUnique,
             "Unique below the document root is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, effectiveType) is { } nilled)

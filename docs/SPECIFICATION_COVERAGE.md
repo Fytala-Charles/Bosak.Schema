@@ -334,3 +334,7 @@ Both attributed integer controls qualify through both native facades. All 806 fr
 ## Extended named content occurrence - 5 December 2026
 
 Both native facades qualify the isolated repeated-content controls, including sixteen attributed values, capacity refusal at seventeen and schema maximum enforcement. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+Both native facades match the original two-attribute outcomes. The authored controls verify actual integer comparison, ordinal string comparison, missing fields, and owner separation. The existing 806 frozen observations match the previous candidate. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)

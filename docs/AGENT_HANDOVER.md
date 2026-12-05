@@ -2028,3 +2028,7 @@ The local attributed-integer candidate follows pushed probe commit `547de335`. N
 ## Extended named content occurrence - 5 December 2026
 
 The local named repetition slice follows pushed commit `bffc7138`. All three original compound cases now reach the unique constraint check. Next qualify two-field tuples over the selected children, starting with the two attribute fields. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+The local two-attribute uniqueness slice follows pushed repetition commit `d05eac96`. The two unchanged attribute-tuple cases qualify. Next add the integer attribute and integer self pair for s3_11_2ii03i. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
