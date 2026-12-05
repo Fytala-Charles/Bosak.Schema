@@ -1826,3 +1826,7 @@ The expanded W3C department and employee sequence structure is admitted under sh
 ## Attribute-backed key on the shared root - 5 December 2026
 
 The expanded W3C shared-sequence profile now covers the third, attribute-backed root key. Binding the two references together remains pending. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+Both original W3C fixtures now receive their expected assessment outcome with all three keys and both references present on the shared root. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)

@@ -1868,3 +1868,7 @@ Both native assessment facades can assess the expanded repeated scalar sequences
 ## Attribute-backed key on the shared root - 5 December 2026
 
 With three admitted root keys, the first owner’s optional unqualified integer attribute becomes required on every selected owner. Integer aliases count as duplicates within that key. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+Both native assessment facades can enforce two root references from distinct required integer children to the element-backed and attribute-backed keys on the first owner. Matching uses the referenced key’s typed value set. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)

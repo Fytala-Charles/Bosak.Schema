@@ -2088,3 +2088,7 @@ The local expanded shared sequence follows pushed preflight commit `457379aa`. N
 ## Attribute-backed key on the shared root - 5 December 2026
 
 The local attribute-backed root key follows pushed shared occurrence commit `d75c64aa`. Next allow both root references and replay the unchanged W3C pair, including the missing employee ID reference to 22. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+The local two-reference candidate follows pushed attribute-key commit `22b85cfa`. All 13 pinned identity-constraint cases now match through both facades. Next qualify a fresh local beta.8 package against signed beta.7 and use a broader pinned inventory to identify the next unsupported family. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)

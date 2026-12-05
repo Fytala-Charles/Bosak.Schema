@@ -1816,3 +1816,7 @@ The closed shared-occurrence plan admits the expanded pair of named scalar seque
 ## Attribute-backed key on the shared root - 5 December 2026
 
 The shared root identity plan can bind a third key to the first owner’s original optional integer attribute. The identity pass uses assessed attribute states indexed by owner and checks presence and value-space uniqueness. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+The expanded root identity plan resolves two references to separate compiled key sets and validates each reference after collecting all typed keys. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
