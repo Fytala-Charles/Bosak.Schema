@@ -1822,3 +1822,7 @@ The bounded root keyref advances XSD 1.1 identity-constraint coverage. Both orig
 ## Expanded shared occurrence for department and employee - 5 December 2026
 
 The expanded W3C department and employee sequence structure is admitted under shared occurrence budgeting. The attribute-backed key and second reference still require implementation. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+The expanded W3C shared-sequence profile now covers the third, attribute-backed root key. Binding the two references together remains pending. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)

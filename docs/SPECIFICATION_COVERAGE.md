@@ -374,3 +374,7 @@ The unchanged `s3_11_2v05i` and `s3_11_2ii06i` fixtures, pinned at W3C xsdtests 
 ## Expanded shared occurrence for department and employee - 5 December 2026
 
 The expanded sequence structure from the W3C `s3_11_2v06i` and `s3_11_2ii07i` fixtures is admitted with identity constraints removed. The unchanged fixtures still require the additional root key and reference bindings. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+Both facades qualify the three root keys from `s3_11_2v06i` and `s3_11_2ii07i` with keyrefs removed. An absent attribute or a duplicate typed attribute key invalidates the instance. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)

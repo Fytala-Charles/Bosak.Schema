@@ -2084,3 +2084,7 @@ The root keyref slice is pushed at `2f0d8022`. Both facades agree on the new pro
 ## Expanded shared occurrence for department and employee - 5 December 2026
 
 The local expanded shared sequence follows pushed preflight commit `457379aa`. Next bind the third root key to the original department attribute declaration, enforce its presence for every selected owner and check typed duplicates. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+The local attribute-backed root key follows pushed shared occurrence commit `d75c64aa`. Next allow both root references and replay the unchanged W3C pair, including the missing employee ID reference to 22. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)

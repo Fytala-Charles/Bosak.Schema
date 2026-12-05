@@ -1864,3 +1864,7 @@ Both native assessment facades support a root keyref from the second owner?s req
 ## Expanded shared occurrence for department and employee - 5 December 2026
 
 Both native assessment facades can assess the expanded repeated scalar sequences with a single optional unqualified integer attribute on the first owner and a fifth required integer child on the second. Element scalars still share a sixteen-slot capacity. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+With three admitted root keys, the first owner’s optional unqualified integer attribute becomes required on every selected owner. Integer aliases count as duplicates within that key. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)

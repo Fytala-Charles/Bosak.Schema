@@ -1812,3 +1812,7 @@ The closed shared-sequence plan binds the root keyref by expanded name to the fi
 ## Expanded shared occurrence for department and employee - 5 December 2026
 
 The closed shared-occurrence plan admits the expanded pair of named scalar sequences and accounts for the first owner?s optional attribute in the static representation estimate. The dynamic capacity remains sixteen element scalars. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+The shared root identity plan can bind a third key to the first owner’s original optional integer attribute. The identity pass uses assessed attribute states indexed by owner and checks presence and value-space uniqueness. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
