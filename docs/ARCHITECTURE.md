@@ -1732,3 +1732,31 @@ A finite nested owner evaluates the type table from its assessed integer attribu
 ## Extended inherited integer alternatives - 4 December 2026
 
 The extended sequence budget admits the bounded inherited integer table because each branch and fallback contributes at most one value per repeated owner. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+A bounded named string simple-content restriction retains the compiled optional integer attribute use from its base and creates a separate governing type and atomic restriction. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+String assertion predicates use the existing bounded integer and double parsers, and the catalog checks their target prefix before assembly. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+The named complex simple-content restriction binds one castability assertion through the shared string facet compiler and retains the base plan’s canonical attribute use. Catalog assembly checks the assertion target prefix in its original source. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+Each fixed local declaration holds its own ordered type table. The sequence assessor picks a compiled simple-content plan from the original attribute value and retains the original declaration in the assessed facts. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The sequence compiler admits matching expanded names for fixed-one local positions with the same declared type and equivalent ordered lexical tables. The assessor consumes one element for each position and retains the original declaration for each assessed fact. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+A bounded named complex-content restriction compiles its own local sequence, checks that the sequence narrows the named base, and reuses the base plan’s optional Boolean attribute use. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+Global Boolean selection chooses the sequence plan before assessment, using the original root attribute. Core projection registers the selected plan’s source child declarations and keeps the declared root component. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

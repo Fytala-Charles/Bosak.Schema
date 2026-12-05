@@ -51,6 +51,7 @@
 //                      | Charles Korthout | 0.37 | 27-11-2026     | Preserve anonymous decimal/text bases and original facet source identities.              |
 //                      | Charles Korthout | 0.38 | 28-11-2026 | Admit original named integer bases through existing exact inherited facets. |
 //                      | Charles Korthout | 0.39  | 01-12-2026     | Carry integer assertion facets through named restrictions                                |
+//                      | Charles Korthout | 0.40  | 04-12-2026     | Carry native numeric limits into text facet compilation                                   |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -99,7 +100,7 @@ internal sealed partial class NativeDecimalSchema
             if (newBase.DurationKind is { } durationKind) return new NativeType(name, false, namespaceUri, durationKind: durationKind, baseName: baseName, derivationBase: newBase,
                 durationFacets: NativeDurationFacets.Compile(restriction, durationKind, limits, maxStringCharacters.Value, patternCompilation, newBase.DurationFacets));
             if (newBase.IsUri) return new NativeType(name, false, namespaceUri, isUri: true, textKind: NativeTextKind.Token, baseName: baseName, derivationBase: newBase,
-                textFacets: NativeTextFacets.Compile(restriction, newBase, maxStringCharacters.Value, patternCompilation));
+                textFacets: NativeTextFacets.Compile(restriction, newBase, maxStringCharacters.Value, patternCompilation, limits));
             if (newBase.FloatingKind is { } kind) return new NativeType(name, false, namespaceUri, floatingKind: kind, baseName: baseName, derivationBase: newBase,
                 floatingFacets: NativeFloatingFacets.Compile(restriction, kind, maxStringCharacters.Value, patternCompilation, newBase.FloatingFacets));
         }
@@ -143,7 +144,7 @@ internal sealed partial class NativeDecimalSchema
         }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var textBase) && textBase.IsString)
             return new NativeType(name, false, namespaceUri, isString: true, textKind: textBase.TextKind,
-                textFacets: NativeTextFacets.Compile(restriction, textBase, maxStringCharacters.Value, patternCompilation), baseName: baseName, derivationBase: textBase);
+                textFacets: NativeTextFacets.Compile(restriction, textBase, maxStringCharacters.Value, patternCompilation, limits), baseName: baseName, derivationBase: textBase);
         if (maxStringCharacters is not null && baseName == Xs + "integer")
             return new NativeType(name, false, namespaceUri, isInteger: true,
                 integerFacets: NativeIntegerFacets.Compile(restriction, limits), baseName: baseName);

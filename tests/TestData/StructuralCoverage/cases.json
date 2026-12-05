@@ -3,6 +3,181 @@
   "behavioralContractsNotFeatures": true,
   "cases": [
     {
+      "id": "string-castability-expression-capacity",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r> +0042 </r>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "string-castability-integer-signed",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r> +0042 </r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-integer-negative",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>-44</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-integer-decimal",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>1.0</r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "string-castability-integer-exponent",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>1e2</r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "string-castability-integer-empty",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "string-castability-integer-unicode-digit",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>\u0661</r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "string-castability-integer-capacity",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "string-castability-double-exponent",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r> -1.5e+02 </r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-double-overflow",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>1e999</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-double-nan",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>NaN</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-double-infinity",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>+INF</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-double-negative-infinity",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>-INF</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-double-wrong-case",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>nan</r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "string-castability-double-empty",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r></r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "string-castability-double-capacity",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</r>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "string-castability-aliased-prefix",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:d=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as d:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>1</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "string-castability-wrong-prefix",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:d=\"urn:other\"><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as d:integer\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>1</r>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "string-castability-other-target",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" ><xs:simpleType name=\"T\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:decimal\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"T\"/></xs:schema>",
+      "instance": "<r>1</r>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "retained-string-restriction-present",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'><xs:attribute name='type' type='xs:integer'/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name='Derived'><xs:simpleContent><xs:restriction base='Base'/></xs:simpleContent></xs:complexType><xs:element name='r' type='Derived'/></xs:schema>",
+      "instance": "<r type='01'> raw </r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "retained-string-restriction-absent",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'><xs:attribute name='type' type='xs:integer'/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name='Derived'><xs:simpleContent><xs:restriction base='Base'/></xs:simpleContent></xs:complexType><xs:element name='r' type='Derived'/></xs:schema>",
+      "instance": "<r>raw</r>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "retained-string-restriction-bad-lexical",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'><xs:attribute name='type' type='xs:integer'/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name='Derived'><xs:simpleContent><xs:restriction base='Base'/></xs:simpleContent></xs:complexType><xs:element name='r' type='Derived'/></xs:schema>",
+      "instance": "<r type='1.0'>raw</r>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "retained-string-restriction-required-base",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'><xs:attribute name='type' type='xs:integer' use='required'/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name='Derived'><xs:simpleContent><xs:restriction base='Base'/></xs:simpleContent></xs:complexType><xs:element name='r' type='Derived'/></xs:schema>",
+      "instance": "<r/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "retained-string-restriction-default-base",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'><xs:attribute name='type' type='xs:integer' default='1'/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name='Derived'><xs:simpleContent><xs:restriction base='Base'/></xs:simpleContent></xs:complexType><xs:element name='r' type='Derived'/></xs:schema>",
+      "instance": "<r/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
+      "id": "retained-string-restriction-facet",
+      "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:complexType name='Base'><xs:simpleContent><xs:extension base='xs:string'><xs:attribute name='type' type='xs:integer'/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name='Derived'><xs:simpleContent><xs:restriction base='Base'><xs:assertion test='$value'/></xs:restriction></xs:simpleContent></xs:complexType><xs:element name='r' type='Derived'/></xs:schema>",
+      "instance": "<r/>",
+      "compile": "Unsupported",
+      "outcome": null
+    },
+    {
       "id": "extended-integer-cta-original",
       "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->\n\n<xs:element name=\"root\">\n     <xs:complexType>\n           <xs:sequence>\n                <xs:element name=\"Meeting\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"beverage\" type=\"xs:anyType\">\n                              <xs:alternative test=\"@end-time &lt;= 10\" type=\"xs:string\" />\n                              <xs:alternative test=\"@end-time > 10\" type=\"xs:integer\" />\n                            </xs:element>\n                        </xs:sequence>\n                        <xs:attribute name=\"end-time\" type=\"xs:integer\" inheritable=\"true\" />\n                    </xs:complexType>\n                </xs:element>\n           </xs:sequence>\n     </xs:complexType>\n</xs:element>\n\n\t\n\t\n</xs:schema>\n\n",
       "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v11.xsd\">\n\n\t<Meeting end-time=\"1\">\n\t\t<beverage>abc</beverage>\n\t</Meeting>\n\n\t<Meeting end-time=\"11\">\n\t\t<beverage>123</beverage>\n\t</Meeting>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : attribute declarations can now be marked {inheritable}\n-->",
@@ -2000,6 +2175,285 @@
       "contract": "notation public identifier outside XML repertoire",
       "schema": "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:notation name='n' public='名前URI' system='名前URI'/><xs:element name='r' type='xs:string'/></xs:schema>",
       "instance": "<r>text</r>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "local-type-table-both-branches",
+      "area": "type-alternatives",
+      "contract": "both branches",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b type=\"1\">42</b><a type=\"2\">93.7</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "local-type-table-integer-branch-false",
+      "area": "type-alternatives",
+      "contract": "integer branch false",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b type=\"1\">93.7</b><a type=\"2\">93.7</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "local-type-table-double-branch-false",
+      "area": "type-alternatives",
+      "contract": "double branch false",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b type=\"1\">42</b><a type=\"2\">text</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "local-type-table-lexical-and-absent-fallback",
+      "area": "type-alternatives",
+      "contract": "lexical and absent fallback",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b type=\"01\">text</b><a>text</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "local-type-table-fallback-validates-attribute",
+      "area": "type-alternatives",
+      "contract": "fallback validates attribute",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b type=\"bad\">text</b><a>text</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "local-type-table-first-match-wins",
+      "area": "type-alternatives",
+      "contract": "first match wins",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='1'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='1'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b type=\"1\">93.7</b><a>text</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "same-name-type-table-equivalent-original",
+      "area": "type-alternatives",
+      "contract": "equivalent original",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "same-name-type-table-lexical-fallback",
+      "area": "type-alternatives",
+      "contract": "lexical fallback",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"01\">text</a><a>text</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "same-name-type-table-second-branch-sensitive",
+      "area": "type-alternatives",
+      "contract": "second branch sensitive",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"2\">93.7</a><a type=\"1\">93.7</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "same-name-type-table-missing-position",
+      "area": "type-alternatives",
+      "contract": "missing position",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"1\">42</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "same-name-type-table-excess-position",
+      "area": "type-alternatives",
+      "contract": "excess position",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a><a type=\"2\">93.7</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "same-name-type-table-conflicting-target",
+      "area": "type-alternatives",
+      "contract": "conflicting target",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-double\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "same-name-type-table-optional-position",
+      "area": "type-alternatives",
+      "contract": "optional position",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" minOccurs=\"0\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "local-type-table-nonlexical-test-outside-profile",
+      "area": "type-alternatives",
+      "contract": "nonlexical test outside profile",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because two particles in the content model have the same name and the \"same\" type table\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"b\" type=\"zz\">\n        <xs:alternative test=\"@type=1\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type=1\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n   \n</xs:schema>\n",
+      "instance": "<root><b/><a/></root>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "complex-sequence-restriction-retains-boolean",
+      "area": "complex-content",
+      "contract": "retains boolean",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-missing-b",
+      "area": "complex-content",
+      "contract": "rejects missing b",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"true\"><a>hello</a></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-omitted-c",
+      "area": "complex-content",
+      "contract": "rejects omitted c",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><a>hello</a><b>world</b><c>extra</c></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-malformed-boolean",
+      "area": "complex-content",
+      "contract": "rejects malformed boolean",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"bad\"><a>hello</a><b>world</b></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-allows-absent-inherited-attribute",
+      "area": "complex-content",
+      "contract": "allows absent inherited attribute",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><a>hello</a><b>world</b></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-reversed-instance-order",
+      "area": "complex-content",
+      "contract": "rejects reversed instance order",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><b>world</b><a>hello</a></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-omitted-required-base-particle",
+      "area": "complex-content",
+      "contract": "rejects omitted required base particle",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test/>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "complex-sequence-restriction-rejects-added-particle",
+      "area": "complex-content",
+      "contract": "rejects added particle",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"Y\">\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"z\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test/>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-original",
+      "area": "type-alternatives",
+      "contract": "original",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"true\">\n  <a>hello</a>\n  <b>world</b>\n</test>\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-one-selects-restriction",
+      "area": "type-alternatives",
+      "contract": "one selects restriction",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"1\"><c>base-only</c></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-true-selects-restriction",
+      "area": "type-alternatives",
+      "contract": "true selects restriction",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\" true \"><a>hello</a></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-false-selects-base",
+      "area": "type-alternatives",
+      "contract": "false selects base",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"false\"><c>fallback</c></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-zero-selects-base",
+      "area": "type-alternatives",
+      "contract": "zero selects base",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"0\"><d>fallback</d></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-absent-selects-base",
+      "area": "type-alternatives",
+      "contract": "absent selects base",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test><b>fallback</b></test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "global-boolean-cta-malformed-attribute",
+      "area": "type-alternatives",
+      "contract": "malformed attribute",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test minimal=\"True\"><c>base-only</c></test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "global-boolean-cta-instance-type-outside-profile",
+      "area": "type-alternatives",
+      "contract": "instance type outside profile",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as xs:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"X\" minimal=\"true\"><a>hello</a><b>world</b></test>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "global-boolean-cta-unbound-cast-prefix",
+      "area": "type-alternatives",
+      "contract": "unbound cast prefix",
+      "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n   <xs:element name=\"test\" type=\"X\">\n     <xs:alternative test=\"@minimal cast as missing:boolean\" type=\"Y\"/>\n   </xs:element>\n   \n   <xs:complexType name=\"X\">\n     <xs:sequence>\n       <xs:element minOccurs=\"0\" name=\"a\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"b\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"c\" type=\"xs:string\"/>\n\t   <xs:element minOccurs=\"0\" name=\"d\" type=\"xs:string\"/>\n     </xs:sequence>\n\t <xs:attribute name=\"minimal\" type=\"xs:boolean\"/>\n   </xs:complexType>\n   \n   <xs:complexType name=\"Y\">\n     <xs:complexContent>\n\t   <xs:restriction base=\"X\">\n\t     <xs:sequence>\n\t       <xs:element name=\"a\" type=\"xs:string\"/>\n\t       <xs:element name=\"b\" type=\"xs:string\"/>\n\t\t </xs:sequence>\n\t   </xs:restriction>\n\t </xs:complexContent>\n   </xs:complexType>\n           \n</xs:schema>\n",
+      "instance": "<test/>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
     }

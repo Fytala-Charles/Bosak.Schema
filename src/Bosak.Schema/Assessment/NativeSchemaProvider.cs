@@ -47,6 +47,7 @@
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
 //                      | Charles Korthout | 1.22  | 04-12-2026     | Register anonymous conditional governing types before assessment                          |
+//                      | Charles Korthout | 1.23  | 04-12-2026     | Register original particles from the global alternative plan                             |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -91,6 +92,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
     private void RegisterChildren(NativeDecimalSchema plan)
     {
         if (plan.InheritedComplexAlternativeType is { } alternativeType) Add(alternativeType);
+        if (plan.GlobalBooleanAlternativePlan is { } alternativePlan) RegisterChildren(alternativePlan);
         foreach (var declaration in plan.Children.Concat(plan.AttributeUses))
         {
             var canonical = declaration.CanonicalDeclaration;

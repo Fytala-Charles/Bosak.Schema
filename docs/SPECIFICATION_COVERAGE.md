@@ -286,3 +286,39 @@ The finite control verifies threshold behavior and independent owner context. Al
 ## Extended inherited integer alternatives - 4 December 2026
 
 The unchanged s3_12v11 case becomes Valid. The other 805 frozen observations match the finite-selector candidate. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## cta0042 preflight - 4 December 2026
+
+The original remains Unsupported through both beta.6 facades. Isolated controls identify same-name position and attributed simple-content restriction gaps. [Contract and evidence](cta0042-beta6/NEXT-CONTRACT.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+The isolated cta0042 restrictions without assertion facets compile and validate. The original fixture retains its refusal and the 806 frozen observations match beta.6. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+The string castability controls cover lexical, scope and capacity boundaries. All 806 frozen observations match the previous candidate. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+Both native facades validate the castable controls and reject the noncastable controls. The original cta0042 remains Unsupported and all 806 frozen observations match the previous candidate. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+Both native facades select the integer and double branches, preserve lexical fallback and honor first-match ordering. The original fixture remains Unsupported at the same-name guard and all 806 frozen observations match. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The original cta0042 validates with equivalent XML through both native facades. Exactly one of 806 frozen observations changed. Authored controls verify positional identity, branch-sensitive failure, conflicting tables, missing and excess children, and the optional-position refusal. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Global Boolean type alternative preflight - 4 December 2026
+
+Both facades confirm independent compile gaps for global Boolean-cast selection and named complex-content restriction. The original `typeAlternatives_006_2` stops at the restriction. [Contract and evidence](cta-boolean-global/NEXT-CONTRACT.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+Both native facades qualify the isolated complex-content restriction and reject an added particle or omission of a required base particle. The original typeAlternatives_006_2 reaches the global selector refusal and all 806 frozen observations match. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+Both native facades validate the original typeAlternatives_006_2 with equivalent XML. It is the only change in 806 frozen observations relative to the preceding restriction candidate. Authored controls verify both branches and the profile boundaries. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

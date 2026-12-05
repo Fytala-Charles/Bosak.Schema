@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-02*
+*Last updated: 2026-12-04*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1742,3 +1742,31 @@ The finite two-Meeting control qualifies inherited integer selection through bot
 ## Extended inherited integer alternatives - 4 December 2026
 
 Both native facades validate the unchanged s3_12v11 inherited integer alternative case. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+Both native facades qualify the isolated cta0042 string restrictions with their base attribute and without the assertion facet. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+Bounded castability predicates are available through both native simple-type facades. Attaching the predicates to attributed complex restrictions is the next cta0042 slice. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+Both native facades qualify the isolated cta0042 restrictions with the original inherited attribute and their integer or double assertion facet. The upstream case still requires local type alternative routing. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+The bounded CTA profile now qualifies two ordered lexical tests on distinct-name positions. The unchanged cta0042 fixture reaches the duplicate-name guard. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The unchanged W3C cta0042 now validates through both native facades. The remaining CTA refusal in the expanded replay is typeAlternatives_006_2, which combines a global Boolean cast selector with a named complex-content restriction. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+The isolated named restriction from typeAlternatives_006_2 is qualified. The unchanged upstream fixture now reaches the global selector refusal. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+The unchanged typeAlternatives_006_2 fixture now validates through both native facades. Both CTA refusals identified in the beta.6 expanded replay have qualified fixes. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

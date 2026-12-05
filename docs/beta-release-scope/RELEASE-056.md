@@ -81,3 +81,11 @@ NuGet accepted the exact hosted beta.5 artifact on 3 December 2026. A fresh regi
 The controller pins [qualified source c07077b6](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47335535423) and expects 32,246 source and 29,886 package-only results. Both native facades match five additional original upstream outcomes across typeAlternatives_005, typeAlternatives_004, and s3_12v11. The other 801 frozen observations match beta.5.
 
 The local preview passed 2,360 internal tests and 29,886 package-only tests. Its 806 frozen observations match the reviewed CTA head, and all nine Core 1.86.0 dependency signatures and runtime payloads verify. Hosted preparation applies the existing legacy and published-alpha compatibility gates and produces its own manifest for review. [Preview identity](../schema-056-beta6/PREVIEW-CONSUMER-IDENTITY.json) [Preview replay](../schema-056-beta6/PREVIEW-REPLAY.json)
+
+## Published beta.6 baseline
+
+NuGet accepted the reviewed beta.6 package. A fresh registry download passed repository-signature verification and matched every reviewed package entry. [Publication receipt](../schema-056-beta6/PUBLICATION.json) [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.6) [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.6)
+
+## Local beta.7 package readiness - 4 December 2026
+
+The local beta.7 preview advances two conditional type assignment cases from Unsupported to Valid against the signed beta.6 baseline. The readiness dossier records the package identity and compatibility checks. [Local readiness](../schema-056-beta7-readiness/README.md)

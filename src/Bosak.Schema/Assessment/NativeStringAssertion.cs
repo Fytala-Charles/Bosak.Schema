@@ -12,15 +12,47 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 01-12-2026     | Creation                                                                                |
+//                      | Charles Korthout | 0.2   | 04-12-2026     | Evaluate bounded string castability predicates                                            |
+//                      | Charles Korthout | 0.3   | 04-12-2026     | Restrict complex assertion facets to castability                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
+
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace Bosak.Schema;
 
 internal sealed class NativeStringAssertion(string literal, bool normalize, bool suffix, bool negate)
 {
-    internal static NativeStringAssertion Compile(string expression)
+    private static readonly Regex Castability = new(
+        """\A[ \t\r\n]*\$value[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):(?<target>integer|double)[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private enum CastTarget { None, Integer, Double }
+    private readonly CastTarget castTarget;
+    private readonly NativeNumericLimits numericLimits;
+    private readonly int maxCharacters;
+
+    private NativeStringAssertion(CastTarget target, NativeNumericLimits limits, int capacity)
+        : this("", false, false, false)
     {
+        castTarget = target;
+        numericLimits = limits;
+        maxCharacters = capacity;
+    }
+
+    internal static NativeStringAssertion Compile(XElement facet, string expression, NativeNumericLimits limits, int capacity, bool castabilityOnly)
+    {
+        NativeDecimalSchema.Require(expression.Length <= 512, "Assertion expression capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var cast = Castability.Match(expression);
+        if (cast.Success)
+        {
+            ValidateCastTarget(facet, cast);
+            return new NativeStringAssertion(cast.Groups["target"].Value == "integer" ? CastTarget.Integer : CastTarget.Double,
+                limits, capacity);
+        }
+
+        Need(!castabilityOnly);
         var tokens = NativeAssertionLexer.Tokenize(expression);
         int position = 0;
         bool Take(string token)
@@ -56,10 +88,37 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
     internal bool Evaluate(string value, NativePatternBudget budget)
     {
         foreach (var _ in value.EnumerateRunes()) budget.Tick();
+        if (castTarget != CastTarget.None) return EvaluateCast(value);
         if (normalize) value = NativeCalendarParser.Collapse(value);
         return suffix ? value.EndsWith(literal, StringComparison.Ordinal) :
             string.Equals(value, literal, StringComparison.Ordinal) != negate;
     }
+
+    private bool EvaluateCast(string value)
+    {
+        try
+        {
+            if (castTarget == CastTarget.Integer)
+                _ = NativeIntegerFacets.ParseValue(value, numericLimits, NativeOutcome.Invalid);
+            else
+                _ = NativeFloatingValue.Parse(value, NativeFloatingKind.Double, maxCharacters);
+            return true;
+        }
+        catch (NativeProfileException error) when (error.Outcome == NativeOutcome.Invalid)
+        {
+            return false;
+        }
+    }
+
+    internal static void ValidateOriginalCastTarget(XElement facet)
+    {
+        if ((string?)facet.Attribute("test") is not { Length: <= 512 } expression) return;
+        var cast = Castability.Match(expression);
+        if (cast.Success) ValidateCastTarget(facet, cast);
+    }
+
+    private static void ValidateCastTarget(XElement facet, Match cast) =>
+        Need(facet.GetNamespaceOfPrefix(cast.Groups["prefix"].Value)?.NamespaceName == "http://www.w3.org/2001/XMLSchema");
 
     private static void Need(bool condition) => NativeDecimalSchema.Require(condition,
         "String assertion grammar is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);

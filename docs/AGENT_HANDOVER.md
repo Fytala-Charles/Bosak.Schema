@@ -1956,3 +1956,43 @@ The inherited CTA batch now matches five original outcomes across typeAlternativ
 ## Schema 0.56.0-beta.6 controller - 4 December 2026
 
 The controller pins c07077b635756b9b566244504ccb07fed0bf6099 and 32,246 source and 29,886 package-only checks. The local beta.6 preview passed package-only qualification and frozen replay. Hosted preparation and manifest review precede publication. [Release scope](beta-release-scope/RELEASE-056.md)
+
+## Published beta.6 and cta0042 preflight - 4 December 2026
+
+Beta.6 publication is recorded. The next CTA preflight isolates same-name positions, assertion facets and inherited base attribute uses in cta0042. Start with the named string simple-content restriction retaining its original base attribute. [Publication](schema-056-beta6/PUBLICATION.json) [Contract and evidence](cta0042-beta6/NEXT-CONTRACT.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+The cta0042 attribute-retention slice qualifies both direct restriction controls. Next qualify castability predicates and attach the resulting assertion facets in a bounded follow-up. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+Integer and double castability on typed strings is qualified using the existing simple-type assertion path. Next attach these predicates to the cta0042 complex simple-content restrictions while retaining the base attribute. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+Both direct cta0042 complex restriction controls qualify with the facet and inherited attribute in place. The local candidate is based on `fd488dd6`. Next qualify the ordered lexical attribute type table on distinct-name positions before verifying the same-name sequence in the upstream case. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+The local candidate follows pushed commit `1318a762`. Next qualify fixed-one same-name positions whose ordered type tables are equivalent, preserving each physical declaration and checking the unchanged cta0042 fixture. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+The local candidate follows pushed commit `1184b2dc`. Both facades validate the unchanged cta0042 and the frozen replay records one admission. Next isolate typeAlternatives_006_2 into global Boolean-cast selection and complex-content restriction controls. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Global Boolean type alternative preflight - 4 December 2026
+
+Using the Schema assembly qualified at `59700979`, both facades confirm separate compile refusals for the global selector and the named complex-content restriction in `typeAlternatives_006_2`. The base and flat derived sequence controls behave as expected. Next qualify the restriction independently. [Contract and evidence](cta-boolean-global/NEXT-CONTRACT.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+The local sequence restriction candidate follows pushed probe commit `0cdbbd50`. Next qualify global Boolean-cast selection between the named base and restriction, then rerun the unchanged upstream case. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+The local global-selector candidate follows pushed restriction commit `4b463dc6`. Both facades validate the unchanged typeAlternatives_006_2. Next compare the combined CTA changes against the signed beta.6 baseline and run release-readiness qualification. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Local beta.7 package readiness - 4 December 2026
+
+The local beta.7 preview from pushed source commit `91940af1` preserves the reflected API and signed Core dependency closure. Comparing the exact package assemblies admits only cta0042.v01 and typeAlternatives_006_2 in 806 frozen observations. [Readiness and remaining controller work](schema-056-beta7-readiness/README.md)

@@ -1784,3 +1784,31 @@ The bounded native table selects string at or below 10 and integer above 10 for 
 ## Extended inherited integer alternatives - 4 December 2026
 
 The bounded native integer table works on extended sole complex particles under the existing per-document capacity. The selected type and original declaration remain separately available in native facts. [Adoption and verification](cta-inherited-integer/EXTENDED-CTA-ADOPTION.md)
+
+## Retained attributes on string restrictions - 4 December 2026
+
+The bounded named restriction preserves the original optional integer attribute and validates its supplied lexical value through the normal attribute path. [Adoption and verification](cta0042-beta6/ATTRIBUTE-ADOPTION.md)
+
+## String castability predicates - 4 December 2026
+
+Native string restrictions admit $value castable as xs:integer and $value castable as xs:double with an in-scope schema namespace prefix. Malformed lexical values make the predicate false and parser capacity refusals propagate. [Adoption and verification](cta0042-beta6/CASTABILITY-ADOPTION.md)
+
+## Complex simple-content castability - 4 December 2026
+
+The bounded named complex restriction accepts one integer or double castability assertion over its string content with the inherited optional integer attribute. The string value and original attribute declaration are preserved in native facts. [Adoption and verification](cta0042-beta6/COMPLEX-CASTABILITY-ADOPTION.md)
+
+## Ordered local lexical type alternatives - 4 December 2026
+
+A local sequence position in the bounded profile selects the first matching branch using the XML attribute value. For example, `01` goes to the declared fallback when the table tests for `1`. The chosen plan still validates the attribute as an integer. [Adoption and verification](cta0042-beta6/LOCAL-TYPE-TABLE-ADOPTION.md)
+
+## Fixed-one same-name type tables - 4 December 2026
+
+A direct fixed-one sequence can bind separate original declarations for the same expanded name when their lexical type tables are equivalent. Governing types and attribute ownership follow the position of each instance element. [Adoption and verification](cta0042-beta6/SAME-NAME-TYPE-TABLE-ADOPTION.md)
+
+## Named element-only sequence restriction - 4 December 2026
+
+A named element-only restriction in the bounded profile can make retained string children required and omit optional base positions. The base’s optional unqualified Boolean attribute is retained and validated through the original declaration. [Adoption and verification](cta-boolean-global/RESTRICTION-ADOPTION.md)
+
+## Global Boolean-cast type alternative - 4 December 2026
+
+A typed root with the bounded Boolean-cast alternative selects its named restriction for true or 1. False, 0 and absence use the declared type. The original root and attribute declarations remain available with the governing type. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)

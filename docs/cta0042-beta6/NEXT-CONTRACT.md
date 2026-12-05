@@ -1,0 +1,13 @@
+# cta0042 on published beta.6
+
+Both native facades were run using the repository-signed beta.6 DLL and original upstream schema and instance from xsdtests revision `7bc3365c652a322f3d762021b3879eb92dae7e30`. Both refuse the unchanged original where the typed local declarations also carry alternative children. [Original schema](https://github.com/w3c/xsdtests/blob/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0042.xsd) [Replay input](PROBE-REQUEST.json) [22 observations](PROBE-RESULTS.json)
+
+With the alternatives and derived types removed, the two positions still refuse the duplicate expanded name. Giving the second position a distinct name makes that control validate. Selecting the original integer or double simple-content restriction directly exposes rejection of the assertion facet. Replacing the castability test with a literal comparison produces the same refusal. Removing the facet exposes a separate refusal of the base attribute uses.
+
+## Recommended sequence
+
+1. Qualify an otherwise unchanged named string simple-content restriction that retains its base's optional locally declared integer attribute. Verify the base attribute declaration identity, governing and atomic type identities, supplied and absent attributes, malformed integer values, and original XML export. Keep explicit overrides, defaults and wildcards outside this first contract.
+2. Qualify the exact integer and double castability predicates on the typed string and then attach them as restriction facets. Distinguish a false lexical predicate from capacity refusal, including signed integers, exponents, whitespace and double special values.
+3. Qualify an ordered local attribute equality type table, then fixed-one same-name sequence positions with equivalent compiled type tables. Keep each original declaration and physical position. Use lexical controls that distinguish `01` from `1`, conflicting tables, and an invalid instance sensitive to branch selection. Rerun the unchanged original and frozen replay when these contracts are combined.
+
+Before each implementation pin the immutable XSD 1.1 Structures Recommendation sections 3.3, 3.4, 3.8 and 3.12 as applicable, the XSD 1.1 Datatypes restriction and assertion rules, and XPath 2.0 ?3.10.3 for castability. This preflight changes no engine behavior. [XSD Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/) [XPath 2.0](https://www.w3.org/TR/2010/REC-xpath20-20101214/) [Earlier CTA preflight](https://github.com/Fytala-Charles/Bosak.Schema/blob/da0627919a785dc9dcce406819e300654817243b/docs/cta-preflight/NEXT-CONTRACT.md)

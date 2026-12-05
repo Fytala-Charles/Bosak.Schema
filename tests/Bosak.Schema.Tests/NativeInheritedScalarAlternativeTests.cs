@@ -19,6 +19,11 @@
 //                      | Charles Korthout | 0.4   | 04-12-2026     | Verify declaration identity across extended complex occurrences                         |
 //                      | Charles Korthout | 0.5   | 04-12-2026     | Check scalar and fallback type facts across inherited integer selection                  |
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Verify selector facts on both finite and extended repetitions                           |
+//                      | Charles Korthout | 0.7   | 04-12-2026     | Verify retained string restriction attribute and type identity                          |
+//                      | Charles Korthout | 0.8   | 04-12-2026     | Verify castability preserves the original attribute declaration                          |
+//                      | Charles Korthout | 0.9   | 04-12-2026     | Verify original same-name position and selected type identities                          |
+//                      | Charles Korthout | 0.10  | 04-12-2026     | Verify named sequence restriction component identity                                    |
+//                      | Charles Korthout | 0.11  | 04-12-2026     | Verify global Boolean selection preserves root and attribute identity                   |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -223,4 +228,139 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
         Assert.Equal(2, document.Attributes.Length);
     }
+
+    /// <summary>Checks that string restriction retains its canonical optional attribute use.</summary>
+    [Theory]
+    [InlineData(null, " raw ")]
+    [InlineData("integer", " +42 ")]
+    [InlineData("double", " 4.2E1 ")]
+    public void StringRestrictionRetainsOriginalAttributeUse(string? castTarget, string text)
+    {
+        var facet = castTarget is null ? "" : $"<xs:assertion test='$value castable as xs:{castTarget}'/>";
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:integer"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:complexType name="Derived"><xs:simpleContent><xs:restriction base="Base">{{facet}}</xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:element name="base" type="Base"/>
+              <xs:element name="derived" type="Derived"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var basePlan = Assert.Single(plan.Roots, root => root.Root.Name == "base");
+        var derivedPlan = Assert.Single(plan.Roots, root => root.Root.Name == "derived");
+        var original = Assert.Single(basePlan.AttributeUses);
+        Assert.Same(original, Assert.Single(derivedPlan.AttributeUses));
+        Assert.Same(basePlan.Root.Type, derivedPlan.Root.Type.DerivationBase);
+        Assert.Same(basePlan.Root.Type.ContentType, derivedPlan.Root.Type.ContentType!.DerivationBase);
+
+        var result = plan.Assess($"<derived type='01'>{text}</derived>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        Assert.Same(original, Assert.Single(result.Value!.Attributes).Declaration);
+        Assert.Equal(text, Assert.Single(result.Value.Elements).StringValue);
+        Assert.Equal(NativeOutcome.Valid, plan.Assess($"<derived>{text}</derived>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess($"<derived type='bad'>{text}</derived>").Outcome);
+        if (castTarget is not null)
+            Assert.Equal(NativeOutcome.Invalid, plan.Assess("<derived type='01'>raw</derived>").Outcome);
+    }
+    /// <summary>Checks that same-name positions retain distinct declarations and their selected types.</summary>
+    [Fact]
+    public void SameNamePositionsRetainSeparateDeclarations()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:integer"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:complexType name="Int"><xs:simpleContent><xs:restriction base="Base">
+                <xs:assertion test="$value castable as xs:integer"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:complexType name="Double"><xs:simpleContent><xs:restriction base="Base">
+                <xs:assertion test="$value castable as xs:double"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="a" type="Base"><xs:alternative test="@type='1'" type="Int"/><xs:alternative test="@type='2'" type="Double"/></xs:element>
+                <xs:element name="a" type="Base"><xs:alternative test="@type='1'" type="Int"/><xs:alternative test="@type='2'" type="Double"/></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var result = plan.Assess("<root><a type='1'>42</a><a type='2'>93.7</a></root>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        var first = document.Elements[1];
+        var second = document.Elements[2];
+        Assert.Same(plan.Children[0], first.Declaration);
+        Assert.Same(plan.Children[1], second.Declaration);
+        Assert.NotSame(first.Declaration, second.Declaration);
+        Assert.Same(first.Declaration!.Type, second.Declaration!.Type);
+        Assert.Equal("Int", first.GoverningType.Name);
+        Assert.Equal("Double", second.GoverningType.Name);
+        Assert.Same(document.Attributes[0].Declaration, document.Attributes[1].Declaration);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[1].OwnerElementPath));
+    }
+
+    /// <summary>Checks that a named sequence restriction retains the base attribute and its own child declaration.</summary>
+    [Fact]
+    public void NamedSequenceRestrictionRetainsOriginalComponents()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Base">
+                <xs:sequence>
+                  <xs:element name="a" type="xs:string" minOccurs="0"/>
+                  <xs:element name="b" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+                <xs:attribute name="minimal" type="xs:boolean"/>
+              </xs:complexType>
+              <xs:complexType name="Derived"><xs:complexContent><xs:restriction base="Base">
+                <xs:sequence><xs:element name="a" type="xs:string"/></xs:sequence>
+              </xs:restriction></xs:complexContent></xs:complexType>
+              <xs:element name="base" type="Base"/>
+              <xs:element name="derived" type="Derived"/>
+              <xs:element name="conditional" type="Base">
+                <xs:alternative test="@minimal cast as xs:boolean" type="Derived"/>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var basePlan = Assert.Single(plan.Roots, root => root.Root.Name == "base");
+        var derivedPlan = Assert.Single(plan.Roots, root => root.Root.Name == "derived");
+        var particle = Assert.Single(derivedPlan.Children);
+        var attribute = Assert.Single(basePlan.AttributeUses);
+        Assert.Same(basePlan.Root.Type, derivedPlan.Root.Type.DerivationBase);
+        Assert.NotSame(basePlan.Children[0], particle);
+        Assert.Same(basePlan.Children[0].Type, particle.Type);
+        Assert.Same(attribute, Assert.Single(derivedPlan.AttributeUses));
+
+        var result = plan.Assess("<derived minimal='1'><a>value</a></derived>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        Assert.Same(derivedPlan.Root.Type, result.Value!.Elements[0].GoverningType);
+        Assert.Same(particle, result.Value.Elements[1].Declaration);
+        Assert.Same(attribute, Assert.Single(result.Value.Attributes).Declaration);
+
+        var conditional = Assert.Single(plan.Roots, root => root.Root.Name == "conditional");
+        var selected = plan.Assess("<conditional minimal='1'><a>value</a></conditional>");
+        Assert.Equal(NativeOutcome.Valid, selected.Outcome);
+        Assert.Same(conditional.Root, selected.Value!.Elements[0].Declaration);
+        Assert.Same(derivedPlan.Root.Type, selected.Value.Elements[0].GoverningType);
+        Assert.Same(particle, selected.Value.Elements[1].Declaration);
+        Assert.Same(attribute, Assert.Single(selected.Value.Attributes).Declaration);
+
+        var fallback = plan.Assess("<conditional minimal='0'><b>value</b></conditional>");
+        Assert.Equal(NativeOutcome.Valid, fallback.Outcome);
+        Assert.Same(conditional.Root, fallback.Value!.Elements[0].Declaration);
+        Assert.Same(basePlan.Root.Type, fallback.Value.Elements[0].GoverningType);
+        Assert.Same(basePlan.Children[1], fallback.Value.Elements[1].Declaration);
+        Assert.Same(attribute, Assert.Single(fallback.Value.Attributes).Declaration);
+    }
+
 }

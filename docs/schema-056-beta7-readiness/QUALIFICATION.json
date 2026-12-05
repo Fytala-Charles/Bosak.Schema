@@ -1,0 +1,132 @@
+{
+  "status": "local-preview",
+  "candidate": {
+    "version": "0.56.0-beta.7",
+    "packageSha256": "956a86e1713a9614348a430d672885052638619f99f1b9a4e5bf742516034cd0",
+    "assemblySha256": "a7e6353ef8fcd7546b47dbaecb42a0e2d4a99038f2208ef14416546ef3ad1872",
+    "sourceCommit": "91940af1c721e99b3d13ed3228e0ae95336376a1",
+    "signed": false
+  },
+  "baseline": {
+    "version": "0.56.0-beta.6",
+    "packageSha256": "9f3d4496011b7a0bdd88edc442a7d3b14002915d323c4a09d3d87f673bedee95",
+    "assemblySha256": "b0b15e8b435bda321dfd8512007bac3ea6a996d60cb32abff6a76fd1a9f23874",
+    "repositorySignatureVerified": true
+  },
+  "package": {
+    "file": "Bosak.Schema.0.56.0-beta.7.nupkg",
+    "bytes": 289244,
+    "sha256": "956a86e1713a9614348a430d672885052638619f99f1b9a4e5bf742516034cd0",
+    "entries": {
+      "_rels/.rels": "1ff1206508d73180312dcae6924ba2a07c617cd4b725d53759e0fee00a751fad",
+      "Bosak.Schema.nuspec": "3f085c6f7aa7bfefcb260da7c2eb0b73476fcd233f3a48c233bcd373dac6e247",
+      "LICENSE.md": "6e4834381d74077c8a17155837a84a3b9cc6fd5e33baabdb2d02954c76084170",
+      "NOTICE": "a15d19e621bae9ffb6ae69d896bc3d70a92e86e84e3c829a95832500785b1f5c",
+      "NUGET_README.md": "8e68640d9a47772e1e728a3955eff2ca4719587fa978b6ee125a34a9d4992183",
+      "UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "lib/net10.0/Bosak.Schema.dll": "a7e6353ef8fcd7546b47dbaecb42a0e2d4a99038f2208ef14416546ef3ad1872",
+      "lib/net10.0/Bosak.Schema.xml": "df4f285ea8c83ea1b7b740fff808205da11b964e4bcd92f22b12a4743b84ecfd",
+      "[Content_Types].xml": "e1e183f76c5bf5b954652381444ffdd8d4c881f93c0a32dcb484af67de28a2ca",
+      "package/services/metadata/core-properties/fc15dedee4764cae96b66849734378ec.psmdcp": "a35756827b206c3eae58884c4e4dc8e379bb2b96befdb195c4f1fd086385f77f"
+    }
+  },
+  "consumerIdentity": {
+    "core": [
+      {
+        "archiveSha256": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+        "id": "Bosak.XPath.Api",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+        "id": "Bosak.XPath.Compiler",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+        "id": "Bosak.XPath.Core",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+        "id": "Bosak.XPath.Parser",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+        "id": "Bosak.XPath.Providers",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+        "id": "Bosak.XPath.Runtime",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+        "id": "Bosak.XPath.Standard",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+        "id": "Bosak.XQuery",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40",
+        "id": "Bosak.Xslt",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      }
+    ],
+    "packageOnly": true,
+    "packageSha256": "956a86e1713a9614348a430d672885052638619f99f1b9a4e5bf742516034cd0",
+    "schemaSignatureExitCode": null
+  },
+  "publicSurface": {
+    "beforeTypes": 55,
+    "afterTypes": 55,
+    "beforeMembers": 663,
+    "afterMembers": 663,
+    "removedTypes": [],
+    "addedTypes": [],
+    "removed": [],
+    "added": []
+  },
+  "catalogs": {
+    "publishedBeta6": {
+      "passed": 29886,
+      "trxSha256": "1050443e9436b0ce6d2c46a0485e4c77baa02ed5c1444b40f72334b63e723d41"
+    },
+    "currentPackageOnly": {
+      "passed": 30010,
+      "trxSha256": "2a4c4548c90e147dd44c00b71bf8a35346dc65ceb14b46826773c0f272786d3b",
+      "priorTestsRetained": 29886,
+      "additionalTests": 124
+    },
+    "beta6PackageUpgrade": {
+      "passed": 29886,
+      "trxSha256": "f21b6a2daec6c3312a341905ffcf23bcff272621f64c565ed04090ef457132e4",
+      "sameCases": true,
+      "exactPackageAndCorePayloads": true
+    },
+    "displayNormalization": "One unchanged OriginalSkuDecimalDigits case uses the literal non-BMP digit in the hosted TRX and escaped UTF-16 surrogate code units in the local TRX. These two forms are mapped to the same test name."
+  }
+}
