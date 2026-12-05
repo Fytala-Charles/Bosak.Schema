@@ -1856,3 +1856,7 @@ The bounded department and employee sequence shapes charge three and four scalar
 ## Independent keys on the shared root sequence - 5 December 2026
 
 The bounded shared sequence accepts two root keys, each with a required built-in int child field on its own selected owner. Equal values are allowed across the two different keys. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+Both native assessment facades support a root keyref from the second owner?s required xs:int child to the first owner?s named xs:int child key on the closed shared sequence. A missing matching key value makes the instance invalid. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)

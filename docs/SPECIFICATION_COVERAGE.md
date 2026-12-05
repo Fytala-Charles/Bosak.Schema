@@ -366,3 +366,7 @@ Both native facades qualify the isolated unbounded particle pair, distinguish sc
 ## Independent keys on the shared root sequence - 5 December 2026
 
 Both native facades match the key-only controls, isolate duplicates to their own key and preserve the original QName binding. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The unchanged `s3_11_2v05i` and `s3_11_2ii06i` fixtures, pinned at W3C xsdtests revision `7bc3365c652a322f3d762021b3879eb92dae7e30`, now assess as Valid and Invalid respectively through both facades. All 806 frozen observations are unchanged. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)

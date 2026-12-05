@@ -2072,3 +2072,7 @@ The local shared occurrence candidate follows pushed probe commit `07f7941f`. Ne
 ## Independent keys on the shared root sequence - 5 December 2026
 
 The local two-root-key candidate follows pushed shared occurrence commit `a402a743`. Next bind the employee keyref to the named department key and validate employee department membership. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The local root keyref candidate follows pushed two-root-key commit `756402d5`. Next isolate `s3_11_2v06i` and `s3_11_2ii07i` to qualify the additional attribute-backed key and second reference on the same root. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)

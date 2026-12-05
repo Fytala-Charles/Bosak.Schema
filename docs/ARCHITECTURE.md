@@ -1804,3 +1804,7 @@ The qualified root sequence checks particle order and schema occurrence limits, 
 ## Independent keys on the shared root sequence - 5 December 2026
 
 The shared root sequence binds one integer field for each named owner and validates the two key sets independently against existing element facts. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The closed shared-sequence plan binds the root keyref by expanded name to the first owner?s key. Assessment checks the second owner?s typed integer values against that key?s set before projecting document state. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
