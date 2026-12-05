@@ -2717,6 +2717,78 @@
       "instance": "<root xmlns=\"a\"><Number >3</Number><Number >4</Number></root>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "root-attribute-self-original",
+      "area": "identity-constraints",
+      "contract": "original",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii03.xsd\">\n\t<Number id_1=\"2\" id_2=\"a\">3</Number>\t\n\t<Number id_1=\"2\" id_2=\"a\">3</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-attribute-self-both-integer-lexical-aliases",
+      "area": "identity-constraints",
+      "contract": "both integer lexical aliases",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"01\" id_2=\"first\">+002</Number><Number id_1=\"1\" id_2=\"second\">2</Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-attribute-self-swapped-field-order",
+      "area": "identity-constraints",
+      "contract": "swapped field order",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"01\" id_2=\"first\">+002</Number><Number id_1=\"1\" id_2=\"second\">2</Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-attribute-self-distinct-self",
+      "area": "identity-constraints",
+      "contract": "distinct self",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"1\">2</Number><Number id_1=\"01\">3</Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "root-attribute-self-distinct-attribute",
+      "area": "identity-constraints",
+      "contract": "distinct attribute",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"1\">2</Number><Number id_1=\"2\">02</Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "root-attribute-self-missing-attribute",
+      "area": "identity-constraints",
+      "contract": "missing attribute",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number>2</Number><Number>02</Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "root-attribute-self-empty-owner-self-excluded",
+      "area": "identity-constraints",
+      "contract": "empty owner self excluded",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_2\n-->\n\t\n\t<complexType name=\"numtype\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_1\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii02.xsd\">\n\t<Number id_1=\"1\" id_2=\"a\"></Number>\t\n\t<Number id_1=\"1\" id_2=\"a\"></Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_2\n-->",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "root-attribute-self-string-attribute-self-excluded",
+      "area": "identity-constraints",
+      "contract": "string attribute self excluded",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_3\n-->\n\t\n\t<complexType name=\"numtype\">\n\t <simpleContent>\n\t\t<extension base=\"integer\">\n\t\t<attribute name=\"id_1\" type=\"integer\"/>\n\t\t<attribute name=\"id_2\" type=\"string\"/>\n\t\t</extension>\n\t </simpleContent>\t\n\t</complexType>\n\t\n\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:numtype\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\"@id_2\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number id_1=\"01\" id_2=\"first\">+002</Number><Number id_1=\"1\" id_2=\"second\">2</Number></root>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

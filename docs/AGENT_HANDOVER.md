@@ -2032,3 +2032,7 @@ The local named repetition slice follows pushed commit `bffc7138`. All three ori
 ## Root uniqueness with two attribute fields - 5 December 2026
 
 The local two-attribute uniqueness slice follows pushed repetition commit `d05eac96`. The two unchanged attribute-tuple cases qualify. Next add the integer attribute and integer self pair for s3_11_2ii03i. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+The local mixed-field uniqueness candidate follows pushed commit `909ce3b4`. Both facades now match all five original unique fixtures in the pinned set. Next compare the combined slice against signed beta.7, including the three compound originals, before changing key or keyref behavior. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)

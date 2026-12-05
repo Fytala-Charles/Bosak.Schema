@@ -1786,3 +1786,7 @@ The three unchanged compound uniqueness fixtures reach the unique constraint bou
 ## Root uniqueness with two attribute fields - 5 December 2026
 
 The unchanged W3C s3_11_2v02i and s3_11_2ii02i cases match through both native facades. The third compound case reaches the mixed attribute and self field boundary. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+The unchanged W3C s3_11_2ii03i case is now rejected for duplicate unique tuples through both facades. This qualifies all five unique fixtures in the pinned test set. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)

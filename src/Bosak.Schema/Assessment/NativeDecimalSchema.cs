@@ -120,6 +120,7 @@
 //                      | Charles Korthout | 1.79  | 05-12-2026     | Validate integer uniqueness over assessed values before publishing facts                 |
 //                      | Charles Korthout | 1.80  | 05-12-2026     | Admit scoped optional integer and string attributes on named integer content             |
 //                      | Charles Korthout | 1.81  | 05-12-2026     | Check assessed attribute tuples before issuing document facts                            |
+//                      | Charles Korthout | 1.82  | 05-12-2026     | Pass existing typed child values to mixed unique assessment                              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -760,7 +761,7 @@ internal sealed partial class NativeDecimalSchema
                         Check(uniqueValues.Add(value!.Value), "Unique constraint has a duplicate integer value.");
                     }
                 }
-                selected.AssessRootAttributeUnique(nestedElements.Count, attributeStates, cancellationToken);
+                selected.AssessRootAttributeUnique(nestedElements, attributeStates, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }

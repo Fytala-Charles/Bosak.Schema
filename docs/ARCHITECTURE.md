@@ -1776,3 +1776,7 @@ Extended occurrence of a sole named attributed integer-content or empty-content 
 ## Root uniqueness with two attribute fields - 5 December 2026
 
 The root unique plan binds its two attribute fields to original declarations. Assessment collects typed values by owner index and compares only complete tuples before creating document facts. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+Mixed unique tuples combine the selected child’s assessed integer value with its integer attribute using the same owner index. Both fields reuse the existing typed facts before document projection. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)

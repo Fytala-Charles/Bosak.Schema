@@ -97,6 +97,7 @@
 //                      | Charles Korthout | 0.81  | 05-12-2026     | Compile root-scoped uniqueness for native integer children                               |
 //                      | Charles Korthout | 0.82  | 05-12-2026     | Budget repeated attributed integer-content and empty particles                                           |
 //                      | Charles Korthout | 0.83  | 05-12-2026     | Bind two unique attribute fields to their canonical declarations                         |
+//                      | Charles Korthout | 0.84  | 05-12-2026     | Bind and assess unique integer attribute and self-field tuples                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -121,14 +122,14 @@ internal sealed partial class NativeDecimalSchema
     private InheritedComplexAlternative? inheritedComplexAlternative;
     private InheritedComplexAlternative? globalBooleanAlternative;
     private bool rootIntegerUnique;
-    private (NativeDeclaration Integer, NativeDeclaration Text)? rootAttributeUnique;
+    private (NativeDeclaration Integer, NativeDeclaration? Text)? rootAttributeUnique;
     private bool HasRootUnique => rootIntegerUnique || rootAttributeUnique is not null;
 
-    private void AssessRootAttributeUnique(int ownerCount, ImmutableArray<NativeElementState>.Builder attributes,
-        CancellationToken cancellationToken)
+    private void AssessRootAttributeUnique(ImmutableArray<NativeElementState>.Builder elements,
+        ImmutableArray<NativeElementState>.Builder attributes, CancellationToken cancellationToken)
     {
         if (rootAttributeUnique is not { } fields) return;
-        var owners = new (BigInteger? Integer, string? Text)[ownerCount];
+        var owners = new (BigInteger? Integer, string? Text)[elements.Count];
         foreach (var attribute in attributes)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -138,12 +139,14 @@ internal sealed partial class NativeDecimalSchema
             else if (ReferenceEquals(attribute.Declaration, fields.Text))
                 owner.Text = attribute.StringValue;
         }
-        var values = new HashSet<(BigInteger, string)>();
-        foreach (var owner in owners)
+        var values = new HashSet<(BigInteger Attribute, BigInteger? Self, string? Text)>();
+        for (var index = 1; index < owners.Length; index++)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (owner.Integer is { } integer && owner.Text is { } text)
-                Check(values.Add((integer, text)), "Unique constraint has a duplicate attribute tuple.");
+            var owner = owners[index];
+            var self = fields.Text is null ? elements[index].IntegerValue : null;
+            if (owner.Integer is { } integer && (self.HasValue || owner.Text is not null))
+                Check(values.Add((integer, self, owner.Text)), "Unique constraint has a duplicate field tuple.");
         }
     }
     internal NativeDecimalSchema? GlobalBooleanAlternativePlan => globalBooleanAlternative?.Plan;
@@ -410,18 +413,39 @@ internal sealed partial class NativeDecimalSchema
             Require(container is not null && AdmitsRepeatedNamedContent(local, container) &&
                 container.AttributeWildcard is null && !container.ClosedDefaultAttributeOptOut,
                 "Attribute uniqueness requires an admitted named attributed particle.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var first = BindUniqueAttribute(members[1], container!.AttributeUses);
-            var second = BindUniqueAttribute(members[2], container.AttributeUses);
+            var firstPath = ReadUniqueField(members[1]);
+            var secondPath = ReadUniqueField(members[2]);
+            if (firstPath == "." || secondPath == ".")
+            {
+                Require(ReferenceEquals(child.Type.ContentType, integerType) && firstPath != secondPath,
+                    "Unique self field requires built-in integer content and an integer attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var integerField = BindUniqueAttribute(firstPath == "." ? secondPath : firstPath, container!.AttributeUses);
+                Require(ReferenceEquals(integerField.Type, integerType),
+                    "Unique self field requires an integer attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+                plan.rootAttributeUnique = (integerField, null);
+                return;
+            }
+
+            var first = BindUniqueAttribute(firstPath, container!.AttributeUses);
+            var second = BindUniqueAttribute(secondPath, container.AttributeUses);
             Require(!ReferenceEquals(first, second),
                 "Unique requires separate integer and string attribute fields.", NativeDecimalUnsupportedReason.DeclarationShape);
             plan.rootAttributeUnique = first.Type.IsInteger ? (first, second) : (second, first);
         }
 
-        NativeDeclaration BindUniqueAttribute(XElement field, ImmutableArray<NativeDeclaration> uses)
+        string ReadUniqueField(XElement field)
         {
             Attributes(field, "xpath");
             var path = Collapse((string?)field.Attribute("xpath") ?? "");
-            Require(path.Length is > 1 and <= 256 && path[0] == '@' && Elements(field).Count == 0,
+            Require(path.Length <= 256 && Elements(field).Count == 0,
+                "Unique field is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return path;
+        }
+
+        NativeDeclaration BindUniqueAttribute(string path, ImmutableArray<NativeDeclaration> uses)
+        {
+            Require(path.Length > 1 && path[0] == '@',
                 "Unique field must name a direct unqualified attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
             var use = uses.FirstOrDefault(candidate => candidate.Name == path[1..]);
             Require(use is not null, "Unique field must name a declared attribute.", NativeDecimalUnsupportedReason.DeclarationShape);

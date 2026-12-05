@@ -1828,3 +1828,7 @@ A sole bounded-profile sequence particle with named integer simple content or em
 ## Root uniqueness with two attribute fields - 5 December 2026
 
 The bounded root unique selector can compare an optional integer and optional string attribute on the same selected child. Missing fields omit the tuple. Empty strings participate, and integer lexical aliases compare as the same value. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+A two-field root unique constraint can pair an optional unqualified integer attribute with the integer simple content selected by a self field. Either field order is supported and a missing attribute omits that tuple. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
