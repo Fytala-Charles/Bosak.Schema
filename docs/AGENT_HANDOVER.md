@@ -2044,3 +2044,7 @@ The local beta.8 preview from pushed source commit `427a32df` matches all five o
 ## Extended named two-child occurrence - 5 December 2026
 
 The local two-child repetition candidate follows pushed qualification commit `437394f3`. Both key prerequisites validate when only the key declaration is removed. Next qualify a root key selector and required child fields against the original W3C cases. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+The local root key slice follows pushed repetition commit `a41a8765`. Next isolate mixed child and attribute keys in s3_11_2v04i and s3_11_2ii05i before adding keyref. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)

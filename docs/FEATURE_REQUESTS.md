@@ -1794,3 +1794,7 @@ The unchanged W3C s3_11_2ii03i case is now rejected for duplicate unique tuples 
 ## Extended named two-child occurrence - 5 December 2026
 
 The no-key controls for s3_11_2v03i and s3_11_2ii04i qualify at their original unbounded maximum. The unchanged originals retain the key declaration refusal. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+The unchanged W3C s3_11_2v03i and s3_11_2ii04i cases now match through both native facades. Key fields that combine a child and an attribute remain a separate slice. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)

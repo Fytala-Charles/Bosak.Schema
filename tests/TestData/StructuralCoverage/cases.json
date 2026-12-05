@@ -2879,6 +2879,96 @@
       "instance": "<root xmlns=\"a\"><Number><Numid>0</Numid><Numname>name0</Numname></Number></root>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "root-scalar-key-s3_11_2v03i",
+      "area": "identity-constraints",
+      "contract": "s3_11_2v03i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"a:Numname\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v03.xsd\">\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>a</Numname>\n\t</Number>\t\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>ab</Numname>\n\t</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "root-scalar-key-s3_11_2ii04i",
+      "area": "identity-constraints",
+      "contract": "s3_11_2ii04i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii04.xsd\">\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>a</Numname>\n\t</Number>\t\n\t<Number>\n\t\t<Numid>1</Numid>\n\t\t<Numname>a</Numname>\n\t</Number>\n</root>\n\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key selection expressions_1\n-->",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-integer-alias-duplicate",
+      "area": "identity-constraints",
+      "contract": "integer alias duplicate",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"a:Numname\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname>same</Numname></Number><Number><Numid>1</Numid><Numname>same</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-reversed-field-order",
+      "area": "identity-constraints",
+      "contract": "reversed field order",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numname\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname>same</Numname></Number><Number><Numid>1</Numid><Numname>same</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-distinct-string-field",
+      "area": "identity-constraints",
+      "contract": "distinct string field",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"a:Numname\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname>x</Numname></Number><Number><Numid>1</Numid><Numname> x </Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "root-scalar-key-single-field-ignores-different-string",
+      "area": "identity-constraints",
+      "contract": "single field ignores different string",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname>x</Numname></Number><Number><Numid>1</Numid><Numname>y</Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-required-field-missing",
+      "area": "identity-constraints",
+      "contract": "required field missing",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"a:Numname\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>1</Numid></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-empty-string-is-a-key",
+      "area": "identity-constraints",
+      "contract": "empty string is a key",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"a:Numname\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname></Numname></Number><Number><Numid>1</Numid><Numname></Numname></Number></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-unbound-field-prefix",
+      "area": "identity-constraints",
+      "contract": "unbound field prefix",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Numname\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"missing:Numname\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname>same</Numname></Number><Number><Numid>1</Numid><Numname>same</Numname></Number></root>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-scalar-key-selector-also-matches-field-child",
+      "area": "identity-constraints",
+      "contract": "selector also matches field child",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key selection expressions_1\n-->\n\t\n\t<complexType name=\"keyname\">\n        <sequence>\n            <element name=\"Numid\" type=\"integer\" />\n            <element name=\"Number\" type=\"string\" />\n        </sequence>\n    </complexType>\n\t\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t\t<element name=\"Number\" type=\"a:keyname\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<key name=\"keyinname\">\n\t\t<selector xpath=\".//a:Number\"/>\n\t\t<field xpath=\"a:Numid\"/>\n\t\t<field xpath=\"a:Number\"/>\n\t\t</key>\n    </element>\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number><Numid>01</Numid><Numname>same</Numname></Number><Number><Numid>1</Numid><Numname>same</Numname></Number></root>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

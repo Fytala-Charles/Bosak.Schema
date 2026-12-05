@@ -346,3 +346,7 @@ Both native facades reject the original s3_11_2ii03i duplicate. Controls confirm
 ## Extended named two-child occurrence - 5 December 2026
 
 Both native facades qualify the isolated repeated two-child controls and distinguish schema occurrence violations from native capacity. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+Both native facades accept s3_11_2v03i and reject the duplicate in s3_11_2ii04i. Controls cover typed duplicate comparison, omitted required fields, catalog QName binding and selector scope. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)

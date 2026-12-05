@@ -1836,3 +1836,7 @@ A two-field root unique constraint can pair an optional unqualified integer attr
 ## Extended named two-child occurrence - 5 December 2026
 
 The bounded repeated named element-only shape accepts up to eight instances of its two-child sequence. A schema-valid ninth occurrence exceeds native capacity. Counts beyond a finite schema maximum are invalid. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+A root key can select the sole named repeated two-child sequence and compare the required integer child alone or together with the required string child. The descendant selector abbreviation is admitted when it can match only those sequence owners. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
