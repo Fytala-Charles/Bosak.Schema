@@ -94,10 +94,12 @@
 //                      | Charles Korthout | 0.78  | 04-12-2026     | Keep fixed-one same-name positions with equivalent local type tables                     |
 //                      | Charles Korthout | 0.79  | 04-12-2026     | Compile bounded named element-only sequence restrictions                                 |
 //                      | Charles Korthout | 0.80  | 04-12-2026     | Compile a bounded Boolean-cast alternative on a global declaration                       |
+//                      | Charles Korthout | 0.81  | 05-12-2026     | Compile root-scoped uniqueness for native integer children                               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
 using System.Text.RegularExpressions;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace Bosak.Schema;
@@ -116,6 +118,7 @@ internal sealed partial class NativeDecimalSchema
     private sealed record InheritedComplexAlternative(XName Attribute, NativeDecimalSchema Plan);
     private InheritedComplexAlternative? inheritedComplexAlternative;
     private InheritedComplexAlternative? globalBooleanAlternative;
+    private bool rootIntegerUnique;
     internal NativeDecimalSchema? GlobalBooleanAlternativePlan => globalBooleanAlternative?.Plan;
 
     private NativeDecimalSchema? SelectGlobalBooleanAlternative(XElement element)
@@ -159,13 +162,38 @@ internal sealed partial class NativeDecimalSchema
         type.Element(Xs + "complexContent")?.Element(Xs + "restriction") is { } restriction &&
         restriction.Element(Xs + "sequence") is not null ? restriction : null;
 
+    private static XElement? RootIntegerUnique(XElement element) =>
+        element.Name == Xs + "element" && element.Attribute("type") is null && element.Elements().Take(3).ToArray() is [var complex, var unique] &&
+        complex.Name == Xs + "complexType" && unique.Name == Xs + "unique" ? unique : null;
+
+    private static XName ResolveIntegerUniqueSelector(XElement selector)
+    {
+        var path = (string?)selector.Attribute("xpath") ?? "";
+        Require(path.Length <= 256, "Unique selector capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var parts = Collapse(path).Split(':');
+        Require(parts.Length == 2, "Unique selector must be a prefixed child QName.", NativeDecimalUnsupportedReason.DeclarationShape);
+        try
+        {
+            foreach (var part in parts) XmlConvert.VerifyNCName(part);
+        }
+        catch (Exception error) when (error is XmlException or ArgumentException)
+        {
+            throw new NativeProfileException(NativeOutcome.Unsupported, "Unique selector must be a prefixed child QName.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        var ns = selector.GetNamespaceOfPrefix(parts[0]);
+        Check(ns is not null, "Unique selector prefix is unbound.");
+        return ns! + parts[1];
+    }
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement) ||
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
-        if (types.Any(t => NamedSequenceRestriction(t) is not null)) return true;
+        if (types.Any(t => NamedSequenceRestriction(t) is not null) ||
+            schema.Elements(Xs + "element").Any(e => RootIntegerUnique(e) is not null)) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -200,6 +228,7 @@ internal sealed partial class NativeDecimalSchema
         var particles = new Dictionary<XElement, NativeDeclaration>();
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
+        var uniqueNames = new HashSet<string>(StringComparer.Ordinal);
         var affiliations = new Dictionary<XName, XName[]>();
         var restrictionFinal = new HashSet<XName>();
         foreach (var declaration in declarations)
@@ -306,13 +335,43 @@ internal sealed partial class NativeDecimalSchema
             }
             else
             {
-                var complex = Single(element!, "complexType"); Attributes(complex, "mixed", "defaultAttributesApply");
+                var unique = RootIntegerUnique(element!);
+                var complex = unique is null ? Single(element!, "complexType") : element!.Element(Xs + "complexType")!;
+                Attributes(complex, "mixed", "defaultAttributesApply");
                 plan = Complex(complex, new NativeDeclaration(name, MixedComplexType(complex, null, targetNamespace), 1, 1, targetNamespace));
+                if (unique is not null) CompileRootIntegerUnique(element!, complex, unique, plan);
             }
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
             substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
+
+        void CompileRootIntegerUnique(XElement element, XElement complex, XElement unique, NativeDecimalSchema plan)
+        {
+            Attributes(element, "name");
+            Attributes(complex);
+            Attributes(unique, "name");
+            Check(uniqueNames.Add(Name(unique)), "Duplicate identity-constraint name.");
+            Require(schema.Attribute("defaultAttributes") is null && Elements(complex) is [var sequence] &&
+                sequence.Name == Xs + "sequence" && Elements(sequence) is [var local] &&
+                local.Name == Xs + "element" && local.Attribute("ref") is null &&
+                plan.Children is [{ IsNillable: false, ValueConstraint: null, Container: null } child] &&
+                ReferenceEquals(child.Type, integerType),
+                "Unique requires one direct built-in integer particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var members = Elements(unique);
+            Require(members is [var selectorMember, var fieldMember] &&
+                selectorMember.Name == Xs + "selector" && fieldMember.Name == Xs + "field",
+                "Unique requires one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var selector = members[0];
+            var field = members[1];
+            Attributes(selector, "xpath");
+            Attributes(field, "xpath");
+            Require(Elements(selector).Count == 0 && Elements(field).Count == 0 &&
+                Collapse((string?)field.Attribute("xpath") ?? "") == "." &&
+                ResolveIntegerUniqueSelector(selector) == plan.Children[0].ExpandedName,
+                "Unique requires a matching child selector and self field.", NativeDecimalUnsupportedReason.DeclarationShape);
+            plan.rootIntegerUnique = true;
+        }
 
         NativeDecimalSchema Resolve(XName name)
         {
@@ -904,6 +963,8 @@ internal sealed partial class NativeDecimalSchema
         CheckConcreteDeclaration(declaration);
         Require(isRoot || plan.globalBooleanAlternative is null,
             "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(isRoot || !plan.rootIntegerUnique,
+            "Unique below the document root is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, effectiveType) is { } nilled)
         {

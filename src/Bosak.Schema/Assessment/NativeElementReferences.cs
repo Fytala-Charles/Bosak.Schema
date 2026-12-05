@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 02-12-2026     | Admit explicit block for list and union element declarations                           |
 //                      | Charles Korthout | 0.15  | 02-12-2026     | Share unfaceted union membership with instance-type selection                            |
 //                      | Charles Korthout | 0.16  | 04-12-2026     | Keep conditional global declarations in the document-root profile                        |
+//                      | Charles Korthout | 0.17  | 05-12-2026     | Keep the integer uniqueness profile confined to document roots                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -141,6 +142,8 @@ internal sealed partial class NativeDecimalSchema
   var name=XName.Get(parts[^1],ns!);
   var plan=context!.Resolve(name);var global=plan.Root;
   Require(plan.globalBooleanAlternative is null,"References to global alternatives are outside the profile.",
+   NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(!plan.rootIntegerUnique,"References to global uniqueness constraints are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
   var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);

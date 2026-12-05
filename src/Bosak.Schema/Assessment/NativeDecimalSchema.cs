@@ -117,6 +117,7 @@
 //                      | Charles Korthout | 1.76  | 03-12-2026     | Compile the scoped inheritable string attribute use                                     |
 //                      | Charles Korthout | 1.77  | 04-12-2026     | Store ordered lexical type alternatives on the original declaration                      |
 //                      | Charles Korthout | 1.78  | 04-12-2026     | Assess a selected global sequence while retaining the original root declaration          |
+//                      | Charles Korthout | 1.79  | 05-12-2026     | Validate integer uniqueness over assessed values before publishing facts                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -730,6 +731,17 @@ internal sealed partial class NativeDecimalSchema
                 var nestedElements = ImmutableArray.CreateBuilder<NativeElementState>();
                 AssessContainer(root, selected.Root, conditionalRoot ?? selected, nestedElements, attributeStates, [],
                     cancellationToken, patternBudget, isRoot: true, conditionalType: conditionalRoot?.Root.Type);
+                if (selected.rootIntegerUnique)
+                {
+                    var uniqueValues = new HashSet<BigInteger>();
+                    for (var childIndex = 1; childIndex < nestedElements.Count; childIndex++)
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
+                        var value = nestedElements[childIndex].IntegerValue;
+                        Require(value.HasValue, "Unique requires an assessed integer value.", NativeDecimalUnsupportedReason.ValueType);
+                        Check(uniqueValues.Add(value!.Value), "Unique constraint has a duplicate integer value.");
+                    }
+                }
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }

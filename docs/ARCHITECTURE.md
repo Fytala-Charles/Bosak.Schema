@@ -1760,3 +1760,7 @@ A bounded named complex-content restriction compiles its own local sequence, che
 ## Global Boolean-cast type alternative - 4 December 2026
 
 Global Boolean selection chooses the sequence plan before assessment, using the original root attribute. Core projection registers the selected plan’s source child declarations and keeps the declared root component. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+The bounded root unique constraint resolves the selector in schema scope, then checks the already assessed integer values before producing document facts. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)

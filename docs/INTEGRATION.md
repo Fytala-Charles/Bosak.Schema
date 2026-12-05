@@ -1812,3 +1812,7 @@ A named element-only restriction in the bounded profile can make retained string
 ## Global Boolean-cast type alternative - 4 December 2026
 
 A typed root with the bounded Boolean-cast alternative selects its named restriction for true or 1. False, 0 and absence use the declared type. The original root and attribute declarations remain available with the governing type. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+A root can declare one unique constraint on a qualified integer child sequence using a prefixed direct child selector and a self field. Integer lexical aliases collide, and the existing sequence capacity still applies. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)

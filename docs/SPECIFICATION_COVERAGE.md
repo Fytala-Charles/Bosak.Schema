@@ -322,3 +322,7 @@ Both native facades qualify the isolated complex-content restriction and reject 
 ## Global Boolean-cast type alternative - 4 December 2026
 
 Both native facades validate the original typeAlternatives_006_2 with equivalent XML. It is the only change in 806 frozen observations relative to the preceding restriction candidate. Authored controls verify both branches and the profile boundaries. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+Both original integer uniqueness cases are admitted. The frozen replay changes exactly those two observations out of 806, and the authored controls cover lexical aliases, selector binding and sequence capacity. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)

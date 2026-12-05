@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.18  | 04-12-2026     | Verify castability target names before combining catalog sources                          |
 //                      | Charles Korthout | 0.19  | 04-12-2026     | Check original cast target bindings for complex simple content                           |
 //                      | Charles Korthout | 0.20  | 04-12-2026     | Verify Boolean cast prefix against the original catalog source                           |
+//                      | Charles Korthout | 0.21  | 05-12-2026     | Validate the unique selector prefix in its original catalog scope                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -177,6 +178,10 @@ internal sealed partial class NativeDecimalSchema
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
      }
+     if (RootIntegerUnique(member) is { } unique && Elements(unique) is [var selector, var field] &&
+         selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
+         Collapse((string?)field.Attribute("xpath") ?? "") == ".")
+      _ = ResolveIntegerUniqueSelector(selector);
      if (member.Name == Xs + "element")
      {
       foreach (var alternative in member.Elements(Xs + "alternative"))

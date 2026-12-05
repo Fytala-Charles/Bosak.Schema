@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-04*
+*Last updated: 2026-12-05*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1770,3 +1770,7 @@ The isolated named restriction from typeAlternatives_006_2 is qualified. The unc
 ## Global Boolean-cast type alternative - 4 December 2026
 
 The unchanged typeAlternatives_006_2 fixture now validates through both native facades. Both CTA refusals identified in the beta.6 expanded replay have qualified fixes. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+Both native facades match the expected outcomes of the unchanged W3C s3_11_2v01i and s3_11_2ii01i cases. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)

@@ -2008,3 +2008,11 @@ Source PR 172 and controller PR 173 merged into main. The source tag `v0.56.0-be
 ## Published beta.7 package - 5 December 2026
 
 The verified beta.7 registry package is published. A fresh download passed NuGet repository-signature verification and matched all reviewed package entries. The publication receipt records both run IDs, the sealed manifest hash and the signed archive hash. [Publication receipt](schema-056-beta7-readiness/PUBLICATION.json)
+
+## Integer uniqueness preflight - 5 December 2026
+
+Both facades reproduce the native compile refusal for s3_11_2v01i and s3_11_2ii01i on signed beta.7. Removing only the root unique constraint admits the existing sequence and XML. Next qualify a direct QName selector and self field over already typed integer values. [Probe evidence and contract](schema-identity-unique-preflight/NEXT-CONTRACT.md)
+
+## Root integer uniqueness - 5 December 2026
+
+The local integer uniqueness slice qualifies both unchanged W3C cases on the beta.7 baseline. Next review the remaining unique fixtures and isolate which can reuse this check with additional selector namespace bindings. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)

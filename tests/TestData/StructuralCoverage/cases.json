@@ -2456,6 +2456,60 @@
       "instance": "<test/>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "root-integer-unique-original-s3_11_2v01i",
+      "area": "identity-constraints",
+      "contract": "original s3_11_2v01i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "root-integer-unique-integer-lexical-alias-s3_11_2v01i",
+      "area": "identity-constraints",
+      "contract": "integer lexical alias s3_11_2v01i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>01</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-integer-unique-original-s3_11_2ii01i",
+      "area": "identity-constraints",
+      "contract": "original s3_11_2ii01i",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>1</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-integer-unique-unbound-selector-prefix",
+      "area": "identity-constraints",
+      "contract": "unbound selector prefix",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"missing:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "root-integer-unique-different-selector-name",
+      "area": "identity-constraints",
+      "contract": "different selector name",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Other\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "root-integer-unique-representation-capacity",
+      "area": "identity-constraints",
+      "contract": "representation capacity",
+      "schema": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n",
+      "instance": "<root xmlns=\"a\"><Number>0</Number><Number>1</Number><Number>2</Number><Number>3</Number><Number>4</Number><Number>5</Number><Number>6</Number><Number>7</Number><Number>8</Number><Number>9</Number><Number>10</Number><Number>11</Number><Number>12</Number><Number>13</Number><Number>14</Number><Number>15</Number><Number>16</Number></root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
     }
   ]
 }

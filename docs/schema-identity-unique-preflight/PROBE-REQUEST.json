@@ -1,0 +1,206 @@
+[
+  {
+    "id": "original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": true,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "without-unique",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-unique",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"2\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-namespace",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"urn:bosak:unique\"\n\txmlns:a=\"urn:bosak:unique\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"urn:bosak:unique\"\n\t\txmlns:b=\"urn:bosak:unique\"\n        xsi:schemaLocation=\"urn:bosak:unique s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "without-instance-hint",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\">\n\t<Number>1</Number>\t\n\t<Number>2</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "integer-lexical-alias",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>01</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "alias-without-unique",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>01</Number>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : unique selection expressions 1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": true,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>1</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "without-unique",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>1</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-unique",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"2\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>1</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-namespace",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"urn:bosak:unique\"\n\txmlns:a=\"urn:bosak:unique\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"urn:bosak:unique\"\n\t\txmlns:b=\"urn:bosak:unique\"\n        xsi:schemaLocation=\"urn:bosak:unique s3_11_2ii01.xsd\">\n\t<Number>1</Number>\t\n\t<Number>1</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "without-instance-hint",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->\n\n\t<element name=\"root\">\n\t\t<complexType>\n\t\t\t<sequence>\n\t\t\t <element name=\"Number\" type=\"integer\" maxOccurs=\"unbounded\"/>\n\t\t\t</sequence>\n\t\t</complexType>\n\t\t<unique name=\"uniqueNum\">\n\t\t<selector xpath=\"a:Number\"/>\n\t\t<field xpath=\".\"/>\n\t\t</unique>\n    </element>\n\t\n\t\n\n\n</schema>\n\n\n"
+    },
+    "original": false,
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\">\n\t<Number>1</Number>\t\n\t<Number>1</Number> <!--invalid-->\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance unique selection expressions_1\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
