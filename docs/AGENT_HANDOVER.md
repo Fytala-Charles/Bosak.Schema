@@ -2020,3 +2020,7 @@ The local integer uniqueness slice qualifies both unchanged W3C cases on the bet
 ## Compound uniqueness preflight - 5 December 2026
 
 The pinned W3C test set has three remaining unique cases with compound fields. Both facades isolate two prerequisites before tuple comparison, namely attributes on integer simple-content extensions and bounded processing of repeated named simple-content elements. Start with the integer extension and finite controls. [Compound probe evidence and contract](schema-identity-unique-preflight/COMPOUND-NEXT-CONTRACT.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+The local attributed-integer candidate follows pushed probe commit `547de335`. Next qualify the sole unbounded named simple-content particle under the existing node, scalar and attribute budgets before implementing compound uniqueness. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)

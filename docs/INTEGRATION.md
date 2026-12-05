@@ -1816,3 +1816,7 @@ A typed root with the bounded Boolean-cast alternative selects its named restric
 ## Root integer uniqueness - 5 December 2026
 
 A root can declare one unique constraint on a qualified integer child sequence using a prefixed direct child selector and a self field. Integer lexical aliases collide, and the existing sequence capacity still applies. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+A bounded named integer simple-content type accepts one optional unqualified integer attribute and one optional unqualified string attribute. The typed content and attributes retain their original declaration identities. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)

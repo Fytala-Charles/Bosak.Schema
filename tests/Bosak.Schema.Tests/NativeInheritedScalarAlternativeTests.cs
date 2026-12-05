@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.9   | 04-12-2026     | Verify original same-name position and selected type identities                          |
 //                      | Charles Korthout | 0.10  | 04-12-2026     | Verify named sequence restriction component identity                                    |
 //                      | Charles Korthout | 0.11  | 04-12-2026     | Verify global Boolean selection preserves root and attribute identity                   |
+//                      | Charles Korthout | 0.12  | 05-12-2026     | Verify attributed integer content values and original owner identity                     |
 using Xunit;
 
 namespace Bosak.Schema.Tests;
@@ -361,6 +362,41 @@ public sealed class NativeInheritedScalarAlternativeTests
         Assert.Same(basePlan.Root.Type, fallback.Value.Elements[0].GoverningType);
         Assert.Same(basePlan.Children[1], fallback.Value.Elements[1].Declaration);
         Assert.Same(attribute, Assert.Single(fallback.Value.Attributes).Declaration);
+    }
+
+    /// <summary>Checks separate typed values and declaration identity for an integer-content particle.</summary>
+    [Fact]
+    public void NamedIntegerContentRetainsAttributeOwners()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="Entry"><xs:simpleContent><xs:extension base="xs:integer">
+                <xs:attribute name="code" type="xs:integer"/>
+                <xs:attribute name="label" type="xs:string"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="entry" type="Entry" maxOccurs="2"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var particle = Assert.Single(plan.Children);
+        var result = plan.Assess("<root><entry code='02' label=' a '>3</entry><entry code='4'>5</entry></root>");
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var document = result.Value!;
+        Assert.Same(particle, document.Elements[1].Declaration);
+        Assert.Same(particle, document.Elements[2].Declaration);
+        Assert.Same(particle.Type.ContentType, document.Elements[1].GoverningType.ContentType);
+        Assert.Equal(new System.Numerics.BigInteger(3), document.Elements[1].IntegerValue);
+        Assert.Equal(new System.Numerics.BigInteger(2), document.Attributes[0].IntegerValue);
+        Assert.Equal(" a ", document.Attributes[1].StringValue);
+        Assert.Same(particle.Container!.AttributeUses[0], document.Attributes[0].Declaration);
+        Assert.Same(particle.Container.AttributeUses[1], document.Attributes[1].Declaration);
+        Assert.Same(document.Attributes[0].Declaration, document.Attributes[2].Declaration);
+        Assert.Equal(0, Assert.Single(document.Attributes[0].OwnerElementPath));
+        Assert.Equal(1, Assert.Single(document.Attributes[2].OwnerElementPath));
     }
 
 }

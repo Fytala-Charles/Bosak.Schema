@@ -1764,3 +1764,7 @@ Global Boolean selection chooses the sequence plan before assessment, using the 
 ## Root integer uniqueness - 5 December 2026
 
 The bounded root unique constraint resolves the selector in schema scope, then checks the already assessed integer values before producing document facts. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+The named integer simple-content extension compiles its optional integer and string attributes through the existing attribute declaration compiler and owner-aware assessment path. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)

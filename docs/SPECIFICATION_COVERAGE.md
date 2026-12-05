@@ -326,3 +326,7 @@ Both native facades validate the original typeAlternatives_006_2 with equivalent
 ## Root integer uniqueness - 5 December 2026
 
 Both original integer uniqueness cases are admitted. The frozen replay changes exactly those two observations out of 806, and the authored controls cover lexical aliases, selector binding and sequence capacity. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+Both attributed integer controls qualify through both native facades. All 806 frozen observations match the preceding candidate and the unchanged compound fixtures stop at extended occurrence. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)

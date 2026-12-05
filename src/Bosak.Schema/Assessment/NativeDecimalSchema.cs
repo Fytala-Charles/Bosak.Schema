@@ -118,6 +118,7 @@
 //                      | Charles Korthout | 1.77  | 04-12-2026     | Store ordered lexical type alternatives on the original declaration                      |
 //                      | Charles Korthout | 1.78  | 04-12-2026     | Assess a selected global sequence while retaining the original root declaration          |
 //                      | Charles Korthout | 1.79  | 05-12-2026     | Validate integer uniqueness over assessed values before publishing facts                 |
+//                      | Charles Korthout | 1.80  | 05-12-2026     | Admit scoped optional integer and string attributes on named integer content             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -581,12 +582,28 @@ internal sealed partial class NativeDecimalSchema
             "Only direct admitted decimal simple-content bases are supported.", NativeDecimalUnsupportedReason.ValueType);
         if (baseType!.IsInteger)
         {
-            var children = Elements(extension);
-            Require(!children.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"), "Integer extension attributes are outside the profile.", NativeDecimalUnsupportedReason.Attributes);
-            Require(children.All(e => e.Name == Xs + "assert"), "Integer extension children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             var integerTypePlan = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
-            return new NativeDecimalSchema(new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
-            { integerAssertions = CompileIntegerAssertions(children, targetNamespace, assertionNamespace, limits, cancellationToken) };
+            var declaration = new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri);
+            if (ReferenceEquals(baseType, integerType) && root.Type.Name is not null &&
+                content.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
+                extensionMembers.Count == 2 && extensionMembers.All(e => e.Name == Xs + "attribute" && e.Attribute("type") is not null))
+            {
+                foreach (var member in extensionMembers)
+                    Attributes(member, "name", "type", "use", "form");
+                var integerAttributeUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                Require(integerAttributeUses.All(use => use is { NamespaceUri: "", MinOccurs: 0 }) &&
+                    integerAttributeUses.Count(use => ReferenceEquals(use.Type, integerType)) == 1 &&
+                    integerAttributeUses.Count(use => ReferenceEquals(use.Type, stringType)) == 1,
+                    "Integer extension requires one optional unqualified integer attribute and one string attribute.",
+                    NativeDecimalUnsupportedReason.Attributes);
+                return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = integerAttributeUses };
+            }
+            Require(!extensionMembers.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"),
+                "Integer extension attributes are outside the profile.", NativeDecimalUnsupportedReason.Attributes);
+            Require(extensionMembers.All(e => e.Name == Xs + "assert"), "Integer extension children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(declaration, [], [], limits)
+            { integerAssertions = CompileIntegerAssertions(extensionMembers, targetNamespace, assertionNamespace, limits, cancellationToken) };
         }
         if (hasListAssertions)
         {

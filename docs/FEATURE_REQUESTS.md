@@ -1774,3 +1774,7 @@ The unchanged typeAlternatives_006_2 fixture now validates through both native f
 ## Root integer uniqueness - 5 December 2026
 
 Both native facades match the expected outcomes of the unchanged W3C s3_11_2v01i and s3_11_2ii01i cases. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+The two attributed integer simple-content controls now validate through both native facades. All three original compound uniqueness fixtures reach the extended occurrence guard. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
