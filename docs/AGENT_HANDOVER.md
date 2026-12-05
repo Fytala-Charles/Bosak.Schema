@@ -2076,3 +2076,7 @@ The local two-root-key candidate follows pushed shared occurrence commit `a402a7
 ## Root key reference on the shared sequence - 5 December 2026
 
 The local root keyref candidate follows pushed two-root-key commit `756402d5`. Next isolate `s3_11_2v06i` and `s3_11_2ii07i` to qualify the additional attribute-backed key and second reference on the same root. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Attribute-backed key and second reference preflight - 5 December 2026
+
+The root keyref slice is pushed at `2f0d8022`. Both facades agree on the new probes. First qualify the expanded shared sequence with the optional department attribute and the extra employee integer, then bind the attribute key and second reference. [Probe evidence and contract](schema-identity-unique-preflight/ATTRIBUTE-KEYREF-NEXT-CONTRACT.md)
