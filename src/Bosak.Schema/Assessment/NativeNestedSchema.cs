@@ -105,6 +105,7 @@
 //                      | Charles Korthout | 0.89  | 05-12-2026     | Apply one shared scalar budget to the qualified pair of repeated named particles         |
 //                      | Charles Korthout | 0.90  | 05-12-2026     | Compile and assess independent integer keys for the shared sequence                      |
 //                      | Charles Korthout | 0.91  | 05-12-2026     | Assess the bounded root key reference.                                                   |
+//                      | Charles Korthout | 0.92  | 05-12-2026     | Admit expanded named sequences under shared occurrence.                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -779,9 +780,15 @@ internal sealed partial class NativeDecimalSchema
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget);
             if (sharedBudget)
-                Require(AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
-                    AdmitsSharedSequenceParticle(locals[1], children[1], ["int", "string", "float", "int"]),
-                    "Shared occurrence requires the admitted pair of named scalar sequences.", NativeDecimalUnsupportedReason.DeclarationShape);
+            {
+                var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
+                    AdmitsSharedSequenceParticle(locals[1], children[1], ["int", "string", "float", "int"]);
+                var expandedPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"],
+                        allowOptionalIntegerAttribute: true) &&
+                    AdmitsSharedSequenceParticle(locals[1], children[1], ["int", "string", "float", "int", "int"]);
+                Require(originalPair || expandedPair, "Shared occurrence requires the admitted pair of named scalar sequences.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+            }
             int? complexCapacity = null;
             if (allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
@@ -1116,11 +1123,16 @@ internal sealed partial class NativeDecimalSchema
             plan.Children.Count(child => ReferenceEquals(child.Type, integerType)) == 1 &&
             plan.Children.Count(child => ReferenceEquals(child.Type, stringType)) == 1;
 
-        static bool AdmitsSharedSequenceParticle(XElement local, NativeDeclaration owner, string[] terminalTypes) =>
+        static bool AdmitsSharedSequenceParticle(XElement local, NativeDeclaration owner, string[] terminalTypes,
+            bool allowOptionalIntegerAttribute = false) =>
             local.Attribute("ref") is null && local.Attribute("type") is not null && local.Attribute("block") is null &&
             owner is { IsNillable: false, ValueConstraint: null, Container: { } plan } &&
             owner.Type is { Name: not null, ContentType: null, MixedContent: false, EmptyContent: false } &&
-            !plan.ClosedDefaultAttributeOptOut && plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null &&
+            !plan.ClosedDefaultAttributeOptOut && plan.AttributeWildcard is null &&
+            (allowOptionalIntegerAttribute
+                ? plan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type: { Name: "int" } type }] &&
+                    type.NamespaceUri == Xs.NamespaceName
+                : plan.AttributeUses.IsEmpty) &&
             plan.Interleave is null && plan.ChoiceMinimum is null && plan.AllMinimum is null &&
             plan.assertions.IsEmpty && plan.integerAssertions.IsEmpty && plan.integerListAssertions.IsEmpty &&
             plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
@@ -1267,7 +1279,12 @@ internal sealed partial class NativeDecimalSchema
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
         if (plan.sharedSequenceBudget)
-            return (1 + ScalarSequenceOccurrenceLimit + ScalarSequenceOccurrenceLimit / 3, ScalarSequenceOccurrenceLimit, 3, 0);
+        {
+            var ownerCapacity = ScalarSequenceOccurrenceLimit / 3;
+            var attributesPerOwner = plan.Children[0].Container!.AttributeUses.Length;
+            return (1 + ScalarSequenceOccurrenceLimit + ownerCapacity, ScalarSequenceOccurrenceLimit, 3,
+                ownerCapacity * attributesPerOwner);
+        }
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
         foreach (var child in plan.Children)
         {

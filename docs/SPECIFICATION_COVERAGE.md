@@ -370,3 +370,7 @@ Both native facades match the key-only controls, isolate duplicates to their own
 ## Root key reference on the shared sequence - 5 December 2026
 
 The unchanged `s3_11_2v05i` and `s3_11_2ii06i` fixtures, pinned at W3C xsdtests revision `7bc3365c652a322f3d762021b3879eb92dae7e30`, now assess as Valid and Invalid respectively through both facades. All 806 frozen observations are unchanged. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The expanded sequence structure from the W3C `s3_11_2v06i` and `s3_11_2ii07i` fixtures is admitted with identity constraints removed. The unchanged fixtures still require the additional root key and reference bindings. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)

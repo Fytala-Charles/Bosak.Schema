@@ -1860,3 +1860,7 @@ The bounded shared sequence accepts two root keys, each with a required built-in
 ## Root key reference on the shared sequence - 5 December 2026
 
 Both native assessment facades support a root keyref from the second owner?s required xs:int child to the first owner?s named xs:int child key on the closed shared sequence. A missing matching key value makes the instance invalid. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+Both native assessment facades can assess the expanded repeated scalar sequences with a single optional unqualified integer attribute on the first owner and a fifth required integer child on the second. Element scalars still share a sixteen-slot capacity. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)

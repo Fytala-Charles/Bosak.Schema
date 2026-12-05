@@ -2080,3 +2080,7 @@ The local root keyref candidate follows pushed two-root-key commit `756402d5`. N
 ## Attribute-backed key and second reference preflight - 5 December 2026
 
 The root keyref slice is pushed at `2f0d8022`. Both facades agree on the new probes. First qualify the expanded shared sequence with the optional department attribute and the extra employee integer, then bind the attribute key and second reference. [Probe evidence and contract](schema-identity-unique-preflight/ATTRIBUTE-KEYREF-NEXT-CONTRACT.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The local expanded shared sequence follows pushed preflight commit `457379aa`. Next bind the third root key to the original department attribute declaration, enforce its presence for every selected owner and check typed duplicates. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)

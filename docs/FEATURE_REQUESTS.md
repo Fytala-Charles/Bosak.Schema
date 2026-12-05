@@ -1818,3 +1818,7 @@ The two root keys in s3_11_2v05i and s3_11_2ii06i qualify in the controls with k
 ## Root key reference on the shared sequence - 5 December 2026
 
 The bounded root keyref advances XSD 1.1 identity-constraint coverage. Both original W3C cases now return their expected outcomes through both public facades. Multiple references and attribute-backed targets remain future work. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The expanded W3C department and employee sequence structure is admitted under shared occurrence budgeting. The attribute-backed key and second reference still require implementation. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)

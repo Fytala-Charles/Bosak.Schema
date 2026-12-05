@@ -1808,3 +1808,7 @@ The shared root sequence binds one integer field for each named owner and valida
 ## Root key reference on the shared sequence - 5 December 2026
 
 The closed shared-sequence plan binds the root keyref by expanded name to the first owner?s key. Assessment checks the second owner?s typed integer values against that key?s set before projecting document state. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The closed shared-occurrence plan admits the expanded pair of named scalar sequences and accounts for the first owner?s optional attribute in the static representation estimate. The dynamic capacity remains sixteen element scalars. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
