@@ -96,4 +96,4 @@ Hosted beta.7 preparation passed 32,375 source tests, 30,010 package-consumer te
 
 ## Published beta.7 package - 5 December 2026
 
-NuGet published the reviewed beta.7 package following successful hosted qualification. The repository-signed registry download matches every reviewed package entry. [Publication receipt](../schema-056-beta7-readiness/PUBLICATION.json) [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7)
+NuGet published the reviewed beta.7 package following successful hosted qualification. The repository-signed registry download matches every reviewed package entry. [Publication receipt](../schema-056-beta7-readiness/PUBLICATION.json) [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7) [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.7)

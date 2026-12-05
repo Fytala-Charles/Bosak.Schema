@@ -22,5 +22,6 @@
     "publishedAlphaUpgradeCore": "1.86.0",
     "sourceCases": 32375
   },
-  "nuget": "https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7"
+  "nuget": "https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7",
+  "githubRelease": "https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.7"
 }
