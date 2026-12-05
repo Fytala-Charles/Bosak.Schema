@@ -2092,3 +2092,7 @@ The local attribute-backed root key follows pushed shared occurrence commit `d75
 ## Two references on the expanded shared root - 5 December 2026
 
 The local two-reference candidate follows pushed attribute-key commit `22b85cfa`. All 13 pinned identity-constraint cases now match through both facades. Next qualify a fresh local beta.8 package against signed beta.7 and use a broader pinned inventory to identify the next unsupported family. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Identity-constraint package qualification - 5 December 2026
+
+The two-reference implementation is pushed at 88b998f9. The fresh local beta.8 preview passes 30,262 package-only tests, retains the signed beta.7 public surface and reproduces all 13 expected pinned identity-constraint outcomes. Next qualify the constraint-free structure of the unsupported nested idZ008 case before binding the cross-scope keyref. [Package and probe evidence](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-PACKAGE-QUALIFICATION.md)
