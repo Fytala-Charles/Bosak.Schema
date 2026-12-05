@@ -2000,3 +2000,11 @@ The local beta.7 preview from pushed source commit `91940af1` preserves the refl
 ## Beta.7 controller draft - 5 December 2026
 
 Readiness evidence is on the source branch at `88c03ec6`. The separate release-controller draft pins the qualified source at `91940af1` and adopts the measured test counts. Hosted preparation requires the source and controller on main and the reviewed source tag. [Readiness and controller gates](schema-056-beta7-readiness/README.md)
+
+## Hosted beta.7 preparation - 5 December 2026
+
+Source PR 172 and controller PR 173 merged into main. The source tag `v0.56.0-beta.7` points to `91940af1`. Preparation-only run 47484932981 passed and its manifest was independently reproduced. The next publication review must use this run and the exact manifest SHA-256 in the receipt. [Hosted preparation receipt](schema-056-beta7-readiness/HOSTED-PREPARATION.json)
+
+## Published beta.7 package - 5 December 2026
+
+The verified beta.7 registry package is published. A fresh download passed NuGet repository-signature verification and matched all reviewed package entries. The publication receipt records both run IDs, the sealed manifest hash and the signed archive hash. [Publication receipt](schema-056-beta7-readiness/PUBLICATION.json)
