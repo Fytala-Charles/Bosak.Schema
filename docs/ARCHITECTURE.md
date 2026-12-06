@@ -1852,3 +1852,7 @@ Derived NOTATION length facets use the existing expanded-name component consiste
 ## Bounded repeated choice of product records - 6 December 2026
 
 The native repeated choice assesses each named product branch in original order under one shared scalar budget. Branch attribute states feed the existing document-wide ID check. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The bounded product extension links the derived type to its abstract base and reuses the original prefix particles and ID attribute declaration. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)

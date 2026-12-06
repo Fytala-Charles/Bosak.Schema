@@ -112,6 +112,7 @@
 //                      | Charles Korthout | 0.96  | 06-12-2026     | Bind and assess the bounded key on the outer container.                                  |
 //                      | Charles Korthout | 0.97  | 06-12-2026     | Bind and enforce the nested reference scope.                                             |
 //                      | Charles Korthout | 0.98  | 06-12-2026     | Compile the bounded repeated choice of closed product records.                           |
+//                      | Charles Korthout | 0.99  | 06-12-2026     | Reuse original product declarations in the direct extension.                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -845,6 +846,11 @@ internal sealed partial class NativeDecimalSchema
             if (members is [var content] && content.Name == Xs + "complexContent" &&
                 content.Element(Xs + "extension")?.Element(Xs + "assert") is not null)
                 return CompileAssertionExtension(complex, content, root);
+            if (complex.Parent == schema && complex.Attribute("name") is not null &&
+                members is [var productContent] && productContent.Name == Xs + "complexContent" &&
+                productContent.Element(Xs + "extension") is { } productExtension &&
+                productExtension.Element(Xs + "sequence") is not null)
+                return CompileProductExtension(productContent, productExtension, root);
             if (members.Count == 1 && members[0].Name == Xs + "simpleContent")
                 return CompileComplex(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                     decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple, requested => definitions.ContainsKey(requested) ? Resolve(requested) : null, nestedContext: true, maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
@@ -1096,6 +1102,51 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(local, "name", "type", "minOccurs", "maxOccurs", "form");
             }
             return locals;
+        }
+
+        NativeDecimalSchema CompileProductExtension(XElement content, XElement extension, NativeDeclaration root)
+        {
+            Attributes(content);
+            Attributes(extension, "base");
+            Require(!root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
+                Elements(content) is [var member] && member == extension &&
+                Elements(extension) is [var suffix] && suffix.Name == Xs + "sequence",
+                "Product extension requires a bare element-only sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var sequence = extension.Element(Xs + "sequence")!;
+            Attributes(sequence);
+            var baseName = ResolveTypeName(extension, "base");
+            Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
+                Elements(baseDefinition) is [var inheritedSequence, var inheritedAttribute] &&
+                inheritedSequence.Name == Xs + "sequence" && inheritedAttribute.Name == Xs + "attribute" &&
+                Collapse((string?)baseDefinition.Attribute("abstract") ?? "") is "true" or "1",
+                "Product extension requires the abstract product base declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var basePlan = Resolve(baseName);
+            Require(!basePlan.Root.Type.MixedContent && basePlan.Children is [var amount, var description] &&
+                IsProductScalar(amount, "decimal") && IsProductScalar(description, "string") &&
+                basePlan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type.TextKind: NativeTextKind.ID }],
+                "Product extension requires the inherited scalar pair and optional ID.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var locals = Elements(sequence);
+            Require(locals.Count == 2 && locals.All(local => local.Name == Xs + "element" &&
+                local.Attribute("ref") is null && local.Attribute("block") is null && Elements(local).Count == 0),
+                "Product extension requires two direct string children.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var additions = CompileParticles(locals.ToArray());
+            Require(additions.All(child => IsProductScalar(child, "string") &&
+                basePlan.Children.All(inherited => inherited.ExpandedName != child.ExpandedName)),
+                "Product extension children must be distinct from the inherited scalar pair.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                baseName: baseName, derivationBase: basePlan.Root.Type);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, derived, 1, 1, root.NamespaceUri),
+                basePlan.Children.AddRange(additions), [], limits)
+            {
+                NestedProfile = true,
+                AttributeUses = basePlan.AttributeUses
+            };
+
+            static bool IsProductScalar(NativeDeclaration child, string primitive) =>
+                child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null } &&
+                child.Type.Name == primitive && child.Type.NamespaceUri == Xs.NamespaceName &&
+                ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty;
         }
 
         NativeDecimalSchema CompileAssertionExtension(XElement complex, XElement content, NativeDeclaration root, bool inlineAlternative = false)

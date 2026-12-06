@@ -414,3 +414,7 @@ The four unchanged NOTATION length fixtures now assess as Valid. The datatype co
 ## Bounded repeated choice of product records - 6 December 2026
 
 The original product instance now validates against the flattened choice control. The unchanged schema still requires its abstract complex-content extension chains. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The isolated Apparel extension control now validates while retaining the original inherited declarations. The unchanged product catalog still requires the concrete media extensions. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)

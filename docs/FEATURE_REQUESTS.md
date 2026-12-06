@@ -1862,3 +1862,7 @@ All seven pinned NOTATION datatype cases now match, including the four deprecate
 ## Bounded repeated choice of product records - 6 December 2026
 
 The repeated-choice prerequisite for the W3C product ID fixture is implemented. Complex-content extensions remain pending. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The direct Apparel extension is qualified. The concrete media extensions with string and date suffixes remain pending. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)

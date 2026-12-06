@@ -2144,3 +2144,7 @@ The NOTATION length slice is pushed at 33afc68b. The product ID probes isolate r
 ## Bounded repeated choice of product records - 6 December 2026
 
 The local bounded product choice follows pushed preflight commit `db51c935`. Next qualify the direct Apparel extension of the abstract Product type and confirm that the optional ID retains its original declaration. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The local direct Apparel extension follows pushed choice commit `9d3ca4ee`. Next qualify the abstract MediaItem chain and its concrete string/date extensions, then replay unchanged ID_test64335. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)

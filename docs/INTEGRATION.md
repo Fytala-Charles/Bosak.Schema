@@ -1904,3 +1904,7 @@ The bounded NOTATION restriction profile accepts length, minLength and maxLength
 ## Bounded repeated choice of product records - 6 December 2026
 
 Bounded repeated choices over the closed flattened product layouts accept mixed and recurring branches. Duplicate IDs across products make the document invalid. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The direct product extension validates the inherited scalar prefix before the two appended string children. Its original optional ID participates in document-wide uniqueness. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
