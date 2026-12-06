@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.23  | 02-12-2026     | Admit list xsi:type selection through unfaceted union membership                         |
 //                      | Charles Korthout | 0.24  | 02-12-2026     | Admit union xsi:type selection through unfaceted union membership                        |
 //                      | Charles Korthout | 0.25  | 02-12-2026     | Admit integer-family instance types on built-in decimal declarations                    |
+//                      | Charles Korthout | 0.26  | 06-12-2026     | Check instance type overrides against the selected alternative.                          |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -97,9 +98,10 @@ internal sealed partial class NativeDecimalSchema
     private bool IsAdmittedInstanceAttribute(XAttribute attribute) => IsNamespaceOrLocationHint(attribute) ||
         maxStringCharacters is not null && (attribute.Name == Xsi + "type" || attribute.Name == Xsi + "nil");
 
-    private NativeType ResolveInstanceTypeCore(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootScalar)
+    private NativeType ResolveInstanceTypeCore(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootScalar,
+        NativeType? selectedByAlternative)
     {
-        var declared = declaration.Type;
+        var declared = selectedByAlternative ?? declaration.Type;
         var request = element.Attribute(Xsi + "type");
         if (request is null) return declared;
         Require(maxStringCharacters is not null, "Instance type selection is outside the decimal-only profile.", NativeDecimalUnsupportedReason.Attributes);

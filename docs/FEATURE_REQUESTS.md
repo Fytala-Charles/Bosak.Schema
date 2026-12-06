@@ -1874,3 +1874,7 @@ The original W3C product ID fixture is qualified through both facades, including
 ## Required local skip particle after a date - 6 December 2026
 
 The date-plus-skip prerequisite for W3C wild080 is implemented. Its global unconditional type alternative remains pending. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The unchanged W3C wild080 fixture now validates through both native assessment facades. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)

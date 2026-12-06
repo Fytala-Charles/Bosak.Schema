@@ -114,6 +114,7 @@
 //                      | Charles Korthout | 0.98  | 06-12-2026     | Compile the bounded repeated choice of closed product records.                           |
 //                      | Charles Korthout | 0.99  | 06-12-2026     | Reuse original product declarations in the direct extension.                             |
 //                      | Charles Korthout | 0.100 | 06-12-2026     | Qualify concrete string and date extensions of abstract media.                           |
+//                      | Charles Korthout | 0.101 | 06-12-2026     | Keep the global default alternative scoped to validation roots.                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1629,6 +1630,8 @@ internal sealed partial class NativeDecimalSchema
             "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.sharedSequenceBudget,
             "Shared occurrence below the document root is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(isRoot || plan.DefaultGlobalAtomicAlternative is null,
+            "The global default alternative is outside the nested profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.HasRootIdentityConstraint,
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);

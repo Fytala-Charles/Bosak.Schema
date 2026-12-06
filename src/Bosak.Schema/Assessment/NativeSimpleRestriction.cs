@@ -54,6 +54,7 @@
 //                      | Charles Korthout | 0.40  | 04-12-2026     | Carry native numeric limits into text facet compilation                                   |
 //                      | Charles Korthout | 0.41  | 06-12-2026     | Compile a direct enumeration restriction of NOTATION.                                    |
 //                      | Charles Korthout | 0.42  | 06-12-2026     | Allow one enumeration restriction of a direct NOTATION type.                             |
+//                      | Charles Korthout | 0.43  | 06-12-2026     | Compile the global unconditional integer type alternative.                               |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -222,11 +223,31 @@ internal sealed partial class NativeDecimalSchema
         }
         return result;
     }
+    private NativeType? DefaultGlobalAtomicAlternative { get; set; }
+
+    private static XElement? FindGlobalDefaultIntegerAlternative(XElement declaration) =>
+        declaration.Attribute("type") is null &&
+        Elements(declaration) is [var alternative] && alternative.Name == Xs + "alternative" &&
+        alternative.Attribute("test") is null && alternative.Attribute("type") is { } type &&
+        Collapse(type.Value).Split(':')[^1] == "integer" ? alternative : null;
+
     private static NativeDecimalSchema? TryCompileSimpleRoot(XElement declaration, string targetNamespace,
         NativeType decimalType, NativeType? stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple, NativeNumericLimits limits)
     {
         if (stringType is null) return null; // Preserve the legacy facade grammar.
+        if (FindGlobalDefaultIntegerAlternative(declaration) is { } alternative)
+        {
+            Attributes(declaration, "name");
+            Attributes(alternative, "type");
+            Require(Elements(alternative).Count == 0 && ResolveTypeName(alternative) == Xs + "integer",
+                "The global default alternative requires the built-in integer type.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var plan = CompileAnyTypeTerminal(declaration, Name(declaration), 1, 1, targetNamespace, limits);
+            plan.DefaultGlobalAtomicAlternative = integerType!;
+            return plan;
+        }
+
         if (IsAnyTypeElement(declaration)) return CompileAnyTypeTerminal(declaration, Name(declaration), 1, 1, targetNamespace, limits);
         NativeType? type = null;
         if (declaration.Attribute("type") is not null)

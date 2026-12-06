@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Prove named interleave owner and wildcard child type identity                            |
 //                      | Charles Korthout | 0.3   | 06-12-2026     | Prove that a required skip preserves absent declaration identity.                        |
+//                      | Charles Korthout | 0.4   | 06-12-2026     | Prove separate declared and governing types on the global node.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Bosak.Schema.Tests.NodeData;
@@ -89,7 +90,7 @@ public sealed class NativeStrictSuffixProofTests
                   <xs:any namespace="##local" processContents="skip"/>
                 </xs:sequence>
               </xs:complexType>
-              <xs:element name="a" type="xs:integer"/>
+              <xs:element name="a"><xs:alternative type="xs:integer"/></xs:element>
             </xs:schema>
             """;
         var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
@@ -105,5 +106,12 @@ public sealed class NativeStrictSuffixProofTests
         Assert.Equal("untypedAtomic", states[2].ActualAtomicType!.Name);
         Assert.Equal("literal", states[2].StringValue);
         Assert.Null(states[2].IntegerValue);
+
+        var global = compiled.Value.Assess("<a>42</a>");
+        Assert.Equal(NativeOutcome.Valid, global.Outcome);
+        var globalState = Assert.Single(global.Value!.Elements);
+        Assert.True(globalState.Declaration!.Type.IsAnyType);
+        Assert.Equal("integer", globalState.GoverningType.Name);
+        Assert.Equal(new System.Numerics.BigInteger(42), globalState.IntegerValue);
     }
 }

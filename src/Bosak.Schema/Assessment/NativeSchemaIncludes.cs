@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.28  | 06-12-2026     | Verify original namespace bindings for nested reference QNames.                          |
 //                      | Charles Korthout | 0.29  | 06-12-2026     | Preserve original namespace scope in NOTATION enumeration literals.                      |
 //                      | Charles Korthout | 0.30  | 06-12-2026     | Preserve source bindings for derived NOTATION enumerations.                              |
+//                      | Charles Korthout | 0.31  | 06-12-2026     | Check the default alternative QName in the original source scope.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -222,6 +223,10 @@ internal sealed partial class NativeDecimalSchema
          _ = ResolveIdentityConstraintName(referenceField, allowSelfStep: true);
        }
       }
+      if (FindGlobalDefaultIntegerAlternative(member) is { } defaultAlternative)
+       Require(ResolveTypeName(defaultAlternative) == Xs + "integer",
+           "The default integer alternative requires its original schema namespace binding.",
+           NativeDecimalUnsupportedReason.DeclarationShape);
       foreach (var alternative in member.Elements(Xs + "alternative"))
       {
        var test = (string?)alternative.Attribute("test") ?? "";

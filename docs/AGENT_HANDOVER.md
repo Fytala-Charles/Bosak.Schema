@@ -2184,3 +2184,7 @@ The registry consumer receipt is pushed at f46c8d18. The wild080 probes isolate 
 ## Required local skip particle after a date - 6 December 2026
 
 The local skip particle follows pushed preflight commit `ea012d3d`. Next qualify the global unconditional integer type alternative and replay the unchanged wild080 fixture. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The local alternative implementation follows pushed skip-particle commit `1d856ce7`. Next isolate the positive and negative valueConstraint00801m1 fixtures, which combine a fixed implicit-anyType root with a named empty mixed complex type. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)

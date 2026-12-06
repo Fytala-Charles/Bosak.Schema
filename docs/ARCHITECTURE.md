@@ -1864,3 +1864,7 @@ The bounded product extension preserves the two abstract base links and inherite
 ## Required local skip particle after a date - 6 December 2026
 
 The bounded named sequence binds one date particle followed by one local skip particle. The skip projection preserves original XML and untyped value without resolving a global declaration. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The validation-root alternative selects integer before instance type resolution and retains the original declaration and its implicit anyType. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)

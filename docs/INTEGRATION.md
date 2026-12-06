@@ -1916,3 +1916,7 @@ The bounded product profile admits concrete media types with required string and
 ## Required local skip particle after a date - 6 December 2026
 
 The native profile can assess a required built-in date followed by one text-only local skip wildcard leaf, including a leaf whose name also has a global declaration. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The bounded global default integer alternative applies when the declaration is used as the validation root. A same-name skip occurrence retains its untyped value and has no governing declaration. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)

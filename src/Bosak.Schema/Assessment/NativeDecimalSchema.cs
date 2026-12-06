@@ -131,6 +131,7 @@
 //                      | Charles Korthout | 1.90  | 06-12-2026     | Retain validated notation names for scalar compilation.                                  |
 //                      | Charles Korthout | 1.91  | 06-12-2026     | Pass original attribute states through repeated choice assessment.                       |
 //                      | Charles Korthout | 1.92  | 06-12-2026     | Assess the required skip particle after its typed date.                                  |
+//                      | Charles Korthout | 1.93  | 06-12-2026     | Select the global integer alternative before assessment.                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -691,7 +692,8 @@ internal sealed partial class NativeDecimalSchema
             if (found) CheckConcreteDeclaration(selected!.Root);
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??
-                (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootScalar: true) : null);
+                (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootScalar: true,
+                    selectedByAlternative: selected.DefaultGlobalAtomicAlternative) : null);
             if (found && selected!.Root.Type.IsAnyType && !rootType!.IsAnyType)
             {
                 Require(selected.Root.ValueConstraint is null,
