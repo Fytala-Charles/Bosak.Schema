@@ -113,6 +113,7 @@
 //                      | Charles Korthout | 0.97  | 06-12-2026     | Bind and enforce the nested reference scope.                                             |
 //                      | Charles Korthout | 0.98  | 06-12-2026     | Compile the bounded repeated choice of closed product records.                           |
 //                      | Charles Korthout | 0.99  | 06-12-2026     | Reuse original product declarations in the direct extension.                             |
+//                      | Charles Korthout | 0.100 | 06-12-2026     | Qualify concrete string and date extensions of abstract media.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -260,6 +261,7 @@ internal sealed partial class NativeDecimalSchema
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private bool assertEvenIntegerChild;
     private bool canExtendIntegerSequence;
+    private bool directProductExtension;
     private int? extendedComplexCapacity;
     private bool sharedSequenceBudget;
     private bool boundedDeepSequence;
@@ -1116,22 +1118,24 @@ internal sealed partial class NativeDecimalSchema
             Attributes(sequence);
             var baseName = ResolveTypeName(extension, "base");
             Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
-                Elements(baseDefinition) is [var inheritedSequence, var inheritedAttribute] &&
-                inheritedSequence.Name == Xs + "sequence" && inheritedAttribute.Name == Xs + "attribute" &&
                 Collapse((string?)baseDefinition.Attribute("abstract") ?? "") is "true" or "1",
-                "Product extension requires the abstract product base declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Product extension requires an abstract product base declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
             var basePlan = Resolve(baseName);
-            Require(!basePlan.Root.Type.MixedContent && basePlan.Children is [var amount, var description] &&
+            var direct = Elements(baseDefinition!) is [var inheritedSequence, var inheritedAttribute] &&
+                inheritedSequence.Name == Xs + "sequence" && inheritedAttribute.Name == Xs + "attribute" &&
+                !basePlan.Root.Type.MixedContent && basePlan.Children is [var amount, var description] &&
                 IsProductScalar(amount, "decimal") && IsProductScalar(description, "string") &&
-                basePlan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type.TextKind: NativeTextKind.ID }],
-                "Product extension requires the inherited scalar pair and optional ID.", NativeDecimalUnsupportedReason.DeclarationShape);
+                basePlan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type.TextKind: NativeTextKind.ID }];
+            Require(direct || (basePlan.directProductExtension &&
+                Collapse((string?)content.Parent!.Attribute("abstract") ?? "") is not ("true" or "1")),
+                "Product extension requires the inherited product layout.", NativeDecimalUnsupportedReason.DeclarationShape);
             var locals = Elements(sequence);
             Require(locals.Count == 2 && locals.All(local => local.Name == Xs + "element" &&
                 local.Attribute("ref") is null && local.Attribute("block") is null && Elements(local).Count == 0),
-                "Product extension requires two direct string children.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Product extension requires two direct scalar children.", NativeDecimalUnsupportedReason.DeclarationShape);
             var additions = CompileParticles(locals.ToArray());
-            Require(additions.All(child => IsProductScalar(child, "string") &&
-                basePlan.Children.All(inherited => inherited.ExpandedName != child.ExpandedName)),
+            Require(IsProductScalar(additions[0], "string") && IsProductScalar(additions[1], direct ? "string" : "date") &&
+                additions.All(child => basePlan.Children.All(inherited => inherited.ExpandedName != child.ExpandedName)),
                 "Product extension children must be distinct from the inherited scalar pair.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
@@ -1140,7 +1144,8 @@ internal sealed partial class NativeDecimalSchema
                 basePlan.Children.AddRange(additions), [], limits)
             {
                 NestedProfile = true,
-                AttributeUses = basePlan.AttributeUses
+                AttributeUses = basePlan.AttributeUses,
+                directProductExtension = direct
             };
 
             static bool IsProductScalar(NativeDeclaration child, string primitive) =>

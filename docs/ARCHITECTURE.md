@@ -1856,3 +1856,7 @@ The native repeated choice assesses each named product branch in original order 
 ## Direct extension of the abstract product type - 6 December 2026
 
 The bounded product extension links the derived type to its abstract base and reuses the original prefix particles and ID attribute declaration. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The bounded product extension preserves the two abstract base links and inherited declaration identities when building a concrete string-and-date suffix. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

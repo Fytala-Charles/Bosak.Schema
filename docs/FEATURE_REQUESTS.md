@@ -1866,3 +1866,7 @@ The repeated-choice prerequisite for the W3C product ID fixture is implemented. 
 ## Direct extension of the abstract product type - 6 December 2026
 
 The direct Apparel extension is qualified. The concrete media extensions with string and date suffixes remain pending. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The original W3C product ID fixture is qualified through both facades, including the repeated choice and inherited IDs. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

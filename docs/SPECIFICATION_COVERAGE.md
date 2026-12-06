@@ -418,3 +418,7 @@ The original product instance now validates against the flattened choice control
 ## Direct extension of the abstract product type - 6 December 2026
 
 The isolated Apparel extension control now validates while retaining the original inherited declarations. The unchanged product catalog still requires the concrete media extensions. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The unchanged ID_test64335 fixture now assesses as Valid. The pinned datatype cohort has 597 matches out of 598. The remaining case is the previously reviewed anyURI_a002_1337 notation discrepancy. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

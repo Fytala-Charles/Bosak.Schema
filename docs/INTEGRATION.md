@@ -1908,3 +1908,7 @@ Bounded repeated choices over the closed flattened product layouts accept mixed 
 ## Direct extension of the abstract product type - 6 December 2026
 
 The direct product extension validates the inherited scalar prefix before the two appended string children. Its original optional ID participates in document-wide uniqueness. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The bounded product profile admits concrete media types with required string and date suffixes over the abstract product extension. ID uniqueness applies across all choices and extension branches. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

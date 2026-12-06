@@ -2148,3 +2148,7 @@ The local bounded product choice follows pushed preflight commit `db51c935`. Nex
 ## Direct extension of the abstract product type - 6 December 2026
 
 The local direct Apparel extension follows pushed choice commit `9d3ca4ee`. Next qualify the abstract MediaItem chain and its concrete string/date extensions, then replay unchanged ID_test64335. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The local media extension follows pushed direct extension commit `ba25ad96`. The datatype cohort reaches 597 matches out of 598. Next qualify a fresh local beta.8 package against signed beta.7 and summarize the residual catalog discrepancy. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
