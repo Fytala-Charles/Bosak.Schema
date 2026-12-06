@@ -2164,3 +2164,11 @@ The package qualification is pushed at 91b45f9e. The local release draft records
 ## Beta.8 source merge and controller draft - 6 December 2026
 
 PR #175 merged into main at c9c57fc3 and preserves the exact qualified source pin. The controller update is prepared locally with beta.8 and the verified test totals. The reviewed source tag and hosted preparation are pending. [Release preparation](schema-056-beta8-readiness/README.md)
+
+## Beta.8 hosted preparation verification - 6 December 2026
+
+The release controller merged at ac8d7f99. Hosted preparation 47647990333 passed with publication disabled, and the independently reproduced manifest and exact package replay are recorded. Publication remains pending a separate decision. [Hosted preparation receipt](schema-056-beta8-readiness/HOSTED-PREPARATION.json)
+
+## Bosak.Schema beta.8 published - 6 December 2026
+
+NuGet publication run 47649903920 published the reviewed beta.8 archive. The downloaded registry package passes repository-signature verification and matches all sealed entries. The public GitHub prerelease uses the reviewed source tag. [Publication receipt](schema-056-beta8-readiness/PUBLICATION.json)
