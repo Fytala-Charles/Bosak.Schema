@@ -22,3 +22,7 @@ The reviewed manifest SHA-256 is `2f7f99218f859f1c4d755e5767bc52e4d13c3543eba284
 ## Published beta.8 package
 
 NuGet accepted the sealed archive in publication run 47649903920. The public registry archive verifies with the NuGet repository signature and every sealed entry matches byte for byte. The GitHub release is public and marked as a prerelease on the reviewed tag. [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.8) [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.8) [Publication run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47649903920) [Publication receipt](PUBLICATION.json)
+
+## Published package consumer verification
+
+A clean restore using only NuGet.org downloaded the published repository-signed beta.8 archive. All 30,392 package-only consumer tests passed and the test names match the qualified local catalog. The consumer loaded the reviewed Schema assembly, and all nine Core 1.86.0 dependency archives matched the hosted qualification. [Registry consumer receipt](REGISTRY-CONSUMER.json)

@@ -2172,3 +2172,7 @@ The release controller merged at ac8d7f99. Hosted preparation 47647990333 passed
 ## Bosak.Schema beta.8 published - 6 December 2026
 
 NuGet publication run 47649903920 published the reviewed beta.8 archive. The downloaded registry package passes repository-signature verification and matches all sealed entries. The public GitHub prerelease uses the reviewed source tag. [Publication receipt](schema-056-beta8-readiness/PUBLICATION.json)
+
+## Published beta.8 package consumer verification - 6 December 2026
+
+The beta.8 publication record is pushed at 8c7499c4. A clean NuGet-only consumer restore passed 30,392 tests and verified the loaded Schema assembly and all nine Core archives. Next isolate wild080, the pinned case where a skip wildcard follows a date particle and matches a name with a distinct global declaration. [Registry consumer receipt](schema-056-beta8-readiness/REGISTRY-CONSUMER.json)
