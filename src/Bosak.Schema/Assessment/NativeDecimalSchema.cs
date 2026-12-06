@@ -130,6 +130,7 @@
 //                      | Charles Korthout | 1.89  | 06-12-2026     | Assess the bounded nested reference after the outer key.                                 |
 //                      | Charles Korthout | 1.90  | 06-12-2026     | Retain validated notation names for scalar compilation.                                  |
 //                      | Charles Korthout | 1.91  | 06-12-2026     | Pass original attribute states through repeated choice assessment.                       |
+//                      | Charles Korthout | 1.92  | 06-12-2026     | Assess the required skip particle after its typed date.                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -340,7 +341,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
                 }
                 else
                 {
@@ -429,6 +430,13 @@ internal sealed partial class NativeDecimalSchema
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, Func<XName, NativeDecimalSchema?>? complexResolver = null, bool nestedContext = false, int? maxStringCharacters = null, NativePatternCompilation? patternCompilation = null)
     {
         var members = StrictSuffixContentMembers(complex);
+        if (stringType is not null && !hasStrictSuffix && ReadDateAndLocalSkipParticle(complex) is { } date)
+        {
+            var ns = Form(date, "form", defaultForm) == "qualified" ? targetNamespace : "";
+            var type = ResolveScalarType(date, decimalType, stringType, booleanType, integerType, simple);
+            return new NativeDecimalSchema(root, [ElementDeclaration(date, Name(date), type, 1, 1, ns)], [], limits)
+                { RequiredLocalSkipParticle = true };
+        }
         if (stringType is not null && ReadOptionalElementWildcard(complex, targetNamespace) is { } optionalWildcard)
             return new NativeDecimalSchema(root, [], [], limits) { OptionalElementWildcard = optionalWildcard };
         if (!hasStrictSuffix && stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
@@ -792,6 +800,8 @@ internal sealed partial class NativeDecimalSchema
                 Require(nodes.Length <= ExtendedSequenceCapacity(contentTypeForSuffix), "Suffix total value capacity exceeded.",
                     NativeDecimalUnsupportedReason.RepresentationCapacity);
             var index = 0;
+            if (selected.RequiredLocalSkipParticle)
+                Check(nodes.Length == 2, "The date and required local skip particle require exactly two children.");
             if (selected.OptionalElementWildcard is { } elementWildcard)
             {
                 Check(nodes.Length <= 1, "Optional element wildcard allows at most one child.");
@@ -805,7 +815,7 @@ internal sealed partial class NativeDecimalSchema
                 var present = new List<XdmExactDecimal>();
                 var textValues = new List<string>();
                 var occurrences = 0;
-                while (index < nodes.Length && nodes[index].Name == declaration.ExpandedName && (selected.StrictSuffix is null || occurrences < declaration.MaxOccurs))
+                while (index < nodes.Length && nodes[index].Name == declaration.ExpandedName && (selected.StrictSuffix is null && !selected.RequiredLocalSkipParticle || occurrences < declaration.MaxOccurs))
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     var leaf = nodes[index++];
@@ -824,6 +834,8 @@ internal sealed partial class NativeDecimalSchema
                 if (declaration.Type.IsString) strings.Add(declaration.ExpandedName.ToString(), textValues);
             }
 
+            if (selected.RequiredLocalSkipParticle)
+                elements.Add(AssessLocalSkipLeaf(nodes[index++]));
             if(selected.StrictSuffix is not null)AssessStrictSuffix(nodes,ref index,selected,elements,patternBudget,cancellationToken);
             Check(index == nodes.Length, "Unexpected child or sequence order.");
             selected!.AssessStructuralAssertions(root, cancellationToken);

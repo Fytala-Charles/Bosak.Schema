@@ -1860,3 +1860,7 @@ The bounded product extension links the derived type to its abstract base and re
 ## Concrete string and date extensions of the abstract media type - 6 December 2026
 
 The bounded product extension preserves the two abstract base links and inherited declaration identities when building a concrete string-and-date suffix. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The bounded named sequence binds one date particle followed by one local skip particle. The skip projection preserves original XML and untyped value without resolving a global declaration. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)

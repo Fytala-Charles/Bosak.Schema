@@ -1870,3 +1870,7 @@ The direct Apparel extension is qualified. The concrete media extensions with st
 ## Concrete string and date extensions of the abstract media type - 6 December 2026
 
 The original W3C product ID fixture is qualified through both facades, including the repeated choice and inherited IDs. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The date-plus-skip prerequisite for W3C wild080 is implemented. Its global unconditional type alternative remains pending. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)

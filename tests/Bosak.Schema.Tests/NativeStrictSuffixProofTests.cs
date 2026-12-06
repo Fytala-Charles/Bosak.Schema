@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Prove named interleave owner and wildcard child type identity                            |
+//                      | Charles Korthout | 0.3   | 06-12-2026     | Prove that a required skip preserves absent declaration identity.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Bosak.Schema.Tests.NodeData;
@@ -74,4 +75,35 @@ public sealed class NativeStrictSuffixProofTests
     [Fact]public void TargetNamespace()
     {var schema=S().Replace("<xs:schema ","<xs:schema targetNamespace='urn:s' xmlns:t='urn:s' ");using var f=new Fixture(schema,"<t:a xmlns:t='urn:s'><v>prefix</v><t:g>1.5</t:g></t:a>",atoms:16);Assert.Equal(SchemaAssessmentStatus.Valid,f.Assessment.Status);var fact=f.Input.FactsFor((NativeSessionNode)f.Element([1]))!;Assert.Equal("urn:s",fact.NativeDeclaration.NamespaceUri);Assert.Same(fact.Declaration,f.Provider.ResolveElementDeclaration(new("urn:s","g"),default).Value);Assert.Equal("1.5",f.Read(fact.Node).DecimalValue.ToInvariantString(256));}
 
+
+    /// <summary>Checks that a local skip particle never binds the same-name global declaration.</summary>
+    [Fact]
+    public void RequiredLocalSkipPreservesUntypedNode()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="record"/>
+              <xs:complexType name="record">
+                <xs:sequence>
+                  <xs:element name="a" type="xs:date"/>
+                  <xs:any namespace="##local" processContents="skip"/>
+                </xs:sequence>
+              </xs:complexType>
+              <xs:element name="a" type="xs:integer"/>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var assessed = compiled.Value!.Assess("<root><a>2010-10-16</a><a>literal</a></root>");
+        Assert.Equal(NativeOutcome.Valid, assessed.Outcome);
+        var states = assessed.Value!.Elements;
+        Assert.Equal(3, states.Length);
+        Assert.Equal("date", states[1].GoverningType.Name);
+        Assert.NotNull(states[1].Declaration);
+        Assert.Null(states[2].Declaration);
+        Assert.Equal("a", states[2].OriginalName!.LocalName);
+        Assert.Equal("untypedAtomic", states[2].ActualAtomicType!.Name);
+        Assert.Equal("literal", states[2].StringValue);
+        Assert.Null(states[2].IntegerValue);
+    }
 }

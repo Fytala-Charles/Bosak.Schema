@@ -4175,6 +4175,87 @@
       "instance": "<?xml version=\"1.0\"?>\r\n<x:products xmlns:x=\"urn:products\">\r\n   <clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing>\r\n<cd id=\"cd101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <artist>Gambardella, Matthew</artist>\r\n      <release_date>2000-10-01</release_date>\r\n   </cd>\r\n   <book id=\"bk101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <author>Gambardella, Matthew</author>\r\n      <publish_date>2000-10-01</publish_date>\r\n   </book>\r\n   <dvd id=\"dvd102\">\r\n      <price>23.95</price>\r\n      <description>Two fellow travellers hook up and engage in mad-cap tomfoolery while stowaways on a British Merchant ship filled with anxious limeys.</description>\r\n      <title>Adventures of John Dong and Don Gill</title>\r\n      <category>Foreign</category>      \r\n      <director>Hancock, Trevor</director>\r\n      <release_date>2000-10-01</release_date>\r\n      \r\n   </dvd>\r\n</x:products>\r\n",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "wild080-skip-skip-without-global-declaration",
+      "area": "wildcard",
+      "contract": "skip without global declaration",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><a>42</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "wild080-skip-skip-with-explicit-global-type",
+      "area": "wildcard",
+      "contract": "skip with explicit global type",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><a>42</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "wild080-skip-skip-with-distinct-element-name",
+      "area": "wildcard",
+      "contract": "skip with distinct element name",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><b>42</b></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "wild080-skip-skip-does-not-validate-the-global-as-integer",
+      "area": "wildcard",
+      "contract": "skip does not validate the global as integer",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><a>not-an-integer</a></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "wild080-skip-invalid-local-date",
+      "area": "wildcard",
+      "contract": "invalid local date",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>bad</a><a>42</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "wild080-skip-missing-skip",
+      "area": "wildcard",
+      "contract": "missing skip",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "wild080-skip-wrong-namespace",
+      "area": "wildcard",
+      "contract": "wrong namespace",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><n:a xmlns:n=\"urn:other\">42</n:a></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "wild080-skip-extra-child",
+      "area": "wildcard",
+      "contract": "extra child",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><a>42</a><tail/></root>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "wild080-skip-nested-skip-outside-profile",
+      "area": "wildcard",
+      "contract": "nested skip outside profile",
+      "schema": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is NOT violated because a skip wildcard matches a global element declaration whose type\n     table differs from that of a like-named local element particle -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"xs:date\"/>\n    <xs:any namespace=\"##local\" processContents=\"skip\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:integer\"/>\n\n\n   \n</xs:schema>\n",
+      "instance": "<root><a>2010-10-16</a><a><nested/></a></root>",
+      "compile": "Valid",
+      "outcome": "Unsupported"
     }
   ]
 }

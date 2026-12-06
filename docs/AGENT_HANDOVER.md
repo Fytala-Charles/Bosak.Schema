@@ -2180,3 +2180,7 @@ The beta.8 publication record is pushed at 8c7499c4. A clean NuGet-only consumer
 ## wild080 skip-wildcard preflight - 6 December 2026
 
 The registry consumer receipt is pushed at f46c8d18. The wild080 probes isolate two compile blockers. First qualify the date and required local skip particle, then qualify the separate global unconditional type alternative. [Preflight and evidence](expanded-conformance/WILD080-NEXT-CONTRACT.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The local skip particle follows pushed preflight commit `ea012d3d`. Next qualify the global unconditional integer type alternative and replay the unchanged wild080 fixture. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)

@@ -1912,3 +1912,7 @@ The direct product extension validates the inherited scalar prefix before the tw
 ## Concrete string and date extensions of the abstract media type - 6 December 2026
 
 The bounded product profile admits concrete media types with required string and date suffixes over the abstract product extension. ID uniqueness applies across all choices and extension branches. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The native profile can assess a required built-in date followed by one text-only local skip wildcard leaf, including a leaf whose name also has a global declaration. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
