@@ -2132,3 +2132,7 @@ The local derived NOTATION slice follows pushed direct-enumeration commit `9776c
 ## Lexical NOTATION pattern over an enumeration - 6 December 2026
 
 The local NOTATION pattern slice follows pushed derived-enumeration commit `2b4e6717`. Next qualify the four deprecated NOTATION length-facet fixtures using the established QName component-consistency rules. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+The local NOTATION length slice follows pushed pattern commit `e2bb3324`. Next isolate ID_test64335, whose original combines a repeated choice, abstract complex-content extension chains and inherited ID attributes. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)

@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Qualify QName length component consistency without lexical length measurement. |
 //                      | Charles Korthout | 0.4   | 06-12-2026     | Bind NOTATION enumeration values to declared expanded names.                             |
 //                      | Charles Korthout | 0.5   | 06-12-2026     | Apply lexical patterns over direct NOTATION enumerations.                                |
+//                      | Charles Korthout | 0.6   | 06-12-2026     | Apply expanded-name consistency to derived NOTATION lengths.                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -47,8 +48,8 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
             compilation.Check();
             var name = facet.Name.LocalName;
             NativeDecimalSchema.Require(kind != NativeInterchangeKind.Notation || name == "enumeration" ||
-                (parent is not null && name == "pattern"),
-                "Only enumeration and derived patterns are admitted for NOTATION.", NativeDecimalUnsupportedReason.ValueType);
+                (parent is not null && name is "pattern" or "length" or "minLength" or "maxLength"),
+                "Excluded NOTATION facet.", NativeDecimalUnsupportedReason.ValueType);
             NativeDecimalSchema.Require(facet.Name.NamespaceName == "http://www.w3.org/2001/XMLSchema" &&
                 name is "length" or "minLength" or "maxLength" or "enumeration" or "pattern" or "whiteSpace",
                 "Excluded interchange facet.", NativeDecimalUnsupportedReason.ValueType);
@@ -106,8 +107,9 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
             }
         }
         NativeDecimalSchema.Require(kind != NativeInterchangeKind.Notation || enumeration.Count > 0 ||
-            (parent is not null && patterns.Count > 0),
-            "NOTATION requires an enumeration or an inherited enumeration with a pattern.", NativeDecimalUnsupportedReason.ValueType);
+            (parent is not null && (patterns.Count > 0 || length is not null || minimum is not null || maximum is not null)),
+            "NOTATION requires an enumeration or an admitted facet over an inherited enumeration.",
+            NativeDecimalUnsupportedReason.ValueType);
         var result = new NativeInterchangeFacets(parent, length, minimum, maximum, enumeration.ToImmutable(), patterns.ToImmutable());
         if (kind is NativeInterchangeKind.QName or NativeInterchangeKind.Notation)
             result.ValidateQNameLengths();

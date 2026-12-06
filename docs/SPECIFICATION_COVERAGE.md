@@ -406,3 +406,7 @@ The unchanged W3C NOTATION_enumeration003 instance now assesses as Invalid and N
 ## Lexical NOTATION pattern over an enumeration - 6 December 2026
 
 The unchanged W3C NOTATION_pattern001 fixture now assesses as Valid. It is the only changed outcome among 806 frozen observations relative to the preceding candidate. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+The four unchanged NOTATION length fixtures now assess as Valid. The datatype cohort has 596 matching observations out of 598, with ID_test64335 and anyURI_a002_1337 remaining Unsupported. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)

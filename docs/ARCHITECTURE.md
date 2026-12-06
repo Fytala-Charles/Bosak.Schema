@@ -1844,3 +1844,7 @@ The interchange facet plan preserves the original NOTATION base and requires der
 ## Lexical NOTATION pattern over an enumeration - 6 December 2026
 
 A derived NOTATION plan applies patterns to the collapsed instance lexical form while its inherited enumeration uses expanded-name equality. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+Derived NOTATION length facets use the existing expanded-name component consistency checks. Runtime assessment continues to enforce inherited enumeration and any lexical pattern. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)

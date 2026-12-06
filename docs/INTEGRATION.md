@@ -1896,3 +1896,7 @@ The native profile can assess a nested attribute whose NOTATION type adds one en
 ## Lexical NOTATION pattern over an enumeration - 6 December 2026
 
 A NOTATION restriction over an admitted enumeration can apply a lexical pattern. An alternative prefix can satisfy enumeration equality and still fail the pattern. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+The bounded NOTATION restriction profile accepts length, minLength and maxLength on a derived enumeration type. The facets check schema component consistency under the XSD 1.1 rules. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)

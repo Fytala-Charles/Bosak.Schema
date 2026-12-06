@@ -1,0 +1,70 @@
+{
+  "schemaAssemblySha256": "5fc1e2905f483bdcc68a0447ba4200f2bb994d1bcc94e7f0703f92f5fda7f66a",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 4,
+      "admissions": [
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_length002_1373/NOTATION_length002_1373.v",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_maxLength002_1380/NOTATION_maxLength002_1380.v",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_minLength004_1378/NOTATION_minLength004_1378.v",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_minLength002_1376/NOTATION_minLength002_1376.v",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "admissions": []
+    }
+  ]
+}

@@ -1854,3 +1854,7 @@ The pinned derived NOTATION enumeration pair now matches through both facades. P
 ## Lexical NOTATION pattern over an enumeration - 6 December 2026
 
 The pinned NOTATION pattern fixture now matches through both facades. Deprecated length facets remain pending. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+All seven pinned NOTATION datatype cases now match, including the four deprecated length-facet fixtures. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
