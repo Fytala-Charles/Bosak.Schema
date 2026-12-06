@@ -1880,3 +1880,7 @@ Both native assessment facades can assess the bounded five-level sequence shape 
 ## Outer key on the bounded five-level sequence - 6 December 2026
 
 The bounded outer key accepts empty selections and selected string values, including the empty string. A selected field governed by anyType makes the instance invalid. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+An admitted nested keyref with a typed value cannot use a key table on an ancestor. The profile also accepts an empty selection and rejects an ineligible anyType field. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)

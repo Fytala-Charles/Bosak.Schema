@@ -1838,3 +1838,7 @@ The structural prerequisite for W3C idZ008.i is implemented. Its scoped key and 
 ## Outer key on the bounded five-level sequence - 6 December 2026
 
 The bounded outer key used by W3C idZ008 is implemented. Its nested reference remains pending. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The native profile now assesses the unchanged W3C idZ008.i case as invalid, as expected. The admitted reference profile covers the fixed ancestor-target layout. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)

@@ -2108,3 +2108,7 @@ The bounded five-level structure is pushed at 02bb72ca. The original key field i
 ## Outer key on the bounded five-level sequence - 6 December 2026
 
 The local outer-key implementation follows pushed preflight commit `b78227be`. Next bind the nested reference and demonstrate that a typed equal-value reference cannot see the ancestor key table. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The local nested reference follows pushed outer-key commit `f51edba4`. Next rerun the recovered structural inventory and isolate the unresolved complex type in ctE018 and ctE019. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)

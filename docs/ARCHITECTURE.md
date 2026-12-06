@@ -1828,3 +1828,7 @@ The direct root sequence plan admits depth five for the closed optional-containe
 ## Outer key on the bounded five-level sequence - 6 December 2026
 
 The five-level root plan binds a key on the outer optional container and checks the governing type of the assessed sibling field when the selector matches. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The bounded depth-five plan binds a reference on its required inner container to the named outer key. Assessment checks field eligibility and enforces the reference owner’s subtree boundary. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)

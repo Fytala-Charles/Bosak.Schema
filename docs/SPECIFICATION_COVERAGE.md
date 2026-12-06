@@ -390,3 +390,7 @@ The W3C idZ008.i instance is admitted when both schema identity constraints are 
 ## Outer key on the bounded five-level sequence - 6 December 2026
 
 The key-only idZ008 variant now rejects its selected anyType field. The positive controls qualify an empty selection and an explicitly typed string field. The unchanged original still requires the nested reference. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The unchanged W3C idZ008.i fixture is now a matching invalid assessment. It is the only changed outcome among the 806 frozen observations relative to the preceding candidate. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)

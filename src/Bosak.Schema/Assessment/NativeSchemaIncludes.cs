@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.25  | 05-12-2026     | Validate original QName bindings for both root keys when assembling catalogs             |
 //                      | Charles Korthout | 0.26  | 05-12-2026     | Resolve root key reference QNames before assembly.                                       |
 //                      | Charles Korthout | 0.27  | 06-12-2026     | Preserve original namespace bindings for the outer key.                                  |
+//                      | Charles Korthout | 0.28  | 06-12-2026     | Verify original namespace bindings for nested reference QNames.                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -209,6 +210,13 @@ internal sealed partial class NativeDecimalSchema
       {
        _ = ResolveIdentityConstraintName(selector);
        _ = ResolveIdentityConstraintName(field, allowSelfStep: true);
+       if (FindBoundedNestedKeyReference(owner) is { } reference)
+       {
+        if (reference.Attribute("refer") is not null) _ = ResolveTypeName(reference, "refer");
+        if (Elements(reference) is [var referenceSelector, var referenceField] &&
+            referenceSelector.Name == Xs + "selector" && referenceField.Name == Xs + "field")
+         _ = ResolveIdentityConstraintName(referenceField, allowSelfStep: true);
+       }
       }
       foreach (var alternative in member.Elements(Xs + "alternative"))
       {

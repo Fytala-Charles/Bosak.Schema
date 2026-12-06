@@ -3716,6 +3716,60 @@
       "instance": "<root xmlns=\"foo\"/>",
       "compile": "Valid",
       "outcome": "Valid"
+    },
+    {
+      "id": "scoped-keyref-idZ008",
+      "area": "identity-constraints",
+      "contract": "idZ008",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "scoped-keyref-equal-string-ancestor-is-out-of-scope",
+      "area": "identity-constraints",
+      "contract": "equal string ancestor is out of scope",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" type=\"xsd:string\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>YYY</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "scoped-keyref-reference-field-anytype",
+      "area": "identity-constraints",
+      "contract": "reference field anytype",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "scoped-keyref-empty-selection",
+      "area": "identity-constraints",
+      "contract": "empty selection",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "<root xmlns=\"foo\"><A/></root>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "scoped-keyref-missing-refer-target",
+      "area": "identity-constraints",
+      "contract": "missing refer target",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" type=\"xsd:string\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:Absent\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>YYY</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
+    },
+    {
+      "id": "scoped-keyref-wrong-selector",
+      "area": "identity-constraints",
+      "contract": "wrong selector",
+      "schema": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" type=\"xsd:string\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\"ts:A3\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n",
+      "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>YYY</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

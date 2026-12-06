@@ -127,6 +127,7 @@
 //                      | Charles Korthout | 1.86  | 05-12-2026     | Pass assessed attributes to shared root identity checks.                                 |
 //                      | Charles Korthout | 1.87  | 05-12-2026     | Select the root plan before applying the input depth budget.                             |
 //                      | Charles Korthout | 1.88  | 06-12-2026     | Assess the bounded outer key after structural assessment.                                |
+//                      | Charles Korthout | 1.89  | 06-12-2026     | Assess the bounded nested reference after the outer key.                                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -772,6 +773,7 @@ internal sealed partial class NativeDecimalSchema
                 selected.AssessRootKey(nestedElements, attributeStates, cancellationToken);
                 selected.AssessSharedRootKeys(nestedElements, attributeStates, cancellationToken);
                 selected.AssessBoundedOuterKey(nestedElements);
+                selected.AssessBoundedNestedKeyReference(nestedElements);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }

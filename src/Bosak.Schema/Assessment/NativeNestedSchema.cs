@@ -110,6 +110,7 @@
 //                      | Charles Korthout | 0.94  | 05-12-2026     | Validate both root references against separate key sets.                                 |
 //                      | Charles Korthout | 0.95  | 05-12-2026     | Admit the bounded depth-five sequence with anyType leaves.                               |
 //                      | Charles Korthout | 0.96  | 06-12-2026     | Bind and assess the bounded key on the outer container.                                  |
+//                      | Charles Korthout | 0.97  | 06-12-2026     | Bind and enforce the nested reference scope.                                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -261,6 +262,19 @@ internal sealed partial class NativeDecimalSchema
     private bool sharedSequenceBudget;
     private bool boundedDeepSequence;
     private (NativeDeclaration Selector, NativeDeclaration Field)? boundedOuterKey;
+    private (NativeDeclaration Owner, NativeDeclaration Field)? boundedNestedKeyReference;
+
+    private void AssessBoundedNestedKeyReference(ImmutableArray<NativeElementState>.Builder elements)
+    {
+        if (boundedNestedKeyReference is not { } reference ||
+            !elements.Any(state => ReferenceEquals(state.Declaration, reference.Owner)))
+            return;
+
+        var field = elements.FirstOrDefault(state => ReferenceEquals(state.Declaration, reference.Field));
+        if (field is null) return;
+        Check(!field.GoverningType.IsComplex, "The nested reference requires a field with a simple governing type.");
+        Check(field.StringValue is null, "The nested reference has no matching key in its subtree.");
+    }
 
     private void AssessBoundedOuterKey(ImmutableArray<NativeElementState>.Builder elements)
     {
@@ -315,6 +329,19 @@ internal sealed partial class NativeDecimalSchema
                     [first, second, third, firstReference, secondReference],
             _ => []
         };
+    }
+
+    private static XElement? FindBoundedNestedKeyReference(XElement owner)
+    {
+        if (owner.Element(Xs + "complexType")?.Element(Xs + "sequence") is not { } outerSequence ||
+            Elements(outerSequence) is not [var inner] || inner.Name != Xs + "element" ||
+            inner.Element(Xs + "complexType")?.Element(Xs + "sequence") is not { } innerSequence ||
+            Elements(innerSequence) is not [var referenceOwner, _] || referenceOwner.Name != Xs + "element" ||
+            Elements(referenceOwner) is not [var type, var reference] || type.Name != Xs + "complexType" ||
+            reference.Name != Xs + "keyref")
+            return null;
+
+        return reference;
     }
 
     private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false, bool allowSelfStep = false)
@@ -383,6 +410,7 @@ internal sealed partial class NativeDecimalSchema
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
         var identityNames = new HashSet<string>(StringComparer.Ordinal);
+        var admittedNestedReferences = new HashSet<XElement>();
         var affiliations = new Dictionary<XName, XName[]>();
         var restrictionFinal = new HashSet<XName>();
         foreach (var declaration in declarations)
@@ -849,8 +877,14 @@ internal sealed partial class NativeDecimalSchema
             var directLexicalSequence = locals.Length > 1 && members.Count == 1 && !root.Type.MixedContent &&
                 sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
                 schema.Attribute("defaultAttributes") is null;
+            var allowOuterKey = directRootSequence && locals.Length == 1;
+            var nestedReference = allowOuterKey && Elements(locals[0]) is [var ownerType, var candidateKey] &&
+                ownerType.Name == Xs + "complexType" && candidateKey.Name == Xs + "key"
+                ? FindBoundedNestedKeyReference(locals[0])
+                : null;
+            if (nestedReference is not null) admittedNestedReferences.Add(nestedReference);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
-                directLexicalSequence, sharedBudget, allowBoundedOuterKey: directRootSequence && locals.Length == 1);
+                directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -893,7 +927,7 @@ internal sealed partial class NativeDecimalSchema
                 canExtendIntegerSequence = parityEligible,
                 extendedComplexCapacity = complexCapacity,
                 sharedSequenceBudget = sharedBudget,
-                boundedDeepSequence = directRootSequence && AdmitsBoundedDeepSequence(children),
+                boundedDeepSequence = directRootSequence && AdmitsBoundedDeepSequence(children, nestedReference is not null),
                 inheritedScalarAlternative = selector,
                 inheritedComplexAlternative = complexSelector,
                 inheritedIntegerAlternatives = integerSelectors
@@ -921,6 +955,30 @@ internal sealed partial class NativeDecimalSchema
                     "The outer key must select the optional inner owner and its sibling terminal.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 plan.boundedOuterKey = (selectedOwner, selectedField);
+                if (nestedReference is not null)
+                {
+                    Attributes(nestedReference, "name", "refer");
+                    Check(identityNames.Add(Name(nestedReference)), "Duplicate identity-constraint name.");
+                    Check(nestedReference.Attribute("refer") is not null, "Key reference requires a refer QName.");
+                    Require(ResolveTypeName(nestedReference, "refer") == XName.Get(Name(outerKey), targetNamespace),
+                        "The nested reference must name the ancestor key.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var referenceParts = Elements(nestedReference);
+                    Require(referenceParts.Count == 2 && referenceParts[0].Name == Xs + "selector" &&
+                        referenceParts[1].Name == Xs + "field", "The nested reference requires one selector and one field.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    var referenceSelector = referenceParts[0];
+                    var referenceField = referenceParts[1];
+                    Attributes(referenceSelector, "xpath");
+                    Attributes(referenceField, "xpath");
+                    var referenceOwner = selectedOwner.Container.Children[0];
+                    var terminal = referenceOwner.Container!.Children[0];
+                    Require(Elements(referenceSelector).Count == 0 && Elements(referenceField).Count == 0 &&
+                        Collapse((string?)referenceSelector.Attribute("xpath") ?? "") == "." &&
+                        ResolveIdentityConstraintName(referenceField, allowSelfStep: true) == terminal.ExpandedName,
+                        "The nested reference must select itself and its required terminal.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    plan.boundedNestedKeyReference = (referenceOwner, terminal);
+                }
             }
             NestedBudget(plan, cancellationToken);
             return plan;
@@ -1307,7 +1365,8 @@ internal sealed partial class NativeDecimalSchema
                 {
                     var outerKey = allowBoundedOuterKey && inline.Count == 2 && inline[1].Name == Xs + "key" &&
                         local.Parent?.Parent?.Parent?.Parent == schema;
-                    Require((inline.Count == 1 || outerKey) && inline[0].Name == Xs + "complexType",
+                    var nestedKeyReference = inline.Count == 2 && admittedNestedReferences.Contains(inline[1]);
+                    Require((inline.Count == 1 || outerKey || nestedKeyReference) && inline[0].Name == Xs + "complexType",
                         "Expected an inline complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Attributes(inline[0], "mixed", "defaultAttributesApply");
                     container = Complex(inline[0], new NativeDeclaration(name, MixedComplexType(inline[0], null, ns), 1, 1, ns));
@@ -1361,12 +1420,12 @@ internal sealed partial class NativeDecimalSchema
         return first;
     }
 
-    private static bool AdmitsBoundedDeepSequence(ImmutableArray<NativeDeclaration> children)
+    private static bool AdmitsBoundedDeepSequence(ImmutableArray<NativeDeclaration> children, bool allowStringReference)
     {
         return children is [{ MinOccurs: 0 } outer] && ClosedContainer(outer) &&
             outer.Container!.Children is [{ MinOccurs: 0 } inner] && ClosedContainer(inner) &&
             inner.Container!.Children is [{ MinOccurs: 1 } required, var sibling] && ClosedContainer(required) &&
-            required.Container!.Children is [var leaf] && AnyTypeLeaf(leaf) && KeyFieldLeaf(sibling);
+            required.Container!.Children is [var leaf] && (AnyTypeLeaf(leaf) || allowStringReference && KeyFieldLeaf(leaf)) && KeyFieldLeaf(sibling);
 
         static bool SingletonLocal(NativeDeclaration use) =>
             use is { MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
