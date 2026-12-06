@@ -1824,3 +1824,7 @@ The expanded root identity plan resolves two references to separate compiled key
 ## Bounded five-level sequence for nested identity constraints - 5 December 2026
 
 The direct root sequence plan admits depth five for the closed optional-container pattern with two required anyType leaves. Existing node, scalar and attribute budgets continue to apply. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The five-level root plan binds a key on the outer optional container and checks the governing type of the assessed sibling field when the selector matches. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)

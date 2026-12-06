@@ -109,6 +109,7 @@
 //                      | Charles Korthout | 0.93  | 05-12-2026     | Assess the attribute-backed third root key.                                              |
 //                      | Charles Korthout | 0.94  | 05-12-2026     | Validate both root references against separate key sets.                                 |
 //                      | Charles Korthout | 0.95  | 05-12-2026     | Admit the bounded depth-five sequence with anyType leaves.                               |
+//                      | Charles Korthout | 0.96  | 06-12-2026     | Bind and assess the bounded key on the outer container.                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -259,6 +260,17 @@ internal sealed partial class NativeDecimalSchema
     private int? extendedComplexCapacity;
     private bool sharedSequenceBudget;
     private bool boundedDeepSequence;
+    private (NativeDeclaration Selector, NativeDeclaration Field)? boundedOuterKey;
+
+    private void AssessBoundedOuterKey(ImmutableArray<NativeElementState>.Builder elements)
+    {
+        if (boundedOuterKey is not { } key || !elements.Any(state => ReferenceEquals(state.Declaration, key.Selector)))
+            return;
+
+        var field = elements.FirstOrDefault(state => ReferenceEquals(state.Declaration, key.Field));
+        Check(field is not null && !field.GoverningType.IsComplex && field.StringValue is not null,
+            "The outer key requires a field with a simple governing type and a schema value.");
+    }
     private static readonly Regex InheritedIntegerComparison = new(
         """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*(?<operator><=|>)[ \t\r\n]*10[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
@@ -305,12 +317,13 @@ internal sealed partial class NativeDecimalSchema
         };
     }
 
-    private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false)
+    private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false, bool allowSelfStep = false)
     {
         var path = (string?)host.Attribute("xpath") ?? "";
         Require(path.Length <= 256, "Identity constraint path capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var token = Collapse(path);
         if (allowDescendantSelector && token.StartsWith(".//", StringComparison.Ordinal)) token = token[3..];
+        if (allowSelfStep && token.StartsWith("./", StringComparison.Ordinal)) token = token[2..];
         var parts = token.Split(':');
         Require(parts.Length == 2, "Identity constraint path must name a prefixed child.", NativeDecimalUnsupportedReason.DeclarationShape);
         try
@@ -837,7 +850,7 @@ internal sealed partial class NativeDecimalSchema
                 sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
                 schema.Attribute("defaultAttributes") is null;
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
-                directLexicalSequence, sharedBudget);
+                directLexicalSequence, sharedBudget, allowBoundedOuterKey: directRootSequence && locals.Length == 1);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -885,6 +898,30 @@ internal sealed partial class NativeDecimalSchema
                 inheritedComplexAlternative = complexSelector,
                 inheritedIntegerAlternatives = integerSelectors
             };
+            if (directRootSequence && locals is [var owner] && Elements(owner) is [var inlineType, var outerKey] &&
+                inlineType.Name == Xs + "complexType" && outerKey.Name == Xs + "key")
+            {
+                Require(plan.boundedDeepSequence, "The outer key requires the bounded depth-five sequence.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(outerKey, "name");
+                Check(identityNames.Add(Name(outerKey)), "Duplicate identity-constraint name.");
+                var parts = Elements(outerKey);
+                Require(parts.Count == 2 && parts[0].Name == Xs + "selector" && parts[1].Name == Xs + "field",
+                    "The outer key requires one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var selectorElement = parts[0];
+                var fieldElement = parts[1];
+                Attributes(selectorElement, "xpath");
+                Attributes(fieldElement, "xpath");
+                Require(Elements(selectorElement).Count == 0 && Elements(fieldElement).Count == 0,
+                    "The outer key requires plain selector and field declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var selectedOwner = children[0].Container!.Children[0];
+                var selectedField = selectedOwner.Container!.Children[1];
+                Require(ResolveIdentityConstraintName(selectorElement) == selectedOwner.ExpandedName &&
+                    ResolveIdentityConstraintName(fieldElement, allowSelfStep: true) == selectedField.ExpandedName,
+                    "The outer key must select the optional inner owner and its sibling terminal.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                plan.boundedOuterKey = (selectedOwner, selectedField);
+            }
             NestedBudget(plan, cancellationToken);
             return plan;
         }
@@ -1204,7 +1241,7 @@ internal sealed partial class NativeDecimalSchema
 
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
-            bool sharedBudget = false)
+            bool sharedBudget = false, bool allowBoundedOuterKey = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -1268,7 +1305,10 @@ internal sealed partial class NativeDecimalSchema
                     type = anonymousType;
                 else
                 {
-                    Require(inline.Count == 1 && inline[0].Name == Xs + "complexType", "Expected an inline complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var outerKey = allowBoundedOuterKey && inline.Count == 2 && inline[1].Name == Xs + "key" &&
+                        local.Parent?.Parent?.Parent?.Parent == schema;
+                    Require((inline.Count == 1 || outerKey) && inline[0].Name == Xs + "complexType",
+                        "Expected an inline complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Attributes(inline[0], "mixed", "defaultAttributesApply");
                     container = Complex(inline[0], new NativeDeclaration(name, MixedComplexType(inline[0], null, ns), 1, 1, ns));
                     type = container.Root.Type;
@@ -1326,7 +1366,7 @@ internal sealed partial class NativeDecimalSchema
         return children is [{ MinOccurs: 0 } outer] && ClosedContainer(outer) &&
             outer.Container!.Children is [{ MinOccurs: 0 } inner] && ClosedContainer(inner) &&
             inner.Container!.Children is [{ MinOccurs: 1 } required, var sibling] && ClosedContainer(required) &&
-            required.Container!.Children is [var leaf] && AnyTypeLeaf(leaf) && AnyTypeLeaf(sibling);
+            required.Container!.Children is [var leaf] && AnyTypeLeaf(leaf) && KeyFieldLeaf(sibling);
 
         static bool SingletonLocal(NativeDeclaration use) =>
             use is { MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
@@ -1342,6 +1382,10 @@ internal sealed partial class NativeDecimalSchema
 
         static bool AnyTypeLeaf(NativeDeclaration use) =>
             SingletonLocal(use) && use.MinOccurs == 1 && use.Type.IsAnyType;
+
+        static bool KeyFieldLeaf(NativeDeclaration use) => AnyTypeLeaf(use) ||
+            SingletonLocal(use) && use.MinOccurs == 1 && use.Container is null &&
+            use.Type.Name == "string" && use.Type.NamespaceUri == Xs.NamespaceName;
     }
 
     private static int ExtendedSequenceCapacity(NativeType ownerType) =>

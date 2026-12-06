@@ -386,3 +386,7 @@ The unchanged W3C `s3_11_2v06i` and `s3_11_2ii07i` fixtures now assess as Valid 
 ## Bounded five-level sequence for nested identity constraints - 5 December 2026
 
 The W3C idZ008.i instance is admitted when both schema identity constraints are removed. The original schema still requires local identity constraints and reference lookup across scopes. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The key-only idZ008 variant now rejects its selected anyType field. The positive controls qualify an empty selection and an explicitly typed string field. The unchanged original still requires the nested reference. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)

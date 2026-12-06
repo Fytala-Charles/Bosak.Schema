@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-05*
+*Last updated: 2026-12-06*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1834,3 +1834,7 @@ Both original W3C fixtures now receive their expected assessment outcome with al
 ## Bounded five-level sequence for nested identity constraints - 5 December 2026
 
 The structural prerequisite for W3C idZ008.i is implemented. Its scoped key and nested reference remain pending. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The bounded outer key used by W3C idZ008 is implemented. Its nested reference remains pending. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)

@@ -1,0 +1,281 @@
+{
+  "schemaAssemblySha256": "2d406ddd1db0623270858411be0b6019580278dfeffb14f41ae004274032322b",
+  "rows": [
+    {
+      "id": "idZ008.i",
+      "stage": "diagnostic",
+      "caseId": "idZ008.i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Expected an inline complex type.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "idZ008.i",
+      "stage": "diagnostic",
+      "caseId": "idZ008.i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Expected an inline complex type.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-implicit-anytype-key-only",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-implicit-anytype-key-only",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-implicit-anytype-key-only",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-implicit-anytype-key-only",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-implicit-anytype-key-empty-selection",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-implicit-anytype-key-empty-selection",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-implicit-anytype-key-empty-selection",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-implicit-anytype-key-empty-selection",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-string-key-only",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-string-key-only",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-string-key-only",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-string-key-only",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-empty-string-is-a-value",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-empty-string-is-a-value",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-empty-string-is-a-value",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-empty-string-is-a-value",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-wrong-field-path",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-wrong-field-path",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "The outer key must select the optional inner owner and its sibling terminal.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-wrong-field-path",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-wrong-field-path",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "The outer key must select the optional inner owner and its sibling terminal.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-outer-owner-omitted",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-outer-owner-omitted",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "outer-local-key-outer-owner-omitted",
+      "stage": "diagnostic",
+      "caseId": "outer-local-key-outer-owner-omitted",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    }
+  ],
+  "includeNamespaceControls": {
+    "request": [
+      {
+        "id": "local-prefix",
+        "stage": "diagnostic",
+        "rootUri": "https://example.test/outer.xsd",
+        "original": false,
+        "documents": {
+          "https://example.test/outer.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:ts=\"foo\" targetNamespace=\"foo\" elementFormDefault=\"qualified\"><xs:include schemaLocation=\"child.xsd\"/></xs:schema>",
+          "https://example.test/child.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+        },
+        "cases": [
+          {
+            "id": "local-prefix",
+            "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+            "expected": "valid",
+            "schemaExpected": "valid"
+          }
+        ]
+      },
+      {
+        "id": "leaked-prefix",
+        "stage": "diagnostic",
+        "rootUri": "https://example.test/outer.xsd",
+        "original": false,
+        "documents": {
+          "https://example.test/outer.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:ts=\"foo\" targetNamespace=\"foo\" elementFormDefault=\"qualified\"><xs:include schemaLocation=\"child.xsd\"/></xs:schema>",
+          "https://example.test/child.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\t \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+        },
+        "cases": [
+          {
+            "id": "leaked-prefix",
+            "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+            "expected": "invalid",
+            "schemaExpected": "invalid"
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "local-prefix",
+        "stage": "diagnostic",
+        "caseId": "local-prefix",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      },
+      {
+        "id": "local-prefix",
+        "stage": "diagnostic",
+        "caseId": "local-prefix",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      },
+      {
+        "id": "leaked-prefix",
+        "stage": "diagnostic",
+        "caseId": "leaked-prefix",
+        "data": false,
+        "assembly": "Invalid",
+        "assemblyDiagnostic": "Identity constraint prefix is unbound.",
+        "compile": "Invalid",
+        "nativeDiagnostic": null,
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "leaked-prefix",
+        "stage": "diagnostic",
+        "caseId": "leaked-prefix",
+        "data": true,
+        "assembly": "Invalid",
+        "assemblyDiagnostic": "Identity constraint prefix is unbound.",
+        "compile": "Invalid",
+        "nativeDiagnostic": null,
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      }
+    ]
+  }
+}

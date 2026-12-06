@@ -2104,3 +2104,7 @@ The local idZ008 structural candidate follows pushed package qualification commi
 ## Outer key preflight for idZ008 - 5 December 2026
 
 The bounded five-level structure is pushed at 02bb72ca. The original key field is governed by xs:anyType, and the nested reference cannot see the ancestor key table. Next qualify the outer key with both an empty selection and an explicitly typed positive control. [Specification and probe evidence](schema-identity-unique-preflight/OUTER-KEY-NEXT-CONTRACT.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The local outer-key implementation follows pushed preflight commit `b78227be`. Next bind the nested reference and demonstrate that a typed equal-value reference cannot see the ancestor key table. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)

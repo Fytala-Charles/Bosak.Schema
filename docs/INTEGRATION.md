@@ -1876,3 +1876,7 @@ Both native assessment facades can enforce two root references from distinct req
 ## Bounded five-level sequence for nested identity constraints - 5 December 2026
 
 Both native assessment facades can assess the bounded five-level sequence shape with text-only anyType terminals using the existing canonical anyType projection. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The bounded outer key accepts empty selections and selected string values, including the empty string. A selected field governed by anyType makes the instance invalid. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)

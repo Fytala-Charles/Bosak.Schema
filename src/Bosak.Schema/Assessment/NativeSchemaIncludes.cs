@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.24  | 05-12-2026     | Validate source prefixes on child fields and defer local attribute binding               |
 //                      | Charles Korthout | 0.25  | 05-12-2026     | Validate original QName bindings for both root keys when assembling catalogs             |
 //                      | Charles Korthout | 0.26  | 05-12-2026     | Resolve root key reference QNames before assembly.                                       |
+//                      | Charles Korthout | 0.27  | 06-12-2026     | Preserve original namespace bindings for the outer key.                                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -199,6 +200,16 @@ internal sealed partial class NativeDecimalSchema
      }
      if (member.Name == Xs + "element")
      {
+      if (member.Element(Xs + "complexType")?.Element(Xs + "sequence") is { } sequence &&
+          Elements(sequence) is [var owner] && owner.Name == Xs + "element" &&
+          Elements(owner) is [var inlineType, var outerKey] &&
+          inlineType.Name == Xs + "complexType" && outerKey.Name == Xs + "key" &&
+          Elements(outerKey) is [var selector, var field] &&
+          selector.Name == Xs + "selector" && field.Name == Xs + "field")
+      {
+       _ = ResolveIdentityConstraintName(selector);
+       _ = ResolveIdentityConstraintName(field, allowSelfStep: true);
+      }
       foreach (var alternative in member.Elements(Xs + "alternative"))
       {
        var test = (string?)alternative.Attribute("test") ?? "";
