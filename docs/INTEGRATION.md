@@ -1812,3 +1812,103 @@ A named element-only restriction in the bounded profile can make retained string
 ## Global Boolean-cast type alternative - 4 December 2026
 
 A typed root with the bounded Boolean-cast alternative selects its named restriction for true or 1. False, 0 and absence use the declared type. The original root and attribute declarations remain available with the governing type. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+A root can declare one unique constraint on a qualified integer child sequence using a prefixed direct child selector and a self field. Integer lexical aliases collide, and the existing sequence capacity still applies. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+A bounded named integer simple-content type accepts one optional unqualified integer attribute and one optional unqualified string attribute. The typed content and attributes retain their original declaration identities. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+A sole bounded-profile sequence particle with named integer simple content or empty content can declare an extended maximum. With the two supported attributes the assessment covers up to sixteen occurrences. A larger valid sequence receives the existing representation capacity refusal. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+The bounded root unique selector can compare an optional integer and optional string attribute on the same selected child. Missing fields omit the tuple. Empty strings participate, and integer lexical aliases compare as the same value. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+A two-field root unique constraint can pair an optional unqualified integer attribute with the integer simple content selected by a self field. Either field order is supported and a missing attribute omits that tuple. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+The bounded repeated named element-only shape accepts up to eight instances of its two-child sequence. A schema-valid ninth occurrence exceeds native capacity. Counts beyond a finite schema maximum are invalid. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+A root key can select the sole named repeated two-child sequence and compare the required integer child alone or together with the required string child. The descendant selector abbreviation is admitted when it can match only those sequence owners. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The bounded named two-child particle admits one optional unqualified integer attribute. The two scalar children still limit assessment to eight occurrences under the existing native budget. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+A root key can pair the required integer child with the admitted unqualified integer attribute. The key requires an attribute value on every selected owner even when the schema declares the attribute optional. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The bounded department and employee sequence shapes charge three and four scalar slots per occurrence against one sixteen-slot document budget. A finite maximum remains independently enforced. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The bounded shared sequence accepts two root keys, each with a required built-in int child field on its own selected owner. Equal values are allowed across the two different keys. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+Both native assessment facades support a root keyref from the second owner?s required xs:int child to the first owner?s named xs:int child key on the closed shared sequence. A missing matching key value makes the instance invalid. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+Both native assessment facades can assess the expanded repeated scalar sequences with a single optional unqualified integer attribute on the first owner and a fifth required integer child on the second. Element scalars still share a sixteen-slot capacity. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+With three admitted root keys, the first owner’s optional unqualified integer attribute becomes required on every selected owner. Integer aliases count as duplicates within that key. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+Both native assessment facades can enforce two root references from distinct required integer children to the element-backed and attribute-backed keys on the first owner. Matching uses the referenced key’s typed value set. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+Both native assessment facades can assess the bounded five-level sequence shape with text-only anyType terminals using the existing canonical anyType projection. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The bounded outer key accepts empty selections and selected string values, including the empty string. A selected field governed by anyType makes the instance invalid. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+An admitted nested keyref with a typed value cannot use a key table on an ancestor. The profile also accepts an empty selection and rejects an ineligible anyType field. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+Direct restrictions of xs:NOTATION with a finite enumeration can assess declared notation names, including prefix aliases. A QName outside the enumeration is invalid. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The native profile can assess a nested attribute whose NOTATION type adds one enumeration-only restriction over a direct NOTATION enumeration. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+A NOTATION restriction over an admitted enumeration can apply a lexical pattern. An alternative prefix can satisfy enumeration equality and still fail the pattern. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+The bounded NOTATION restriction profile accepts length, minLength and maxLength on a derived enumeration type. The facets check schema component consistency under the XSD 1.1 rules. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+Bounded repeated choices over the closed flattened product layouts accept mixed and recurring branches. Duplicate IDs across products make the document invalid. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The direct product extension validates the inherited scalar prefix before the two appended string children. Its original optional ID participates in document-wide uniqueness. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The bounded product profile admits concrete media types with required string and date suffixes over the abstract product extension. ID uniqueness applies across all choices and extension branches. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

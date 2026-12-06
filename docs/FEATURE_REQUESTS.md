@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-04*
+*Last updated: 2026-12-06*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1770,3 +1770,103 @@ The isolated named restriction from typeAlternatives_006_2 is qualified. The unc
 ## Global Boolean-cast type alternative - 4 December 2026
 
 The unchanged typeAlternatives_006_2 fixture now validates through both native facades. Both CTA refusals identified in the beta.6 expanded replay have qualified fixes. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+Both native facades match the expected outcomes of the unchanged W3C s3_11_2v01i and s3_11_2ii01i cases. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+The two attributed integer simple-content controls now validate through both native facades. All three original compound uniqueness fixtures reach the extended occurrence guard. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+The three unchanged compound uniqueness fixtures reach the unique constraint boundary. All three corresponding controls with the constraint removed validate at their original unbounded occurrence. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+The unchanged W3C s3_11_2v02i and s3_11_2ii02i cases match through both native facades. The third compound case reaches the mixed attribute and self field boundary. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+The unchanged W3C s3_11_2ii03i case is now rejected for duplicate unique tuples through both facades. This qualifies all five unique fixtures in the pinned test set. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+The no-key controls for s3_11_2v03i and s3_11_2ii04i qualify at their original unbounded maximum. The unchanged originals retain the key declaration refusal. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+The unchanged W3C s3_11_2v03i and s3_11_2ii04i cases now match through both native facades. Key fields that combine a child and an attribute remain a separate slice. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The no-key controls for s3_11_2v04i and s3_11_2ii05i qualify at their original unbounded maximum, with the original optional integer attribute. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+The unchanged W3C s3_11_2v04i and s3_11_2ii05i cases now match through both native facades. The remaining cases in this test set use keyref. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The no-constraint controls for s3_11_2v05i and s3_11_2ii06i now qualify at their original unbounded maxima. The unchanged originals retain the multiple identity-constraint refusal. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The two root keys in s3_11_2v05i and s3_11_2ii06i qualify in the controls with keyref removed. The unchanged originals retain the keyref declaration refusal. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The bounded root keyref advances XSD 1.1 identity-constraint coverage. Both original W3C cases now return their expected outcomes through both public facades. Multiple references and attribute-backed targets remain future work. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The expanded W3C department and employee sequence structure is admitted under shared occurrence budgeting. The attribute-backed key and second reference still require implementation. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+The expanded W3C shared-sequence profile now covers the third, attribute-backed root key. Binding the two references together remains pending. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+Both original W3C fixtures now receive their expected assessment outcome with all three keys and both references present on the shared root. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The structural prerequisite for W3C idZ008.i is implemented. Its scoped key and nested reference remain pending. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The bounded outer key used by W3C idZ008 is implemented. Its nested reference remains pending. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The native profile now assesses the unchanged W3C idZ008.i case as invalid, as expected. The admitted reference profile covers the fixed ancestor-target layout. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The direct xs:NOTATION enumeration prerequisite is implemented. Derived restrictions used by the original W3C attribute fixtures remain pending. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The pinned derived NOTATION enumeration pair now matches through both facades. Pattern and deprecated length facets remain separate work. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+The pinned NOTATION pattern fixture now matches through both facades. Deprecated length facets remain pending. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+All seven pinned NOTATION datatype cases now match, including the four deprecated length-facet fixtures. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The repeated-choice prerequisite for the W3C product ID fixture is implemented. Complex-content extensions remain pending. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The direct Apparel extension is qualified. The concrete media extensions with string and date suffixes remain pending. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The original W3C product ID fixture is qualified through both facades, including the repeated choice and inherited IDs. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

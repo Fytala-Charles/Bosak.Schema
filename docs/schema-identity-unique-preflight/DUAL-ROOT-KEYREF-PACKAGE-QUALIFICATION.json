@@ -1,0 +1,781 @@
+{
+  "packages": {
+    "signed-beta7": {
+      "packageSha256": "e31c7a5c783c49426e970035236447cacfcacaa217766a63ddd8b5b45ec93f92",
+      "assemblySha256": "3d17f90d937cb11f699cbe1288e87cf7d790d2d2ec9e9521078b5c64768bb035",
+      "repositorySignatureVerified": true
+    },
+    "local-beta8": {
+      "packageSha256": "9d9a4e561231a975949da7e66304b82dffc1df716dae53329c3b774a46662767",
+      "assemblySha256": "757496ef1c374f4bd5b536f2191a322aef15ffadb0cf86a40ff2fa75189e132b",
+      "signed": false
+    }
+  },
+  "suites": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "outcomeChanges": 0,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "outcomeChanges": 0,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "outcomeChanges": 2,
+      "changes": [
+        {
+          "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+          "caseId": null,
+          "data": null,
+          "before": {
+            "compile": "Unsupported",
+            "assessment": null,
+            "error": null
+          },
+          "after": {
+            "compile": "Valid",
+            "assessment": "Valid",
+            "error": null
+          }
+        },
+        {
+          "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+          "caseId": null,
+          "data": null,
+          "before": {
+            "compile": "Unsupported",
+            "assessment": null,
+            "error": null
+          },
+          "after": {
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "outcomeChanges": 0,
+      "changes": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "outcomeChanges": 0,
+      "changes": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "outcomeChanges": 0,
+      "changes": []
+    },
+    {
+      "suite": "pinned-identity",
+      "observations": 26,
+      "outcomeChanges": 26,
+      "changes": [
+        {
+          "id": "s3_11_2v01i",
+          "caseId": "s3_11_2v01i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v01i",
+          "caseId": "s3_11_2v01i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v02i",
+          "caseId": "s3_11_2v02i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v02i",
+          "caseId": "s3_11_2v02i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v03i",
+          "caseId": "s3_11_2v03i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v03i",
+          "caseId": "s3_11_2v03i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v04i",
+          "caseId": "s3_11_2v04i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v04i",
+          "caseId": "s3_11_2v04i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v05i",
+          "caseId": "s3_11_2v05i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v05i",
+          "caseId": "s3_11_2v05i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v06i",
+          "caseId": "s3_11_2v06i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2v06i",
+          "caseId": "s3_11_2v06i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii01i",
+          "caseId": "s3_11_2ii01i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii01i",
+          "caseId": "s3_11_2ii01i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii02i",
+          "caseId": "s3_11_2ii02i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii02i",
+          "caseId": "s3_11_2ii02i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii03i",
+          "caseId": "s3_11_2ii03i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii03i",
+          "caseId": "s3_11_2ii03i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii04i",
+          "caseId": "s3_11_2ii04i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii04i",
+          "caseId": "s3_11_2ii04i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii05i",
+          "caseId": "s3_11_2ii05i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii05i",
+          "caseId": "s3_11_2ii05i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii06i",
+          "caseId": "s3_11_2ii06i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii06i",
+          "caseId": "s3_11_2ii06i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii07i",
+          "caseId": "s3_11_2ii07i",
+          "data": false,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "id": "s3_11_2ii07i",
+          "caseId": "s3_11_2ii07i",
+          "data": true,
+          "before": {
+            "assembly": "Valid",
+            "compile": "Unsupported",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "assembly": "Valid",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        }
+      ]
+    }
+  ],
+  "sourceCommit": "88b998f9d7cfab6ae62407dc93529974f8c8f14e",
+  "published": false,
+  "publicSurface": {
+    "beforeTypes": 55,
+    "afterTypes": 55,
+    "beforeMembers": 663,
+    "afterMembers": 663,
+    "removedTypes": [],
+    "addedTypes": [],
+    "changedTypes": []
+  },
+  "core": [
+    {
+      "id": "Bosak.XPath.Api",
+      "version": "1.86.0",
+      "archiveSha256": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XPath.Compiler",
+      "version": "1.86.0",
+      "archiveSha256": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XPath.Core",
+      "version": "1.86.0",
+      "archiveSha256": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XPath.Parser",
+      "version": "1.86.0",
+      "archiveSha256": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XPath.Providers",
+      "version": "1.86.0",
+      "archiveSha256": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XPath.Runtime",
+      "version": "1.86.0",
+      "archiveSha256": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XPath.Standard",
+      "version": "1.86.0",
+      "archiveSha256": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.XQuery",
+      "version": "1.86.0",
+      "archiveSha256": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+      "matchesPreviouslyVerifiedArchive": true
+    },
+    {
+      "id": "Bosak.Xslt",
+      "version": "1.86.0",
+      "archiveSha256": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40",
+      "matchesPreviouslyVerifiedArchive": true
+    }
+  ],
+  "archiveEntries": {
+    "_rels/.rels": "3ccffff94abfc36c6774e58a567e917bce8e5574bbcef7e0c62fdefc758aa8df",
+    "Bosak.Schema.nuspec": "99107547fb368f8a316a17e62335b732b9475d203f428809e6d93ce18ed3b484",
+    "LICENSE.md": "6e4834381d74077c8a17155837a84a3b9cc6fd5e33baabdb2d02954c76084170",
+    "NOTICE": "a15d19e621bae9ffb6ae69d896bc3d70a92e86e84e3c829a95832500785b1f5c",
+    "NUGET_README.md": "8e68640d9a47772e1e728a3955eff2ca4719587fa978b6ee125a34a9d4992183",
+    "UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "lib/net10.0/Bosak.Schema.dll": "757496ef1c374f4bd5b536f2191a322aef15ffadb0cf86a40ff2fa75189e132b",
+    "lib/net10.0/Bosak.Schema.xml": "df4f285ea8c83ea1b7b740fff808205da11b964e4bcd92f22b12a4743b84ecfd",
+    "[Content_Types].xml": "e1e183f76c5bf5b954652381444ffdd8d4c881f93c0a32dcb484af67de28a2ca",
+    "package/services/metadata/core-properties/4eb73ede35874136bc4a3416a5b9b0a7.psmdcp": "fba9a8b22b9565deb06397bda1e8e974499ccdaa1cd14912071463bbf65a144e"
+  },
+  "packageOnlyConsumer": {
+    "publishedBeta7Passed": 30010,
+    "localPreviewPassed": 30262,
+    "priorTestsRetained": 30010,
+    "additionalTests": 252,
+    "publishedTrxSha256": "ca0c2caffc0614a33558ba0969d34f6efd9334d49909bc31d008bef1441c1186",
+    "localTrxSha256": "37e8eceb3ef052ac01e7cfd380800c070581c5008f60d3bd1951e719dfd0eb1a",
+    "actualAssemblySha256": "757496ef1c374f4bd5b536f2191a322aef15ffadb0cf86a40ff2fa75189e132b"
+  },
+  "nextGap": {
+    "id": "MS-IdentityConstraint2006-07-15/idZ008/idZ008.i",
+    "observations": [
+      {
+        "id": "idZ008.i",
+        "stage": "diagnostic",
+        "caseId": "idZ008.i",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected an inline complex type.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008.i",
+        "stage": "diagnostic",
+        "caseId": "idZ008.i",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected an inline complex type.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008-equal",
+        "stage": "diagnostic",
+        "caseId": "idZ008-equal",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected an inline complex type.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008-equal",
+        "stage": "diagnostic",
+        "caseId": "idZ008-equal",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected an inline complex type.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008-key-only",
+        "stage": "diagnostic",
+        "caseId": "idZ008-key-only",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected an inline complex type.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008-key-only",
+        "stage": "diagnostic",
+        "caseId": "idZ008-key-only",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expected an inline complex type.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008-no-constraints",
+        "stage": "diagnostic",
+        "caseId": "idZ008-no-constraints",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expanded nested representation ceiling exceeded.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      {
+        "id": "idZ008-no-constraints",
+        "stage": "diagnostic",
+        "caseId": "idZ008-no-constraints",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Expanded nested representation ceiling exceeded.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      }
+    ]
+  }
+}

@@ -15,3 +15,11 @@ Prepare a beta.7 controller change with the accepted source commit, version, mea
 The controller draft pins `91940af1` and expects 2,365 internal and 30,010 consumer cases. The source branch must land on main with the qualified pin in its history, and the reviewed `v0.56.0-beta.7` tag must reference that pin. The controller runs preparation from main with publication disabled. If the source lands through a squash merge, update the source pin and verify the resulting tree before dispatch. [Source PR](https://github.com/Fytala-Charles/Bosak.Schema/pull/172)
 
 Local controller checks passed 33 Python and 22 Node tests. The legacy compatibility lane passed 124 cases in both layouts with only the Schema DLL replaced. The published-alpha lane passed 23 cases on both restores. The upgrade uses the controller's existing isolated change to the expected Core version, and its package and dependency payloads match the beta.7 package-only run. [Local compatibility receipt](CONTROLLER-LOCAL-CHECKS.json)
+
+## Hosted beta.7 preparation - 5 December 2026
+
+Hosted preparation run 47484932981 passed all source, package consumer, legacy, and published-alpha gates. Independent verification reproduced the sealed manifest from the downloaded package and test evidence. The hosted DLL matched the local preview across all 806 frozen observations and four original-fixture facade checks. The workflow skipped publication. [Hosted run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47484932981) [Preparation receipt](HOSTED-PREPARATION.json)
+
+## Published beta.7 package - 5 December 2026
+
+NuGet accepted the sealed beta.7 package in publication run 47487628221. A fresh registry download passed repository-signature verification, and every reviewed package entry matched. [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7) [Publication run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47487628221) [Publication receipt](PUBLICATION.json)

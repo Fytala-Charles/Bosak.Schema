@@ -89,3 +89,11 @@ NuGet accepted the reviewed beta.6 package. A fresh registry download passed rep
 ## Local beta.7 package readiness - 4 December 2026
 
 The local beta.7 preview advances two conditional type assignment cases from Unsupported to Valid against the signed beta.6 baseline. The readiness dossier records the package identity and compatibility checks. [Local readiness](../schema-056-beta7-readiness/README.md)
+
+## Hosted beta.7 preparation - 5 December 2026
+
+Hosted beta.7 preparation passed 32,375 source tests, 30,010 package-consumer tests, 124 legacy cases per lane, and 23 published-alpha cases per lane. The downloaded package and test catalogs reproduced the sealed manifest. The publish job was skipped. [Hosted preparation receipt](../schema-056-beta7-readiness/HOSTED-PREPARATION.json)
+
+## Published beta.7 package - 5 December 2026
+
+NuGet published the reviewed beta.7 package following successful hosted qualification. The repository-signed registry download matches every reviewed package entry. [Publication receipt](../schema-056-beta7-readiness/PUBLICATION.json) [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.7) [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.7)

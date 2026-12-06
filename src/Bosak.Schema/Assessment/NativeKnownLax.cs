@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.22  | 27-11-2026     | Reject abstract known global matches before container dispatch.                           |
 //                      | Charles Korthout | 0.23 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
+//                      | Charles Korthout | 0.24  | 05-12-2026     | Use the qualified root plan depth when checking lax input.                               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -23,13 +24,13 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private void CheckKnownLaxInput(XDocument document, CancellationToken token)
+    private void CheckKnownLaxInput(XDocument document, int depthLimit, CancellationToken token)
     {
         var elements = 0; var attributes = 0;
         foreach (var node in document.Root!.DescendantsAndSelf())
         {
             token.ThrowIfCancellationRequested();
-            Require(++elements <= 64 && node.Ancestors().Count() < 4, "Dynamic lax element/depth capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(++elements <= 64 && node.Ancestors().Count() < depthLimit, "Dynamic lax element/depth capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             var own = node.Attributes().Count(a => !IsAdmittedInstanceAttribute(a)); attributes += own;
             Require(own <= 16 && attributes <= 64, "Dynamic lax attribute capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }

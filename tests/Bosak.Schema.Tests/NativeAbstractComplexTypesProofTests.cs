@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 27-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 06-12-2026     | Verify inherited product declaration and type identity.                                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Bosak.Schema.Tests.NodeData;
@@ -63,5 +64,39 @@ public sealed class NativeAbstractComplexTypesProofTests
     [Fact]public void OwnershipLegacyAndCancellation()
     {
         using var f=new Fixture(Schema(flag:false),"<a/>");using var other=new Fixture(Schema(flag:false),"<a/>");var local=f.Input.FactsFor((NativeSessionNode)f.Element([]))!;var foreign=other.Input.FactsFor((NativeSessionNode)other.Element([]))!;Assert.False(f.Provider.Owns(foreign.Type));Assert.Throws<ArgumentException>(()=>f.Provider.IsSameComponent(local.Type,foreign.Type,default));using var cancel=new CancellationTokenSource();cancel.Cancel();Assert.Throws<OperationCanceledException>(()=>local.ReadTypedValue(cancel.Token));f.Input.Dispose();Assert.Throws<ObjectDisposedException>(()=>local.Declaration);Assert.Equal(NativeOutcome.Unsupported,NativeDecimalSchema.Compile(Schema(),new(256,256)).Outcome);
+    }
+
+    /// <summary>Verifies that a product extension reuses the original inherited declarations.</summary>
+    [Fact]
+    public void ProductExtensionRetainsInheritedComponentIdentity()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="base" type="Product"/>
+              <xs:element name="list">
+                <xs:complexType><xs:sequence><xs:element name="item" type="Apparel"/></xs:sequence></xs:complexType>
+              </xs:element>
+              <xs:complexType name="Product" abstract="true">
+                <xs:sequence><xs:element name="price" type="xs:decimal"/><xs:element name="description" type="xs:string"/></xs:sequence>
+                <xs:attribute name="id" type="xs:ID"/>
+              </xs:complexType>
+              <xs:complexType name="Apparel">
+                <xs:complexContent><xs:extension base="Product"><xs:sequence>
+                  <xs:element name="size" type="xs:string"/><xs:element name="style" type="xs:string"/>
+                </xs:sequence></xs:extension></xs:complexContent>
+              </xs:complexType>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var basePlan = compiled.Value!.Roots.Single(plan => plan.Root.Name == "base");
+        var derived = Assert.Single(compiled.Value.Roots.Single(plan => plan.Root.Name == "list").Children).Container!;
+        Assert.Same(basePlan.Root.Type, derived.Root.Type.DerivationBase);
+        Assert.Same(basePlan.Children[0], derived.Children[0]);
+        Assert.Same(basePlan.Children[1], derived.Children[1]);
+        var attribute = Assert.Single(derived.AttributeUses);
+        Assert.Same(Assert.Single(basePlan.AttributeUses), attribute);
+        Assert.Same(attribute, attribute.CanonicalDeclaration);
+        Assert.Equal(NativeTextKind.ID, attribute.Type.TextKind);
     }
 }

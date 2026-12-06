@@ -1,0 +1,49 @@
+{
+  "schemaAssemblySha256": "a6adaf6067f25f3425a7efc6dd1798c3f93c89a392dbedd1b8da94f7dd03ac59",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 1,
+      "admissions": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idZ008/idZ008.i",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "reason": "Unspecified",
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "admissions": []
+    }
+  ]
+}

@@ -117,6 +117,19 @@
 //                      | Charles Korthout | 1.76  | 03-12-2026     | Compile the scoped inheritable string attribute use                                     |
 //                      | Charles Korthout | 1.77  | 04-12-2026     | Store ordered lexical type alternatives on the original declaration                      |
 //                      | Charles Korthout | 1.78  | 04-12-2026     | Assess a selected global sequence while retaining the original root declaration          |
+//                      | Charles Korthout | 1.79  | 05-12-2026     | Validate integer uniqueness over assessed values before publishing facts                 |
+//                      | Charles Korthout | 1.80  | 05-12-2026     | Admit scoped optional integer and string attributes on named integer content             |
+//                      | Charles Korthout | 1.81  | 05-12-2026     | Check assessed attribute tuples before issuing document facts                            |
+//                      | Charles Korthout | 1.82  | 05-12-2026     | Pass existing typed child values to mixed unique assessment                              |
+//                      | Charles Korthout | 1.83  | 05-12-2026     | Check typed root keys before returning assessed document facts                           |
+//                      | Charles Korthout | 1.84  | 05-12-2026     | Supply assessed attribute facts for root key tuples                                      |
+//                      | Charles Korthout | 1.85  | 05-12-2026     | Validate both shared root keys before returning document facts                           |
+//                      | Charles Korthout | 1.86  | 05-12-2026     | Pass assessed attributes to shared root identity checks.                                 |
+//                      | Charles Korthout | 1.87  | 05-12-2026     | Select the root plan before applying the input depth budget.                             |
+//                      | Charles Korthout | 1.88  | 06-12-2026     | Assess the bounded outer key after structural assessment.                                |
+//                      | Charles Korthout | 1.89  | 06-12-2026     | Assess the bounded nested reference after the outer key.                                 |
+//                      | Charles Korthout | 1.90  | 06-12-2026     | Retain validated notation names for scalar compilation.                                  |
+//                      | Charles Korthout | 1.91  | 06-12-2026     | Pass original attribute states through repeated choice assessment.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -197,7 +210,7 @@ internal sealed partial class NativeDecimalSchema
             if (mixedProfile && importedTypeNamespaces is null) PrepareDefaultOpenContent(globals, targetNamespace);
             Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group" || e.Name == Xs + "notation")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
-            if (mixedProfile) ValidateUnusedNotations(globals, cancellationToken);
+            if (mixedProfile) root.AddAnnotation(ReadNotations(globals, targetNamespace, cancellationToken));
             if (importedTypeNamespaces is not null)
             {
                 Require(mixedProfile, "Imported type metadata requires the native scalar profile.");
@@ -235,7 +248,7 @@ internal sealed partial class NativeDecimalSchema
                 simple.Add(Xs + "dayTimeDuration", new NativeType("dayTimeDuration", false, Xs.NamespaceName, durationKind: NativeDurationKind.DayTimeDuration, derivationBase: durationType));
                 simple.Add(Xs + "float", new NativeType("float", false, Xs.NamespaceName, floatingKind: NativeFloatingKind.Float));
                 simple.Add(Xs + "double", new NativeType("double", false, Xs.NamespaceName, floatingKind: NativeFloatingKind.Double));
-                foreach (var kind in Enum.GetValues<NativeInterchangeKind>())
+                foreach (var kind in new[] { NativeInterchangeKind.HexBinary, NativeInterchangeKind.Base64Binary, NativeInterchangeKind.QName })
                     simple.Add(Xs + InterchangeName(kind), new NativeType(InterchangeName(kind), false, Xs.NamespaceName, interchangeKind: kind));
                 simple.Add(Xs + "date", new NativeType("date", false, Xs.NamespaceName, isDate: true));
                 var calendarDateTime = new NativeType("dateTime", false, Xs.NamespaceName, calendarKind: XdmExactCalendarKind.DateTime);
@@ -360,15 +373,15 @@ internal sealed partial class NativeDecimalSchema
         }
     }
 
-    private static void ValidateUnusedNotations(IEnumerable<XElement> globals, CancellationToken cancellationToken)
+    private static HashSet<XName> ReadNotations(IEnumerable<XElement> globals, string targetNamespace, CancellationToken cancellationToken)
     {
-        var names = new HashSet<string>(StringComparer.Ordinal);
+        var names = new HashSet<XName>();
         foreach (var notation in globals.Where(e => e.Name == Xs + "notation"))
         {
             cancellationToken.ThrowIfCancellationRequested();
             Attributes(notation, "name", "public", "system");
             var name = Name(notation, NativeDecimalUnsupportedReason.DeclarationShape);
-            Check(names.Add(name), "Duplicate global notation.");
+            Check(names.Add(XName.Get(name, targetNamespace)), "Duplicate global notation.");
             Check(Elements(notation).Count == 0, "Notation content must contain only an admitted annotation.");
             var publicId = notation.Attribute("public");
             var systemId = notation.Attribute("system");
@@ -380,6 +393,7 @@ internal sealed partial class NativeDecimalSchema
                     "Notation public identifier is outside the XML repertoire.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
         }
+        return names;
     }
 
     private static NativeDecimalSchema? TryCompileEmpty(XElement complex, NativeDeclaration root, NativeNumericLimits limits, string targetNamespace, string assertionNamespace, CancellationToken cancellationToken, string attributeForm, NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType, Dictionary<XName, NativeType> simple)
@@ -580,12 +594,28 @@ internal sealed partial class NativeDecimalSchema
             "Only direct admitted decimal simple-content bases are supported.", NativeDecimalUnsupportedReason.ValueType);
         if (baseType!.IsInteger)
         {
-            var children = Elements(extension);
-            Require(!children.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"), "Integer extension attributes are outside the profile.", NativeDecimalUnsupportedReason.Attributes);
-            Require(children.All(e => e.Name == Xs + "assert"), "Integer extension children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             var integerTypePlan = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
-            return new NativeDecimalSchema(new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
-            { integerAssertions = CompileIntegerAssertions(children, targetNamespace, assertionNamespace, limits, cancellationToken) };
+            var declaration = new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri);
+            if (ReferenceEquals(baseType, integerType) && root.Type.Name is not null &&
+                content.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
+                extensionMembers.Count == 2 && extensionMembers.All(e => e.Name == Xs + "attribute" && e.Attribute("type") is not null))
+            {
+                foreach (var member in extensionMembers)
+                    Attributes(member, "name", "type", "use", "form");
+                var integerAttributeUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                Require(integerAttributeUses.All(use => use is { NamespaceUri: "", MinOccurs: 0 }) &&
+                    integerAttributeUses.Count(use => ReferenceEquals(use.Type, integerType)) == 1 &&
+                    integerAttributeUses.Count(use => ReferenceEquals(use.Type, stringType)) == 1,
+                    "Integer extension requires one optional unqualified integer attribute and one string attribute.",
+                    NativeDecimalUnsupportedReason.Attributes);
+                return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = integerAttributeUses };
+            }
+            Require(!extensionMembers.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"),
+                "Integer extension attributes are outside the profile.", NativeDecimalUnsupportedReason.Attributes);
+            Require(extensionMembers.All(e => e.Name == Xs + "assert"), "Integer extension children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(declaration, [], [], limits)
+            { integerAssertions = CompileIntegerAssertions(extensionMembers, targetNamespace, assertionNamespace, limits, cancellationToken) };
         }
         if (hasListAssertions)
         {
@@ -646,9 +676,10 @@ internal sealed partial class NativeDecimalSchema
         {
             var patternBudget = new NativePatternBudget(cancellationToken);
             var document = Parse(instance, 65536, cancellationToken);
-            if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType)) CheckKnownLaxInput(document, cancellationToken);
             var root = document.Root!;
             var found = roots.TryGetValue(root.Name, out var selected);
+            if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
+                CheckKnownLaxInput(document, selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??
@@ -712,7 +743,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var states = ImmutableArray.CreateBuilder<NativeElementState>();
                 states.Add(new NativeElementState(selected.Root, null) { EffectiveType = rootType });
-                AssessChoice(root, selected, states, patternBudget, cancellationToken);
+                AssessChoice(root, selected, states, attributeStates, patternBudget, cancellationToken);
                 selected.AssessStructuralAssertions(root, cancellationToken);
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, states.ToImmutable(), attributeStates.ToImmutable()));
             }
@@ -730,6 +761,22 @@ internal sealed partial class NativeDecimalSchema
                 var nestedElements = ImmutableArray.CreateBuilder<NativeElementState>();
                 AssessContainer(root, selected.Root, conditionalRoot ?? selected, nestedElements, attributeStates, [],
                     cancellationToken, patternBudget, isRoot: true, conditionalType: conditionalRoot?.Root.Type);
+                if (selected.rootIntegerUnique)
+                {
+                    var uniqueValues = new HashSet<BigInteger>();
+                    for (var childIndex = 1; childIndex < nestedElements.Count; childIndex++)
+                    {
+                        cancellationToken.ThrowIfCancellationRequested();
+                        var value = nestedElements[childIndex].IntegerValue;
+                        Require(value.HasValue, "Unique requires an assessed integer value.", NativeDecimalUnsupportedReason.ValueType);
+                        Check(uniqueValues.Add(value!.Value), "Unique constraint has a duplicate integer value.");
+                    }
+                }
+                selected.AssessRootAttributeUnique(nestedElements, attributeStates, cancellationToken);
+                selected.AssessRootKey(nestedElements, attributeStates, cancellationToken);
+                selected.AssessSharedRootKeys(nestedElements, attributeStates, cancellationToken);
+                selected.AssessBoundedOuterKey(nestedElements);
+                selected.AssessBoundedNestedKeyReference(nestedElements);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, nestedElements.ToImmutable(), attributeStates.ToImmutable()));
             }
@@ -798,7 +845,7 @@ internal sealed partial class NativeDecimalSchema
     private static string NormalizedScalarText(NativeElementState state, string text) =>
         (state.ActualAtomicType ?? state.GoverningType.ContentType ?? state.GoverningType) is { IsString: true } type ? NativeTextRules.Normalize(text, type.TextWhitespace) : Collapse(text);
 
-    internal static string InterchangeName(NativeInterchangeKind kind) => kind switch { NativeInterchangeKind.HexBinary => "hexBinary", NativeInterchangeKind.Base64Binary => "base64Binary", _ => "QName" };
+    internal static string InterchangeName(NativeInterchangeKind kind) => kind switch { NativeInterchangeKind.HexBinary => "hexBinary", NativeInterchangeKind.Base64Binary => "base64Binary", NativeInterchangeKind.Notation => "NOTATION", _ => "QName" };
 
     private NativeElementState AssessScalar(string text, NativeDeclaration declaration, NativePatternBudget patternBudget, XElement? scope = null)
     {

@@ -32,6 +32,16 @@
 //                      | Charles Korthout | 0.18  | 04-12-2026     | Verify castability target names before combining catalog sources                          |
 //                      | Charles Korthout | 0.19  | 04-12-2026     | Check original cast target bindings for complex simple content                           |
 //                      | Charles Korthout | 0.20  | 04-12-2026     | Verify Boolean cast prefix against the original catalog source                           |
+//                      | Charles Korthout | 0.21  | 05-12-2026     | Validate the unique selector prefix in its original catalog scope                        |
+//                      | Charles Korthout | 0.22  | 05-12-2026     | Validate the source QName for selectors on attribute tuples                              |
+//                      | Charles Korthout | 0.23  | 05-12-2026     | Validate selector and key field QNames against the original catalog source               |
+//                      | Charles Korthout | 0.24  | 05-12-2026     | Validate source prefixes on child fields and defer local attribute binding               |
+//                      | Charles Korthout | 0.25  | 05-12-2026     | Validate original QName bindings for both root keys when assembling catalogs             |
+//                      | Charles Korthout | 0.26  | 05-12-2026     | Resolve root key reference QNames before assembly.                                       |
+//                      | Charles Korthout | 0.27  | 06-12-2026     | Preserve original namespace bindings for the outer key.                                  |
+//                      | Charles Korthout | 0.28  | 06-12-2026     | Verify original namespace bindings for nested reference QNames.                          |
+//                      | Charles Korthout | 0.29  | 06-12-2026     | Preserve original namespace scope in NOTATION enumeration literals.                      |
+//                      | Charles Korthout | 0.30  | 06-12-2026     | Preserve source bindings for derived NOTATION enumerations.                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -82,6 +92,8 @@ internal sealed partial class NativeDecimalSchema
    var elementOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var complexTypeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
+   var notationBases = new HashSet<XName>();
+   var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
@@ -177,8 +189,39 @@ internal sealed partial class NativeDecimalSchema
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
      }
+     foreach (var constraint in RootIdentityConstraints(member))
+     {
+      var identityMembers = Elements(constraint);
+      if (identityMembers.Count is not (2 or 3) || identityMembers[0].Name != Xs + "selector" ||
+          identityMembers.Skip(1).Any(field => field.Name != Xs + "field")) continue;
+      var isKeyReference = constraint.Name == Xs + "keyref";
+      if (isKeyReference && constraint.Attribute("refer") is not null) _ = ResolveTypeName(constraint, "refer");
+      var isKey = constraint.Name == Xs + "key" || isKeyReference;
+      _ = ResolveIdentityConstraintName(identityMembers[0], isKey);
+      if (isKey)
+       foreach (var field in identityMembers.Skip(1))
+        if (!Collapse((string?)field.Attribute("xpath") ?? "").StartsWith('@'))
+         _ = ResolveIdentityConstraintName(field);
+     }
      if (member.Name == Xs + "element")
      {
+      if (member.Element(Xs + "complexType")?.Element(Xs + "sequence") is { } sequence &&
+          Elements(sequence) is [var owner] && owner.Name == Xs + "element" &&
+          Elements(owner) is [var inlineType, var outerKey] &&
+          inlineType.Name == Xs + "complexType" && outerKey.Name == Xs + "key" &&
+          Elements(outerKey) is [var selector, var field] &&
+          selector.Name == Xs + "selector" && field.Name == Xs + "field")
+      {
+       _ = ResolveIdentityConstraintName(selector);
+       _ = ResolveIdentityConstraintName(field, allowSelfStep: true);
+       if (FindBoundedNestedKeyReference(owner) is { } reference)
+       {
+        if (reference.Attribute("refer") is not null) _ = ResolveTypeName(reference, "refer");
+        if (Elements(reference) is [var referenceSelector, var referenceField] &&
+            referenceSelector.Name == Xs + "selector" && referenceField.Name == Xs + "field")
+         _ = ResolveIdentityConstraintName(referenceField, allowSelfStep: true);
+       }
+      }
       foreach (var alternative in member.Elements(Xs + "alternative"))
       {
        var test = (string?)alternative.Attribute("test") ?? "";
@@ -196,7 +239,31 @@ internal sealed partial class NativeDecimalSchema
            facet.Parent.Parent?.Name == Xs + "simpleContent"))
         NativeStringAssertion.ValidateOriginalCastTarget(facet);
      }
+     foreach (var restriction in member.Descendants(Xs + "restriction"))
+     {
+      var baseLexical = (string?)restriction.Attribute("base");
+      if (baseLexical is null || Collapse(baseLexical).Split(':')[^1] != "NOTATION" ||
+          ResolveTypeName(restriction, "base") != Xs + "NOTATION") continue;
+      if (member.Name == Xs + "simpleType" && restriction.Parent == member && member.Attribute("name") is { } notationBase)
+       notationBases.Add(XName.Get(Collapse(notationBase.Value), ns));
+      foreach (var facet in restriction.Elements(Xs + "enumeration"))
+      {
+       if (facet.Attribute("value") is not { } value) continue;
+       var expanded = NativeInterchangeParser.Parse(value.Value, NativeInterchangeKind.Notation, 256, facet);
+       Require(expanded.Name.Prefix.Length != 0 || expanded.Name.NamespaceUri.Length != 0 ||
+           aggregate!.GetDefaultNamespace() == XNamespace.None || source.Attribute("xmlns") is not null ||
+           facet.AncestorsAndSelf().Any(e => e.Attribute("xmlns") is not null),
+           "Aggregate default namespace could change an original NOTATION value.", NativeDecimalUnsupportedReason.ValueType);
+      }
+     }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
+     var originalRestrictions = member.Descendants(Xs + "restriction").ToArray();
+     var projectedRestrictions = component.Descendants(Xs + "restriction").ToArray();
+     for (var index = 0; index < originalRestrictions.Length; index++)
+      if (originalRestrictions[index].Attribute("base") is not null &&
+          originalRestrictions[index].Element(Xs + "enumeration") is not null)
+       derivedEnumerationSources.Add((originalRestrictions[index], projectedRestrictions[index]));
+
      if (simpleOnly && member.Name == Xs + "attributeGroup")
      {
       var uses = Elements(component);
@@ -245,6 +312,27 @@ internal sealed partial class NativeDecimalSchema
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
+   if (notationBases.Count != 0)
+    foreach (var (original, projected) in derivedEnumerationSources)
+    {
+     token.ThrowIfCancellationRequested();
+     var lexical = Collapse(projected.Attribute("base")!.Value);
+     if (!notationBases.Any(name => name.LocalName == lexical.Split(':')[^1]) ||
+         !notationBases.Contains(ResolveTypeName(projected, "base"))) continue;
+     Require(ResolveTypeName(original, "base") == ResolveTypeName(projected, "base"),
+         "Aggregate namespace could change an original NOTATION base.", NativeDecimalUnsupportedReason.ValueType);
+     var projectedFacets = projected.Elements(Xs + "enumeration").ToArray();
+     var index = 0;
+     foreach (var facet in original.Elements(Xs + "enumeration"))
+     {
+      var projectedFacet = projectedFacets[index++];
+      if (facet.Attribute("value") is not { } value) continue;
+      var originalValue = NativeInterchangeParser.Parse(value.Value, NativeInterchangeKind.Notation, 256, facet);
+      var projectedValue = NativeInterchangeParser.Parse(value.Value, NativeInterchangeKind.Notation, 256, projectedFacet);
+      Require(originalValue.ValueEquals(projectedValue), "Aggregate namespace could change an original NOTATION value.",
+          NativeDecimalUnsupportedReason.ValueType);
+     }
+    }
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()) {
        ChameleonElementOrigins = elementOrigins.ToImmutable(),

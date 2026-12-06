@@ -1760,3 +1760,103 @@ A bounded named complex-content restriction compiles its own local sequence, che
 ## Global Boolean-cast type alternative - 4 December 2026
 
 Global Boolean selection chooses the sequence plan before assessment, using the original root attribute. Core projection registers the selected plan’s source child declarations and keeps the declared root component. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+The bounded root unique constraint resolves the selector in schema scope, then checks the already assessed integer values before producing document facts. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+The named integer simple-content extension compiles its optional integer and string attributes through the existing attribute declaration compiler and owner-aware assessment path. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+Extended occurrence of a sole named attributed integer-content or empty-content particle uses the existing node, scalar and attribute budget calculation. The anyType-specific child check only runs when the nested plan has the relevant terminal. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+The root unique plan binds its two attribute fields to original declarations. Assessment collects typed values by owner index and compares only complete tuples before creating document facts. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+Mixed unique tuples combine the selected child’s assessed integer value with its integer attribute using the same owner index. Both fields reuse the existing typed facts before document projection. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+A sole repeated named sequence with one required integer and one required string child uses the existing node, scalar and attribute budget. The assessment keeps the schema maximum separately from the native capacity. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+The root key compiler binds qualified field names to required child positions of the admitted named sequence. Assessment compares the existing scalar values before issuing document facts. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The repeated named two-child plan reserves one attribute slot for the optional local integer attribute, using the existing per-document budget and original-state owner index. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+Mixed root keys bind the local attribute to its canonical declaration and join its assessed value to the required integer child using the selected owner index. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The qualified root sequence checks particle order and schema occurrence limits, then charges both named particles against one scalar budget before producing typed facts. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The shared root sequence binds one integer field for each named owner and validates the two key sets independently against existing element facts. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The closed shared-sequence plan binds the root keyref by expanded name to the first owner?s key. Assessment checks the second owner?s typed integer values against that key?s set before projecting document state. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The closed shared-occurrence plan admits the expanded pair of named scalar sequences and accounts for the first owner?s optional attribute in the static representation estimate. The dynamic capacity remains sixteen element scalars. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+The shared root identity plan can bind a third key to the first owner’s original optional integer attribute. The identity pass uses assessed attribute states indexed by owner and checks presence and value-space uniqueness. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+The expanded root identity plan resolves two references to separate compiled key sets and validates each reference after collecting all typed keys. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The direct root sequence plan admits depth five for the closed optional-container pattern with two required anyType leaves. Existing node, scalar and attribute budgets continue to apply. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The five-level root plan binds a key on the outer optional container and checks the governing type of the assessed sibling field when the selector matches. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The bounded depth-five plan binds a reference on its required inner container to the named outer key. Assessment checks field eligibility and enforces the reference owner’s subtree boundary. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The scalar compiler resolves direct NOTATION enumeration literals against validated notation names. The interchange layer compares expanded names and preserves the NOTATION tag on the QName payload. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The interchange facet plan preserves the original NOTATION base and requires derived enumeration members to belong to its value space. The catalog checks source QName bindings before compiling the aggregate. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+A derived NOTATION plan applies patterns to the collapsed instance lexical form while its inherited enumeration uses expanded-name equality. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+Derived NOTATION length facets use the existing expanded-name component consistency checks. Runtime assessment continues to enforce inherited enumeration and any lexical pattern. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The native repeated choice assesses each named product branch in original order under one shared scalar budget. Branch attribute states feed the existing document-wide ID check. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The bounded product extension links the derived type to its abstract base and reuses the original prefix particles and ID attribute declaration. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The bounded product extension preserves the two abstract base links and inherited declaration identities when building a concrete string-and-date suffix. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)

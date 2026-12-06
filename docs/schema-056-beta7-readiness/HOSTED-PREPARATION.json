@@ -1,0 +1,33 @@
+{
+  "preparationRun": 47484932981,
+  "publish": false,
+  "publicationJob": "skipped",
+  "manifestSha256": "4d24907c052582ae2dd84c3267921b18478781c1e77c7d07b15152695507e247",
+  "packageSha256": "61532d11731bd301e9dedb52dc2f2b0a9c918e4c5b61b29d1b7bbc699fe82da6",
+  "schemaAssemblySha256": "3d17f90d937cb11f699cbe1288e87cf7d790d2d2ec9e9521078b5c64768bb035",
+  "sourceCommit": "91940af1c721e99b3d13ed3228e0ae95336376a1",
+  "sourceTree": "718152f45993df2995d69c64dcdd48b4d65c60ad",
+  "controllerCommit": "c94003c74705cfc160329e920c95f28b0386482a",
+  "version": "0.56.0-beta.7",
+  "sourceTag": "v0.56.0-beta.7",
+  "qualification": {
+    "catalogsOverlap": true,
+    "coreDependencies": "1.86.0",
+    "coreSignatureAndPayloadIdentity": true,
+    "legacyCasesPerLane": 124,
+    "packageCases": 30010,
+    "publishedAlphaCasesPerLane": 23,
+    "publishedAlphaSha256": "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722",
+    "publishedAlphaUpgradeCore": "1.86.0",
+    "sourceCases": 32375
+  },
+  "localReplay": {
+    "pilot": 21,
+    "expanded1": 68,
+    "expanded2": 61,
+    "datatype": 598,
+    "beta-scope": 8,
+    "recovered": 50,
+    "original-cta": 4
+  }
+}

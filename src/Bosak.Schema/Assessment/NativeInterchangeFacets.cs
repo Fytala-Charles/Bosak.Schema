@@ -15,6 +15,9 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.2 | 28-11-2026 | Retain original anonymous interchange base and facet namespace context. |
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Qualify QName length component consistency without lexical length measurement. |
+//                      | Charles Korthout | 0.4   | 06-12-2026     | Bind NOTATION enumeration values to declared expanded names.                             |
+//                      | Charles Korthout | 0.5   | 06-12-2026     | Apply lexical patterns over direct NOTATION enumerations.                                |
+//                      | Charles Korthout | 0.6   | 06-12-2026     | Apply expanded-name consistency to derived NOTATION lengths.                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -31,8 +34,10 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
     private int EffectiveMinimum => length ?? minimum ?? parent?.EffectiveMinimum ?? 0;
     private int EffectiveMaximum => length ?? maximum ?? parent?.EffectiveMaximum ?? int.MaxValue;
     internal static NativeInterchangeFacets Compile(XElement restriction, NativeInterchangeKind kind, int maxCharacters,
-        NativePatternCompilation compilation, NativeInterchangeFacets? parent, XElement? inlineBase = null)
+        NativePatternCompilation compilation, NativeInterchangeFacets? parent, XElement? inlineBase = null, IReadOnlySet<XName>? notationNames = null)
     {
+        NativeDecimalSchema.Require(kind != NativeInterchangeKind.Notation || notationNames is not null,
+            "Derived NOTATION restrictions await qualification.", NativeDecimalUnsupportedReason.ValueType);
         int? length = null, minimum = null, maximum = null;
         var enumeration = ImmutableArray.CreateBuilder<NativeInterchangeValue>();
         var patterns = ImmutableArray.CreateBuilder<NativePattern>();
@@ -42,6 +47,9 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
         {
             compilation.Check();
             var name = facet.Name.LocalName;
+            NativeDecimalSchema.Require(kind != NativeInterchangeKind.Notation || name == "enumeration" ||
+                (parent is not null && name is "pattern" or "length" or "minLength" or "maxLength"),
+                "Excluded NOTATION facet.", NativeDecimalUnsupportedReason.ValueType);
             NativeDecimalSchema.Require(facet.Name.NamespaceName == "http://www.w3.org/2001/XMLSchema" &&
                 name is "length" or "minLength" or "maxLength" or "enumeration" or "pattern" or "whiteSpace",
                 "Excluded interchange facet.", NativeDecimalUnsupportedReason.ValueType);
@@ -67,6 +75,8 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
             {
                 NativeDecimalSchema.Require(enumeration.Count < 16, "Interchange enumeration capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var value = NativeInterchangeParser.Parse(supplied!, kind, maxCharacters, facet);
+                if (kind == NativeInterchangeKind.Notation && !notationNames!.Contains(XName.Get(value.Name.LocalName, value.Name.NamespaceUri)))
+                    throw new NativeProfileException(NativeOutcome.Invalid, "NOTATION enumeration must name a declared notation.");
                 // Membership in a patterned base also depends on the lexical mapping; do not infer it from value equality alone.
                 NativeDecimalSchema.Require(parent is null || !parent.HasPatterns, "Enumeration over patterned interchange bases awaits qualification.", NativeDecimalUnsupportedReason.ValueType);
                 if (parent is not null && !parent.Accepts(value, compilation.MatchingBudget))
@@ -96,8 +106,12 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
                 if (isFixed) fixedValues.Add(name, (int)value);
             }
         }
+        NativeDecimalSchema.Require(kind != NativeInterchangeKind.Notation || enumeration.Count > 0 ||
+            (parent is not null && (patterns.Count > 0 || length is not null || minimum is not null || maximum is not null)),
+            "NOTATION requires an enumeration or an admitted facet over an inherited enumeration.",
+            NativeDecimalUnsupportedReason.ValueType);
         var result = new NativeInterchangeFacets(parent, length, minimum, maximum, enumeration.ToImmutable(), patterns.ToImmutable());
-        if (kind == NativeInterchangeKind.QName)
+        if (kind is NativeInterchangeKind.QName or NativeInterchangeKind.Notation)
             result.ValidateQNameLengths();
         else
         {
@@ -139,7 +153,7 @@ internal sealed class NativeInterchangeFacets(NativeInterchangeFacets? parent, i
     private bool HasPatterns => !patterns.IsEmpty || parent?.HasPatterns == true;
     internal bool Accepts(NativeInterchangeValue value, NativePatternBudget budget) =>
         (parent?.Accepts(value, budget) ?? true) &&
-        (value.Kind == NativeInterchangeKind.QName ||
+        (value.HasExpandedName ||
             (length is null || value.Octets.Length == length) &&
             (minimum is null || value.Octets.Length >= minimum) &&
             (maximum is null || value.Octets.Length <= maximum)) &&

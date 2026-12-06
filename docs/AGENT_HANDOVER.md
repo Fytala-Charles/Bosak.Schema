@@ -2000,3 +2000,159 @@ The local beta.7 preview from pushed source commit `91940af1` preserves the refl
 ## Beta.7 controller draft - 5 December 2026
 
 Readiness evidence is on the source branch at `88c03ec6`. The separate release-controller draft pins the qualified source at `91940af1` and adopts the measured test counts. Hosted preparation requires the source and controller on main and the reviewed source tag. [Readiness and controller gates](schema-056-beta7-readiness/README.md)
+
+## Hosted beta.7 preparation - 5 December 2026
+
+Source PR 172 and controller PR 173 merged into main. The source tag `v0.56.0-beta.7` points to `91940af1`. Preparation-only run 47484932981 passed and its manifest was independently reproduced. The next publication review must use this run and the exact manifest SHA-256 in the receipt. [Hosted preparation receipt](schema-056-beta7-readiness/HOSTED-PREPARATION.json)
+
+## Published beta.7 package - 5 December 2026
+
+The verified beta.7 registry package is published. A fresh download passed NuGet repository-signature verification and matched all reviewed package entries. The publication receipt records both run IDs, the sealed manifest hash and the signed archive hash. [Publication receipt](schema-056-beta7-readiness/PUBLICATION.json)
+
+## Integer uniqueness preflight - 5 December 2026
+
+Both facades reproduce the native compile refusal for s3_11_2v01i and s3_11_2ii01i on signed beta.7. Removing only the root unique constraint admits the existing sequence and XML. Next qualify a direct QName selector and self field over already typed integer values. [Probe evidence and contract](schema-identity-unique-preflight/NEXT-CONTRACT.md)
+
+## Root integer uniqueness - 5 December 2026
+
+The local integer uniqueness slice qualifies both unchanged W3C cases on the beta.7 baseline. Next review the remaining unique fixtures and isolate which can reuse this check with additional selector namespace bindings. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Compound uniqueness preflight - 5 December 2026
+
+The pinned W3C test set has three remaining unique cases with compound fields. Both facades isolate two prerequisites before tuple comparison, namely attributes on integer simple-content extensions and bounded processing of repeated named simple-content elements. Start with the integer extension and finite controls. [Compound probe evidence and contract](schema-identity-unique-preflight/COMPOUND-NEXT-CONTRACT.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+The local attributed-integer candidate follows pushed probe commit `547de335`. Next qualify the sole unbounded named simple-content particle under the existing node, scalar and attribute budgets before implementing compound uniqueness. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+The local named repetition slice follows pushed commit `bffc7138`. All three original compound cases now reach the unique constraint check. Next qualify two-field tuples over the selected children, starting with the two attribute fields. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+The local two-attribute uniqueness slice follows pushed repetition commit `d05eac96`. The two unchanged attribute-tuple cases qualify. Next add the integer attribute and integer self pair for s3_11_2ii03i. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+The local mixed-field uniqueness candidate follows pushed commit `909ce3b4`. Both facades now match all five original unique fixtures in the pinned set. Next compare the combined slice against signed beta.7, including the three compound originals, before changing key or keyref behavior. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Combined unique qualification - 5 December 2026
+
+The local beta.8 preview from pushed source commit `427a32df` matches all five original unique outcomes through both native facades. Exactly two of 806 frozen observations changed against signed beta.7. The first key controls isolate extended occurrence of a named element-only particle with two scalar children. [Comparison and next contract](schema-identity-unique-preflight/COMBINED-QUALIFICATION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+The local two-child repetition candidate follows pushed qualification commit `437394f3`. Both key prerequisites validate when only the key declaration is removed. Next qualify a root key selector and required child fields against the original W3C cases. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+The local root key slice follows pushed repetition commit `a41a8765`. Next isolate mixed child and attribute keys in s3_11_2v04i and s3_11_2ii05i before adding keyref. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Mixed child-and-attribute key preflight - 5 December 2026
+
+Both facades isolate the mixed key attribute-field rejection in catalog assembly and the optional integer attribute restriction on the unbounded named particle. The finite controls verify that the attribute is optional before the key is applied. Next qualify the repeated attributed particle. [Probe evidence and contract](schema-identity-unique-preflight/MIXED-KEY-NEXT-CONTRACT.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+The local attributed repetition candidate follows pushed probe commit `6e659cc4`. Next allow a direct unqualified integer attribute through the key field binder, pair it with the required integer child on the same owner, and enforce key field presence. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+The local mixed-key candidate follows pushed repetition commit `9070a876`. Next isolate s3_11_2v05i and s3_11_2ii06i, whose root has two unbounded named particles, two keys and a keyref. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Department and employee keyref preflight - 5 December 2026
+
+Both facades qualify the isolated finite department and employee sequences. The originals require shared budgeting for multiple unbounded named particles, root binding of two keys, and keyref resolution. Start with shared occurrence budgeting. [Probe evidence and contract](schema-identity-unique-preflight/KEYREF-NEXT-CONTRACT.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+The local shared occurrence candidate follows pushed probe commit `07f7941f`. Next qualify two independently scoped root keys over the department and employee integer fields before binding their keyref. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+The local two-root-key candidate follows pushed shared occurrence commit `a402a743`. Next bind the employee keyref to the named department key and validate employee department membership. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The local root keyref candidate follows pushed two-root-key commit `756402d5`. Next isolate `s3_11_2v06i` and `s3_11_2ii07i` to qualify the additional attribute-backed key and second reference on the same root. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Attribute-backed key and second reference preflight - 5 December 2026
+
+The root keyref slice is pushed at `2f0d8022`. Both facades agree on the new probes. First qualify the expanded shared sequence with the optional department attribute and the extra employee integer, then bind the attribute key and second reference. [Probe evidence and contract](schema-identity-unique-preflight/ATTRIBUTE-KEYREF-NEXT-CONTRACT.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The local expanded shared sequence follows pushed preflight commit `457379aa`. Next bind the third root key to the original department attribute declaration, enforce its presence for every selected owner and check typed duplicates. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+The local attribute-backed root key follows pushed shared occurrence commit `d75c64aa`. Next allow both root references and replay the unchanged W3C pair, including the missing employee ID reference to 22. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+The local two-reference candidate follows pushed attribute-key commit `22b85cfa`. All 13 pinned identity-constraint cases now match through both facades. Next qualify a fresh local beta.8 package against signed beta.7 and use a broader pinned inventory to identify the next unsupported family. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Identity-constraint package qualification - 5 December 2026
+
+The two-reference implementation is pushed at 88b998f9. The fresh local beta.8 preview passes 30,262 package-only tests, retains the signed beta.7 public surface and reproduces all 13 expected pinned identity-constraint outcomes. Next qualify the constraint-free structure of the unsupported nested idZ008 case before binding the cross-scope keyref. [Package and probe evidence](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-PACKAGE-QUALIFICATION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The local idZ008 structural candidate follows pushed package qualification commit `a1846313`. Next isolate the scoped key on the outer optional container and verify its field semantics before implementing the reference on the inner container. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key preflight for idZ008 - 5 December 2026
+
+The bounded five-level structure is pushed at 02bb72ca. The original key field is governed by xs:anyType, and the nested reference cannot see the ancestor key table. Next qualify the outer key with both an empty selection and an explicitly typed positive control. [Specification and probe evidence](schema-identity-unique-preflight/OUTER-KEY-NEXT-CONTRACT.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The local outer-key implementation follows pushed preflight commit `b78227be`. Next bind the nested reference and demonstrate that a typed equal-value reference cannot see the ancestor key table. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The local nested reference follows pushed outer-key commit `f51edba4`. Next rerun the recovered structural inventory and isolate the unresolved complex type in ctE018 and ctE019. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Recovered catalog gap review - 6 December 2026
+
+The scoped keyref is pushed at badcaee2. Both ctE018 and ctE019 already validate with their recovered catalogs. The remaining recovered case reaches a notation public identifier outside the XML repertoire, despite its positive W3C label. Next rank the remaining pinned datatype and structural refusals and review the notation fixture expectation separately. [Current gap review](catalog-dependency-recovery/CURRENT-GAP-REVIEW.md)
+
+## NOTATION datatype preflight - 6 December 2026
+
+The recovered-catalog review is pushed at c3f3743f. Both facades reproduce the shared scalar restriction guard on seven pinned NOTATION cases. Start with a declared-notation enumeration on a scalar root, then qualify the derived attribute pair. [Specification and probe evidence](coverage-driven-400/NOTATION-NEXT-CONTRACT.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The local direct NOTATION enumeration follows pushed preflight commit `465b79eb`. Next qualify derived enumeration on the nested attribute pair NOTATION_enumeration003 and NOTATION_enumeration004. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The local derived NOTATION slice follows pushed direct-enumeration commit `9776ca19`. Next isolate NOTATION_pattern001 and qualify lexical pattern matching over the enumerated base before considering length facets. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+The local NOTATION pattern slice follows pushed derived-enumeration commit `2b4e6717`. Next qualify the four deprecated NOTATION length-facet fixtures using the established QName component-consistency rules. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+The local NOTATION length slice follows pushed pattern commit `e2bb3324`. Next isolate ID_test64335, whose original combines a repeated choice, abstract complex-content extension chains and inherited ID attributes. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Product ID fixture preflight - 6 December 2026
+
+The NOTATION length slice is pushed at 33afc68b. The product ID probes isolate repetition and complex-content extension as separate blockers. Start with a bounded repeated choice using flattened types and verify document-wide ID uniqueness. [Probe evidence](coverage-driven-400/PRODUCT-ID-NEXT-CONTRACT.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The local bounded product choice follows pushed preflight commit `db51c935`. Next qualify the direct Apparel extension of the abstract Product type and confirm that the optional ID retains its original declaration. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The local direct Apparel extension follows pushed choice commit `9d3ca4ee`. Next qualify the abstract MediaItem chain and its concrete string/date extensions, then replay unchanged ID_test64335. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The local media extension follows pushed direct extension commit `ba25ad96`. The datatype cohort reaches 597 matches out of 598. Next qualify a fresh local beta.8 package against signed beta.7 and summarize the residual catalog discrepancy. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Datatype and product package qualification - 6 December 2026
+
+The media extension is pushed at 1f28f7b1. The fresh local beta.8 passes 30,392 package-only consumer tests and has 11 expected frozen admissions relative to signed beta.7. The datatype cohort reaches 597 of 598 expected outcomes. Next review the beta.8 release scope and prepare the release notes and publication evidence. [Qualification report](coverage-driven-400/DATATYPE-PACKAGE-QUALIFICATION.md)

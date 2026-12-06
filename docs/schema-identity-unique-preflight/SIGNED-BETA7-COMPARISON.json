@@ -1,0 +1,735 @@
+{
+  "baseline": {
+    "version": "0.56.0-beta.7",
+    "packageSha256": "e31c7a5c783c49426e970035236447cacfcacaa217766a63ddd8b5b45ec93f92",
+    "assemblySha256": "3d17f90d937cb11f699cbe1288e87cf7d790d2d2ec9e9521078b5c64768bb035",
+    "repositorySignatureVerified": true
+  },
+  "candidate": {
+    "version": "0.56.0-beta.8",
+    "packageSha256": "0f1a7249d4d0a2c6ac922faf4c8a235e7be99d07d4f73e011fda14e2a438f8f5",
+    "assemblySha256": "55128fff6a433486d2c002e65203cbe388a3489617f3dcfebf1ccc55cfe42a64",
+    "sourceCommit": "427a32df3ff0b772655d78798832bca40c07f205",
+    "signed": false
+  },
+  "suites": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": [
+        {
+          "before": {
+            "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v01/s3_11_2v01i",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii01/s3_11_2ii01i",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changes": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changes": []
+    },
+    {
+      "suite": "identity-originals",
+      "observations": 26,
+      "changes": [
+        {
+          "before": {
+            "id": "s3_11_2v01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v01i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Unexpected schema child structure.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2v01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v01i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2v01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v01i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Unexpected schema child structure.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2v01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v01i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2v02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v02i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Integer extension attributes are outside the profile.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2v02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v02i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2v02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v02i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Integer extension attributes are outside the profile.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2v02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2v02i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Valid",
+            "xmlEqual": true,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2ii01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii01i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Unexpected schema child structure.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2ii01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii01i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2ii01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii01i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Unexpected schema child structure.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2ii01i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii01i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2ii02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii02i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Unexpected schema child structure.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2ii02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii02i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2ii02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii02i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Unexpected schema child structure.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2ii02i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii02i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2ii03i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii03i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Integer extension attributes are outside the profile.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2ii03i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii03i",
+            "data": false,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "s3_11_2ii03i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii03i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Unsupported",
+            "nativeDiagnostic": "Integer extension attributes are outside the profile.",
+            "assessment": null,
+            "xmlEqual": null,
+            "error": null
+          },
+          "after": {
+            "id": "s3_11_2ii03i",
+            "stage": "diagnostic",
+            "caseId": "s3_11_2ii03i",
+            "data": true,
+            "assembly": "Valid",
+            "assemblyDiagnostic": null,
+            "compile": "Valid",
+            "nativeDiagnostic": null,
+            "assessment": "Invalid",
+            "xmlEqual": null,
+            "error": null
+          }
+        }
+      ]
+    }
+  ],
+  "upstreamRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "fixtureHashes": {
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xml": "0fa60f644389e8d59a5e8c6e87c5892c9a789c58fc9d2eec5cbb9aa0f1c5226f",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii01.xsd": "bf36f767852bdb3b61c1efe3bc7884ed1ccbde330b86f894eb571bfd20e1dc95",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii02.xml": "c0273cde15cc1a0acc8425414ea12d1b71f90b9d732c1ad375e2119eceace8a8",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii02.xsd": "7c78c1f3aab336ba30ba5deefbf603f1f413d0fd1103f12247b78444b47901ff",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii03.xml": "0bc18a7e4bf3ff75d9a2d410c97f9c2f1e32a888c041b83bb44e65cdf36658f1",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii03.xsd": "bdb721c8c61f3c6a0ce906ce1861f0be0d6ae860663ddc0d59d0bb7e035a8918",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii04.xml": "8cd0a280aa55c880ee23ec38dfb67dcfa07f175a0fbcd5f09d91cae02de9fb65",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii04.xsd": "d5ca069256c7d1bb01f24693c4b91f1be865d2d58a62bba7fc0690f9e57fadbd",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii05.xml": "ca4e5ec3832665f4ff4d6bc86426ad8c05adcac87b66dabf3b29121504c76902",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii05.xsd": "0c267dcbf91ef394a261e90b7476d1f557fad4e8d54f55db2361e1f6542569f8",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii06.xml": "dda3a8f7ea552700fc4d5fb352eeaf51f69316b931ccb37b3f0e5f66f362fbf5",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii06.xsd": "f8675ccf63c7cd7af94fcb86bcf5e25b7cb97a0abaf13879f37d94099484ecea",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii07.xml": "461f4d6e364f9ea6aa0584ae244922a203395f5a33215e6d00c562d90eacb999",
+    "ibmData/instance_invalid/S3_11_2/s3_11_2ii07.xsd": "907679be241fb8f83e2654bcf6d14750d7e35d815375cc6b92375fcb2b6dd09f",
+    "ibmData/valid/S3_11_2/s3_11_2v01.xml": "4fd0b35fb6d946da87e903b8cd26f652eae50984bd518958206664ee8f9a61a7",
+    "ibmData/valid/S3_11_2/s3_11_2v01.xsd": "8b4ca463b5ee1b8b2b31350a9a5ce6798518da409293a4b93f2913a8dd052209",
+    "ibmData/valid/S3_11_2/s3_11_2v02.xml": "973ae3fda3d0761584976d54d637294fce9ac00d0ae5772b589dacd8b2b8c57c",
+    "ibmData/valid/S3_11_2/s3_11_2v02.xsd": "1518945e74ffa766fc6c2fb4b184e29addc9a95c2bb638d1ba2775c7067baf3d",
+    "ibmData/valid/S3_11_2/s3_11_2v03.xml": "eed14d1a531a5f1ef58dbb475e857ab6df936db5eafa62beb953efb0a9772c9a",
+    "ibmData/valid/S3_11_2/s3_11_2v03.xsd": "43e2dcf4005811286618ce475556dcbab3025c5ffd7969faa463ec6526060b7a",
+    "ibmData/valid/S3_11_2/s3_11_2v04.xml": "aa40e7cf8dcf2099071baf006dc7df77ccd1221cc994f4f5270e4d6ee0e64eef",
+    "ibmData/valid/S3_11_2/s3_11_2v04.xsd": "2cec733002f88fd9d903b1b7089b76bd01cdfebc912af7705b344951e2dd1683",
+    "ibmData/valid/S3_11_2/s3_11_2v05.xml": "05aefb169ff2f52694e37dfb89fa0df9adc96facf781e11aa9143a60c979a6d1",
+    "ibmData/valid/S3_11_2/s3_11_2v05.xsd": "be693daea7a42e224d54c799871ee863226c8826d6d97719cb62de3111b755d2",
+    "ibmData/valid/S3_11_2/s3_11_2v06.xml": "761c120e4a648d0bfccda0ecab6b5dbf01c5ddcdd62fe95831f4d26428e692f9",
+    "ibmData/valid/S3_11_2/s3_11_2v06.xsd": "82c4c4dceb5889d941dbf76ced75898f15de3a7587296046d0f30d56fec5a9a5"
+  },
+  "identityOriginals": [
+    {
+      "id": "s3_11_2v01i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v01i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v01i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v01i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v02i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v02i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v02i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v02i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v03i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v03i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v03i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v03i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v04i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v04i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v04i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v04i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v05i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v05i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v05i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v05i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v06i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v06i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2v06i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2v06i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii01i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii01i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii01i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii01i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii02i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii02i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii02i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii02i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii03i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii03i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii03i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii03i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii04i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii04i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii04i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii04i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii05i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii05i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii05i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii05i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii06i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii06i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii06i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii06i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii07i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii07i",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "s3_11_2ii07i",
+      "stage": "diagnostic",
+      "caseId": "s3_11_2ii07i",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Unsupported",
+      "nativeDiagnostic": "Unexpected schema child structure.",
+      "assessment": null,
+      "xmlEqual": null,
+      "error": null
+    }
+  ]
+}

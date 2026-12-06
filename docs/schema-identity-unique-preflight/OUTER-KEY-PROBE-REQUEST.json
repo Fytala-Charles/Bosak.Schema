@@ -1,0 +1,121 @@
+[
+  {
+    "id": "idZ008.i",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "idZ008.i",
+        "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "implicit-anytype-key-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "implicit-anytype-key-only",
+        "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "implicit-anytype-key-empty-selection",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "implicit-anytype-key-empty-selection",
+        "instance": "<root xmlns=\"foo\"><A/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-key-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" type=\"xsd:string\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "string-key-only",
+        "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-equal-ancestor-keyref",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" type=\"xsd:string\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t<xsd:keyref name=\"QQQ\" refer=\"ts:KeyAAA\">\r\n\t\t\t\t\t\t\t\t<xsd:selector xpath=\".\"/>\r\n\t\t\t\t\t\t\t\t<xsd:field xpath=\"./ts:A3\"/>\r\n\t\t\t\t\t\t\t</xsd:keyref>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t\t  <xsd:key name=\"KeyAAA\">\r\n\t\t\t\t<xsd:selector xpath=\"ts:A1\"/>\r\n\t\t\t\t<xsd:field xpath=\"./ts:A22\"/>\t\r\n\t\t\t  </xsd:key>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "string-equal-ancestor-keyref",
+        "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>YYY</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-no-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" type=\"xsd:string\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\" type=\"xsd:string\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "string-no-constraints",
+        "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "implicit-anytype-no-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ008.xsd": "<?xml version=\"1.0\" ?>\r\n<xsd:schema\r\n\txmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" \r\n\txmlns=\"foo\" \r\n\ttargetNamespace=\"foo\" \t\r\n\txmlns:ts=\"foo\" \r\n\telementFormDefault=\"qualified\"\r\n\t\r\n>\r\n\r\n\t<xsd:element name=\"root\">\r\n\t   <xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t<xsd:element name=\"A\" minOccurs=\"0\">\r\n\t\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"A1\" minOccurs=\"0\">\r\n\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A2\">\r\n\t\t\t\t\t\t\t<xsd:complexType>\r\n\t\t\t\t\t\t\t\t<xsd:sequence>\r\n\t\t\t\t\t\t\t\t\t<xsd:element name=\"A3\" />\r\n\t\t\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t\t\t</xsd:complexType>\r\n\r\n\t\t\t\t\t\t\t</xsd:element>\r\n\t\t\t\t\t\t\t<xsd:element name=\"A22\"/>\r\n\t\t\t\t\t\t</xsd:sequence>\r\n\t\t\t\t\t</xsd:complexType>\r\n\t\t\t\t</xsd:element>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t</xsd:complexType>\r\n\t\t</xsd:element>\r\n\t\t</xsd:sequence>\r\n\t  </xsd:complexType>\t\r\n\t</xsd:element>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "implicit-anytype-no-constraints",
+        "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>XXX</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -322,3 +322,103 @@ Both native facades qualify the isolated complex-content restriction and reject 
 ## Global Boolean-cast type alternative - 4 December 2026
 
 Both native facades validate the original typeAlternatives_006_2 with equivalent XML. It is the only change in 806 frozen observations relative to the preceding restriction candidate. Authored controls verify both branches and the profile boundaries. [Adoption and verification](cta-boolean-global/GLOBAL-SELECTOR-ADOPTION.md)
+
+## Root integer uniqueness - 5 December 2026
+
+Both original integer uniqueness cases are admitted. The frozen replay changes exactly those two observations out of 806, and the authored controls cover lexical aliases, selector binding and sequence capacity. [Adoption and verification](schema-identity-unique-preflight/ADOPTION.md)
+
+## Optional attributes on named integer content - 5 December 2026
+
+Both attributed integer controls qualify through both native facades. All 806 frozen observations match the preceding candidate and the unchanged compound fixtures stop at extended occurrence. [Adoption and verification](schema-identity-unique-preflight/INTEGER-ATTRIBUTE-ADOPTION.md)
+
+## Extended named content occurrence - 5 December 2026
+
+Both native facades qualify the isolated repeated-content controls, including sixteen attributed values, capacity refusal at seventeen and schema maximum enforcement. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/NAMED-REPETITION-ADOPTION.md)
+
+## Root uniqueness with two attribute fields - 5 December 2026
+
+Both native facades match the original two-attribute outcomes. The authored controls verify actual integer comparison, ordinal string comparison, missing fields, and owner separation. The existing 806 frozen observations match the previous candidate. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-TUPLE-ADOPTION.md)
+
+## Root uniqueness with an integer attribute and self field - 5 December 2026
+
+Both native facades reject the original s3_11_2ii03i duplicate. Controls confirm that integer aliases collide in both positions, different values remain distinct, and fields from an incomplete tuple are omitted. The 806 frozen observations match the previous candidate. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SELF-ADOPTION.md)
+
+## Extended named two-child occurrence - 5 December 2026
+
+Both native facades qualify the isolated repeated two-child controls and distinguish schema occurrence violations from native capacity. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/KEY-REPETITION-ADOPTION.md)
+
+## Root keys over required scalar children - 5 December 2026
+
+Both native facades accept s3_11_2v03i and reject the duplicate in s3_11_2ii04i. Controls cover typed duplicate comparison, omitted required fields, catalog QName binding and selector scope. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEY-ADOPTION.md)
+
+## Extended named two-child occurrence with an optional attribute - 5 December 2026
+
+Both native facades qualify the isolated repeated attributed particle. All 806 frozen observations match, and the unchanged original mixed keys still reach the attribute field refusal. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-REPETITION-ADOPTION.md)
+
+## Root key over a child and attribute - 5 December 2026
+
+Both native facades match the original mixed-key outcomes. The controls verify integer alias comparison, field order, required attribute presence and the catalog boundary. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/MIXED-KEY-ADOPTION.md)
+
+## Shared occurrence budget for two named sequences - 5 December 2026
+
+Both native facades qualify the isolated unbounded particle pair, distinguish schema validity from native capacity, and retain all 806 frozen observations. [Adoption and verification](schema-identity-unique-preflight/SHARED-REPETITION-ADOPTION.md)
+
+## Independent keys on the shared root sequence - 5 December 2026
+
+Both native facades match the key-only controls, isolate duplicates to their own key and preserve the original QName binding. All 806 frozen observations match. [Adoption and verification](schema-identity-unique-preflight/SHARED-ROOT-KEYS-ADOPTION.md)
+
+## Root key reference on the shared sequence - 5 December 2026
+
+The unchanged `s3_11_2v05i` and `s3_11_2ii06i` fixtures, pinned at W3C xsdtests revision `7bc3365c652a322f3d762021b3879eb92dae7e30`, now assess as Valid and Invalid respectively through both facades. All 806 frozen observations are unchanged. [Adoption and verification](schema-identity-unique-preflight/ROOT-KEYREF-ADOPTION.md)
+
+## Expanded shared occurrence for department and employee - 5 December 2026
+
+The expanded sequence structure from the W3C `s3_11_2v06i` and `s3_11_2ii07i` fixtures is admitted with identity constraints removed. The unchanged fixtures still require the additional root key and reference bindings. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-SHARED-SEQUENCE-ADOPTION.md)
+
+## Attribute-backed key on the shared root - 5 December 2026
+
+Both facades qualify the three root keys from `s3_11_2v06i` and `s3_11_2ii07i` with keyrefs removed. An absent attribute or a duplicate typed attribute key invalidates the instance. [Adoption and verification](schema-identity-unique-preflight/ATTRIBUTE-ROOT-KEY-ADOPTION.md)
+
+## Two references on the expanded shared root - 5 December 2026
+
+The unchanged W3C `s3_11_2v06i` and `s3_11_2ii07i` fixtures now assess as Valid and Invalid respectively through both facades at xsdtests revision `7bc3365c652a322f3d762021b3879eb92dae7e30`. [Adoption and verification](schema-identity-unique-preflight/DUAL-ROOT-KEYREF-ADOPTION.md)
+
+## Bounded five-level sequence for nested identity constraints - 5 December 2026
+
+The W3C idZ008.i instance is admitted when both schema identity constraints are removed. The original schema still requires local identity constraints and reference lookup across scopes. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key on the bounded five-level sequence - 6 December 2026
+
+The key-only idZ008 variant now rejects its selected anyType field. The positive controls qualify an empty selection and an explicitly typed string field. The unchanged original still requires the nested reference. [Adoption and verification](schema-identity-unique-preflight/OUTER-KEY-ADOPTION.md)
+
+## Nested keyref scope for idZ008 - 6 December 2026
+
+The unchanged W3C idZ008.i fixture is now a matching invalid assessment. It is the only changed outcome among the 806 frozen observations relative to the preceding candidate. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The native profile implements bounded direct NOTATION enumeration with declaration lookup and QName identity. The seven original W3C facet fixtures still require derived restrictions. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The unchanged W3C NOTATION_enumeration003 instance now assesses as Invalid and NOTATION_enumeration004 as Valid. These are the only two changes among 806 frozen observations. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+The unchanged W3C NOTATION_pattern001 fixture now assesses as Valid. It is the only changed outcome among 806 frozen observations relative to the preceding candidate. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
+
+## Deprecated NOTATION length facets - 6 December 2026
+
+The four unchanged NOTATION length fixtures now assess as Valid. The datatype cohort has 596 matching observations out of 598, with ID_test64335 and anyURI_a002_1337 remaining Unsupported. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The original product instance now validates against the flattened choice control. The unchanged schema still requires its abstract complex-content extension chains. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
+
+## Direct extension of the abstract product type - 6 December 2026
+
+The isolated Apparel extension control now validates while retaining the original inherited declarations. The unchanged product catalog still requires the concrete media extensions. [Adoption and verification](coverage-driven-400/PRODUCT-EXTENSION-ADOPTION.md)
+
+## Concrete string and date extensions of the abstract media type - 6 December 2026
+
+The unchanged ID_test64335 fixture now assesses as Valid. The pinned datatype cohort has 597 matches out of 598. The remaining case is the previously reviewed anyURI_a002_1337 notation discrepancy. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
