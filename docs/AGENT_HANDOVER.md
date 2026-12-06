@@ -2116,3 +2116,7 @@ The local nested reference follows pushed outer-key commit `f51edba4`. Next reru
 ## Recovered catalog gap review - 6 December 2026
 
 The scoped keyref is pushed at badcaee2. Both ctE018 and ctE019 already validate with their recovered catalogs. The remaining recovered case reaches a notation public identifier outside the XML repertoire, despite its positive W3C label. Next rank the remaining pinned datatype and structural refusals and review the notation fixture expectation separately. [Current gap review](catalog-dependency-recovery/CURRENT-GAP-REVIEW.md)
+
+## NOTATION datatype preflight - 6 December 2026
+
+The recovered-catalog review is pushed at c3f3743f. Both facades reproduce the shared scalar restriction guard on seven pinned NOTATION cases. Start with a declared-notation enumeration on a scalar root, then qualify the derived attribute pair. [Specification and probe evidence](coverage-driven-400/NOTATION-NEXT-CONTRACT.md)

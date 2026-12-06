@@ -1,0 +1,172 @@
+[
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_enumeration003_1385/NOTATION_enumeration003_1385.i",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_enumeration003.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_enumeration003.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_enumeration003_1385/NOTATION_enumeration003_1385.i",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration003.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value= -->\r\n  <foo attrTest=\"\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_enumeration004_1386/NOTATION_enumeration004_1386.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_enumeration004.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_enumeration004.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_enumeration004_1386/NOTATION_enumeration004_1386.v",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "qname-substitution",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_enumeration004.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_enumeration004.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:QName\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "qname-substitution",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_length002_1373/NOTATION_length002_1373.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_length002.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_length002.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:length value=\"4\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_length002_1373/NOTATION_length002_1373.v",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_length002.xsd\" >\r\n<!-- facet=length and value=4 and document value=mpeg -->\r\n  <foo attrTest=\"mpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_maxLength002_1380/NOTATION_maxLength002_1380.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_maxLength002.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_maxLength002.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:maxLength value=\"4\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_maxLength002_1380/NOTATION_maxLength002_1380.v",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_maxLength002.xsd\" >\r\n<!-- facet=maxLength and value=4 and document value=mpeg -->\r\n  <foo attrTest=\"mpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_minLength004_1378/NOTATION_minLength004_1378.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_minLength004.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_minLength004.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:minLength value=\"3\"/>\r\n                            <xsd:maxLength value=\"5\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_minLength004_1378/NOTATION_minLength004_1378.v",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_minLength004.xsd\" >\r\n<!-- (facet=minLength and value=3 and facet=maxLength and value=5) and document value=mpeg -->\r\n  <foo attrTest=\"mpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_minLength002_1376/NOTATION_minLength002_1376.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_minLength002.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_minLength002.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:minLength value=\"4\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_minLength002_1376/NOTATION_minLength002_1376.v",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_minLength002.xsd\" >\r\n<!-- facet=minLength and value=4 and document value=mpeg -->\r\n  <foo attrTest=\"mpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-DataTypes2006-07-15/NOTATION_pattern001_1382/NOTATION_pattern001_1382.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_pattern001.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/NOTATION_pattern001.xsd": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:pattern value=\"[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/NOTATION_pattern001_1382/NOTATION_pattern001_1382.v",
+        "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_pattern001.xsd\" >\r\n<!-- facet=pattern and value=[a-z]{1}peg and document value=mpeg -->\r\n  <foo attrTest=\"mpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-notation",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/control.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/control.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"><xs:enumeration value=\"jpeg\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "bounded-notation",
+        "instance": "<image>jpeg</image>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-qname-control",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/control.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/NOTATION/control.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:QName\"><xs:enumeration value=\"jpeg\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "bounded-qname-control",
+        "instance": "<image>jpeg</image>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
