@@ -3770,6 +3770,60 @@
       "instance": "  <root xmlns=\"foo\"\r\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n      xsi:schemaLocation=\"foo idZ008.xsd\"\r\n >\r\n\t<A>\r\n\t\t<A1>\r\n\t\t\t<A2>\r\n\t\t\t\t<A3>YYY</A3>\r\n\t\t\t</A2>\r\n\t\t\t<A22>YYY</A22>\r\n\t\t</A1>\r\n\t</A>\r\n   </root>\r\n",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "notation-enumeration-declared-value",
+      "area": "notation",
+      "contract": "declared value",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"><xs:enumeration value=\"jpeg\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>",
+      "instance": "<image>jpeg</image>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-enumeration-prefix-alias",
+      "area": "notation",
+      "contract": "prefix alias",
+      "schema": "<xs:schema targetNamespace=\"urn:notation\" xmlns:n=\"urn:notation\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"><xs:enumeration value=\"n:jpeg\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"n:imageType\"/></xs:schema>",
+      "instance": "<image xmlns=\"urn:notation\" xmlns:alias=\"urn:notation\">alias:jpeg</image>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-enumeration-undeclared-instance-value",
+      "area": "notation",
+      "contract": "undeclared instance value",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"><xs:enumeration value=\"jpeg\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>",
+      "instance": "<image>png</image>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-enumeration-declared-but-excluded",
+      "area": "notation",
+      "contract": "declared but excluded",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:notation name=\"png\" public=\"image/png\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"><xs:enumeration value=\"jpeg\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>",
+      "instance": "<image>png</image>",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-enumeration-undeclared-enumeration",
+      "area": "notation",
+      "contract": "undeclared enumeration",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"><xs:enumeration value=\"png\"/></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>",
+      "instance": "<image>png</image>",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-enumeration-missing-enumeration",
+      "area": "notation",
+      "contract": "missing enumeration",
+      "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:notation name=\"jpeg\" public=\"image/jpeg\"/><xs:simpleType name=\"imageType\"><xs:restriction base=\"xs:NOTATION\"></xs:restriction></xs:simpleType><xs:element name=\"image\" type=\"imageType\"/></xs:schema>",
+      "instance": "<image>jpeg</image>",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

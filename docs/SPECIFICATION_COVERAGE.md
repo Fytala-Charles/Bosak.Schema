@@ -394,3 +394,7 @@ The key-only idZ008 variant now rejects its selected anyType field. The positive
 ## Nested keyref scope for idZ008 - 6 December 2026
 
 The unchanged W3C idZ008.i fixture is now a matching invalid assessment. It is the only changed outcome among the 806 frozen observations relative to the preceding candidate. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The native profile implements bounded direct NOTATION enumeration with declaration lookup and QName identity. The seven original W3C facet fixtures still require derived restrictions. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)

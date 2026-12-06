@@ -52,6 +52,7 @@
 //                      | Charles Korthout | 0.38 | 28-11-2026 | Admit original named integer bases through existing exact inherited facets. |
 //                      | Charles Korthout | 0.39  | 01-12-2026     | Carry integer assertion facets through named restrictions                                |
 //                      | Charles Korthout | 0.40  | 04-12-2026     | Carry native numeric limits into text facet compilation                                   |
+//                      | Charles Korthout | 0.41  | 06-12-2026     | Compile a direct enumeration restriction of NOTATION.                                    |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -60,6 +61,12 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
+    private sealed class NativeNotationPrimitive
+    {
+        internal NativeType Type { get; } = new("NOTATION", false, Xs.NamespaceName,
+            interchangeKind: NativeInterchangeKind.Notation);
+    }
+
     private static NativeType CompileRestriction(XElement definition, string? name, string namespaceUri,
         NativeNumericLimits limits, int? maxStringCharacters, NativePatternCompilation patternCompilation, Dictionary<XName, NativeType> simple, int inlineDepth = 0)
     {
@@ -107,9 +114,29 @@ internal sealed partial class NativeDecimalSchema
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var compoundBase) && compoundBase.IsCompound)
             return new NativeType(name, false, namespaceUri, baseName: baseName, derivationBase: compoundBase, listItemType: compoundBase.ListItemType, unionMembers: compoundBase.UnionMembers,
                 compoundFacets: NativeCompoundFacets.Compile(restriction, compoundBase, limits, maxStringCharacters.Value, patternCompilation));
+        if (maxStringCharacters is not null && baseName == Xs + "NOTATION")
+        {
+            var root = definition.Ancestors().Last();
+            var notations = root.Annotation<HashSet<XName>>()!;
+            var primitive = root.Annotation<NativeNotationPrimitive>();
+            if (primitive is null)
+            {
+                primitive = new NativeNotationPrimitive();
+                root.AddAnnotation(primitive);
+            }
+
+            return new NativeType(name, false, namespaceUri, baseName: baseName, derivationBase: primitive.Type,
+                interchangeKind: NativeInterchangeKind.Notation,
+                interchangeFacets: NativeInterchangeFacets.Compile(restriction, NativeInterchangeKind.Notation,
+                    maxStringCharacters.Value, patternCompilation, null, notationNames: notations));
+        }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var interchangeBase) && interchangeBase.InterchangeKind is { } interchangeKind)
+        {
+            Require(interchangeKind != NativeInterchangeKind.Notation, "Derived NOTATION restrictions await qualification.",
+                NativeDecimalUnsupportedReason.ValueType);
             return new NativeType(name, false, namespaceUri, baseName: baseName, derivationBase: interchangeBase,
                 interchangeKind: interchangeKind, interchangeFacets: NativeInterchangeFacets.Compile(restriction, interchangeKind, maxStringCharacters.Value, patternCompilation, interchangeBase.InterchangeFacets));
+        }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var calendarBase) && calendarBase.CalendarKind is { } calendarKind)
             return new NativeType(name, false, namespaceUri, baseName: baseName, derivationBase: calendarBase,
                 calendarKind: calendarKind, calendarFacets: NativeCalendarFacets.Compile(restriction, calendarKind, limits, maxStringCharacters.Value, patternCompilation, calendarBase.CalendarFacets));

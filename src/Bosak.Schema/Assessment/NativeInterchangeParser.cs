@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 26-11-2026     | Support bounded text datatypes and inherited normalization facets |
 //                      | Charles Korthout | 0.3   | 01-12-2026     | Share XML name scalar predicates with XSD patterns                                       |
+//                      | Charles Korthout | 0.4   | 06-12-2026     | Parse and compare NOTATION as a distinct expanded-name kind.                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -23,13 +24,15 @@ using Bosak.XPath.Core.Xdm;
 
 namespace Bosak.Schema;
 
-internal enum NativeInterchangeKind { HexBinary, Base64Binary, QName }
+internal enum NativeInterchangeKind { HexBinary, Base64Binary, QName, Notation }
 
 internal sealed record NativeInterchangeValue(NativeInterchangeKind Kind, string Lexical,
     ImmutableArray<byte> Octets, XsQName Name)
 {
+    internal bool HasExpandedName => Kind is NativeInterchangeKind.QName or NativeInterchangeKind.Notation;
+
     internal bool ValueEquals(NativeInterchangeValue other) => Kind == other.Kind &&
-        (Kind == NativeInterchangeKind.QName ? Name.Equals(other.Name) : Octets.AsSpan().SequenceEqual(other.Octets.AsSpan()));
+        (HasExpandedName ? Name.Equals(other.Name) : Octets.AsSpan().SequenceEqual(other.Octets.AsSpan()));
 
     internal string Canonical => Kind switch
     {
@@ -46,7 +49,7 @@ internal static class NativeInterchangeParser
         NativeDecimalSchema.Require(text.Length <= 256 && text.Length <= maxCharacters,
             "Interchange lexical capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var lexical = NativeCalendarParser.Collapse(text);
-        if (kind == NativeInterchangeKind.QName)
+        if (kind is NativeInterchangeKind.QName or NativeInterchangeKind.Notation)
         {
             var parts = lexical.Split(':');
             if (parts.Length > 2 || parts.Any(string.IsNullOrEmpty)) Invalid();

@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.26  | 05-12-2026     | Resolve root key reference QNames before assembly.                                       |
 //                      | Charles Korthout | 0.27  | 06-12-2026     | Preserve original namespace bindings for the outer key.                                  |
 //                      | Charles Korthout | 0.28  | 06-12-2026     | Verify original namespace bindings for nested reference QNames.                          |
+//                      | Charles Korthout | 0.29  | 06-12-2026     | Preserve original namespace scope in NOTATION enumeration literals.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -234,6 +235,21 @@ internal sealed partial class NativeDecimalSchema
        if (facet.Parent?.Name == Xs + "restriction" && (facet.Parent.Parent?.Name == Xs + "simpleType" ||
            facet.Parent.Parent?.Name == Xs + "simpleContent"))
         NativeStringAssertion.ValidateOriginalCastTarget(facet);
+     }
+     foreach (var restriction in member.Descendants(Xs + "restriction"))
+     {
+      var baseLexical = (string?)restriction.Attribute("base");
+      if (baseLexical is null || Collapse(baseLexical).Split(':')[^1] != "NOTATION" ||
+          ResolveTypeName(restriction, "base") != Xs + "NOTATION") continue;
+      foreach (var facet in restriction.Elements(Xs + "enumeration"))
+      {
+       if (facet.Attribute("value") is not { } value) continue;
+       var expanded = NativeInterchangeParser.Parse(value.Value, NativeInterchangeKind.Notation, 256, facet);
+       Require(expanded.Name.Prefix.Length != 0 || expanded.Name.NamespaceUri.Length != 0 ||
+           aggregate!.GetDefaultNamespace() == XNamespace.None || source.Attribute("xmlns") is not null ||
+           facet.AncestorsAndSelf().Any(e => e.Attribute("xmlns") is not null),
+           "Aggregate default namespace could change an original NOTATION value.", NativeDecimalUnsupportedReason.ValueType);
+      }
      }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
      if (simpleOnly && member.Name == Xs + "attributeGroup")

@@ -1832,3 +1832,7 @@ The five-level root plan binds a key on the outer optional container and checks 
 ## Nested keyref scope for idZ008 - 6 December 2026
 
 The bounded depth-five plan binds a reference on its required inner container to the named outer key. Assessment checks field eligibility and enforces the reference owner’s subtree boundary. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The scalar compiler resolves direct NOTATION enumeration literals against validated notation names. The interchange layer compares expanded names and preserves the NOTATION tag on the QName payload. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)

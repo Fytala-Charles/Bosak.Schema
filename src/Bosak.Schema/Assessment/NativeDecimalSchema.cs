@@ -128,6 +128,7 @@
 //                      | Charles Korthout | 1.87  | 05-12-2026     | Select the root plan before applying the input depth budget.                             |
 //                      | Charles Korthout | 1.88  | 06-12-2026     | Assess the bounded outer key after structural assessment.                                |
 //                      | Charles Korthout | 1.89  | 06-12-2026     | Assess the bounded nested reference after the outer key.                                 |
+//                      | Charles Korthout | 1.90  | 06-12-2026     | Retain validated notation names for scalar compilation.                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -208,7 +209,7 @@ internal sealed partial class NativeDecimalSchema
             if (mixedProfile && importedTypeNamespaces is null) PrepareDefaultOpenContent(globals, targetNamespace);
             Require(globals.All(e => e.Name == Xs + "element" || e.Name == Xs + "complexType" || e.Name == Xs + "simpleType" || mixedProfile && (e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "group" || e.Name == Xs + "notation")),
                 "Only global roots and named complex types are supported.", NativeDecimalUnsupportedReason.DeclarationShape);
-            if (mixedProfile) ValidateUnusedNotations(globals, cancellationToken);
+            if (mixedProfile) root.AddAnnotation(ReadNotations(globals, targetNamespace, cancellationToken));
             if (importedTypeNamespaces is not null)
             {
                 Require(mixedProfile, "Imported type metadata requires the native scalar profile.");
@@ -246,7 +247,7 @@ internal sealed partial class NativeDecimalSchema
                 simple.Add(Xs + "dayTimeDuration", new NativeType("dayTimeDuration", false, Xs.NamespaceName, durationKind: NativeDurationKind.DayTimeDuration, derivationBase: durationType));
                 simple.Add(Xs + "float", new NativeType("float", false, Xs.NamespaceName, floatingKind: NativeFloatingKind.Float));
                 simple.Add(Xs + "double", new NativeType("double", false, Xs.NamespaceName, floatingKind: NativeFloatingKind.Double));
-                foreach (var kind in Enum.GetValues<NativeInterchangeKind>())
+                foreach (var kind in new[] { NativeInterchangeKind.HexBinary, NativeInterchangeKind.Base64Binary, NativeInterchangeKind.QName })
                     simple.Add(Xs + InterchangeName(kind), new NativeType(InterchangeName(kind), false, Xs.NamespaceName, interchangeKind: kind));
                 simple.Add(Xs + "date", new NativeType("date", false, Xs.NamespaceName, isDate: true));
                 var calendarDateTime = new NativeType("dateTime", false, Xs.NamespaceName, calendarKind: XdmExactCalendarKind.DateTime);
@@ -371,15 +372,15 @@ internal sealed partial class NativeDecimalSchema
         }
     }
 
-    private static void ValidateUnusedNotations(IEnumerable<XElement> globals, CancellationToken cancellationToken)
+    private static HashSet<XName> ReadNotations(IEnumerable<XElement> globals, string targetNamespace, CancellationToken cancellationToken)
     {
-        var names = new HashSet<string>(StringComparer.Ordinal);
+        var names = new HashSet<XName>();
         foreach (var notation in globals.Where(e => e.Name == Xs + "notation"))
         {
             cancellationToken.ThrowIfCancellationRequested();
             Attributes(notation, "name", "public", "system");
             var name = Name(notation, NativeDecimalUnsupportedReason.DeclarationShape);
-            Check(names.Add(name), "Duplicate global notation.");
+            Check(names.Add(XName.Get(name, targetNamespace)), "Duplicate global notation.");
             Check(Elements(notation).Count == 0, "Notation content must contain only an admitted annotation.");
             var publicId = notation.Attribute("public");
             var systemId = notation.Attribute("system");
@@ -391,6 +392,7 @@ internal sealed partial class NativeDecimalSchema
                     "Notation public identifier is outside the XML repertoire.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
         }
+        return names;
     }
 
     private static NativeDecimalSchema? TryCompileEmpty(XElement complex, NativeDeclaration root, NativeNumericLimits limits, string targetNamespace, string assertionNamespace, CancellationToken cancellationToken, string attributeForm, NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType, Dictionary<XName, NativeType> simple)
@@ -842,7 +844,7 @@ internal sealed partial class NativeDecimalSchema
     private static string NormalizedScalarText(NativeElementState state, string text) =>
         (state.ActualAtomicType ?? state.GoverningType.ContentType ?? state.GoverningType) is { IsString: true } type ? NativeTextRules.Normalize(text, type.TextWhitespace) : Collapse(text);
 
-    internal static string InterchangeName(NativeInterchangeKind kind) => kind switch { NativeInterchangeKind.HexBinary => "hexBinary", NativeInterchangeKind.Base64Binary => "base64Binary", _ => "QName" };
+    internal static string InterchangeName(NativeInterchangeKind kind) => kind switch { NativeInterchangeKind.HexBinary => "hexBinary", NativeInterchangeKind.Base64Binary => "base64Binary", NativeInterchangeKind.Notation => "NOTATION", _ => "QName" };
 
     private NativeElementState AssessScalar(string text, NativeDeclaration declaration, NativePatternBudget patternBudget, XElement? scope = null)
     {

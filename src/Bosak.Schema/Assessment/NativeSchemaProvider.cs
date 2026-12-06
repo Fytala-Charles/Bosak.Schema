@@ -48,6 +48,7 @@
 
 //                      | Charles Korthout | 1.22  | 04-12-2026     | Register anonymous conditional governing types before assessment                          |
 //                      | Charles Korthout | 1.23  | 04-12-2026     | Register original particles from the global alternative plan                             |
+//                      | Charles Korthout | 1.24  | 06-12-2026     | Project NOTATION QName payloads with the correct primitive tag.                          |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -321,7 +322,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.StringValue is { } text) value = new IssuedValue(input, origin, type, state.GoverningType.MixedContent || state.Declaration is null ? XdmValue.FromString(text, "untypedAtomic") : XdmValue.FromString(text), actualType);
             else if (state.BooleanValue is { } logical) value = new IssuedValue(input, origin, type, XdmValue.FromBoolean(logical), actualType);
             else if (state.InterchangeValue is { } interchange) value = new IssuedValue(input, origin, type,
-                interchange.Kind == NativeInterchangeKind.QName ? XdmValue.FromQName(interchange.Name) : XdmValue.FromString(interchange.Canonical, NativeDecimalSchema.InterchangeName(interchange.Kind)), actualType);
+                interchange.HasExpandedName ? XdmValue.FromQName(interchange.Name, NativeDecimalSchema.InterchangeName(interchange.Kind)) : XdmValue.FromString(interchange.Canonical, NativeDecimalSchema.InterchangeName(interchange.Kind)), actualType);
             else if (state.CalendarValue is { } calendar) value = new IssuedValue(input, origin, type, XdmValue.FromExactCalendar(calendar), actualType);
             else if (state.DateValue is { } date) value = new IssuedValue(input, origin, type, XdmValue.FromDate(date, date.HasTimezone), actualType);
             else if (state.IntegerValue is { } integer) value = new IssuedValue(input, origin, type, XdmValue.FromInteger(integer), actualType);
@@ -360,8 +361,8 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
         if (state.BooleanValue is { } logical) return XdmValue.FromBoolean(logical);
         if (state.CalendarValue is { } calendar) return XdmValue.FromExactCalendar(calendar);
         if (state.DateValue is { } date) return XdmValue.FromDate(date,date.HasTimezone);
-        if (state.InterchangeValue is { } interchange) return interchange.Kind == NativeInterchangeKind.QName ?
-            XdmValue.FromQName(interchange.Name) : XdmValue.FromString(interchange.Canonical,NativeDecimalSchema.InterchangeName(interchange.Kind));
+        if (state.InterchangeValue is { } interchange) return interchange.HasExpandedName ?
+            XdmValue.FromQName(interchange.Name, NativeDecimalSchema.InterchangeName(interchange.Kind)) : XdmValue.FromString(interchange.Canonical,NativeDecimalSchema.InterchangeName(interchange.Kind));
         throw new InvalidOperationException("An admitted list item must be atomic.");
     }
 

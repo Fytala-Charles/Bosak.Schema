@@ -1842,3 +1842,7 @@ The bounded outer key used by W3C idZ008 is implemented. Its nested reference re
 ## Nested keyref scope for idZ008 - 6 December 2026
 
 The native profile now assesses the unchanged W3C idZ008.i case as invalid, as expected. The admitted reference profile covers the fixed ancestor-target layout. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The direct xs:NOTATION enumeration prerequisite is implemented. Derived restrictions used by the original W3C attribute fixtures remain pending. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)

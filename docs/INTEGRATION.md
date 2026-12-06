@@ -1884,3 +1884,7 @@ The bounded outer key accepts empty selections and selected string values, inclu
 ## Nested keyref scope for idZ008 - 6 December 2026
 
 An admitted nested keyref with a typed value cannot use a key table on an ancestor. The profile also accepts an empty selection and rejects an ineligible anyType field. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+Direct restrictions of xs:NOTATION with a finite enumeration can assess declared notation names, including prefix aliases. A QName outside the enumeration is invalid. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)

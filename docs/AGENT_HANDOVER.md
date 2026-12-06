@@ -2120,3 +2120,7 @@ The scoped keyref is pushed at badcaee2. Both ctE018 and ctE019 already validate
 ## NOTATION datatype preflight - 6 December 2026
 
 The recovered-catalog review is pushed at c3f3743f. Both facades reproduce the shared scalar restriction guard on seven pinned NOTATION cases. Start with a declared-notation enumeration on a scalar root, then qualify the derived attribute pair. [Specification and probe evidence](coverage-driven-400/NOTATION-NEXT-CONTRACT.md)
+
+## Direct NOTATION enumeration - 6 December 2026
+
+The local direct NOTATION enumeration follows pushed preflight commit `465b79eb`. Next qualify derived enumeration on the nested attribute pair NOTATION_enumeration003 and NOTATION_enumeration004. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
