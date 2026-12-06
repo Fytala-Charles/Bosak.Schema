@@ -2100,3 +2100,7 @@ The two-reference implementation is pushed at 88b998f9. The fresh local beta.8 p
 ## Bounded five-level sequence for nested identity constraints - 5 December 2026
 
 The local idZ008 structural candidate follows pushed package qualification commit `a1846313`. Next isolate the scoped key on the outer optional container and verify its field semantics before implementing the reference on the inner container. [Adoption and verification](schema-identity-unique-preflight/NESTED-KEYREF-STRUCTURE-ADOPTION.md)
+
+## Outer key preflight for idZ008 - 5 December 2026
+
+The bounded five-level structure is pushed at 02bb72ca. The original key field is governed by xs:anyType, and the nested reference cannot see the ancestor key table. Next qualify the outer key with both an empty selection and an explicitly typed positive control. [Specification and probe evidence](schema-identity-unique-preflight/OUTER-KEY-NEXT-CONTRACT.md)
