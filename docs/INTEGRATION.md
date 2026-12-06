@@ -1892,3 +1892,7 @@ Direct restrictions of xs:NOTATION with a finite enumeration can assess declared
 ## Derived NOTATION enumeration on nested attributes - 6 December 2026
 
 The native profile can assess a nested attribute whose NOTATION type adds one enumeration-only restriction over a direct NOTATION enumeration. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+A NOTATION restriction over an admitted enumeration can apply a lexical pattern. An alternative prefix can satisfy enumeration equality and still fail the pattern. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)

@@ -2128,3 +2128,7 @@ The local direct NOTATION enumeration follows pushed preflight commit `465b79eb`
 ## Derived NOTATION enumeration on nested attributes - 6 December 2026
 
 The local derived NOTATION slice follows pushed direct-enumeration commit `9776ca19`. Next isolate NOTATION_pattern001 and qualify lexical pattern matching over the enumerated base before considering length facets. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+The local NOTATION pattern slice follows pushed derived-enumeration commit `2b4e6717`. Next qualify the four deprecated NOTATION length-facet fixtures using the established QName component-consistency rules. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)

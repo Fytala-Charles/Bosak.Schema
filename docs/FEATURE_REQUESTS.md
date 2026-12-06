@@ -1850,3 +1850,7 @@ The direct xs:NOTATION enumeration prerequisite is implemented. Derived restrict
 ## Derived NOTATION enumeration on nested attributes - 6 December 2026
 
 The pinned derived NOTATION enumeration pair now matches through both facades. Pattern and deprecated length facets remain separate work. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+The pinned NOTATION pattern fixture now matches through both facades. Deprecated length facets remain pending. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)

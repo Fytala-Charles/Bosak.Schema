@@ -3878,6 +3878,60 @@
       "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "notation-pattern-original",
+      "area": "notation",
+      "contract": "original",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:pattern value=\"[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_pattern001.xsd\" >\r\n<!-- facet=pattern and value=[a-z]{1}peg and document value=mpeg -->\r\n  <foo attrTest=\"mpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-pattern-declared-value-fails-pattern",
+      "area": "notation",
+      "contract": "declared value fails pattern",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:pattern value=\"[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_pattern001.xsd\" >\r\n<!-- facet=pattern and value=[a-z]{1}peg and document value=mpeg -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-pattern-matching-notation-outside-base",
+      "area": "notation",
+      "contract": "matching notation outside base",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:notation name=\"zpeg\" public=\"image/zpeg\"/><xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:pattern value=\"[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_pattern001.xsd\" >\r\n<!-- facet=pattern and value=[a-z]{1}peg and document value=mpeg -->\r\n  <foo attrTest=\"zpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-pattern-collapsed-lexical-value",
+      "area": "notation",
+      "contract": "collapsed lexical value",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n                            <xsd:pattern value=\"[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_pattern001.xsd\" >\r\n<!-- facet=pattern and value=[a-z]{1}peg and document value=mpeg -->\r\n  <foo attrTest=\" mpeg \">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-pattern-pattern-matches-original-prefix",
+      "area": "notation",
+      "contract": "pattern matches original prefix",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema targetNamespace=\"urn:notation\" xmlns:n=\"urn:notation\" xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"n:jpeg\"/>\r\n\t\t<xsd:enumeration value=\"n:mpeg\"/>\r\n\t\t<xsd:enumeration value=\"n:g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='n:fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"n:buildNotation\">\r\n                            <xsd:pattern value=\"n:[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<n:test xmlns:n=\"urn:notation\" xmlns:alias=\"urn:notation\"><foo attrTest=\"n:mpeg\">text</foo></n:test>",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-pattern-alias-shares-value-but-fails-pattern",
+      "area": "notation",
+      "contract": "alias shares value but fails pattern",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema targetNamespace=\"urn:notation\" xmlns:n=\"urn:notation\" xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"n:jpeg\"/>\r\n\t\t<xsd:enumeration value=\"n:mpeg\"/>\r\n\t\t<xsd:enumeration value=\"n:g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='n:fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"n:buildNotation\">\r\n                            <xsd:pattern value=\"n:[a-z]{1}peg\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<n:test xmlns:n=\"urn:notation\" xmlns:alias=\"urn:notation\"><foo attrTest=\"alias:mpeg\">text</foo></n:test>",
+      "compile": "Valid",
+      "outcome": "Invalid"
     }
   ]
 }

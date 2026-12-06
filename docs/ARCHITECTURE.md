@@ -1840,3 +1840,7 @@ The scalar compiler resolves direct NOTATION enumeration literals against valida
 ## Derived NOTATION enumeration on nested attributes - 6 December 2026
 
 The interchange facet plan preserves the original NOTATION base and requires derived enumeration members to belong to its value space. The catalog checks source QName bindings before compiling the aggregate. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+A derived NOTATION plan applies patterns to the collapsed instance lexical form while its inherited enumeration uses expanded-name equality. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)

@@ -402,3 +402,7 @@ The native profile implements bounded direct NOTATION enumeration with declarati
 ## Derived NOTATION enumeration on nested attributes - 6 December 2026
 
 The unchanged W3C NOTATION_enumeration003 instance now assesses as Invalid and NOTATION_enumeration004 as Valid. These are the only two changes among 806 frozen observations. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
+
+## Lexical NOTATION pattern over an enumeration - 6 December 2026
+
+The unchanged W3C NOTATION_pattern001 fixture now assesses as Valid. It is the only changed outcome among 806 frozen observations relative to the preceding candidate. [Adoption and verification](coverage-driven-400/NOTATION-PATTERN-ADOPTION.md)
