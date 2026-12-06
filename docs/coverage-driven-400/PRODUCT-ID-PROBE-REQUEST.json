@@ -1,0 +1,138 @@
+[
+  {
+    "id": "ID_test64335_2240.v",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\r\ntargetNamespace=\"urn:products\" xmlns=\"urn:products\">\r\n\r\n  <xsd:element name=\"products\" type=\"ProductList\"/>\r\n\r\n  <xsd:complexType name=\"ProductList\">\r\n    <xsd:choice maxOccurs=\"unbounded\">\r\n      <xsd:element name=\"book\" type=\"Book\"/>\r\n      <xsd:element name=\"dvd\" type=\"DVD\"/>\r\n      <xsd:element name=\"clothing\" type=\"Apparel\"/>\r\n      <xsd:element name=\"cd\" type=\"CD\"/>\r\n    </xsd:choice>\r\n  </xsd:complexType>\r\n\r\n  <xsd:complexType name=\"Product\" abstract=\"true\">\r\n    <xsd:sequence>\r\n      <xsd:element name=\"price\" type=\"xsd:decimal\"/>\r\n      <xsd:element name=\"description\" type=\"xsd:string\"/>\r\n    </xsd:sequence>\r\n    <xsd:attribute name=\"id\" type=\"xsd:ID\"/>\r\n  </xsd:complexType>\r\n  \r\n  <xsd:complexType name=\"MediaItem\" abstract=\"true\">\r\n    <xsd:complexContent>\r\n      <xsd:extension base=\"Product\">\r\n        <xsd:sequence>\r\n          <xsd:element name=\"title\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"category\" type=\"xsd:string\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n\r\n  <xsd:complexType name=\"DVD\">\r\n    <xsd:complexContent>\r\n      <xsd:extension base=\"MediaItem\">\r\n        <xsd:sequence>\r\n          <xsd:element name=\"director\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"release_date\" type=\"xsd:date\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n  \r\n  <xsd:complexType name=\"Book\">\r\n    <xsd:complexContent>\r\n    <xsd:extension base=\"MediaItem\">\r\n      <xsd:sequence>\r\n          <xsd:element name=\"author\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"publish_date\" type=\"xsd:date\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n\r\n  <xsd:complexType name=\"CD\">\r\n   <xsd:complexContent>\r\n    <xsd:extension base=\"MediaItem\">\r\n      <xsd:sequence>\r\n          <xsd:element name=\"artist\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"release_date\" type=\"xsd:date\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n \r\n  <xsd:complexType name=\"Apparel\">\r\n    <xsd:complexContent>\r\n      <xsd:extension base=\"Product\">\r\n        <xsd:sequence>\r\n          <xsd:element name=\"size\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"style\" type=\"xsd:string\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n  \r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "ID_test64335_2240.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:products xmlns:x=\"urn:products\">\r\n   <clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing>\r\n<cd id=\"cd101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <artist>Gambardella, Matthew</artist>\r\n      <release_date>2000-10-01</release_date>\r\n   </cd>\r\n   <book id=\"bk101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <author>Gambardella, Matthew</author>\r\n      <publish_date>2000-10-01</publish_date>\r\n   </book>\r\n   <dvd id=\"dvd102\">\r\n      <price>23.95</price>\r\n      <description>Two fellow travellers hook up and engage in mad-cap tomfoolery while stowaways on a British Merchant ship filled with anxious limeys.</description>\r\n      <title>Adventures of John Dong and Don Gill</title>\r\n      <category>Foreign</category>      \r\n      <director>Hancock, Trevor</director>\r\n      <release_date>2000-10-01</release_date>\r\n      \r\n   </dvd>\r\n</x:products>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "finite-choice",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\r\ntargetNamespace=\"urn:products\" xmlns=\"urn:products\">\r\n\r\n  <xsd:element name=\"products\" type=\"ProductList\"/>\r\n\r\n  <xsd:complexType name=\"ProductList\">\r\n    <xsd:choice maxOccurs=\"4\">\r\n      <xsd:element name=\"book\" type=\"Book\"/>\r\n      <xsd:element name=\"dvd\" type=\"DVD\"/>\r\n      <xsd:element name=\"clothing\" type=\"Apparel\"/>\r\n      <xsd:element name=\"cd\" type=\"CD\"/>\r\n    </xsd:choice>\r\n  </xsd:complexType>\r\n\r\n  <xsd:complexType name=\"Product\" abstract=\"true\">\r\n    <xsd:sequence>\r\n      <xsd:element name=\"price\" type=\"xsd:decimal\"/>\r\n      <xsd:element name=\"description\" type=\"xsd:string\"/>\r\n    </xsd:sequence>\r\n    <xsd:attribute name=\"id\" type=\"xsd:ID\"/>\r\n  </xsd:complexType>\r\n  \r\n  <xsd:complexType name=\"MediaItem\" abstract=\"true\">\r\n    <xsd:complexContent>\r\n      <xsd:extension base=\"Product\">\r\n        <xsd:sequence>\r\n          <xsd:element name=\"title\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"category\" type=\"xsd:string\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n\r\n  <xsd:complexType name=\"DVD\">\r\n    <xsd:complexContent>\r\n      <xsd:extension base=\"MediaItem\">\r\n        <xsd:sequence>\r\n          <xsd:element name=\"director\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"release_date\" type=\"xsd:date\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n  \r\n  <xsd:complexType name=\"Book\">\r\n    <xsd:complexContent>\r\n    <xsd:extension base=\"MediaItem\">\r\n      <xsd:sequence>\r\n          <xsd:element name=\"author\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"publish_date\" type=\"xsd:date\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n\r\n  <xsd:complexType name=\"CD\">\r\n   <xsd:complexContent>\r\n    <xsd:extension base=\"MediaItem\">\r\n      <xsd:sequence>\r\n          <xsd:element name=\"artist\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"release_date\" type=\"xsd:date\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n \r\n  <xsd:complexType name=\"Apparel\">\r\n    <xsd:complexContent>\r\n      <xsd:extension base=\"Product\">\r\n        <xsd:sequence>\r\n          <xsd:element name=\"size\" type=\"xsd:string\"/>\r\n          <xsd:element name=\"style\" type=\"xsd:string\"/>\r\n        </xsd:sequence>\r\n      </xsd:extension>\r\n    </xsd:complexContent>\r\n  </xsd:complexType>\r\n  \r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "finite-choice",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:products xmlns:x=\"urn:products\">\r\n   <clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing>\r\n<cd id=\"cd101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <artist>Gambardella, Matthew</artist>\r\n      <release_date>2000-10-01</release_date>\r\n   </cd>\r\n   <book id=\"bk101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <author>Gambardella, Matthew</author>\r\n      <publish_date>2000-10-01</publish_date>\r\n   </book>\r\n   <dvd id=\"dvd102\">\r\n      <price>23.95</price>\r\n      <description>Two fellow travellers hook up and engage in mad-cap tomfoolery while stowaways on a British Merchant ship filled with anxious limeys.</description>\r\n      <title>Adventures of John Dong and Don Gill</title>\r\n      <category>Foreign</category>      \r\n      <director>Hancock, Trevor</director>\r\n      <release_date>2000-10-01</release_date>\r\n      \r\n   </dvd>\r\n</x:products>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "flattened-unbounded-choice",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:products\" xmlns=\"urn:products\">\n\n  <xsd:element name=\"products\" type=\"ProductList\" />\n\n  <xsd:complexType name=\"ProductList\">\n    <xsd:choice maxOccurs=\"unbounded\">\n      <xsd:element name=\"book\" type=\"Book\" />\n      <xsd:element name=\"dvd\" type=\"DVD\" />\n      <xsd:element name=\"clothing\" type=\"Apparel\" />\n      <xsd:element name=\"cd\" type=\"CD\" />\n    </xsd:choice>\n  </xsd:complexType>\n\n  <xsd:complexType name=\"DVD\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        <xsd:element name=\"director\" type=\"xsd:string\" />\n          <xsd:element name=\"release_date\" type=\"xsd:date\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType><xsd:complexType name=\"Book\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        <xsd:element name=\"author\" type=\"xsd:string\" />\n          <xsd:element name=\"publish_date\" type=\"xsd:date\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType><xsd:complexType name=\"CD\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        <xsd:element name=\"artist\" type=\"xsd:string\" />\n          <xsd:element name=\"release_date\" type=\"xsd:date\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType><xsd:complexType name=\"Apparel\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"size\" type=\"xsd:string\" />\n          <xsd:element name=\"style\" type=\"xsd:string\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "flattened-unbounded-choice",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:products xmlns:x=\"urn:products\">\r\n   <clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing>\r\n<cd id=\"cd101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <artist>Gambardella, Matthew</artist>\r\n      <release_date>2000-10-01</release_date>\r\n   </cd>\r\n   <book id=\"bk101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <author>Gambardella, Matthew</author>\r\n      <publish_date>2000-10-01</publish_date>\r\n   </book>\r\n   <dvd id=\"dvd102\">\r\n      <price>23.95</price>\r\n      <description>Two fellow travellers hook up and engage in mad-cap tomfoolery while stowaways on a British Merchant ship filled with anxious limeys.</description>\r\n      <title>Adventures of John Dong and Don Gill</title>\r\n      <category>Foreign</category>      \r\n      <director>Hancock, Trevor</director>\r\n      <release_date>2000-10-01</release_date>\r\n      \r\n   </dvd>\r\n</x:products>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "flattened-finite-choice",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:products\" xmlns=\"urn:products\">\n\n  <xsd:element name=\"products\" type=\"ProductList\" />\n\n  <xsd:complexType name=\"ProductList\">\n    <xsd:choice maxOccurs=\"4\">\n      <xsd:element name=\"book\" type=\"Book\" />\n      <xsd:element name=\"dvd\" type=\"DVD\" />\n      <xsd:element name=\"clothing\" type=\"Apparel\" />\n      <xsd:element name=\"cd\" type=\"CD\" />\n    </xsd:choice>\n  </xsd:complexType>\n\n  <xsd:complexType name=\"DVD\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        <xsd:element name=\"director\" type=\"xsd:string\" />\n          <xsd:element name=\"release_date\" type=\"xsd:date\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType><xsd:complexType name=\"Book\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        <xsd:element name=\"author\" type=\"xsd:string\" />\n          <xsd:element name=\"publish_date\" type=\"xsd:date\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType><xsd:complexType name=\"CD\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        <xsd:element name=\"artist\" type=\"xsd:string\" />\n          <xsd:element name=\"release_date\" type=\"xsd:date\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType><xsd:complexType name=\"Apparel\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"size\" type=\"xsd:string\" />\n          <xsd:element name=\"style\" type=\"xsd:string\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "flattened-finite-choice",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:products xmlns:x=\"urn:products\">\r\n   <clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing>\r\n<cd id=\"cd101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <artist>Gambardella, Matthew</artist>\r\n      <release_date>2000-10-01</release_date>\r\n   </cd>\r\n   <book id=\"bk101\">\r\n      <price>44.95</price>\r\n      <description>An in-depth look at creating applications with\r\n      XML.</description>\r\n      <title>XML Developer's Guide</title>\r\n      <category>Computer</category>\r\n      <author>Gambardella, Matthew</author>\r\n      <publish_date>2000-10-01</publish_date>\r\n   </book>\r\n   <dvd id=\"dvd102\">\r\n      <price>23.95</price>\r\n      <description>Two fellow travellers hook up and engage in mad-cap tomfoolery while stowaways on a British Merchant ship filled with anxious limeys.</description>\r\n      <title>Adventures of John Dong and Don Gill</title>\r\n      <category>Foreign</category>      \r\n      <director>Hancock, Trevor</director>\r\n      <release_date>2000-10-01</release_date>\r\n      \r\n   </dvd>\r\n</x:products>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "apparel-extension-singleton",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:products\" xmlns=\"urn:products\">\n\n  <xsd:element name=\"products\" type=\"ProductList\" />\n\n  <xsd:complexType name=\"ProductList\">\n    <xsd:sequence>\n      <xsd:element name=\"clothing\" type=\"Apparel\" />\n      </xsd:sequence>\n  </xsd:complexType>\n\n  <xsd:complexType name=\"Product\" abstract=\"true\">\n    <xsd:sequence>\n      <xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    </xsd:sequence>\n    <xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType>\n  \n  <xsd:complexType name=\"MediaItem\" abstract=\"true\">\n    <xsd:complexContent>\n      <xsd:extension base=\"Product\">\n        <xsd:sequence>\n          <xsd:element name=\"title\" type=\"xsd:string\" />\n          <xsd:element name=\"category\" type=\"xsd:string\" />\n        </xsd:sequence>\n      </xsd:extension>\n    </xsd:complexContent>\n  </xsd:complexType>\n\n  <xsd:complexType name=\"Apparel\">\n    <xsd:complexContent>\n      <xsd:extension base=\"Product\">\n        <xsd:sequence>\n          <xsd:element name=\"size\" type=\"xsd:string\" />\n          <xsd:element name=\"style\" type=\"xsd:string\" />\n        </xsd:sequence>\n      </xsd:extension>\n    </xsd:complexContent>\n  </xsd:complexType>\n  \n\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "apparel-extension-singleton",
+        "instance": "<x:products xmlns:x=\"urn:products\"><clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing></x:products>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "apparel-flat-singleton",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:products\" xmlns=\"urn:products\">\n\n  <xsd:element name=\"products\" type=\"ProductList\" />\n\n  <xsd:complexType name=\"ProductList\">\n    <xsd:sequence>\n      <xsd:element name=\"clothing\" type=\"Apparel\" />\n      </xsd:sequence>\n  </xsd:complexType>\n\n  <xsd:complexType name=\"Apparel\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"size\" type=\"xsd:string\" />\n          <xsd:element name=\"style\" type=\"xsd:string\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "apparel-flat-singleton",
+        "instance": "<x:products xmlns:x=\"urn:products\"><clothing id=\"cl101\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing></x:products>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "apparel-flat-invalid-id",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:products\" xmlns=\"urn:products\">\n\n  <xsd:element name=\"products\" type=\"ProductList\" />\n\n  <xsd:complexType name=\"ProductList\">\n    <xsd:sequence>\n      <xsd:element name=\"clothing\" type=\"Apparel\" />\n      </xsd:sequence>\n  </xsd:complexType>\n\n  <xsd:complexType name=\"Apparel\"><xsd:sequence><xsd:element name=\"price\" type=\"xsd:decimal\" />\n      <xsd:element name=\"description\" type=\"xsd:string\" />\n    <xsd:element name=\"size\" type=\"xsd:string\" />\n          <xsd:element name=\"style\" type=\"xsd:string\" />\n        </xsd:sequence><xsd:attribute name=\"id\" type=\"xsd:ID\" />\n  </xsd:complexType></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "apparel-flat-invalid-id",
+        "instance": "<x:products xmlns:x=\"urn:products\"><clothing id=\"1bad\">\r\n      <price>32.11</price>\r\n      <description>Nice pink crew-neck t-shirt.</description>\r\n      <size>M</size>\r\n      <style>T</style>\r\n   </clothing></x:products>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "scalar-id-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/ID_test64335.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"product\"><xs:complexType><xs:attribute name=\"id\" type=\"xs:ID\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "scalar-id-only",
+        "instance": "<product id=\"cl101\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

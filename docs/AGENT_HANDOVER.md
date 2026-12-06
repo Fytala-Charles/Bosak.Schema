@@ -2136,3 +2136,7 @@ The local NOTATION pattern slice follows pushed derived-enumeration commit `2b4e
 ## Deprecated NOTATION length facets - 6 December 2026
 
 The local NOTATION length slice follows pushed pattern commit `e2bb3324`. Next isolate ID_test64335, whose original combines a repeated choice, abstract complex-content extension chains and inherited ID attributes. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Product ID fixture preflight - 6 December 2026
+
+The NOTATION length slice is pushed at 33afc68b. The product ID probes isolate repetition and complex-content extension as separate blockers. Start with a bounded repeated choice using flattened types and verify document-wide ID uniqueness. [Probe evidence](coverage-driven-400/PRODUCT-ID-NEXT-CONTRACT.md)
