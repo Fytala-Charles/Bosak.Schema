@@ -2156,3 +2156,11 @@ The local media extension follows pushed direct extension commit `ba25ad96`. The
 ## Datatype and product package qualification - 6 December 2026
 
 The media extension is pushed at 1f28f7b1. The fresh local beta.8 passes 30,392 package-only consumer tests and has 11 expected frozen admissions relative to signed beta.7. The datatype cohort reaches 597 of 598 expected outcomes. Next review the beta.8 release scope and prepare the release notes and publication evidence. [Qualification report](coverage-driven-400/DATATYPE-PACKAGE-QUALIFICATION.md)
+
+## Beta.8 release preparation - 6 December 2026
+
+The package qualification is pushed at 91b45f9e. The local release draft records the qualified source, package identities and proposed controller pins. The scratch controller passed 33 Python and 22 Node checks. Next review the source merge into main and prepare a hosted release run with publication disabled. [Release preparation](schema-056-beta8-readiness/README.md)
+
+## Beta.8 source merge and controller draft - 6 December 2026
+
+PR #175 merged into main at c9c57fc3 and preserves the exact qualified source pin. The controller update is prepared locally with beta.8 and the verified test totals. The reviewed source tag and hosted preparation are pending. [Release preparation](schema-056-beta8-readiness/README.md)
