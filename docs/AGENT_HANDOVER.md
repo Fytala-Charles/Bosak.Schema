@@ -2176,3 +2176,7 @@ NuGet publication run 47649903920 published the reviewed beta.8 archive. The dow
 ## Published beta.8 package consumer verification - 6 December 2026
 
 The beta.8 publication record is pushed at 8c7499c4. A clean NuGet-only consumer restore passed 30,392 tests and verified the loaded Schema assembly and all nine Core archives. Next isolate wild080, the pinned case where a skip wildcard follows a date particle and matches a name with a distinct global declaration. [Registry consumer receipt](schema-056-beta8-readiness/REGISTRY-CONSUMER.json)
+
+## wild080 skip-wildcard preflight - 6 December 2026
+
+The registry consumer receipt is pushed at f46c8d18. The wild080 probes isolate two compile blockers. First qualify the date and required local skip particle, then qualify the separate global unconditional type alternative. [Preflight and evidence](expanded-conformance/WILD080-NEXT-CONTRACT.md)
