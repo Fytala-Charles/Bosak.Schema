@@ -1,0 +1,63 @@
+{
+  "version": "0.56.0-beta.8",
+  "status": "local-release-draft",
+  "qualifiedSource": {
+    "commit": "1f28f7b1088bcbd938d96e94f855a491dfc57391",
+    "tree": "b599e508028e901bcad05b4d8926fb5e11a0deea"
+  },
+  "controllerBase": "c9c57fc3f2a8d70987a4693eb1eec003a70ffa3c",
+  "sourceTag": "v0.56.0-beta.8",
+  "localPreview": {
+    "packageSha256": "ddfa0fc7b66d99063d46be1b2fa9256a3540e0e59e123dc7c91aa6108c3a6267",
+    "assemblySha256": "d2fed6102dd21f8f4f057ce7d5bb3fda6c653fc1f36a048ab6aa04927cbb0cdf",
+    "signed": false,
+    "bytes": 303798
+  },
+  "expectedHostedQualification": {
+    "sourceCases": 32760,
+    "internalCases": 2368,
+    "packageCases": 30392,
+    "legacyCasesPerLane": 124,
+    "publishedAlphaCasesPerLane": 23,
+    "coreVersion": "1.86.0"
+  },
+  "frozenReplay": {
+    "observations": 806,
+    "expectedAdmissions": 11,
+    "datatypeMatches": 597,
+    "datatypeObservations": 598
+  },
+  "hostedPreparation": null,
+  "publication": null,
+  "remoteCheck": {
+    "date": "2026-12-06",
+    "main": "c94003c74705cfc160329e920c95f28b0386482a",
+    "qualificationBranch": "docs/schema-beta7-identity-next",
+    "qualificationHead": "91b45f9e601a424baab05e91d902110f3d53e713",
+    "beta8TagPresent": false,
+    "nugetBeta8Listed": false
+  },
+  "scratchControllerCheck": {
+    "pythonPassed": 33,
+    "nodePassed": 22,
+    "manifestSourceTotal": 32760
+  },
+  "sourceReview": {
+    "pullRequest": 175,
+    "base": "main",
+    "head": "91b45f9e601a424baab05e91d902110f3d53e713",
+    "draft": false,
+    "buildRun": 47639949653,
+    "buildConclusion": "success",
+    "merged": true,
+    "mergeCommit": "c9c57fc3f2a8d70987a4693eb1eec003a70ffa3c",
+    "qualifiedSourceAncestorOfMain": true,
+    "postMergeBuildRun": 47641637342
+  },
+  "controllerDraft": {
+    "status": "local",
+    "sourcePin": "1f28f7b1088bcbd938d96e94f855a491dfc57391",
+    "version": "0.56.0-beta.8",
+    "expectedSourceCases": 32760
+  }
+}
