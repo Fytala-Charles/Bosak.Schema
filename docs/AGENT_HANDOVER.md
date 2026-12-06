@@ -2124,3 +2124,7 @@ The recovered-catalog review is pushed at c3f3743f. Both facades reproduce the s
 ## Direct NOTATION enumeration - 6 December 2026
 
 The local direct NOTATION enumeration follows pushed preflight commit `465b79eb`. Next qualify derived enumeration on the nested attribute pair NOTATION_enumeration003 and NOTATION_enumeration004. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The local derived NOTATION slice follows pushed direct-enumeration commit `9776ca19`. Next isolate NOTATION_pattern001 and qualify lexical pattern matching over the enumerated base before considering length facets. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)

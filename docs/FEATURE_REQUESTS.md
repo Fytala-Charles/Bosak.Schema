@@ -1846,3 +1846,7 @@ The native profile now assesses the unchanged W3C idZ008.i case as invalid, as e
 ## Direct NOTATION enumeration - 6 December 2026
 
 The direct xs:NOTATION enumeration prerequisite is implemented. Derived restrictions used by the original W3C attribute fixtures remain pending. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The pinned derived NOTATION enumeration pair now matches through both facades. Pattern and deprecated length facets remain separate work. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)

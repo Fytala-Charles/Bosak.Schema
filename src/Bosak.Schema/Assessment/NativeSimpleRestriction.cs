@@ -53,6 +53,7 @@
 //                      | Charles Korthout | 0.39  | 01-12-2026     | Carry integer assertion facets through named restrictions                                |
 //                      | Charles Korthout | 0.40  | 04-12-2026     | Carry native numeric limits into text facet compilation                                   |
 //                      | Charles Korthout | 0.41  | 06-12-2026     | Compile a direct enumeration restriction of NOTATION.                                    |
+//                      | Charles Korthout | 0.42  | 06-12-2026     | Allow one enumeration restriction of a direct NOTATION type.                             |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -132,10 +133,18 @@ internal sealed partial class NativeDecimalSchema
         }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var interchangeBase) && interchangeBase.InterchangeKind is { } interchangeKind)
         {
-            Require(interchangeKind != NativeInterchangeKind.Notation, "Derived NOTATION restrictions await qualification.",
-                NativeDecimalUnsupportedReason.ValueType);
+            IReadOnlySet<XName>? notations = null;
+            if (interchangeKind == NativeInterchangeKind.Notation)
+            {
+                Require(interchangeBase.BaseName == Xs + "NOTATION",
+                    "Derived NOTATION requires a direct enumeration base.", NativeDecimalUnsupportedReason.ValueType);
+                notations = definition.Ancestors().Last().Annotation<HashSet<XName>>();
+            }
+
             return new NativeType(name, false, namespaceUri, baseName: baseName, derivationBase: interchangeBase,
-                interchangeKind: interchangeKind, interchangeFacets: NativeInterchangeFacets.Compile(restriction, interchangeKind, maxStringCharacters.Value, patternCompilation, interchangeBase.InterchangeFacets));
+                interchangeKind: interchangeKind,
+                interchangeFacets: NativeInterchangeFacets.Compile(restriction, interchangeKind, maxStringCharacters.Value,
+                    patternCompilation, interchangeBase.InterchangeFacets, notationNames: notations));
         }
         if (maxStringCharacters is not null && simple.TryGetValue(baseName, out var calendarBase) && calendarBase.CalendarKind is { } calendarKind)
             return new NativeType(name, false, namespaceUri, baseName: baseName, derivationBase: calendarBase,

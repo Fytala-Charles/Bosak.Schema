@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.27  | 06-12-2026     | Preserve original namespace bindings for the outer key.                                  |
 //                      | Charles Korthout | 0.28  | 06-12-2026     | Verify original namespace bindings for nested reference QNames.                          |
 //                      | Charles Korthout | 0.29  | 06-12-2026     | Preserve original namespace scope in NOTATION enumeration literals.                      |
+//                      | Charles Korthout | 0.30  | 06-12-2026     | Preserve source bindings for derived NOTATION enumerations.                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -91,6 +92,8 @@ internal sealed partial class NativeDecimalSchema
    var elementOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var complexTypeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
    var attributeGroupOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();
+   var notationBases = new HashSet<XName>();
+   var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false)
@@ -241,6 +244,8 @@ internal sealed partial class NativeDecimalSchema
       var baseLexical = (string?)restriction.Attribute("base");
       if (baseLexical is null || Collapse(baseLexical).Split(':')[^1] != "NOTATION" ||
           ResolveTypeName(restriction, "base") != Xs + "NOTATION") continue;
+      if (member.Name == Xs + "simpleType" && restriction.Parent == member && member.Attribute("name") is { } notationBase)
+       notationBases.Add(XName.Get(Collapse(notationBase.Value), ns));
       foreach (var facet in restriction.Elements(Xs + "enumeration"))
       {
        if (facet.Attribute("value") is not { } value) continue;
@@ -252,6 +257,13 @@ internal sealed partial class NativeDecimalSchema
       }
      }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
+     var originalRestrictions = member.Descendants(Xs + "restriction").ToArray();
+     var projectedRestrictions = component.Descendants(Xs + "restriction").ToArray();
+     for (var index = 0; index < originalRestrictions.Length; index++)
+      if (originalRestrictions[index].Attribute("base") is not null &&
+          originalRestrictions[index].Element(Xs + "enumeration") is not null)
+       derivedEnumerationSources.Add((originalRestrictions[index], projectedRestrictions[index]));
+
      if (simpleOnly && member.Name == Xs + "attributeGroup")
      {
       var uses = Elements(component);
@@ -300,6 +312,27 @@ internal sealed partial class NativeDecimalSchema
     foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude);
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
+   if (notationBases.Count != 0)
+    foreach (var (original, projected) in derivedEnumerationSources)
+    {
+     token.ThrowIfCancellationRequested();
+     var lexical = Collapse(projected.Attribute("base")!.Value);
+     if (!notationBases.Any(name => name.LocalName == lexical.Split(':')[^1]) ||
+         !notationBases.Contains(ResolveTypeName(projected, "base"))) continue;
+     Require(ResolveTypeName(original, "base") == ResolveTypeName(projected, "base"),
+         "Aggregate namespace could change an original NOTATION base.", NativeDecimalUnsupportedReason.ValueType);
+     var projectedFacets = projected.Elements(Xs + "enumeration").ToArray();
+     var index = 0;
+     foreach (var facet in original.Elements(Xs + "enumeration"))
+     {
+      var projectedFacet = projectedFacets[index++];
+      if (facet.Attribute("value") is not { } value) continue;
+      var originalValue = NativeInterchangeParser.Parse(value.Value, NativeInterchangeKind.Notation, 256, facet);
+      var projectedValue = NativeInterchangeParser.Parse(value.Value, NativeInterchangeKind.Notation, 256, projectedFacet);
+      Require(originalValue.ValueEquals(projectedValue), "Aggregate namespace could change an original NOTATION value.",
+          NativeDecimalUnsupportedReason.ValueType);
+     }
+    }
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()) {
        ChameleonElementOrigins = elementOrigins.ToImmutable(),

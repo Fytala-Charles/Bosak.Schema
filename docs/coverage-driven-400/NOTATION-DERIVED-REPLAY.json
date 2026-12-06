@@ -1,0 +1,56 @@
+{
+  "schemaAssemblySha256": "08b1b740c1a8e1d3f2fa549ef723e4e3bf9eb1affc8f2c5e098afaed86bae894",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changed": 2,
+      "admissions": [
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_enumeration003_1385/NOTATION_enumeration003_1385.i",
+          "compile": "Valid",
+          "assessment": "Invalid",
+          "reason": "Unspecified",
+          "error": null
+        },
+        {
+          "id": "MS-DataTypes2006-07-15/NOTATION_enumeration004_1386/NOTATION_enumeration004_1386.v",
+          "compile": "Valid",
+          "assessment": "Valid",
+          "reason": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "suite": "beta-scope",
+      "observations": 8,
+      "changed": 0,
+      "admissions": []
+    },
+    {
+      "suite": "recovered",
+      "observations": 50,
+      "changed": 0,
+      "admissions": []
+    }
+  ]
+}

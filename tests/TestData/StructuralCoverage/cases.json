@@ -3824,6 +3824,60 @@
       "instance": "<image>jpeg</image>",
       "compile": "Unsupported",
       "outcome": "Unsupported"
+    },
+    {
+      "id": "notation-derived-NOTATION_enumeration003_1385.i",
+      "area": "notation",
+      "contract": "NOTATION_enumeration003_1385.i",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration003.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value= -->\r\n  <foo attrTest=\"\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-derived-NOTATION_enumeration004_1386.v",
+      "area": "notation",
+      "contract": "NOTATION_enumeration004_1386.v",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-derived-base-only-value",
+      "area": "notation",
+      "contract": "base only value",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"jpeg\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-derived-normalization",
+      "area": "notation",
+      "contract": "normalization",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\" g \">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Valid",
+      "outcome": "Valid"
+    },
+    {
+      "id": "notation-derived-derived-value-outside-base",
+      "area": "notation",
+      "contract": "derived value outside base",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:element name='test' type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"buildNotation\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Invalid",
+      "outcome": "Invalid"
+    },
+    {
+      "id": "notation-derived-additional-level",
+      "area": "notation",
+      "contract": "additional level",
+      "schema": "<?xml version='1.0'?>\r\n<xsd:schema xmlns:xsd='http://www.w3.org/2001/XMLSchema' >\r\n<!-- Schema to test NOTATION datatype -->\r\n\r\n<xsd:simpleType name=\"buildNotation\">\r\n\t<xsd:restriction base=\"xsd:NOTATION\">\r\n\t\t<xsd:enumeration value=\"jpeg\"/>\r\n\t\t<xsd:enumeration value=\"mpeg\"/>\r\n\t\t<xsd:enumeration value=\"g\"/>\r\n\t</xsd:restriction>\r\n</xsd:simpleType>\r\n<xsd:notation name=\"jpeg\" public=\"image/jpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"mpeg\" public=\"image/mpeg\" system=\"viewer.exe\"/>\r\n<xsd:notation name=\"g\" public=\"image/gif\" system=\"viewer.exe\"/>\r\n\r\n  <xsd:simpleType name=\"mid\"><xsd:restriction base=\"buildNotation\"><xsd:enumeration value=\"g\"/></xsd:restriction></xsd:simpleType>\n  <xsd:element name='test'  type='fooType' />\r\n  <xsd:complexType name='fooType' > \r\n    <xsd:sequence>\r\n      <xsd:element name='foo' >\r\n        <xsd:complexType>\r\n          <xsd:simpleContent>\r\n            <xsd:extension base=\"xsd:string\">\r\n              <xsd:attribute name='attrTest'>\r\n                <xsd:simpleType> \r\n                  <xsd:restriction base=\"mid\">\r\n            <xsd:enumeration value=\"mpeg\"/>\r\n            <xsd:enumeration value=\"g\"/>\r\n                  </xsd:restriction>\r\n                </xsd:simpleType>\r\n              </xsd:attribute>\r\n            </xsd:extension>\r\n          </xsd:simpleContent>\r\n        </xsd:complexType>\r\n      </xsd:element>\r\n    </xsd:sequence>\r\n  </xsd:complexType>\r\n</xsd:schema>\r\n",
+      "instance": "<?xml version='1.0'?>\r\n<test  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:noNamespaceSchemaLocation=\"NOTATION_enumeration004.xsd\" >\r\n<!-- facet=enumeration and value=mpeg g and document value=g -->\r\n  <foo attrTest=\"g\">special test for datatypes that are attribute only</foo>\r\n</test>\r\n",
+      "compile": "Unsupported",
+      "outcome": "Unsupported"
     }
   ]
 }

@@ -1888,3 +1888,7 @@ An admitted nested keyref with a typed value cannot use a key table on an ancest
 ## Direct NOTATION enumeration - 6 December 2026
 
 Direct restrictions of xs:NOTATION with a finite enumeration can assess declared notation names, including prefix aliases. A QName outside the enumeration is invalid. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The native profile can assess a nested attribute whose NOTATION type adds one enumeration-only restriction over a direct NOTATION enumeration. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)

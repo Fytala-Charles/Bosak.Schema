@@ -1836,3 +1836,7 @@ The bounded depth-five plan binds a reference on its required inner container to
 ## Direct NOTATION enumeration - 6 December 2026
 
 The scalar compiler resolves direct NOTATION enumeration literals against validated notation names. The interchange layer compares expanded names and preserves the NOTATION tag on the QName payload. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The interchange facet plan preserves the original NOTATION base and requires derived enumeration members to belong to its value space. The catalog checks source QName bindings before compiling the aggregate. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)

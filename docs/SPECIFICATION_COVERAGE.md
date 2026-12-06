@@ -398,3 +398,7 @@ The unchanged W3C idZ008.i fixture is now a matching invalid assessment. It is t
 ## Direct NOTATION enumeration - 6 December 2026
 
 The native profile implements bounded direct NOTATION enumeration with declaration lookup and QName identity. The seven original W3C facet fixtures still require derived restrictions. [Adoption and verification](coverage-driven-400/NOTATION-ENUMERATION-ADOPTION.md)
+
+## Derived NOTATION enumeration on nested attributes - 6 December 2026
+
+The unchanged W3C NOTATION_enumeration003 instance now assesses as Invalid and NOTATION_enumeration004 as Valid. These are the only two changes among 806 frozen observations. [Adoption and verification](coverage-driven-400/NOTATION-DERIVED-ADOPTION.md)
