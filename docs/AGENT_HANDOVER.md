@@ -2112,3 +2112,7 @@ The local outer-key implementation follows pushed preflight commit `b78227be`. N
 ## Nested keyref scope for idZ008 - 6 December 2026
 
 The local nested reference follows pushed outer-key commit `f51edba4`. Next rerun the recovered structural inventory and isolate the unresolved complex type in ctE018 and ctE019. [Adoption and verification](schema-identity-unique-preflight/SCOPED-KEYREF-ADOPTION.md)
+
+## Recovered catalog gap review - 6 December 2026
+
+The scoped keyref is pushed at badcaee2. Both ctE018 and ctE019 already validate with their recovered catalogs. The remaining recovered case reaches a notation public identifier outside the XML repertoire, despite its positive W3C label. Next rank the remaining pinned datatype and structural refusals and review the notation fixture expectation separately. [Current gap review](catalog-dependency-recovery/CURRENT-GAP-REVIEW.md)

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "CAT-06",
+    "stage": "frozen-root-only",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns=\"a\">\r\n\r\n\t<xsd:include schemaLocation=\"ctE018_b.xsd\"/>\r\n\r\n\t<xsd:element name=\"doc\" type=\"fooType\"/>\r\n\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+        "instance": "<doc xmlns=\"a\" attrTest1=\"1\" attrTest2=\"b\" />",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-06",
+    "stage": "recovered-closure",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns=\"a\">\r\n\r\n\t<xsd:include schemaLocation=\"ctE018_b.xsd\"/>\r\n\r\n\t<xsd:element name=\"doc\" type=\"fooType\"/>\r\n\r\n\r\n</xsd:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_b.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:simpleType name=\"myType\">\r\n\t\t<xsd:restriction base=\"xsd:string\"/>\r\n\t</xsd:simpleType>\r\n\r\n\t<xsd:complexType name=\"fooType\">\r\n\t\t<xsd:simpleContent>\r\n\t\t\t<xsd:extension base=\"myType\">\r\n\t\t\t\t<xsd:attributeGroup ref=\"grp\"/>\r\n\t\t\t</xsd:extension>\r\n\t\t</xsd:simpleContent>\r\n\t</xsd:complexType>\r\n\r\n\t<xsd:attributeGroup name=\"grp\">\r\n\t<xsd:attribute name=\"attrTest1\"  type =\"xsd:int\" />\r\n\t<xsd:attribute name=\"attrTest2\"  type=\"xsd:ID\" />\r\n\t</xsd:attributeGroup>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+        "instance": "<doc xmlns=\"a\" attrTest1=\"1\" attrTest2=\"b\" />",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-07",
+    "stage": "frozen-root-only",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns=\"a\">\r\n\r\n\t<xsd:include schemaLocation=\"ctE019_b.xsd\"/>\r\n\r\n\t<xsd:element name=\"doc\" type=\"fooType\"/>\r\n\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+        "instance": "<a:doc xmlns:a=\"a\" a:attrTest1=\"1\" a:attrTest2=\"b\" />",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-07",
+    "stage": "recovered-closure",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns=\"a\">\r\n\r\n\t<xsd:include schemaLocation=\"ctE019_b.xsd\"/>\r\n\r\n\t<xsd:element name=\"doc\" type=\"fooType\"/>\r\n\r\n\r\n</xsd:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_b.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:simpleType name=\"myType\">\r\n\t\t<xsd:restriction base=\"xsd:string\"/>\r\n\t</xsd:simpleType>\r\n\r\n\t<xsd:complexType name=\"mytype1\">\r\n\t\t<xsd:simpleContent>\r\n\t\t\t<xsd:extension base=\"myType\">\r\n\t\t\t\t<xsd:attribute ref=\"attrTest1\"/>\r\n\t\t\t\t<xsd:attribute ref=\"attrTest2\"/>\r\n\t\t\t</xsd:extension>\r\n\t\t</xsd:simpleContent>\r\n\t</xsd:complexType>\r\n\r\n\t<xsd:complexType name=\"fooType\">\r\n\t\t<xsd:simpleContent>\r\n\t\t\t<xsd:restriction base=\"mytype1\">\r\n\t\t\t\t<xsd:attribute ref=\"attrTest1\"/>\r\n\t\t\t</xsd:restriction>\r\n\t\t</xsd:simpleContent>\r\n\t</xsd:complexType>\r\n\r\n\t<xsd:attribute name=\"attrTest1\"  type =\"xsd:int\" />\r\n\t<xsd:attribute name=\"attrTest2\"  type=\"xsd:ID\" />\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+        "instance": "<a:doc xmlns:a=\"a\" a:attrTest1=\"1\" a:attrTest2=\"b\" />",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-08",
+    "stage": "frozen-root-only",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\r\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\r\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\r\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\r\n\t<xsd:notation public=\"\u540d\u524d\u7a7a\u9593URI2\" system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\r\n\r\n    \t<xsd:element name=\"foo\">\r\n\t\t<xsd:annotation>\r\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\r\n\t\t</xsd:annotation>\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\r\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\r\n\r\n\t<xsd:simpleType name=\"st\">\r\n\t\t<xsd:restriction base=\"xsd:anyURI\">\r\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\r\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\r\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\r\n\t\t</xsd:restriction>\r\n\t</xsd:simpleType>\r\n\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-08",
+    "stage": "recovered-closure",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\n\t<xsd:notation public=\"\u540d\u524d\u7a7a\u9593URI2\" system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "original": true
+  },
+  {
+    "id": "CAT-08-system-only",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\n\t<xsd:notation system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CAT-08-system-only",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CAT-08-ascii-public",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\n\t<xsd:notation public=\"Example 2\" system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CAT-08-ascii-public",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CAT-08-no-notation",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CAT-08-no-notation",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CAT-08-system-only-invalid-enum",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\t<xsd:include schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t<xsd:import schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\" namespace=\"\u540d\u524d\u7a7a\u9593URI1\"/>\n\t<xsd:redefine schemaLocation=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\n\t<xsd:notation system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CAT-08-system-only-invalid-enum",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">outside</bar>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CAT-08-no-location-elements",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "<xsd:schema xmlns=\"\u3042\" targetNamespace=\"\u3042\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<!-- should give only 3 warning for the unresolved schemaLocations -->\n\n\t<xsd:notation public=\"\u540d\u524d\u7a7a\u9593URI2\" system=\"\u540d\u524d\u7a7a\u9593URI2\" name=\"n1\"/>\n\n    \t<xsd:element name=\"foo\">\n\t\t<xsd:annotation>\n\t\t\t<xsd:appinfo source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t\t<xsd:documentation source=\"\u540d\u524d\u7a7a\u9593URI\"/>\n\t\t</xsd:annotation>\n\t\t<xsd:complexType>\n\t\t\t<xsd:anyAttribute namespace=\"\u3042\"/>\n\t\t</xsd:complexType>\n\t</xsd:element>\n\n    \t<xsd:element type=\"st\" name=\"bar\"></xsd:element>\n\n\t<xsd:simpleType name=\"st\">\n\t\t<xsd:restriction base=\"xsd:anyURI\">\n\t\t\t<xsd:enumeration value=\"\u30421\"/>\n\t\t\t<xsd:enumeration value=\"\u30432\"/>\n\t\t\t<xsd:enumeration value=\"\u30443\"/>\n\t\t</xsd:restriction>\n\t</xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CAT-08-no-location-elements",
+        "instance": "<bar xmlns=\"\u3042\" xsi:schemaLocation=\"\u3042 anyURI_a002.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\u30421</bar>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
