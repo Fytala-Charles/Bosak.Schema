@@ -2140,3 +2140,7 @@ The local NOTATION length slice follows pushed pattern commit `e2bb3324`. Next i
 ## Product ID fixture preflight - 6 December 2026
 
 The NOTATION length slice is pushed at 33afc68b. The product ID probes isolate repetition and complex-content extension as separate blockers. Start with a bounded repeated choice using flattened types and verify document-wide ID uniqueness. [Probe evidence](coverage-driven-400/PRODUCT-ID-NEXT-CONTRACT.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The local bounded product choice follows pushed preflight commit `db51c935`. Next qualify the direct Apparel extension of the abstract Product type and confirm that the optional ID retains its original declaration. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)

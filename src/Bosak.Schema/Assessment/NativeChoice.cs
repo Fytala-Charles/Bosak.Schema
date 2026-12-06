@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 27-11-2026     | Admit text-only anyType alternatives with bounded repeated physical-order values.         |
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Allow head and member names within one selected choice particle                          |
 //                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
+//                      | Charles Korthout | 0.11  | 06-12-2026     | Assess repeated product branches in physical order.                                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -29,6 +30,28 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private int? ChoiceMinimum { get; init; }
+    private int? RepeatedChoiceMaximum { get; init; }
+    private const int RepeatedChoiceScalarLimit = 24;
+
+    private void AssessRepeatedChoice(XElement[] nodes, NativeDecimalSchema plan,
+        ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
+        NativePatternBudget budget, CancellationToken token)
+    {
+        Check(nodes.Length >= plan.ChoiceMinimum && nodes.Length <= plan.RepeatedChoiceMaximum,
+            "Repeated choice occurrence violation.");
+        var scalars = 0;
+        for (var index = 0; index < nodes.Length; index++)
+        {
+            token.ThrowIfCancellationRequested();
+            var node = nodes[index];
+            var branch = plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name);
+            Check(branch is not null, "No choice alternative matches the original expanded name.");
+            scalars += branch!.Container!.Children.Length;
+            Require(scalars <= RepeatedChoiceScalarLimit, "Repeated choice scalar capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            AssessContainer(node, branch, branch.Container, states, attributes, [index], token, budget);
+        }
+    }
     private static NativeDecimalSchema? TryCompileChoice(XElement complex, NativeDeclaration root,
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
@@ -90,11 +113,16 @@ internal sealed partial class NativeDecimalSchema
         };
     }
     private void AssessChoice(XElement owner, NativeDecimalSchema plan, ImmutableArray<NativeElementState>.Builder states,
-        NativePatternBudget budget, CancellationToken token)
+        ImmutableArray<NativeElementState>.Builder attributes, NativePatternBudget budget, CancellationToken token)
     {
         foreach(var text in owner.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only choice contains non-whitespace text.");
         Require(owner.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Choice container comments or processing instructions are excluded.");
         var nodes = owner.Elements().ToArray();
+        if (plan.RepeatedChoiceMaximum is not null)
+        {
+            AssessRepeatedChoice(nodes, plan, states, attributes, budget, token);
+            return;
+        }
         if (nodes.Length == 0) { Check(plan.ChoiceMinimum == 0, "Required choice is empty.");return; }
         var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
         Check(selected is not null, "No choice alternative matches the original expanded name.");

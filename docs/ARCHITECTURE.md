@@ -1848,3 +1848,7 @@ A derived NOTATION plan applies patterns to the collapsed instance lexical form 
 ## Deprecated NOTATION length facets - 6 December 2026
 
 Derived NOTATION length facets use the existing expanded-name component consistency checks. Runtime assessment continues to enforce inherited enumeration and any lexical pattern. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The native repeated choice assesses each named product branch in original order under one shared scalar budget. Branch attribute states feed the existing document-wide ID check. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)

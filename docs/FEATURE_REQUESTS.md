@@ -1858,3 +1858,7 @@ The pinned NOTATION pattern fixture now matches through both facades. Deprecated
 ## Deprecated NOTATION length facets - 6 December 2026
 
 All seven pinned NOTATION datatype cases now match, including the four deprecated length-facet fixtures. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+The repeated-choice prerequisite for the W3C product ID fixture is implemented. Complex-content extensions remain pending. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)

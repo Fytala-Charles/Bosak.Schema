@@ -111,6 +111,7 @@
 //                      | Charles Korthout | 0.95  | 05-12-2026     | Admit the bounded depth-five sequence with anyType leaves.                               |
 //                      | Charles Korthout | 0.96  | 06-12-2026     | Bind and assess the bounded key on the outer container.                                  |
 //                      | Charles Korthout | 0.97  | 06-12-2026     | Bind and enforce the nested reference scope.                                             |
+//                      | Charles Korthout | 0.98  | 06-12-2026     | Compile the bounded repeated choice of closed product records.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -299,6 +300,11 @@ internal sealed partial class NativeDecimalSchema
             value > ScalarSequenceOccurrenceLimit;
     }
 
+    private static bool IsRepeatedChoice(XElement choice) =>
+        choice.Attribute("maxOccurs") is { } maximum &&
+        (Collapse(maximum.Value) == "unbounded" ||
+         int.TryParse(Collapse(maximum.Value), out var count) && count > 1);
+
     private static int SequenceMaximum(XElement element, bool allowExtended) =>
         allowExtended && (string?)element.Attribute("maxOccurs") == "unbounded"
             ? int.MaxValue : Occurs(element, "maxOccurs", 1);
@@ -386,6 +392,9 @@ internal sealed partial class NativeDecimalSchema
             return true;
         var names = types.Where(t => t.Name == Xs + "complexType")
             .Select(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace))).ToHashSet();
+        if (types.Any(type => type.Element(Xs + "choice") is { } choice && IsRepeatedChoice(choice) &&
+            choice.Elements(Xs + "element").Any(branch => branch.Attribute("type") is not null &&
+                names.Contains(ResolveTypeName(branch))))) return true;
         foreach (var local in schema.Descendants(Xs + "element").Where(e => e.Parent?.Name == Xs + "sequence"))
         {
             if (HasExtendedSequenceMaximum(local) || local.Elements(Xs + "complexType").Any()) return true;
@@ -513,7 +522,7 @@ internal sealed partial class NativeDecimalSchema
                 var shared = Resolve(ResolveTypeName(element));
                 var selector = members.Count == 1 ? CompileGlobalBooleanAlternative(element, members[0], shared) : null;
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
             }
             else
             {
@@ -823,6 +832,11 @@ internal sealed partial class NativeDecimalSchema
             if (TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
+            if (complex.Parent == schema && complex.Attribute("name") is not null &&
+                Elements(complex) is [var repeatedChoice] && repeatedChoice.Name == Xs + "choice" && IsRepeatedChoice(repeatedChoice) &&
+                Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&
+                    definitions.ContainsKey(ResolveTypeName(branch))))
+                return CompileRepeatedProductChoice(root, repeatedChoice);
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } choice) return choice;
             var members = Elements(complex);
@@ -982,6 +996,41 @@ internal sealed partial class NativeDecimalSchema
             }
             NestedBudget(plan, cancellationToken);
             return plan;
+        }
+
+        NativeDecimalSchema CompileRepeatedProductChoice(NativeDeclaration root, XElement choice)
+        {
+            Attributes(choice, "minOccurs", "maxOccurs");
+            var minimum = Occurs(choice, "minOccurs", 1);
+            var maximum = Collapse(choice.Attribute("maxOccurs")!.Value) == "unbounded"
+                ? int.MaxValue : Occurs(choice, "maxOccurs", 1);
+            var alternatives = Elements(choice);
+            Require(!root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
+                minimum is 0 or 1 && maximum >= 2 && alternatives.Count is >= 2 and <= 4 &&
+                alternatives.All(branch => branch.Name == Xs + "element" && branch.Attribute("type") is not null &&
+                    branch.Attribute("ref") is null && branch.Attribute("block") is null && Elements(branch).Count == 0),
+                "Repeated choice requires the bounded product branch shape.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var children = CompileParticles(alternatives.ToArray());
+            Require(children.All(branch =>
+                branch is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: { } plan } &&
+                branch.Type is { Name: not null, MixedContent: false, ContentType: null } &&
+                plan is { ChoiceMinimum: null, AllMinimum: null, AttributeWildcard: null, Interleave: null,
+                    ClosedDefaultAttributeOptOut: false } &&
+                plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+                plan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type.TextKind: NativeTextKind.ID }] &&
+                (plan.Children.Select(child => child.Type.Name).SequenceEqual(["decimal", "string", "string", "string"]) ||
+                 plan.Children.Select(child => child.Type.Name).SequenceEqual(["decimal", "string", "string", "string", "string", "date"])) &&
+                plan.Children.All(child => child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null } &&
+                    child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
+                    child.SubstitutionMembers.IsEmpty)),
+                "Repeated choice requires closed named product records with optional ID attributes.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(root, children, [], limits)
+            {
+                ChoiceMinimum = minimum,
+                RepeatedChoiceMaximum = maximum,
+                NestedProfile = true
+            };
         }
 
         NativeDecimalSchema CompileSequenceRestriction(XElement complex, XElement content, XElement restriction, NativeDeclaration root)
@@ -1458,6 +1507,11 @@ internal sealed partial class NativeDecimalSchema
         {
             var maximum = plan.Children.Sum(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
+        }
+        if (plan.RepeatedChoiceMaximum is not null)
+        {
+            var owners = RepeatedChoiceScalarLimit / 4;
+            return (1 + RepeatedChoiceScalarLimit + owners, RepeatedChoiceScalarLimit, 3, owners);
         }
         if (plan.ChoiceMinimum is not null)
         {

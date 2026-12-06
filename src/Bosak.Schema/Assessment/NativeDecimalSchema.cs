@@ -129,6 +129,7 @@
 //                      | Charles Korthout | 1.88  | 06-12-2026     | Assess the bounded outer key after structural assessment.                                |
 //                      | Charles Korthout | 1.89  | 06-12-2026     | Assess the bounded nested reference after the outer key.                                 |
 //                      | Charles Korthout | 1.90  | 06-12-2026     | Retain validated notation names for scalar compilation.                                  |
+//                      | Charles Korthout | 1.91  | 06-12-2026     | Pass original attribute states through repeated choice assessment.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -742,7 +743,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var states = ImmutableArray.CreateBuilder<NativeElementState>();
                 states.Add(new NativeElementState(selected.Root, null) { EffectiveType = rootType });
-                AssessChoice(root, selected, states, patternBudget, cancellationToken);
+                AssessChoice(root, selected, states, attributeStates, patternBudget, cancellationToken);
                 selected.AssessStructuralAssertions(root, cancellationToken);
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, states.ToImmutable(), attributeStates.ToImmutable()));
             }

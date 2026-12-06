@@ -1900,3 +1900,7 @@ A NOTATION restriction over an admitted enumeration can apply a lexical pattern.
 ## Deprecated NOTATION length facets - 6 December 2026
 
 The bounded NOTATION restriction profile accepts length, minLength and maxLength on a derived enumeration type. The facets check schema component consistency under the XSD 1.1 rules. [Adoption and verification](coverage-driven-400/NOTATION-LENGTH-ADOPTION.md)
+
+## Bounded repeated choice of product records - 6 December 2026
+
+Bounded repeated choices over the closed flattened product layouts accept mixed and recurring branches. Duplicate IDs across products make the document invalid. [Adoption and verification](coverage-driven-400/PRODUCT-CHOICE-ADOPTION.md)
