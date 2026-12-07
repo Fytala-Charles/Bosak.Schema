@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.33 | 26-11-2026     | Preserve attribute facts on admitted nested empty complex owners |
 //                      | Charles Korthout | 0.34 | 26-11-2026     | Admit text-only anyType sequence terminals and refuse unqualified wildcard content |
 //                      | Charles Korthout | 0.35 | 26-11-2026     | Assess known global declarations beneath anyType without inventing wildcard-use components |
+//                      | Charles Korthout | 0.102 | 07-12-2026     | Compile named mixed types with an effective empty sequence.                              |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.42 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
@@ -831,6 +832,9 @@ internal sealed partial class NativeDecimalSchema
             if (root.Type.MixedContent)
             {
                 var mixedMembers = Elements(complex);
+                if (mixedMembers.Count == 0 && complex.Parent == schema && root.Type.Name is not null)
+                    return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true };
+
                 Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Mixed content requires a supported sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
             if (TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;

@@ -1,0 +1,53 @@
+{
+  "schemaAssemblySha256": "cdce8798dbaffdf7208d3872d61c75ae7f8fc5803a7f3bd4a609bf7211ede470",
+  "replays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00801m1/Positive",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00801m1/Positive",
+            "compile": "Valid",
+            "assessment": "Unsupported",
+            "reason": "ValueType",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00801m1/Negative",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00801m1/Negative",
+            "compile": "Valid",
+            "assessment": "Unsupported",
+            "reason": "ValueType",
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    }
+  ]
+}

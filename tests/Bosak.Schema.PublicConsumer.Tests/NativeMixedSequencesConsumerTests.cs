@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
+//                      | Charles Korthout | 0.3   | 07-12-2026     | Verify text, empty content and rejection of element children on both facades.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,6 +26,47 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Verifies mixed sequence content through both owned public facades.</summary>
 public sealed class NativeMixedSequencesConsumerTests
 {
+ /// <summary>Validates text and empty content against a named mixed type with no particles.</summary>
+ /// <param name="xml">The instance XML.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The original character value for valid instances.</param>
+ [Theory]
+ [InlineData("<root>alpha <![CDATA[beta]]></root>", NativeSchemaOutcome.Valid, "alpha beta")]
+ [InlineData("<root/>", NativeSchemaOutcome.Valid, "")]
+ [InlineData("<root>alpha <child/> beta</root>", NativeSchemaOutcome.Invalid, null)]
+ public void ParticleFreeNamedMixed(string xml, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" type="Text"/>
+        <xs:complexType name="Text" mixed="true"/>
+      </xs:schema>
+      """;
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var nativeAssessment = nativeSession.Assess(xml, context);
+  var dataAssessment = dataSession.Assess(xml, context);
+  Assert.Equal(expected, nativeAssessment.Outcome);
+  Assert.Equal(expected, dataAssessment.Outcome);
+  using var nativeDocument = nativeAssessment.Value;
+  using var dataDocument = dataAssessment.Value;
+  if (text is null)
+  {
+   Assert.Null(nativeDocument);
+   Assert.Null(dataDocument);
+   return;
+  }
+  Assert.Equal(text, nativeDocument!.ReadRootScalar().StringValue);
+  Assert.Equal(text, dataDocument!.ReadElement([]).StringValue);
+  Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nativeDocument.ExportXml())));
+  Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(dataDocument.ExportXml())));
+ }
+
  private static NativeSchemaSessionOptions Options=>new(256,256,1024,65536,2,256,1,256,1024);
  /// <summary>Gets original authored nil/empty cases on both facades and three context zones.</summary><returns>Payloads.</returns>
  public static IEnumerable<object[]> Cases(){using var d=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","MixedSequences","case-plan.json")));foreach(var r in d.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})foreach(int zone in new[]{-840,0,840})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data,zone];}

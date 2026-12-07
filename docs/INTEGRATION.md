@@ -1920,3 +1920,7 @@ The native profile can assess a required built-in date followed by one text-only
 ## Global unconditional integer type alternative - 6 December 2026
 
 The bounded global default integer alternative applies when the declaration is used as the validation root. A same-name skip occurrence retains its untyped value and has no governing declaration. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
+
+## Named mixed types without explicit particles - 7 December 2026
+
+Both native facades can assess a directly declared named mixed type with no particles or attribute uses. The element accepts character content or an empty instance and rejects element children. Its aggregate text is available through the existing untypedAtomic value surface. [Scope and fixture replay](expanded-conformance/PARTICLE-FREE-MIXED-ADOPTION.md)

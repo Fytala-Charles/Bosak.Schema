@@ -2192,3 +2192,7 @@ The local alternative implementation follows pushed skip-particle commit `1d856c
 ## Fixed implicit anyType and named mixed type preflight - 6 December 2026
 
 The wild080 alternative is pushed at d5ef1db1. Both fixed-value fixtures stop at the named mixed type compile guard. The fixed implicit xs:anyType control already accepts matching text and rejects mismatched text across both facades. Next qualify a directly declared particle-free mixed type, then replay both originals. [Preflight and evidence](expanded-conformance/FIXED-ANYTYPE-NEXT-CONTRACT.md)
+
+## Named mixed types without explicit particles - 7 December 2026
+
+The fixed-value preflight is pushed at 1db258ae. The local mixed type implementation reuses the bounded nested sequence assessment and preserves original mixed type identity. Both original W3C instances reach assessment and remain Unsupported at named xsi:type selection from xs:anyType. The next slice should qualify that selection and enforce the fixed constraint against the effective mixed type. [Adoption and fixture replay](expanded-conformance/PARTICLE-FREE-MIXED-ADOPTION.md)
