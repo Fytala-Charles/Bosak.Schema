@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify text, empty content and rejection of element children on both facades.            |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify exact fixed text and excluded augmentation under mixed overrides.                 |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Verify group-level optionality and ordered singleton children.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -43,7 +44,7 @@ public sealed class NativeMixedSequencesConsumerTests
         <xs:complexType name="Text" mixed="true"/>
       </xs:schema>
       """;
-  AssessParticleFreeMixed(schema, xml, expected, text);
+  AssessMixedRoot(schema, xml, expected, text);
  }
 
  /// <summary>Checks fixed character content under a named mixed override from anyType.</summary>
@@ -64,10 +65,38 @@ public sealed class NativeMixedSequencesConsumerTests
       </xs:schema>
       """;
   var xml = $"""<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Text">{content}</root>""";
-  AssessParticleFreeMixed(schema, xml, expected, text);
+  AssessMixedRoot(schema, xml, expected, text);
  }
 
- private static void AssessParticleFreeMixed(string schema, string xml, NativeSchemaOutcome expected, string? text)
+ /// <summary>Checks that a mixed sequence is optional as a group.</summary>
+ /// <param name="xml">The instance XML.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The character value of a valid root.</param>
+ [Theory]
+ [InlineData("<root/>", NativeSchemaOutcome.Valid, "")]
+ [InlineData("<root>text</root>", NativeSchemaOutcome.Valid, "text")]
+ [InlineData("<root>a<e1/>b<e2/>c</root>", NativeSchemaOutcome.Valid, "abc")]
+ [InlineData("<root><e1/></root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root><e2/><e1/></root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root><e1/><e2/><e1/><e2/></root>", NativeSchemaOutcome.Invalid, null)]
+ public void OptionalMixedSequence(string xml, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root">
+          <xs:complexType mixed="true">
+            <xs:sequence minOccurs="0">
+              <xs:element name="e1"/>
+              <xs:element name="e2"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:schema>
+      """;
+  AssessMixedRoot(schema, xml, expected, text);
+ }
+
+ private static void AssessMixedRoot(string schema, string xml, NativeSchemaOutcome expected, string? text)
  {
   var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
   var native = NativeSchemaSession.Create(schema, Options);

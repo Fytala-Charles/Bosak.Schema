@@ -118,6 +118,7 @@
 //                      | Charles Korthout | 0.101 | 06-12-2026     | Keep the global default alternative scoped to validation roots.                          |
 //                      | Charles Korthout | 0.103 | 07-12-2026     | Identify qualified particle-free named mixed types during compilation.                   |
 //                      | Charles Korthout | 0.104 | 07-12-2026     | Bind a self-selecting key or unique to its original global declaration.                  |
+//                      | Charles Korthout | 0.105 | 07-12-2026     | Preserve optional group occurrence on a bounded mixed root sequence.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -148,6 +149,7 @@ internal sealed partial class NativeDecimalSchema
     private ImmutableArray<SharedRootKey> sharedRootKeys = [];
     private sealed record SharedRootKeyReference(NativeDeclaration Owner, int FieldOffset, int KeyIndex);
     private ImmutableArray<SharedRootKeyReference> sharedRootKeyReferences = [];
+    private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
         selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty;
@@ -867,6 +869,37 @@ internal sealed partial class NativeDecimalSchema
             if (root.Type.MixedContent)
             {
                 var mixedMembers = Elements(complex);
+                if (mixedMembers is [var optionalSequence] && optionalSequence.Name == Xs + "sequence" &&
+                    optionalSequence.Attribute("minOccurs") is not null)
+                {
+                    Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                        schema.Attribute("defaultAttributes") is null,
+                        "An optional mixed sequence requires a direct inline root.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(optionalSequence, "minOccurs", "maxOccurs");
+                    Require(Occurs(optionalSequence, "minOccurs", 1) == 0 && Occurs(optionalSequence, "maxOccurs", 1) == 1,
+                        "An optional mixed sequence permits zero or one group.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    var requiredMembers = Elements(optionalSequence);
+                    Require(requiredMembers.Count == 2 && requiredMembers.All(member =>
+                        member.Name == Xs + "element" && member.Attribute("ref") is null &&
+                        Elements(member).Count == 0 &&
+                        (IsAnyTypeElement(member) || ResolveTypeName(member) == Xs + "string")),
+                        "An optional mixed sequence requires two local anyType or string particles.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    foreach (var member in requiredMembers)
+                        Attributes(member, "name", "type", "form", "minOccurs", "maxOccurs");
+                    var requiredChildren = CompileParticles(requiredMembers.ToArray());
+                    Require(requiredChildren.All(child => child is { MinOccurs: 1, MaxOccurs: 1 }),
+                        "Members of an optional mixed sequence must each occur exactly once.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    return new NativeDecimalSchema(root, requiredChildren, [], limits)
+                    {
+                        NestedProfile = true,
+                        optionalMixedSequence = true
+                    };
+                }
+
                 if (mixedMembers.Count == 0 && complex.Parent == schema && root.Type.Name is not null)
                 {
                     root.Type.IsParticleFreeMixed = true;
@@ -1742,7 +1775,14 @@ internal sealed partial class NativeDecimalSchema
         if (!effectiveType.MixedContent) foreach (var text in element.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only container contains non-whitespace text.");
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
         states.Add(ContainerValueState(element, declaration, effectiveType));
-        var nodes = element.Elements().ToArray(); var index = 0;
+        var nodes = element.Elements().ToArray();
+        if (plan.optionalMixedSequence && nodes.Length == 0)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return;
+        }
+
+        var index = 0;
         if (plan.sharedSequenceBudget) plan.CheckSharedSequenceBudget(nodes, cancellationToken);
         var selector = plan.inheritedScalarAlternative;
         var inheritedType = selector is not null && (string?)element.Attribute(selector.Attribute) == selector.Value

@@ -1936,3 +1936,7 @@ Both native facades can assess a root against a schema-defined named string rest
 ## Self-selecting global identity constraints - 7 December 2026
 
 Both facades support a single named key or unique with a self selector and self field on an implicit-anyType global when used as the validation root. The field rejects an effective anyType and accepts an admitted simple override. The constraint remains scoped to its declaring element. [Scope and verification](expanded-conformance/SELF-IDENTITY-ADOPTION.md)
+
+## Optional sequences on inline mixed roots - 7 December 2026
+
+Both facades support a single optional sequence of two required local anyType or string particles on an admitted inline mixed root. A root can omit both children or contain both once in schema order. Character data is permitted in either form and contributes to the existing mixed aggregate. [Scope and replay](expanded-conformance/OPTIONAL-MIXED-SEQUENCE-ADOPTION.md)

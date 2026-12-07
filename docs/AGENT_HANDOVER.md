@@ -2224,3 +2224,7 @@ The identity-constraint preflight is pushed at 49d4ef9e. The local candidate mat
 ## Optional mixed sequence and fixed-value preflight - 7 December 2026
 
 The self-identity implementation is pushed at 4a711e81. The isDefault076 controls isolate three boundaries: optional group compilation, fixed constraints on mixed types, and application to empty content. First qualify the optional sequence as a unit with the fixed constraint removed from diagnostic controls. [Preflight and evidence](expanded-conformance/OPTIONAL-MIXED-FIXED-NEXT-CONTRACT.md)
+
+## Optional mixed sequence - 7 December 2026
+
+The fixed-value preflight is pushed at bc63e794. The local candidate validates the optional sequence as a unit and preserves all frozen and retained-catalog outcomes. The original isDefault076.v still stops at the mixed fixed declaration. Next qualify fixed declarations on this emptiable mixed type with supplied character content. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-SEQUENCE-ADOPTION.md)
