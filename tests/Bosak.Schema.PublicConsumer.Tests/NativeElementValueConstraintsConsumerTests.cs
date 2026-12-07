@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 07-12-2026     | Verify string root defaults and round-trip export through both facades.                  |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify defaulted and supplied referenced children retain order on export.                |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify floating value compatibility with selected bounds and lexical patterns.           |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Verify floating defaults retain typed values and their lexical form on export. |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -135,7 +136,9 @@ public sealed class NativeElementValueConstraintsConsumerTests
  [InlineData("fixed", "0", "<xs:minInclusive value='0'/>", "", NativeSchemaOutcome.Unsupported)]
  [InlineData("fixed", "-1", "<xs:minInclusive value='0'/>", "0", NativeSchemaOutcome.Invalid)]
  [InlineData("default", "1.1e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "", NativeSchemaOutcome.Invalid)]
- [InlineData("default", "1.0e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "", NativeSchemaOutcome.Unsupported)]
+ [InlineData("default", "1.0e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "", NativeSchemaOutcome.Valid)]
+ [InlineData("default", "1.0e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "<!--keep--><?keep yes?>", NativeSchemaOutcome.Valid)]
+ [InlineData("default", "1.0e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", " ", NativeSchemaOutcome.Invalid)]
  [InlineData("default", "1.1e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "1.0e-2", NativeSchemaOutcome.Valid)]
  public void FloatingOverrideConstraint(string constraint, string lexical, string restriction,
      string content, NativeSchemaOutcome expected)
@@ -169,7 +172,26 @@ public sealed class NativeElementValueConstraintsConsumerTests
   {
    Assert.Null(nativeDocument);
    Assert.Null(dataDocument);
+   return;
   }
+
+  Assert.Equal(0.01f, nativeDocument!.ReadScalar(0).FloatValue);
+  Assert.Equal(0.01f, dataDocument!.ReadElement([0]).FloatValue);
+  var exportedNative = nativeDocument.ExportXml();
+  var exportedData = dataDocument.ExportXml();
+  var expectedXml = XElement.Parse(instance);
+  if (content is "" or "<!--keep--><?keep yes?>")
+   expectedXml.Element("value")!.Add(new XText(lexical));
+  Assert.True(XNode.DeepEquals(expectedXml, XElement.Parse(exportedNative)));
+  Assert.True(XNode.DeepEquals(expectedXml, XElement.Parse(exportedData)));
+  var reopenedNative = nativeSession.Assess(exportedNative, context);
+  var reopenedData = dataSession.Assess(exportedData, context);
+  using var reopenedNativeDocument = reopenedNative.Value;
+  using var reopenedDataDocument = reopenedData.Value;
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+  Assert.Equal(0.01f, reopenedNativeDocument!.ReadScalar(0).FloatValue);
+  Assert.Equal(0.01f, reopenedDataDocument!.ReadElement([0]).FloatValue);
  }
 
  private static NativeSchemaSessionOptions Options=>new(256,256,16384,65536,2,256,1,256,1024);

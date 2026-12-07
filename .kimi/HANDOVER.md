@@ -1,3 +1,9 @@
+## Current handover
+
+Last updated: 2026-12-07
+
+The floating-point compatibility check is pushed at 560ebf14. The local candidate validates valueConstraint00501m5 through both facades and raises the fresh source audit to 11 matches in 79 cases. All 32,834 Release tests passed. Next qualify compatible fixed-value application on the same empty-child route. [Adoption and verification](../docs/schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](../docs/suffix-instance-type-refusal/README.md). Earlier entries remain historical.

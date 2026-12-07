@@ -137,6 +137,7 @@
 //                      | Charles Korthout | 1.96  | 07-12-2026     | Check the effective root type for a self-selecting identity field.                       |
 //                      | Charles Korthout | 1.97  | 07-12-2026     | Carry the schema-supplied flag with the assessed element state.                          |
 //                      | Charles Korthout | 1.98  | 07-12-2026     | Apply the declared xs:string default to an empty non-nilled validation root.             |
+//                      | Charles Korthout | 1.99  | 07-12-2026     | Carry schema-supplied lexical text independently of typed values. |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1251,6 +1252,7 @@ internal sealed record NativeElementState(NativeDeclaration? Declaration, XdmExa
     internal int OwnerElementIndex { get; init; }
     internal bool IsNilled { get; init; }
     internal bool IsSchemaSpecified { get; init; }
+    internal string? SchemaSpecifiedLexicalForm { get; init; }
 }
 internal sealed class NativeAssessedDocument(XDocument document, ImmutableArray<NativeElementState> elements, ImmutableArray<NativeElementState> attributes = default)
 {

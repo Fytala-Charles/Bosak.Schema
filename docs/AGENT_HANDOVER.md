@@ -1,3 +1,9 @@
+## Current handover
+
+Last updated: 2026-12-07
+
+See the [current floating-point default checkpoint](#compatible-floating-point-child-defaults-under-instance-overrides---7-december-2026) for the pushed commit and the next step.
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.
@@ -2272,3 +2278,7 @@ The referenced-child default implementation is pushed at 7837596c. Both original
 ## Floating-point override value-constraint compatibility - 7 December 2026
 
 The floating-point preflight is pushed at e637d3e2. The local candidate rejects the original valueConstraint01101m2 under the selected type through both facades. The fresh source audit reaches ten matches in 79 cases. Next qualify application for valueConstraint00501m5, carrying its schema lexical form independently of the typed float so detached export still validates under the selected pattern. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)
+
+## Compatible floating-point child defaults under instance overrides - 7 December 2026
+
+The floating-point compatibility check is pushed at 560ebf14. The local candidate validates the original valueConstraint00501m5 through both facades and retains its schema lexical text for detached export. The fresh source audit reaches eleven matches in 79 cases. Next qualify compatible fixed-value application on the same empty-child route while retaining the rejection of valueConstraint01101m2 and fixed-value checks for supplied content. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)

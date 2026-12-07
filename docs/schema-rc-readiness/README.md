@@ -38,3 +38,7 @@ The next source candidate validates the original elemQ022.v fixture and changes 
 ## Floating-point override compatibility candidate
 
 Both facades now reject the original valueConstraint01101m2 as Invalid. It is the only change in the fresh audit, bringing the running source comparison to ten matches. The signed beta.9 package baseline remains seven matches. Next qualify application and export for valueConstraint00501m5 using its schema lexical text under the selected type's pattern. [Adoption and verification](FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)
+
+## Compatible floating-point child default candidate
+
+Both facades now validate the original valueConstraint00501m5 and export its schema-supplied lexical form. The fresh source audit reaches eleven matches in 79 cases. The signed beta.9 package baseline remains seven matches. [Adoption and verification](FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
