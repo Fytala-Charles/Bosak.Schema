@@ -2220,3 +2220,7 @@ The refreshed catalog inventory is pushed at c96da21d. The name00504m probes rep
 ## Self-selecting global identity constraints - 7 December 2026
 
 The identity-constraint preflight is pushed at 49d4ef9e. The local candidate matches both original name00504m positives and all direct-owner controls. The 748-case replay with retained catalogs now has two Unsupported outcomes. Next isolate fixed-value compilation and empty-instance assessment in isDefault076.v. [Adoption and verification](expanded-conformance/SELF-IDENTITY-ADOPTION.md)
+
+## Optional mixed sequence and fixed-value preflight - 7 December 2026
+
+The self-identity implementation is pushed at 4a711e81. The isDefault076 controls isolate three boundaries: optional group compilation, fixed constraints on mixed types, and application to empty content. First qualify the optional sequence as a unit with the fixed constraint removed from diagnostic controls. [Preflight and evidence](expanded-conformance/OPTIONAL-MIXED-FIXED-NEXT-CONTRACT.md)

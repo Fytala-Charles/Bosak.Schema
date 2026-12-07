@@ -1,0 +1,393 @@
+[
+  {
+    "id": "original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\" fixed=\"abc\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "original",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "original-matching-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\" fixed=\"abc\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "original-matching-text",
+        "instance": "<root>abc</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "original-mismatched-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\" fixed=\"abc\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "original-mismatched-text",
+        "instance": "<root>abd</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "original-child-content",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\" fixed=\"abc\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "original-child-content",
+        "instance": "<root>a<e1/>b<e2/>c</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "original-whitespace",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\" fixed=\"abc\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "original-whitespace",
+        "instance": "<root> </root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-fixed-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "no-fixed-empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-fixed-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "no-fixed-text",
+        "instance": "<root>abc</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-fixed-both-children",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "no-fixed-both-children",
+        "instance": "<root>a<e1/>b<e2/>c</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-fixed-partial-children",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "no-fixed-partial-children",
+        "instance": "<root><e1/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "required-implicit-children",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence>\r\n   <xsd:element name=\"e1\" />\r\n   <xsd:element name=\"e2\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "required-implicit-children",
+        "instance": "<root>a<e1/>b<e2/>c</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "required-atomic-children",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence>\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "required-atomic-children",
+        "instance": "<root>a<e1/>b<e2/>c</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "required-atomic-children-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence>\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "required-atomic-children-empty",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "optional-atomic-group-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "optional-atomic-group-empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "optional-atomic-group-both",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "optional-atomic-group-both",
+        "instance": "<root>a<e1/>b<e2/>c</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "optional-atomic-group-partial",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence minOccurs=\"0\">\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "optional-atomic-group-partial",
+        "instance": "<root><e1/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "independent-optional-atoms-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence>\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" minOccurs=\"0\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" minOccurs=\"0\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "independent-optional-atoms-empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "independent-optional-atoms-partial",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n <xsd:element name=\"root\">\r\n <xsd:complexType mixed=\"true\">\r\n  <xsd:sequence>\r\n   <xsd:element name=\"e1\" type=\"xsd:string\" minOccurs=\"0\" />\r\n   <xsd:element name=\"e2\" type=\"xsd:string\" minOccurs=\"0\" />\r\n  </xsd:sequence>\r\n </xsd:complexType>\r\n </xsd:element>\r\n</xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "independent-optional-atoms-partial",
+        "instance": "<root><e1/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "simple-fixed-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><xsd:element name=\"root\" type=\"xsd:string\" fixed=\"abc\"/></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "simple-fixed-empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "simple-fixed-matching-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><xsd:element name=\"root\" type=\"xsd:string\" fixed=\"abc\"/></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "simple-fixed-matching-text",
+        "instance": "<root>abc</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "simple-fixed-mismatched-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><xsd:element name=\"root\" type=\"xsd:string\" fixed=\"abc\"/></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "simple-fixed-mismatched-text",
+        "instance": "<root>abd</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "anytype-fixed-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><xsd:element name=\"root\" fixed=\"abc\"/></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "anytype-fixed-empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "anytype-fixed-matching-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><xsd:element name=\"root\" fixed=\"abc\"/></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "anytype-fixed-matching-text",
+        "instance": "<root>abc</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "anytype-fixed-mismatched-text",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"><xsd:element name=\"root\" fixed=\"abc\"/></xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "anytype-fixed-mismatched-text",
+        "instance": "<root>abd</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
