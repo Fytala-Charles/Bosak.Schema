@@ -1928,3 +1928,7 @@ Both native facades can assess a directly declared named mixed type with no part
 ## Fixed anyType roots with a named mixed xsi:type - 7 December 2026
 
 Both facades can select a named mixed type with no particles or attribute uses from an anyType validation root. When the original root declaration carries a fixed value, the supplied character content must match exactly. A fixed value on an empty instance requires augmentation and reports Unsupported. [Scope and fixture replay](expanded-conformance/FIXED-ANYTYPE-MIXED-ADOPTION.md)
+
+## Patterned string types on undeclared validation roots - 7 December 2026
+
+Both native facades can assess a root against a schema-defined named string restriction identified by xsi:type in a type-only schema. The root facts retain the original name and governing type with no element declaration. An absent xsi:type reports Unsupported and an unknown type in the closed schema reports Invalid. [Scope and verification](expanded-conformance/TYPE-ONLY-PATTERN-ADOPTION.md)

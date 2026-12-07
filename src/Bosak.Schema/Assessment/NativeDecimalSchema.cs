@@ -133,6 +133,7 @@
 //                      | Charles Korthout | 1.92  | 06-12-2026     | Assess the required skip particle after its typed date.                                  |
 //                      | Charles Korthout | 1.93  | 06-12-2026     | Select the global integer alternative before assessment.                                 |
 //                      | Charles Korthout | 1.94  | 07-12-2026     | Assess a selected particle-free mixed type against its original declaration.             |
+//                      | Charles Korthout | 1.95  | 07-12-2026     | Compile and assess bounded type-only schemas without a root declaration.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -153,10 +154,12 @@ internal sealed partial class NativeDecimalSchema
     private readonly ImmutableArray<NativeDecimalAssertion> assertions;
     private readonly NativeNumericLimits limits;
 
-    private NativeDecimalSchema(NativeDeclaration root, ImmutableArray<NativeDeclaration> children,
+    private readonly NativeDeclaration? primaryRoot;
+
+    private NativeDecimalSchema(NativeDeclaration? root, ImmutableArray<NativeDeclaration> children,
         ImmutableArray<NativeDecimalAssertion> assertions, NativeNumericLimits limits)
     {
-        Root = root;
+        primaryRoot = root;
         Children = children;
         this.assertions = assertions;
         this.limits = limits;
@@ -176,7 +179,7 @@ internal sealed partial class NativeDecimalSchema
     internal NativeStrictAttributeWildcard? SequenceAttributeWildcard => CompiledAttributeWildcard;
     internal NativeStrictAttributeWildcard? AttributeWildcard => CompiledAttributeWildcard ?? Root.Type.AttributeWildcard;
     private int? maxStringCharacters;
-    internal NativeDeclaration Root { get; }
+    internal NativeDeclaration Root => primaryRoot ?? throw new InvalidOperationException("The schema has no root declaration.");
     internal ImmutableArray<NativeDeclaration> Children { get; }
     internal ImmutableArray<NativeDeclaration> AttributeUses { get; private set; } = [];
     internal ImmutableArray<NativeDeclaration> GlobalAttributeDeclarations { get; private set; } = [];
@@ -231,7 +234,10 @@ internal sealed partial class NativeDecimalSchema
             var types = globals.Where(e => e.Name == Xs + "complexType" || e.Name == Xs + "simpleType").ToArray();
             var declarations = globals.Where(e => e.Name == Xs + "element").ToArray();
             Require(types.Length <= 16 && declarations.Length <= 16, "Global component ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-            Require(declarations.Length != 0, "At least one root declaration is required.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var typeOnly = declarations.Length == 0;
+            Require(!typeOnly || mixedProfile && globals.Count != 0 && globals.All(e => e.Name == Xs + "simpleType") &&
+                root.Attribute("defaultAttributes") is null,
+                "At least one root declaration is required outside the type-only string profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             var decimalType = new NativeType("decimal", false, Xs.NamespaceName);
             var stringType = maxStringCharacters is null ? null : new NativeType("string", false, Xs.NamespaceName, isString: true);
             var booleanType = maxStringCharacters is null ? null : new NativeType("boolean", false, Xs.NamespaceName, isBoolean: true);
@@ -288,6 +294,9 @@ internal sealed partial class NativeDecimalSchema
                 return restricted;
             }
             foreach (var key in simpleDefinitions.Keys) ResolveSimple(key);
+            if (typeOnly)
+                Require(simpleDefinitions.Keys.All(key => IsTypeOnlyString(key, simple[key])),
+                    "Type-only schemas require supported named string restrictions.", NativeDecimalUnsupportedReason.ValueType);
             var anonymousSimple = CompileAnonymousRestrictions(root, limits, maxStringCharacters, cancellationToken, patternCompilation, simple);
             var globalAttributes = CompileGlobalAttributeDeclarations(root, targetNamespace, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
             CompileAttributeGroups(root, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
@@ -355,7 +364,8 @@ internal sealed partial class NativeDecimalSchema
                 compiled.Add(key, plan);
                 first ??= plan;
             }
-            first!.roots = compiled.ToImmutable();
+            first ??= new NativeDecimalSchema(null, [], [], limits);
+            first.roots = compiled.ToImmutable();
             first.GlobalAttributeDeclarations = globalAttributes.Values;
             first.HasStrictAttributeWildcards = root.Descendants(Xs + "anyAttribute").Any();
             first.NamedTypes = simple.Values.Concat(named.Values.Select(p => p.Root.Type)).ToImmutableArray();
@@ -687,6 +697,13 @@ internal sealed partial class NativeDecimalSchema
             var patternBudget = new NativePatternBudget(cancellationToken);
             var document = Parse(instance, 65536, cancellationToken);
             var root = document.Root!;
+            if (primaryRoot is null)
+            {
+                var state = AssessTypeOnlyRoot(root, patternBudget);
+                cancellationToken.ThrowIfCancellationRequested();
+                return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [state]));
+            }
+
             var found = roots.TryGetValue(root.Name, out var selected);
             if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
                 CheckKnownLaxInput(document, selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
@@ -911,12 +928,7 @@ internal sealed partial class NativeDecimalSchema
         }
         else if (declaration.Type.IsString)
         {
-            Require(text.Length <= maxStringCharacters!.Value, "String capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-            Require(!IsIdentityAtomic(declaration.Type) || text.Length <= 256, "Identity lexical capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-            var normalized = NativeTextRules.Normalize(text, declaration.Type.TextWhitespace);
-            Check(NativeTextRules.Accepts(normalized, declaration.Type.TextKind), "Invalid text datatype lexical value.");
-            Check(declaration.Type.TextFacets?.Accepts(normalized, patternBudget) ?? true, "Text facet violation.");
-            Check(declaration.Type.StringFacets?.Accepts(normalized, patternBudget) ?? true, "String facet violation.");
+            var normalized = AssessStringValue(text, declaration.Type, patternBudget);
             return new NativeElementState(declaration, null, normalized, NormalizedStringValue: normalized);
         }
         else if (declaration.Type.IsBoolean)

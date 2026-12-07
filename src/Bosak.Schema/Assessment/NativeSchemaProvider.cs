@@ -49,6 +49,7 @@
 //                      | Charles Korthout | 1.22  | 04-12-2026     | Register anonymous conditional governing types before assessment                          |
 //                      | Charles Korthout | 1.23  | 04-12-2026     | Register original particles from the global alternative plan                             |
 //                      | Charles Korthout | 1.24  | 06-12-2026     | Project NOTATION QName payloads with the correct primitive tag.                          |
+//                      | Charles Korthout | 1.25  | 07-12-2026     | Publish original named string facts without requiring a root declaration.                |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -64,7 +65,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
     private readonly string? expectedNodeFingerprint;
     private readonly string? calendarComparisonFingerprint;
     private readonly Dictionary<object, Component> components = new(ReferenceEqualityComparer.Instance);
-    internal Component RootDeclaration { get; }
+    internal Component RootDeclaration => components[schema.Root];
     internal Component DecimalType { get; }
 
     internal NativeSchemaProvider(NativeDecimalSchema schema, bool originalNodeData = false, string? expectedNodeFingerprint = null, string? calendarComparisonFingerprint = null)
@@ -74,7 +75,6 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
         this.expectedNodeFingerprint = expectedNodeFingerprint;
         this.calendarComparisonFingerprint = calendarComparisonFingerprint;
         if (calendarComparisonFingerprint is not null && originalNodeData) throw new ArgumentException("Calendar comparison and original-node modes are distinct.", nameof(calendarComparisonFingerprint));
-        RootDeclaration = Add(schema.Root);
         foreach (var declaration in schema.GlobalAttributeDeclarations) { Add(declaration); Add(declaration.Type); }
         foreach (var plan in schema.Roots)
         {
@@ -319,7 +319,9 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.FloatingValue is { } floating) value = new IssuedValue(input, origin, type, floating.ToXdm(), actualType);
             else if (state.UriValue is { } uri) value = new IssuedValue(input, origin, type, XdmValue.FromString(uri, "anyURI"), actualType);
             else if (state.TypedValue is { } scalar) value = new IssuedValue(input, origin, type, XdmValue.FromDecimal(scalar), actualType);
-            else if (state.StringValue is { } text) value = new IssuedValue(input, origin, type, state.GoverningType.MixedContent || state.Declaration is null ? XdmValue.FromString(text, "untypedAtomic") : XdmValue.FromString(text), actualType);
+            else if (state.StringValue is { } text) value = new IssuedValue(input, origin, type, state.GoverningType.MixedContent ||
+                state.Declaration is null && (state.GoverningType.IsAnyType || state.ActualAtomicType is not null)
+                ? XdmValue.FromString(text, "untypedAtomic") : XdmValue.FromString(text), actualType);
             else if (state.BooleanValue is { } logical) value = new IssuedValue(input, origin, type, XdmValue.FromBoolean(logical), actualType);
             else if (state.InterchangeValue is { } interchange) value = new IssuedValue(input, origin, type,
                 interchange.HasExpandedName ? XdmValue.FromQName(interchange.Name, NativeDecimalSchema.InterchangeName(interchange.Kind)) : XdmValue.FromString(interchange.Canonical, NativeDecimalSchema.InterchangeName(interchange.Kind)), actualType);

@@ -2204,3 +2204,7 @@ The particle-free named mixed type is pushed at 392d37a7. The local override can
 ## Type-only patterned xsi:type preflight - 7 December 2026
 
 The fixed anyType mixed override is pushed at 60b62909. The ST_targetNS00101m originals assemble and stop at the required root declaration guard. Declared-root controls verify the original relative namespace and distinguish the existing pattern and derived xsi:type evaluation. Next qualify selection of a named string restriction as the governing type with no element declaration. [Preflight and evidence](expanded-conformance/TYPE-ONLY-PATTERN-NEXT-CONTRACT.md)
+
+## Patterned string types on undeclared validation roots - 7 December 2026
+
+The type-only preflight is pushed at 44e248dc. The local candidate matches both original ST_targetNS00101m instances through both facades. Two additional type-only positives also match in the frozen replay. Next refresh the residual gap inventory using the closed catalogs to account for the original dependencies. [Adoption and verification](expanded-conformance/TYPE-ONLY-PATTERN-ADOPTION.md)
