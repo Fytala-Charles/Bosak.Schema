@@ -2212,3 +2212,7 @@ The type-only preflight is pushed at 44e248dc. The local candidate matches both 
 ## Remaining catalog gaps - 7 December 2026
 
 The type-only implementation is pushed at 5932ab78. The refreshed 748-case inventory gives 744 matches and four Unsupported outcomes after catalog replay. Next isolate the separate self-key and self-unique owners in name00504m1 and name00504m3. [Gap inventory and evidence](expanded-conformance/REMAINING-CATALOG-GAPS.md)
+
+## Self-selecting global identity constraint preflight - 7 December 2026
+
+The refreshed catalog inventory is pushed at c96da21d. The name00504m probes reproduce native compilation refusal with either constraint owner alone. Next bind self keys and unique constraints to their original global declarations and verify the actual governing type when the owner is assessed. [Preflight and evidence](expanded-conformance/SELF-IDENTITY-NEXT-CONTRACT.md)

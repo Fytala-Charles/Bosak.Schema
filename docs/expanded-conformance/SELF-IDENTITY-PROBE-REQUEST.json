@@ -1,0 +1,478 @@
+[
+  {
+    "id": "name00504m1-original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-original",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m1.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-root-without-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-root-without-constraints",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m1.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-root-with-only-owner-1",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-root-with-only-owner-1",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m1.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-1-implicit-anytype",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-1-implicit-anytype",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global1>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-1-implicit-anytype-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-1-implicit-anytype-empty",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"></t:Global1>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-1-override-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-1-override-string",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\">text</t:Global1>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-1-override-empty-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-1-override-empty-string",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\"></t:Global1>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-1-without-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-1-without-constraints",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global1>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-root-with-only-owner-2",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-root-with-only-owner-2",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m1.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-2-implicit-anytype",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-2-implicit-anytype",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global2>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-2-implicit-anytype-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-2-implicit-anytype-empty",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"></t:Global2>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-2-override-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-2-override-string",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\">text</t:Global2>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-2-override-empty-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:key name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:key name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-2-override-empty-string",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\"></t:Global2>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m1-owner-2-without-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m1.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m1-owner-2-without-constraints",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global2>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-original",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-original",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m3.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-root-without-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-root-without-constraints",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m3.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-root-with-only-owner-1",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-root-with-only-owner-1",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m3.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-1-implicit-anytype",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-1-implicit-anytype",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global1>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-1-implicit-anytype-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-1-implicit-anytype-empty",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"></t:Global1>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-1-override-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-1-override-string",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\">text</t:Global1>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-1-override-empty-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-1-override-empty-string",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\"></t:Global1>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-1-without-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-1-without-constraints",
+        "instance": "<t:Global1 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global1>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-root-with-only-owner-2",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-root-with-only-owner-2",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3_p.xml\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00504m3.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-2-implicit-anytype",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-2-implicit-anytype",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global2>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-2-implicit-anytype-empty",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-2-implicit-anytype-empty",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"></t:Global2>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-2-override-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-2-override-string",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\">text</t:Global2>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-2-override-empty-string",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n      <xsd:unique name=\"UNIQ1\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n      <xsd:unique name=\"UNIQ2\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:unique>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-2-override-empty-string",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"xs:string\"></t:Global2>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "name00504m3-owner-2-without-constraints",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00504m3.xsd\n   generated from: @(#)name00504m.jmpp\t1.3 02/08/22\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"Global1\">\n  </xsd:element>\n\n  <xsd:element name=\"Global2\">\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "name00504m3-owner-2-without-constraints",
+        "instance": "<t:Global2 xmlns:t=\"ElemDecl/name\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">text</t:Global2>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
