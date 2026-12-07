@@ -2216,3 +2216,7 @@ The type-only implementation is pushed at 5932ab78. The refreshed 748-case inven
 ## Self-selecting global identity constraint preflight - 7 December 2026
 
 The refreshed catalog inventory is pushed at c96da21d. The name00504m probes reproduce native compilation refusal with either constraint owner alone. Next bind self keys and unique constraints to their original global declarations and verify the actual governing type when the owner is assessed. [Preflight and evidence](expanded-conformance/SELF-IDENTITY-NEXT-CONTRACT.md)
+
+## Self-selecting global identity constraints - 7 December 2026
+
+The identity-constraint preflight is pushed at 49d4ef9e. The local candidate matches both original name00504m positives and all direct-owner controls. The 748-case replay with retained catalogs now has two Unsupported outcomes. Next isolate fixed-value compilation and empty-instance assessment in isDefault076.v. [Adoption and verification](expanded-conformance/SELF-IDENTITY-ADOPTION.md)

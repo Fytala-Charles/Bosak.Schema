@@ -134,6 +134,7 @@
 //                      | Charles Korthout | 1.93  | 06-12-2026     | Select the global integer alternative before assessment.                                 |
 //                      | Charles Korthout | 1.94  | 07-12-2026     | Assess a selected particle-free mixed type against its original declaration.             |
 //                      | Charles Korthout | 1.95  | 07-12-2026     | Compile and assess bounded type-only schemas without a root declaration.                 |
+//                      | Charles Korthout | 1.96  | 07-12-2026     | Check the effective root type for a self-selecting identity field.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -712,6 +713,9 @@ internal sealed partial class NativeDecimalSchema
             var rootType = conditionalRoot?.Root.Type ??
                 (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootOverride: true,
                     selectedByAlternative: selected.DefaultGlobalAtomicAlternative) : null);
+            if (selected?.selfIdentityConstraint is { } constraintName)
+                Check(!rootType!.IsComplex, $"The field of identity constraint '{constraintName}' requires a simple governing type.");
+
             if (found && selected!.Root.Type.IsAnyType && !rootType!.IsAnyType)
             {
                 if (rootType.IsParticleFreeMixed)

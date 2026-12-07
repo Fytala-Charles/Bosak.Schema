@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 15-11-2026     | Implement internal native decimal Core adapter                                                 |
 //                      | Charles Korthout | 0.2   | 15-11-2026     | Qualify remaining bounded admission, expiry and failure-cleanup controls                    |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify declaration-free root provenance and patterned string assessment.                  |
+//                      | Charles Korthout | 0.4   | 07-12-2026     | Verify constraint owner, selected scalar type and nested refusal.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -33,6 +34,41 @@ public sealed class NativeSchemaAdapterTests
 {
     private static SchemaQueryLimits Limits => new(1, 4, 1, 256, 256);
     private static readonly Episode Context = new(new DateTimeOffset(2026, 11, 15, 12, 0, 0, TimeSpan.Zero), 60);
+
+    /// <summary>Checks that a global self constraint follows its declaring element and actual type.</summary>
+    /// <param name="category">The identity-constraint category.</param>
+    [Theory]
+    [InlineData("key")]
+    [InlineData("unique")]
+    public void SelfIdentityConstraint_UsesOwningDeclaration(string category)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"/>
+              <xs:element name="owner">
+                <xs:{category} name="self"><xs:selector xpath="."/><xs:field xpath="."/></xs:{category}>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        Assert.Equal(NativeOutcome.Valid, plan.Assess("<root/>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess("<owner>text</owner>").Outcome);
+        Assert.Equal(NativeOutcome.Unsupported, plan.Assess("<root><owner/></root>").Outcome);
+
+        const string typed = """
+            <owner xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xs:string"/>
+            """;
+        var assessment = plan.Assess(typed);
+        Assert.Equal(NativeOutcome.Valid, assessment.Outcome);
+        var state = Assert.Single(assessment.Value!.Elements);
+        Assert.Same(plan.Roots.Single(owner => owner.Root.Name == "owner").Root, state.Declaration);
+        Assert.True(state.Declaration!.Type.IsAnyType);
+        Assert.Same(plan.StringType, state.GoverningType);
+        Assert.Equal("", state.StringValue);
+    }
 
     /// <summary>Checks type assignment and declaration absence on a type-only validation root.</summary>
     /// <param name="instance">The root XML.</param>

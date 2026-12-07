@@ -1932,3 +1932,7 @@ Both facades can select a named mixed type with no particles or attribute uses f
 ## Patterned string types on undeclared validation roots - 7 December 2026
 
 Both native facades can assess a root against a schema-defined named string restriction identified by xsi:type in a type-only schema. The root facts retain the original name and governing type with no element declaration. An absent xsi:type reports Unsupported and an unknown type in the closed schema reports Invalid. [Scope and verification](expanded-conformance/TYPE-ONLY-PATTERN-ADOPTION.md)
+
+## Self-selecting global identity constraints - 7 December 2026
+
+Both facades support a single named key or unique with a self selector and self field on an implicit-anyType global when used as the validation root. The field rejects an effective anyType and accepts an admitted simple override. The constraint remains scoped to its declaring element. [Scope and verification](expanded-conformance/SELF-IDENTITY-ADOPTION.md)

@@ -117,6 +117,7 @@
 //                      | Charles Korthout | 0.100 | 06-12-2026     | Qualify concrete string and date extensions of abstract media.                           |
 //                      | Charles Korthout | 0.101 | 06-12-2026     | Keep the global default alternative scoped to validation roots.                          |
 //                      | Charles Korthout | 0.103 | 07-12-2026     | Identify qualified particle-free named mixed types during compilation.                   |
+//                      | Charles Korthout | 0.104 | 07-12-2026     | Bind a self-selecting key or unique to its original global declaration.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -147,8 +148,9 @@ internal sealed partial class NativeDecimalSchema
     private ImmutableArray<SharedRootKey> sharedRootKeys = [];
     private sealed record SharedRootKeyReference(NativeDeclaration Owner, int FieldOffset, int KeyIndex);
     private ImmutableArray<SharedRootKeyReference> sharedRootKeyReferences = [];
+    private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty;
+        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -322,6 +324,10 @@ internal sealed partial class NativeDecimalSchema
         type.Element(Xs + "complexContent")?.Element(Xs + "restriction") is { } restriction &&
         restriction.Element(Xs + "sequence") is not null ? restriction : null;
 
+    private static XElement? FindSelfIdentityConstraint(XElement element) =>
+        element.Attribute("type") is null && Elements(element) is [var constraint] &&
+        (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") ? constraint : null;
+
     private static XElement[] RootIdentityConstraints(XElement element)
     {
         if (element.Name != Xs + "element" || element.Attribute("type") is not null) return [];
@@ -386,7 +392,8 @@ internal sealed partial class NativeDecimalSchema
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
         if (types.Any(t => NamedSequenceRestriction(t) is not null) ||
-            schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0)) return true;
+            schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0 ||
+                FindSelfIdentityConstraint(e) is not null)) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -493,7 +500,11 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(element!);
             NativeDecimalSchema plan;
             NativeDecimalSchema? scalarRoot;
-            if (affiliations.TryGetValue(key, out var heads))
+            if (FindSelfIdentityConstraint(element!) is { } selfConstraint)
+            {
+                scalarRoot = CompileSelfIdentityConstraint(element!, selfConstraint);
+            }
+            else if (affiliations.TryGetValue(key, out var heads))
             {
                 var firstHeadType = ResolveElement(heads[0]).Root.Type;
                 Require(!firstHeadType.IsComplex, "The substitution head must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);
@@ -543,6 +554,29 @@ internal sealed partial class NativeDecimalSchema
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
             substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
+
+        NativeDecimalSchema CompileSelfIdentityConstraint(XElement element, XElement constraint)
+        {
+            Attributes(element, "name");
+            Attributes(constraint, "name");
+            var members = Elements(constraint);
+            Require(members is [_, _] && members[0].Name == Xs + "selector" && members[1].Name == Xs + "field",
+                "A self identity constraint requires one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+            foreach (var member in members)
+            {
+                Attributes(member, "xpath");
+                var path = (string?)member.Attribute("xpath") ?? "";
+                Require(path.Length <= 256, "Identity constraint path capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Require(Collapse(path) == "." && Elements(member).Count == 0,
+                    "The identity constraint selector and field must both be self steps.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+
+            var name = Name(constraint);
+            Check(identityNames.Add(name), "Duplicate identity-constraint name.");
+            var plan = CompileAnyTypeTerminal(element, Name(element), 1, 1, targetNamespace, limits);
+            plan.selfIdentityConstraint = XName.Get(name, targetNamespace);
+            return plan;
+        }
 
         void CompileSharedRootKeys(XElement element, XElement complex, XElement[] constraints, NativeDecimalSchema plan)
         {
