@@ -1,0 +1,274 @@
+[
+  {
+    "id": "original-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"ST_targetNS\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ST_targetNS\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "original-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"ST_targetNS\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ST_targetNS ST_targetNS00101m.xsd ST_targetNSa ST_targetNS00101ma.xsd\" xsi:type=\"Test\">1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "relative-declared-test-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"ST_targetNS\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ST_targetNS\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"Test\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "relative-declared-test-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"ST_targetNS\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ST_targetNS ST_targetNS00101m.xsd ST_targetNSa ST_targetNS00101ma.xsd\">1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-type-only-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-type-only-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-test-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"Test\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-test-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n   >1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-test-self-override-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"Test\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-test-self-override-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-string-override-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"xsd:string\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-string-override-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-string-no-override-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"xsd:string\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-string-no-override-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n   >1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-anytype-override-p",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"xsd:anyType\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-anytype-override-p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_p.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">1</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "original-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": true,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"ST_targetNS\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ST_targetNS\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "original-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"ST_targetNS\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ST_targetNS ST_targetNS00101m.xsd ST_targetNSa ST_targetNS00101ma.xsd\" xsi:type=\"Test\">3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "relative-declared-test-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"ST_targetNS\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ST_targetNS\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"Test\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "relative-declared-test-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"ST_targetNS\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ST_targetNS ST_targetNS00101m.xsd ST_targetNSa ST_targetNS00101ma.xsd\">3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-type-only-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-type-only-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-test-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"Test\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-test-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n   >3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-test-self-override-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"Test\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-test-self-override-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-string-override-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"xsd:string\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-string-override-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-declared-string-no-override-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"xsd:string\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-declared-string-no-override-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n   >3</test>\n\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-anytype-override-n",
+    "stage": "diagnostic",
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd",
+    "original": false,
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/SType/ST_targetNS/ST_targetNS00101m/ST_targetNS00101m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m.xsd\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<xsd:schema\n  xmlns=\"urn:bosak:target\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"urn:bosak:target\">\n     <xsd:simpleType name=\"Test\">\n          <xsd:restriction base=\"xsd:string\">\n               <xsd:pattern value=\"1|2\" />\n          </xsd:restriction>\n     </xsd:simpleType>\n  <xsd:element name=\"test\" type=\"xsd:anyType\"/>\r\n</xsd:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "absolute-anytype-override-n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)ST_targetNS00101m1_n.xml\n   generated from: @(#)ST_targetNS00101m.jmpp\t1.3 03/10/10\n\n-->\n\n\n<test\n    xmlns=\"urn:bosak:target\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:type=\"Test\">3</test>\n\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

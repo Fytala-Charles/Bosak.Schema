@@ -1,0 +1,368 @@
+{
+  "schemaAssemblySha256": "e07bc616e60b85f57e82aea5dfe631b6fe937dfcb5e4c2580318f26a42dd2b43",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "facadeRows": [
+    {
+      "id": "original-p",
+      "stage": "diagnostic",
+      "caseId": "original-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-p",
+      "stage": "diagnostic",
+      "caseId": "original-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "without-override-p",
+      "stage": "diagnostic",
+      "caseId": "without-override-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "without-override-p",
+      "stage": "diagnostic",
+      "caseId": "without-override-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "fixed-anytype-only-p",
+      "stage": "diagnostic",
+      "caseId": "fixed-anytype-only-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "fixed-anytype-only-p",
+      "stage": "diagnostic",
+      "caseId": "fixed-anytype-only-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "without-fixed-p",
+      "stage": "diagnostic",
+      "caseId": "without-fixed-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "without-fixed-p",
+      "stage": "diagnostic",
+      "caseId": "without-fixed-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-mixed-p",
+      "stage": "diagnostic",
+      "caseId": "declared-mixed-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-mixed-p",
+      "stage": "diagnostic",
+      "caseId": "declared-mixed-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-string-fixed-p",
+      "stage": "diagnostic",
+      "caseId": "declared-string-fixed-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-string-fixed-p",
+      "stage": "diagnostic",
+      "caseId": "declared-string-fixed-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-n",
+      "stage": "diagnostic",
+      "caseId": "original-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "original-n",
+      "stage": "diagnostic",
+      "caseId": "original-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "without-override-n",
+      "stage": "diagnostic",
+      "caseId": "without-override-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "without-override-n",
+      "stage": "diagnostic",
+      "caseId": "without-override-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "fixed-anytype-only-n",
+      "stage": "diagnostic",
+      "caseId": "fixed-anytype-only-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "fixed-anytype-only-n",
+      "stage": "diagnostic",
+      "caseId": "fixed-anytype-only-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "without-fixed-n",
+      "stage": "diagnostic",
+      "caseId": "without-fixed-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "without-fixed-n",
+      "stage": "diagnostic",
+      "caseId": "without-fixed-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-mixed-n",
+      "stage": "diagnostic",
+      "caseId": "declared-mixed-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-mixed-n",
+      "stage": "diagnostic",
+      "caseId": "declared-mixed-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "declared-string-fixed-n",
+      "stage": "diagnostic",
+      "caseId": "declared-string-fixed-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "declared-string-fixed-n",
+      "stage": "diagnostic",
+      "caseId": "declared-string-fixed-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    }
+  ],
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00801m1/Positive",
+            "compile": "Valid",
+            "assessment": "Unsupported",
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00801m1/Positive",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00801m1/Negative",
+            "compile": "Valid",
+            "assessment": "Unsupported",
+            "reason": "ValueType",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00801m1/Negative",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    }
+  ]
+}

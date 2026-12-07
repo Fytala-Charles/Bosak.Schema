@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 02-12-2026     | Reuse lax interleave wildcard compilation on named empty owners                        |
 //                      | Charles Korthout | 0.10  | 03-12-2026     | Compile optional lax element wildcard particles                                         |
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
+//                      | Charles Korthout | 0.8   | 06-12-2026     | Bind and project a required local skip particle.                                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -100,6 +101,46 @@ internal sealed partial class NativeDecimalSchema
     }
     private NativeStrictAttributeWildcard? Interleave { get; set; }
     private NativeStrictAttributeWildcard? OptionalElementWildcard { get; set; }
+    private bool RequiredLocalSkipParticle { get; init; }
+
+    private static XElement? ReadDateAndLocalSkipParticle(XElement complex)
+    {
+        if (complex.Parent?.Name != Xs + "schema" || complex.Attribute("name") is null ||
+            complex.Parent.Attribute("defaultAttributes") is not null ||
+            complex.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration && attribute.Name != "name") ||
+            Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var date, var wildcard] || date.Name != Xs + "element" ||
+            wildcard.Name != Xs + "any" || Collapse((string?)wildcard.Attribute("namespace") ?? "") != "##local" ||
+            Collapse((string?)wildcard.Attribute("processContents") ?? "") != "skip")
+            return null;
+
+        Attributes(sequence);
+        Attributes(wildcard, "namespace", "processContents", "minOccurs", "maxOccurs");
+        Attributes(date, "name", "type", "form", "minOccurs", "maxOccurs");
+        Require(Elements(date).Count == 0 && Elements(wildcard).Count == 0 &&
+            Occurs(date, "minOccurs", 1) == 1 && Occurs(date, "maxOccurs", 1) == 1 &&
+            Occurs(wildcard, "minOccurs", 1) == 1 && Occurs(wildcard, "maxOccurs", 1) == 1 &&
+            date.Attribute("type") is not null && ResolveTypeName(date) == Xs + "date",
+            "Local skip sequence requires one built-in date and one wildcard.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        return date;
+    }
+
+    private NativeElementState AssessLocalSkipLeaf(XElement node)
+    {
+        Check(node.Name.Namespace == XNamespace.None, "Element does not match the local skip particle.");
+        Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
+            "Local skip particles admit text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var value = node.Value;
+        Require(value.Length <= maxStringCharacters!.Value, "Skipped wildcard string capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        return new NativeElementState(null, null, StringValue: value)
+        {
+            EffectiveType = NamedTypes.Single(type => type.IsAnyType),
+            ActualAtomicType = UntypedAtomicType!,
+            OriginalName = node.Name
+        };
+    }
 
     private static NativeStrictAttributeWildcard? ReadOptionalElementWildcard(XElement complex, string targetNamespace)
     {

@@ -12,3 +12,17 @@ The existing release controller runs from main and binds the accepted source com
 4. Review the hosted run ID and manifest hash before any publication dispatch. After publication, verify the repository signature and archive entries from the registry before recording the GitHub release and package links.
 
 The draft contains local evidence. Hosted preparation and publication receipts are pending.
+
+## Hosted preparation verified
+
+Run 47647990333 completed on its first attempt with publication disabled. Independent verification reproduced the sealed manifest and checked the exact archive against the tagged source and all qualification receipts. The hosted DLL reproduces the local candidate across 806 frozen and 26 focused identity-constraint observations. All 55 exported types, 663 declared public member signatures and nine signed Core dependency archives match beta.7. [Hosted run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47647990333) [Verification receipt](HOSTED-PREPARATION.json)
+
+The reviewed manifest SHA-256 is `2f7f99218f859f1c4d755e5767bc52e4d13c3543eba2847cf75097015f8d32be`. Publication used this run ID and manifest hash.
+
+## Published beta.8 package
+
+NuGet accepted the sealed archive in publication run 47649903920. The public registry archive verifies with the NuGet repository signature and every sealed entry matches byte for byte. The GitHub release is public and marked as a prerelease on the reviewed tag. [NuGet](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.8) [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.8) [Publication run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/47649903920) [Publication receipt](PUBLICATION.json)
+
+## Published package consumer verification
+
+A clean restore using only NuGet.org downloaded the published repository-signed beta.8 archive. All 30,392 package-only consumer tests passed and the test names match the qualified local catalog. The consumer loaded the reviewed Schema assembly, and all nine Core 1.86.0 dependency archives matched the hosted qualification. [Registry consumer receipt](REGISTRY-CONSUMER.json)

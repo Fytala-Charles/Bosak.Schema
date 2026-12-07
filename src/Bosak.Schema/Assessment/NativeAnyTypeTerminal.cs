@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.25  | 02-12-2026     | Register canonical wildcard projection for named lax interleave                         |
 //                      | Charles Korthout | 0.26  | 03-12-2026     | Register untyped components for optional lax wildcard particles                         |
 //                      | Charles Korthout | 0.23  | 27-11-2026     | Share canonical projection components with bounded empty-owner skip wildcards.            |
+//                      | Charles Korthout | 0.24  | 06-12-2026     | Register untyped components for the bounded local skip particle.                         |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 namespace Bosak.Schema;
@@ -51,7 +52,7 @@ internal sealed partial class NativeDecimalSchema
     private void CompleteAnyTypeMetadata(XElement schema, bool hasNamedInterleave = false)
     {
         if (hasNamedInterleave || roots.Values.Any(plan => plan.StrictSuffix?.NamespaceConstraint.IsLax == true ||
-            plan.OptionalElementWildcard is not null) ||
+            plan.OptionalElementWildcard is not null || plan.RequiredLocalSkipParticle) ||
             schema.Descendants(Xs + "anyAttribute").Any(e => Collapse((string?)e.Attribute("processContents") ?? "strict") is "lax" or "skip"))
         {
             var context = schema.Annotation<NativeAnyTypeCompilation>();

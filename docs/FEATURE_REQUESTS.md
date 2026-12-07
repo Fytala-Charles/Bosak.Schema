@@ -418,7 +418,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-06*
+*Last updated: 2026-12-07*
 
 
 ## M2A scope proposal - 19 November 2026
@@ -1870,3 +1870,11 @@ The direct Apparel extension is qualified. The concrete media extensions with st
 ## Concrete string and date extensions of the abstract media type - 6 December 2026
 
 The original W3C product ID fixture is qualified through both facades, including the repeated choice and inherited IDs. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The date-plus-skip prerequisite for W3C wild080 is implemented. Its global unconditional type alternative remains pending. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The unchanged W3C wild080 fixture now validates through both native assessment facades. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)

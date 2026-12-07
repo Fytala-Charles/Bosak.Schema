@@ -422,3 +422,11 @@ The isolated Apparel extension control now validates while retaining the origina
 ## Concrete string and date extensions of the abstract media type - 6 December 2026
 
 The unchanged ID_test64335 fixture now assesses as Valid. The pinned datatype cohort has 597 matches out of 598. The remaining case is the previously reviewed anyURI_a002_1337 notation discrepancy. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The wild080 date-plus-skip controls now validate with the global declaration removed or with an explicit integer type. The original unconditional type alternative remains unsupported. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The original W3C wild080 fixture now yields its expected valid assessment. It is the only change among 806 frozen observations relative to the preceding candidate. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)

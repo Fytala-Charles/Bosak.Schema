@@ -13,6 +13,11 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
+//                      | Charles Korthout | 0.3   | 07-12-2026     | Verify text, empty content and rejection of element children on both facades.            |
+//                      | Charles Korthout | 0.4   | 07-12-2026     | Verify exact fixed text and excluded augmentation under mixed overrides.                 |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Verify group-level optionality and ordered singleton children.                           |
+//                      | Charles Korthout | 0.6   | 07-12-2026     | Verify exact supplied text on fixed optional mixed sequence roots.                       |
+//                      | Charles Korthout | 0.7   | 07-12-2026     | Verify fixed value reads, detached export and reassessment in both facades.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,6 +30,166 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Verifies mixed sequence content through both owned public facades.</summary>
 public sealed class NativeMixedSequencesConsumerTests
 {
+ /// <summary>Validates text and empty content against a named mixed type with no particles.</summary>
+ /// <param name="xml">The instance XML.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The original character value for valid instances.</param>
+ [Theory]
+ [InlineData("<root>alpha <![CDATA[beta]]></root>", NativeSchemaOutcome.Valid, "alpha beta")]
+ [InlineData("<root/>", NativeSchemaOutcome.Valid, "")]
+ [InlineData("<root>alpha <child/> beta</root>", NativeSchemaOutcome.Invalid, null)]
+ public void ParticleFreeNamedMixed(string xml, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" type="Text"/>
+        <xs:complexType name="Text" mixed="true"/>
+      </xs:schema>
+      """;
+  AssessMixedRoot(schema, xml, expected, text);
+ }
+
+ /// <summary>Checks fixed character content under a named mixed override from anyType.</summary>
+ /// <param name="content">The supplied root content.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The original character value for valid instances.</param>
+ [Theory]
+ [InlineData("alpha <![CDATA[beta]]>", NativeSchemaOutcome.Valid, "alpha beta")]
+ [InlineData("alpha  beta", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("alpha <child/>beta", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<!-- no supplied value -->", NativeSchemaOutcome.Unsupported, null)]
+ public void ParticleFreeNamedMixedFixedOverride(string content, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" fixed="alpha beta"/>
+        <xs:complexType name="Text" mixed="true"/>
+      </xs:schema>
+      """;
+  var xml = $"""<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Text">{content}</root>""";
+  AssessMixedRoot(schema, xml, expected, text);
+ }
+
+ /// <summary>Checks that a mixed sequence is optional as a group.</summary>
+ /// <param name="xml">The instance XML.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The character value of a valid root.</param>
+ [Theory]
+ [InlineData("<root/>", NativeSchemaOutcome.Valid, "")]
+ [InlineData("<root>text</root>", NativeSchemaOutcome.Valid, "text")]
+ [InlineData("<root>a<e1/>b<e2/>c</root>", NativeSchemaOutcome.Valid, "abc")]
+ [InlineData("<root><e1/></root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root><e2/><e1/></root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root><e1/><e2/><e1/><e2/></root>", NativeSchemaOutcome.Invalid, null)]
+ public void OptionalMixedSequence(string xml, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root">
+          <xs:complexType mixed="true">
+            <xs:sequence minOccurs="0">
+              <xs:element name="e1"/>
+              <xs:element name="e2"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:schema>
+      """;
+  AssessMixedRoot(schema, xml, expected, text);
+ }
+
+ /// <summary>Compares supplied characters with a fixed value on an optional mixed sequence.</summary>
+ /// <param name="xml">The instance XML.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The original character value for valid instances.</param>
+ [Theory]
+ [InlineData("<root>a<!-- preserved -->b<![CDATA[c]]></root>", NativeSchemaOutcome.Valid, "abc")]
+ [InlineData("<root>abd</root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root> abc </root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root>a<e1/>b<e2/>c</root>", NativeSchemaOutcome.Invalid, null)]
+ public void OptionalMixedSequenceFixedValue(string xml, NativeSchemaOutcome expected, string? text)
+ {
+  AssessMixedRoot(FixedMixedSequenceSchema, xml, expected, text);
+ }
+
+ /// <summary>Reads and exports schema-supplied fixed content through both facades.</summary>
+ /// <param name="xml">The original instance.</param>
+ /// <param name="expectedExport">The expected XML after application of the fixed value.</param>
+ [Theory]
+ [InlineData("<root/>", "<root>abc</root>")]
+ [InlineData("<root><!--keep--><?keep data?></root>", "<root><!--keep--><?keep data?>abc</root>")]
+ [InlineData("<root><![CDATA[]]></root>", "<root><![CDATA[]]>abc</root>")]
+ public void OptionalMixedSequenceAppliesFixedValue(string xml, string expectedExport)
+ {
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(FixedMixedSequenceSchema, Options);
+  var data = NativeSchemaNodeDataSession.Create(FixedMixedSequenceSchema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var assessedNative = nativeSession.Assess(xml, context);
+  var assessedData = dataSession.Assess(xml, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedData.Outcome);
+  using var nativeDocument = assessedNative.Value!;
+  using var dataDocument = assessedData.Value!;
+  Assert.Equal("abc", nativeDocument.ReadRootScalar().StringValue);
+  Assert.Equal("abc", dataDocument.ReadElement([]).StringValue);
+  var nativeExport = nativeDocument.ExportXml();
+  var dataExport = dataDocument.ExportXml();
+  Assert.True(XNode.DeepEquals(XElement.Parse(expectedExport), XElement.Parse(nativeExport)));
+  Assert.True(XNode.DeepEquals(XElement.Parse(expectedExport), XElement.Parse(dataExport)));
+  var reopenedNative = nativeSession.Assess(nativeExport, context);
+  var reopenedData = dataSession.Assess(dataExport, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+  using var reopenedNativeDocument = reopenedNative.Value!;
+  using var reopenedDataDocument = reopenedData.Value!;
+  Assert.Equal("abc", reopenedNativeDocument.ReadRootScalar().StringValue);
+  Assert.Equal("abc", reopenedDataDocument.ReadElement([]).StringValue);
+ }
+
+ private const string FixedMixedSequenceSchema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" fixed="abc">
+          <xs:complexType mixed="true">
+            <xs:sequence minOccurs="0">
+              <xs:element name="e1"/>
+              <xs:element name="e2"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:schema>
+      """;
+
+ private static void AssessMixedRoot(string schema, string xml, NativeSchemaOutcome expected, string? text)
+ {
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var nativeAssessment = nativeSession.Assess(xml, context);
+  var dataAssessment = dataSession.Assess(xml, context);
+  Assert.Equal(expected, nativeAssessment.Outcome);
+  Assert.Equal(expected, dataAssessment.Outcome);
+  using var nativeDocument = nativeAssessment.Value;
+  using var dataDocument = dataAssessment.Value;
+  if (text is null)
+  {
+   Assert.Null(nativeDocument);
+   Assert.Null(dataDocument);
+   return;
+  }
+  Assert.Equal(text, nativeDocument!.ReadRootScalar().StringValue);
+  Assert.Equal(text, dataDocument!.ReadElement([]).StringValue);
+  Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nativeDocument.ExportXml())));
+  Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(dataDocument.ExportXml())));
+ }
+
  private static NativeSchemaSessionOptions Options=>new(256,256,1024,65536,2,256,1,256,1024);
  /// <summary>Gets original authored nil/empty cases on both facades and three context zones.</summary><returns>Payloads.</returns>
  public static IEnumerable<object[]> Cases(){using var d=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","MixedSequences","case-plan.json")));foreach(var r in d.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})foreach(int zone in new[]{-840,0,840})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data,zone];}

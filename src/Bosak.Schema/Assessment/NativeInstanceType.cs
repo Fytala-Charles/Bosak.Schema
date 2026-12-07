@@ -37,6 +37,9 @@
 //                      | Charles Korthout | 0.23  | 02-12-2026     | Admit list xsi:type selection through unfaceted union membership                         |
 //                      | Charles Korthout | 0.24  | 02-12-2026     | Admit union xsi:type selection through unfaceted union membership                        |
 //                      | Charles Korthout | 0.25  | 02-12-2026     | Admit integer-family instance types on built-in decimal declarations                    |
+//                      | Charles Korthout | 0.26  | 06-12-2026     | Check instance type overrides against the selected alternative.                          |
+//                      | Charles Korthout | 0.27  | 07-12-2026     | Resolve qualified named mixed types on anyType validation roots.                         |
+//                      | Charles Korthout | 0.28  | 07-12-2026     | Resolve and assess named string restrictions on undeclared validation roots.             |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -97,26 +100,26 @@ internal sealed partial class NativeDecimalSchema
     private bool IsAdmittedInstanceAttribute(XAttribute attribute) => IsNamespaceOrLocationHint(attribute) ||
         maxStringCharacters is not null && (attribute.Name == Xsi + "type" || attribute.Name == Xsi + "nil");
 
-    private NativeType ResolveInstanceTypeCore(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootScalar)
+    private NativeType ResolveInstanceTypeCore(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootOverride,
+        NativeType? selectedByAlternative)
     {
-        var declared = declaration.Type;
+        var declared = selectedByAlternative ?? declaration.Type;
         var request = element.Attribute(Xsi + "type");
         if (request is null) return declared;
         Require(maxStringCharacters is not null, "Instance type selection is outside the decimal-only profile.", NativeDecimalUnsupportedReason.Attributes);
-        Require(request.Value.Length <= 256, "Instance type QName capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-        var token = Collapse(request.Value);
-        var parts = token.Split(':');
-        Check(parts.Length is 1 or 2 && parts.All(part => part.Length != 0), "Invalid instance type QName.");
-        try { foreach (var part in parts) XmlConvert.VerifyNCName(part); }
-        catch (Exception error) when (error is XmlException or ArgumentException)
-        { throw new NativeProfileException(NativeOutcome.Invalid, "Invalid instance type QName."); }
-        var ns = parts.Length == 1 ? element.GetDefaultNamespace().NamespaceName : element.GetNamespaceOfPrefix(parts[0])?.NamespaceName;
-        Check(ns is not null, "Instance type prefix is unbound.");
+        var requested = ReadInstanceTypeName(element, request);
+        var ns = requested.NamespaceName;
         if (declared.IsAnyType)
         {
-            var name = parts[^1];
+            var name = requested.LocalName;
             if (ns == Xs.NamespaceName && name == "anyType") return declared;
-            if (allowAnyTypeRootScalar && ns == Xs.NamespaceName && name is not ("anySimpleType" or "untypedAtomic") &&
+            if (allowAnyTypeRootOverride && instanceTypes.TryGetValue(requested, out var mixed) &&
+                mixed.IsParticleFreeMixed)
+            {
+                CheckInstanceRestrictionAllowed(declaration);
+                return mixed;
+            }
+            if (allowAnyTypeRootOverride && ns == Xs.NamespaceName && name is not ("anySimpleType" or "untypedAtomic") &&
                 instanceTypes.TryGetValue(Xs + name, out var atomic) && !atomic.IsComplex && !atomic.IsCompound)
             {
                 CheckInstanceRestrictionAllowed(declaration);
@@ -125,9 +128,9 @@ internal sealed partial class NativeDecimalSchema
             throw new NativeProfileException(NativeOutcome.Unsupported,
                 "The anyType instance type is outside the root atomic selection profile.", NativeDecimalUnsupportedReason.ValueType);
         }
-        if (!instanceTypes.TryGetValue(XName.Get(parts[^1], ns!), out var selected))
+        if (!instanceTypes.TryGetValue(requested, out var selected))
         {
-            if (ns == Xs.NamespaceName && KnownBuiltinNames.Contains(parts[^1]))
+            if (ns == Xs.NamespaceName && KnownBuiltinNames.Contains(requested.LocalName))
                 throw new NativeProfileException(NativeOutcome.Unsupported, "Known instance type is outside the native profile.", NativeDecimalUnsupportedReason.ValueType);
             throw new NativeProfileException(NativeOutcome.Invalid, "Instance type is absent from the closed schema.");
         }
@@ -154,6 +157,52 @@ internal sealed partial class NativeDecimalSchema
         Require(selected.IsCompound == declared.IsCompound, "Instance type changes compound variety.", NativeDecimalUnsupportedReason.ValueType);
         Require(selected.InterchangeKind == declared.InterchangeKind, "Instance type changes interchange representation.", NativeDecimalUnsupportedReason.ValueType);
         return selected;
+    }
+
+    private static XName ReadInstanceTypeName(XElement element, XAttribute request)
+    {
+        Require(request.Value.Length <= 256, "Instance type QName capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var token = Collapse(request.Value);
+        var parts = token.Split(':');
+        Check(parts.Length is 1 or 2 && parts.All(part => part.Length != 0), "Invalid instance type QName.");
+        try { foreach (var part in parts) XmlConvert.VerifyNCName(part); }
+        catch (Exception error) when (error is XmlException or ArgumentException)
+        { throw new NativeProfileException(NativeOutcome.Invalid, "Invalid instance type QName."); }
+        var ns = parts.Length == 1 ? element.GetDefaultNamespace().NamespaceName : element.GetNamespaceOfPrefix(parts[0])?.NamespaceName;
+        Check(ns is not null, "Instance type prefix is unbound.");
+        return XName.Get(parts[^1], ns!);
+    }
+
+    private static bool IsTypeOnlyString(XName name, NativeType type) =>
+        name.Namespace != Xs && type.IsString && type.TextKind == NativeTextKind.String;
+
+    private NativeElementState AssessTypeOnlyRoot(XElement element, NativePatternBudget patternBudget)
+    {
+        var request = element.Attribute(Xsi + "type");
+        Require(request is not null, "A type-only schema requires xsi:type on the validation root.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var name = ReadInstanceTypeName(element, request!);
+        if (!instanceTypes.TryGetValue(name, out var selected))
+            throw new NativeProfileException(NativeOutcome.Invalid, "Instance type is absent from the closed schema.");
+        Require(IsTypeOnlyString(name, selected) && element.Attribute(Xsi + "nil") is null,
+            "The type-only profile supports named string restrictions without xsi:nil.", NativeDecimalUnsupportedReason.ValueType);
+        Check(element.Attributes().All(IsAdmittedInstanceAttribute), "A simple type cannot govern application attributes.");
+        Check(!element.HasElements, "Simple root cannot contain child elements.");
+
+        var normalized = AssessStringValue(element.Value, selected, patternBudget);
+        return new NativeElementState(null, null, normalized, NormalizedStringValue: normalized)
+            { OriginalName = element.Name, EffectiveType = selected };
+    }
+
+    private string AssessStringValue(string text, NativeType type, NativePatternBudget patternBudget)
+    {
+        Require(text.Length <= maxStringCharacters!.Value, "String capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        Require(!IsIdentityAtomic(type) || text.Length <= 256, "Identity lexical capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var normalized = NativeTextRules.Normalize(text, type.TextWhitespace);
+        Check(NativeTextRules.Accepts(normalized, type.TextKind), "Invalid text datatype lexical value.");
+        Check(type.TextFacets?.Accepts(normalized, patternBudget) ?? true, "Text facet violation.");
+        Check(type.StringFacets?.Accepts(normalized, patternBudget) ?? true, "String facet violation.");
+        return normalized;
     }
 
     private static void CheckInstanceRestrictionAllowed(NativeDeclaration declaration)

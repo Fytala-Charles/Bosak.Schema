@@ -13,6 +13,9 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-11-2026     | Implement internal native decimal Core adapter                                                 |
 //                      | Charles Korthout | 0.2   | 15-11-2026     | Qualify remaining bounded admission, expiry and failure-cleanup controls                    |
+//                      | Charles Korthout | 0.3   | 07-12-2026     | Verify declaration-free root provenance and patterned string assessment.                  |
+//                      | Charles Korthout | 0.4   | 07-12-2026     | Verify constraint owner, selected scalar type and nested refusal.                         |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Verify schema-supplied text, original-node identity and bounded export retry.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -32,6 +35,126 @@ public sealed class NativeSchemaAdapterTests
 {
     private static SchemaQueryLimits Limits => new(1, 4, 1, 256, 256);
     private static readonly Episode Context = new(new DateTimeOffset(2026, 11, 15, 12, 0, 0, TimeSpan.Zero), 60);
+
+    /// <summary>Checks schema-supplied mixed text without changing the assessed node or its children.</summary>
+    [Fact]
+    public void MixedFixedValue_PreservesCapturedIdentity()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" fixed="abc">
+                <xs:complexType mixed="true"><xs:sequence minOccurs="0">
+                  <xs:element name="e1"/><xs:element name="e2"/>
+                </xs:sequence></xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var provider = new NativeSchemaProvider(compiled.Value!);
+        using var session = Session(provider);
+        using var input = Input("<root><!--keep--><?keep yes?></root>");
+        var root = input.Root;
+        var rawXml = root.ToXmlString();
+        var result = Assess(session, input);
+        Assert.Equal(SchemaAssessmentStatus.Valid, result.Status);
+        Assert.Same(root, result.ValidatedRoot);
+        var facts = Assert.Single(result.ElementFacts);
+        Assert.Same(provider.RootDeclaration, facts.Declaration);
+        Assert.Equal("abc", facts.SchemaSpecifiedText);
+        var atom = Assert.Single(facts.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.Equal("abc", atom.Value.StringValue);
+        Assert.Equal("abc", root.StringValue);
+        Assert.Equal(rawXml, root.ToXmlString());
+        var exported = NativeBoundedTextWriter.Export(input, 1024, default);
+        Assert.True(XNode.DeepEquals(XElement.Parse("<root><!--keep--><?keep yes?>abc</root>"), XElement.Parse(exported)));
+        Assert.Throws<NotSupportedException>(() => NativeBoundedTextWriter.Export(input, 8, default));
+        Assert.Equal(rawXml, root.ToXmlString());
+        Assert.Equal(exported, NativeBoundedTextWriter.Export(input, 1024, default));
+    }
+
+    /// <summary>Checks that a global self constraint follows its declaring element and actual type.</summary>
+    /// <param name="category">The identity-constraint category.</param>
+    [Theory]
+    [InlineData("key")]
+    [InlineData("unique")]
+    public void SelfIdentityConstraint_UsesOwningDeclaration(string category)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"/>
+              <xs:element name="owner">
+                <xs:{category} name="self"><xs:selector xpath="."/><xs:field xpath="."/></xs:{category}>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        Assert.Equal(NativeOutcome.Valid, plan.Assess("<root/>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, plan.Assess("<owner>text</owner>").Outcome);
+        Assert.Equal(NativeOutcome.Unsupported, plan.Assess("<root><owner/></root>").Outcome);
+
+        const string typed = """
+            <owner xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="xs:string"/>
+            """;
+        var assessment = plan.Assess(typed);
+        Assert.Equal(NativeOutcome.Valid, assessment.Outcome);
+        var state = Assert.Single(assessment.Value!.Elements);
+        Assert.Same(plan.Roots.Single(owner => owner.Root.Name == "owner").Root, state.Declaration);
+        Assert.True(state.Declaration!.Type.IsAnyType);
+        Assert.Same(plan.StringType, state.GoverningType);
+        Assert.Equal("", state.StringValue);
+    }
+
+    /// <summary>Checks type assignment and declaration absence on a type-only validation root.</summary>
+    /// <param name="instance">The root XML.</param>
+    /// <param name="expected">The expected assessment status.</param>
+    [Theory]
+    [InlineData("""<item xmlns:t="urn:types" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="t:Test">1</item>""", SchemaAssessmentStatus.Valid)]
+    [InlineData("""<item xmlns:t="urn:types" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="t:Test">3</item>""", SchemaAssessmentStatus.Invalid)]
+    [InlineData("""<item xmlns:t="urn:types" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="t:Missing">1</item>""", SchemaAssessmentStatus.Invalid)]
+    [InlineData("<item>1</item>", SchemaAssessmentStatus.Unsupported)]
+    public void TypeOnlyRoot_KeepsNamedTypeAndNoDeclaration(string instance, SchemaAssessmentStatus expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:types">
+              <xs:simpleType name="Test">
+                <xs:restriction base="xs:string"><xs:pattern value="1|2"/></xs:restriction>
+              </xs:simpleType>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var provider = new NativeSchemaProvider(compiled.Value!);
+        Assert.Equal(SchemaResultKind.NotFound, provider.ResolveElementDeclaration(new("", "item"), default).Kind);
+        using var session = Session(provider);
+        using var input = Input(instance);
+        var result = Assess(session, input);
+        Assert.Equal(expected, result.Status);
+        if (expected != SchemaAssessmentStatus.Valid)
+        {
+            Assert.Empty(result.Facts);
+            return;
+        }
+
+        var facts = Assert.Single(result.Facts);
+        Assert.Null(facts.Declaration);
+        Assert.Same(provider.ResolveType(new("urn:types", "Test"), default).Value, facts.Type);
+        using var snapshot = Open(session, input, result);
+        session.Run([snapshot], operation =>
+        {
+            var value = operation.ReadTypedValue(snapshot, facts.ReadTypedValue(default).Value).Value;
+            Assert.Equal("1", value.StringValue);
+            Assert.True(SchemaAtomics.TryGetProvenance(value, out var provenance));
+            Assert.Same(facts.Type, provenance!.ActualType);
+            Assert.Equal(XdmValueKind.String, value.Kind);
+            Assert.NotEqual("untypedAtomic", value.SchemaTypeName);
+            return 0;
+        });
+    }
 
     /// <summary>Runs native structural assessment and an actual scalar identity session.</summary>
     [Fact]

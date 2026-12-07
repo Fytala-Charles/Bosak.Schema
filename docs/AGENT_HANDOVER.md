@@ -2164,3 +2164,79 @@ The package qualification is pushed at 91b45f9e. The local release draft records
 ## Beta.8 source merge and controller draft - 6 December 2026
 
 PR #175 merged into main at c9c57fc3 and preserves the exact qualified source pin. The controller update is prepared locally with beta.8 and the verified test totals. The reviewed source tag and hosted preparation are pending. [Release preparation](schema-056-beta8-readiness/README.md)
+
+## Beta.8 hosted preparation verification - 6 December 2026
+
+The release controller merged at ac8d7f99. Hosted preparation 47647990333 passed with publication disabled, and the independently reproduced manifest and exact package replay are recorded. Publication remains pending a separate decision. [Hosted preparation receipt](schema-056-beta8-readiness/HOSTED-PREPARATION.json)
+
+## Bosak.Schema beta.8 published - 6 December 2026
+
+NuGet publication run 47649903920 published the reviewed beta.8 archive. The downloaded registry package passes repository-signature verification and matches all sealed entries. The public GitHub prerelease uses the reviewed source tag. [Publication receipt](schema-056-beta8-readiness/PUBLICATION.json)
+
+## Published beta.8 package consumer verification - 6 December 2026
+
+The beta.8 publication record is pushed at 8c7499c4. A clean NuGet-only consumer restore passed 30,392 tests and verified the loaded Schema assembly and all nine Core archives. Next isolate wild080, the pinned case where a skip wildcard follows a date particle and matches a name with a distinct global declaration. [Registry consumer receipt](schema-056-beta8-readiness/REGISTRY-CONSUMER.json)
+
+## wild080 skip-wildcard preflight - 6 December 2026
+
+The registry consumer receipt is pushed at f46c8d18. The wild080 probes isolate two compile blockers. First qualify the date and required local skip particle, then qualify the separate global unconditional type alternative. [Preflight and evidence](expanded-conformance/WILD080-NEXT-CONTRACT.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The local skip particle follows pushed preflight commit `ea012d3d`. Next qualify the global unconditional integer type alternative and replay the unchanged wild080 fixture. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The local alternative implementation follows pushed skip-particle commit `1d856ce7`. Next isolate the positive and negative valueConstraint00801m1 fixtures, which combine a fixed implicit-anyType root with a named empty mixed complex type. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
+
+## Fixed implicit anyType and named mixed type preflight - 6 December 2026
+
+The wild080 alternative is pushed at d5ef1db1. Both fixed-value fixtures stop at the named mixed type compile guard. The fixed implicit xs:anyType control already accepts matching text and rejects mismatched text across both facades. Next qualify a directly declared particle-free mixed type, then replay both originals. [Preflight and evidence](expanded-conformance/FIXED-ANYTYPE-NEXT-CONTRACT.md)
+
+## Named mixed types without explicit particles - 7 December 2026
+
+The fixed-value preflight is pushed at 1db258ae. The local mixed type implementation reuses the bounded nested sequence assessment and preserves original mixed type identity. Both original W3C instances reach assessment and remain Unsupported at named xsi:type selection from xs:anyType. The next slice should qualify that selection and enforce the fixed constraint against the effective mixed type. [Adoption and fixture replay](expanded-conformance/PARTICLE-FREE-MIXED-ADOPTION.md)
+
+## Fixed anyType roots with a named mixed xsi:type - 7 December 2026
+
+The particle-free named mixed type is pushed at 392d37a7. The local override candidate matches both original W3C fixed-value fixtures through both facades. Next isolate ST_targetNS00101m, whose schema declares a named restriction without a global element declaration. [Adoption and fixture replay](expanded-conformance/FIXED-ANYTYPE-MIXED-ADOPTION.md)
+
+## Type-only patterned xsi:type preflight - 7 December 2026
+
+The fixed anyType mixed override is pushed at 60b62909. The ST_targetNS00101m originals assemble and stop at the required root declaration guard. Declared-root controls verify the original relative namespace and distinguish the existing pattern and derived xsi:type evaluation. Next qualify selection of a named string restriction as the governing type with no element declaration. [Preflight and evidence](expanded-conformance/TYPE-ONLY-PATTERN-NEXT-CONTRACT.md)
+
+## Patterned string types on undeclared validation roots - 7 December 2026
+
+The type-only preflight is pushed at 44e248dc. The local candidate matches both original ST_targetNS00101m instances through both facades. Two additional type-only positives also match in the frozen replay. Next refresh the residual gap inventory using the closed catalogs to account for the original dependencies. [Adoption and verification](expanded-conformance/TYPE-ONLY-PATTERN-ADOPTION.md)
+
+## Remaining catalog gaps - 7 December 2026
+
+The type-only implementation is pushed at 5932ab78. The refreshed 748-case inventory gives 744 matches and four Unsupported outcomes after catalog replay. Next isolate the separate self-key and self-unique owners in name00504m1 and name00504m3. [Gap inventory and evidence](expanded-conformance/REMAINING-CATALOG-GAPS.md)
+
+## Self-selecting global identity constraint preflight - 7 December 2026
+
+The refreshed catalog inventory is pushed at c96da21d. The name00504m probes reproduce native compilation refusal with either constraint owner alone. Next bind self keys and unique constraints to their original global declarations and verify the actual governing type when the owner is assessed. [Preflight and evidence](expanded-conformance/SELF-IDENTITY-NEXT-CONTRACT.md)
+
+## Self-selecting global identity constraints - 7 December 2026
+
+The identity-constraint preflight is pushed at 49d4ef9e. The local candidate matches both original name00504m positives and all direct-owner controls. The 748-case replay with retained catalogs now has two Unsupported outcomes. Next isolate fixed-value compilation and empty-instance assessment in isDefault076.v. [Adoption and verification](expanded-conformance/SELF-IDENTITY-ADOPTION.md)
+
+## Optional mixed sequence and fixed-value preflight - 7 December 2026
+
+The self-identity implementation is pushed at 4a711e81. The isDefault076 controls isolate three boundaries: optional group compilation, fixed constraints on mixed types, and application to empty content. First qualify the optional sequence as a unit with the fixed constraint removed from diagnostic controls. [Preflight and evidence](expanded-conformance/OPTIONAL-MIXED-FIXED-NEXT-CONTRACT.md)
+
+## Optional mixed sequence - 7 December 2026
+
+The fixed-value preflight is pushed at bc63e794. The local candidate validates the optional sequence as a unit and preserves all frozen and retained-catalog outcomes. The original isDefault076.v still stops at the mixed fixed declaration. Next qualify fixed declarations on this emptiable mixed type with supplied character content. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-SEQUENCE-ADOPTION.md)
+
+## Fixed mixed value with supplied content - 7 December 2026
+
+The optional-sequence implementation is pushed at b3d40181. The local candidate accepts the fixed declaration and enforces exact matching for supplied character content. The original isDefault076.v now compiles and reaches the empty-content application guard. Next qualify application of the fixed value with original-node provenance and export behavior. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)
+
+## Applied fixed value on an empty optional mixed root - 7 December 2026
+
+The supplied-content implementation is pushed at 1b38e455. The local candidate validates isDefault076.v, exposes its schema-supplied value, and exports an augmented copy. Next qualify a prerelease candidate against published beta.8 and document the outstanding notation expectation. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Beta.9 local candidate qualification - 7 December 2026
+
+The fixed-value application is pushed at e8924938. The local beta.9 archive is built from that commit. It improves the frozen catalog-adjusted comparison from 737 to 747 matches with the same public signatures and signed Core archives as beta.8. Next review the source for main and prepare the controller for hosted qualification. [Candidate qualification](schema-056-beta9-readiness/README.md)

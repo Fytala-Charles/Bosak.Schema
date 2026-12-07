@@ -1912,3 +1912,39 @@ The direct product extension validates the inherited scalar prefix before the tw
 ## Concrete string and date extensions of the abstract media type - 6 December 2026
 
 The bounded product profile admits concrete media types with required string and date suffixes over the abstract product extension. ID uniqueness applies across all choices and extension branches. [Adoption and verification](coverage-driven-400/PRODUCT-MEDIA-ADOPTION.md)
+
+## Required local skip particle after a date - 6 December 2026
+
+The native profile can assess a required built-in date followed by one text-only local skip wildcard leaf, including a leaf whose name also has a global declaration. [Adoption and verification](expanded-conformance/WILD080-SKIP-ADOPTION.md)
+
+## Global unconditional integer type alternative - 6 December 2026
+
+The bounded global default integer alternative applies when the declaration is used as the validation root. A same-name skip occurrence retains its untyped value and has no governing declaration. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
+
+## Named mixed types without explicit particles - 7 December 2026
+
+Both native facades can assess a directly declared named mixed type with no particles or attribute uses. The element accepts character content or an empty instance and rejects element children. Its aggregate text is available through the existing untypedAtomic value surface. [Scope and fixture replay](expanded-conformance/PARTICLE-FREE-MIXED-ADOPTION.md)
+
+## Fixed anyType roots with a named mixed xsi:type - 7 December 2026
+
+Both facades can select a named mixed type with no particles or attribute uses from an anyType validation root. When the original root declaration carries a fixed value, the supplied character content must match exactly. A fixed value on an empty instance requires augmentation and reports Unsupported. [Scope and fixture replay](expanded-conformance/FIXED-ANYTYPE-MIXED-ADOPTION.md)
+
+## Patterned string types on undeclared validation roots - 7 December 2026
+
+Both native facades can assess a root against a schema-defined named string restriction identified by xsi:type in a type-only schema. The root facts retain the original name and governing type with no element declaration. An absent xsi:type reports Unsupported and an unknown type in the closed schema reports Invalid. [Scope and verification](expanded-conformance/TYPE-ONLY-PATTERN-ADOPTION.md)
+
+## Self-selecting global identity constraints - 7 December 2026
+
+Both facades support a single named key or unique with a self selector and self field on an implicit-anyType global when used as the validation root. The field rejects an effective anyType and accepts an admitted simple override. The constraint remains scoped to its declaring element. [Scope and verification](expanded-conformance/SELF-IDENTITY-ADOPTION.md)
+
+## Optional sequences on inline mixed roots - 7 December 2026
+
+Both facades support a single optional sequence of two required local anyType or string particles on an admitted inline mixed root. A root can omit both children or contain both once in schema order. Character data is permitted in either form and contributes to the existing mixed aggregate. [Scope and replay](expanded-conformance/OPTIONAL-MIXED-SEQUENCE-ADOPTION.md)
+
+## Fixed values on optional mixed sequences - 7 December 2026
+
+Both facades accept a fixed declaration on the supported optional mixed root shape. Supplied character content must match the fixed value exactly, and element children are invalid. Fixed-value application for empty roots is described in the following section. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)
+
+## Fixed value application on an empty optional mixed root - 7 December 2026
+
+Both facades expose the schema-supplied fixed value through their existing root value reads. Export writes the applied text after any original comments or processing instructions, and reassessing that export returns the same value. The original captured node retains its physical content and identity. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)

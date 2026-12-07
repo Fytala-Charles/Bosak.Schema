@@ -1,0 +1,504 @@
+{
+  "schemaAssemblySha256": "a67f06d9ca45e76e07c80066f1fb45eafcf2d9719b727d3e4226e1cd193f1989",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "facadeRows": [
+    {
+      "id": "original-p",
+      "stage": "diagnostic",
+      "caseId": "original-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "original-p",
+      "stage": "diagnostic",
+      "caseId": "original-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "relative-declared-test-p",
+      "stage": "diagnostic",
+      "caseId": "relative-declared-test-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "relative-declared-test-p",
+      "stage": "diagnostic",
+      "caseId": "relative-declared-test-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-type-only-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-type-only-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-type-only-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-type-only-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-self-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-self-override-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-self-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-self-override-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-override-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-override-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-no-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-no-override-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-no-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-no-override-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-anytype-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-anytype-override-p",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Unsupported",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-anytype-override-p",
+      "stage": "diagnostic",
+      "caseId": "absolute-anytype-override-p",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Unsupported",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "original-n",
+      "stage": "diagnostic",
+      "caseId": "original-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "original-n",
+      "stage": "diagnostic",
+      "caseId": "original-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "relative-declared-test-n",
+      "stage": "diagnostic",
+      "caseId": "relative-declared-test-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "relative-declared-test-n",
+      "stage": "diagnostic",
+      "caseId": "relative-declared-test-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-type-only-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-type-only-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-type-only-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-type-only-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-self-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-self-override-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-test-self-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-test-self-override-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-override-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-override-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Invalid",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-no-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-no-override-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-declared-string-no-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-declared-string-no-override-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Valid",
+      "xmlEqual": true,
+      "error": null
+    },
+    {
+      "id": "absolute-anytype-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-anytype-override-n",
+      "data": false,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Unsupported",
+      "xmlEqual": null,
+      "error": null
+    },
+    {
+      "id": "absolute-anytype-override-n",
+      "stage": "diagnostic",
+      "caseId": "absolute-anytype-override-n",
+      "data": true,
+      "assembly": "Valid",
+      "assemblyDiagnostic": null,
+      "compile": "Valid",
+      "nativeDiagnostic": null,
+      "assessment": "Unsupported",
+      "xmlEqual": null,
+      "error": null
+    }
+  ],
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": [
+        {
+          "before": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_n",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_n",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "SType/st_targetns00201m/ST_targetNS00201m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_targetns00201m/ST_targetNS00201m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "SType/st_name00401m/ST_name00401m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_name00401m/ST_name00401m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    }
+  ]
+}

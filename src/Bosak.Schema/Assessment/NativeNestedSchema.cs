@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.33 | 26-11-2026     | Preserve attribute facts on admitted nested empty complex owners |
 //                      | Charles Korthout | 0.34 | 26-11-2026     | Admit text-only anyType sequence terminals and refuse unqualified wildcard content |
 //                      | Charles Korthout | 0.35 | 26-11-2026     | Assess known global declarations beneath anyType without inventing wildcard-use components |
+//                      | Charles Korthout | 0.102 | 07-12-2026     | Compile named mixed types with an effective empty sequence.                              |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.42 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
@@ -114,6 +115,12 @@
 //                      | Charles Korthout | 0.98  | 06-12-2026     | Compile the bounded repeated choice of closed product records.                           |
 //                      | Charles Korthout | 0.99  | 06-12-2026     | Reuse original product declarations in the direct extension.                             |
 //                      | Charles Korthout | 0.100 | 06-12-2026     | Qualify concrete string and date extensions of abstract media.                           |
+//                      | Charles Korthout | 0.101 | 06-12-2026     | Keep the global default alternative scoped to validation roots.                          |
+//                      | Charles Korthout | 0.103 | 07-12-2026     | Identify qualified particle-free named mixed types during compilation.                   |
+//                      | Charles Korthout | 0.104 | 07-12-2026     | Bind a self-selecting key or unique to its original global declaration.                  |
+//                      | Charles Korthout | 0.105 | 07-12-2026     | Preserve optional group occurrence on a bounded mixed root sequence.                     |
+//                      | Charles Korthout | 0.106 | 07-12-2026     | Bind bounded fixed content to the optional mixed root declaration.                       |
+//                      | Charles Korthout | 0.107 | 07-12-2026     | Scope empty fixed-value application to the admitted mixed validation root.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -144,8 +151,10 @@ internal sealed partial class NativeDecimalSchema
     private ImmutableArray<SharedRootKey> sharedRootKeys = [];
     private sealed record SharedRootKeyReference(NativeDeclaration Owner, int FieldOffset, int KeyIndex);
     private ImmutableArray<SharedRootKeyReference> sharedRootKeyReferences = [];
+    private bool optionalMixedSequence;
+    private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty;
+        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -319,6 +328,10 @@ internal sealed partial class NativeDecimalSchema
         type.Element(Xs + "complexContent")?.Element(Xs + "restriction") is { } restriction &&
         restriction.Element(Xs + "sequence") is not null ? restriction : null;
 
+    private static XElement? FindSelfIdentityConstraint(XElement element) =>
+        element.Attribute("type") is null && Elements(element) is [var constraint] &&
+        (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") ? constraint : null;
+
     private static XElement[] RootIdentityConstraints(XElement element)
     {
         if (element.Name != Xs + "element" || element.Attribute("type") is not null) return [];
@@ -383,7 +396,8 @@ internal sealed partial class NativeDecimalSchema
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
         if (types.Any(t => NamedSequenceRestriction(t) is not null) ||
-            schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0)) return true;
+            schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0 ||
+                FindSelfIdentityConstraint(e) is not null)) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -490,7 +504,11 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(element!);
             NativeDecimalSchema plan;
             NativeDecimalSchema? scalarRoot;
-            if (affiliations.TryGetValue(key, out var heads))
+            if (FindSelfIdentityConstraint(element!) is { } selfConstraint)
+            {
+                scalarRoot = CompileSelfIdentityConstraint(element!, selfConstraint);
+            }
+            else if (affiliations.TryGetValue(key, out var heads))
             {
                 var firstHeadType = ResolveElement(heads[0]).Root.Type;
                 Require(!firstHeadType.IsComplex, "The substitution head must have an admitted simple type.", NativeDecimalUnsupportedReason.ValueType);
@@ -515,7 +533,10 @@ internal sealed partial class NativeDecimalSchema
             Require(scalarRoot is not null || element!.Attribute("block") is null,
                 "Block is supported only on global simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Require(scalarRoot is not null || !HasValueConstraint(element!), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(scalarRoot is not null || !HasValueConstraint(element!) ||
+                element!.Attribute("fixed") is not null &&
+                element.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Attribute("minOccurs") is not null,
+                "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;
             else if (element!.Attribute("type") is not null)
             {
@@ -536,10 +557,35 @@ internal sealed partial class NativeDecimalSchema
                 if (constraints is [var constraint]) CompileRootIdentityConstraint(element!, complex, constraint, plan);
                 else if (constraints.Length >= 2) CompileSharedRootKeys(element!, complex, constraints, plan);
             }
+            Require(scalarRoot is not null || !HasValueConstraint(element!) || plan.optionalMixedSequence,
+                "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
             substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
+
+        NativeDecimalSchema CompileSelfIdentityConstraint(XElement element, XElement constraint)
+        {
+            Attributes(element, "name");
+            Attributes(constraint, "name");
+            var members = Elements(constraint);
+            Require(members is [_, _] && members[0].Name == Xs + "selector" && members[1].Name == Xs + "field",
+                "A self identity constraint requires one selector and one field.", NativeDecimalUnsupportedReason.DeclarationShape);
+            foreach (var member in members)
+            {
+                Attributes(member, "xpath");
+                var path = (string?)member.Attribute("xpath") ?? "";
+                Require(path.Length <= 256, "Identity constraint path capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Require(Collapse(path) == "." && Elements(member).Count == 0,
+                    "The identity constraint selector and field must both be self steps.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+
+            var name = Name(constraint);
+            Check(identityNames.Add(name), "Duplicate identity-constraint name.");
+            var plan = CompileAnyTypeTerminal(element, Name(element), 1, 1, targetNamespace, limits);
+            plan.selfIdentityConstraint = XName.Get(name, targetNamespace);
+            return plan;
+        }
 
         void CompileSharedRootKeys(XElement element, XElement complex, XElement[] constraints, NativeDecimalSchema plan)
         {
@@ -830,6 +876,49 @@ internal sealed partial class NativeDecimalSchema
             if (root.Type.MixedContent)
             {
                 var mixedMembers = Elements(complex);
+                if (mixedMembers is [var optionalSequence] && optionalSequence.Name == Xs + "sequence" &&
+                    optionalSequence.Attribute("minOccurs") is not null)
+                {
+                    Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                        schema.Attribute("defaultAttributes") is null,
+                        "An optional mixed sequence requires a direct inline root.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(optionalSequence, "minOccurs", "maxOccurs");
+                    Require(Occurs(optionalSequence, "minOccurs", 1) == 0 && Occurs(optionalSequence, "maxOccurs", 1) == 1,
+                        "An optional mixed sequence permits zero or one group.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    var requiredMembers = Elements(optionalSequence);
+                    Require(requiredMembers.Count == 2 && requiredMembers.All(member =>
+                        member.Name == Xs + "element" && member.Attribute("ref") is null &&
+                        Elements(member).Count == 0 &&
+                        (IsAnyTypeElement(member) || ResolveTypeName(member) == Xs + "string")),
+                        "An optional mixed sequence requires two local anyType or string particles.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    foreach (var member in requiredMembers)
+                        Attributes(member, "name", "type", "form", "minOccurs", "maxOccurs");
+                    var requiredChildren = CompileParticles(requiredMembers.ToArray());
+                    Require(requiredChildren.All(child => child is { MinOccurs: 1, MaxOccurs: 1 }),
+                        "Members of an optional mixed sequence must each occur exactly once.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    if (complex.Parent!.Attribute("fixed") is not null)
+                        root = new NativeDeclaration(root.Name, root.Type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri)
+                        {
+                            ValueConstraint = CompileValueConstraint(complex.Parent, root.Type, allowFixedMixed: true)
+                        };
+
+                    return new NativeDecimalSchema(root, requiredChildren, [], limits)
+                    {
+                        NestedProfile = true,
+                        optionalMixedSequence = true
+                    };
+                }
+
+                if (mixedMembers.Count == 0 && complex.Parent == schema && root.Type.Name is not null)
+                {
+                    root.Type.IsParticleFreeMixed = true;
+                    return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true };
+                }
+
                 Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Mixed content requires a supported sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
             if (TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
@@ -1629,6 +1718,8 @@ internal sealed partial class NativeDecimalSchema
             "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.sharedSequenceBudget,
             "Shared occurrence below the document root is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(isRoot || plan.DefaultGlobalAtomicAlternative is null,
+            "The global default alternative is outside the nested profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.HasRootIdentityConstraint,
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
@@ -1696,8 +1787,16 @@ internal sealed partial class NativeDecimalSchema
         }
         if (!effectiveType.MixedContent) foreach (var text in element.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only container contains non-whitespace text.");
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
-        states.Add(ContainerValueState(element, declaration, effectiveType));
-        var nodes = element.Elements().ToArray(); var index = 0;
+        states.Add(ContainerValueState(element, declaration, effectiveType,
+            applyMixedFixedValue: isRoot && plan.optionalMixedSequence));
+        var nodes = element.Elements().ToArray();
+        if (plan.optionalMixedSequence && nodes.Length == 0)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return;
+        }
+
+        var index = 0;
         if (plan.sharedSequenceBudget) plan.CheckSharedSequenceBudget(nodes, cancellationToken);
         var selector = plan.inheritedScalarAlternative;
         var inheritedType = selector is not null && (string?)element.Attribute(selector.Attribute) == selector.Value

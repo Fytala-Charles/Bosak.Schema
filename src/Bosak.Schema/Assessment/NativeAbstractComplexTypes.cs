@@ -14,6 +14,8 @@
 //                      | Charles Korthout | 0.1   | 27-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Pass root scope through instance type selection                                          |
 //                      | Charles Korthout | 0.3  | 01-12-2026     | Pass canonical element block flags into instance type selection                          |
+//                      | Charles Korthout | 0.4   | 06-12-2026     | Thread the selected root alternative through governing type resolution.                  |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Allow bounded mixed root selection before checking abstractness.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -40,9 +42,10 @@ internal sealed partial class NativeDecimalSchema
         abstractComplexTypes = types.ToImmutable();
     }
 
-    private NativeType ResolveInstanceType(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootScalar = false)
+    private NativeType ResolveInstanceType(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootOverride = false,
+        NativeType? selectedByAlternative = null)
     {
-        var actual = ResolveInstanceTypeCore(element, declaration, allowAnyTypeRootScalar);
+        var actual = ResolveInstanceTypeCore(element, declaration, allowAnyTypeRootOverride, selectedByAlternative);
         Check(!abstractComplexTypes.Contains(actual), "An abstract complex type cannot govern a validated element.");
         return actual;
     }
