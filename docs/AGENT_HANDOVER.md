@@ -2264,3 +2264,7 @@ The empty string-root implementation is pushed at 90c2babd. The elemQ022.v contr
 ## Referenced string child default - 7 December 2026
 
 The referenced-child preflight is pushed at f4108859. The local candidate validates elemQ022.v, preserves the original anonymous type and referenced declaration, and exports its schema-supplied value without changing the captured tree. Next isolate floating-point xsi:type and value-constraint interactions in valueConstraint01101m2 and valueConstraint00501m5. [Adoption and verification](schema-rc-readiness/REFERENCED-DEFAULT-ADOPTION.md)
+
+## Floating-point override value-constraint preflight - 7 December 2026
+
+The referenced-child default implementation is pushed at 7837596c. Both original floating-point override fixtures compile and report Unsupported on empty content. The supplied controls already enforce the selected bounds and pattern. Next preserve the schema lexical form and qualify the selected-type compatibility check for valueConstraint01101m2 before applying compatible values. [Preflight and evidence](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-NEXT-CONTRACT.md)
