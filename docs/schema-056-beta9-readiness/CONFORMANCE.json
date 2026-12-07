@@ -1,0 +1,400 @@
+{
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "beta8AssemblySha256": "a3cefe4aa11479c44d4393f84891650c611f7f69a33290c0a607574ee7c28f6d",
+  "candidateAssemblySha256": "60f2af9f351606b8f432a8c2dc63403680c69ba2880af9e525a623656331c4af",
+  "frozen": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "before": {
+        "match": 21
+      },
+      "after": {
+        "match": 21
+      },
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "before": {
+        "match": 52,
+        "unsupported": 16
+      },
+      "after": {
+        "match": 61,
+        "unsupported": 7
+      },
+      "changes": [
+        {
+          "before": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_n",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_targetns00101m/ST_targetNS00101m1_n",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "SType/st_targetns00201m/ST_targetNS00201m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_targetns00201m/ST_targetNS00201m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "SType/st_name00401m/ST_name00401m1_p",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "SType/st_name00401m/ST_name00401m1_p",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00801m1/Positive",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00801m1/Positive",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/valueconstraint00801m1/Negative",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/valueconstraint00801m1/Negative",
+            "compile": "Valid",
+            "assessment": "Invalid",
+            "reason": "Unspecified",
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "Wild/wild080/wild080.v1.xml",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "Wild/wild080/wild080.v1.xml",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/name00504m1/Positive",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/name00504m1/Positive",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        },
+        {
+          "before": {
+            "id": "ElemDecl/name00504m3/Positive",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "ElemDecl/name00504m3/Positive",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "before": {
+        "match": 57,
+        "unsupported": 4
+      },
+      "after": {
+        "match": 58,
+        "unsupported": 3
+      },
+      "changes": [
+        {
+          "before": {
+            "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+            "compile": "Unsupported",
+            "assessment": null,
+            "reason": "DeclarationShape",
+            "error": null
+          },
+          "after": {
+            "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+            "compile": "Valid",
+            "assessment": "Valid",
+            "reason": null,
+            "error": null
+          }
+        }
+      ]
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "before": {
+        "match": 597,
+        "unsupported": 1
+      },
+      "after": {
+        "match": 597,
+        "unsupported": 1
+      },
+      "changes": []
+    }
+  ],
+  "catalogObservationsPerVersion": 28,
+  "catalogAdjustedCounts": {
+    "beta8": {
+      "match": 737,
+      "unsupported": 11
+    },
+    "candidate": {
+      "match": 747,
+      "unsupported": 1
+    }
+  },
+  "catalogChanges": [
+    {
+      "before": {
+        "id": "ElemDecl/name00504m1/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m1/Positive",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Unexpected schema child structure.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      "after": {
+        "id": "ElemDecl/name00504m1/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m1/Positive",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      }
+    },
+    {
+      "before": {
+        "id": "ElemDecl/name00504m1/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m1/Positive",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Unexpected schema child structure.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      "after": {
+        "id": "ElemDecl/name00504m1/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m1/Positive",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      }
+    },
+    {
+      "before": {
+        "id": "ElemDecl/name00504m3/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m3/Positive",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Unexpected schema child structure.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      "after": {
+        "id": "ElemDecl/name00504m3/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m3/Positive",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      }
+    },
+    {
+      "before": {
+        "id": "ElemDecl/name00504m3/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m3/Positive",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Unexpected schema child structure.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      "after": {
+        "id": "ElemDecl/name00504m3/Positive",
+        "stage": "retained-catalog",
+        "caseId": "ElemDecl/name00504m3/Positive",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null
+      }
+    },
+    {
+      "before": {
+        "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "stage": "retained-catalog",
+        "caseId": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      "after": {
+        "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "stage": "retained-catalog",
+        "caseId": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "data": false,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": false,
+        "error": null
+      }
+    },
+    {
+      "before": {
+        "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "stage": "retained-catalog",
+        "caseId": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null
+      },
+      "after": {
+        "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "stage": "retained-catalog",
+        "caseId": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "data": true,
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": false,
+        "error": null
+      }
+    }
+  ]
+}

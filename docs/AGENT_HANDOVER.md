@@ -2236,3 +2236,7 @@ The optional-sequence implementation is pushed at b3d40181. The local candidate 
 ## Applied fixed value on an empty optional mixed root - 7 December 2026
 
 The supplied-content implementation is pushed at 1b38e455. The local candidate validates isDefault076.v, exposes its schema-supplied value, and exports an augmented copy. Next qualify a prerelease candidate against published beta.8 and document the outstanding notation expectation. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Beta.9 local candidate qualification - 7 December 2026
+
+The fixed-value application is pushed at e8924938. The local beta.9 archive is built from that commit. It improves the frozen catalog-adjusted comparison from 737 to 747 matches with the same public signatures and signed Core archives as beta.8. Next review the source for main and prepare the controller for hosted qualification. [Candidate qualification](schema-056-beta9-readiness/README.md)
