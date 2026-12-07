@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.24  | 02-12-2026     | Admit union xsi:type selection through unfaceted union membership                        |
 //                      | Charles Korthout | 0.25  | 02-12-2026     | Admit integer-family instance types on built-in decimal declarations                    |
 //                      | Charles Korthout | 0.26  | 06-12-2026     | Check instance type overrides against the selected alternative.                          |
+//                      | Charles Korthout | 0.27  | 07-12-2026     | Resolve qualified named mixed types on anyType validation roots.                         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -98,7 +99,7 @@ internal sealed partial class NativeDecimalSchema
     private bool IsAdmittedInstanceAttribute(XAttribute attribute) => IsNamespaceOrLocationHint(attribute) ||
         maxStringCharacters is not null && (attribute.Name == Xsi + "type" || attribute.Name == Xsi + "nil");
 
-    private NativeType ResolveInstanceTypeCore(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootScalar,
+    private NativeType ResolveInstanceTypeCore(XElement element, NativeDeclaration declaration, bool allowAnyTypeRootOverride,
         NativeType? selectedByAlternative)
     {
         var declared = selectedByAlternative ?? declaration.Type;
@@ -118,7 +119,13 @@ internal sealed partial class NativeDecimalSchema
         {
             var name = parts[^1];
             if (ns == Xs.NamespaceName && name == "anyType") return declared;
-            if (allowAnyTypeRootScalar && ns == Xs.NamespaceName && name is not ("anySimpleType" or "untypedAtomic") &&
+            if (allowAnyTypeRootOverride && instanceTypes.TryGetValue(XName.Get(name, ns!), out var mixed) &&
+                mixed.IsParticleFreeMixed)
+            {
+                CheckInstanceRestrictionAllowed(declaration);
+                return mixed;
+            }
+            if (allowAnyTypeRootOverride && ns == Xs.NamespaceName && name is not ("anySimpleType" or "untypedAtomic") &&
                 instanceTypes.TryGetValue(Xs + name, out var atomic) && !atomic.IsComplex && !atomic.IsCompound)
             {
                 CheckInstanceRestrictionAllowed(declaration);

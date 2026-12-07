@@ -132,6 +132,7 @@
 //                      | Charles Korthout | 1.91  | 06-12-2026     | Pass original attribute states through repeated choice assessment.                       |
 //                      | Charles Korthout | 1.92  | 06-12-2026     | Assess the required skip particle after its typed date.                                  |
 //                      | Charles Korthout | 1.93  | 06-12-2026     | Select the global integer alternative before assessment.                                 |
+//                      | Charles Korthout | 1.94  | 07-12-2026     | Assess a selected particle-free mixed type against its original declaration.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -692,10 +693,23 @@ internal sealed partial class NativeDecimalSchema
             if (found) CheckConcreteDeclaration(selected!.Root);
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??
-                (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootScalar: true,
+                (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootOverride: true,
                     selectedByAlternative: selected.DefaultGlobalAtomicAlternative) : null);
             if (found && selected!.Root.Type.IsAnyType && !rootType!.IsAnyType)
             {
+                if (rootType.IsParticleFreeMixed)
+                {
+                    var declaration = selected.Root;
+                    Require(declaration.ValueConstraint is not { IsFixed: false },
+                        "Default constraints on mixed instance type overrides are outside the profile.", NativeDecimalUnsupportedReason.ValueType);
+                    Check(root.Attributes().All(IsAdmittedInstanceAttribute), "The selected mixed type has no attribute uses.");
+                    _ = NilledState(root, declaration, rootType);
+                    Check(!root.HasElements, "The selected mixed type has no element particles.");
+                    var mixed = ContainerValueState(root, declaration, rootType);
+                    cancellationToken.ThrowIfCancellationRequested();
+                    return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [mixed], []));
+                }
+
                 Require(selected.Root.ValueConstraint is null,
                     "Instance type overrides on constrained anyType roots await separate qualification.", NativeDecimalUnsupportedReason.ValueType);
                 Check(root.Attributes().All(IsAdmittedInstanceAttribute), "A simple type cannot govern application attributes.");
@@ -1154,6 +1168,7 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal NativeNumericPatterns? NumericPatterns { get; } = numericPatterns;
     internal NativeType? ContentType { get; } = contentType;
     internal bool EmptyContent { get; init; }
+    internal bool IsParticleFreeMixed { get; set; }
     internal NativeStrictAttributeWildcard? AttributeWildcard { get; init; }
     internal bool MixedContent { get; } = isMixed;
     internal bool IsAnyType { get; } = isAnyType;

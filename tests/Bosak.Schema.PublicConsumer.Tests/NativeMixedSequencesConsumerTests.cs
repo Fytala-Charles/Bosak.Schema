@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify text, empty content and rejection of element children on both facades.            |
+//                      | Charles Korthout | 0.4   | 07-12-2026     | Verify exact fixed text and excluded augmentation under mixed overrides.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -42,6 +43,32 @@ public sealed class NativeMixedSequencesConsumerTests
         <xs:complexType name="Text" mixed="true"/>
       </xs:schema>
       """;
+  AssessParticleFreeMixed(schema, xml, expected, text);
+ }
+
+ /// <summary>Checks fixed character content under a named mixed override from anyType.</summary>
+ /// <param name="content">The supplied root content.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The original character value for valid instances.</param>
+ [Theory]
+ [InlineData("alpha <![CDATA[beta]]>", NativeSchemaOutcome.Valid, "alpha beta")]
+ [InlineData("alpha  beta", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("alpha <child/>beta", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<!-- no supplied value -->", NativeSchemaOutcome.Unsupported, null)]
+ public void ParticleFreeNamedMixedFixedOverride(string content, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" fixed="alpha beta"/>
+        <xs:complexType name="Text" mixed="true"/>
+      </xs:schema>
+      """;
+  var xml = $"""<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Text">{content}</root>""";
+  AssessParticleFreeMixed(schema, xml, expected, text);
+ }
+
+ private static void AssessParticleFreeMixed(string schema, string xml, NativeSchemaOutcome expected, string? text)
+ {
   var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
   var native = NativeSchemaSession.Create(schema, Options);
   var data = NativeSchemaNodeDataSession.Create(schema, Options);

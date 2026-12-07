@@ -2196,3 +2196,7 @@ The wild080 alternative is pushed at d5ef1db1. Both fixed-value fixtures stop at
 ## Named mixed types without explicit particles - 7 December 2026
 
 The fixed-value preflight is pushed at 1db258ae. The local mixed type implementation reuses the bounded nested sequence assessment and preserves original mixed type identity. Both original W3C instances reach assessment and remain Unsupported at named xsi:type selection from xs:anyType. The next slice should qualify that selection and enforce the fixed constraint against the effective mixed type. [Adoption and fixture replay](expanded-conformance/PARTICLE-FREE-MIXED-ADOPTION.md)
+
+## Fixed anyType roots with a named mixed xsi:type - 7 December 2026
+
+The particle-free named mixed type is pushed at 392d37a7. The local override candidate matches both original W3C fixed-value fixtures through both facades. Next isolate ST_targetNS00101m, whose schema declares a named restriction without a global element declaration. [Adoption and fixture replay](expanded-conformance/FIXED-ANYTYPE-MIXED-ADOPTION.md)

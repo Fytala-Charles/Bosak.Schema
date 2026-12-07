@@ -1924,3 +1924,7 @@ The bounded global default integer alternative applies when the declaration is u
 ## Named mixed types without explicit particles - 7 December 2026
 
 Both native facades can assess a directly declared named mixed type with no particles or attribute uses. The element accepts character content or an empty instance and rejects element children. Its aggregate text is available through the existing untypedAtomic value surface. [Scope and fixture replay](expanded-conformance/PARTICLE-FREE-MIXED-ADOPTION.md)
+
+## Fixed anyType roots with a named mixed xsi:type - 7 December 2026
+
+Both facades can select a named mixed type with no particles or attribute uses from an anyType validation root. When the original root declaration carries a fixed value, the supplied character content must match exactly. A fixed value on an empty instance requires augmentation and reports Unsupported. [Scope and fixture replay](expanded-conformance/FIXED-ANYTYPE-MIXED-ADOPTION.md)

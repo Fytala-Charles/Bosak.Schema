@@ -116,6 +116,7 @@
 //                      | Charles Korthout | 0.99  | 06-12-2026     | Reuse original product declarations in the direct extension.                             |
 //                      | Charles Korthout | 0.100 | 06-12-2026     | Qualify concrete string and date extensions of abstract media.                           |
 //                      | Charles Korthout | 0.101 | 06-12-2026     | Keep the global default alternative scoped to validation roots.                          |
+//                      | Charles Korthout | 0.103 | 07-12-2026     | Identify qualified particle-free named mixed types during compilation.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -833,7 +834,10 @@ internal sealed partial class NativeDecimalSchema
             {
                 var mixedMembers = Elements(complex);
                 if (mixedMembers.Count == 0 && complex.Parent == schema && root.Type.Name is not null)
+                {
+                    root.Type.IsParticleFreeMixed = true;
                     return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true };
+                }
 
                 Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Mixed content requires a supported sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
