@@ -2188,3 +2188,7 @@ The local skip particle follows pushed preflight commit `ea012d3d`. Next qualify
 ## Global unconditional integer type alternative - 6 December 2026
 
 The local alternative implementation follows pushed skip-particle commit `1d856ce7`. Next isolate the positive and negative valueConstraint00801m1 fixtures, which combine a fixed implicit-anyType root with a named empty mixed complex type. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
+
+## Fixed implicit anyType and named mixed type preflight - 6 December 2026
+
+The wild080 alternative is pushed at d5ef1db1. Both fixed-value fixtures stop at the named mixed type compile guard. The fixed implicit xs:anyType control already accepts matching text and rejects mismatched text across both facades. Next qualify a directly declared particle-free mixed type, then replay both originals. [Preflight and evidence](expanded-conformance/FIXED-ANYTYPE-NEXT-CONTRACT.md)
