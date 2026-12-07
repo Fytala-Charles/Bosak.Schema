@@ -1943,4 +1943,8 @@ Both facades support a single optional sequence of two required local anyType or
 
 ## Fixed values on optional mixed sequences - 7 December 2026
 
-Both facades accept a fixed declaration on the supported optional mixed root shape. Supplied character content must match the fixed value exactly, and element children are invalid. An empty root or a root containing only comments or empty CDATA reports Unsupported for fixed-value application. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)
+Both facades accept a fixed declaration on the supported optional mixed root shape. Supplied character content must match the fixed value exactly, and element children are invalid. Fixed-value application for empty roots is described in the following section. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)
+
+## Fixed value application on an empty optional mixed root - 7 December 2026
+
+Both facades expose the schema-supplied fixed value through their existing root value reads. Export writes the applied text after any original comments or processing instructions, and reassessing that export returns the same value. The original captured node retains its physical content and identity. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)

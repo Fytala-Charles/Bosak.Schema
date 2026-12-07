@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify exact fixed text and excluded augmentation under mixed overrides.                 |
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Verify group-level optionality and ordered singleton children.                           |
 //                      | Charles Korthout | 0.6   | 07-12-2026     | Verify exact supplied text on fixed optional mixed sequence roots.                       |
+//                      | Charles Korthout | 0.7   | 07-12-2026     | Verify fixed value reads, detached export and reassessment in both facades.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -106,12 +107,50 @@ public sealed class NativeMixedSequencesConsumerTests
  [InlineData("<root>abd</root>", NativeSchemaOutcome.Invalid, null)]
  [InlineData("<root> abc </root>", NativeSchemaOutcome.Invalid, null)]
  [InlineData("<root>a<e1/>b<e2/>c</root>", NativeSchemaOutcome.Invalid, null)]
- [InlineData("<root/>", NativeSchemaOutcome.Unsupported, null)]
- [InlineData("<root><!-- no characters --></root>", NativeSchemaOutcome.Unsupported, null)]
- [InlineData("<root><![CDATA[]]></root>", NativeSchemaOutcome.Unsupported, null)]
  public void OptionalMixedSequenceFixedValue(string xml, NativeSchemaOutcome expected, string? text)
  {
-  const string schema = """
+  AssessMixedRoot(FixedMixedSequenceSchema, xml, expected, text);
+ }
+
+ /// <summary>Reads and exports schema-supplied fixed content through both facades.</summary>
+ /// <param name="xml">The original instance.</param>
+ /// <param name="expectedExport">The expected XML after application of the fixed value.</param>
+ [Theory]
+ [InlineData("<root/>", "<root>abc</root>")]
+ [InlineData("<root><!--keep--><?keep data?></root>", "<root><!--keep--><?keep data?>abc</root>")]
+ [InlineData("<root><![CDATA[]]></root>", "<root><![CDATA[]]>abc</root>")]
+ public void OptionalMixedSequenceAppliesFixedValue(string xml, string expectedExport)
+ {
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(FixedMixedSequenceSchema, Options);
+  var data = NativeSchemaNodeDataSession.Create(FixedMixedSequenceSchema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var assessedNative = nativeSession.Assess(xml, context);
+  var assessedData = dataSession.Assess(xml, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedData.Outcome);
+  using var nativeDocument = assessedNative.Value!;
+  using var dataDocument = assessedData.Value!;
+  Assert.Equal("abc", nativeDocument.ReadRootScalar().StringValue);
+  Assert.Equal("abc", dataDocument.ReadElement([]).StringValue);
+  var nativeExport = nativeDocument.ExportXml();
+  var dataExport = dataDocument.ExportXml();
+  Assert.True(XNode.DeepEquals(XElement.Parse(expectedExport), XElement.Parse(nativeExport)));
+  Assert.True(XNode.DeepEquals(XElement.Parse(expectedExport), XElement.Parse(dataExport)));
+  var reopenedNative = nativeSession.Assess(nativeExport, context);
+  var reopenedData = dataSession.Assess(dataExport, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+  using var reopenedNativeDocument = reopenedNative.Value!;
+  using var reopenedDataDocument = reopenedData.Value!;
+  Assert.Equal("abc", reopenedNativeDocument.ReadRootScalar().StringValue);
+  Assert.Equal("abc", reopenedDataDocument.ReadElement([]).StringValue);
+ }
+
+ private const string FixedMixedSequenceSchema = """
       <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
         <xs:element name="root" fixed="abc">
           <xs:complexType mixed="true">
@@ -123,8 +162,6 @@ public sealed class NativeMixedSequencesConsumerTests
         </xs:element>
       </xs:schema>
       """;
-  AssessMixedRoot(schema, xml, expected, text);
- }
 
  private static void AssessMixedRoot(string schema, string xml, NativeSchemaOutcome expected, string? text)
  {

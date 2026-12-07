@@ -50,6 +50,7 @@
 //                      | Charles Korthout | 1.23  | 04-12-2026     | Register original particles from the global alternative plan                             |
 //                      | Charles Korthout | 1.24  | 06-12-2026     | Project NOTATION QName payloads with the correct primitive tag.                          |
 //                      | Charles Korthout | 1.25  | 07-12-2026     | Publish original named string facts without requiring a root declaration.                |
+//                      | Charles Korthout | 1.26  | 07-12-2026     | Expose schema-supplied root text to bounded facade export.                               |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -333,6 +334,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
         internal NativeSchemaInput Input { get; }
         internal NativeSessionNode Node { get; }
         internal string? NormalizedStringValue { get { Input.Check(); return state.NormalizedStringValue; } }
+        internal string? SchemaSpecifiedText { get { Input.Check(); return state.IsSchemaSpecified ? state.StringValue : null; } }
         internal ImmutableArray<int> OwnerElementPath { get { Input.Check(); return state.OwnerElementPath; } }
         internal NativeDeclaration NativeDeclaration { get { Input.Check(); return state.Declaration?.CanonicalDeclaration ?? throw new NotSupportedException("No governing declaration."); } }
         internal NativeType NativeType { get { Input.Check(); return state.GoverningType; } }

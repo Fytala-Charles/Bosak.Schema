@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Capture bounded lexical value constraints for anyType                                    |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Compare fixed decimal values with selected integer values exactly                       |
 //                      | Charles Korthout | 0.11  | 07-12-2026     | Compile mixed fixed values and distinguish empty character nodes.                  |
+//                      | Charles Korthout | 0.12  | 07-12-2026     | Share the check for supplied character or element content.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -59,10 +60,12 @@ internal sealed partial class NativeDecimalSchema
   var scratch=new NativeDeclaration("literal",type,1,1);var parser=new NativeDecimalSchema(scratch,[],[],context.Limits){maxStringCharacters=context.MaxStringCharacters};var value=parser.AssessScalar(text,scratch,context.PatternBudget,source);
   return new(fixedValue is not null,value.TypedValue,value.StringValue,value.BooleanValue,value.IntegerValue,value.DateValue,value.CalendarValue,value.InterchangeValue,type.IsCompound?value:null,value.UriValue,value.FloatingValue,value.DurationValue,value.GregorianValue);
  }
+ private static bool HasProvidedElementContent(XElement element) =>
+  element.Nodes().Any(node => node is XText { Value.Length: > 0 } or XElement);
  private static void RequireProvidedElementValue(XElement element,NativeDeclaration declaration)
  {
   if(declaration.CanonicalDeclaration.ValueConstraint is null)return;
-  Require(element.Nodes().Any(n=>n is XText { Value.Length: > 0 } or XElement),"Default/fixed application requires an augmented-node provenance contract.",NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(HasProvidedElementContent(element),"Default/fixed application requires an augmented-node provenance contract.",NativeDecimalUnsupportedReason.DeclarationShape);
  }
  private static bool ConstraintEquals(NativeValueConstraint expected,NativeElementState actual)
  {

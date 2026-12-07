@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Compare supplied anyType fixed content without augmentation                              |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Compare supplied fixed content under the selected named mixed type.                      |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Compare supplied character content for admitted mixed fixed declarations.                |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Apply a fixed mixed root value with explicit schema provenance.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -30,10 +31,19 @@ internal sealed partial class NativeDecimalSchema
  {
   var mixed=ReadMixedContent(source);return new NativeType(name,!mixed,name is null?"":ns,isMixed:mixed);
  }
- private NativeElementState ContainerValueState(XElement element,NativeDeclaration declaration,NativeType effectiveType)
+ private NativeElementState ContainerValueState(XElement element, NativeDeclaration declaration,
+  NativeType effectiveType, bool applyMixedFixedValue = false)
  {
   if (effectiveType.MixedContent && declaration.CanonicalDeclaration.ValueConstraint is { } constraint)
   {
+   if (applyMixedFixedValue && constraint is { IsFixed: true, Text: { } fixedText } &&
+    !HasProvidedElementContent(element))
+    return new NativeElementState(declaration, null, StringValue: fixedText, NormalizedStringValue: fixedText)
+    {
+     EffectiveType = effectiveType,
+     IsSchemaSpecified = true
+    };
+
    RequireProvidedElementValue(element, declaration);
    if (constraint.IsFixed) Check(!element.HasElements, "An element with a fixed value cannot have element children.");
   }

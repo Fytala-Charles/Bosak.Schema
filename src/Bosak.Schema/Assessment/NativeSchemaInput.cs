@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 19-11-2026     | Share explicit mixed scalar profile with preserved decimal compatibility                  |
 //                      | Charles Korthout | 0.4   | 19-11-2026     | Keep actual root attribute wrappers in the original guarded capture                      |
 //                      | Charles Korthout | 0.5   | 20-11-2026     | Resolve original attributes by checked captured owner index, path and expanded names     |
+//                      | Charles Korthout | 0.6   | 07-12-2026     | Export schema-supplied text without changing the captured node tree.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -62,7 +63,14 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
     internal void WriteRootTo(XmlWriter writer, CancellationToken cancellationToken)
     {
         Check(cancellationToken);
-        document.Root!.WriteTo(writer);
+        var exportRoot = document.Root!;
+        if (FactsFor(root)?.SchemaSpecifiedText is { } text)
+        {
+            exportRoot = new XElement(exportRoot);
+            exportRoot.Add(new XText(text));
+        }
+
+        exportRoot.WriteTo(writer);
         cancellationToken.ThrowIfCancellationRequested();
     }
 

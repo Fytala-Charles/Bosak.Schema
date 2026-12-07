@@ -120,6 +120,7 @@
 //                      | Charles Korthout | 0.104 | 07-12-2026     | Bind a self-selecting key or unique to its original global declaration.                  |
 //                      | Charles Korthout | 0.105 | 07-12-2026     | Preserve optional group occurrence on a bounded mixed root sequence.                     |
 //                      | Charles Korthout | 0.106 | 07-12-2026     | Bind bounded fixed content to the optional mixed root declaration.                       |
+//                      | Charles Korthout | 0.107 | 07-12-2026     | Scope empty fixed-value application to the admitted mixed validation root.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1786,7 +1787,8 @@ internal sealed partial class NativeDecimalSchema
         }
         if (!effectiveType.MixedContent) foreach (var text in element.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only container contains non-whitespace text.");
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
-        states.Add(ContainerValueState(element, declaration, effectiveType));
+        states.Add(ContainerValueState(element, declaration, effectiveType,
+            applyMixedFixedValue: isRoot && plan.optionalMixedSequence));
         var nodes = element.Elements().ToArray();
         if (plan.optionalMixedSequence && nodes.Length == 0)
         {

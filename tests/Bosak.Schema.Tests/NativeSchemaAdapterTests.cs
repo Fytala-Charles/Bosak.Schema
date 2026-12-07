@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 15-11-2026     | Qualify remaining bounded admission, expiry and failure-cleanup controls                    |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify declaration-free root provenance and patterned string assessment.                  |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify constraint owner, selected scalar type and nested refusal.                         |
+//                      | Charles Korthout | 0.5   | 07-12-2026     | Verify schema-supplied text, original-node identity and bounded export retry.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -34,6 +35,44 @@ public sealed class NativeSchemaAdapterTests
 {
     private static SchemaQueryLimits Limits => new(1, 4, 1, 256, 256);
     private static readonly Episode Context = new(new DateTimeOffset(2026, 11, 15, 12, 0, 0, TimeSpan.Zero), 60);
+
+    /// <summary>Checks schema-supplied mixed text without changing the assessed node or its children.</summary>
+    [Fact]
+    public void MixedFixedValue_PreservesCapturedIdentity()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" fixed="abc">
+                <xs:complexType mixed="true"><xs:sequence minOccurs="0">
+                  <xs:element name="e1"/><xs:element name="e2"/>
+                </xs:sequence></xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var provider = new NativeSchemaProvider(compiled.Value!);
+        using var session = Session(provider);
+        using var input = Input("<root><!--keep--><?keep yes?></root>");
+        var root = input.Root;
+        var rawXml = root.ToXmlString();
+        var result = Assess(session, input);
+        Assert.Equal(SchemaAssessmentStatus.Valid, result.Status);
+        Assert.Same(root, result.ValidatedRoot);
+        var facts = Assert.Single(result.ElementFacts);
+        Assert.Same(provider.RootDeclaration, facts.Declaration);
+        Assert.Equal("abc", facts.SchemaSpecifiedText);
+        var atom = Assert.Single(facts.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.Equal("abc", atom.Value.StringValue);
+        Assert.Equal("abc", root.StringValue);
+        Assert.Equal(rawXml, root.ToXmlString());
+        var exported = NativeBoundedTextWriter.Export(input, 1024, default);
+        Assert.True(XNode.DeepEquals(XElement.Parse("<root><!--keep--><?keep yes?>abc</root>"), XElement.Parse(exported)));
+        Assert.Throws<NotSupportedException>(() => NativeBoundedTextWriter.Export(input, 8, default));
+        Assert.Equal(rawXml, root.ToXmlString());
+        Assert.Equal(exported, NativeBoundedTextWriter.Export(input, 1024, default));
+    }
 
     /// <summary>Checks that a global self constraint follows its declaring element and actual type.</summary>
     /// <param name="category">The identity-constraint category.</param>

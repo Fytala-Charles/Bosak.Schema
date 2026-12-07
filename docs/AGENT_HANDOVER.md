@@ -2232,3 +2232,7 @@ The fixed-value preflight is pushed at bc63e794. The local candidate validates t
 ## Fixed mixed value with supplied content - 7 December 2026
 
 The optional-sequence implementation is pushed at b3d40181. The local candidate accepts the fixed declaration and enforces exact matching for supplied character content. The original isDefault076.v now compiles and reaches the empty-content application guard. Next qualify application of the fixed value with original-node provenance and export behavior. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)
+
+## Applied fixed value on an empty optional mixed root - 7 December 2026
+
+The supplied-content implementation is pushed at 1b38e455. The local candidate validates isDefault076.v, exposes its schema-supplied value, and exports an augmented copy. Next qualify a prerelease candidate against published beta.8 and document the outstanding notation expectation. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)
