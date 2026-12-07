@@ -2256,3 +2256,7 @@ The beta.9 receipts are pushed at f9534572 and the public GitHub prerelease link
 ## Empty string-root default - 7 December 2026
 
 The signed-package RC audit is pushed at c5dfe9e2. The local candidate validates valueConstraint00301m1 with its declared default, and only that result changes in the 79-case fresh replay. Next isolate elemQ022.v to separate the referenced child and anonymous type from child default application and export. [Adoption and verification](schema-rc-readiness/STRING-ROOT-DEFAULT-ADOPTION.md)
+
+## Referenced string child default preflight - 7 December 2026
+
+The empty string-root implementation is pushed at 90c2babd. The elemQ022.v controls show that original reference and anonymous restriction already compile, and an empty child with a default still reports Unsupported with either local or referenced declaration. Next qualify schema-supplied value facts and detached child export while preserving the original global and anonymous type identities. [Preflight and evidence](schema-rc-readiness/REFERENCED-DEFAULT-NEXT-CONTRACT.md)
