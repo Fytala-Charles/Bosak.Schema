@@ -46,3 +46,7 @@ Both facades now validate the original valueConstraint00501m5 and export its sch
 ## Compatible floating-point child fixed-value candidate
 
 The compatible empty fixed control now validates and exports the applied value through both facades. The fresh source audit stays at eleven matches in 79 cases. Next isolate fixed-attribute application on the original isDefault055 fixture, which compiles and reports Unsupported when its optional fixed attributes are omitted. [Adoption and verification](FLOATING-OVERRIDE-FIXED-ADOPTION.md)
+
+## Optional fixed attribute omission preflight
+
+The isDefault055 preflight isolates omitted optional fixed attributes as the next application gap. Both facades already accept matching supplied values and reject mismatches. The original, each individual omission and each single-declaration omission report Unsupported. [Controls and next implementation contract](FIXED-ATTRIBUTE-OMISSION-NEXT-CONTRACT.md)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-The floating-point default application is pushed at 9810e412. The local candidate qualifies compatible floating-point fixed values on empty children. Next isolate omitted fixed attributes in isDefault055. [Adoption and verification](../docs/schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)
+The floating-point fixed application is pushed at 61c41da3. The local isDefault055 preflight isolates omitted optional fixed attributes. Next qualify schema-supplied root attribute facts and detached export. [Controls and evidence](../docs/schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
