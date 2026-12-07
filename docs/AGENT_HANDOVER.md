@@ -2208,3 +2208,7 @@ The fixed anyType mixed override is pushed at 60b62909. The ST_targetNS00101m or
 ## Patterned string types on undeclared validation roots - 7 December 2026
 
 The type-only preflight is pushed at 44e248dc. The local candidate matches both original ST_targetNS00101m instances through both facades. Two additional type-only positives also match in the frozen replay. Next refresh the residual gap inventory using the closed catalogs to account for the original dependencies. [Adoption and verification](expanded-conformance/TYPE-ONLY-PATTERN-ADOPTION.md)
+
+## Remaining catalog gaps - 7 December 2026
+
+The type-only implementation is pushed at 5932ab78. The refreshed 748-case inventory gives 744 matches and four Unsupported outcomes after catalog replay. Next isolate the separate self-key and self-unique owners in name00504m1 and name00504m3. [Gap inventory and evidence](expanded-conformance/REMAINING-CATALOG-GAPS.md)

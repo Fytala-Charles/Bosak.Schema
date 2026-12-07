@@ -1,0 +1,633 @@
+{
+  "schemaSourceCommit": "5932ab789cb8d8388eee84c8083b212b44abc125",
+  "schemaAssemblySha256": "e5cf4561a9cefab3aed2a92647fd5866697e1014d32988f5df90ed98b0683936",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "rootOnly": {
+    "pilot": {
+      "match": 21
+    },
+    "expanded1": {
+      "match": 59,
+      "unsupported": 9
+    },
+    "expanded2": {
+      "match": 57,
+      "unsupported": 4
+    },
+    "datatype": {
+      "match": 597,
+      "unsupported": 1
+    }
+  },
+  "catalogCounts": {
+    "match": 10,
+    "unsupported": 4
+  },
+  "catalogCases": [
+    {
+      "id": "Wild/wild012/wild012.v1.xml",
+      "suite": "expanded1",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "Wild/wild012/wild012.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd": "38e13b5ecd86eee2dce3d7c32d0f5d2e6712263bb26c9d2b7fc14d029e43ee93",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd": "d9e722debf73ad70ebf70f912df9e6a7e783a60ec7a8b7c1b72df1265cadff86"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild010.v1.xml",
+      "instanceSha256": "454718a409da0856eeb38d09cbf8205c24acdf25342b65585d4b7e9b03cb3192",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "wild012inc.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "Wild/wild012/wild012.n1.xml",
+      "suite": "expanded1",
+      "expected": "invalid",
+      "rootOnly": {
+        "id": "Wild/wild012/wild012.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd": "38e13b5ecd86eee2dce3d7c32d0f5d2e6712263bb26c9d2b7fc14d029e43ee93",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd": "d9e722debf73ad70ebf70f912df9e6a7e783a60ec7a8b7c1b72df1265cadff86"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild010.n1.xml",
+      "instanceSha256": "1eb077933585d3a03edefacd83da7b787e19f2ecbe7aa1da1703f2bfd57df3ad",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "wild012inc.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild012inc.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Invalid",
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "Wild/wild011/wild011.v1.xml",
+      "suite": "expanded1",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "Wild/wild011/wild011.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd": "a6337f4ff867976e7b92e9ba7b0030d2d8c8412583093ec576c65f9eea317b92",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd": "1c087c4568a340325a0df8f64ad303a9984d80ef2004d82e0c9e1a23d379e7a9"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild009.v1.xml",
+      "instanceSha256": "454718a409da0856eeb38d09cbf8205c24acdf25342b65585d4b7e9b03cb3192",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "wild011inc.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "Wild/wild011/wild011.n1.xml",
+      "suite": "expanded1",
+      "expected": "invalid",
+      "rootOnly": {
+        "id": "Wild/wild011/wild011.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd": "a6337f4ff867976e7b92e9ba7b0030d2d8c8412583093ec576c65f9eea317b92",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd": "1c087c4568a340325a0df8f64ad303a9984d80ef2004d82e0c9e1a23d379e7a9"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/Wild/wild009.n1.xml",
+      "instanceSha256": "a9c38a382f0ea5c11623f1bbc1923d5910423fe458150076af9078e7c41bcb85",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "wild011inc.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild011inc.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Invalid",
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "VC/vc004/vc004.v1.xml",
+      "suite": "expanded1",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "VC/vc004/vc004.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc004.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc004.xsd": "cccd141104fbea86709796b9e0ba3e742068d4d1bafb4ac4660822a9952a6ef0",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc003.xsd": "58f1137fa2629b669d7c0235329e91a48421a42d338369ce039025c241e653e5"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/VC/vc003.v1.xml",
+      "instanceSha256": "6e52775eaafd4b89a4043341b6bebb72d06e25c1f44682a44ba9c192f14a0222",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc004.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "vc003.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc003.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "Open/open205/open205.v1.xml",
+      "suite": "expanded1",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "Open/open205/open205.v1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd": "d4abcf5b97153b47a2b6b031cf4cd1007fd90c8218305a9d79c370494962ff43",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205x.xsd": "cda0eccddfbea30670781c2639050c5afc27429500e8b7a54fcab2ec5481f18b"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/Open/open205.v1.xml",
+      "instanceSha256": "aeae7359a085537866e5f45f91bad9c333d1315611e21b5dfcfd54b1b8df9e89",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+          "kind": "import",
+          "namespace": "http://open205x.com/",
+          "location": "open205x.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205x.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "Open/open205/open205.n1.xml",
+      "suite": "expanded1",
+      "expected": "invalid",
+      "rootOnly": {
+        "id": "Open/open205/open205.n1.xml",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd": "d4abcf5b97153b47a2b6b031cf4cd1007fd90c8218305a9d79c370494962ff43",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205x.xsd": "cda0eccddfbea30670781c2639050c5afc27429500e8b7a54fcab2ec5481f18b"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/saxonData/Open/open205.n1.xml",
+      "instanceSha256": "4cf1a37469d3a2576ff47418e7751d7329a74c83b6802de79f0eca285ccc0746",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205.xsd",
+          "kind": "import",
+          "namespace": "http://open205x.com/",
+          "location": "open205x.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open205x.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Invalid",
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "ElemDecl/name00504m1/Positive",
+      "suite": "expanded1",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "ElemDecl/name00504m1/Positive",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m1.xsd": "f7736f1de82103464b2205e2ff6ead5891cdb651a362b51df84626a75a46ca31"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/sunData/ElemDecl/name/name00504m/name00504m1_p.xml",
+      "instanceSha256": "77483d90e31fec8729a6720d8deeb22cb9397a67343082a11e07394bca60a25c",
+      "composition": [],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Unexpected schema child structure.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "unsupported"
+    },
+    {
+      "id": "ElemDecl/name00504m3/Positive",
+      "suite": "expanded1",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "ElemDecl/name00504m3/Positive",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00504m/name00504m3.xsd": "b5b93cd0a6aa6120e7ec29a28fcc81b5e56952e68cd1544aec420f53c1a7c42e"
+      },
+      "instancePath": "docs/expanded-conformance/upstream/sunData/ElemDecl/name/name00504m/name00504m3_p.xml",
+      "instanceSha256": "4086e1bbdb7240897f979f54bb0dcc4e6aa9d98a94854fba68a7f6645f46f88d",
+      "composition": [],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Unexpected schema child structure.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "unsupported"
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+      "suite": "expanded2",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "MS-Additional2006-07-15/isDefault076/isDefault076.v",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/isdefault076.xsd": "08146d1bb7787d800f9146e5bb9326356982206422880e579c1d4618fa4da93d"
+      },
+      "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/additional/isdefault075.xml",
+      "instanceSha256": "6238462c4873df4c50bc1a901ece576b2d166b0156802c88a05a85b1f5d511c7",
+      "composition": [],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "unsupported"
+    },
+    {
+      "id": "MS-Schema2006-07-15/schE4/schE4.v",
+      "suite": "expanded2",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "MS-Schema2006-07-15/schE4/schE4.v",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd": "770015e8779fe7635d7ba1dca6a4515ef75538e5e843029844bd90791b62ab98"
+      },
+      "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/schema/schE4.xml",
+      "instanceSha256": "995d4470e289a66ee65ff73a71b3473d220e00ad357b7cc5da0f781190e39217",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/schema/schE4.xsd",
+          "kind": "import",
+          "namespace": "foo",
+          "location": null,
+          "resolved": null,
+          "state": "no-location"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+      "suite": "expanded2",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "MS-ComplexType2006-07-15/ctE018/ctE018.v",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd": "ea720489599f98b76cc8021646095392ebd5579cce13b7120ac9c7da23d710e8",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_b.xsd": "29a36a4341ea377974383c69d169f5fa5f708845a671860a06f0b70eb36ef209"
+      },
+      "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE018.xml",
+      "instanceSha256": "2fe51aa1c2822a5eecdf10d073f110fbfe688007958f8a1fc7b6e5f43c900ab9",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_a.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "ctE018_b.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE018_b.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+      "suite": "expanded2",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "MS-ComplexType2006-07-15/ctE019/ctE019.v",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd": "42ce31f8408b2abc7c3c68de3139b0f5bf304ae457efd1fef3fdaa75d12c9cf1",
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_b.xsd": "72b37881f246d79bdf6f2b69541be2f8cce018998fddc8e32cfbe09b862297a6"
+      },
+      "instancePath": "docs/expanded-conformance/cohort2/upstream/msData/complexType/ctE019.xml",
+      "instanceSha256": "7d43e8bd42ed9b3b9c3e7856890b10473adcaae1048794e830ac800f5d2ecb8c",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_a.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "ctE019_b.xsd",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctE019_b.xsd",
+          "state": "retained"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Valid",
+        "nativeDiagnostic": null,
+        "assessment": "Valid",
+        "xmlEqual": true,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "match"
+    },
+    {
+      "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+      "suite": "datatype",
+      "expected": "valid",
+      "rootOnly": {
+        "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "compile": "Unsupported",
+        "assessment": null,
+        "reason": "DeclarationShape",
+        "error": null
+      },
+      "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+      "sourceFiles": {
+        "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd": "6fe2295e58bc2c226444741bfb0db225a1903e6a0aadfe87502f5e8fbf095ab7"
+      },
+      "instancePath": "docs/coverage-driven-400/datatype-cohort/upstream/msData/datatypes/Facets/anyURI/anyURI_a002.xml",
+      "instanceSha256": "9f74d6bf224b31b806a9706c18e9ef5fda30c32e00a252cb6040035e5950712c",
+      "composition": [
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+          "kind": "include",
+          "namespace": null,
+          "location": "\u540d\u524d\u7a7a\u9593URI",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/\u540d\u524d\u7a7a\u9593URI",
+          "state": "absent-at-pin"
+        },
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+          "kind": "import",
+          "namespace": "\u540d\u524d\u7a7a\u9593URI1",
+          "location": "\u540d\u524d\u7a7a\u9593URI",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/\u540d\u524d\u7a7a\u9593URI",
+          "state": "absent-at-pin"
+        },
+        {
+          "owner": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/anyURI_a002.xsd",
+          "kind": "redefine",
+          "namespace": null,
+          "location": "\u540d\u524d\u7a7a\u9593URI",
+          "resolved": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/datatypes/Facets/anyURI/\u540d\u524d\u7a7a\u9593URI",
+          "state": "absent-at-pin"
+        }
+      ],
+      "catalog": {
+        "assembly": "Valid",
+        "assemblyDiagnostic": null,
+        "compile": "Unsupported",
+        "nativeDiagnostic": "Notation public identifier is outside the XML repertoire.",
+        "assessment": null,
+        "xmlEqual": null,
+        "error": null,
+        "facades": [
+          "native",
+          "node-data"
+        ]
+      },
+      "catalogClassification": "unsupported"
+    }
+  ],
+  "catalogFacadeObservations": 28,
+  "effectiveCounts": {
+    "match": 744,
+    "unsupported": 4,
+    "mismatch": 0,
+    "harnessError": 0
+  },
+  "runnerAssemblies": {
+    "rootOnlySha256": "88ca484694b721f11303c64e69db710311f206a1e8bb416a2a8440612c62e10f",
+    "catalogSha256": "5b1253716aaa97a16d25cf18599543bff9320a0e3ae7f1589173df159fc0d9a3"
+  },
+  "inputManifestSha256": {
+    "docs/conformance-pilot/CASES.json": "7539ad96ec9f82583bf1c19c44178064d8b994a94085df73c0b2070a2023aeed",
+    "docs/expanded-conformance/CASES.json": "2375200c2bc22ca03ba1bbe3bf5f1374d1e87c8fdaec8226c1860f80ccd4f19a",
+    "docs/expanded-conformance/cohort2/CASES.json": "fc7351e0fd8e73e15e95c974a36e14a4b2a6f95d00f6f7605e263b4c008d6c70",
+    "docs/coverage-driven-400/datatype-cohort/CASES.json": "f9d05604ab324dccf819f36b7fee6b50fd2e3ff4e67661f0d068816092a50a78",
+    "docs/catalog-dependency-recovery/RECOVERY.json": "a67ef59f742fd0114b11145f73b42286ff3b0cdfb7b37cec85d82f5d1991a6d1",
+    "docs/catalog-dependency-recovery/ORIGINAL-CASES.json": "5bc1b36381c68371927c342d47bec209b07bd07f55b6f1361bbb0fc66565fc11"
+  }
+}
