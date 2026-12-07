@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify text, empty content and rejection of element children on both facades.            |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify exact fixed text and excluded augmentation under mixed overrides.                 |
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Verify group-level optionality and ordered singleton children.                           |
+//                      | Charles Korthout | 0.6   | 07-12-2026     | Verify exact supplied text on fixed optional mixed sequence roots.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -84,6 +85,35 @@ public sealed class NativeMixedSequencesConsumerTests
   const string schema = """
       <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
         <xs:element name="root">
+          <xs:complexType mixed="true">
+            <xs:sequence minOccurs="0">
+              <xs:element name="e1"/>
+              <xs:element name="e2"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:schema>
+      """;
+  AssessMixedRoot(schema, xml, expected, text);
+ }
+
+ /// <summary>Compares supplied characters with a fixed value on an optional mixed sequence.</summary>
+ /// <param name="xml">The instance XML.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ /// <param name="text">The original character value for valid instances.</param>
+ [Theory]
+ [InlineData("<root>a<!-- preserved -->b<![CDATA[c]]></root>", NativeSchemaOutcome.Valid, "abc")]
+ [InlineData("<root>abd</root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root> abc </root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root>a<e1/>b<e2/>c</root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root/>", NativeSchemaOutcome.Unsupported, null)]
+ [InlineData("<root><!-- no characters --></root>", NativeSchemaOutcome.Unsupported, null)]
+ [InlineData("<root><![CDATA[]]></root>", NativeSchemaOutcome.Unsupported, null)]
+ public void OptionalMixedSequenceFixedValue(string xml, NativeSchemaOutcome expected, string? text)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" fixed="abc">
           <xs:complexType mixed="true">
             <xs:sequence minOccurs="0">
               <xs:element name="e1"/>

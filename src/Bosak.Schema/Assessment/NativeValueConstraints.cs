@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8 | 26-11-2026     | Keep identity value constraints outside the admitted provided-value profile |
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Capture bounded lexical value constraints for anyType                                    |
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Compare fixed decimal values with selected integer values exactly                       |
+//                      | Charles Korthout | 0.11  | 07-12-2026     | Compile mixed fixed values and distinguish empty character nodes.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -41,15 +42,15 @@ internal sealed class NativeValueConstraintCompilation(NativeNumericLimits limit
 internal sealed partial class NativeDecimalSchema
 {
  private static bool HasValueConstraint(XElement source)=>source.Attribute("default") is not null || source.Attribute("fixed") is not null;
- private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type)
+ private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowFixedMixed=false)
  {
   var fixedValue=source.Attribute("fixed");var defaultValue=source.Attribute("default");Check(fixedValue is null || defaultValue is null,"Default and fixed are mutually exclusive.");if(fixedValue is null && defaultValue is null)return null;
   Require(!ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
-  Require(!type.IsComplex || type.IsAnyType,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+  Require(!type.IsComplex || type.IsAnyType || allowFixedMixed && type.MixedContent && fixedValue is not null,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
-  if (type.IsAnyType)
+  if (type.MixedContent)
   {
-   Require(text.Length <= context.MaxStringCharacters, "AnyType value constraint literal capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+   Require(text.Length <= context.MaxStringCharacters, "Container value constraint literal capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
    return new(fixedValue is not null, Decimal: null, Text: text, Boolean: null, Integer: null,
     Date: null, Calendar: null, Interchange: null, Compound: null, Uri: null, Floating: null, Duration: null, Gregorian: null);
   }
@@ -61,7 +62,7 @@ internal sealed partial class NativeDecimalSchema
  private static void RequireProvidedElementValue(XElement element,NativeDeclaration declaration)
  {
   if(declaration.CanonicalDeclaration.ValueConstraint is null)return;
-  Require(element.Nodes().Any(n=>n is XText or XElement),"Default/fixed application requires an augmented-node provenance contract.",NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(element.Nodes().Any(n=>n is XText { Value.Length: > 0 } or XElement),"Default/fixed application requires an augmented-node provenance contract.",NativeDecimalUnsupportedReason.DeclarationShape);
  }
  private static bool ConstraintEquals(NativeValueConstraint expected,NativeElementState actual)
  {

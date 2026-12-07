@@ -2228,3 +2228,7 @@ The self-identity implementation is pushed at 4a711e81. The isDefault076 control
 ## Optional mixed sequence - 7 December 2026
 
 The fixed-value preflight is pushed at bc63e794. The local candidate validates the optional sequence as a unit and preserves all frozen and retained-catalog outcomes. The original isDefault076.v still stops at the mixed fixed declaration. Next qualify fixed declarations on this emptiable mixed type with supplied character content. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-SEQUENCE-ADOPTION.md)
+
+## Fixed mixed value with supplied content - 7 December 2026
+
+The optional-sequence implementation is pushed at b3d40181. The local candidate accepts the fixed declaration and enforces exact matching for supplied character content. The original isDefault076.v now compiles and reaches the empty-content application guard. Next qualify application of the fixed value with original-node provenance and export behavior. [Adoption and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)

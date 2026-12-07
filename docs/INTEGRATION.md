@@ -1940,3 +1940,7 @@ Both facades support a single named key or unique with a self selector and self 
 ## Optional sequences on inline mixed roots - 7 December 2026
 
 Both facades support a single optional sequence of two required local anyType or string particles on an admitted inline mixed root. A root can omit both children or contain both once in schema order. Character data is permitted in either form and contributes to the existing mixed aggregate. [Scope and replay](expanded-conformance/OPTIONAL-MIXED-SEQUENCE-ADOPTION.md)
+
+## Fixed values on optional mixed sequences - 7 December 2026
+
+Both facades accept a fixed declaration on the supported optional mixed root shape. Supplied character content must match the fixed value exactly, and element children are invalid. An empty root or a root containing only comments or empty CDATA reports Unsupported for fixed-value application. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-ADOPTION.md)

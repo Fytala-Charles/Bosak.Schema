@@ -119,6 +119,7 @@
 //                      | Charles Korthout | 0.103 | 07-12-2026     | Identify qualified particle-free named mixed types during compilation.                   |
 //                      | Charles Korthout | 0.104 | 07-12-2026     | Bind a self-selecting key or unique to its original global declaration.                  |
 //                      | Charles Korthout | 0.105 | 07-12-2026     | Preserve optional group occurrence on a bounded mixed root sequence.                     |
+//                      | Charles Korthout | 0.106 | 07-12-2026     | Bind bounded fixed content to the optional mixed root declaration.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -531,7 +532,10 @@ internal sealed partial class NativeDecimalSchema
             Require(scalarRoot is not null || element!.Attribute("block") is null,
                 "Block is supported only on global simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Require(scalarRoot is not null || !HasValueConstraint(element!), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(scalarRoot is not null || !HasValueConstraint(element!) ||
+                element!.Attribute("fixed") is not null &&
+                element.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Attribute("minOccurs") is not null,
+                "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;
             else if (element!.Attribute("type") is not null)
             {
@@ -552,6 +556,8 @@ internal sealed partial class NativeDecimalSchema
                 if (constraints is [var constraint]) CompileRootIdentityConstraint(element!, complex, constraint, plan);
                 else if (constraints.Length >= 2) CompileSharedRootKeys(element!, complex, constraints, plan);
             }
+            Require(scalarRoot is not null || !HasValueConstraint(element!) || plan.optionalMixedSequence,
+                "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
@@ -893,6 +899,12 @@ internal sealed partial class NativeDecimalSchema
                     Require(requiredChildren.All(child => child is { MinOccurs: 1, MaxOccurs: 1 }),
                         "Members of an optional mixed sequence must each occur exactly once.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
+                    if (complex.Parent!.Attribute("fixed") is not null)
+                        root = new NativeDeclaration(root.Name, root.Type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri)
+                        {
+                            ValueConstraint = CompileValueConstraint(complex.Parent, root.Type, allowFixedMixed: true)
+                        };
+
                     return new NativeDecimalSchema(root, requiredChildren, [], limits)
                     {
                         NestedProfile = true,

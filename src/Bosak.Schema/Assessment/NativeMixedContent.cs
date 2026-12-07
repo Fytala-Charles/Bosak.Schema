@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2  | 01-12-2026     | Compare supplied anyType fixed content without augmentation                              |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Compare supplied fixed content under the selected named mixed type.                      |
+//                      | Charles Korthout | 0.4   | 07-12-2026     | Compare supplied character content for admitted mixed fixed declarations.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -31,8 +32,7 @@ internal sealed partial class NativeDecimalSchema
  }
  private NativeElementState ContainerValueState(XElement element,NativeDeclaration declaration,NativeType effectiveType)
  {
-  var comparesContainerConstraint = effectiveType.IsAnyType || effectiveType.IsParticleFreeMixed;
-  if (comparesContainerConstraint && declaration.CanonicalDeclaration.ValueConstraint is { } constraint)
+  if (effectiveType.MixedContent && declaration.CanonicalDeclaration.ValueConstraint is { } constraint)
   {
    RequireProvidedElementValue(element, declaration);
    if (constraint.IsFixed) Check(!element.HasElements, "An element with a fixed value cannot have element children.");
@@ -46,7 +46,7 @@ internal sealed partial class NativeDecimalSchema
   }
 
   var state = new NativeElementState(declaration, null, StringValue: text) { EffectiveType = effectiveType };
-  if (comparesContainerConstraint) CheckFixedValue(declaration, state);
+  if (effectiveType.MixedContent) CheckFixedValue(declaration, state);
   return state;
  }
 }
