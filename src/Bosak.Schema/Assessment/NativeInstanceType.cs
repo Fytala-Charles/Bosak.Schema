@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.27  | 07-12-2026     | Resolve qualified named mixed types on anyType validation roots.                         |
 //                      | Charles Korthout | 0.28  | 07-12-2026     | Resolve and assess named string restrictions on undeclared validation roots.             |
 //                      | Charles Korthout | 0.29  | 07-12-2026     | Apply the declared default on empty referenced anonymous string children.                |
+//                      | Charles Korthout | 0.30  | 07-12-2026     | Validate an empty floating constraint against the actual instance-selected type.         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -226,8 +227,18 @@ internal sealed partial class NativeDecimalSchema
             return new NativeElementState(declaration, null, StringValue: defaultText, NormalizedStringValue: defaultText)
                 { EffectiveType = selected, IsSchemaSpecified = true };
 
-        RequireProvidedElementValue(element, declaration);
         var governing = new NativeDeclaration(declaration.Name, selected, declaration.MinOccurs, declaration.MaxOccurs, declaration.NamespaceUri);
+        if (!ReferenceEquals(owner.Type, selected) && element.Attribute(Xsi + "type") is not null &&
+            selected.FloatingKind is { } kind && owner.Type.FloatingKind == kind &&
+            owner.ValueConstraint is { FloatingLexicalForm: { } lexical } constraint &&
+            !HasProvidedElementContent(element))
+        {
+            var selectedValue = AssessScalar(lexical, governing, patternBudget, element);
+            Check(ConstraintEquals(constraint, selectedValue),
+                "The value constraint differs in the instance-selected type.");
+        }
+
+        RequireProvidedElementValue(element, declaration);
         var state = AssessScalar(element.Value, governing, patternBudget, element) with { Declaration = declaration, EffectiveType = selected };
         CheckFixedValue(declaration, state); return state;
     }

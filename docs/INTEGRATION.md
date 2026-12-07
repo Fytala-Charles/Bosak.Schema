@@ -1956,3 +1956,7 @@ Both facades expose a schema-supplied default for an empty validation root decla
 ## Defaults on referenced anonymous string children - 7 December 2026
 
 Both facades expose the schema-supplied default for an empty child on the admitted sequence path when its reference resolves to a global declaration with an anonymous direct restriction of xs:string. Detached export writes the value at the child's original position, retaining the siblings and markup. [Scope and verification](schema-rc-readiness/REFERENCED-DEFAULT-ADOPTION.md)
+
+## Floating-point value constraints under instance overrides - 7 December 2026
+
+On the admitted empty, non-nilled child path, both facades report Invalid when the stored schema lexical value fails validation under the same-kind floating-point restriction selected by xsi:type. A compatible empty constraint still reports Unsupported pending schema-supplied value application. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)

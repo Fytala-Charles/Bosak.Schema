@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 07-12-2026     | Verify string root defaults and round-trip export through both facades.                  |
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify defaulted and supplied referenced children retain order on export.                |
+//                      | Charles Korthout | 0.4   | 07-12-2026     | Verify floating value compatibility with selected bounds and lexical patterns.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -121,6 +122,54 @@ public sealed class NativeElementValueConstraintsConsumerTests
   using var reopenedDataDocument = reopenedData.Value!;
   Assert.Equal("Hello", reopenedNativeDocument.ReadScalar(0).StringValue);
   Assert.Equal("Hello", reopenedDataDocument.ReadElement([0]).StringValue);
+ }
+
+ /// <summary>Checks an empty floating value constraint against the selected restriction.</summary>
+ /// <param name="constraint">The attribute name on the element declaration.</param>
+ /// <param name="lexical">The original lexical form of the constraint.</param>
+ /// <param name="restriction">The facet on the selected type.</param>
+ /// <param name="content">The supplied instance content.</param>
+ /// <param name="expected">The expected assessment outcome.</param>
+ [Theory]
+ [InlineData("fixed", "-1", "<xs:minInclusive value='0'/>", "", NativeSchemaOutcome.Invalid)]
+ [InlineData("fixed", "0", "<xs:minInclusive value='0'/>", "", NativeSchemaOutcome.Unsupported)]
+ [InlineData("fixed", "-1", "<xs:minInclusive value='0'/>", "0", NativeSchemaOutcome.Invalid)]
+ [InlineData("default", "1.1e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "", NativeSchemaOutcome.Invalid)]
+ [InlineData("default", "1.0e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "", NativeSchemaOutcome.Unsupported)]
+ [InlineData("default", "1.1e-2", """<xs:pattern value="1[.]0[Ee]-2"/>""", "1.0e-2", NativeSchemaOutcome.Valid)]
+ public void FloatingOverrideConstraint(string constraint, string lexical, string restriction,
+     string content, NativeSchemaOutcome expected)
+ {
+  var schema = $$"""
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root">
+          <xs:complexType><xs:sequence>
+            <xs:element name="value" type="Base" {{constraint}}="{{lexical}}"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:simpleType name="Base"><xs:restriction base="xs:float"/></xs:simpleType>
+        <xs:simpleType name="Selected"><xs:restriction base="Base">{{restriction}}</xs:restriction></xs:simpleType>
+      </xs:schema>
+      """;
+  var instance = $"""<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><value xsi:type="Selected">{content}</value></root>""";
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var assessedNative = nativeSession.Assess(instance, context);
+  var assessedData = dataSession.Assess(instance, context);
+  using var nativeDocument = assessedNative.Value;
+  using var dataDocument = assessedData.Value;
+  Assert.Equal(expected, assessedNative.Outcome);
+  Assert.Equal(expected, assessedData.Outcome);
+  if (expected != NativeSchemaOutcome.Valid)
+  {
+   Assert.Null(nativeDocument);
+   Assert.Null(dataDocument);
+  }
  }
 
  private static NativeSchemaSessionOptions Options=>new(256,256,16384,65536,2,256,1,256,1024);

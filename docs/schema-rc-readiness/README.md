@@ -34,3 +34,7 @@ The subsequent source candidate validates the original valueConstraint00301m1 fi
 ## Referenced child default candidate
 
 The next source candidate validates the original elemQ022.v fixture and changes only that case in the fresh sample. The running source comparison reaches nine matches. [Adoption and verification](REFERENCED-DEFAULT-ADOPTION.md)
+
+## Floating-point override compatibility candidate
+
+Both facades now reject the original valueConstraint01101m2 as Invalid. It is the only change in the fresh audit, bringing the running source comparison to ten matches. The signed beta.9 package baseline remains seven matches. Next qualify application and export for valueConstraint00501m5 using its schema lexical text under the selected type's pattern. [Adoption and verification](FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)

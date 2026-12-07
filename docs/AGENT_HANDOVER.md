@@ -2268,3 +2268,7 @@ The referenced-child preflight is pushed at f4108859. The local candidate valida
 ## Floating-point override value-constraint preflight - 7 December 2026
 
 The referenced-child default implementation is pushed at 7837596c. Both original floating-point override fixtures compile and report Unsupported on empty content. The supplied controls already enforce the selected bounds and pattern. Next preserve the schema lexical form and qualify the selected-type compatibility check for valueConstraint01101m2 before applying compatible values. [Preflight and evidence](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-NEXT-CONTRACT.md)
+
+## Floating-point override value-constraint compatibility - 7 December 2026
+
+The floating-point preflight is pushed at e637d3e2. The local candidate rejects the original valueConstraint01101m2 under the selected type through both facades. The fresh source audit reaches ten matches in 79 cases. Next qualify application for valueConstraint00501m5, carrying its schema lexical form independently of the typed float so detached export still validates under the selected pattern. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)
