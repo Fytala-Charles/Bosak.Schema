@@ -42,3 +42,7 @@ Both facades now reject the original valueConstraint01101m2 as Invalid. It is th
 ## Compatible floating-point child default candidate
 
 Both facades now validate the original valueConstraint00501m5 and export its schema-supplied lexical form. The fresh source audit reaches eleven matches in 79 cases. The signed beta.9 package baseline remains seven matches. [Adoption and verification](FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+
+## Compatible floating-point child fixed-value candidate
+
+The compatible empty fixed control now validates and exports the applied value through both facades. The fresh source audit stays at eleven matches in 79 cases. Next isolate fixed-attribute application on the original isDefault055 fixture, which compiles and reports Unsupported when its optional fixed attributes are omitted. [Adoption and verification](FLOATING-OVERRIDE-FIXED-ADOPTION.md)

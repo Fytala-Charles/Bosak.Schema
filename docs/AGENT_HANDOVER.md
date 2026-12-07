@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-See the [current floating-point default checkpoint](#compatible-floating-point-child-defaults-under-instance-overrides---7-december-2026) for the pushed commit and the next step.
+See the [current floating-point fixed-value checkpoint](#compatible-floating-point-child-fixed-values-under-instance-overrides---7-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2282,3 +2282,7 @@ The floating-point preflight is pushed at e637d3e2. The local candidate rejects 
 ## Compatible floating-point child defaults under instance overrides - 7 December 2026
 
 The floating-point compatibility check is pushed at 560ebf14. The local candidate validates the original valueConstraint00501m5 through both facades and retains its schema lexical text for detached export. The fresh source audit reaches eleven matches in 79 cases. Next qualify compatible fixed-value application on the same empty-child route while retaining the rejection of valueConstraint01101m2 and fixed-value checks for supplied content. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+
+## Compatible floating-point child fixed values under instance overrides - 7 December 2026
+
+The floating-point default application is pushed at 9810e412. The local fixed-value candidate qualifies compatible empty children and preserves rejection of the original valueConstraint01101m2. Next isolate omissions in isDefault055 using the original root and single-attribute controls for xs:int, xs:string and xs:boolean. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)

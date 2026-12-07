@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.29  | 07-12-2026     | Apply the declared default on empty referenced anonymous string children.                |
 //                      | Charles Korthout | 0.30  | 07-12-2026     | Validate an empty floating constraint against the actual instance-selected type.         |
 //                      | Charles Korthout | 0.31  | 07-12-2026     | Apply compatible floating-point child defaults under an instance override. |
+//                      | Charles Korthout | 0.32  | 07-12-2026     | Apply compatible floating-point fixed values under instance overrides.                   |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -237,14 +238,13 @@ internal sealed partial class NativeDecimalSchema
             var selectedValue = AssessScalar(lexical, governing, patternBudget, element);
             Check(ConstraintEquals(constraint, selectedValue),
                 "The value constraint differs in the instance-selected type.");
-            if (!constraint.IsFixed)
-                return selectedValue with
-                {
-                    Declaration = declaration,
-                    EffectiveType = selected,
-                    IsSchemaSpecified = true,
-                    SchemaSpecifiedLexicalForm = lexical
-                };
+            return selectedValue with
+            {
+                Declaration = declaration,
+                EffectiveType = selected,
+                IsSchemaSpecified = true,
+                SchemaSpecifiedLexicalForm = lexical
+            };
         }
 
         RequireProvidedElementValue(element, declaration);

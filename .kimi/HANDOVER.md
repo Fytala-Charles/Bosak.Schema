@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-The floating-point compatibility check is pushed at 560ebf14. The local candidate validates valueConstraint00501m5 through both facades and raises the fresh source audit to 11 matches in 79 cases. All 32,834 Release tests passed. Next qualify compatible fixed-value application on the same empty-child route. [Adoption and verification](../docs/schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+The floating-point default application is pushed at 9810e412. The local candidate qualifies compatible floating-point fixed values on empty children. Next isolate omitted fixed attributes in isDefault055. [Adoption and verification](../docs/schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

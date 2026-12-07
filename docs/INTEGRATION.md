@@ -1964,3 +1964,7 @@ On the admitted empty, non-nilled child path, both facades report Invalid when t
 ## Compatible floating-point child defaults under instance overrides - 7 December 2026
 
 Both facades expose the typed default on the admitted empty, non-nilled child route when the schema lexical form validates and denotes the declared value under the same-kind floating-point restriction selected by xsi:type. Detached export writes the retained schema text after any original comments or processing instructions, so the exported value still satisfies lexical patterns. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+
+## Compatible floating-point child fixed values under instance overrides - 7 December 2026
+
+Both facades expose a compatible schema-supplied fixed value on the admitted empty, non-nilled child override route. Detached export preserves the schema lexical form. Supplied contents retain their own spelling and must compare equal to the fixed value. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)
