@@ -15,6 +15,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
 //                      | Charles Korthout | 0.22  | 07-12-2026     | Verify schema-supplied string facts, captured node identity and nil precedence.          |
+//                      | Charles Korthout | 0.23  | 07-12-2026     | Verify referenced child declaration and type identity and nil precedence.                |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -48,6 +49,38 @@ public sealed class NativeElementValueConstraintsIdentityTests
   using var nilled = new Fixture(schema,
       """<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>""");
   var nilFact = nilled.Input.FactsFor((NativeSessionNode)nilled.Element([]))!;
+  Assert.True(nilFact.IsNilled);
+  Assert.Null(nilFact.SchemaSpecifiedText);
+ }
+
+ /// <summary>Checks declaration and type identity after a referenced child receives default text.</summary>
+ [Fact]
+ public void ReferencedStringChildDefaultKeepsOriginalFacts()
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root">
+          <xs:complexType><xs:sequence><xs:element ref="value"/></xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="value" default="Hello" nillable="true">
+          <xs:simpleType><xs:restriction base="xs:string"/></xs:simpleType>
+        </xs:element>
+      </xs:schema>
+      """;
+  using var applied = new Fixture(schema, "<root><value><!--keep--></value></root>");
+  var node = (NativeSessionNode)applied.Element([0]);
+  var fact = applied.Input.FactsFor(node)!;
+  Assert.Same(node, fact.Node);
+  Assert.Same(applied.Provider.ResolveElementDeclaration(new("", "value"), default).Value, fact.Declaration);
+  Assert.Same(fact.NativeDeclaration.Type, fact.NativeType);
+  Assert.Null(fact.NativeType.Name);
+  Assert.Equal("Hello", fact.SchemaSpecifiedText);
+  Assert.Equal("Hello", node.StringValue);
+  Assert.DoesNotContain("Hello", node.ToXmlString(), StringComparison.Ordinal);
+
+  using var nilled = new Fixture(schema,
+      """<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><value xsi:nil="true"/></root>""");
+  var nilFact = nilled.Input.FactsFor((NativeSessionNode)nilled.Element([0]))!;
   Assert.True(nilFact.IsNilled);
   Assert.Null(nilFact.SchemaSpecifiedText);
  }

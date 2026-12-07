@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 19-11-2026     | Keep actual root attribute wrappers in the original guarded capture                      |
 //                      | Charles Korthout | 0.5   | 20-11-2026     | Resolve original attributes by checked captured owner index, path and expanded names     |
 //                      | Charles Korthout | 0.6   | 07-12-2026     | Export schema-supplied text without changing the captured node tree.                     |
+//                      | Charles Korthout | 0.7   | 07-12-2026     | Write schema-supplied text at the captured element position in detached export.          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -64,10 +65,18 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
     {
         Check(cancellationToken);
         var exportRoot = document.Root!;
-        if (FactsFor(root)?.SchemaSpecifiedText is { } text)
+        if (Volatile.Read(ref publication) is { } current &&
+            current.Facts.Any(fact => fact.SchemaSpecifiedText is not null))
         {
+            var suppliedText = current.Facts.Where(fact => fact.SchemaSpecifiedText is not null)
+                .ToDictionary(fact => fact.Node, fact => fact.SchemaSpecifiedText!);
             exportRoot = new XElement(exportRoot);
-            exportRoot.Add(new XText(text));
+            foreach (var (element, original) in exportRoot.DescendantsAndSelf().Zip(ElementNodes))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (suppliedText.TryGetValue(original, out var text))
+                    element.Add(new XText(text));
+            }
         }
 
         exportRoot.WriteTo(writer);

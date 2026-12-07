@@ -2260,3 +2260,7 @@ The signed-package RC audit is pushed at c5dfe9e2. The local candidate validates
 ## Referenced string child default preflight - 7 December 2026
 
 The empty string-root implementation is pushed at 90c2babd. The elemQ022.v controls show that original reference and anonymous restriction already compile, and an empty child with a default still reports Unsupported with either local or referenced declaration. Next qualify schema-supplied value facts and detached child export while preserving the original global and anonymous type identities. [Preflight and evidence](schema-rc-readiness/REFERENCED-DEFAULT-NEXT-CONTRACT.md)
+
+## Referenced string child default - 7 December 2026
+
+The referenced-child preflight is pushed at f4108859. The local candidate validates elemQ022.v, preserves the original anonymous type and referenced declaration, and exports its schema-supplied value without changing the captured tree. Next isolate floating-point xsi:type and value-constraint interactions in valueConstraint01101m2 and valueConstraint00501m5. [Adoption and verification](schema-rc-readiness/REFERENCED-DEFAULT-ADOPTION.md)

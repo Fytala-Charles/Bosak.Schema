@@ -121,6 +121,7 @@
 //                      | Charles Korthout | 0.105 | 07-12-2026     | Preserve optional group occurrence on a bounded mixed root sequence.                     |
 //                      | Charles Korthout | 0.106 | 07-12-2026     | Bind bounded fixed content to the optional mixed root declaration.                       |
 //                      | Charles Korthout | 0.107 | 07-12-2026     | Scope empty fixed-value application to the admitted mixed validation root.               |
+//                      | Charles Korthout | 0.108 | 07-12-2026     | Enable referenced string defaults on the admitted scalar sequence terminals.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1880,7 +1881,8 @@ internal sealed partial class NativeDecimalSchema
                     Require(selector is null || node.Attribute(Xsi + "type") is null,
                         "Instance type overrides on inherited alternatives are outside the profile.",
                         NativeDecimalUnsupportedReason.ValueType);
-                    states.Add(AssessElementScalar(node, actual, patternBudget, inheritedType));
+                    states.Add(AssessElementScalar(node, actual, patternBudget, inheritedType,
+                        applyReferencedStringDefault: true));
                 }
                 Check(++count <= child.MaxOccurs, "Maximum occurrence exceeded.");
                 if (!child.LocalTypeAlternatives.IsEmpty) break;

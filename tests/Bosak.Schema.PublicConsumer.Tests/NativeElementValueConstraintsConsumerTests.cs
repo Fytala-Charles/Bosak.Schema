@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 07-12-2026     | Verify string root defaults and round-trip export through both facades.                  |
+//                      | Charles Korthout | 0.3   | 07-12-2026     | Verify defaulted and supplied referenced children retain order on export.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -70,6 +71,56 @@ public sealed class NativeElementValueConstraintsConsumerTests
   using var reopenedDataDocument = reopenedData.Value!;
   Assert.Equal(value, reopenedNativeDocument.ReadRootScalar().StringValue);
   Assert.Equal(value, reopenedDataDocument.ReadElement([]).StringValue);
+ }
+
+ /// <summary>Checks export and reassessment of supplied and defaulted references in sequence order.</summary>
+ [Fact]
+ public void ReferencedStringChildDefault()
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root">
+          <xs:complexType><xs:sequence>
+            <xs:element ref="fooTest" maxOccurs="2"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="fooTest" default="Hello">
+          <xs:simpleType><xs:restriction base="xs:string"/></xs:simpleType>
+        </xs:element>
+      </xs:schema>
+      """;
+  const string instance = "<root><fooTest><!--keep--></fooTest><?keep yes?><fooTest>provided</fooTest></root>";
+  const string expected = "<root><fooTest><!--keep-->Hello</fooTest><?keep yes?><fooTest>provided</fooTest></root>";
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var assessedNative = nativeSession.Assess(instance, context);
+  var assessedData = dataSession.Assess(instance, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedData.Outcome);
+  using var nativeDocument = assessedNative.Value!;
+  using var dataDocument = assessedData.Value!;
+  Assert.Equal(2, nativeDocument.ScalarCount);
+  Assert.Equal("Hello", nativeDocument.ReadScalar(0).StringValue);
+  Assert.Equal("provided", nativeDocument.ReadScalar(1).StringValue);
+  Assert.Equal("Hello", dataDocument.ReadElement([0]).StringValue);
+  Assert.Equal("provided", dataDocument.ReadElement([1]).StringValue);
+  var nativeExport = nativeDocument.ExportXml();
+  var dataExport = dataDocument.ExportXml();
+  Assert.True(XNode.DeepEquals(XElement.Parse(expected), XElement.Parse(nativeExport)));
+  Assert.True(XNode.DeepEquals(XElement.Parse(expected), XElement.Parse(dataExport)));
+  var reopenedNative = nativeSession.Assess(nativeExport, context);
+  var reopenedData = dataSession.Assess(dataExport, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+  using var reopenedNativeDocument = reopenedNative.Value!;
+  using var reopenedDataDocument = reopenedData.Value!;
+  Assert.Equal("Hello", reopenedNativeDocument.ReadScalar(0).StringValue);
+  Assert.Equal("Hello", reopenedDataDocument.ReadElement([0]).StringValue);
  }
 
  private static NativeSchemaSessionOptions Options=>new(256,256,16384,65536,2,256,1,256,1024);

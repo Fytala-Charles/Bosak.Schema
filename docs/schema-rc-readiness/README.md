@@ -30,3 +30,7 @@ The notation fixture remains tracked in the upstream expectation review. [Notati
 ## Empty string-root default candidate
 
 The subsequent source candidate validates the original valueConstraint00301m1 fixture. The fresh source replay changes only that case and raises the RC sample matches from seven to eight. The table above retains the signed beta.9 package baseline. [Adoption and verification](STRING-ROOT-DEFAULT-ADOPTION.md)
+
+## Referenced child default candidate
+
+The next source candidate validates the original elemQ022.v fixture and changes only that case in the fresh sample. The running source comparison reaches nine matches. [Adoption and verification](REFERENCED-DEFAULT-ADOPTION.md)

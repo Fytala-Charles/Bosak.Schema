@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.26  | 06-12-2026     | Check instance type overrides against the selected alternative.                          |
 //                      | Charles Korthout | 0.27  | 07-12-2026     | Resolve qualified named mixed types on anyType validation roots.                         |
 //                      | Charles Korthout | 0.28  | 07-12-2026     | Resolve and assess named string restrictions on undeclared validation roots.             |
+//                      | Charles Korthout | 0.29  | 07-12-2026     | Apply the declared default on empty referenced anonymous string children.                |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -209,11 +210,22 @@ internal sealed partial class NativeDecimalSchema
         => Check((declaration.CanonicalDeclaration.Block & NativeElementBlock.Restriction) == 0,
             "The declaration blocks instance type substitution by restriction.");
 
-    private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration, NativePatternBudget patternBudget, NativeType? resolvedType = null)
+    private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration,
+        NativePatternBudget patternBudget, NativeType? resolvedType = null, bool applyReferencedStringDefault = false)
     {
         CheckConcreteDeclaration(declaration);
         var selected = resolvedType ?? ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, selected) is { } nilled) return nilled;
+
+        var owner = declaration.CanonicalDeclaration;
+        if (applyReferencedStringDefault && !ReferenceEquals(declaration, owner) &&
+            ReferenceEquals(selected, owner.Type) && selected is { Name: null, IsString: true } &&
+            ReferenceEquals(selected.DerivationBase, StringType) &&
+            owner.ValueConstraint is { IsFixed: false, Text: { } defaultText } &&
+            !HasProvidedElementContent(element))
+            return new NativeElementState(declaration, null, StringValue: defaultText, NormalizedStringValue: defaultText)
+                { EffectiveType = selected, IsSchemaSpecified = true };
+
         RequireProvidedElementValue(element, declaration);
         var governing = new NativeDeclaration(declaration.Name, selected, declaration.MinOccurs, declaration.MaxOccurs, declaration.NamespaceUri);
         var state = AssessScalar(element.Value, governing, patternBudget, element) with { Declaration = declaration, EffectiveType = selected };

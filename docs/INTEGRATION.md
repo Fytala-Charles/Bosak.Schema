@@ -1952,3 +1952,7 @@ Both facades expose the schema-supplied fixed value through their existing root 
 ## Defaults on empty string validation roots - 7 December 2026
 
 Both facades expose a schema-supplied default for an empty validation root declared and governed by xs:string. The existing bounded export writes the applied text after original comments or processing instructions, and reassessing that export returns the same value. Supplied text and an explicit true nil retain their existing behavior. [Scope and verification](schema-rc-readiness/STRING-ROOT-DEFAULT-ADOPTION.md)
+
+## Defaults on referenced anonymous string children - 7 December 2026
+
+Both facades expose the schema-supplied default for an empty child on the admitted sequence path when its reference resolves to a global declaration with an anonymous direct restriction of xs:string. Detached export writes the value at the child's original position, retaining the siblings and markup. [Scope and verification](schema-rc-readiness/REFERENCED-DEFAULT-ADOPTION.md)
