@@ -2252,3 +2252,7 @@ Publication run 47826327124 used the approved beta.9 preparation run and manifes
 ## Release-candidate readiness sample - 7 December 2026
 
 The beta.9 receipts are pushed at f9534572 and the public GitHub prerelease links to NuGet. A fresh 79-case replay against the signed package records seven matches and 72 Unsupported outcomes with agreement across both facades. Next qualify schema default application on the original empty xs:string root in valueConstraint00301m1 before reconsidering an RC. [Readiness evidence](schema-rc-readiness/README.md)
+
+## Empty string-root default - 7 December 2026
+
+The signed-package RC audit is pushed at c5dfe9e2. The local candidate validates valueConstraint00301m1 with its declared default, and only that result changes in the 79-case fresh replay. Next isolate elemQ022.v to separate the referenced child and anonymous type from child default application and export. [Adoption and verification](schema-rc-readiness/STRING-ROOT-DEFAULT-ADOPTION.md)

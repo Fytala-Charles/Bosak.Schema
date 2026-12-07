@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Known-declaration controls retain explicit nullable preconditions.                        |
+//                      | Charles Korthout | 0.22  | 07-12-2026     | Verify schema-supplied string facts, captured node identity and nil precedence.          |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Bosak.Schema.Tests.NodeData;
@@ -23,6 +24,34 @@ namespace Bosak.Schema.Tests.ElementValueConstraints;
 /// <summary>Verifies actual provided-value constraints and original-node authority.</summary>
 public sealed class NativeElementValueConstraintsIdentityTests
 {
+ /// <summary>Verifies schema provenance on an empty string root and precedence of nil.</summary>
+ [Fact]
+ public void StringRootDefaultKeepsOriginalFacts()
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" type="xs:string" default="0" nillable="true"/>
+      </xs:schema>
+      """;
+  using var applied = new Fixture(schema, "<root><!--keep--></root>");
+  var node = (NativeSessionNode)applied.Element([]);
+  var fact = applied.Input.FactsFor(node)!;
+  Assert.Same(applied.Input.Root, fact.Node);
+  Assert.Equal("root", fact.NativeDeclaration.Name);
+  Assert.Equal("string", fact.NativeType.Name);
+  Assert.Equal("0", fact.SchemaSpecifiedText);
+  Assert.Equal("0", node.StringValue);
+  Assert.Contains("<!--keep-->", node.ToXmlString(), StringComparison.Ordinal);
+  Assert.DoesNotContain("<!--keep-->0", node.ToXmlString(), StringComparison.Ordinal);
+  Assert.Equal("0", applied.Read(fact.Node).StringValue);
+
+  using var nilled = new Fixture(schema,
+      """<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true"/>""");
+  var nilFact = nilled.Input.FactsFor((NativeSessionNode)nilled.Element([]))!;
+  Assert.True(nilFact.IsNilled);
+  Assert.Null(nilFact.SchemaSpecifiedText);
+ }
+
  private const string Schema="<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='r' type='xs:decimal' fixed='1.23'/></xs:schema>";
  /// <summary>Default metadata does not replace a distinct provided original value.</summary>
  [Fact]public void DefaultUsesProvided(){using var f=new Fixture(Schema.Replace("fixed=","default="),"<r>2.3400</r>");var fact=f.Input.FactsFor((NativeSessionNode)f.Element([]))!;Assert.Equal("r",fact.NativeDeclaration.Name);Assert.Equal("2.3400",f.Element([]).StringValue);Assert.Equal("2.34",f.Read(fact.Node).DecimalValue.ToInvariantString(256));Assert.Equal(SchemaResultKind.NotFound,f.Provider.ResolveElementDeclaration(new("","literal"),default).Kind);}

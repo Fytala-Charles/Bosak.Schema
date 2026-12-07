@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 07-12-2026     | Verify string root defaults and round-trip export through both facades.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -24,6 +25,53 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Verifies element value constraints through both owned public facades.</summary>
 public sealed class NativeElementValueConstraintsConsumerTests
 {
+ /// <summary>Reads and exports default text on an empty string root through both facades.</summary>
+ /// <param name="instance">The original instance.</param>
+ /// <param name="value">The expected string value.</param>
+ /// <param name="expectedExport">The expected detached export.</param>
+ [Theory]
+ [InlineData("<root/>", "0", "<root>0</root>")]
+ [InlineData("<root><!--keep--><?keep yes?></root>", "0", "<root><!--keep--><?keep yes?>0</root>")]
+ [InlineData("<root><![CDATA[]]></root>", "0", "<root><![CDATA[]]>0</root>")]
+ [InlineData("<root>other</root>", "other", "<root>other</root>")]
+ [InlineData("<root> </root>", " ", "<root> </root>")]
+ public void StringRootDefault(string instance, string value, string expectedExport)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root" type="xs:string" default="0"/>
+      </xs:schema>
+      """;
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var assessedNative = nativeSession.Assess(instance, context);
+  var assessedData = dataSession.Assess(instance, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedData.Outcome);
+  using var nativeDocument = assessedNative.Value!;
+  using var dataDocument = assessedData.Value!;
+  Assert.Equal(value, nativeDocument.ReadRootScalar().StringValue);
+  Assert.Equal(value, dataDocument.ReadElement([]).StringValue);
+  var nativeExport = nativeDocument.ExportXml();
+  var dataExport = dataDocument.ExportXml();
+  var expected = XElement.Parse(expectedExport, LoadOptions.PreserveWhitespace);
+  Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport, LoadOptions.PreserveWhitespace)));
+  Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport, LoadOptions.PreserveWhitespace)));
+  var reopenedNative = nativeSession.Assess(nativeExport, context);
+  var reopenedData = dataSession.Assess(dataExport, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+  using var reopenedNativeDocument = reopenedNative.Value!;
+  using var reopenedDataDocument = reopenedData.Value!;
+  Assert.Equal(value, reopenedNativeDocument.ReadRootScalar().StringValue);
+  Assert.Equal(value, reopenedDataDocument.ReadElement([]).StringValue);
+ }
+
  private static NativeSchemaSessionOptions Options=>new(256,256,16384,65536,2,256,1,256,1024);
  /// <summary>Gets original authored nil/empty cases on both facades and three context zones.</summary><returns>Payloads.</returns>
  public static IEnumerable<object[]> Cases(){using var d=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","ElementValueConstraints","case-plan.json")));foreach(var r in d.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})foreach(int zone in new[]{-840,0,840})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data,zone];}

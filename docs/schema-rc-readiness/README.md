@@ -26,3 +26,7 @@ Keep beta.9 as the baseline and defer an RC while evaluating these gaps. Thirtee
 The smallest demonstrated next implementation is schema default application on an empty xs:string validation root. Both facades compile the original valueConstraint00301m1 schema and report Unsupported on its unchanged empty instance. Removing the default permits the empty instance. Supplying the default text, different text or a space also succeeds. The fixed-empty control reaches the same Unsupported stage and is outside the proposed string-default slice. Next qualify the original default value, schema-supplied provenance, and detached export and reassessment through both facades. [Default-value probe inputs](DEFAULT-REQUEST.json) [Probe results](DEFAULT-RESULTS.json) [XSD 1.1 Structures Recommendation, section 3.3.4.3](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
 
 The notation fixture remains tracked in the upstream expectation review. [Notation expectation review](../catalog-dependency-recovery/CURRENT-GAP-REVIEW.md)
+
+## Empty string-root default candidate
+
+The subsequent source candidate validates the original valueConstraint00301m1 fixture. The fresh source replay changes only that case and raises the RC sample matches from seven to eight. The table above retains the signed beta.9 package baseline. [Adoption and verification](STRING-ROOT-DEFAULT-ADOPTION.md)

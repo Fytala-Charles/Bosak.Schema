@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7 | 26-11-2026     | Reconcile original explicit anyType admission and verify a supplemental text read |
 //                      | Charles Korthout | 0.8   | 01-12-2026     | Reconcile Unicode category admission and retain eager block refusal                      |
 //                      | Charles Korthout | 0.9   | 01-12-2026     | Verify block admission and retain bounded pattern refusal                                |
+//                      | Charles Korthout | 0.10  | 07-12-2026     | Reconcile the original root default expectation and retain fixed and nil controls.         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -81,11 +82,45 @@ public sealed class NativeSimpleRootBoundaryCoreTests
         var scalar="<xs:element name='r' type='xs:string'/>";var nested="<xs:element name='n'><xs:complexType><xs:sequence><xs:element name='b'><xs:complexType><xs:sequence><xs:element name='v' type='xs:integer'/></xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>";var schema=S(reversed?nested+scalar:scalar+nested);
         using var s=NativeSchemaSession.Create(schema,Options).Value!;using(var d=s.Assess("<r>abc</r>",Context).Value!){Assert.True(d.HasRootScalar);Assert.Equal(0,d.ScalarCount);Assert.Equal("abc",d.ReadRootScalar().StringValue);}using(var d=s.Assess("<n><b><v>7</v></b></n>",Context).Value!){Assert.False(d.HasRootScalar);Assert.Equal(1,d.ScalarCount);Assert.Equal(7,d.ReadScalar(0).IntegerValue);}
     }
-    /// <summary>Excluded Declaration Attributes.</summary>
+    /// <summary>Checks application of string defaults, provided fixed values and explicit nil.</summary>
     /// <param name="attribute">The attribute control input.</param>
     [Theory][InlineData("default='abc'")][InlineData("fixed='abc'")][InlineData("nillable='true'")]
     public void ExcludedDeclarationAttributes(string attribute)
-    {var result=NativeSchemaSession.Create(S($"<xs:element name='r' type='xs:string' {attribute}/>"),Options);if(attribute.StartsWith("nillable",StringComparison.Ordinal)){Assert.Equal(NativeSchemaOutcome.Valid,result.Outcome);using var session=result.Value!;using var document=session.Assess("<r xmlns:i='http://www.w3.org/2001/XMLSchema-instance' i:nil='true'/>",Context).Value!;Assert.True(document.IsRootNilled);Assert.Equal(NativeScalarKind.Empty,document.ReadRootScalar().Kind);}else{Assert.Equal(NativeSchemaOutcome.Valid,result.Outcome);using var session=result.Value!;using(var document=session.Assess("<r>abc</r>",Context).Value!){Assert.Equal("abc",document.ReadRootScalar().StringValue);Assert.False(document.IsRootNilled);}var other=session.Assess("<r>other</r>",Context);Assert.Equal(attribute.StartsWith("default",StringComparison.Ordinal)?NativeSchemaOutcome.Valid:NativeSchemaOutcome.Invalid,other.Outcome);using(other.Value){if(other.Value is { } value)Assert.Equal("other",value.ReadRootScalar().StringValue);}var empty=session.Assess("<r/>",Context);Assert.Equal(NativeSchemaOutcome.Unsupported,empty.Outcome);Assert.Null(empty.Value);}}
+    {
+        var result = NativeSchemaSession.Create(S($"<xs:element name='r' type='xs:string' {attribute}/>"), Options);
+        Assert.Equal(NativeSchemaOutcome.Valid, result.Outcome);
+        using var session = result.Value!;
+        if (attribute.StartsWith("nillable", StringComparison.Ordinal))
+        {
+            using var nilled = session.Assess("<r xmlns:i='http://www.w3.org/2001/XMLSchema-instance' i:nil='true'/>", Context).Value!;
+            Assert.True(nilled.IsRootNilled);
+            Assert.Equal(NativeScalarKind.Empty, nilled.ReadRootScalar().Kind);
+            return;
+        }
+
+        using (var supplied = session.Assess("<r>abc</r>", Context).Value!)
+        {
+            Assert.Equal("abc", supplied.ReadRootScalar().StringValue);
+            Assert.False(supplied.IsRootNilled);
+        }
+
+        var isDefault = attribute.StartsWith("default", StringComparison.Ordinal);
+        var other = session.Assess("<r>other</r>", Context);
+        Assert.Equal(isDefault ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid, other.Outcome);
+        using (var otherDocument = other.Value)
+        {
+            if (otherDocument is not null)
+                Assert.Equal("other", otherDocument.ReadRootScalar().StringValue);
+        }
+
+        var empty = session.Assess("<r/>", Context);
+        Assert.Equal(isDefault ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Unsupported, empty.Outcome);
+        using var emptyDocument = empty.Value;
+        if (isDefault)
+            Assert.Equal("abc", emptyDocument!.ReadRootScalar().StringValue);
+        else
+            Assert.Null(emptyDocument);
+    }
     /// <summary>Other Builtin Types Stay Excluded.</summary>
     /// <param name="type">The type control input.</param>
     [Theory][InlineData("int")][InlineData("date")][InlineData("anyType")]

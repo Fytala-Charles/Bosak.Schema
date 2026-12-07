@@ -136,6 +136,7 @@
 //                      | Charles Korthout | 1.95  | 07-12-2026     | Compile and assess bounded type-only schemas without a root declaration.                 |
 //                      | Charles Korthout | 1.96  | 07-12-2026     | Check the effective root type for a self-selecting identity field.                       |
 //                      | Charles Korthout | 1.97  | 07-12-2026     | Carry the schema-supplied flag with the assessed element state.                          |
+//                      | Charles Korthout | 1.98  | 07-12-2026     | Apply the declared xs:string default to an empty non-nilled validation root.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -769,8 +770,15 @@ internal sealed partial class NativeDecimalSchema
             {
                 Check(!root.HasElements, "Simple root cannot contain child elements.");
                 Require(root.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Simple-root comments or processing instructions are unsupported.");
-                var scalar = AssessElementScalar(root, selected.Root, patternBudget);
-                scalar = scalar with { NormalizedStringValue = NormalizedScalarText(scalar, root.Value) };
+                var declaration = selected.Root;
+                var scalar = ReferenceEquals(declaration.Type, StringType) && ReferenceEquals(rootType, StringType) &&
+                    declaration.CanonicalDeclaration.ValueConstraint is { IsFixed: false, Text: { } defaultText } &&
+                    !HasProvidedElementContent(root)
+                    ? new NativeElementState(declaration, null, StringValue: defaultText, NormalizedStringValue: defaultText)
+                        { EffectiveType = rootType, IsSchemaSpecified = true }
+                    : AssessElementScalar(root, declaration, patternBudget, rootType);
+                if (!scalar.IsSchemaSpecified)
+                    scalar = scalar with { NormalizedStringValue = NormalizedScalarText(scalar, root.Value) };
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [scalar], []));
             }

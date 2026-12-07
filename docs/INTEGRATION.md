@@ -1948,3 +1948,7 @@ Both facades accept a fixed declaration on the supported optional mixed root sha
 ## Fixed value application on an empty optional mixed root - 7 December 2026
 
 Both facades expose the schema-supplied fixed value through their existing root value reads. Export writes the applied text after any original comments or processing instructions, and reassessing that export returns the same value. The original captured node retains its physical content and identity. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Defaults on empty string validation roots - 7 December 2026
+
+Both facades expose a schema-supplied default for an empty validation root declared and governed by xs:string. The existing bounded export writes the applied text after original comments or processing instructions, and reassessing that export returns the same value. Supplied text and an explicit true nil retain their existing behavior. [Scope and verification](schema-rc-readiness/STRING-ROOT-DEFAULT-ADOPTION.md)
