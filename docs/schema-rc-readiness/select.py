@@ -1,0 +1,234 @@
+
+"""Select a static RC assessment sample from the pinned W3C Git checkout.
+Copyright Fytala; SPDX-License-Identifier: Apache-2.0.
+"""
+import argparse
+import collections
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+from urllib.parse import quote, unquote, urljoin
+from xml.etree import ElementTree as ET
+
+REVISION = "7bc3365c652a322f3d762021b3879eb92dae7e30"
+URI = f"https://raw.githubusercontent.com/w3c/xsdtests/{REVISION}/"
+XSD = "{http://www.w3.org/2001/XMLSchema}"
+TOKENS = {"1.1", "xml-1.0", "xml-1.0-5e"}
+FEATURES = ("include", "import", "redefine", "override", "key", "unique", "keyref",
+            "element-default", "element-fixed", "attribute-default", "attribute-fixed")
+COMPOSITION = {XSD + tag for tag in FEATURES[:4]}
+FROZEN = (
+    "docs/conformance-pilot/CASES.json",
+    "docs/expanded-conformance/CASES.json",
+    "docs/expanded-conformance/cohort2/CASES.json",
+    "docs/coverage-driven-400/datatype-cohort/CASES.json",
+)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def dump(path, value):
+    path.write_bytes((json.dumps(value, indent=2) + "\n").encode())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--upstream", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    up = args.upstream.resolve()
+    repo = Path.cwd()
+    git = ["git", "-c", f"safe.directory={up.as_posix()}", "-C", str(up)]
+    assert subprocess.check_output(git + ["rev-parse", "HEAD"], text=True).strip() == REVISION
+    assert not subprocess.check_output(git + ["status", "--porcelain", "--untracked-files=no"])
+    loader = importlib.util.spec_from_file_location("pilot", repo / "tools/run-xsd-conformance-pilot.py")
+    pilot = importlib.util.module_from_spec(loader)
+    loader.loader.exec_module(pilot)
+    tag = pilot.T
+    href_key = pilot.L
+    excluded = {(case["metadata"], case["group"])
+                for manifest in FROZEN for case in read(repo / manifest)["cases"]}
+
+    def resolve(base, href):
+        if not href or ":" in href or href.startswith(("/", "\\")):
+            raise ValueError("non-local location")
+        path = (base / unquote(href)).resolve()
+        if not path.is_relative_to(up) or not path.is_file():
+            raise ValueError("missing local dependency")
+        return path
+
+    def catalog(schema):
+        documents = {}
+        edges = []
+        def visit(path):
+            if path in documents:
+                return
+            raw = path.read_bytes()
+            if len(raw) > 32768 or len(documents) == 12:
+                raise ValueError("catalog capacity")
+            raw.decode("utf-8-sig")
+            root = ET.fromstring(raw)
+            documents[path] = root
+            for node in root:
+                if node.tag in COMPOSITION:
+                    child = resolve(path.parent, node.get("schemaLocation"))
+                    owner_uri = URI + quote(path.relative_to(up).as_posix())
+                    target_uri = URI + quote(child.relative_to(up).as_posix())
+                    if urljoin(owner_uri, node.get("schemaLocation")) != target_uri:
+                        raise ValueError("non-canonical dependency URI")
+                    edges.append((path, child))
+                    visit(child)
+        visit(schema)
+        return documents, edges
+
+    def features(roots):
+        found = set()
+        for root in roots:
+            for node in root.iter():
+                if node.tag in COMPOSITION or node.tag in {XSD + k for k in FEATURES[4:7]}:
+                    found.add(node.tag.removeprefix(XSD))
+                if node.tag in (XSD + "element", XSD + "attribute"):
+                    for attr in ("default", "fixed"):
+                        if node.get(attr) is not None:
+                            found.add(node.tag.removeprefix(XSD) + "-" + attr)
+        return found
+
+    def accepted(node):
+        current = node.find(tag + "current")
+        return current is not None and current.get("status") == "accepted" and pilot.applies(node, TOKENS)
+
+    candidates = []
+    skipped = collections.Counter()
+    suite = ET.parse(up / "suite.xml")
+    for metadata in sorted({node.attrib[href_key] for node in suite.findall(tag + "testSetRef")}):
+        meta = resolve(up, metadata)
+        try:
+            test_set = ET.parse(meta).getroot()
+        except (ET.ParseError, OSError):
+            skipped["unreadable test set"] += 1
+            continue
+        if not pilot.applies(test_set, TOKENS):
+            continue
+        for group in test_set.findall(tag + "testGroup"):
+            name = group.attrib["name"]
+            if (metadata, name) in excluded or not pilot.applies(group, TOKENS):
+                continue
+            schemas = group.findall(tag + "schemaTest")
+            if len(schemas) != 1 or not accepted(schemas[0]):
+                continue
+            schema_test = schemas[0]
+            documents = schema_test.findall(tag + "schemaDocument")
+            if len(documents) != 1:
+                continue
+            try:
+                if pilot.expected_value(schema_test, TOKENS) != "valid":
+                    continue
+                schema = resolve(meta.parent, documents[0].attrib[href_key])
+                roots, edges = catalog(schema)
+                tags = features(roots.values())
+                if not tags:
+                    continue
+            except (ValueError, ET.ParseError, UnicodeError, OSError) as exc:
+                reason = "invalid schema XML or encoding" if isinstance(exc, (ET.ParseError, UnicodeError)) else str(exc)
+                skipped[reason] += 1
+                continue
+            instances = {}
+            for instance in sorted(group.findall(tag + "instanceTest"), key=lambda item: item.attrib["name"]):
+                docs = instance.findall(tag + "instanceDocument")
+                if not accepted(instance) or len(docs) != 1:
+                    continue
+                try:
+                    expected = pilot.expected_value(instance, TOKENS)
+                    file = resolve(meta.parent, docs[0].attrib[href_key])
+                    raw = file.read_bytes()
+                    if len(raw) > 65536:
+                        continue
+                    raw.decode("utf-8-sig")
+                except (ValueError, OSError):
+                    continue
+                instances.setdefault(expected, (instance.attrib["name"], file))
+            if instances:
+                candidates.append(dict(metadata=metadata,testSet=test_set.attrib["name"],group=name,
+                    schemaTest=schema_test.attrib["name"],schema=schema,documents=list(roots),
+                    edges=edges,features=sorted(tags),instances=instances))
+
+    selected_groups = set()
+    selected_schema = set()
+    selected = []
+    strata = []
+    for feature in FEATURES:
+        eligible = [row for row in candidates if feature in row["features"]]
+        eligible.sort(key=lambda row: (len(row["features"]), sha(
+            f'rc-beta9-v1/{feature}/{row["metadata"]}/{row["group"]}'.encode())))
+        chosen = []
+        for row in eligible:
+            key = row["metadata"],row["group"]
+            if key in selected_groups or row["schema"] in selected_schema:
+                continue
+            selected_groups.add(key)
+            selected_schema.add(row["schema"])
+            chosen.append(row)
+            if len(chosen)==6:
+                break
+        strata.append(dict(feature=feature,eligibleGroups=len(eligible),chosenGroups=len(chosen)))
+        selected.extend((feature,row) for row in chosen)
+
+    # Read the selected payloads from immutable Git blobs, independent of checkout line endings.
+    files = sorted({str(path.relative_to(up).as_posix())
+                    for _,row in selected for path in [*row["documents"],
+                        *[instance[1] for instance in row["instances"].values()],up/row["metadata"]]})
+    raw_batch = subprocess.check_output(git + ["cat-file", "--batch"],
+        input="".join(f"{REVISION}:{name}\n" for name in files).encode())
+    blobs = {}
+    offset = 0
+    for name in files:
+        end = raw_batch.index(b"\n", offset)
+        oid, kind, size = raw_batch[offset:end].split()
+        assert kind==b"blob"
+        start = end+1
+        finish=start+int(size)
+        content=raw_batch[start:finish]
+        assert hashlib.sha1(f"blob {len(content)}\0".encode()+content).hexdigest()==oid.decode()
+        blobs[name]=(oid.decode(),content)
+        offset=finish+1
+    assert offset==len(raw_batch)
+
+    inputs = []
+    request = []
+    relative = lambda path:path.relative_to(up).as_posix()
+    for feature,row in selected:
+        key=f'{row["testSet"]}/{row["group"]}'
+        rel_schema=relative(row["schema"])
+        cases=[]
+        for expected,(instance_id,path) in sorted(row["instances"].items()):
+            case_id=f"{key}/{instance_id}"
+            record=dict(id=case_id,feature=feature,expected=expected,instance=relative(path))
+            cases.append(dict(id=case_id,instance=blobs[relative(path)][1].decode("utf-8-sig"),
+                              expected=expected,schemaExpected="valid"))
+            inputs.append(dict(**record,metadata=row["metadata"],schema=rel_schema,
+                documents=sorted(map(relative,row["documents"])),features=row["features"]))
+        request.append(dict(id=key,stage="rc-closed-catalog",original=True,rootUri=URI+quote(rel_schema),
+            documents={URI+quote(relative(doc)):blobs[relative(doc)][1].decode("utf-8-sig") for doc in row["documents"]},
+            cases=cases))
+    args.output.mkdir(parents=True,exist_ok=True)
+    dump(args.output/"MANIFEST.json",dict(revision=REVISION,configurationTokens=sorted(TOKENS),
+        selection="At most six distinct groups per stratum, ordered by tracked feature count and salted stable hash, with one accepted instance per validity per group. No prior cohort groups.",
+        strata=strata,cases=inputs,skippedSchemaCandidates=dict(skipped),
+        files={name:dict(gitBlobSha1=oid,sha256=sha(data)) for name,(oid,data) in blobs.items()}))
+    dump(args.output/"REQUEST.json",request)
+    print(f"{len(selected)} groups, {len(inputs)} cases")
+    for row in strata:
+        print(row)
+
+
+if __name__=="__main__":
+    main()
+

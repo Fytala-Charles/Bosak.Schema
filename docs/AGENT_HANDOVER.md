@@ -2248,3 +2248,7 @@ Source PR #177 and controller PR #178 merged. The v0.56.0-beta.9 tag points to t
 ## Beta.9 NuGet publication - 7 December 2026
 
 Publication run 47826327124 used the approved beta.9 preparation run and manifest. The registry repository signature and all sealed package entries verify. [Publication and verification](schema-056-beta9-readiness/README.md)
+
+## Release-candidate readiness sample - 7 December 2026
+
+The beta.9 receipts are pushed at f9534572 and the public GitHub prerelease links to NuGet. A fresh 79-case replay against the signed package records seven matches and 72 Unsupported outcomes with agreement across both facades. Next qualify schema default application on the original empty xs:string root in valueConstraint00301m1 before reconsidering an RC. [Readiness evidence](schema-rc-readiness/README.md)

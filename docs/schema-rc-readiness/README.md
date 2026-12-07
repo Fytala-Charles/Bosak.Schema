@@ -1,0 +1,28 @@
+# Release-candidate readiness sample
+
+The public beta.9 prerelease points to the repository-signed NuGet package. The broader replay uses that exact Schema DLL and the nine reviewed Core assemblies. [GitHub prerelease](https://github.com/Fytala-Charles/Bosak.Schema/releases/tag/v0.56.0-beta.9) [Registry verification](../schema-056-beta9-readiness/REGISTRY-CONSUMER.json)
+
+The sample was frozen before running the engine. A deterministic selector chose 66 groups and 79 original instances across 11 feature strata at W3C xsdtests revision 7bc3365c652a322f3d762021b3879eb92dae7e30. It excludes groups from the earlier frozen cohorts and selects up to one accepted valid and one accepted invalid instance per group. It supplies explicit local dependency closures, verifies selected bytes against pinned Git blobs, and skips unavailable or external composition references. [Selector](select.py) [Selection and hashes](MANIFEST.json)
+
+| Feature | Instances | Match | Assembly Unsupported | Compile Unsupported | Assessment Unsupported |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| include | 8 | 0 | 6 | 2 | 0 |
+| import | 6 | 0 | 6 | 0 | 0 |
+| redefine | 7 | 0 | 7 | 0 | 0 |
+| override | 12 | 0 | 0 | 12 | 0 |
+| key | 7 | 1 | 6 | 0 | 0 |
+| unique | 7 | 0 | 7 | 0 | 0 |
+| keyref | 7 | 0 | 0 | 7 | 0 |
+| element-default | 6 | 1 | 0 | 2 | 3 |
+| element-fixed | 6 | 4 | 0 | 1 | 1 |
+| attribute-default | 7 | 0 | 0 | 6 | 1 |
+| attribute-fixed | 6 | 1 | 0 | 4 | 1 |
+| Total | 79 | 7 | 32 | 34 | 6 |
+
+Both facades agreed on all 79 cases. There were zero mismatches or harness errors. The new sample deliberately targets composition, identity constraints and schema-supplied values that the earlier frozen sample did not cover in these groups. Its results describe this sample. The earlier baseline remains 747 matches in 748 cases with retained catalogs. [Exact signed-package replay](REPLAY.json) [Earlier conformance comparison](../schema-056-beta9-readiness/CONFORMANCE.json)
+
+Keep beta.9 as the baseline and defer an RC while evaluating these gaps. Thirteen identity cases fail the catalog assembler's prefixed-child path requirement. The selected fixtures include several selector and field forms, so they need their own preflight before widening support. Composition gaps include redefinition, override and import profiles.
+
+The smallest demonstrated next implementation is schema default application on an empty xs:string validation root. Both facades compile the original valueConstraint00301m1 schema and report Unsupported on its unchanged empty instance. Removing the default permits the empty instance. Supplying the default text, different text or a space also succeeds. The fixed-empty control reaches the same Unsupported stage and is outside the proposed string-default slice. Next qualify the original default value, schema-supplied provenance, and detached export and reassessment through both facades. [Default-value probe inputs](DEFAULT-REQUEST.json) [Probe results](DEFAULT-RESULTS.json) [XSD 1.1 Structures Recommendation, section 3.3.4.3](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+The notation fixture remains tracked in the upstream expectation review. [Notation expectation review](../catalog-dependency-recovery/CURRENT-GAP-REVIEW.md)

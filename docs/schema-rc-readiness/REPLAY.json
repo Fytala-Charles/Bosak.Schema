@@ -1,0 +1,2819 @@
+{
+  "version": "0.56.0-beta.9",
+  "registryPackageSha256": "b7b05fd0c7c689f89c625725e81cee9112f006798d510cd8ba4cf970212851d6",
+  "schemaAssemblySha256": "429f86c5235f518fa6a0793fd81e1ff7ed294b3171839cecfcf3169617639bc1",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "sampleManifestSha256": "d4d63b51944045333f97f6f9261cce3eecf939e5c75b122f546edb3f19477e41",
+  "runnerSha256": "5b1253716aaa97a16d25cf18599543bff9320a0e3ae7f1589173df159fc0d9a3",
+  "facadeObservations": 158,
+  "totals": {
+    "assemblyUnsupported": 32,
+    "compileUnsupported": 34,
+    "match": 7,
+    "assessmentUnsupported": 6
+  },
+  "strata": {
+    "include": {
+      "assemblyUnsupported": 6,
+      "compileUnsupported": 2
+    },
+    "import": {
+      "assemblyUnsupported": 6
+    },
+    "redefine": {
+      "assemblyUnsupported": 7
+    },
+    "override": {
+      "compileUnsupported": 12
+    },
+    "key": {
+      "assemblyUnsupported": 6,
+      "match": 1
+    },
+    "unique": {
+      "assemblyUnsupported": 7
+    },
+    "keyref": {
+      "compileUnsupported": 7
+    },
+    "element-default": {
+      "assessmentUnsupported": 3,
+      "compileUnsupported": 2,
+      "match": 1
+    },
+    "element-fixed": {
+      "assessmentUnsupported": 1,
+      "match": 4,
+      "compileUnsupported": 1
+    },
+    "attribute-default": {
+      "compileUnsupported": 6,
+      "assessmentUnsupported": 1
+    },
+    "attribute-fixed": {
+      "compileUnsupported": 4,
+      "match": 1,
+      "assessmentUnsupported": 1
+    }
+  },
+  "diagnostics": [
+    {
+      "classification": "compileUnsupported",
+      "message": "Only global roots and named complex types are supported.",
+      "count": 14
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "Identity constraint path must name a prefixed child.",
+      "count": 13
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "Composition metadata is outside this profile.",
+      "count": 7
+    },
+    {
+      "classification": "compileUnsupported",
+      "message": "Unexpected schema child structure.",
+      "count": 7
+    },
+    {
+      "classification": "assessmentUnsupported",
+      "message": "",
+      "count": 6
+    },
+    {
+      "classification": "compileUnsupported",
+      "message": "Identity-containing value constraints await separate adoption.",
+      "count": 6
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "Foreign component is outside the closed import profile.",
+      "count": 5
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "Unsupported schema attribute.",
+      "count": 3
+    },
+    {
+      "classification": "compileUnsupported",
+      "message": "Complex value constraints are outside the provided-content profile.",
+      "count": 3
+    },
+    {
+      "classification": "compileUnsupported",
+      "message": "Malformed type QName.",
+      "count": 3
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+      "count": 2
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "Chameleon libraries admit only named simple types.",
+      "count": 1
+    },
+    {
+      "classification": "assemblyUnsupported",
+      "message": "No-namespace imports are outside this profile.",
+      "count": 1
+    },
+    {
+      "classification": "compileUnsupported",
+      "message": "Extended occurrence requires a sole supported sequence particle.",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "Assert/assert020/assert020.n1.xml",
+      "feature": "include",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Assert/assert020",
+          "stage": "rc-closed-catalog",
+          "caseId": "Assert/assert020/assert020.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Assert/assert020",
+          "stage": "rc-closed-catalog",
+          "caseId": "Assert/assert020/assert020.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Assert/assert020/assert020.v1.xml",
+      "feature": "include",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Assert/assert020",
+          "stage": "rc-closed-catalog",
+          "caseId": "Assert/assert020/assert020.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Assert/assert020",
+          "stage": "rc-closed-catalog",
+          "caseId": "Assert/assert020/assert020.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Open/open040/open040.n1.xml",
+      "feature": "include",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Open/open040",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open040/open040.n1.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Open/open040",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open040/open040.n1.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Open/open040/open040.v1.xml",
+      "feature": "include",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Open/open040",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open040/open040.v1.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Open/open040",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open040/open040.v1.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesIc007/particlesIc007.v",
+      "feature": "include",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesIc007",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesIc007/particlesIc007.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Chameleon libraries admit only named simple types.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesIc007",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesIc007/particlesIc007.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Chameleon libraries admit only named simple types.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "suntest/xsd024/xsd024.v00",
+      "feature": "include",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "suntest/xsd024",
+          "stage": "rc-closed-catalog",
+          "caseId": "suntest/xsd024/xsd024.v00",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "suntest/xsd024",
+          "stage": "rc-closed-catalog",
+          "caseId": "suntest/xsd024/xsd024.v00",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Schema2006-07-15/schC4/schC4.v",
+      "feature": "include",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Schema2006-07-15/schC4",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Schema2006-07-15/schC4/schC4.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Schema2006-07-15/schC4",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Schema2006-07-15/schC4/schC4.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Schema2006-07-15/schC3/schC3.v",
+      "feature": "include",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Schema2006-07-15/schC3",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Schema2006-07-15/schC3/schC3.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Schema2006-07-15/schC3",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Schema2006-07-15/schC3/schC3.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Unsupported schema attribute.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+      "feature": "import",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesDa001",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesDa001",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+      "feature": "import",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesJk015",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesJk015",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+      "feature": "import",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesJf015",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesJf015",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+      "feature": "import",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesJe004",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesJe004",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJj010/particlesJj010.v",
+      "feature": "import",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesJj010",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJj010/particlesJj010.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesJj010",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesJj010/particlesJj010.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Foreign component is outside the closed import profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesR016/particlesR016.v",
+      "feature": "import",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Particles2006-07-15/particlesR016",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesR016/particlesR016.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "No-namespace imports are outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Particles2006-07-15/particlesR016",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Particles2006-07-15/particlesR016/particlesR016.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "No-namespace imports are outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-AttributeGroup2006-07-15/attgC037/attgC037.v",
+      "feature": "redefine",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-AttributeGroup2006-07-15/attgC037",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-AttributeGroup2006-07-15/attgC037/attgC037.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-AttributeGroup2006-07-15/attgC037",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-AttributeGroup2006-07-15/attgC037/attgC037.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Open/open042/open042.n1.xml",
+      "feature": "redefine",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Open/open042",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open042/open042.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Open/open042",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open042/open042.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Open/open042/open042.v1.xml",
+      "feature": "redefine",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Open/open042",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open042/open042.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Open/open042",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open042/open042.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attZ001/attZ001.i",
+      "feature": "redefine",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Attribute2006-07-15/attZ001",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attZ001/attZ001.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Attribute2006-07-15/attZ001",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attZ001/attZ001.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stZ032/stZ032.i",
+      "feature": "redefine",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-SimpleType2006-07-15/stZ032",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stZ032/stZ032.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-SimpleType2006-07-15/stZ032",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stZ032/stZ032.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Schema2006-07-15/schP2/schP2.v",
+      "feature": "redefine",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-Schema2006-07-15/schP2",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Schema2006-07-15/schP2/schP2.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Schema2006-07-15/schP2",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Schema2006-07-15/schP2/schP2.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stZ034/stZ034.i",
+      "feature": "redefine",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-SimpleType2006-07-15/stZ034",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stZ034/stZ034.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-SimpleType2006-07-15/stZ034",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stZ034/stZ034.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Composition metadata is outside this profile.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over028/over028.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over028",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over028/over028.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over028",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over028/over028.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over028/over028.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over028",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over028/over028.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over028",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over028/over028.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Open/open043/open043.n1.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Open/open043",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open043/open043.n1.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Open/open043",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open043/open043.n1.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Open/open043/open043.v1.xml",
+      "feature": "override",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Open/open043",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open043/open043.v1.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Open/open043",
+          "stage": "rc-closed-catalog",
+          "caseId": "Open/open043/open043.v1.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over006/over006.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over006",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over006/over006.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over006",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over006/over006.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over006/over006.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over006",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over006/over006.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over006",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over006/over006.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over004/over004.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over004",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over004/over004.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over004",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over004/over004.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over004/over004.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over004",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over004/over004.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over004",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over004/over004.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over012/over012.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over012",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over012/over012.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over012",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over012/over012.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over012/over012.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over012",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over012/over012.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over012",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over012/over012.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over015/over015.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over015",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over015/over015.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over015",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over015/over015.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Override/over015/over015.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Override/over015",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over015/over015.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Override/over015",
+          "stage": "rc-closed-catalog",
+          "caseId": "Override/over015/over015.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Only global roots and named complex types are supported.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+      "feature": "key",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL091",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL091",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Id/id051/id051.n01.xml",
+      "feature": "key",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Id/id051",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id051/id051.n01.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Id/id051",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id051/id051.n01.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Id/id051/id051.v01.xml",
+      "feature": "key",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Id/id051",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id051/id051.v01.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Id/id051",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id051/id051.v01.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+      "feature": "key",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL026",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL026",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04/s3_11_2v04i",
+      "feature": "key",
+      "expected": "valid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04",
+          "stage": "rc-closed-catalog",
+          "caseId": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04/s3_11_2v04i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04",
+          "stage": "rc-closed-catalog",
+          "caseId": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04/s3_11_2v04i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+      "feature": "key",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idG009",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idG009",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+      "feature": "key",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idG008",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idG008",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Complex/unique001/unique001.n1.xml",
+      "feature": "unique",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Complex/unique001",
+          "stage": "rc-closed-catalog",
+          "caseId": "Complex/unique001/unique001.n1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Complex/unique001",
+          "stage": "rc-closed-catalog",
+          "caseId": "Complex/unique001/unique001.n1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Complex/unique001/unique001.v1.xml",
+      "feature": "unique",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "Complex/unique001",
+          "stage": "rc-closed-catalog",
+          "caseId": "Complex/unique001/unique001.v1.xml",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Complex/unique001",
+          "stage": "rc-closed-catalog",
+          "caseId": "Complex/unique001/unique001.v1.xml",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+      "feature": "unique",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL004",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL004",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+      "feature": "unique",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF021",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF021",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+      "feature": "unique",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF012",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF012",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF023/idF023.v",
+      "feature": "unique",
+      "expected": "valid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF023",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF023/idF023.v",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF023",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF023/idF023.v",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+      "feature": "unique",
+      "expected": "invalid",
+      "classification": "assemblyUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF005",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+          "data": false,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idF005",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+          "data": true,
+          "assembly": "Unsupported",
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "compile": "Unsupported",
+          "nativeDiagnostic": null,
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "suntest/idc006.nogen/idc006.nogen.n00",
+      "feature": "keyref",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "suntest/idc006.nogen",
+          "stage": "rc-closed-catalog",
+          "caseId": "suntest/idc006.nogen/idc006.nogen.n00",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "suntest/idc006.nogen",
+          "stage": "rc-closed-catalog",
+          "caseId": "suntest/idc006.nogen/idc006.nogen.n00",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "suntest/idc006.nogen/idc006.nogen.v00",
+      "feature": "keyref",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "suntest/idc006.nogen",
+          "stage": "rc-closed-catalog",
+          "caseId": "suntest/idc006.nogen/idc006.nogen.v00",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "suntest/idc006.nogen",
+          "stage": "rc-closed-catalog",
+          "caseId": "suntest/idc006.nogen/idc006.nogen.v00",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idH021",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idH021",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idK010",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idK010",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019/idH019.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idH019",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idH019/idH019.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idH019",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idH019/idH019.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL053",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL053",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL055",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idL055",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Unexpected schema child structure.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Element2006-07-15/elemQ022/elemQ022.v",
+      "feature": "element-default",
+      "expected": "valid",
+      "classification": "assessmentUnsupported",
+      "rows": [
+        {
+          "id": "MS-Element2006-07-15/elemQ022",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Element2006-07-15/elemQ022/elemQ022.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Element2006-07-15/elemQ022",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Element2006-07-15/elemQ022/elemQ022.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ElemDecl/valueconstraint00501m5/Positive",
+      "feature": "element-default",
+      "expected": "valid",
+      "classification": "assessmentUnsupported",
+      "rows": [
+        {
+          "id": "ElemDecl/valueconstraint00501m5",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint00501m5/Positive",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ElemDecl/valueconstraint00501m5",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint00501m5/Positive",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ElemDecl/valueconstraint00401m9/Positive",
+      "feature": "element-default",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "ElemDecl/valueconstraint00401m9",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint00401m9/Positive",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ElemDecl/valueconstraint00401m9",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint00401m9/Positive",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault027/isDefault027.v",
+      "feature": "element-default",
+      "expected": "valid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/isDefault027",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault027/isDefault027.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/isDefault027",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault027/isDefault027.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+      "feature": "element-default",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ElemDecl/valueconstraint00301m1/Positive",
+      "feature": "element-default",
+      "expected": "valid",
+      "classification": "assessmentUnsupported",
+      "rows": [
+        {
+          "id": "ElemDecl/valueconstraint00301m1",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint00301m1/Positive",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ElemDecl/valueconstraint00301m1",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint00301m1/Positive",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ElemDecl/valueconstraint01101m2/Negative",
+      "feature": "element-fixed",
+      "expected": "invalid",
+      "classification": "assessmentUnsupported",
+      "rows": [
+        {
+          "id": "ElemDecl/valueconstraint01101m2",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint01101m2/Negative",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ElemDecl/valueconstraint01101m2",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint01101m2/Negative",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault004/isDefault004.i",
+      "feature": "element-fixed",
+      "expected": "invalid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/isDefault004",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault004/isDefault004.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/isDefault004",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault004/isDefault004.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-ComplexType2006-07-15/ctZ013b/ctZ013b.v",
+      "feature": "element-fixed",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-ComplexType2006-07-15/ctZ013b",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-ComplexType2006-07-15/ctZ013b/ctZ013b.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-ComplexType2006-07-15/ctZ013b",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-ComplexType2006-07-15/ctZ013b/ctZ013b.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ElemDecl/valueconstraint01001m7/Positive",
+      "feature": "element-fixed",
+      "expected": "valid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "ElemDecl/valueconstraint01001m7",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint01001m7/Positive",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "ElemDecl/valueconstraint01001m7",
+          "stage": "rc-closed-catalog",
+          "caseId": "ElemDecl/valueconstraint01001m7/Positive",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stE059/stE059.v",
+      "feature": "element-fixed",
+      "expected": "valid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "MS-SimpleType2006-07-15/stE059",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stE059/stE059.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "MS-SimpleType2006-07-15/stE059",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stE059/stE059.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stE050/stE050.v",
+      "feature": "element-fixed",
+      "expected": "valid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "MS-SimpleType2006-07-15/stE050",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stE050/stE050.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        },
+        {
+          "id": "MS-SimpleType2006-07-15/stE050",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-SimpleType2006-07-15/stE050/stE050.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Id/id010/id010.n01.xml",
+      "feature": "attribute-default",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "Id/id010/id010.v01.xml",
+      "feature": "attribute-default",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+      "feature": "attribute-default",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idZ012/idZ012.i",
+      "feature": "attribute-default",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idZ012",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idZ012/idZ012.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-IdentityConstraint2006-07-15/idZ012",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-IdentityConstraint2006-07-15/idZ012/idZ012.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ID_IDREF/s3_3_4ii23/s3_3_4ii23i",
+      "feature": "attribute-default",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "ID_IDREF/s3_3_4ii23",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii23/s3_3_4ii23i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ID_IDREF/s3_3_4ii23",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii23/s3_3_4ii23i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/memberType024/memberType024.v",
+      "feature": "attribute-default",
+      "expected": "valid",
+      "classification": "assessmentUnsupported",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ID_IDREF/s3_3_4v27/s3_3_4v27i",
+      "feature": "attribute-default",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "ID_IDREF/s3_3_4v27",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4v27/s3_3_4v27i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "ID_IDREF/s3_3_4v27",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4v27/s3_3_4v27i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attP011/attP011.v",
+      "feature": "attribute-fixed",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault064/isDefault064.i",
+      "feature": "attribute-fixed",
+      "expected": "invalid",
+      "classification": "match",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/isDefault064",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault064/isDefault064.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/isDefault064",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault064/isDefault064.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault055/isDefault055.v",
+      "feature": "attribute-fixed",
+      "expected": "valid",
+      "classification": "assessmentUnsupported",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/isDefault055",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault055/isDefault055.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/isDefault055",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault055/isDefault055.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attP018/attP018.i",
+      "feature": "attribute-fixed",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Additional2006-07-15/addD001/addD001.v",
+      "feature": "attribute-fixed",
+      "expected": "valid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-Additional2006-07-15/addD001",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/addD001/addD001.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Extended occurrence requires a sole supported sequence particle.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Additional2006-07-15/addD001",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/addD001/addD001.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Extended occurrence requires a sole supported sequence particle.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attLb005/attLb005.i",
+      "feature": "attribute-fixed",
+      "expected": "invalid",
+      "classification": "compileUnsupported",
+      "rows": [
+        {
+          "id": "MS-Attribute2006-07-15/attLb005",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attLb005/attLb005.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        {
+          "id": "MS-Attribute2006-07-15/attLb005",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attLb005/attLb005.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
