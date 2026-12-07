@@ -2240,3 +2240,11 @@ The supplied-content implementation is pushed at 1b38e455. The local candidate v
 ## Beta.9 local candidate qualification - 7 December 2026
 
 The fixed-value application is pushed at e8924938. The local beta.9 archive is built from that commit. It improves the frozen catalog-adjusted comparison from 737 to 747 matches with the same public signatures and signed Core archives as beta.8. Next review the source for main and prepare the controller for hosted qualification. [Candidate qualification](schema-056-beta9-readiness/README.md)
+
+## Beta.9 hosted preparation - 7 December 2026
+
+Source PR #177 and controller PR #178 merged. The v0.56.0-beta.9 tag points to the exact qualified source. Preparation-only run 47822269505 passed and the hosted seal, frozen replay, API and dependency identities were independently verified. Publication is a separate decision against the recorded run and manifest hash. [Hosted qualification](schema-056-beta9-readiness/README.md)
+
+## Beta.9 NuGet publication - 7 December 2026
+
+Publication run 47826327124 used the approved beta.9 preparation run and manifest. The registry repository signature and all sealed package entries verify. [Publication and verification](schema-056-beta9-readiness/README.md)
