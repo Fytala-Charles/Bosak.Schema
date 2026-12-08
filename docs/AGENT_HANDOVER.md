@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The explicit named suffix implementation is pushed in febf5ffa. The local source-document default slice now matches the unchanged open040 pair and passes the ownership and suffix-order controls. The next qualification is to replay the frozen release-readiness sample against this source candidate.
+The document-scoped default suffix implementation is pushed in dd7ba60e. Its frozen 79-case source replay improved from 26 to 28 matches through both facades. Next isolate open043, where xs:override precedes the default and supplies the replacement type. [Frozen replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The explicit named suffix implementation is pushed in febf5ffa. The local source-document default slice now matches the unchanged open040 pair and passes the ownership and suffix-order controls. The next qualification is to replay the frozen release-readiness sample against this source candidate.
+The document-scoped default suffix implementation is pushed in dd7ba60e. Its frozen 79-case source replay improved from 26 to 28 matches through both facades. Next isolate open043, where xs:override precedes the default and supplies the replacement type. [Frozen replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-RC-REPLAY.json)

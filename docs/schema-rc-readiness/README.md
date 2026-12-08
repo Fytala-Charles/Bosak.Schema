@@ -194,3 +194,9 @@ The bounded implementation shares wildcard assessment with existing open content
 ### Document-scoped default lax suffix
 
 Closed same-namespace catalogs now bind a bounded default suffix before combining source documents. Both facades accept the unchanged open040 positive instance and reject the unchanged negative instance. Seventeen original and diagnostic inputs plus two root suffix-order controls pass through both facades. [Scope and specification pin](DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+### Frozen source replay after document-scoped suffix support
+
+The 79-case replay of dd7ba60e has 28 matches, up from 26 in the preceding source replay. Both facades agree across 158 observations, with zero expectation mismatches and zero harness errors. The two unchanged open040 cases account for both gains. Of the 51 remaining refusals, 34 occur during assembly and 17 during compilation. The two open043 refusals moved from compilation to assembly because the source-default ordering guard encounters xs:override. Every other case retains its previous observations. [Replay, source and binary hashes](DOCUMENT-SCOPED-OPEN-CONTENT-RC-REPLAY.json)
+
+The next focused preflight is open043. Compare its original catalog with controls that isolate override replacement and the source of the default applied to the replacement type.
