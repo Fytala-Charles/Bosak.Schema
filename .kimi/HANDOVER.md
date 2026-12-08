@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The open043 preflight is pushed in 27ebdd4f. The local bounded override matches both original fixtures and brings the frozen sample to 30 matches in 79 cases. Next isolate over012 with the transformed three-integer type and its unbounded owner. [Replay](../docs/schema-rc-readiness/OVERRIDE-OPEN-CONTENT-RC-REPLAY.json)
+The bounded open043 override is pushed in c9207787. The local over012 preflight confirms that the materialized replacement distinguishes the original integer values under finite occurrence limits. Next qualify the unbounded repeated sequence before widening direct override admission. [Preflight](../docs/schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

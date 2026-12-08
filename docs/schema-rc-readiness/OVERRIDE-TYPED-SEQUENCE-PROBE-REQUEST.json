@@ -1,0 +1,172 @@
+[
+  {
+    "id": "Override/over012",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over012a.xsd\">\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\" type=\"xs:integer\"/>\n        <xs:element name=\"month\" type=\"xs:integer\"/>\n        <xs:element name=\"day\" type=\"xs:integer\"/>\n     </xs:sequence>\n  </xs:complexType>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over012/over012.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over012/over012.v01.xml",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "transformed-include-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over012a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\" type=\"xs:integer\"/>\n        <xs:element name=\"month\" type=\"xs:integer\"/>\n        <xs:element name=\"day\" type=\"xs:integer\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "transformed-include-unbounded/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "transformed-include-unbounded/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "transformed-standalone-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\" type=\"xs:integer\"/>\n        <xs:element name=\"month\" type=\"xs:integer\"/>\n        <xs:element name=\"day\" type=\"xs:integer\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "transformed-standalone-unbounded/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "transformed-standalone-unbounded/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "transformed-finite-two",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"2\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\" type=\"xs:integer\"/>\n        <xs:element name=\"month\" type=\"xs:integer\"/>\n        <xs:element name=\"day\" type=\"xs:integer\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "transformed-finite-two/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "transformed-finite-two/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "transformed-finite-two/two",
+        "instance": "<doc><para><year>2010</year><month>05</month><day>11</day></para><para><year>2011</year><month>06</month><day>12</day></para></doc>"
+      }
+    ]
+  },
+  {
+    "id": "transformed-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\" type=\"xs:integer\"/>\n        <xs:element name=\"month\" type=\"xs:integer\"/>\n        <xs:element name=\"day\" type=\"xs:integer\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "transformed-single/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "transformed-single/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "transformed-single/two",
+        "instance": "<doc><para><year>2010</year><month>05</month><day>11</day></para><para><year>2011</year><month>06</month><day>12</day></para></doc>"
+      },
+      {
+        "id": "transformed-single/wrong-order",
+        "instance": "<doc><para><month>05</month><year>2010</year><day>11</day></para></doc>"
+      }
+    ]
+  },
+  {
+    "id": "original-target-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "original-target-single/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "original-target-single/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "original-target-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n  </xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "original-target-unbounded/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para><year>2010</year><month>May</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "original-target-unbounded/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "typed-standalone-root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over012a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\" type=\"xs:integer\"/>\n        <xs:element name=\"month\" type=\"xs:integer\"/>\n        <xs:element name=\"day\" type=\"xs:integer\"/>\n     </xs:sequence>\n  </xs:complexType><xs:element name=\"para\" type=\"structuredDate\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "typed-standalone-root/invalid",
+        "instance": "<!-- invalid document -->\n\n    <para><year>2010</year><month>May</month><day>11</day></para>\n"
+      },
+      {
+        "id": "typed-standalone-root/valid",
+        "instance": "<!-- valid document -->\n\n    <para><year>2010</year><month>05</month><day>11</day></para>\n"
+      }
+    ]
+  }
+]

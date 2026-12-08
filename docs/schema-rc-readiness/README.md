@@ -208,3 +208,7 @@ The original open043 pair remains unsupported. In 13 diagnostic controls, materi
 ### Direct named complex-type override
 
 The bounded same-namespace override now matches both original open043 outcomes. The frozen candidate replay has 30 matches in 79 cases, with 42 assembly refusals and seven compile refusals. The next preflight is over012, which replaces a complex type with a three-integer sequence used by an unbounded particle. Materialize the replacement in the target to distinguish sequence compilation and occurrence limits from override assembly. [Replay and binary hashes](OVERRIDE-OPEN-CONTENT-RC-REPLAY.json)
+
+### Repeated typed replacement preflight
+
+The over012 replacement type validates with a finite occurrence limit. Both APIs reject the original invalid integer text and accept the original valid content. The unbounded form remains compile Unsupported even when the replacement is materialized in the target. [Controls and next implementation contract](OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)
