@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The over004 preflight is pushed in 909f1d96. The local global element override matches both unchanged fixtures and brings the frozen sample to 36 matches in 79 cases. Next isolate over006's recursive global reference and required decimal attribute. [Replay](schema-rc-readiness/OVERRIDE-GLOBAL-DATE-RC-REPLAY.json)
+The bounded over004 global override is pushed in 91384fbf. The local over006 preflight isolates recursive global reference compilation from required decimal assessment and inline override admission. Next qualify the bounded optional self-reference without override. [Preflight](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The over004 preflight is pushed in 909f1d96. The local global element override matches both unchanged fixtures and brings the frozen sample to 36 matches in 79 cases. Next isolate over006's recursive global reference and required decimal attribute. [Replay](schema-rc-readiness/OVERRIDE-GLOBAL-DATE-RC-REPLAY.json)
+The bounded over004 global override is pushed in 91384fbf. The local over006 preflight isolates recursive global reference compilation from required decimal assessment and inline override admission. Next qualify the bounded optional self-reference without override. [Preflight](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)

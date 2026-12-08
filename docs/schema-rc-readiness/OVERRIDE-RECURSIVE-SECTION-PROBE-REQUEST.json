@@ -1,0 +1,190 @@
+[
+  {
+    "id": "Override/over006",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over006a.xsd\">\n      <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"head\" type=\"xs:string\"/>\n          <xs:element ref=\"section\" minOccurs=\"1\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n     </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over006/over006.n01.xml",
+        "instance": "<section>\n <head>Intro</head>\n <section>\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over006/over006.v01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n</section>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "include-original-target",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"head\" type=\"xs:string\"/>\n          <xs:element ref=\"section\" minOccurs=\"1\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n     </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-original-target/invalid",
+        "instance": "<section>\n <head>Intro</head>\n <section>\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "include-original-target/valid",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "include-materialized-recursive",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-materialized-recursive/invalid",
+        "instance": "<section>\n <head>Intro</head>\n <section>\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "include-materialized-recursive/valid",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "include-recursive-without-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n           </xs:sequence>\n           \n         </xs:complexType>\n      </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-recursive-without-decimal/invalid",
+        "instance": "<section>\n <head>Intro</head>\n <section>\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "include-recursive-finite-max",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"1\"/>\n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-recursive-finite-max/valid",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "include-leaf-with-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              \n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-leaf-with-decimal/valid",
+        "instance": "<section nr=\"1.25\"><head>Intro</head></section>"
+      },
+      {
+        "id": "include-leaf-with-decimal/missing",
+        "instance": "<section><head>Intro</head></section>"
+      },
+      {
+        "id": "include-leaf-with-decimal/invalid-decimal",
+        "instance": "<section nr=\"NaN\"><head>Intro</head></section>"
+      },
+      {
+        "id": "include-leaf-with-decimal/missing-head",
+        "instance": "<section nr=\"1\"><section/></section>"
+      }
+    ]
+  },
+  {
+    "id": "include-unrolled",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              <xs:element name=\"section\" minOccurs=\"0\" maxOccurs=\"2\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              \n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-unrolled/invalid",
+        "instance": "<section>\n <head>Intro</head>\n <section>\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "include-unrolled/valid",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "include-unrolled/missing-child-decimal",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "include-unrolled/invalid-child-decimal",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"NaN\">\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "include-unrolled/missing-root-decimal",
+        "instance": "<section>\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "include-unrolled-without-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over006a.xsd\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              <xs:element name=\"section\" minOccurs=\"0\" maxOccurs=\"2\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              \n           </xs:sequence>\n           \n         </xs:complexType>\n      </xs:element>\n           </xs:sequence>\n           \n         </xs:complexType>\n      </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-unrolled-without-decimal/invalid",
+        "instance": "<section>\n <head>Intro</head>\n <section>\n   <head>Bumph</head>\n </section>\n <section>\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "override-leaf-with-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over006a.xsd\">\n      <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n              <xs:element name=\"head\" type=\"xs:string\"/>\n              \n           </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n      </xs:element>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over006a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"head\" type=\"xs:string\"/>\n          <xs:element ref=\"section\" minOccurs=\"1\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n     </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "override-leaf-with-decimal/valid",
+        "instance": "<section nr=\"1.25\"><head>Intro</head></section>"
+      }
+    ]
+  }
+]

@@ -232,3 +232,7 @@ The original over004 pair stops at the named-type override guard. The materializ
 ### Global date element replacement through direct override
 
 The unchanged over004 pair now matches through both facades. The frozen source replay reaches 36 matches in 79 cases, with 36 assembly refusals and seven compile refusals. Next isolate over006 by materializing its replacement global element and testing the recursive reference and required decimal attribute separately. [Replay and binary hashes](OVERRIDE-GLOBAL-DATE-RC-REPLAY.json)
+
+### Recursive global section override preflight
+
+The over006 original pair stops at assembly. The materialized replacement reaches the recursive global reference guard even with a finite occurrence limit. A one-level local control matches the original pair and enforces the required decimal attribute on both root and child. [Controls and next implementation contract](OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)
