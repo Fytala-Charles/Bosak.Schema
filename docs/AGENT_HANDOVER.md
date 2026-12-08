@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current named-root ID default checkpoint](#optional-local-id-defaults-on-named-validation-roots---8-december-2026) for the pushed commit and the next step.
+See the [current paired root ID and IDREF defaults preflight](#paired-root-id-and-idref-defaults-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2338,3 +2338,7 @@ The referenced-child ID-default implementation is pushed at ea430df6. The local 
 ## Optional local ID defaults on named validation roots - 8 December 2026
 
 The named-root preflight is pushed at 9244c905. The local candidate reports Invalid for the original s3_3_4ii23 and validates the control whose child reference matches the default. The fresh audit reaches eighteen matches in 79 cases. Next isolate the two root attribute defaults in s3_3_4v27. [Adoption and verification](schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)
+
+## Paired root ID and IDREF defaults preflight - 8 December 2026
+
+The named-root ID implementation is pushed at 7ac86a7a. The local s3_3_4v27 preflight isolates both identity defaults and confirms the existing supplied-attribute binding behavior. Next qualify the paired defaults on the named empty root and verify the original and the unbound controls. [Controls and evidence](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)

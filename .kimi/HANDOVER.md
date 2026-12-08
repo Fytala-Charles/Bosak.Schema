@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The named-root ID preflight is pushed at 9244c905. The local candidate qualifies the bound and unbound child IDREF outcomes in s3_3_4ii23. Next isolate the root-owned ID and IDREF defaults in s3_3_4v27. [Adoption and verification](../docs/schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)
+The named-root ID implementation is pushed at 7ac86a7a. The local s3_3_4v27 preflight isolates both identity defaults. Next qualify the root-owned ID and IDREF defaults on the named empty root. [Controls and evidence](../docs/schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

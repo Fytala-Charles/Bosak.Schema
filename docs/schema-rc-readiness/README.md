@@ -98,3 +98,7 @@ The s3_3_4ii23 replay confirms that supplied root IDs already resolve matching c
 ## Named-root ID default candidate
 
 The original s3_3_4ii23 now reports Invalid through both facades and the control whose reference matches the default validates. The fresh source audit reaches eighteen matches in 79 cases. Next isolate s3_3_4v27, which places both an ID and an IDREF default on the same empty root. [Adoption and verification](ROOT-ID-DEFAULT-ADOPTION.md)
+
+## Paired root ID and IDREF defaults preflight
+
+The s3_3_4v27 replay confirms that either identity default independently triggers the compile guard. Without defaults, the existing attribute binding checks accept matching supplied values and reject unbound references. [Controls and next implementation contract](ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)
