@@ -1996,3 +1996,7 @@ Both facades expose the schema-supplied xs:ID on the admitted child route and ex
 ## Optional local ID defaults on named validation roots - 8 December 2026
 
 Both facades expose an omitted optional local ID default on the admitted named root with one required local xs:IDREF child. The default binds to the original root and detached export writes its lexical form. Supplied IDs take precedence, and unbound child references report Invalid. [Scope and verification](schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)
+
+## Paired optional ID and IDREF defaults on named empty roots - 8 December 2026
+
+Both facades expose schema-supplied values for the admitted pair of optional local ID and IDREF defaults, and detached export writes both lexical forms on the root. Reference resolution uses supplied values when present and rejects unbound references. [Scope and verification](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)

@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -33,9 +34,9 @@ internal sealed partial class NativeDecimalSchema
  {
   var use=Collapse((string?)source.Attribute("use")??"optional");Check(source.Attribute("default") is null || use=="optional","Explicit default requires optional attribute use.");Check(source.Attribute("fixed") is null || use!="prohibited","Explicit fixed cannot use prohibited.");
  }
- private static NativeValueConstraint? CompileAttributeConstraint(XElement source,NativeType type,NativeDeclaration? global=null,bool allowLocalIdDefault=false)
+ private static NativeValueConstraint? CompileAttributeConstraint(XElement source,NativeType type,NativeDeclaration? global=null,bool allowIdentityDefault=false)
  {
-  AttributeConstraintRepresentation(source);var constraint=CompileValueConstraint(source,type,allowLocalIdDefault:allowLocalIdDefault);
+  AttributeConstraintRepresentation(source);var constraint=CompileValueConstraint(source,type,allowIdentityDefault:allowIdentityDefault);
   if(global?.ValueConstraint is { IsFixed:true } declared && constraint is not null)Check(constraint.IsFixed && ConstraintIdentical(declared,constraint),"A use-local override of global fixed must be fixed and identical.");return constraint;
  }
  private static bool ConstraintIdentical(NativeValueConstraint expected,NativeValueConstraint other)
@@ -69,6 +70,9 @@ internal sealed partial class NativeDecimalSchema
  private static bool IsBuiltInId(NativeType type) =>
   type.Name == "ID" && type.NamespaceUri == Xs.NamespaceName && type.TextKind == NativeTextKind.ID;
 
+ private static bool IsBuiltInIdRef(NativeType type) =>
+  type.Name == "IDREF" && type.NamespaceUri == Xs.NamespaceName && type.TextKind == NativeTextKind.IDREF;
+
  private static XElement? FindNamedRootIdDefault(XElement complex, NativeDeclaration owner, NativeDeclaration? child,
      XElement[] attributes)
  {
@@ -84,11 +88,11 @@ internal sealed partial class NativeDecimalSchema
   return attribute;
  }
 
- private static NativeElementState? OmittedLocalIdDefault(NativeDeclaration use)
+ private static NativeElementState? OmittedLocalIdentityDefault(NativeDeclaration use)
  {
   if (use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
       use.ValueConstraint is not { IsFixed: false, LexicalForm: { } lexical, Text: { } text } ||
-      !IsBuiltInId(use.Type))
+      !(IsBuiltInId(use.Type) || IsBuiltInIdRef(use.Type)))
    return null;
 
   return new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
@@ -97,7 +101,7 @@ internal sealed partial class NativeDecimalSchema
 
  private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType) =>
   ownerType.AllowsLocalUnionAttributeDefaults ? OmittedLocalUnionAttributeDefault(use) :
-  ownerType.ContentType is not null ? OmittedLocalIdDefault(use) : null;
+  ownerType.ContentType is not null ? OmittedLocalIdentityDefault(use) : null;
 
  private static NativeElementState? OmittedLocalUnionAttributeDefault(NativeDeclaration use)
  {

@@ -142,6 +142,7 @@
 //                      | Charles Korthout | 1.101 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 1.102 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 1.103 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
+//                      | Charles Korthout | 1.104 | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -438,7 +439,14 @@ internal sealed partial class NativeDecimalSchema
             Require(group.Name != Xs + "choice" || minimum == "0", "Required empty choice is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         }
         Require(attributeMembers.Length == 0 || assertions.Length == 0, "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
-        var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+        var allowsIdentityDefaults = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
+            complex.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
+            attributeMembers.Length == 2 && attributeMembers.All(attribute => attribute.Name == Xs + "attribute" &&
+                attribute.Attribute("ref") is null && attribute.Attribute("type") is not null &&
+                Form(attribute, "form", attributeForm) == "unqualified") &&
+            attributeMembers.Select(attribute => ResolveTypeName(attribute)).ToHashSet().SetEquals([Xs + "ID", Xs + "IDREF"]);
+        var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
+            booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
@@ -549,7 +557,7 @@ internal sealed partial class NativeDecimalSchema
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
-        XElement? inheritableAttribute = null, XElement? localIdDefault = null)
+        XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -608,7 +616,9 @@ internal sealed partial class NativeDecimalSchema
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
             var type = ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,
-                allowLocalIdDefault: ReferenceEquals(attribute, localIdDefault) && ns.Length == 0 && IsBuiltInId(type)) });
+                allowIdentityDefault: ns.Length == 0 && attribute.Attribute("default") is not null &&
+                    (ReferenceEquals(attribute, localIdDefault) && IsBuiltInId(type) ||
+                        allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))) });
         }
 
         return attributeUses.ToImmutable();
@@ -790,8 +800,8 @@ internal sealed partial class NativeDecimalSchema
                         TryAssessOmittedLocalFixedAttribute(use, patternBudget, root) is { } supplied)
                         attributeStates.Add(supplied);
                     else if (ReferenceEquals(rootType, selected.Root.Type) && rootType!.ContentType is null &&
-                        root.Attribute(Xsi + "nil") is null && OmittedLocalIdDefault(use) is { } idDefault)
-                        attributeStates.Add(idDefault);
+                        root.Attribute(Xsi + "nil") is null && OmittedLocalIdentityDefault(use) is { } identityDefault)
+                        attributeStates.Add(identityDefault);
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
                 AssessStrictAttributeExtras(root, selected, attributeStates, [], 0, cancellationToken, patternBudget);

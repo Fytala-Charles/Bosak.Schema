@@ -102,3 +102,7 @@ The original s3_3_4ii23 now reports Invalid through both facades and the control
 ## Paired root ID and IDREF defaults preflight
 
 The s3_3_4v27 replay confirms that either identity default independently triggers the compile guard. Without defaults, the existing attribute binding checks accept matching supplied values and reject unbound references. [Controls and next implementation contract](ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)
+
+## Paired root ID and IDREF defaults candidate
+
+The original s3_3_4v27 now validates through both facades and detached export contains both default attributes. The fresh source audit reaches nineteen matches in 79 cases. Next isolate idZ012, which uses a list-valued xs:IDREFS default on an empty root. [Adoption and verification](ROOT-ID-IDREF-DEFAULT-ADOPTION.md)

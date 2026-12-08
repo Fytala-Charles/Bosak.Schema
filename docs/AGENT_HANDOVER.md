@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current paired root ID and IDREF defaults preflight](#paired-root-id-and-idref-defaults-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current paired root ID and IDREF defaults checkpoint](#paired-optional-id-and-idref-defaults-on-named-empty-roots---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2342,3 +2342,7 @@ The named-root preflight is pushed at 9244c905. The local candidate reports Inva
 ## Paired root ID and IDREF defaults preflight - 8 December 2026
 
 The named-root ID implementation is pushed at 7ac86a7a. The local s3_3_4v27 preflight isolates both identity defaults and confirms the existing supplied-attribute binding behavior. Next qualify the paired defaults on the named empty root and verify the original and the unbound controls. [Controls and evidence](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)
+
+## Paired optional ID and IDREF defaults on named empty roots - 8 December 2026
+
+The paired-default preflight is pushed at 7918f4d6. The local candidate validates s3_3_4v27 and rejects controls with unbound references. The fresh audit reaches nineteen matches in 79 cases. Next isolate the xs:IDREFS list default in idZ012 and compare omitted and supplied list values. [Adoption and verification](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)

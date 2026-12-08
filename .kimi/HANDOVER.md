@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The named-root ID implementation is pushed at 7ac86a7a. The local s3_3_4v27 preflight isolates both identity defaults. Next qualify the root-owned ID and IDREF defaults on the named empty root. [Controls and evidence](../docs/schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)
+The paired-default preflight is pushed at 7918f4d6. The local candidate validates s3_3_4v27 through both facades. Next isolate the xs:IDREFS default in idZ012. [Adoption and verification](../docs/schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
