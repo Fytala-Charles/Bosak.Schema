@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded open042 redefine is pushed in 207cf8d1. The local attgC037 preflight isolates the original attribute-group binding from the added group and verifies duplicate-use and value checks. Next admit the bounded attribute-group redefine. [Preflight](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-NEXT-CONTRACT.md)
+The attgC037 preflight is pushed in 2f7a189b. Local attribute-group redefine support validates the unchanged fixture and brings the frozen sample to 43 matches in 79 cases. Next isolate the integer enumeration redefine in stZ032. [Replay](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The bounded open042 redefine is pushed in 207cf8d1. The local attgC037 preflight isolates the original attribute-group binding from the added group and verifies duplicate-use and value checks. Next admit the bounded attribute-group redefine. [Preflight](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-NEXT-CONTRACT.md)
+The attgC037 preflight is pushed in 2f7a189b. Local attribute-group redefine support validates the unchanged fixture and brings the frozen sample to 43 matches in 79 cases. Next isolate the integer enumeration redefine in stZ032. [Replay](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-RC-REPLAY.json)

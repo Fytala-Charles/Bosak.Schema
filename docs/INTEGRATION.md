@@ -2104,3 +2104,7 @@ A closed same-namespace catalog can apply a source-local default suffix to a sep
 ## Direct redefine of a named lax interleave type - 8 December 2026
 
 A closed same-namespace catalog can redefine one included named lax interleave type through a bare empty-sequence restriction. Named references use the redefined type. Its derivation retains the anonymous original base, and the redefining document supplies the applicable default suffix. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Attribute-group self-reference through direct redefine - 8 December 2026
+
+A closed same-namespace catalog can redefine one attribute group by combining its original direct typed attribute uses with one group declared in the redefining document. The original namespace bindings and canonical uses are retained, and duplicate expanded-name checks apply to the resulting group. [Scope and verification](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-NEXT-CONTRACT.md)

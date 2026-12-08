@@ -10,6 +10,7 @@
 //                      | Charles Korthout | 0.37  | 08-12-2026     | Admit an inline optional self-reference through direct override.                        |
 //                      | Charles Korthout | 0.38  | 08-12-2026     | Replace a bounded group of NOTATION and choice declarations together.                   |
 //                      | Charles Korthout | 0.39  | 08-12-2026     | Retain the original interleave base during a bounded direct redefine.                    |
+//                      | Charles Korthout | 0.40  | 08-12-2026     | Bind one attribute-group redefine self-reference to the original uses.                 |
 // ===========================================================================================================================================================
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
@@ -167,6 +168,51 @@ internal sealed partial class NativeDecimalSchema
   }
  }
 
+ private static void ValidateAttributeGroupRedefinition(XElement declaration, List<XElement> entryMembers,
+     string targetNamespace)
+ {
+  Attributes(declaration, "name");
+  var name = XName.Get(Name(declaration), targetNamespace);
+  var members = Elements(declaration);
+  Require(members.Count == 2 && members.All(member => member.Name == Xs + "attributeGroup" &&
+      member.Attribute("ref") is not null && Elements(member).Count == 0),
+      "Attribute-group redefine requires a self-reference and one added group reference.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  foreach (var member in members) Attributes(member, "ref");
+  var references = members.Select(member => ResolveTypeName(member, "ref")).ToArray();
+  Require(references.Count(reference => reference == name) == 1,
+      "Attribute-group redefine requires exactly one reference to its original group.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  var added = references.Single(reference => reference != name);
+  Require(added.NamespaceName == targetNamespace && entryMembers.Any(member =>
+      member.Name == Xs + "attributeGroup" && Name(member) == added.LocalName),
+      "The added attribute group must be declared in the redefining schema.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+ }
+
+ private static void BindOriginalRedefinedAttributeUses(XElement redefinition, XElement original, XName name)
+ {
+  Attributes(original, "name");
+  var uses = Elements(original);
+  Require(uses.Count is >= 1 and <= 16 && uses.All(use => use.Name == Xs + "attribute" &&
+      use.Attribute("name") is not null && use.Attribute("type") is not null && Elements(use).Count == 0),
+      "The original attribute group requires bounded direct typed uses.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  foreach (var use in uses) Attributes(use, "name", "type", "form", "use");
+
+  var selfReference = Elements(redefinition).Single(member => ResolveTypeName(member, "ref") == name);
+  selfReference.ReplaceWith(uses.Select(CopyRedefineComponent).ToArray());
+ }
+
+ private static XElement CopyRedefineComponent(XElement source)
+ {
+  var component = new XElement(source);
+  CopyNamespaceBindings(component, source.AncestorsAndSelf());
+  if (source.GetDefaultNamespace() == XNamespace.None && component.Attribute("xmlns") is null)
+   component.Add(new XAttribute("xmlns", ""));
+  return component;
+ }
+
  private static void CopyNamespaceBindings(XElement component, IEnumerable<XElement> sources)
  {
   foreach (var binding in sources.SelectMany(element => element.Attributes().Where(attribute => attribute.IsNamespaceDeclaration)))
@@ -263,11 +309,13 @@ internal sealed partial class NativeDecimalSchema
          "A redefine target must be a same-namespace source without composition directives.",
          NativeDecimalUnsupportedReason.DeclarationShape);
      var name = Name(redefinition);
-     var originals = members.Where(member => member.Name == Xs + "complexType" && Name(member) == name).ToArray();
-     Check(originals.Length == 1, "Redefine must identify one original named complex type.");
+     var originals = members.Where(member => member.Name == redefinition.Name && Name(member) == name).ToArray();
+     Check(originals.Length == 1, "Redefine must identify one original declaration of the same kind.");
      var basis = originals[0];
-     var wildcard = CompileNamedEmptyInterleave(basis, ns);
-     redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), wildcard);
+     if (redefinition.Name == Xs + "attributeGroup")
+      BindOriginalRedefinedAttributeUses(redefinition, basis, XName.Get(name, ns));
+     else
+      redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), CompileNamedEmptyInterleave(basis, ns));
      members[members.IndexOf(basis)] = redefinition;
     }
     var sourceDefault = allowImports ? ReadCatalogDefaultSuffix(members, ns, chameleon || simpleOnly || importReference) : null;
@@ -313,14 +361,20 @@ internal sealed partial class NativeDecimalSchema
       {
        Require(id == rootId && members.Count(IsCatalogComposition) == 1,
            "Nonempty redefine requires a single composition directive on the entry schema.", NativeDecimalUnsupportedReason.DeclarationShape);
-       var declaration = Single(member, "complexType");
-       var restriction = ReadEmptyComplexContentRestriction(declaration);
-       Require(restriction is not null && ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
-           "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
-       nextRedefinition = new XElement(declaration);
-       CopyNamespaceBindings(nextRedefinition, declaration.AncestorsAndSelf());
-       if (declaration.GetDefaultNamespace() == XNamespace.None && nextRedefinition.Attribute("xmlns") is null)
-        nextRedefinition.Add(new XAttribute("xmlns", ""));
+       var declarations = Elements(member);
+       Require(declarations.Count == 1, "Redefine requires exactly one supported declaration.",
+           NativeDecimalUnsupportedReason.DeclarationShape);
+       var declaration = declarations[0];
+       if (declaration.Name == Xs + "attributeGroup")
+        ValidateAttributeGroupRedefinition(declaration, members, ns);
+       else
+       {
+        var restriction = ReadEmptyComplexContentRestriction(declaration);
+        Require(declaration.Name == Xs + "complexType" && restriction is not null &&
+            ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
+            "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
+       }
+       nextRedefinition = CopyRedefineComponent(declaration);
        if (sourceDefault is not null) ProjectCatalogDefaultSuffix(nextRedefinition, sourceDefault);
       }
       else Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
