@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve owner paths for repeated occurrences of a complex choice branch.                |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Enforce the unbounded NOTATION record assessment budget.                                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -35,7 +36,8 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private int? ChoiceMinimum { get; init; }
-    private bool finiteNotationChoice { get; init; }
+    private bool notationChoice { get; init; }
+    private int? notationChoiceRecordCapacity { get; init; }
     private int? RepeatedChoiceMaximum { get; init; }
     private const int RepeatedChoiceScalarLimit = 24;
 
@@ -198,9 +200,12 @@ internal sealed partial class NativeDecimalSchema
             }
             if (actual.Container is { } nested)
             {
-                if (plan.finiteNotationChoice)
+                if (plan.notationChoiceRecordCapacity is { } capacity)
+                    Require(index < capacity, "NOTATION choice record capacity exceeded.",
+                        NativeDecimalUnsupportedReason.RepresentationCapacity);
+                if (plan.notationChoice)
                     Require(node.Elements().All(child => !child.HasElements && child.Attributes().All(IsNamespaceOrLocationHint)),
-                        "Finite NOTATION choice record children must be text-only leaves.",
+                        "NOTATION choice record children must be text-only leaves.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
                 AssessContainer(node, actual, nested, states, attributes, [index], token, budget, allowDeclarationAbsent: false);
                 continue;

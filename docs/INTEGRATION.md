@@ -2084,3 +2084,7 @@ A single global element can declare a required string child, an optional unbound
 ## Finite choice of named records or a NOTATION scalar - 8 December 2026
 
 A direct root choice can select a branch containing up to two occurrences of a named record with three required text-only anyType leaves and an optional NOTATION attribute, or a single scalar NOTATION branch. Both facades preserve the attribute owner paths of repeated records. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+## Unbounded record branch of a NOTATION choice - 8 December 2026
+
+The supported direct root choice also admits an unbounded named record branch. The existing nested scalar budget allows five three-leaf records and reports Unsupported at the sixth. A single scalar NOTATION branch remains an exclusive alternative. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)

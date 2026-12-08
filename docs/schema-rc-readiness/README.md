@@ -248,3 +248,7 @@ The over015 materialized controls separate working NOTATION values from two choi
 ### Finite choice of repeated records or a NOTATION scalar
 
 The materialized over015 choice now assesses through both facades with the record branch capped at two occurrences. Both select the same branch and enforce the record attribute values at their original positions. The frozen sample remains at 38 matches in 79 cases. Next qualify the unbounded branch with an explicit assessment budget before applying all four replacements. [Finite choice verification](OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+### Unbounded record branch under the NOTATION choice budget
+
+The materialized over015 choice now assesses with its original unbounded branch. The current budget accepts up to five records and refuses a sixth as Unsupported. The frozen sample remains at 38 matches in 79 cases. Next qualify the direct replacement of the two notations, the named NOTATION restriction and the root declaration in one override. [Verification](OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)

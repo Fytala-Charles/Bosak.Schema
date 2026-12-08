@@ -58,6 +58,7 @@
 //                      | Charles Korthout | 0.126 | 08-12-2026     | Qualify a bounded repeated sequence of three integer leaves.                            |
 //                      | Charles Korthout | 0.127 | 08-12-2026     | Assess a bounded optional global self-reference with shared identity.                   |
 //                      | Charles Korthout | 0.128 | 08-12-2026     | Compile a finite choice of a named record and a NOTATION scalar.                        |
+//                      | Charles Korthout | 0.129 | 08-12-2026     | Compile an unbounded NOTATION choice record within the scalar budget.                   |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -1049,7 +1050,7 @@ internal sealed partial class NativeDecimalSchema
                 Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&
                     definitions.ContainsKey(ResolveTypeName(branch))))
                 return CompileRepeatedProductChoice(root, repeatedChoice);
-            if (TryCompileFiniteNotationChoice(complex, root) is { } notationChoice) return notationChoice;
+            if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
                 requested => definitions.ContainsKey(requested) ? Resolve(requested) : null) is { } choice) return choice;
@@ -1228,7 +1229,7 @@ internal sealed partial class NativeDecimalSchema
             return plan;
         }
 
-        NativeDecimalSchema? TryCompileFiniteNotationChoice(XElement complex, NativeDeclaration root)
+        NativeDecimalSchema? TryCompileNotationChoice(XElement complex, NativeDeclaration root)
         {
             if (complex.Parent?.Name != Xs + "element" || complex.Parent.Parent != schema ||
                 complex.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
@@ -1247,12 +1248,14 @@ internal sealed partial class NativeDecimalSchema
 
             foreach (var alternative in alternatives)
                 Attributes(alternative, "name", "type", "form", "minOccurs", "maxOccurs");
-            var children = CompileParticles(alternatives.ToArray());
+            var recordSource = alternatives[Array.FindIndex(typeNames, definitions.ContainsKey)];
+            var unboundedRecord = (string?)recordSource.Attribute("maxOccurs") == "unbounded" ? recordSource : null;
+            var children = CompileParticles(alternatives.ToArray(), unboundedChoiceBranch: unboundedRecord);
             Check(children[0].ExpandedName != children[1].ExpandedName, "Competing direct choice element particles.");
             var record = children.Single(child => child.Container is not null);
             var notation = children.Single(child => child.Container is null);
             var plan = record.Container!;
-            Require(record.MinOccurs == 1 && record.MaxOccurs is 1 or 2 &&
+            Require(record.MinOccurs == 1 && (record.MaxOccurs is 1 or 2 || unboundedRecord is not null) &&
                 notation.MinOccurs == 1 && notation.MaxOccurs == 1 &&
                 plan.Root.Type is { Name: not null, MixedContent: false, ContentType: null, IsComplexRestriction: false } &&
                 plan.ChoiceMinimum is null && plan.AllMinimum is null && plan.Interleave is null &&
@@ -1264,9 +1267,14 @@ internal sealed partial class NativeDecimalSchema
                     child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Type.IsAnyType: true,
                         Container: { Children.IsEmpty: true } } &&
                     ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty),
-                "Finite NOTATION choice requires a closed named record with three required anyType leaves.",
+                "NOTATION choice requires a closed named record with three required anyType leaves.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            return new NativeDecimalSchema(root, children, [], limits) { ChoiceMinimum = 1, finiteNotationChoice = true };
+            return new NativeDecimalSchema(root, children, [], limits)
+            {
+                ChoiceMinimum = 1,
+                notationChoice = true,
+                notationChoiceRecordCapacity = unboundedRecord is null ? null : ScalarSequenceOccurrenceLimit / plan.Children.Length
+            };
         }
 
         NativeDecimalSchema CompileRepeatedProductChoice(NativeDeclaration root, XElement choice)
@@ -1679,11 +1687,10 @@ internal sealed partial class NativeDecimalSchema
 
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
-            bool sharedBudget = false, bool allowBoundedOuterKey = false)
+            bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
-            bool allowExtended = locals.Length == 1 || sharedBudget;
             var names = new HashSet<XName>();
             var lexicalDeclarations = new Dictionary<XName, NativeDeclaration>();
             void RegisterNames(NativeDeclaration particle)
@@ -1696,10 +1703,11 @@ internal sealed partial class NativeDecimalSchema
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 Require(local.Name == Xs + "element", "Only local element particles are admitted.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var allowExtended = locals.Length == 1 || sharedBudget || local == unboundedChoiceBranch;
                 if (particles.TryGetValue(local, out var sharedParticle))
                 {
                     Require(sharedParticle.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
-                        allowExtended && (sharedParticle.Container is null || allowExtendedComplex),
+                        allowExtended && (sharedParticle.Container is null || allowExtendedComplex || local == unboundedChoiceBranch),
                         "Extended occurrence requires a sole simple-valued sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                     RegisterNames(sharedParticle);
                     children.Add(sharedParticle); continue;
@@ -1756,6 +1764,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
+                    max == int.MaxValue && local == unboundedChoiceBranch ||
                     min == 0 && max == int.MaxValue && container is not null &&
                         IsUnboundedPurchaseItemSource(local) && AdmitsPurchaseItem(container) ||
                     allowExtendedComplex && container is not null &&
@@ -1908,15 +1917,16 @@ internal sealed partial class NativeDecimalSchema
             var owners = RepeatedChoiceScalarLimit / 4;
             return (1 + RepeatedChoiceScalarLimit + owners, RepeatedChoiceScalarLimit, 3, owners);
         }
-        if (plan.finiteNotationChoice)
+        if (plan.notationChoice)
         {
             var branches = plan.Children.Select(child =>
             {
                 var budget = child.Container is { } nested
                     ? NestedBudget(nested, cancellationToken)
                     : (Nodes: 1, Scalars: 1, Depth: 1, Attributes: 0);
-                return (Nodes: child.MaxOccurs * budget.Nodes, Scalars: child.MaxOccurs * budget.Scalars,
-                    budget.Depth, Attributes: child.MaxOccurs * budget.Attributes);
+                var maximum = Math.Min(child.MaxOccurs, plan.notationChoiceRecordCapacity ?? child.MaxOccurs);
+                return (Nodes: maximum * budget.Nodes, Scalars: maximum * budget.Scalars,
+                    budget.Depth, Attributes: maximum * budget.Attributes);
             }).ToArray();
             return (1 + branches.Max(branch => branch.Nodes), branches.Max(branch => branch.Scalars),
                 1 + branches.Max(branch => branch.Depth), plan.AttributeUses.Length + branches.Max(branch => branch.Attributes));

@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Verify global date override and repeated reference outcomes.                            |
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Verify recursive section assessment and both occurrence budgets.                        |
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Verify finite complex and NOTATION choice branches and owner paths.                     |
+//                      | Charles Korthout | 0.11  | 08-12-2026     | Verify unbounded NOTATION choice selection and assessment limits.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -157,6 +158,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(GlobalDateOverrideCases))]
  [MemberData(nameof(RecursiveSectionCases))]
  [MemberData(nameof(FiniteNotationChoiceCases))]
+ [MemberData(nameof(UnboundedNotationChoiceCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -410,7 +412,7 @@ public sealed class NativeClosedIncludesConsumerTests
  /// <returns>Schema catalog, instance and expected validation outcome.</returns>
  public static IEnumerable<object[]> FiniteNotationChoiceCases()
  {
-     var group = FiniteNotationChoiceRequest();
+     var group = NotationChoiceRequest();
      var request = group.GetRawText();
      foreach (var item in group.GetProperty("cases").EnumerateArray())
      {
@@ -432,7 +434,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [Fact]
  public void FiniteNotationChoiceRetainsAttributeOwners()
  {
-     var group = FiniteNotationChoiceRequest();
+     var group = NotationChoiceRequest();
      var rootUri = group.GetProperty("rootUri").GetString()!;
      var xml = group.GetProperty("cases")[1].GetProperty("instance").GetString()!;
      var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
@@ -456,11 +458,37 @@ public sealed class NativeClosedIncludesConsumerTests
      Assert.Equal("bez", data.ReadAttribute([1], "", "nota").QNameValue.LocalName);
  }
 
- private static JsonElement FiniteNotationChoiceRequest()
+ private static JsonElement NotationChoiceRequest(string id = "materialized-all-finite-para")
  {
      var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideNotationChoice", "cases.json");
      using var payload = JsonDocument.Parse(File.ReadAllText(path));
      return payload.RootElement.EnumerateArray().Single(row =>
-         row.GetProperty("id").GetString() == "materialized-all-finite-para").Clone();
+         row.GetProperty("id").GetString() == id).Clone();
+ }
+
+ /// <summary>Provides the materialized unbounded choice and assessment-limit controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> UnboundedNotationChoiceCases()
+ {
+     var group = NotationChoiceRequest("materialized-all-replacements");
+     var request = group.GetRawText();
+     foreach (var item in group.GetProperty("cases").EnumerateArray())
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/valid", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id, request, item.GetProperty("instance").GetString()!, expected];
+     }
+
+     const string record = "<para nota='foo'><year>2010</year><month>05</month><day>11</day></para>";
+     var five = string.Concat(Enumerable.Repeat(record, 5));
+     yield return ["unbounded-notation-choice-five", request, "<doc>" + five + "</doc>", "Valid"];
+     yield return ["unbounded-notation-choice-six", request, "<doc>" + five + record + "</doc>", "Unsupported"];
+     yield return ["unbounded-notation-choice-late-invalid-notation", request,
+         "<doc>" + record + record.Replace("'foo'", "'baz'", StringComparison.Ordinal) + "</doc>", "Invalid"];
+     yield return ["unbounded-notation-choice-scalar", request, "<doc><bezzle>bez</bezzle></doc>", "Valid"];
+     yield return ["unbounded-notation-choice-mixed", request, "<doc>" + record + "<bezzle>bez</bezzle></doc>", "Invalid"];
+     yield return ["unbounded-notation-choice-reverse-mixed", request, "<doc><bezzle>bez</bezzle>" + record + "</doc>", "Invalid"];
+     yield return ["unbounded-notation-choice-scalar-maximum", request,
+         "<doc><bezzle>bez</bezzle><bezzle>foo</bezzle></doc>", "Invalid"];
  }
 }
