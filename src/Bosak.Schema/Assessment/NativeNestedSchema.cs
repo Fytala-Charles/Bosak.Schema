@@ -54,6 +54,7 @@
 //                      | Charles Korthout | 0.44 | 28-11-2026 | Apply independent default groups before nested effective-attribute budgets. |
 //                      | Charles Korthout | 0.45 | 28-11-2026 | Retain scoped opt-out closure on aliases and descendant assessment. |
 //                      | Charles Korthout | 0.124  | 08-12-2026     | Admit bounded explicit lax suffixes on named empty sequences.                            |
+//                      | Charles Korthout | 0.125 | 08-12-2026     | Assess a bounded lax suffix after a mixed root sequence.                                  |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -892,6 +893,37 @@ internal sealed partial class NativeDecimalSchema
                     {
                         NestedProfile = true,
                         Interleave = CompileLaxInterleaveWildcard(openContent, targetNamespace)
+                    };
+                }
+
+                if (root.Type.MixedContent && complex.Parent?.Name == Xs + "element" &&
+                    complex.Parent.Parent == schema && openMembers is [var firstMember, var mixedSequence] &&
+                    firstMember == openContent && mixedSequence.Name == Xs + "sequence" &&
+                    Elements(mixedSequence).Count > 0 &&
+                    Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                {
+                    Require(complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "mixed") &&
+                        schema.Attribute("defaultAttributes") is null,
+                        "Mixed suffix owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(openContent, "mode");
+                    Attributes(mixedSequence);
+                    var wildcard = Single(openContent, "any");
+                    Attributes(wildcard, "namespace", "processContents");
+                    var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+                    Require(suffixConstraint.IsLax, "Mixed suffix requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var suffixParticles = Elements(mixedSequence);
+                    Require(suffixParticles.All(p => p.Name == Xs + "element" && p.Attribute("ref") is null &&
+                        p.Attribute("type") is not null && Elements(p).Count == 0),
+                        "Mixed suffix requires local named-type particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var suffixChildren = CompileParticles(suffixParticles.ToArray());
+                    Require(suffixChildren.All(child => child.MinOccurs == 1 && child.MaxOccurs == 1 &&
+                        !suffixConstraint.AllowsName(child.ExpandedName, false)),
+                        "Mixed suffix particles must be required and disjoint from the wildcard.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    return new NativeDecimalSchema(root, suffixChildren, [], limits)
+                    {
+                        NestedProfile = true,
+                        StrictSuffix = new NativeSuffixOpenContent(suffixConstraint)
                     };
                 }
 

@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 03-12-2026     | Compile optional lax element wildcard particles                                         |
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 //                      | Charles Korthout | 0.8   | 06-12-2026     | Bind and project a required local skip particle.                                         |
+//                      | Charles Korthout | 0.11  | 08-12-2026     | Resolve bounded source-document defaults before flattening includes.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -60,6 +61,54 @@ internal sealed partial class NativeDecimalSchema
                 emptyOwner.AddAnnotation(new NativeSuffixOpenContent(constraint));
         }
         globals.RemoveAt(0);
+    }
+
+    private static XElement? ReadCatalogDefaultSuffix(List<XElement> members, string targetNamespace, bool projected)
+    {
+        var defaults = members.Where(member => member.Name == Xs + "defaultOpenContent").ToArray();
+        if (defaults.Length == 0) return null;
+        Require(!projected, "Projected catalog sources cannot declare a default suffix.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        Check(defaults.Length == 1, "Only one default open content declaration is allowed per schema document.");
+        var declaration = defaults[0];
+        Require(members.TakeWhile(member => member != declaration).All(member =>
+            member.Name == Xs + "include" || member.Name == Xs + "redefine"),
+            "The catalog default suffix must precede global declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Attributes(declaration, "mode", "appliesToEmpty");
+        var mode = Collapse((string?)declaration.Attribute("mode") ?? "interleave");
+        Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
+        var appliesToEmpty = Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false");
+        Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
+        var wildcard = Single(declaration, "any");
+        Attributes(wildcard, "namespace", "processContents");
+        Require(mode == "suffix" && CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true).IsLax,
+            "Catalog default open content requires a lax suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return declaration;
+    }
+
+    private static void ProjectCatalogDefaultSuffix(XElement component, XElement declaration)
+    {
+        foreach (var owner in component.DescendantsAndSelf(Xs + "complexType"))
+        {
+            if (owner.Element(Xs + "openContent") is not null ||
+                Elements(owner) is [var content] && content.Name == Xs + "simpleContent")
+                continue;
+
+            Require(Elements(owner) is [var particle] && particle.Name == Xs + "sequence",
+                "Catalog default suffix requires a bare sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var sequence = owner.Element(Xs + "sequence")!;
+            Attributes(sequence);
+            var mixed = ReadMixedContent(owner);
+            var empty = Elements(sequence).Count == 0;
+            if (empty && !mixed && Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is "false" or "0")
+                continue;
+
+            Require(owner == component && empty && !mixed ||
+                component.Name == Xs + "element" && owner.Parent == component && mixed && !empty,
+                "Catalog default suffix owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            owner.AddFirst(new XElement(Xs + "openContent", new XAttribute("mode", "suffix"),
+                new XElement(declaration.Element(Xs + "any")!)));
+        }
     }
 
     private static XElement? FindDefaultOpenContentEmptyOwner(List<XElement> globals)

@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.29  | 06-12-2026     | Preserve original namespace scope in NOTATION enumeration literals.                      |
 //                      | Charles Korthout | 0.30  | 06-12-2026     | Preserve source bindings for derived NOTATION enumerations.                              |
 //                      | Charles Korthout | 0.31  | 06-12-2026     | Check the default alternative QName in the original source scope.                        |
+//                      | Charles Korthout | 0.32  | 08-12-2026     | Project bounded open content in its source before catalog flattening.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -139,8 +140,10 @@ internal sealed partial class NativeDecimalSchema
      Require(sourceBlockDefault==blockDefault,"Per-source block defaults differ.",NativeDecimalUnsupportedReason.DeclarationShape);
     }
     var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude)>();
+    var sourceDefault = allowImports ? ReadCatalogDefaultSuffix(members, ns, chameleon || simpleOnly || importReference) : null;
     foreach(var member in members)
     {
+     if (sourceDefault is not null && member.Name == Xs + "defaultOpenContent") continue;
      token.ThrowIfCancellationRequested();var include=member.Name==Xs+"include";var import=member.Name==Xs+"import";
      var emptyRedefine = allowImports && member.Name == Xs + "redefine";
      if(include || import && allowImports || emptyRedefine)
@@ -262,6 +265,7 @@ internal sealed partial class NativeDecimalSchema
       }
      }
      var component=new XElement(member);foreach(var binding in source.Attributes().Where(a=>a.IsNamespaceDeclaration))if(component.Attribute(binding.Name) is null)component.Add(new XAttribute(binding));
+     if (sourceDefault is not null) ProjectCatalogDefaultSuffix(component, sourceDefault);
      var originalRestrictions = member.Descendants(Xs + "restriction").ToArray();
      var projectedRestrictions = component.Descendants(Xs + "restriction").ToArray();
      for (var index = 0; index < originalRestrictions.Length; index++)

@@ -2056,3 +2056,7 @@ Both facades expose the schema-supplied xs:NMTOKEN country value on the admitted
 ## Explicit lax suffix on a named empty-sequence type - 8 December 2026
 
 Both native facades accept a matching lax wildcard child on a named type with an explicit suffix and a bare empty sequence. A sibling using a closed type from an included document rejects extra children. Schema-document default inheritance for this shape remains pending. [Scope and specification pin](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Document-scoped default lax suffix - 8 December 2026
+
+A closed same-namespace catalog can apply a lax default suffix on a named empty-sequence type and a supported inline mixed root sequence from the declaring document. An included source may declare its own default. A default from the including document leaves types declared in an included source without a default closed. [Scope and upstream replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)

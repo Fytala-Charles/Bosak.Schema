@@ -190,3 +190,7 @@ The open040 controls show that the include and closed named types already assess
 ### Explicit lax suffix on a named empty-sequence type
 
 The bounded implementation shares wildcard assessment with existing open content. Four regression cases exercise both public facades with a closed included sibling, a matching wildcard child, absence of wildcard content and namespace mismatch. The original open040 cases still require source-document defaults. [Contract and specification pin](DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+### Document-scoped default lax suffix
+
+Closed same-namespace catalogs now bind a bounded default suffix before combining source documents. Both facades accept the unchanged open040 positive instance and reject the unchanged negative instance. Seventeen original and diagnostic inputs plus two root suffix-order controls pass through both facades. [Scope and specification pin](DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)

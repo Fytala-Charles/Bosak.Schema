@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.3   | 08-12-2026     | Check explicit lax suffix isolation across an include.                                  |
+//                      | Charles Korthout | 0.4   | 08-12-2026     | Replay original document-scoped suffix cases and controls.                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -106,6 +107,66 @@ public sealed class NativeClosedIncludesConsumerTests
      var dataResult = dataSession.Assess(instance, context);
      using var dataDocument = dataResult.Value;
      Assert.True(dataResult.Outcome.ToString() == expected, JsonSerializer.Serialize(dataResult.Diagnostics));
+     if (dataDocument is not null)
+         Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataDocument.ExportXml())));
+ }
+
+ /// <summary>Provides the pinned upstream pair and document ownership controls.</summary>
+ /// <returns>Schema catalog, original instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> DocumentScopedSuffixCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "DocumentScopedOpenContent", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     foreach (var request in payload.RootElement.EnumerateArray())
+     {
+         foreach (var instance in request.GetProperty("cases").EnumerateArray())
+         {
+             var id = instance.GetProperty("id").GetString()!;
+             var expected = id is "Open/open040/open040.v1.xml" or "root-default-no-extra" or
+                 "include-no-default-no-extra" or "inline-no-default-no-extra" or "inline-root-default-both" or
+                 "included-default-beta-only" or "both-sources-default-both" or "alpha-explicit-suffix-alpha-only"
+                 ? "Valid" : "Invalid";
+             yield return [id, request.GetRawText(), instance.GetProperty("instance").GetString()!, expected];
+         }
+
+         if (request.GetProperty("original").GetBoolean())
+         {
+             yield return ["root-suffix-after-sequence", request.GetRawText(),
+                 "<doc><a/><b/><extra xmlns='http://open.com/'/></doc>", "Valid"];
+             yield return ["root-suffix-before-sequence-end", request.GetRawText(),
+                 "<doc><a/><extra xmlns='http://open.com/'/><b/></doc>", "Invalid"];
+         }
+     }
+ }
+
+ /// <summary>Verifies source ownership and suffix order through both public facades.</summary>
+ /// <param name="id">Case identifier.</param>
+ /// <param name="request">Pinned schema catalog.</param>
+ /// <param name="instance">Document to assess.</param>
+ /// <param name="expected">Expected assessment outcome.</param>
+ [Theory]
+ [MemberData(nameof(DocumentScopedSuffixCases))]
+ public void DocumentScopedSuffix(string id, string request, string instance, string expected)
+ {
+     using var payload = JsonDocument.Parse(request);
+     var root = payload.RootElement;
+     var rootUri = root.GetProperty("rootUri").GetString()!;
+     var catalog = root.GetProperty("documents").EnumerateObject()
+         .ToDictionary(item => item.Name, item => item.Value.GetString()!, StringComparer.Ordinal);
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var compiled = NativeSchemaSession.Create(rootUri, catalog, Options);
+     Assert.True(compiled.Outcome.ToString() == "Valid", id + ": " + JsonSerializer.Serialize(compiled.Diagnostics));
+     using var session = compiled.Value!;
+     var result = session.Assess(instance, context);
+     using var document = result.Value;
+     Assert.True(result.Outcome.ToString() == expected, id + ": " + JsonSerializer.Serialize(result.Diagnostics));
+
+     var compiledData = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+     Assert.True(compiledData.Outcome.ToString() == "Valid", id + ": " + JsonSerializer.Serialize(compiledData.Diagnostics));
+     using var dataSession = compiledData.Value!;
+     var dataResult = dataSession.Assess(instance, context);
+     using var dataDocument = dataResult.Value;
+     Assert.True(dataResult.Outcome.ToString() == expected, id + ": " + JsonSerializer.Serialize(dataResult.Diagnostics));
      if (dataDocument is not null)
          Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataDocument.ExportXml())));
  }

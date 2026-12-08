@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The open040 replay was pushed in dea76311. The local explicit lax suffix implementation accepts matching children on the named empty-sequence owner and keeps the included closed type isolated. The original cases still require source-document default inheritance.
+The explicit named suffix implementation is pushed in febf5ffa. The local source-document default slice now matches the unchanged open040 pair and passes the ownership and suffix-order controls. The next qualification is to replay the frozen release-readiness sample against this source candidate.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
