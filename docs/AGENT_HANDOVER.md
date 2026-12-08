@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current union attribute default preflight](#union-attribute-default-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current union attribute default checkpoint](#optional-union-defaults-on-simple-content-children---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2298,3 +2298,7 @@ The omission preflight is pushed at 8604dd1e. The local candidate validates isDe
 ## Union attribute default preflight - 8 December 2026
 
 The fixed-attribute implementation is pushed at 482ac463. The local memberType024 preflight isolates omitted defaults on the original simple-content child and confirms supplied union value kinds and ordering through both facades. Next qualify omitted child attribute facts with original named-member provenance and detached export. [Controls and evidence](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)
+
+## Optional union defaults on simple-content children - 8 December 2026
+
+The union-default preflight is pushed at 83d9f6f8. The local candidate validates memberType024 and the fresh source audit reaches thirteen matches in 79 cases. Next isolate isDefault075 against the existing optional mixed fixed-value route with supplied text, empty content and present particles. [Adoption and verification](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)

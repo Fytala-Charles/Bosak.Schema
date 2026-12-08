@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 26-11-2026     | Preserve bounded exact native duration values and provenance |
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      | Charles Korthout | 0.8   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 0.9   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -61,6 +62,18 @@ internal sealed partial class NativeDecimalSchema
 
   return AssessAttributeValue(lexical, use, budget, owner) with
       { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
+ }
+
+ private static NativeElementState? OmittedLocalUnionAttributeDefault(NativeDeclaration use)
+ {
+  if (use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
+      use.Type is not { IsUnion: true, Name: not null } ||
+      use.ValueConstraint is not { IsFixed: false, LexicalForm: { } lexical, Compound: { } value } ||
+      !use.Type.UnionMembers.All(member => member is
+          { Name: not null, IsCompound: false, BaseName: { LocalName: "boolean" or "int" or "string", NamespaceName: "http://www.w3.org/2001/XMLSchema" } }))
+   return null;
+
+  return value with { Declaration = use, IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
 
  private static void RequireUnconstrainedAttributeAbsence(NativeDeclaration use)=>Require(EffectiveAttributeConstraint(use) is null,"Default/fixed attribute application requires augmented original attribute nodes.",NativeDecimalUnsupportedReason.DeclarationShape);

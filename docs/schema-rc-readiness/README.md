@@ -58,3 +58,7 @@ Both facades now validate the original isDefault055 with its three schema-suppli
 ## Union attribute default preflight
 
 The original memberType024 and all single-omission controls report Unsupported. Supplied controls validate and select union members in declaration order through both facade readers. Built-in attribute types reproduce the omission refusal on the same child shape. [Controls and next implementation contract](UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)
+
+## Union attribute default candidate
+
+The original memberType024 now validates through both facades and detached export includes its three defaults. The fresh source audit reaches thirteen matches in 79 cases. Next isolate the compile-time refusal for isDefault075, which declares a default on an empty mixed root with an optional sequence. [Adoption and verification](UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)

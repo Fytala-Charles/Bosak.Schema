@@ -122,6 +122,7 @@
 //                      | Charles Korthout | 0.106 | 07-12-2026     | Bind bounded fixed content to the optional mixed root declaration.                       |
 //                      | Charles Korthout | 0.107 | 07-12-2026     | Scope empty fixed-value application to the admitted mixed validation root.               |
 //                      | Charles Korthout | 0.108 | 07-12-2026     | Enable referenced string defaults on the admitted scalar sequence terminals.             |
+//                      | Charles Korthout | 0.109 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1757,6 +1758,9 @@ internal sealed partial class NativeDecimalSchema
                         if (use.ExpandedName == plan.inheritedIntegerAlternatives?.Attribute)
                             inheritedInteger = state.IntegerValue;
                     }
+                    else if (ReferenceEquals(effectiveType, plan.Root.Type) && effectiveType.AllowsLocalUnionAttributeDefaults &&
+                        element.Attribute(Xsi + "nil") is null && OmittedLocalUnionAttributeDefault(use) is { } supplied)
+                        attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
                 AssessStrictAttributeExtras(element, plan, attributes, ownerPath, states.Count, cancellationToken, patternBudget);

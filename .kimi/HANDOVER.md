@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The fixed-attribute implementation is pushed at 482ac463. The local memberType024 preflight isolates omitted child attribute defaults and confirms supplied union-member order. Next qualify schema-supplied child attribute facts and detached export. [Controls and evidence](../docs/schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)
+The union-default preflight is pushed at 83d9f6f8. The local candidate validates memberType024 through both facades. Next isolate the compile-time refusal for the mixed-root default in isDefault075. [Adoption and verification](../docs/schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

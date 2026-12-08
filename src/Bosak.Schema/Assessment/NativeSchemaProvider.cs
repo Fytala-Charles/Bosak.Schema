@@ -53,6 +53,7 @@
 //                      | Charles Korthout | 1.26  | 07-12-2026     | Expose schema-supplied root text to bounded facade export.                               |
 //                      | Charles Korthout | 1.27  | 07-12-2026     | Use retained schema lexical text during detached export. |
 //                      | Charles Korthout | 1.28  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 1.29  | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -339,6 +340,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
         internal NativeSessionNode Node { get; }
         internal string? NormalizedStringValue { get { Input.Check(); return state.NormalizedStringValue; } }
         internal string? SchemaSpecifiedText { get { Input.Check(); return state.IsSchemaSpecified ? state.SchemaSpecifiedLexicalForm ?? state.StringValue : null; } }
+        internal int OwnerElementIndex { get { Input.Check(); return state.OwnerElementIndex; } }
         internal ImmutableArray<int> OwnerElementPath { get { Input.Check(); return state.OwnerElementPath; } }
         internal NativeDeclaration NativeDeclaration { get { Input.Check(); return state.Declaration?.CanonicalDeclaration ?? throw new NotSupportedException("No governing declaration."); } }
         internal NativeType NativeType { get { Input.Check(); return state.GoverningType; } }

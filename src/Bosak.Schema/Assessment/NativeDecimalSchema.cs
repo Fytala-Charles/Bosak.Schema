@@ -139,6 +139,7 @@
 //                      | Charles Korthout | 1.98  | 07-12-2026     | Apply the declared xs:string default to an empty non-nilled validation root.             |
 //                      | Charles Korthout | 1.99  | 07-12-2026     | Carry schema-supplied lexical text independently of typed values. |
 //                      | Charles Korthout | 1.100 | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 1.101 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -664,7 +665,12 @@ internal sealed partial class NativeDecimalSchema
         var attributeMembers = wildcardSource is null ? extensionMembers.ToArray() : extensionMembers.Take(extensionMembers.Count - 1).ToArray();
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace);
-        var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
+        var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType)
+        {
+            AllowsLocalUnionAttributeDefaults = root.Type.Name is not null && baseName == Xs + "string" && wildcard is null &&
+                content.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
+                attributeMembers.All(a => a.Name == Xs + "attribute" && a.Attribute("ref") is null)
+        };
         return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits) { AttributeUses = uses, CompiledAttributeWildcard = wildcard };
     }
 
@@ -1207,6 +1213,7 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal NativeType? ContentType { get; } = contentType;
     internal bool EmptyContent { get; init; }
     internal bool AllowsLocalFixedAttributeApplication { get; init; }
+    internal bool AllowsLocalUnionAttributeDefaults { get; init; }
     internal bool IsParticleFreeMixed { get; set; }
     internal NativeStrictAttributeWildcard? AttributeWildcard { get; init; }
     internal bool MixedContent { get; } = isMixed;

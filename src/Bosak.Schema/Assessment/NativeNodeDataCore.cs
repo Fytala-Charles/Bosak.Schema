@@ -19,6 +19,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.7   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 0.8   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -170,7 +171,7 @@ internal sealed class NativeNodeDataCore : IDisposable
         var owner = Element(document, ownerElementPath, nameof(ownerElementPath));
         foreach (var attribute in owner.Attributes(localName, namespaceUri))
             return Read(document, attribute.NodeValue, cancellationToken, project, allowList);
-        if (ownerElementPath.IsEmpty && document.Input.FindSchemaSpecifiedRootAttribute(XName.Get(localName, namespaceUri)) is { } supplied)
+        if (document.Input.FindSchemaSpecifiedAttribute(ownerElementPath, XName.Get(localName, namespaceUri)) is { } supplied)
             return Read(document, supplied, cancellationToken, project, allowList);
         throw new ArgumentException("The requested attribute is absent.", nameof(localName));
     }, cancellationToken);

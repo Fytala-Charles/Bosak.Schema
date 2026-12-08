@@ -1972,3 +1972,7 @@ Both facades expose a compatible schema-supplied fixed value on the admitted emp
 ## Optional fixed attributes on empty validation roots - 7 December 2026
 
 The existing attribute readers expose schema-supplied values for omitted optional unqualified local fixed uses of xs:int, xs:string and xs:boolean on admitted anonymous empty complex validation roots with directly declared attributes and without a group, schema default attributes, attribute wildcard or xsi:nil request. Detached export includes the retained schema lexical forms and preserves supplied attribute spelling. [Scope and verification](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
+
+## Optional union defaults on simple-content children - 8 December 2026
+
+Both facades expose schema-supplied values for omitted optional local union attributes on the admitted named xs:string extension path. Assessment retains the original named union member selected during compilation. Detached export writes each schema lexical form on its own child and preserves existing supplied attributes. [Scope and verification](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
