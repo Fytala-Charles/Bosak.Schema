@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current union attribute default checkpoint](#optional-union-defaults-on-simple-content-children---8-december-2026) for the pushed commit and the next step.
+See the [current mixed-root default preflight](#optional-mixed-root-default-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2302,3 +2302,7 @@ The fixed-attribute implementation is pushed at 482ac463. The local memberType02
 ## Optional union defaults on simple-content children - 8 December 2026
 
 The union-default preflight is pushed at 83d9f6f8. The local candidate validates memberType024 and the fresh source audit reaches thirteen matches in 79 cases. Next isolate isDefault075 against the existing optional mixed fixed-value route with supplied text, empty content and present particles. [Adoption and verification](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Optional mixed-root default preflight - 8 December 2026
+
+The union-default implementation is pushed at 67ae203f. The local isDefault075 preflight isolates the default declaration from the already supported mixed sequence. Next qualify default application on empty or markup-only roots while preserving supplied content and the group boundary. [Controls and evidence](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-NEXT-CONTRACT.md)

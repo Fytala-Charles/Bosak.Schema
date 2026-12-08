@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The union-default preflight is pushed at 83d9f6f8. The local candidate validates memberType024 through both facades. Next isolate the compile-time refusal for the mixed-root default in isDefault075. [Adoption and verification](../docs/schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
+The union-default implementation is pushed at 67ae203f. The local isDefault075 preflight isolates the default declaration from the already supported optional mixed sequence. Next qualify empty-root default application and supplied content. [Controls and evidence](../docs/schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
