@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The purchase-order country implementation is pushed at e709d4c. The local open040 preflight separates schema defaults from the explicit named suffix shape. Next qualify that explicit suffix before applying document-scoped defaults. [Controls and evidence](../docs/schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+The open040 replay was pushed in dea76311. The local explicit lax suffix implementation accepts matching children on the named empty-sequence owner and keeps the included closed type isolated. The original cases still require source-document default inheritance.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

@@ -53,6 +53,7 @@
 //                      | Charles Korthout | 0.43 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
 //                      | Charles Korthout | 0.44 | 28-11-2026 | Apply independent default groups before nested effective-attribute budgets. |
 //                      | Charles Korthout | 0.45 | 28-11-2026 | Retain scoped opt-out closure on aliases and descendant assessment. |
+//                      | Charles Korthout | 0.124  | 08-12-2026     | Admit bounded explicit lax suffixes on named empty sequences.                            |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -568,7 +569,7 @@ internal sealed partial class NativeDecimalSchema
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace)
                     { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
             }
             else
             {
@@ -862,6 +863,27 @@ internal sealed partial class NativeDecimalSchema
                 var openMembers = Elements(complex);
                 if (complex.Parent == schema && complex.Attribute("name") is not null)
                 {
+                    if (openMembers is [var first, var emptySequence] && first == openContent &&
+                        emptySequence.Name == Xs + "sequence" && Elements(emptySequence).Count == 0 &&
+                        Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                    {
+                        Require(complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                            schema.Attribute("defaultAttributes") is null,
+                            "Named suffix requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        Attributes(openContent, "mode");
+                        Attributes(emptySequence);
+                        var wildcard = Single(openContent, "any");
+                        Attributes(wildcard, "namespace", "processContents");
+                        Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
+                            "Named suffix requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        return new NativeDecimalSchema(root, [], [], limits)
+                        {
+                            NestedProfile = true,
+                            StrictSuffix = new NativeSuffixOpenContent(
+                                CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true))
+                        };
+                    }
+
                     Require(openMembers.Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
                         schema.Attribute("defaultAttributes") is null,
                         "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -1646,7 +1668,7 @@ internal sealed partial class NativeDecimalSchema
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
         first.maxStringCharacters = maxStringCharacters;
         if (schema.Descendants(Xs + "complexType").Any(ReadMixedContent)) first.UntypedAtomicType = new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
-        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null));
+        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null || plan.StrictSuffix?.NamespaceConstraint.IsLax == true));
         first.PrepareInstanceTypes();
         return first;
     }
@@ -1918,8 +1940,8 @@ internal sealed partial class NativeDecimalSchema
             ? integer <= 10 ? integerSelectors.String : integerSelectors.Integer
             : null;
         var interleave = plan.Interleave;
-        Require(interleave is null || nodes.Length <= ScalarSequenceOccurrenceLimit,
-            "Interleave child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        Require((interleave is null && plan.StrictSuffix is null) || nodes.Length <= ScalarSequenceOccurrenceLimit,
+            "Open content child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         foreach (var child in plan.Children)
         {
             if (plan.extendedComplexCapacity is not null)
@@ -1996,6 +2018,8 @@ internal sealed partial class NativeDecimalSchema
         }
         while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
+        if (plan.StrictSuffix is not null)
+            AssessStrictSuffix(nodes, ref index, plan, states, patternBudget, cancellationToken);
         Check(index == nodes.Length, "Unexpected child or sequence order.");
         if (plan.assertEvenIntegerChild)
             Check(states[^1].IntegerValue is { IsEven: true }, "Integer parity assertion evaluated false.");

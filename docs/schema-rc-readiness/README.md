@@ -186,3 +186,7 @@ Both facades now apply omitted optional fixed country attributes on their origin
 ## Document-scoped suffix default open content preflight
 
 The open040 controls show that the include and closed named types already assess. Default open content is refused during compilation, and an equivalent explicit suffix exposes a separate named-type shape restriction. [Controls and next implementation contract](DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+### Explicit lax suffix on a named empty-sequence type
+
+The bounded implementation shares wildcard assessment with existing open content. Four regression cases exercise both public facades with a closed included sibling, a matching wildcard child, absence of wildcard content and namespace mismatch. The original open040 cases still require source-document defaults. [Contract and specification pin](DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)

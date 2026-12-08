@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current document-scoped suffix default preflight](#document-scoped-suffix-default-open-content-preflight---8-december-2026) for the pushed commit and the next step.
+The open040 replay was pushed in dea76311. The local explicit lax suffix implementation accepts matching children on the named empty-sequence owner and keeps the included closed type isolated. The original cases still require source-document default inheritance.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The purchase-order country implementation is pushed at e709d4c. The local open040 preflight isolates two compile boundaries. Next qualify an explicit lax suffix on the named empty sequence before applying defaults by source document. [Controls and evidence](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+The open040 replay was pushed in dea76311. The local explicit lax suffix implementation accepts matching children on the named empty-sequence owner and keeps the included closed type isolated. The original cases still require source-document default inheritance.

@@ -13,3 +13,7 @@ The pinned schema declares suffix default open content with appliesToEmpty true 
 The existing default-open-content preparation covers a separate inline-owner shape. The explicit control reaches a second compile boundary for the named type with an empty sequence. The closed controls establish the include and named type resolution needed to test source ownership.
 
 Next qualify an explicit lax suffix on the named alpha type with its original empty sequence. Then qualify the schema default using the declaring source document for each type. Verify that the original positive instance validates and the original negative instance rejects foreign content beneath beta. Retain the namespace condition and respect appliesToEmpty. [XSD 1.1 Structures, complex type XML representation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/#declare-type)
+
+## Explicit suffix adoption
+
+The implementation adopts the XML representation and suffix mapping in §3.4.2 and the suffix validation rule in §3.4.4 of the immutable [5 April 2012 XSD 1.1 Structures Recommendation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/). This slice admits named element-only owners with an unadorned empty sequence and an explicit lax suffix. Existing wildcard namespace, scalar target, unknown leaf and resource limits apply. Schema-document default inheritance remains a separate slice.

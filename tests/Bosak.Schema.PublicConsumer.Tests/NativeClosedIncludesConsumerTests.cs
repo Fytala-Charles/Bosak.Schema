@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.3   | 08-12-2026     | Check explicit lax suffix isolation across an include.                                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -52,4 +53,60 @@ public sealed class NativeClosedIncludesConsumerTests
  /// <summary>Required catalog API arguments retain explicit null refusal.</summary><param name="data">Facade.</param>
  [Theory][InlineData(false)][InlineData(true)]public void NullArguments(bool data){if(data){Assert.Throws<ArgumentNullException>(()=>NativeSchemaNodeDataSession.Create(null!,new Dictionary<string,string>(),Options));Assert.Throws<ArgumentNullException>(()=>NativeSchemaNodeDataSession.Create("https://catalog.test/root.xsd",null!,Options));}else{Assert.Throws<ArgumentNullException>(()=>NativeSchemaSession.Create(null!,new Dictionary<string,string>(),Options));Assert.Throws<ArgumentNullException>(()=>NativeSchemaSession.Create("https://catalog.test/root.xsd",null!,Options));}}
 
+
+ /// <summary>Checks that a named suffix accepts only matching children under its owner.</summary>
+ /// <param name="instance">Document with a matching or excluded child.</param>
+ /// <param name="expected">Expected assessment outcome.</param>
+ [Theory]
+ [InlineData("<doc><a><extra xmlns='urn:open'>text</extra></a><b/></doc>", "Valid")]
+ [InlineData("<doc><a/><b/></doc>", "Valid")]
+ [InlineData("<doc><a/><b><extra xmlns='urn:open'/></b></doc>", "Invalid")]
+ [InlineData("<doc><a><extra/></a><b/></doc>", "Invalid")]
+ public void ExplicitNamedLaxSuffix(string instance, string expected)
+ {
+     const string rootUri = "https://example.test/main.xsd";
+     var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
+     {
+         [rootUri] = """
+             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+               <xs:include schemaLocation="included.xsd"/>
+               <xs:element name="doc">
+                 <xs:complexType mixed="true">
+                   <xs:sequence>
+                     <xs:element name="a" type="alpha"/>
+                     <xs:element name="b" type="beta"/>
+                   </xs:sequence>
+                 </xs:complexType>
+               </xs:element>
+               <xs:complexType name="alpha">
+                 <xs:openContent mode="suffix">
+                   <xs:any namespace="urn:open" processContents="lax"/>
+                 </xs:openContent>
+                 <xs:sequence/>
+               </xs:complexType>
+             </xs:schema>
+             """,
+         ["https://example.test/included.xsd"] = """
+             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+               <xs:complexType name="beta"><xs:sequence/></xs:complexType>
+             </xs:schema>
+             """
+     };
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var compiled = NativeSchemaSession.Create(rootUri, catalog, Options);
+     Assert.True(compiled.Outcome.ToString() == "Valid", JsonSerializer.Serialize(compiled.Diagnostics));
+     using var session = compiled.Value!;
+     var result = session.Assess(instance, context);
+     using var document = result.Value;
+     Assert.True(result.Outcome.ToString() == expected, JsonSerializer.Serialize(result.Diagnostics));
+
+     var compiledData = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+     Assert.True(compiledData.Outcome.ToString() == "Valid", JsonSerializer.Serialize(compiledData.Diagnostics));
+     using var dataSession = compiledData.Value!;
+     var dataResult = dataSession.Assess(instance, context);
+     using var dataDocument = dataResult.Value;
+     Assert.True(dataResult.Outcome.ToString() == expected, JsonSerializer.Serialize(dataResult.Diagnostics));
+     if (dataDocument is not null)
+         Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataDocument.ExportXml())));
+ }
 }

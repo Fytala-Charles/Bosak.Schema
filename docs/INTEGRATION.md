@@ -2052,3 +2052,7 @@ The qualified named item sequence retains the original unbounded declaration. Na
 ## Omitted optional fixed country on purchase-order addresses - 8 December 2026
 
 Both facades expose the schema-supplied xs:NMTOKEN country value on the admitted nested address route. Detached export writes the retained spelling on the corresponding address. Supplied country values still require fixed-value equality. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)
+
+## Explicit lax suffix on a named empty-sequence type - 8 December 2026
+
+Both native facades accept a matching lax wildcard child on a named type with an explicit suffix and a bare empty sequence. A sibling using a closed type from an included document rejects extra children. Schema-document default inheritance for this shape remains pending. [Scope and specification pin](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
