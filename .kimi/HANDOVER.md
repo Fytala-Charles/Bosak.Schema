@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The over012 preflight is pushed in 817d3a55. The local repeated typed override matches both original fixtures and brings the frozen sample to 32 matches in 79 cases. Next isolate over028 and its bounded integer simple-type replacement. [Replay](../docs/schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-RC-REPLAY.json)
+The bounded over012 implementation is pushed in 0aa17d46. The local over028 preflight shows that existing integer restrictions handle the materialized replacement and its boundary. Next admit the bounded simple-type replacement through direct override. [Preflight](../docs/schema-rc-readiness/OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

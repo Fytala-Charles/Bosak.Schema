@@ -216,3 +216,7 @@ The over012 replacement type validates with a finite occurrence limit. Both APIs
 ### Repeated typed replacement through direct override
 
 The original over012 pair now matches through both facades. The frozen source replay reaches 32 matches in 79 cases, with 40 assembly refusals and seven compile refusals. The next preflight is over028, which replaces an integer simple type with a bounded integer restriction. [Replay and binary hashes](OVERRIDE-TYPED-SEQUENCE-RC-REPLAY.json)
+
+### Integer simple-type override preflight
+
+The over028 originals reach the complex-type-only override guard. The materialized replacement accepts 16 and rejects 18 through both public facades. A prefix-shadowing control confirms that the replacement's QName binding must survive the copy. [Controls and next implementation contract](OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)
