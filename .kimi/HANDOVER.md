@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The over028 preflight is pushed in 45e351bf. The local simple-type override matches both unchanged fixtures and brings the frozen sample to 34 matches in 79 cases. Next isolate over004's replacement global element and repeated date reference. [Replay](../docs/schema-rc-readiness/OVERRIDE-INTEGER-FACET-RC-REPLAY.json)
+The bounded over028 implementation is pushed in 8bc575b4. The local over004 preflight confirms that the materialized replacement works with the original unbounded global reference. Next admit the bounded global element replacement through direct override. [Preflight](../docs/schema-rc-readiness/OVERRIDE-GLOBAL-DATE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

@@ -224,3 +224,7 @@ The over028 originals reach the complex-type-only override guard. The materializ
 ### Integer-bound simple-type replacement through direct override
 
 The unchanged over028 pair now matches through both facades. The frozen source replay reaches 34 matches in 79 cases, with 38 assembly refusals and seven compile refusals. Next isolate over004 by materializing its replacement global element and testing the repeated date reference separately. [Replay and binary hashes](OVERRIDE-INTEGER-FACET-RC-REPLAY.json)
+
+### Global date element override preflight
+
+The original over004 pair stops at the named-type override guard. The materialized replacement uses the existing unbounded global reference to validate the timezone-free date and reject the zoned date, including on a later occurrence. [Controls and next implementation contract](OVERRIDE-GLOBAL-DATE-NEXT-CONTRACT.md)
