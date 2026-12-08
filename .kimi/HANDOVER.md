@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The supplied fixed-value implementation is pushed at 7fa4ffb0. The local candidate validates empty and markup-only controls. Next isolate the omitted attribute types in attP011 and attP018. [Adoption and verification](../docs/schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
+The empty named mixed fixed-value implementation is pushed at 4dfba707. The local attP011 and attP018 replay isolates the omitted attribute type and named complex choice branch. Next qualify the choice with explicit types. [Controls and evidence](../docs/schema-rc-readiness/IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

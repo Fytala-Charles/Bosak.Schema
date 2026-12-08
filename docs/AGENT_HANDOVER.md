@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current empty named mixed fixed-value checkpoint](#fixed-values-on-empty-qualified-named-mixed-roots---8-december-2026) for the pushed commit and the next step.
+See the [current implicit attribute type and nested choice preflight](#implicit-attribute-type-and-nested-choice-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2374,3 +2374,7 @@ The named mixed fixed-value preflight is pushed at 1d097c07. The local candidate
 ## Fixed values on empty qualified named mixed roots - 8 December 2026
 
 The supplied fixed-value implementation is pushed at 7fa4ffb0. The local candidate validates empty and markup-only controls for the same named type. The fresh audit stays at twenty-two matches in 79 cases. Next isolate the declared-type and choice-shape boundaries in attP011 and attP018. [Adoption and verification](schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Implicit attribute type and nested choice preflight - 8 December 2026
+
+The empty named mixed fixed-value implementation is pushed at 4dfba707. The local attP011 and attP018 replay isolates implicit typing from the named complex choice branch. Next qualify the choice route with explicit types before implementing the original xs:anySimpleType attribute behavior. [Controls and evidence](schema-rc-readiness/IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)

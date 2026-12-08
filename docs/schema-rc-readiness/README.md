@@ -134,3 +134,7 @@ The original ctZ013b now validates through both facades using its original named
 ## Named mixed empty fixed-value candidate
 
 Empty and markup-only instances of the admitted named mixed root now validate and export the fixed content through both facades. The fresh source audit stays at twenty-two matches in 79 cases. Next isolate attP011 and attP018, which declare fixed attributes without explicit types under nested choice content. [Adoption and verification](NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Implicit attribute type and nested choice preflight
+
+The attP011 and attP018 controls expose two independent compile blockers. An omitted attribute type yields the malformed QName diagnostic. An explicit type exposes the choice restriction on named complex branches. Equivalent sequence controls already enforce supplied fixed values. [Controls and next implementation contract](IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)
