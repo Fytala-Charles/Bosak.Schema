@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The nested-ID preflight is pushed at 7252bdb8. The local candidate qualifies the bound and unbound child references in s3_3_4ii25. Next isolate the named mixed-content fixed-value fixture ctZ013b. [Adoption and verification](../docs/schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
+The nested-ID implementation is pushed at ef00a498. The local ctZ013b preflight isolates the fixed declaration from the already supported mixed type. Next qualify supplied fixed-value assessment with the original named type. [Controls and evidence](../docs/schema-rc-readiness/NAMED-MIXED-FIXED-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

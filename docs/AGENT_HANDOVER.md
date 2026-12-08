@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current multiple nested ID defaults checkpoint](#multiple-local-id-defaults-on-a-named-nested-owner---8-december-2026) for the pushed commit and the next step.
+See the [current named mixed fixed-value preflight](#named-mixed-fixed-value-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2362,3 +2362,7 @@ The IDREFS implementation is pushed at 1c78c6f6. The local s3_3_4ii25 replay iso
 ## Multiple local ID defaults on a named nested owner - 8 December 2026
 
 The nested-ID preflight is pushed at 7252bdb8. The local candidate reports Invalid for the original s3_3_4ii25 and validates the control with matching child references. The fresh audit reaches twenty-one matches in 79 cases. Next isolate the named mixed-content fixed-value declaration in ctZ013b. [Adoption and verification](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
+
+## Named mixed fixed-value preflight - 8 December 2026
+
+The nested-ID implementation is pushed at ef00a498. The local ctZ013b preflight isolates the fixed declaration from its already supported named mixed type and optional child. Next qualify the fixed declaration with the original named type and supplied character content. [Controls and evidence](schema-rc-readiness/NAMED-MIXED-FIXED-NEXT-CONTRACT.md)

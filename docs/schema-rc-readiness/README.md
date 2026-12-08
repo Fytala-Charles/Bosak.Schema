@@ -122,3 +122,7 @@ The s3_3_4ii25 replay isolates the compile and nested omission guards. Without d
 ## Multiple nested ID defaults candidate
 
 The original s3_3_4ii25 now reports Invalid through both facades and the control whose references match the defaults validates. The fresh source audit reaches twenty-one matches in 79 cases. Next isolate ctZ013b, where a global element has a fixed value and refers to a named mixed-content type. [Adoption and verification](NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
+
+## Named mixed fixed-value preflight
+
+The ctZ013b controls confirm the named mixed type and optional xs:byte child already assess when the fixed declaration is removed. The fixed declaration reaches the complex value-constraint guard before assessment. [Controls and next implementation contract](NAMED-MIXED-FIXED-NEXT-CONTRACT.md)
