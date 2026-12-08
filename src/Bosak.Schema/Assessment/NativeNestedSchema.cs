@@ -136,6 +136,7 @@
 //                      | Charles Korthout | 0.120 | 08-12-2026     | Apply omitted optional grouped fixed values on their original child.                     |
 //                      | Charles Korthout | 0.121 | 08-12-2026     | Qualify the finite two-item purchase-order representation budget.                       |
 //                      | Charles Korthout | 0.122 | 08-12-2026     | Preserve unbounded item occurrence under explicit assessment capacity.                  |
+//                      | Charles Korthout | 0.123 | 08-12-2026     | Apply optional fixed country on admitted purchase-order addresses.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1697,9 +1698,7 @@ internal sealed partial class NativeDecimalSchema
             plan.Children is not [var shipping, var billing, var comment, var items] ||
             shipping is not { MinOccurs: 1, MaxOccurs: 1, Container: { } address } ||
             billing is not { MinOccurs: 1, MaxOccurs: 1 } || !ReferenceEquals(address, billing.Container) ||
-            !IsClosedSequence(address) || address.Children is not [var name, var street, var city, var state, var zip] ||
-            !IsLeaf(name, "string", 1) || !IsLeaf(street, "string", 1) || !IsLeaf(city, "string", 1) ||
-            !IsLeaf(state, "string", 1) || !IsLeaf(zip, "decimal", 1) ||
+            !IsPurchaseAddressSequence(address) ||
             !IsLeaf(comment, "string", 0) || ReferenceEquals(comment, comment.CanonicalDeclaration) ||
             plan.AttributeUses is not [{ MinOccurs: 0, ValueConstraint: null, Type.IsDate: true }] ||
             address.AttributeUses is not [{ MinOccurs: 0, ValueConstraint.IsFixed: true,
@@ -1714,6 +1713,11 @@ internal sealed partial class NativeDecimalSchema
 
         return ReferenceEquals(comment.CanonicalDeclaration, item.Children[3].CanonicalDeclaration);
     }
+
+    private static bool IsPurchaseAddressSequence(NativeDecimalSchema address) =>
+        IsClosedSequence(address) && address.Children is [var name, var street, var city, var state, var zip] &&
+        IsLeaf(name, "string", 1) && IsLeaf(street, "string", 1) && IsLeaf(city, "string", 1) &&
+        IsLeaf(state, "string", 1) && IsLeaf(zip, "decimal", 1);
 
     private static bool AdmitsPurchaseItem(NativeDecimalSchema item)
     {
@@ -1853,7 +1857,8 @@ internal sealed partial class NativeDecimalSchema
                     }
                     else if (ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "nil") is null &&
                         (OmittedLocalAttributeDefault(use, effectiveType, plan.allowsMultipleIdDefaults) ??
-                            TryAssessOmittedImplicitFixedAttribute(use, plan, patternBudget, element)) is { } supplied)
+                            TryAssessOmittedImplicitFixedAttribute(use, plan, patternBudget, element) ??
+                            TryAssessOmittedPurchaseCountry(use, plan, patternBudget, element)) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);
                 }

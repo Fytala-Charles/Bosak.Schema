@@ -2048,3 +2048,7 @@ The admitted finite two-item purchase-order shape retains both addresses and the
 ## Unbounded purchase-order items with explicit assessment capacity - 8 December 2026
 
 The qualified named item sequence retains the original unbounded declaration. Native assessment accepts up to two items while preserving ordinary order and value checks. A third matching item reports Unsupported for capacity. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)
+
+## Omitted optional fixed country on purchase-order addresses - 8 December 2026
+
+Both facades expose the schema-supplied xs:NMTOKEN country value on the admitted nested address route. Detached export writes the retained spelling on the corresponding address. Supplied country values still require fixed-value equality. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)

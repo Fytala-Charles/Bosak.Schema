@@ -178,3 +178,7 @@ Both facades now validate the two-address purchase order with a finite two-item 
 ## Unbounded purchase-order item candidate
 
 Both facades now validate the original addD001 and retain the unbounded declaration under a two-item assessment capacity. The fresh source audit reaches twenty-six matches in 79 cases. Next qualify omitted optional fixed country values on the original address owners. [Adoption and verification](PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)
+
+## Purchase-order country fixed-value candidate
+
+Both facades now apply omitted optional fixed country attributes on their original address owners. The fresh source audit stays at twenty-six matches in 79 cases. Next isolate open040, whose suffix default open content must remain scoped to the schema document that declares it. [Adoption and verification](PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)

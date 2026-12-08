@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.21  | 08-12-2026     | Verify grouped implicit omission and detached child export.                             |
 //                      | Charles Korthout | 0.22  | 08-12-2026     | Verify the bounded purchase-order maximum and validity checks.                          |
 //                      | Charles Korthout | 0.23  | 08-12-2026     | Verify preserved unbounded occurrence and two-item assessment capacity.                  |
+//                      | Charles Korthout | 0.24  | 08-12-2026     | Verify omitted country values on both original address owners.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -812,7 +813,12 @@ public sealed class NativeSchemaAdapterTests
     public void UnboundedPurchaseOrder_RetainsOccurrenceAndAssessmentCapacity() =>
         AssertPurchaseOrderItemCapacity(unbounded: true);
 
-    private static void AssertPurchaseOrderItemCapacity(bool unbounded)
+    /// <summary>Checks schema-supplied country values on both original address owners.</summary>
+    [Fact]
+    public void PurchaseOrderFixedCountry_ExportsEachOriginalAddress() =>
+        AssertPurchaseOrderItemCapacity(unbounded: true, omitCountries: true);
+
+    private static void AssertPurchaseOrderItemCapacity(bool unbounded, bool omitCountries = false)
     {
         const string finiteSchema = """
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -845,6 +851,8 @@ public sealed class NativeSchemaAdapterTests
         var schema = unbounded
             ? finiteSchema.Replace("maxOccurs=\"2\"", "maxOccurs=\"unbounded\"", StringComparison.Ordinal)
             : finiteSchema;
+        if (omitCountries)
+            schema = schema.Replace("fixed=\"US\"", "fixed=\" US \"", StringComparison.Ordinal);
         var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
         Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
         var items = Assert.Single(compiled.Value!.Children[3].Container!.Children);
@@ -854,7 +862,22 @@ public sealed class NativeSchemaAdapterTests
         const string prefix = "<purchaseOrder orderDate='2026-12-08'><shipTo country='US'>" + address +
             "</shipTo><billTo country='US'>" + address + "</billTo><comment>order</comment><items>";
         const string suffix = "</items></purchaseOrder>";
-        const string instance = prefix + item + item + suffix;
+        const string supplied = prefix + item + item + suffix;
+        var instance = omitCountries ? supplied.Replace(" country='US'", "", StringComparison.Ordinal) : supplied;
+        if (omitCountries)
+        {
+            using var fixture = new NodeData.Fixture(schema, instance);
+            Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+            var countries = fixture.Assessment.DescendantAttributeFacts.Where(fact => fact.NativeDeclaration.Name == "country").ToArray();
+            Assert.Equal(2, countries.Length);
+            Assert.Same(countries[0].NativeDeclaration, countries[1].NativeDeclaration);
+            for (var index = 0; index < countries.Length; index++)
+            {
+                Assert.Equal(index, Assert.Single(countries[index].OwnerElementPath));
+                Assert.Equal(" US ", countries[index].SchemaSpecifiedText);
+            }
+            Assert.DoesNotContain("country=", fixture.Input.Root.ToXmlString());
+        }
 
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
@@ -863,7 +886,7 @@ public sealed class NativeSchemaAdapterTests
         foreach (var invalid in new[]
         {
             instance.Replace("<quantity>1</quantity>", "<quantity>100</quantity>", StringComparison.Ordinal),
-            instance.Replace("country='US'", "country='CA'", StringComparison.Ordinal)
+            supplied.Replace("country='US'", "country='CA'", StringComparison.Ordinal)
         })
         {
             Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
@@ -881,8 +904,29 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
         Assert.Equal(21, nativeDocument!.ScalarCount);
         Assert.Equal("P", dataDocument!.ReadElement([3, 1, 0]).StringValue);
-        Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(nativeDocument.ExportXml())));
-        Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataDocument.ExportXml())));
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        if (omitCountries)
+        {
+            Assert.Equal("US", nativeDocument.ReadDescendantAttribute(0).Value.StringValue);
+            Assert.Equal("US", nativeDocument.ReadDescendantAttribute(1).Value.StringValue);
+            Assert.Equal("US", dataDocument.ReadAttribute([0], "", "country").StringValue);
+            Assert.Equal("US", dataDocument.ReadAttribute([1], "", "country").StringValue);
+            var expected = XElement.Parse(supplied.Replace("country='US'", "country=' US '", StringComparison.Ordinal));
+            Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+            Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+            var reopenedNative = native.Assess(nativeExport, context);
+            var reopenedData = data.Assess(dataExport, context);
+            using var reopenedNativeDocument = reopenedNative.Value;
+            using var reopenedDataDocument = reopenedData.Value;
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+        }
+        else
+        {
+            Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(nativeExport)));
+            Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataExport)));
+        }
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Apply optional implicit fixed attribute values on their original child.                  |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Apply omitted optional grouped fixed values on their original child.                     |
+//                      | Charles Korthout | 0.19  | 08-12-2026     | Apply optional fixed country on admitted purchase-order addresses.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -154,6 +155,20 @@ internal sealed partial class NativeDecimalSchema
       !ReferenceEquals(use, use.CanonicalDeclaration) || !IsAnySimpleType(use.Type) ||
       use.ValueConstraint is not { IsFixed: true, LexicalForm: { } lexical } ||
       plan.AttributeUses.Length != 1 && !AdmitsGroupedComplexChoiceBranch(plan))
+   return null;
+
+  return AssessAttributeValue(lexical, use, budget, owner) with
+      { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
+ }
+
+ private NativeElementState? TryAssessOmittedPurchaseCountry(NativeDeclaration use, NativeDecimalSchema plan,
+     NativePatternBudget budget, XElement owner)
+ {
+  if (use is not { Name: "country", NamespaceUri: "", MinOccurs: 0,
+      Type: { Name: "NMTOKEN", NamespaceUri: "http://www.w3.org/2001/XMLSchema" },
+      ValueConstraint: { IsFixed: true, LexicalForm: { } lexical } } ||
+      !ReferenceEquals(use, use.CanonicalDeclaration) || plan.Root.Type.Name is null ||
+      plan.AttributeUses.Length != 1 || !IsPurchaseAddressSequence(plan))
    return null;
 
   return AssessAttributeValue(lexical, use, budget, owner) with
