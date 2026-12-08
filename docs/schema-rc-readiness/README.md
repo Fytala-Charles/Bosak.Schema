@@ -166,3 +166,7 @@ The original attLb005 now reports Invalid through both facades for its unequal s
 ## Grouped optional fixed attribute candidate
 
 Both facades now apply omitted grouped fixed values on the original child and export the qualified attribute. The fresh source audit stays at twenty-five matches in 79 cases. Next isolate addD001, which combines an unbounded nested item sequence and omitted country fixed attributes. [Adoption and verification](GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Nested purchase-order item sequence preflight
+
+The addD001 controls distinguish extended particle admission, the aggregate representation ceiling, and optional fixed country omission. The original supplies both country values. [Controls and next implementation contract](PURCHASE-ORDER-ITEMS-NEXT-CONTRACT.md)

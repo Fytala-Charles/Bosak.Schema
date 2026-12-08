@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current grouped fixed attribute checkpoint](#omitted-optional-grouped-fixed-attributes-on-named-children---8-december-2026) for the pushed commit and the next step.
+See the [current nested purchase-order item sequence preflight](#nested-purchase-order-item-sequence-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2406,3 +2406,7 @@ The explicitly typed grouped-choice implementation is pushed at ca736d44. The lo
 ## Omitted optional grouped fixed attributes on named children - 8 December 2026
 
 The grouped implicit-type implementation is pushed at 1ce92f97. The local candidate validates omitted optional grouped fixed values and exports the attribute on its original child. Next isolate the unbounded nested item sequence and country fixed attributes in addD001. [Adoption and verification](schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Nested purchase-order item sequence preflight - 8 December 2026
+
+The grouped fixed-value application is pushed at b475267c. The local addD001 replay isolates unbounded particle admission, the aggregate ceiling and country omission. Next qualify a bounded two-item representation on the original two-address shape with both country values supplied. [Controls and evidence](schema-rc-readiness/PURCHASE-ORDER-ITEMS-NEXT-CONTRACT.md)

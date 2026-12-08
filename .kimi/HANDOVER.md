@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The grouped implicit-type implementation is pushed at 1ce92f97. The local candidate qualifies optional grouped omission and qualified export. Next isolate the unbounded item sequence in addD001. [Adoption and verification](../docs/schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+The grouped fixed-value application is pushed at b475267c. The local addD001 preflight isolates the nested occurrence, aggregate budget and country omission boundaries. Next qualify a bounded two-item representation. [Controls and evidence](../docs/schema-rc-readiness/PURCHASE-ORDER-ITEMS-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
