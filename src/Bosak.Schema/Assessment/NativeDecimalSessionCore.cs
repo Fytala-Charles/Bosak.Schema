@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14   | 25-11-2026     | Add gated immutable item reads and refuse implicit list flattening |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.22  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
+//                      | Charles Korthout | 0.23  | 08-12-2026     | Pass the private redefine base into catalog compilation.                                |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -70,9 +71,9 @@ internal sealed class NativeDecimalSessionCore : IDisposable
 
     internal static NativeResult<NativeDecimalSessionCore> CreateMixed(string schema, NativeSchemaSessionOptions options,
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
-        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null)
+        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null, NativeRedefinedInterleaveBase? redefinedBase = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeDecimalSessionCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = NativeNodeDataCore.CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

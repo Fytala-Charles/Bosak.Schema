@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.7   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+//                      | Charles Korthout | 0.9  | 08-12-2026     | Pass the private redefine base into catalog compilation.                                |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -52,9 +53,9 @@ internal sealed class NativeNodeDataCore : IDisposable
 
     internal static NativeResult<NativeNodeDataCore> Create(string schema, NativeSchemaSessionOptions options,
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
-        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null)
+        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null, NativeRedefinedInterleaveBase? redefinedBase = null)
     {
-        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins);
+        var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase);
         if (compiled.Outcome != NativeOutcome.Valid)
             return NativeResult<NativeNodeDataCore>.Failure(compiled.Outcome, compiled.Diagnostic!, compiled.UnsupportedReason);
         var query = CreateOriginalDataQuery(compiled.Value!, options, cancellationToken);

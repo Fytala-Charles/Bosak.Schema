@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The open042 interleave base is pushed in 65c93e84. The local separately named restriction narrows its base wildcard under the declaring source default. The frozen sample remains at 40 matches in 79 cases. Next bind the redefine's self-base to the original included type. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-RESTRICTION-RC-REPLAY.json)
+The open042 restriction is pushed in f2a78dc1. The local direct redefine matches both unchanged fixtures and brings the frozen sample to 42 matches in 79 cases. Next isolate attgC037's attribute-group self-reference and added group. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The open042 interleave base is pushed in 65c93e84. The local separately named restriction narrows its base wildcard under the declaring source default. The frozen sample remains at 40 matches in 79 cases. Next bind the redefine's self-base to the original included type. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-RESTRICTION-RC-REPLAY.json)
+The open042 restriction is pushed in f2a78dc1. The local direct redefine matches both unchanged fixtures and brings the frozen sample to 42 matches in 79 cases. Next isolate attgC037's attribute-group self-reference and added group. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-RC-REPLAY.json)

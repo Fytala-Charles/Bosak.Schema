@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Resolve bounded source-document defaults before flattening includes.                      |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Recognize overrides before a schema default suffix.                                     |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Project a source default onto a bare empty complex-content restriction.                  |
+//                      | Charles Korthout | 0.14  | 08-12-2026     | Share named empty interleave compilation with the original redefine base.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -239,6 +240,21 @@ internal sealed partial class NativeDecimalSchema
         constraintSource.Attribute("minOccurs")?.Remove();
         constraintSource.Attribute("maxOccurs")?.Remove();
         return CompileStrictAttributeWildcard(constraintSource, targetNamespace, allowLax: true);
+    }
+
+    private static NativeStrictAttributeWildcard CompileNamedEmptyInterleave(XElement complex, string targetNamespace)
+    {
+        Attributes(complex, "name");
+        var openContent = complex.Element(Xs + "openContent");
+        var members = Elements(complex);
+        var sequence = complex.Element(Xs + "sequence");
+        Require(openContent is not null && (members is [var first] && first == openContent ||
+            members is [var open, var following] && open == openContent && following == sequence &&
+            Elements(following).Count == 0),
+            "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
+        Attributes(openContent!);
+        if (sequence is not null) Attributes(sequence);
+        return CompileLaxInterleaveWildcard(openContent!, targetNamespace);
     }
 
     private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace)

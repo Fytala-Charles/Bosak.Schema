@@ -2100,3 +2100,7 @@ A supported named complex type with implicit lax interleave may explicitly conta
 ## Named empty restriction of a lax interleave base - 8 December 2026
 
 A closed same-namespace catalog can apply a source-local default suffix to a separately named empty-sequence restriction of a named lax interleave type. The finite suffix namespace set must fit within the base wildcard, and the derived type keeps its base link. The restriction remains closed when its source default does not apply to empty content. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Direct redefine of a named lax interleave type - 8 December 2026
+
+A closed same-namespace catalog can redefine one included named lax interleave type through a bare empty-sequence restriction. Named references use the redefined type. Its derivation retains the anonymous original base, and the redefining document supplies the applicable default suffix. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)

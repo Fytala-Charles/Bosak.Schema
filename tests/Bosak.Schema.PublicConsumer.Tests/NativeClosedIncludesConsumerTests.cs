@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Replay original NOTATION override fixtures and branch controls.                         |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Verify the original lax interleave base and its namespace boundaries.                    |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Verify source default narrowing on an empty open-content restriction.                  |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Replay the original redefine and the derived wildcard boundaries.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -165,6 +166,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(DirectNotationOverrideCases))]
  [MemberData(nameof(EmptySequenceInterleaveCases))]
  [MemberData(nameof(RestrictedDefaultSuffixCases))]
+ [MemberData(nameof(DirectRedefineCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -581,5 +583,46 @@ public sealed class NativeClosedIncludesConsumerTests
      var closed = JsonSerializer.Serialize(new { rootUri, documents = catalog });
      yield return ["restricted-default-excludes-empty", closed, allowed, "Invalid"];
      yield return ["restricted-default-excludes-empty-valid", closed, "<doc><a/><b/></doc>", "Valid"];
+ }
+
+ /// <summary>Provides the unchanged redefine fixtures and declaring-default controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> DirectRedefineCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineOpenContent", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var original = payload.RootElement.EnumerateArray().Single(row => row.GetProperty("original").GetBoolean());
+     var request = original.GetRawText();
+     foreach (var item in original.GetProperty("cases").EnumerateArray())
+     {
+         var expected = item.GetProperty("expected").GetString() == "valid" ? "Valid" : "Invalid";
+         yield return [item.GetProperty("id").GetString()!, request,
+             item.GetProperty("instance").GetString()!, expected];
+     }
+
+     yield return ["direct-redefine-other-namespace", request, "<doc><a/><b><extra xmlns='urn:other'/></b></doc>", "Invalid"];
+     yield return ["direct-redefine-local-namespace", request, "<doc><a/><b><extra/></b></doc>", "Invalid"];
+     yield return ["direct-redefine-root-suffix", request, "<doc><a/><b/><extra xmlns='http://open.com/'/></doc>", "Valid"];
+
+     var rootUri = original.GetProperty("rootUri").GetString()!;
+     var catalog = ReadCatalog(original);
+     var targetUri = catalog.Keys.Single(uri => uri != rootUri);
+     XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+     var entry = XElement.Parse(catalog[rootUri]);
+     var entryDefault = entry.Element(xs + "defaultOpenContent")!;
+     var target = XElement.Parse(catalog[targetUri]);
+     var targetDefault = new XElement(entryDefault);
+     targetDefault.Element(xs + "any")!.SetAttributeValue("namespace", "urn:target");
+     target.AddFirst(targetDefault);
+     entryDefault.SetAttributeValue("appliesToEmpty", "false");
+     catalog[rootUri] = entry.ToString(SaveOptions.DisableFormatting);
+     catalog[targetUri] = target.ToString(SaveOptions.DisableFormatting);
+     var competingDefaults = JsonSerializer.Serialize(new { rootUri, documents = catalog });
+     yield return ["direct-redefine-target-default-alpha", competingDefaults,
+         "<doc><a><extra xmlns='urn:target'/></a><b/></doc>", "Valid"];
+     yield return ["direct-redefine-keeps-beta-closed", competingDefaults,
+         "<doc><a/><b><extra xmlns='urn:target'/></b></doc>", "Invalid"];
+     yield return ["direct-redefine-entry-excludes-empty", competingDefaults,
+         "<doc><a/><b><extra xmlns='http://open.com/'/></b></doc>", "Invalid"];
  }
 }

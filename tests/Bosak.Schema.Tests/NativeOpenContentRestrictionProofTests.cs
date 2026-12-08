@@ -14,6 +14,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 08-12-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================|
+//                      | Charles Korthout | 0.2   | 08-12-2026     | Verify the original redefine base has no public name.                                  |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Xunit;
@@ -63,5 +64,53 @@ public sealed class NativeOpenContentRestrictionProofTests
     {
         var compiled = NativeDecimalSchema.Compile(Schema("##local"), new(256, 256), maxStringCharacters: 1024);
         Assert.Equal(NativeOutcome.Invalid, compiled.Outcome);
+    }
+
+    /// <summary>Checks that the original component is reachable through derivation and stays anonymous.</summary>
+    [Fact]
+    public void RedefineBindsSelfBaseToAnonymousOriginal()
+    {
+        const string entryUri = "https://example.test/entry.xsd";
+        const string targetUri = "https://example.test/target.xsd";
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [entryUri] = """
+                <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+                  <xs:redefine schemaLocation="target.xsd">
+                    <xs:complexType name="beta">
+                      <xs:complexContent><xs:restriction base="beta"><xs:sequence/></xs:restriction></xs:complexContent>
+                    </xs:complexType>
+                  </xs:redefine>
+                  <xs:defaultOpenContent mode="suffix" appliesToEmpty="true">
+                    <xs:any namespace="urn:allowed" processContents="lax"/>
+                  </xs:defaultOpenContent>
+                  <xs:element name="doc" type="beta"/>
+                </xs:schema>
+                """,
+            [targetUri] = """
+                <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+                  <xs:complexType name="beta">
+                    <xs:openContent><xs:any namespace="##other" processContents="lax"/></xs:openContent>
+                    <xs:sequence/>
+                  </xs:complexType>
+                </xs:schema>
+                """
+        };
+        var assembled = NativeDecimalSchema.AssembleCatalog(entryUri, catalog, default);
+        Assert.True(assembled.Outcome == NativeOutcome.Valid, assembled.Diagnostic);
+        var schema = assembled.Value!;
+        var compiled = NativeDecimalSchema.Compile(schema.Text, new(256, 256), default, 1024,
+            schema.SimpleTypeNamespaces, schema.ChameleonOrigins, schema.RedefinedInterleaveBase);
+        Assert.True(compiled.Outcome == NativeOutcome.Valid, compiled.Diagnostic);
+        var plan = compiled.Value!;
+        var derived = Assert.Single(plan.NamedTypes.Where(type => type.Name == "beta"));
+        var original = derived.DerivationBase;
+        Assert.NotNull(original);
+        Assert.Null(original.Name);
+        Assert.DoesNotContain(original, plan.NamedTypes);
+        Assert.True(derived.IsComplexRestriction);
+        var result = plan.Assess("<doc><extra xmlns='urn:allowed'/></doc>");
+        Assert.True(result.Outcome == NativeOutcome.Valid, result.Diagnostic);
+        Assert.Same(derived, result.Value!.Elements[0].GoverningType);
     }
 }

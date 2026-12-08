@@ -9,6 +9,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //                      | Charles Korthout | 0.37  | 08-12-2026     | Admit an inline optional self-reference through direct override.                        |
 //                      | Charles Korthout | 0.38  | 08-12-2026     | Replace a bounded group of NOTATION and choice declarations together.                   |
+//                      | Charles Korthout | 0.39  | 08-12-2026     | Retain the original interleave base during a bounded direct redefine.                    |
 // ===========================================================================================================================================================
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
@@ -59,6 +60,7 @@ namespace Bosak.Schema;
 internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,string> SimpleTypeNamespaces,
     ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins)
 {
+ internal NativeRedefinedInterleaveBase? RedefinedInterleaveBase { get; init; }
  internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonElementOrigins { get; init; }
      = ImmutableDictionary<XName, NativeChameleonOrigin>.Empty;
  internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonComplexTypeOrigins { get; init; }
@@ -70,6 +72,7 @@ internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,
 }
 internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdinal, string EffectiveNamespace);
 internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
+internal sealed record NativeRedefinedInterleaveBase(XName Name, NativeStrictAttributeWildcard Wildcard);
 
 internal sealed partial class NativeDecimalSchema
 {
@@ -164,6 +167,12 @@ internal sealed partial class NativeDecimalSchema
   }
  }
 
+ private static void CopyNamespaceBindings(XElement component, IEnumerable<XElement> sources)
+ {
+  foreach (var binding in sources.SelectMany(element => element.Attributes().Where(attribute => attribute.IsNamespaceDeclaration)))
+   if (component.Attribute(binding.Name) is null) component.Add(new XAttribute(binding));
+ }
+
  private static string DefinitionNamespace(XElement source,string fallback)=>source.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri ?? fallback;
  internal static NativeResult<string> AssembleIncludes(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)
  {
@@ -193,7 +202,8 @@ internal sealed partial class NativeDecimalSchema
    var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
-   void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null)
+   NativeRedefinedInterleaveBase? redefinedBase = null;
+   void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null, XElement? redefinition = null)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
     {
@@ -234,7 +244,7 @@ internal sealed partial class NativeDecimalSchema
      Require(ef==elementForm && af==attributeForm && ax==assertionNamespace,"Per-source form/assertion contexts differ.",NativeDecimalUnsupportedReason.DeclarationShape);
      Require(sourceBlockDefault==blockDefault,"Per-source block defaults differ.",NativeDecimalUnsupportedReason.DeclarationShape);
     }
-    var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements)>();
+    var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements,XElement? Redefinition)>();
     if (replacements is not null)
     {
      Require(!chameleon && members.All(member => !IsCatalogComposition(member)),
@@ -247,14 +257,27 @@ internal sealed partial class NativeDecimalSchema
        members[index] = replacement;
      }
     }
+    if (redefinition is not null)
+    {
+     Require(!chameleon && members.All(member => !IsCatalogComposition(member)),
+         "A redefine target must be a same-namespace source without composition directives.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
+     var name = Name(redefinition);
+     var originals = members.Where(member => member.Name == Xs + "complexType" && Name(member) == name).ToArray();
+     Check(originals.Length == 1, "Redefine must identify one original named complex type.");
+     var basis = originals[0];
+     var wildcard = CompileNamedEmptyInterleave(basis, ns);
+     redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), wildcard);
+     members[members.IndexOf(basis)] = redefinition;
+    }
     var sourceDefault = allowImports ? ReadCatalogDefaultSuffix(members, ns, chameleon || simpleOnly || importReference) : null;
     foreach(var member in members)
     {
      if (sourceDefault is not null && member.Name == Xs + "defaultOpenContent") continue;
      token.ThrowIfCancellationRequested();var include=member.Name==Xs+"include";var import=member.Name==Xs+"import";
-     var emptyRedefine = allowImports && member.Name == Xs + "redefine";
+     var redefine = allowImports && member.Name == Xs + "redefine";
      var directOverride = allowImports && member.Name == Xs + "override";
-     if(include || import && allowImports || emptyRedefine || directOverride)
+     if(include || import && allowImports || redefine || directOverride)
      {
       Attributes(member,import?["namespace","schemaLocation"]:["schemaLocation"]);var expected=ns;
       var suppliedLocation = member.Attribute("schemaLocation");
@@ -279,11 +302,26 @@ internal sealed partial class NativeDecimalSchema
       }
       else Check(suppliedLocation is not null, $"{member.Name.LocalName} requires schemaLocation.");
       Dictionary<(XName Kind, string Name), XElement>? nextReplacements = null;
+      XElement? nextRedefinition = null;
       if (directOverride)
       {
        Require(id == rootId && members.Count(IsCatalogComposition) == 1,
            "Override requires a single composition directive on the entry schema.", NativeDecimalUnsupportedReason.DeclarationShape);
        nextReplacements = ReadDirectOverrideReplacements(member, ns, token);
+      }
+      else if (redefine && Elements(member).Count != 0)
+      {
+       Require(id == rootId && members.Count(IsCatalogComposition) == 1,
+           "Nonempty redefine requires a single composition directive on the entry schema.", NativeDecimalUnsupportedReason.DeclarationShape);
+       var declaration = Single(member, "complexType");
+       var restriction = ReadEmptyComplexContentRestriction(declaration);
+       Require(restriction is not null && ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
+           "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
+       nextRedefinition = new XElement(declaration);
+       CopyNamespaceBindings(nextRedefinition, declaration.AncestorsAndSelf());
+       if (declaration.GetDefaultNamespace() == XNamespace.None && nextRedefinition.Attribute("xmlns") is null)
+        nextRedefinition.Add(new XAttribute("xmlns", ""));
+       if (sourceDefault is not null) ProjectCatalogDefaultSuffix(nextRedefinition, sourceDefault);
       }
       else Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       var location = Collapse(suppliedLocation!.Value);
@@ -292,16 +330,16 @@ internal sealed partial class NativeDecimalSchema
           resolved.IsAbsoluteUri && resolved.Fragment.Length == 0,
           "Composition URI is outside the closed catalog profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       var referenceId = Identifier(new Uri(baseUri, location).AbsoluteUri).AbsoluteUri;
-      if (directOverride)
+      if (directOverride || nextRedefinition is not null)
        Require(referenceId != id && catalog.ContainsKey(referenceId),
-           "Override requires a distinct target present in the closed catalog.", NativeDecimalUnsupportedReason.DeclarationShape);
+           "Override or nonempty redefine requires a distinct target present in the closed catalog.", NativeDecimalUnsupportedReason.DeclarationShape);
       if (import)
       {
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
        NamespaceUri(expected);
       }
       else if (allowImports && !catalog.ContainsKey(referenceId)) continue;
-      references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements));
+      references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
      if (simpleOnly && member.Name != Xs + "simpleType")
@@ -384,9 +422,11 @@ internal sealed partial class NativeDecimalSchema
      }
      var component = new XElement(member);
      var namespaceSources = member.Parent?.Name == Xs + "override" ? member.AncestorsAndSelf() : [source];
-     foreach (var binding in namespaceSources.SelectMany(element => element.Attributes().Where(a => a.IsNamespaceDeclaration)))
-      if (component.Attribute(binding.Name) is null) component.Add(new XAttribute(binding));
-     if (sourceDefault is not null) ProjectCatalogDefaultSuffix(component, sourceDefault);
+     if (!ReferenceEquals(member, redefinition))
+     {
+      CopyNamespaceBindings(component, namespaceSources);
+      if (sourceDefault is not null) ProjectCatalogDefaultSuffix(component, sourceDefault);
+     }
      var originalRestrictions = member.Descendants(Xs + "restriction").ToArray();
      var projectedRestrictions = component.Descendants(Xs + "restriction").ToArray();
      for (var index = 0; index < originalRestrictions.Length; index++)
@@ -439,7 +479,7 @@ internal sealed partial class NativeDecimalSchema
      }
      if(simpleOnly && ns!=target)namespaces.Add(aggregate!.Elements().Count(),ns);aggregate!.Add(component);
     }
-    foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude,reference.Replacements);
+    foreach(var reference in references)Visit(reference.Id,reference.Namespace,reference.SimpleOnly,reference.Import,reference.ProjectedInclude,reference.Replacements,reference.Redefinition);
    }
    Visit(rootId,null,false,false);token.ThrowIfCancellationRequested();
    if (notationBases.Count != 0)
@@ -465,6 +505,7 @@ internal sealed partial class NativeDecimalSchema
     }
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()) {
+       RedefinedInterleaveBase = redefinedBase,
        ChameleonElementOrigins = elementOrigins.ToImmutable(),
        ChameleonComplexTypeOrigins = complexTypeOrigins.ToImmutable(),
        ChameleonAttributeGroupOrigins = attributeGroupOrigins.ToImmutable(),

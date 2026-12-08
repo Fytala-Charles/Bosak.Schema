@@ -89,6 +89,7 @@
 //                      | Charles Korthout | 1.68  | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 1.69  | 02-12-2026     | Share QName resolution with substitution head lists                                     |
 //                      | Charles Korthout | 1.70  | 02-12-2026     | Record the canonical integer restriction of decimal                                     |
+//                      | Charles Korthout | 1.110  | 08-12-2026     | Carry a private redefine base into nested schema compilation.                            |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 
@@ -199,7 +200,12 @@ internal sealed partial class NativeDecimalSchema
     internal ImmutableArray<NativeDeclaration> GlobalAttributeDeclarations { get; private set; } = [];
 
     internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits, CancellationToken cancellationToken = default, int? maxStringCharacters = null, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
-        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null)
+        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins = null) =>
+        Compile(schema, limits, cancellationToken, maxStringCharacters, importedTypeNamespaces, chameleonOrigins, null);
+
+    internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits,
+        CancellationToken cancellationToken, int? maxStringCharacters, IReadOnlyDictionary<int, string>? importedTypeNamespaces,
+        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins, NativeRedefinedInterleaveBase? redefinedBase)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));
@@ -319,7 +325,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
                     defaultForm, attributeForm, assertionNamespace, decimalType, stringType, booleanType!, integerType!, simple,
-                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation);
+                    limits, maxStringCharacters!.Value, cancellationToken, anonymousSimple, patternCompilation, redefinedBase);
                 nested.GlobalAttributeDeclarations = globalAttributes.Values;
                 nested.HasStrictAttributeWildcards = root.Descendants(Xs + "anyAttribute").Any();
                 nested.CompleteAbstractMetadata(root, cancellationToken);
