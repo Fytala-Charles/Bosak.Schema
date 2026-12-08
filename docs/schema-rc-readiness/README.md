@@ -296,3 +296,7 @@ The stZ034 controls confirm that the middle restriction is essential. Both roots
 ### Two-level integer enumeration redefine
 
 The unchanged stZ034 fixture now matches through both facades. The frozen source replay reaches 45 matches in 79 cases, with 27 assembly refusals and seven compile refusals. Next isolate attZ001 by testing prohibited attribute use and the unbounded choice over a global reference independently. [Replay and binary hashes](REDEFINE-INTEGER-CHAIN-RC-REPLAY.json)
+
+### Prohibited attribute and unbounded choice preflight
+
+The original attZ001 stops at redefine assembly. The controls independently isolate the explicit attribute prohibition and the unbounded choice over a complex global element reference. Both facades agree across all 48 observations. [Controls and next implementation contract](REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)

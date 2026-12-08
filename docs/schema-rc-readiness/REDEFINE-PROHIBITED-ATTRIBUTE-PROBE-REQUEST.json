@@ -1,0 +1,264 @@
+[
+  {
+    "id": "MS-Attribute2006-07-15/attZ001",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:redefine schemaLocation=\"attZ001a.xsd\">\r\n\t\t<xs:complexType name=\"testType\">\r\n\t\t\t<xs:complexContent>\r\n\t\t\t\t<xs:restriction base=\"testType\">\r\n\t\t\t\t\t<xs:attribute name=\"keyField\" use=\"prohibited\"/>\r\n\t\t\t\t</xs:restriction>\r\n\t\t\t</xs:complexContent>\r\n\t\t</xs:complexType>\r\n\t</xs:redefine>\r\n\t<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice maxOccurs=\"unbounded\">\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"testType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-Attribute2006-07-15/attZ001/attZ001.i",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "included-original-unbounded-choice",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice maxOccurs=\"unbounded\">\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"testType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "included-original-unbounded-choice/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "included-original-finite-choice",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice>\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"testType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "included-original-finite-choice/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "included-original-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"myElement\"/></xs:sequence></xs:complexType></xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"testType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "included-original-sequence/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      },
+      {
+        "id": "included-original-sequence/no-attribute",
+        "instance": "<root><myElement/></root>"
+      }
+    ]
+  },
+  {
+    "id": "included-original-direct-root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"testType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "included-original-direct-root/with-attribute",
+        "instance": "<myElement keyField=\"test\"/>"
+      },
+      {
+        "id": "included-original-direct-root/without-attribute",
+        "instance": "<myElement/>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-prohibition-unbounded-choice",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\">\r\n\t\t\t<xs:complexContent>\r\n\t\t\t\t<xs:restriction base=\"OriginalType\">\r\n\t\t\t\t\t<xs:attribute name=\"keyField\" use=\"prohibited\"/>\r\n\t\t\t\t</xs:restriction>\r\n\t\t\t</xs:complexContent>\r\n\t\t</xs:complexType>\n<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice maxOccurs=\"unbounded\">\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-prohibition-unbounded-choice/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "materialized-prohibition-finite-choice",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\">\r\n\t\t\t<xs:complexContent>\r\n\t\t\t\t<xs:restriction base=\"OriginalType\">\r\n\t\t\t\t\t<xs:attribute name=\"keyField\" use=\"prohibited\"/>\r\n\t\t\t\t</xs:restriction>\r\n\t\t\t</xs:complexContent>\r\n\t\t</xs:complexType>\n<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice>\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-prohibition-finite-choice/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "materialized-prohibition-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\">\r\n\t\t\t<xs:complexContent>\r\n\t\t\t\t<xs:restriction base=\"OriginalType\">\r\n\t\t\t\t\t<xs:attribute name=\"keyField\" use=\"prohibited\"/>\r\n\t\t\t\t</xs:restriction>\r\n\t\t\t</xs:complexContent>\r\n\t\t</xs:complexType>\n<xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"myElement\"/></xs:sequence></xs:complexType></xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-prohibition-sequence/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "materialized-prohibition-direct-root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\">\r\n\t\t\t<xs:complexContent>\r\n\t\t\t\t<xs:restriction base=\"OriginalType\">\r\n\t\t\t\t\t<xs:attribute name=\"keyField\" use=\"prohibited\"/>\r\n\t\t\t\t</xs:restriction>\r\n\t\t\t</xs:complexContent>\r\n\t\t</xs:complexType>\n\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-prohibition-direct-root/with-attribute",
+        "instance": "<myElement keyField=\"test\"/>"
+      },
+      {
+        "id": "materialized-prohibition-direct-root/without-attribute",
+        "instance": "<myElement/>"
+      }
+    ]
+  },
+  {
+    "id": "closed-empty-direct-root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\"/>\n\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "closed-empty-direct-root/with-attribute",
+        "instance": "<myElement keyField=\"test\"/>"
+      },
+      {
+        "id": "closed-empty-direct-root/without-attribute",
+        "instance": "<myElement/>"
+      }
+    ]
+  },
+  {
+    "id": "closed-empty-unbounded-choice",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\"/>\n<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice maxOccurs=\"unbounded\">\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "closed-empty-unbounded-choice/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      },
+      {
+        "id": "closed-empty-unbounded-choice/two",
+        "instance": "<root><myElement/><myElement/></root>"
+      }
+    ]
+  },
+  {
+    "id": "closed-empty-finite-choice",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\"/>\n<xs:element name=\"root\">\r\n\t\t<xs:complexType>\r\n\t\t\t<xs:choice>\r\n\t\t\t\t<xs:element ref=\"myElement\"/>\r\n\t\t\t</xs:choice>\r\n\t\t</xs:complexType>\r\n\t</xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "closed-empty-finite-choice/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      },
+      {
+        "id": "closed-empty-finite-choice/one",
+        "instance": "<root><myElement/></root>"
+      }
+    ]
+  },
+  {
+    "id": "closed-empty-finite-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\"/>\n<xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"myElement\"/></xs:sequence></xs:complexType></xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "closed-empty-finite-sequence/unchanged",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"attZ001.xsd\">\r\n\t<myElement keyField=\"test\"/>\r\n</root>\r\n"
+      },
+      {
+        "id": "closed-empty-finite-sequence/one",
+        "instance": "<root><myElement/></root>"
+      },
+      {
+        "id": "closed-empty-finite-sequence/two",
+        "instance": "<root><myElement/><myElement/></root>"
+      }
+    ]
+  },
+  {
+    "id": "closed-empty-unbounded-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"attZ001a.xsd\"/>\r\n\t<xs:complexType name=\"testType\"/>\n<xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"myElement\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\r\n\t<xs:element name=\"myElement\" type=\"testType\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attZ001a.xsd": "<?xml version=\"1.0\"?>\r\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:complexType name=\"OriginalType\">\r\n\t\t<xs:attribute name=\"keyField\" type=\"xs:string\"/>\r\n\t</xs:complexType>\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "closed-empty-unbounded-sequence/two",
+        "instance": "<root><myElement/><myElement/></root>"
+      },
+      {
+        "id": "closed-empty-unbounded-sequence/later-prohibited",
+        "instance": "<root><myElement/><myElement keyField=\"test\"/></root>"
+      }
+    ]
+  }
+]

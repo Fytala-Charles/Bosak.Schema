@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The stZ034 preflight is pushed in 89819d9b. The local two-level integer redefine matches the unchanged fixture and brings the frozen sample to 45 matches in 79 cases. Next isolate attZ001's prohibited attribute and unbounded global-reference choice. [Replay](../docs/schema-rc-readiness/REDEFINE-INTEGER-CHAIN-RC-REPLAY.json)
+The two-level integer redefine is pushed in 29bc195e and brings the frozen sample to 45 matches in 79 cases. The local attZ001 probe isolates the prohibited attribute and unbounded global-reference choice across 48 observations. Next qualify the explicit prohibition under a separately named restriction. [Controls and next contract](../docs/schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
