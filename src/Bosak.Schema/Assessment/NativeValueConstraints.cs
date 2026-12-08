@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 07-12-2026     | Retain the schema lexical form alongside its compiled floating-point value.              |
 //                      | Charles Korthout | 0.14  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -55,11 +56,14 @@ internal sealed partial class NativeDecimalSchema
   Require(!ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
   Require(!type.IsComplex || type.IsAnyType || allowMixedConstraint && type.MixedContent,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
-  if (type.MixedContent)
+  if (type.MixedContent || IsAnySimpleType(type))
   {
    Require(text.Length <= context.MaxStringCharacters, "Container value constraint literal capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-   return new(fixedValue is not null, Decimal: null, Text: text, Boolean: null, Integer: null,
-    Date: null, Calendar: null, Interchange: null, Compound: null, Uri: null, Floating: null, Duration: null, Gregorian: null);
+   return new(fixedValue is not null, Decimal: null, Text: type.MixedContent ? text : null, Boolean: null, Integer: null,
+    Date: null, Calendar: null, Interchange: null, Compound: null, Uri: null, Floating: null, Duration: null, Gregorian: null)
+   {
+    LexicalForm = text
+   };
   }
 
   // This scratch declaration is only a pure literal parser input, never registered or issued as a component.

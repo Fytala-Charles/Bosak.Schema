@@ -55,6 +55,7 @@
 //                      | Charles Korthout | 0.41  | 06-12-2026     | Compile a direct enumeration restriction of NOTATION.                                    |
 //                      | Charles Korthout | 0.42  | 06-12-2026     | Allow one enumeration restriction of a direct NOTATION type.                             |
 //                      | Charles Korthout | 0.43  | 06-12-2026     | Compile the global unconditional integer type alternative.                               |
+//                      | Charles Korthout | 0.44  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -254,7 +255,13 @@ internal sealed partial class NativeDecimalSchema
         {
             Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
             var name = ResolveTypeName(declaration);
-            type = name == Xs + "decimal" ? decimalType : name == Xs + "string" ? stringType :
+            if (name == Xs + "anySimpleType")
+            {
+                Require(declaration.Attribute("fixed") is null,
+                    "Fixed values on direct anySimpleType declarations await typed value mapping.", NativeDecimalUnsupportedReason.ValueType);
+                type = AnyTypeCompilation(declaration).UseSimpleType();
+            }
+            else type = name == Xs + "decimal" ? decimalType : name == Xs + "string" ? stringType :
                 name == Xs + "boolean" ? booleanType : name == Xs + "integer" ? integerType : simple.GetValueOrDefault(name);
         }
         else

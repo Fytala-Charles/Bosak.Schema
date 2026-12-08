@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.26  | 03-12-2026     | Register untyped components for optional lax wildcard particles                         |
 //                      | Charles Korthout | 0.23  | 27-11-2026     | Share canonical projection components with bounded empty-owner skip wildcards.            |
 //                      | Charles Korthout | 0.24  | 06-12-2026     | Register untyped components for the bounded local skip particle.                         |
+//                      | Charles Korthout | 0.27  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 namespace Bosak.Schema;
@@ -27,11 +28,16 @@ namespace Bosak.Schema;
 internal sealed class NativeAnyTypeCompilation
 {
     internal NativeType? Type { get; private set; }
+    internal NativeType? SimpleType { get; private set; }
+    internal NativeType UseSimpleType() => SimpleType ??= new NativeType("anySimpleType", false, "http://www.w3.org/2001/XMLSchema", isString: true);
     internal NativeType Use() => Type ??= new NativeType("anyType", false, "http://www.w3.org/2001/XMLSchema", isMixed: true, isAnyType: true);
 }
 
 internal sealed partial class NativeDecimalSchema
 {
+    private static bool IsAnySimpleType(NativeType type) =>
+        type.Name == "anySimpleType" && type.NamespaceUri == Xs.NamespaceName;
+
     private static bool IsAnyTypeElement(XElement declaration)
     {
         if (declaration.Attribute("ref") is not null || Elements(declaration).Count != 0) return false;
@@ -42,11 +48,20 @@ internal sealed partial class NativeDecimalSchema
 
     private static NativeDecimalSchema CompileAnyTypeTerminal(XElement source, string name, int min, int max, string ns, NativeNumericLimits limits)
     {
-        var root = source.AncestorsAndSelf().Last();
-        var context = root.Annotation<NativeAnyTypeCompilation>();
-        if (context is null) { context = new NativeAnyTypeCompilation(); root.AddAnnotation(context); }
-        var declaration = ElementDeclaration(source, name, context.Use(), min, max, ns);
+        var declaration = ElementDeclaration(source, name, AnyTypeCompilation(source).Use(), min, max, ns);
         return new NativeDecimalSchema(declaration, [], [], limits) { NestedProfile = true };
+    }
+
+    private static NativeAnyTypeCompilation AnyTypeCompilation(XElement source)
+    {
+        var schema = source.AncestorsAndSelf().Last();
+        var context = schema.Annotation<NativeAnyTypeCompilation>();
+        if (context is null)
+        {
+            context = new NativeAnyTypeCompilation();
+            schema.AddAnnotation(context);
+        }
+        return context;
     }
 
     private void CompleteAnyTypeMetadata(XElement schema, bool hasNamedInterleave = false)
@@ -54,17 +69,23 @@ internal sealed partial class NativeDecimalSchema
         if (hasNamedInterleave || roots.Values.Any(plan => plan.StrictSuffix?.NamespaceConstraint.IsLax == true ||
             plan.OptionalElementWildcard is not null || plan.RequiredLocalSkipParticle) ||
             schema.Descendants(Xs + "anyAttribute").Any(e => Collapse((string?)e.Attribute("processContents") ?? "strict") is "lax" or "skip"))
+            AnyTypeCompilation(schema).Use();
+
+        if (schema.Annotation<NativeAnyTypeCompilation>() is not { } context) return;
+        if (context.Type is { } type)
         {
-            var context = schema.Annotation<NativeAnyTypeCompilation>();
-            if (context is null) { context = new NativeAnyTypeCompilation(); schema.AddAnnotation(context); }
-            context.Use();
+            Require(!NamedTypes.Any(t => t.Name == "anyType" && t.NamespaceUri == Xs.NamespaceName),
+                "Reserved anyType component redeclaration is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            NamedTypes = NamedTypes.Add(type);
+            LaxAttributeType = context.UseSimpleType();
+            UntypedAtomicType ??= new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
         }
-        if (schema.Annotation<NativeAnyTypeCompilation>()?.Type is not { } type) return;
-        Require(!NamedTypes.Any(t => t.Name == "anyType" && t.NamespaceUri == Xs.NamespaceName),
-            "Reserved anyType component redeclaration is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-        Require(!NamedTypes.Any(t => t.Name == "anySimpleType" && t.NamespaceUri == Xs.NamespaceName), "Reserved anySimpleType component redeclaration.", NativeDecimalUnsupportedReason.DeclarationShape);
-        LaxAttributeType = new NativeType("anySimpleType", false, Xs.NamespaceName, isString: true);
-        NamedTypes = NamedTypes.Add(type).Add(LaxAttributeType);
-        UntypedAtomicType ??= new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
+
+        if (context.SimpleType is { } simpleType)
+        {
+            Require(!NamedTypes.Any(t => t.Name == "anySimpleType" && t.NamespaceUri == Xs.NamespaceName),
+                "Reserved anySimpleType component redeclaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+            NamedTypes = NamedTypes.Add(simpleType);
+        }
     }
 }

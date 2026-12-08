@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The mixed-default implementation is pushed at 2513fd81. The local valueConstraint00401m9 preflight isolates the direct xs:anySimpleType declaration gap. Next qualify declared type identity and value representation. [Controls and evidence](../docs/schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-NEXT-CONTRACT.md)
+The direct anySimpleType preflight is pushed at cf32226f. The local candidate validates the original valueConstraint00401m9 root while retaining the unused declaration. Next isolate the identity-containing constraints in id010. [Adoption and verification](../docs/schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

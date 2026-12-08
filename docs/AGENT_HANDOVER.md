@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current direct xs:anySimpleType preflight](#direct-xsanysimpletype-declaration-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current direct xs:anySimpleType checkpoint](#direct-global-xsanysimpletype-declarations---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2314,3 +2314,7 @@ The mixed-default preflight is pushed at 2daa6ef7. The local candidate validates
 ## Direct xs:anySimpleType declaration preflight - 8 December 2026
 
 The mixed-default implementation is pushed at 2513fd81. The local valueConstraint00401m9 preflight isolates a direct xs:anySimpleType declaration gap even without the constraint. Next qualify a bounded declaration route with original type identity and an explicit value representation contract. [Controls and evidence](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-NEXT-CONTRACT.md)
+
+## Direct global xs:anySimpleType declarations - 8 December 2026
+
+The direct anySimpleType preflight is pushed at cf32226f. The local candidate validates valueConstraint00401m9 without losing the unused declaration or assigning a typed default. The fresh audit reaches fifteen matches in 79 cases. Next isolate the compile-time refusal on the paired positive and negative id010 identity-containing value-constraint fixtures. [Adoption and verification](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)

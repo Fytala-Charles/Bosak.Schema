@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify constraint owner, selected scalar type and nested refusal.                         |
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Verify schema-supplied text, original-node identity and bounded export retry.            |
 //                      | Charles Korthout | 0.6   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct anySimpleType identity and lexical-only default retention.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -36,6 +37,45 @@ public sealed class NativeSchemaAdapterTests
 {
     private static SchemaQueryLimits Limits => new(1, 4, 1, 256, 256);
     private static readonly Episode Context = new(new DateTimeOffset(2026, 11, 15, 12, 0, 0, TimeSpan.Zero), 60);
+
+    /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>
+    [Fact]
+    public void DirectAnySimpleType_RetainsLexicalDefaultAndCanonicalType()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"/>
+              <xs:element name="E" type="xs:anySimpleType" default="alpha"/>
+            </xs:schema>
+            """;
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var declaration = Assert.Single(plan.Roots, root => root.Root.Name == "E").Root;
+        Assert.Same(plan.LaxAttributeType, declaration.Type);
+        Assert.Equal("alpha", declaration.ValueConstraint!.LexicalForm);
+        Assert.Null(declaration.ValueConstraint.Text);
+        var provider = new NativeSchemaProvider(plan);
+        Assert.Same(provider.TypeComponent(declaration.Type), provider.ResolveType(new(xs, "anySimpleType"), default).Value);
+        Assert.Equal(SchemaResultKind.Supported, provider.ResolveElementDeclaration(new("", "E"), default).Kind);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        var nativeRoot = native.Assess("<root/>", context);
+        var dataRoot = data.Assess("<root/>", context);
+        using var nativeDocument = nativeRoot.Value;
+        using var dataDocument = dataRoot.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, nativeRoot.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, dataRoot.Outcome);
+        foreach (var xml in new[] { "<E/>", "<E>other</E>", "<root><E/></root>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Unsupported, native.Assess(xml, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Unsupported, data.Assess(xml, context).Outcome);
+        }
+    }
 
     /// <summary>Checks schema-supplied mixed text without changing the assessed node or its children.</summary>
     [Fact]

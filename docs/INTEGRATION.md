@@ -1980,3 +1980,7 @@ Both facades expose schema-supplied values for omitted optional local union attr
 ## Defaults on empty optional mixed roots - 8 December 2026
 
 Both facades expose the schema-supplied default for an empty root on the admitted optional mixed sequence. Detached export appends the value after original markup. Supplied character content and complete ordered child groups retain ordinary mixed-content assessment. [Scope and verification](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
+
+## Direct global xs:anySimpleType declarations - 8 December 2026
+
+A direct global xs:anySimpleType element declaration can retain a bounded lexical default alongside other assessable roots. The original component remains available. Assessment of the element itself remains Unsupported while the typed-value mapping is unresolved. [Scope and verification](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
