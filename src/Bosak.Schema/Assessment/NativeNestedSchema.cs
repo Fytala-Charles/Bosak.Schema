@@ -124,6 +124,7 @@
 //                      | Charles Korthout | 0.108 | 07-12-2026     | Enable referenced string defaults on the admitted scalar sequence terminals.             |
 //                      | Charles Korthout | 0.109 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 0.110 | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.111 | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1521,7 +1522,8 @@ internal sealed partial class NativeDecimalSchema
                     children.Add(sharedParticle); continue;
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended) is { } reference)
+                if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
+                    allowExtendedComplex: allowExtendedComplex) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;

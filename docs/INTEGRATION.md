@@ -1984,3 +1984,7 @@ Both facades expose the schema-supplied default for an empty root on the admitte
 ## Direct global xs:anySimpleType declarations - 8 December 2026
 
 A direct global xs:anySimpleType element declaration can retain a bounded lexical default alongside other assessable roots. The original component remains available. Assessment of the element itself remains Unsupported while the typed-value mapping is unresolved. [Scope and verification](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
+
+## Unbounded references to simple-content children with optional IDs - 8 December 2026
+
+The admitted direct root sequence can use a sole unbounded global reference to an anonymous xs:string simple-content child with one unconstrained optional local xs:ID. The existing nested assessment limits such a sequence to 16 child values, and supplied IDs participate in validation-root identity checks. [Scope and verification](schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)

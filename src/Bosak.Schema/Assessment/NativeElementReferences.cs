@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.18  | 05-12-2026     | Keep attribute uniqueness in the document-root profile                                   |
 //                      | Charles Korthout | 0.19  | 05-12-2026     | Keep admitted identity constraints confined to document roots                            |
 //                      | Charles Korthout | 0.20  | 05-12-2026     | Keep shared occurrence budgeting confined to document roots                              |
+//                      | Charles Korthout | 0.21  | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -131,7 +132,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -154,10 +155,20 @@ internal sealed partial class NativeDecimalSchema
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
+  var admitsExtendedComplexReference = allowExtendedComplex && max == int.MaxValue && members.IsEmpty &&
+   AdmitsUnboundedOptionalIdReference(plan);
   Require(min is 0 or 1 && max>=1 && min<=max &&
-   (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && !global.Type.IsComplex),
+   (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
+
+ private static bool AdmitsUnboundedOptionalIdReference(NativeDecimalSchema plan) =>
+  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplexRestriction: false,
+      ContentType: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } } &&
+  plan.Children.IsEmpty && plan.AttributeWildcard is null &&
+  plan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
+      Type: { Name: "ID", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+  ReferenceEquals(attribute, attribute.CanonicalDeclaration);
 }

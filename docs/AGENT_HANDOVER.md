@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current ID default preflight](#id-default-and-referenced-occurrence-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current unbounded ID reference checkpoint](#unbounded-references-to-simple-content-children-with-optional-ids---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2322,3 +2322,7 @@ The direct anySimpleType preflight is pushed at cf32226f. The local candidate va
 ## ID default and referenced occurrence preflight - 8 December 2026
 
 The direct anySimpleType implementation is pushed at 9cdf4f14. The local id010 replay isolates the identity default from an independent unbounded reference refusal. Next qualify the latter with the default removed before working on schema-supplied ID bindings. [Controls and evidence](schema-rc-readiness/ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Unbounded references to simple-content children with optional IDs - 8 December 2026
+
+The id010 preflight is pushed at ec3b9283. The local candidate admits the unbounded reference with the default removed and keeps both originals at the ID-default compile boundary. Next qualify schema-supplied ID facts and validation-root uniqueness against the original positive and negative instances and the two-omission control. [Adoption and verification](schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)

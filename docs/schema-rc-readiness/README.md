@@ -82,3 +82,7 @@ The original valueConstraint00401m9 now compiles and validates through both faca
 ## ID default and referenced occurrence preflight
 
 The paired id010 fixtures expose separate compile guards for identity-containing constraints and the unbounded element reference. Bounded controls confirm existing supplied-ID lexical validation and uniqueness. [Controls and next implementation contract](ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Unbounded optional-ID reference candidate
+
+The id010 controls now compile and validate the unbounded reference with the default removed. Both original fixtures still stop at the ID-default guard. The fresh source audit stays at fifteen matches in 79 cases. Next qualify omitted ID attribute defaults and their participation in validation-root uniqueness. [Adoption and verification](ID-UNBOUNDED-REFERENCE-ADOPTION.md)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The direct anySimpleType implementation is pushed at 9cdf4f14. The local id010 preflight isolates two compile guards. Next qualify the unbounded referenced child with the ID default removed. [Controls and evidence](../docs/schema-rc-readiness/ID-DEFAULT-NEXT-CONTRACT.md)
+The id010 preflight is pushed at ec3b9283. The local candidate qualifies the unbounded reference with the ID default removed. Next qualify schema-supplied ID bindings and root uniqueness. [Adoption and verification](../docs/schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
