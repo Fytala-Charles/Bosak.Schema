@@ -47,6 +47,7 @@
 //                      | Charles Korthout | 0.33  | 08-12-2026     | Replace one named complex type before applying the target default.                      |
 //                      | Charles Korthout | 0.34  | 08-12-2026     | Admit direct overrides of bare three-integer sequences.                                |
 //                      | Charles Korthout | 0.35  | 08-12-2026     | Admit direct overrides of integer upper-bound restrictions.                             |
+//                      | Charles Korthout | 0.36  | 08-12-2026     | Admit a direct global element override using a same-namespace type.                      |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -76,15 +77,24 @@ internal sealed partial class NativeDecimalSchema
      member.Name == Xs + "include" || member.Name == Xs + "import" ||
      member.Name == Xs + "redefine" || member.Name == Xs + "override";
 
- private static XElement ReadDirectOverrideReplacement(XElement directive)
+ private static XElement ReadDirectOverrideReplacement(XElement directive, string targetNamespace)
  {
   var declarations = Elements(directive);
   Require(declarations.Count == 1 && (declarations[0].Name == Xs + "complexType" ||
-      declarations[0].Name == Xs + "simpleType"),
-      "Override requires one named type replacement.", NativeDecimalUnsupportedReason.DeclarationShape);
+      declarations[0].Name == Xs + "simpleType" || declarations[0].Name == Xs + "element"),
+      "Override requires one named type or global element replacement.", NativeDecimalUnsupportedReason.DeclarationShape);
   var replacement = declarations[0];
-  Attributes(replacement, "name");
   _ = Name(replacement);
+  if (replacement.Name == Xs + "element")
+  {
+   Attributes(replacement, "name", "type");
+   Require(replacement.Attribute("type") is not null && Elements(replacement).Count == 0 &&
+       ResolveTypeName(replacement).NamespaceName == targetNamespace,
+       "An override element requires a type reference in the same schema namespace.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   return replacement;
+  }
+  Attributes(replacement, "name");
   if (replacement.Name == Xs + "simpleType")
   {
    var restriction = Single(replacement, "restriction");
@@ -230,7 +240,7 @@ internal sealed partial class NativeDecimalSchema
       {
        Require(id == rootId && members.Count(IsCatalogComposition) == 1,
            "Override requires a single composition directive on the entry schema.", NativeDecimalUnsupportedReason.DeclarationShape);
-       nextReplacement = ReadDirectOverrideReplacement(member);
+       nextReplacement = ReadDirectOverrideReplacement(member, ns);
       }
       else Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       var location = Collapse(suppliedLocation!.Value);

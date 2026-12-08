@@ -11,3 +11,9 @@ The unchanged over004 pair stops at the catalog guard for named type replacement
 | Assess the replacement as a validation root | A timezone-free date validates and a zoned date is invalid. |
 
 Next admit one direct global element replacement referencing an existing named type through the closed same-namespace override path. Preserve the replacement's QName bindings and reuse the existing global reference validation. Verify both original instances and the later-occurrence controls through both facades.
+
+## Implementation adoption
+
+The implementation adopts replacement by declaration kind and name from §4.2.5 and Appendix F.2 of the immutable [5 April 2012 XSD 1.1 Structures Recommendation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/). It covers one direct replacement of an existing global element with a name and a type reference in the same schema namespace. The existing declaration, reference, datatype and assessment limits apply. Inline content and additional replacement attributes remain outside this slice.
+
+Both public facades now match the unchanged over004 pair through the direct override. Six additional cases verify repeated values, a timezone on the second value, missing required content, an impossible calendar date, and direct assessment of both timezone-free and zoned values. The frozen replay improves from 34 to 36 matches in 79 cases. Four other override cases retain their outcomes and receive updated diagnostics. [Frozen replay delta](OVERRIDE-GLOBAL-DATE-RC-REPLAY.json)

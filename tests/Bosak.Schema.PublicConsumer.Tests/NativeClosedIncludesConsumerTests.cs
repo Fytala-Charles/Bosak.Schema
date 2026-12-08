@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5   | 08-12-2026     | Verify original override fixtures and competing default scopes.                         |
 //                      | Charles Korthout | 0.6   | 08-12-2026     | Verify repeated integer typing, occurrence capacity and original override.              |
 //                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct integer-facet override and preserved prefix scope.                        |
+//                      | Charles Korthout | 0.8   | 08-12-2026     | Verify global date override and repeated reference outcomes.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -151,6 +152,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(DocumentScopedSuffixCases))]
  [MemberData(nameof(DirectOverrideCases))]
  [MemberData(nameof(IntegerFacetOverrideCases))]
+ [MemberData(nameof(GlobalDateOverrideCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -335,5 +337,34 @@ public sealed class NativeClosedIncludesConsumerTests
      var request = JsonSerializer.Serialize(new { rootUri, documents = catalog });
      yield return ["override-shadowed-prefix-at-bound", request, "<newSize>16</newSize>", "Valid"];
      yield return ["override-shadowed-prefix-above-bound", request, "<newSize>18</newSize>", "Invalid"];
+ }
+
+ /// <summary>Provides the original global date override and repeated-reference controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> GlobalDateOverrideCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideGlobalDate", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var original = requests["Override/over004"];
+     var request = original.GetRawText();
+     foreach (var item in original.GetProperty("cases").EnumerateArray())
+     {
+         var expected = item.GetProperty("expected").GetString() == "valid" ? "Valid" : "Invalid";
+         yield return [item.GetProperty("id").GetString()!, request,
+             item.GetProperty("instance").GetString()!, expected];
+     }
+
+     const string materialized = "include-materialized-global-unbounded";
+     foreach (var item in requests[materialized].GetProperty("cases").EnumerateArray().Skip(2))
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/two-valid", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id.Replace(materialized, "direct-global-override", StringComparison.Ordinal),
+             request, item.GetProperty("instance").GetString()!, expected];
+     }
+
+     yield return ["direct-global-override-root-valid", request, "<para>2001-01-01</para>", "Valid"];
+     yield return ["direct-global-override-root-zoned", request, "<para>2001-01-01Z</para>", "Invalid"];
  }
 }

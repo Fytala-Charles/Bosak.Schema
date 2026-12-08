@@ -120,4 +120,5 @@
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-OPEN-CONTENT-PROBE-REQUEST.json" Link="TestData/OverrideOpenContent/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-PROBE-REQUEST.json" Link="TestData/OverrideTypedSequence/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-INTEGER-FACET-PROBE-REQUEST.json" Link="TestData/OverrideIntegerFacet/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-GLOBAL-DATE-PROBE-REQUEST.json" Link="TestData/OverrideGlobalDate/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

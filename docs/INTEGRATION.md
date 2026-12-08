@@ -2072,3 +2072,7 @@ A direct same-namespace override can replace a named complex type with a bare se
 ## Integer simple-type restriction through direct override - 8 December 2026
 
 A direct same-namespace closed-catalog override can replace one named simple type with a restriction of built-in xs:integer carrying a single maxInclusive facet. The replacement's QName bindings follow it into the target and the existing integer restriction compiler enforces the inclusive bound. [Scope and verification](schema-rc-readiness/OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)
+
+## Named-type global element replacement through direct override - 8 December 2026
+
+A direct same-namespace closed-catalog override can replace one global element whose replacement supplies a name and a type reference in the same schema namespace. The normal global reference path applies the replacement type at each occurrence. [Scope and verification](schema-rc-readiness/OVERRIDE-GLOBAL-DATE-NEXT-CONTRACT.md)

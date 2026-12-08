@@ -228,3 +228,7 @@ The unchanged over028 pair now matches through both facades. The frozen source r
 ### Global date element override preflight
 
 The original over004 pair stops at the named-type override guard. The materialized replacement uses the existing unbounded global reference to validate the timezone-free date and reject the zoned date, including on a later occurrence. [Controls and next implementation contract](OVERRIDE-GLOBAL-DATE-NEXT-CONTRACT.md)
+
+### Global date element replacement through direct override
+
+The unchanged over004 pair now matches through both facades. The frozen source replay reaches 36 matches in 79 cases, with 36 assembly refusals and seven compile refusals. Next isolate over006 by materializing its replacement global element and testing the recursive reference and required decimal attribute separately. [Replay and binary hashes](OVERRIDE-GLOBAL-DATE-RC-REPLAY.json)
