@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The unbounded-reference implementation is pushed at d69de1b3. The local ID-default candidate qualifies both id010 originals. Next isolate the named root ID default and supplied child IDREF in s3_3_4ii23. [Adoption and verification](../docs/schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)
+The referenced-child ID-default implementation is pushed at ea430df6. The local s3_3_4ii23 preflight isolates the named-root ID default from the supplied child IDREF checks. Next qualify the root-owned schema-supplied ID. [Controls and evidence](../docs/schema-rc-readiness/ROOT-ID-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

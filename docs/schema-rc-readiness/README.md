@@ -90,3 +90,7 @@ The id010 controls now compile and validate the unbounded reference with the def
 ## Optional ID attribute default candidate
 
 The original id010 pair now matches the expected valid and invalid outcomes through both facades. The fresh source audit reaches seventeen matches in 79 cases. Next isolate s3_3_4ii23, which combines a default ID on a named complex root with a supplied IDREF child. [Adoption and verification](ID-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Named-root ID default preflight
+
+The s3_3_4ii23 replay confirms that supplied root IDs already resolve matching child references. A declared ID default is refused at compilation, and a string default reaches the root omission guard. [Controls and next implementation contract](ROOT-ID-DEFAULT-NEXT-CONTRACT.md)

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ID_IDREF/s3_3_4ii23",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "ID_IDREF/s3_3_4ii23/s3_3_4ii23i",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-omitted-reference-matches",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "default-omitted-reference-matches",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>zxc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-supplied-reference-matches",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "default-supplied-reference-matches",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"abc\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-supplied-reference-misses",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "default-supplied-reference-misses",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"xyz\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-omitted-reference-misses",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-omitted-reference-misses",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-supplied-reference-matches",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-supplied-reference-matches",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"abc\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-supplied-reference-misses",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-supplied-reference-misses",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"xyz\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-supplied-reference-collapses",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-supplied-reference-collapses",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"abc\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>  abc  </idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-supplied-reference-malformed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-supplied-reference-malformed",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"abc\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>bad ref</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-supplied-id-malformed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-supplied-id-malformed",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"bad id\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-default-required-child-missing",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:ID\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-default-required-child-missing",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"abc\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-omitted-reference-misses",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:string\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "string-default-omitted-reference-misses",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-supplied-reference-misses",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:IDREF\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:string\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "string-default-supplied-reference-misses",
+        "instance": "<?xml version=\"1.0\"?>\n<root id_attr=\"abc\" xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-no-idref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii23.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n\t<xs:complexType name=\"ids\">\t\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"idref_element\" type=\"xs:string\"/>\n\t\t</xs:sequence>\t\t\n\t\t<xs:attribute name=\"id_attr\" type=\"xs:string\" default=\"zxc\"/>\t\t\n\t</xs:complexType>\n\n\t<xs:element name=\"root\" type=\"ids\"/>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->"
+    },
+    "cases": [
+      {
+        "id": "string-default-no-idref",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii23.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n\t<idref_element>abc</idref_element>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.3.4) \n\tBase Type     : ID/IDREF\n\tDescription   : xs:ID with default value on attribute, and xs:IDREF on element with invalid value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
