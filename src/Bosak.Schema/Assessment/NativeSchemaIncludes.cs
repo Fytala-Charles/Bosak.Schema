@@ -7,6 +7,7 @@
 // COPYRIGHT            : Fytala
 // LICENSE              : LICENSE.md (Apache-2.0)
 // SPDX-License-Identifier: Apache-2.0
+//                      | Charles Korthout | 0.37  | 08-12-2026     | Admit an inline optional self-reference through direct override.                        |
 // ===========================================================================================================================================================
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
@@ -87,6 +88,7 @@ internal sealed partial class NativeDecimalSchema
   _ = Name(replacement);
   if (replacement.Name == Xs + "element")
   {
+   if (ReadOptionalGlobalSelfReference(replacement, targetNamespace) is not null) return replacement;
    Attributes(replacement, "name", "type");
    Require(replacement.Attribute("type") is not null && Elements(replacement).Count == 0 &&
        ResolveTypeName(replacement).NamespaceName == targetNamespace,

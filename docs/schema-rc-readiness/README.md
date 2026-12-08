@@ -236,3 +236,7 @@ The unchanged over004 pair now matches through both facades. The frozen source r
 ### Recursive global section override preflight
 
 The over006 original pair stops at assembly. The materialized replacement reaches the recursive global reference guard even with a finite occurrence limit. A one-level local control matches the original pair and enforces the required decimal attribute on both root and child. [Controls and next implementation contract](OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)
+
+### Recursive global section through direct override
+
+The unchanged over006 pair now matches through both facades. The frozen source replay reaches 38 matches in 79 cases, with 34 assembly refusals and seven compile refusals. Next isolate over015 by materializing its replacement declarations and testing the NOTATION and content-model requirements independently. [Replay and binary hashes](OVERRIDE-RECURSIVE-SECTION-RC-REPLAY.json)

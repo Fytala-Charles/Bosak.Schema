@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.6   | 08-12-2026     | Verify repeated integer typing, occurrence capacity and original override.              |
 //                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct integer-facet override and preserved prefix scope.                        |
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Verify global date override and repeated reference outcomes.                            |
+//                      | Charles Korthout | 0.9   | 08-12-2026     | Verify recursive section assessment and both occurrence budgets.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -153,6 +154,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(DirectOverrideCases))]
  [MemberData(nameof(IntegerFacetOverrideCases))]
  [MemberData(nameof(GlobalDateOverrideCases))]
+ [MemberData(nameof(RecursiveSectionCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -366,5 +368,39 @@ public sealed class NativeClosedIncludesConsumerTests
 
      yield return ["direct-global-override-root-valid", request, "<para>2001-01-01</para>", "Valid"];
      yield return ["direct-global-override-root-zoned", request, "<para>2001-01-01Z</para>", "Invalid"];
+ }
+
+ /// <summary>Provides the original and materialized recursive section fixtures and limit controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> RecursiveSectionCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideRecursiveSection", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     foreach (var name in new[] { "include-materialized-recursive", "Override/over006" })
+     {
+         var group = requests[name];
+         var request = group.GetRawText();
+         foreach (var item in group.GetProperty("cases").EnumerateArray())
+         {
+             var id = item.GetProperty("id").GetString()!;
+             var expected = id.EndsWith("/valid", StringComparison.Ordinal) || id.EndsWith(".v01.xml", StringComparison.Ordinal)
+                 ? "Valid" : "Invalid";
+             yield return [id, request, item.GetProperty("instance").GetString()!, expected];
+         }
+
+         const string start = "<section nr='1.25'><head>Title</head>";
+         const string end = "</section>";
+         var leaf = start + end;
+         yield return [name + "/leaf", request, leaf, "Valid"];
+         yield return [name + "/three-levels", request, start + start + leaf + end + end, "Valid"];
+         yield return [name + "/four-levels", request, start + start + start + leaf + end + end + end, "Unsupported"];
+         yield return [name + "/sixteen-owners", request, start + string.Concat(Enumerable.Repeat(leaf, 15)) + end, "Valid"];
+         yield return [name + "/seventeen-owners", request, start + string.Concat(Enumerable.Repeat(leaf, 16)) + end, "Unsupported"];
+         yield return [name + "/later-missing-attribute", request,
+             start + leaf + "<section><head>Later</head></section>" + end, "Invalid"];
+         yield return [name + "/later-invalid-decimal", request,
+             start + leaf + "<section nr='NaN'><head>Later</head></section>" + end, "Invalid"];
+     }
  }
 }

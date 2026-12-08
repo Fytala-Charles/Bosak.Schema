@@ -2076,3 +2076,7 @@ A direct same-namespace closed-catalog override can replace one named simple typ
 ## Named-type global element replacement through direct override - 8 December 2026
 
 A direct same-namespace closed-catalog override can replace one global element whose replacement supplies a name and a type reference in the same schema namespace. The normal global reference path applies the replacement type at each occurrence. [Scope and verification](schema-rc-readiness/OVERRIDE-GLOBAL-DATE-NEXT-CONTRACT.md)
+
+## Bounded recursive global section through direct override - 8 December 2026
+
+A single global element can declare a required string child, an optional unbounded reference to itself and a required decimal attribute. The same shape can replace a global declaration through direct same-namespace override. Assessment reuses the declaration at every level and allows three recursive owner levels and sixteen owners. Larger instances report Unsupported. [Scope and verification](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)
