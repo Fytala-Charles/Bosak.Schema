@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Verify source default narrowing on an empty open-content restriction.                  |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Replay the original redefine and the derived wildcard boundaries.                      |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Verify original attribute-group redefine and its effective uses.                        |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Verify the original integer enumeration redefine and its facets.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -169,6 +170,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(RestrictedDefaultSuffixCases))]
  [MemberData(nameof(DirectRedefineCases))]
  [MemberData(nameof(DirectAttributeGroupRedefineCases))]
+ [MemberData(nameof(DirectIntegerEnumerationRedefineCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -689,6 +691,55 @@ public sealed class NativeClosedIncludesConsumerTests
  private static JsonDocument ReadAttributeGroupRedefineRequests()
  {
      var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineAttributeGroup", "cases.json");
+     return JsonDocument.Parse(File.ReadAllText(path));
+ }
+
+ /// <summary>Provides the original integer enumeration redefine and boundary controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> DirectIntegerEnumerationRedefineCases()
+ {
+     using var payload = ReadIntegerEnumerationRedefineRequests();
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var original = requests["MS-SimpleType2006-07-15/stZ032"];
+     var request = original.GetRawText();
+     var originalCase = original.GetProperty("cases")[0];
+     yield return [originalCase.GetProperty("id").GetString()!, request,
+         originalCase.GetProperty("instance").GetString()!, "Invalid"];
+
+     const string materialized = "relative-materialized-derived";
+     foreach (var item in requests[materialized].GetProperty("cases").EnumerateArray().Skip(1))
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/included", StringComparison.Ordinal) || id.EndsWith("/lexically-equivalent", StringComparison.Ordinal)
+             ? "Valid" : "Invalid";
+         yield return [id.Replace(materialized, "direct-integer-redefine", StringComparison.Ordinal),
+             request, item.GetProperty("instance").GetString()!, expected];
+     }
+ }
+
+ /// <summary>Checks that redefinition cannot add an enumeration value outside the original base.</summary>
+ [Fact]
+ public void DirectIntegerRedefineRejectsWidening()
+ {
+     using var payload = ReadIntegerEnumerationRedefineRequests();
+     var original = payload.RootElement.EnumerateArray().Single(row => row.GetProperty("original").GetBoolean());
+     var rootUri = original.GetProperty("rootUri").GetString()!;
+     var catalog = ReadCatalog(original);
+     XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+     var entry = XElement.Parse(catalog[rootUri]);
+     entry.Element(xs + "redefine")!.Descendants(xs + "enumeration").Single().SetAttributeValue("value", "3");
+     catalog[rootUri] = entry.ToString(SaveOptions.DisableFormatting);
+     var scalar = NativeSchemaSession.Create(rootUri, catalog, Options);
+     var data = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+     Assert.Equal("Invalid", scalar.Outcome.ToString());
+     Assert.Equal("Invalid", data.Outcome.ToString());
+     Assert.Null(scalar.Value);
+     Assert.Null(data.Value);
+ }
+
+ private static JsonDocument ReadIntegerEnumerationRedefineRequests()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineIntegerEnumeration", "cases.json");
      return JsonDocument.Parse(File.ReadAllText(path));
  }
 }

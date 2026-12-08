@@ -56,6 +56,7 @@
 //                      | Charles Korthout | 0.42  | 06-12-2026     | Allow one enumeration restriction of a direct NOTATION type.                             |
 //                      | Charles Korthout | 0.43  | 06-12-2026     | Compile the global unconditional integer type alternative.                               |
 //                      | Charles Korthout | 0.44  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
+//                      | Charles Korthout | 0.45  | 08-12-2026     | Retain the enclosing type namespace on its inline restriction base.                      |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -86,7 +87,7 @@ internal sealed partial class NativeDecimalSchema
             Require(maxStringCharacters is not null, "Inline restriction bases require the opt-in native profile.", NativeDecimalUnsupportedReason.ValueType);
             Check(restriction.Attribute("base") is null && inlineBases.Length == 1 && ReferenceEquals(Elements(restriction)[0], inlineBases[0]),
                 "Restriction requires one leading inline base or a base attribute, not both.");
-            var inlineBase = CompileRestriction(inlineBases[0], null, "", limits, maxStringCharacters, patternCompilation, simple, inlineDepth + 1);
+            var inlineBase = CompileRestriction(inlineBases[0], null, namespaceUri, limits, maxStringCharacters, patternCompilation, simple, inlineDepth + 1);
             if (!inlineBase.IsCompound)
             {
                 var scalar = CompileAnonymousScalarBase(restriction, inlineBases[0], inlineBase, name, namespaceUri,

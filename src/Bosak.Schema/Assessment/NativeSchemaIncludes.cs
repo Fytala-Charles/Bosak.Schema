@@ -11,6 +11,7 @@
 //                      | Charles Korthout | 0.38  | 08-12-2026     | Replace a bounded group of NOTATION and choice declarations together.                   |
 //                      | Charles Korthout | 0.39  | 08-12-2026     | Retain the original interleave base during a bounded direct redefine.                    |
 //                      | Charles Korthout | 0.40  | 08-12-2026     | Bind one attribute-group redefine self-reference to the original uses.                 |
+//                      | Charles Korthout | 0.41  | 08-12-2026     | Bind an integer enumeration redefine to its anonymous original restriction.             |
 // ===========================================================================================================================================================
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
@@ -204,6 +205,33 @@ internal sealed partial class NativeDecimalSchema
   selfReference.ReplaceWith(uses.Select(CopyRedefineComponent).ToArray());
  }
 
+ private static XElement ReadIntegerEnumerationRestriction(XElement definition)
+ {
+  Attributes(definition, "name");
+  var restriction = Single(definition, "restriction");
+  Attributes(restriction, "base");
+  var facets = Elements(restriction);
+  Require(restriction.Attribute("base") is not null && facets.Count is >= 1 and <= 16 &&
+      facets.All(facet => facet.Name == Xs + "enumeration" && Elements(facet).Count == 0),
+      "Integer enumeration redefine requires a named base and bounded enumeration facets.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  foreach (var facet in facets) Attributes(facet, "value");
+  return restriction;
+ }
+
+ private static void BindOriginalRedefinedIntegerBase(XElement redefinition, XElement original)
+ {
+  var originalRestriction = ReadIntegerEnumerationRestriction(original);
+  Require(ResolveTypeName(originalRestriction, "base") == Xs + "int",
+      "Integer enumeration redefine requires an original restriction of xs:int.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  var anonymous = CopyRedefineComponent(original);
+  anonymous.Attribute("name")!.Remove();
+  var restriction = redefinition.Element(Xs + "restriction")!;
+  restriction.Attribute("base")!.Remove();
+  restriction.AddFirst(anonymous);
+ }
+
  private static XElement CopyRedefineComponent(XElement source)
  {
   var component = new XElement(source);
@@ -314,6 +342,8 @@ internal sealed partial class NativeDecimalSchema
      var basis = originals[0];
      if (redefinition.Name == Xs + "attributeGroup")
       BindOriginalRedefinedAttributeUses(redefinition, basis, XName.Get(name, ns));
+     else if (redefinition.Name == Xs + "simpleType")
+      BindOriginalRedefinedIntegerBase(redefinition, basis);
      else
       redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), CompileNamedEmptyInterleave(basis, ns));
      members[members.IndexOf(basis)] = redefinition;
@@ -367,6 +397,12 @@ internal sealed partial class NativeDecimalSchema
        var declaration = declarations[0];
        if (declaration.Name == Xs + "attributeGroup")
         ValidateAttributeGroupRedefinition(declaration, members, ns);
+       else if (declaration.Name == Xs + "simpleType")
+       {
+        var restriction = ReadIntegerEnumerationRestriction(declaration);
+        Require(ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
+            "Simple-type redefine must name its original type as the base.", NativeDecimalUnsupportedReason.DeclarationShape);
+       }
        else
        {
         var restriction = ReadEmptyComplexContentRestriction(declaration);

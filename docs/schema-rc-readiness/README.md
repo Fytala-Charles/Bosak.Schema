@@ -284,3 +284,7 @@ The unchanged attgC037 fixture now matches through both facades. The frozen sour
 ### Integer enumeration redefine preflight
 
 The stZ032 controls confirm that the original relative namespace works and that the materialized integer restriction narrows its actual base enumeration. The original nonempty redefine still stops during assembly. [Controls and next implementation contract](REDEFINE-INTEGER-ENUMERATION-NEXT-CONTRACT.md)
+
+### Direct redefinition of an integer enumeration
+
+The unchanged stZ032 fixture now matches through both facades. The frozen source replay reaches 44 matches in 79 cases, with 28 assembly refusals and seven compile refusals. Next isolate stZ034's two-level redefinition and verify that both restrictions retain their original ordering and inherited facets. [Replay and binary hashes](REDEFINE-INTEGER-ENUMERATION-RC-REPLAY.json)

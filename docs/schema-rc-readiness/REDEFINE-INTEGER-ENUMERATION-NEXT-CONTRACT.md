@@ -12,3 +12,9 @@ The unchanged stZ032 fixture stops at the nonempty redefine assembly guard. Both
 | Use a direct xs:int enumeration instead of the original base | The boundary outcomes match, while the named original-base relationship is absent. |
 
 Next admit one direct integer simple-type redefine whose self-base binds to the original included enumeration as an anonymous type. Preserve the relative namespace and inherited facets. Verify the unchanged negative fixture, a positive boundary control and an illegal widening control before considering the chained redefine in stZ034. [XSD 1.1 Structures Recommendation, ยง4.2.4](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+## Implementation adoption
+
+The implementation adopts individual simple-type redefinition and anonymous original-base binding in ง4.2.4, simple-type mapping in ง3.16.2.1, and inherited facets in ง3.16.6.4 of the immutable [5 April 2012 XSD 1.1 Structures Recommendation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/). It covers one direct same-namespace redefine of a named xs:int enumeration through another integer enumeration. The original source becomes an inline anonymous base with its original namespace and facets. Chained and chameleon redefine remain outside this slice.
+
+Both public facades now compile the unchanged stZ032 catalog and reject its original instance. They accept 1 and +01, reject 3 and decimal lexical form, and reject a schema that widens the base enumeration. The internal proof confirms the anonymous original type in the unchanged relative namespace and its derivation from xs:int. The frozen replay improves from 43 to 44 matches in 79 cases. Two other cases retain their outcomes and receive updated assembly diagnostics. [Frozen replay delta](REDEFINE-INTEGER-ENUMERATION-RC-REPLAY.json)

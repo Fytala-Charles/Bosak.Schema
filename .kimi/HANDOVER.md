@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded attgC037 implementation is pushed in 86690566. The local stZ032 preflight confirms that the relative namespace and inherited integer enumeration already work when the base is separately bound. Next qualify the direct simple-type redefine. [Preflight](../docs/schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-NEXT-CONTRACT.md)
+The stZ032 preflight is pushed in f5ce2a0c. Local integer enumeration redefine support matches the unchanged fixture and brings the frozen sample to 44 matches in 79 cases. Next isolate the two-level redefine in stZ034. [Replay](../docs/schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

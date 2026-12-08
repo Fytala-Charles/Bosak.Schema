@@ -2108,3 +2108,7 @@ A closed same-namespace catalog can redefine one included named lax interleave t
 ## Attribute-group self-reference through direct redefine - 8 December 2026
 
 A closed same-namespace catalog can redefine one attribute group by combining its original direct typed attribute uses with one group declared in the redefining document. The original namespace bindings and canonical uses are retained, and duplicate expanded-name checks apply to the resulting group. [Scope and verification](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-NEXT-CONTRACT.md)
+
+## Direct integer enumeration redefine - 8 December 2026
+
+A closed same-namespace catalog can redefine one named xs:int enumeration through another integer enumeration. The original component remains the anonymous base in its source namespace, and the declared type enforces the narrower inherited value space. [Scope and verification](schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-NEXT-CONTRACT.md)
