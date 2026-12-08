@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The IDREFS preflight is pushed at 567a80e6. The local candidate qualifies the unbound and bound list-default outcomes for idZ012. Next isolate the multiple-ID default fixture s3_3_4ii25. [Adoption and verification](../docs/schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)
+The IDREFS implementation is pushed at 1c78c6f6. The local s3_3_4ii25 replay isolates both nested ID defaults. Next qualify ID defaults on the original child owner and their references. [Controls and evidence](../docs/schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

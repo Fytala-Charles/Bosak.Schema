@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current IDREFS default checkpoint](#optional-local-idrefs-defaults-on-anonymous-empty-roots---8-december-2026) for the pushed commit and the next step.
+See the [current multiple nested ID defaults preflight](#multiple-nested-id-defaults-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2354,3 +2354,7 @@ The paired-default implementation is pushed at bbcba3de. The local idZ012 replay
 ## Optional local IDREFS defaults on anonymous empty roots - 8 December 2026
 
 The IDREFS preflight is pushed at 567a80e6. The local candidate reports Invalid for the original idZ012 and validates the control with the matching supplied ID. The fresh audit reaches twenty matches in 79 cases. Next isolate the multiple ID defaults and nested IDREF bindings in s3_3_4ii25. [Adoption and verification](schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)
+
+## Multiple nested ID defaults preflight - 8 December 2026
+
+The IDREFS implementation is pushed at 1c78c6f6. The local s3_3_4ii25 replay isolates multiple nested ID defaults from existing supplied-ID and child-reference checks. Next qualify defaulted ID facts on the original child owner and replay the matching and unbound references. [Controls and evidence](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-NEXT-CONTRACT.md)

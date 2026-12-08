@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ID_IDREF/s3_3_4ii25",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids>\n\t<idref_element1>abc_</idref_element1>\n\t<idref_element2>xyz_</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "defaults-omitted-references-match",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "defaults-omitted-references-match",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids>\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "defaults-retained-both-supplied-match",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "defaults-retained-both-supplied-match",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\" id2=\"xyz\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "defaults-retained-first-supplied-match",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "defaults-retained-first-supplied-match",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "defaults-retained-second-supplied-match",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "defaults-retained-second-supplied-match",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id2=\"xyz\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "defaults-retained-first-override-unbinds",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "defaults-retained-first-override-unbinds",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"other\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "only-first-default-second-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "only-first-default-second-supplied",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id2=\"xyz\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "only-second-default-first-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "only-second-default-first-supplied",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-defaults-original",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-defaults-original",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids>\n\t<idref_element1>abc_</idref_element1>\n\t<idref_element2>xyz_</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-defaults-both-supplied-match",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-defaults-both-supplied-match",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\" id2=\"xyz\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-defaults-supplied-second-unbound",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-defaults-supplied-second-unbound",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-defaults-both-bind-same-owner",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-defaults-both-bind-same-owner",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\" id2=\"abc\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>abc</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "no-defaults-malformed-supplied-id",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:ID\"/>\n  <xs:attribute name=\"id2\" type=\"xs:ID\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "no-defaults-malformed-supplied-id",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"bad id\" id2=\"xyz\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-defaults-omitted",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:string\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:string\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "string-defaults-omitted",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids>\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-defaults-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:IDREF\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:IDREF\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:string\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:string\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "string-defaults-supplied",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids id1=\"abc\" id2=\"xyz\">\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-defaults-and-string-children-omitted",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_3_4/s3_3_4ii25.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n <xs:complexType name=\"ids\">\n\t<xs:sequence>\n\t\t<xs:element name=\"idref_element1\" type=\"xs:string\"/>\n\t\t<xs:element name=\"idref_element2\" type=\"xs:string\"/>\t\t\n\t</xs:sequence>\n  <xs:attribute name=\"id1\" type=\"xs:string\" default=\"abc\"/>\n  <xs:attribute name=\"id2\" type=\"xs:string\" default=\"xyz\"/>  \n </xs:complexType>\n\n <xs:element name=\"root\">\n\t<xs:complexType>\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"multiple_ids\" type=\"ids\"/>\t\t\n\t\t</xs:sequence>   \n\t</xs:complexType>\n </xs:element>\n\n</xs:schema>\n\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->"
+    },
+    "cases": [
+      {
+        "id": "string-defaults-and-string-children-omitted",
+        "instance": "<?xml version=\"1.0\"?>\n<root xsi:noNamespaceSchemaLocation=\"s3_3_4ii25.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n <multiple_ids>\n\t<idref_element1>abc</idref_element1>\n\t<idref_element2>xyz</idref_element2>\n </multiple_ids>\n</root>\n<!-- \n\tTest Case Type: instance invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : ID/IDREF\n\tDescription   : Multiple attributes of type ID with default value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

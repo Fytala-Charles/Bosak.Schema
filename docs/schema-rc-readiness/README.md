@@ -114,3 +114,7 @@ The idZ012 controls confirm existing xs:IDREFS list parsing and item-by-item ref
 ## List-valued root IDREFS default candidate
 
 The original idZ012 now reports Invalid through both facades and the matching-ID control validates with the retained list default. The fresh source audit reaches twenty matches in 79 cases. Next isolate s3_3_4ii25, whose nested element has multiple ID defaults and IDREF children. [Adoption and verification](IDREFS-DEFAULT-ADOPTION.md)
+
+## Multiple nested ID defaults preflight
+
+The s3_3_4ii25 replay isolates the compile and nested omission guards. Without defaults, both facades bind matching child references to the original owner through supplied IDs and reject unmatched references. [Controls and next implementation contract](NESTED-MULTIPLE-ID-DEFAULT-NEXT-CONTRACT.md)
