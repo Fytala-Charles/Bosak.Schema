@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The optional implicit fixed-attribute implementation is pushed at 2d70f4b7. The local attLb005 preflight isolates omitted type resolution and the grouped named choice. Next qualify the explicit choice with original group and reference identity. [Controls and evidence](../docs/schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)
+The attLb005 preflight is pushed at ea6fdd00. The local candidate qualifies the explicitly typed choice controls. Next qualify implicit xs:anySimpleType in the direct and grouped original declarations. [Adoption and verification](../docs/schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

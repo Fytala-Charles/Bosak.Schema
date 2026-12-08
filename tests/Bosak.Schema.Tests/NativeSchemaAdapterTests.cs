@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Verify named complex choice branch identity, bounds and fixed attribute.                 |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Verify implicit anySimpleType identity and fixed attribute comparison.                   |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Verify omitted implicit fixed attribute type and qualified export.                       |
+//                      | Charles Korthout | 0.19  | 08-12-2026     | Verify grouped choice attribute ownership and global reference identity.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -678,6 +679,72 @@ public sealed class NativeSchemaAdapterTests
         using var reopenedDataDocument = reopenedData.Value;
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks ownership of grouped fixed attributes and both global references under a choice.</summary>
+    [Fact]
+    public void GroupedComplexChoice_PreservesGroupAndGlobalReferences()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c" xmlns:c="urn:c">
+              <xs:attribute name="ga1" type="xs:integer"/>
+              <xs:attribute name="ga2" type="xs:integer"/>
+              <xs:attributeGroup name="G">
+                <xs:attribute name="fixed" form="qualified" type="xs:string" fixed="abc"/>
+                <xs:attribute name="other" type="xs:string"/>
+              </xs:attributeGroup>
+              <xs:complexType name="Branch">
+                <xs:attribute name="local1" type="xs:string"/>
+                <xs:attribute name="local2" type="xs:string"/>
+                <xs:attributeGroup ref="c:G"/>
+                <xs:attribute ref="c:ga2"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" form="qualified" type="c:Branch"/>
+              </xs:choice><xs:attribute ref="c:ga1"/></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<c:doc xmlns:c='urn:c' c:ga1='17'><c:elem c:ga2='23' c:fixed='abc'/></c:doc>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:c", "Branch"), default).Value,
+            fixture.Assessment.ElementFacts[1].Type);
+        var root = Assert.Single(fixture.Assessment.AttributeFacts);
+        Assert.Same(fixture.Provider.ResolveAttributeDeclaration(new("urn:c", "ga1"), default).Value, root.Declaration);
+        Assert.Empty(root.OwnerElementPath);
+        var child = Assert.Single(fixture.Assessment.DescendantAttributeFacts, fact => fact.NativeDeclaration.Name == "ga2");
+        Assert.Same(fixture.Provider.ResolveAttributeDeclaration(new("urn:c", "ga2"), default).Value, child.Declaration);
+        Assert.Equal(0, Assert.Single(child.OwnerElementPath));
+        var grouped = Assert.Single(fixture.Assessment.DescendantAttributeFacts, fact => fact.NativeDeclaration.Name == "fixed");
+        Assert.Equal(0, Assert.Single(grouped.OwnerElementPath));
+        Assert.Same(grouped.NativeDeclaration, grouped.NativeDeclaration.CanonicalDeclaration);
+        Assert.Equal("abc", grouped.NativeDeclaration.ValueConstraint!.Text);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace("'abc'", "'unequal'", StringComparison.Ordinal),
+            matching.Replace("'17'", "'bad'", StringComparison.Ordinal),
+            matching.Replace("'23'", "'bad'", StringComparison.Ordinal)
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(17, (int)nativeDocument!.ReadAttribute(0).Value.IntegerValue);
+        Assert.Equal(23, (int)dataDocument!.ReadAttribute([0], "urn:c", "ga2").IntegerValue);
+        Assert.Equal("abc", dataDocument.ReadAttribute([0], "urn:c", "fixed").StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

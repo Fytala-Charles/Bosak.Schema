@@ -154,3 +154,7 @@ Both facades now apply an omitted optional fixed attribute on the admitted child
 ## Grouped attributes and named choice preflight
 
 The attLb005 controls isolate omitted type resolution from the named choice branch. The explicit sequence controls already enforce the group fixed value and the root and child global references. [Controls and next implementation contract](ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)
+
+## Grouped attributes and named choice candidate
+
+The explicitly typed attLb005 choice controls now assess through both facades. The original remains at the omitted-type guard and the fresh source audit stays at twenty-four matches in 79 cases. Next qualify implicit xs:anySimpleType on its direct and grouped attributes. [Adoption and verification](ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)

@@ -2028,3 +2028,7 @@ Both facades assess supplied fixed attributes on the admitted named empty child 
 ## Omitted optional implicit fixed attributes on named children - 8 December 2026
 
 Both facades expose an omitted optional fixed value on the admitted qualified child attribute route. Detached export associates the schema-supplied value with the original attribute namespace and child. Required absence remains Invalid. [Scope and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Grouped attributes on a single named choice branch - 8 December 2026
+
+Both facades assess the explicitly typed grouped choice shape. Supplied fixed text and optional global integer references on the root and child use the existing attribute checks and preserve their original declaration identities. [Scope and verification](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)

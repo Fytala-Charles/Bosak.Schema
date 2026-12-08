@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current grouped attributes and named choice preflight](#grouped-attributes-and-named-choice-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current grouped attributes and named choice checkpoint](#grouped-attributes-on-a-single-named-choice-branch---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2394,3 +2394,7 @@ The supplied implicit fixed-attribute implementation is pushed at 73a54294. The 
 ## Grouped attributes and named choice preflight - 8 December 2026
 
 The optional implicit fixed-attribute implementation is pushed at 2d70f4b7. The local attLb005 replay isolates omitted type resolution and the grouped named choice branch. Next qualify the explicitly typed choice controls with original group and global reference identities preserved. [Controls and evidence](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)
+
+## Grouped attributes on a single named choice branch - 8 December 2026
+
+The attLb005 preflight is pushed at ea6fdd00. The local candidate validates the explicitly typed choice controls and preserves the original reference identities. Next qualify implicit xs:anySimpleType on the original direct and grouped attribute declarations. [Adoption and verification](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
