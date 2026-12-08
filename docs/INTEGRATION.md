@@ -2012,3 +2012,7 @@ Both facades expose the schema-supplied ID facts on the admitted nested shape wi
 ## Supplied fixed values on qualified named mixed roots - 8 December 2026
 
 Both facades enforce fixed-value equality on the admitted named mixed root with one optional local xs:byte particle. Supplied text and markup are preserved, and element children report Invalid. Empty-content application remains outside this assessment slice. [Scope and verification](schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)
+
+## Fixed values on empty qualified named mixed roots - 8 December 2026
+
+Both facades apply the fixed value to empty content on the qualified named mixed root when its original type governs assessment. Detached export appends the schema-supplied text after original markup. Supplied contents retain the existing fixed-value checks. [Scope and verification](schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)

@@ -129,6 +129,7 @@
 //                      | Charles Korthout | 0.113 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      | Charles Korthout | 0.114 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      | Charles Korthout | 0.115 | 08-12-2026     | Admit supplied fixed values on the qualified named mixed type.                           |
+//                      | Charles Korthout | 0.116 | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1814,8 +1815,10 @@ internal sealed partial class NativeDecimalSchema
         }
         if (!effectiveType.MixedContent) foreach (var text in element.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only container contains non-whitespace text.");
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
-        states.Add(ContainerValueState(element, declaration, effectiveType,
-            applyMixedValueConstraint: isRoot && plan.optionalMixedSequence));
+        var applyMixedValueConstraint = isRoot && (plan.optionalMixedSequence ||
+            declaration.ValueConstraint is { IsFixed: true } && ReferenceEquals(effectiveType, declaration.Type) &&
+            AdmitsNamedMixedFixedValue(plan));
+        states.Add(ContainerValueState(element, declaration, effectiveType, applyMixedValueConstraint));
         var nodes = element.Elements().ToArray();
         if (plan.optionalMixedSequence && nodes.Length == 0)
         {

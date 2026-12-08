@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The named mixed fixed-value preflight is pushed at 1d097c07. The local candidate validates supplied fixed content in ctZ013b. Next qualify empty instances on the same named type. [Adoption and verification](../docs/schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)
+The supplied fixed-value implementation is pushed at 7fa4ffb0. The local candidate validates empty and markup-only controls. Next isolate the omitted attribute types in attP011 and attP018. [Adoption and verification](../docs/schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

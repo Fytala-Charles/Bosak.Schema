@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Verify schema-supplied IDREFS item identity, bindings and export.                        |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Verify multiple nested ID defaults and their original owner.                            |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Verify supplied fixed text and original named mixed type identity.                      |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -422,20 +423,21 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
     }
 
+    private const string NamedMixedFixedSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:m" xmlns:m="urn:m">
+          <xs:complexType name="CT" mixed="true"><xs:sequence>
+            <xs:element name="a" type="xs:byte" minOccurs="0"/>
+          </xs:sequence></xs:complexType>
+          <xs:element name="e" type="m:CT" fixed="abc"/>
+        </xs:schema>
+        """;
+
     /// <summary>Checks that a named mixed type governs supplied fixed content.</summary>
     [Fact]
     public void NamedMixedFixedValue_PreservesGoverningType()
     {
-        const string schema = """
-            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:m" xmlns:m="urn:m">
-              <xs:complexType name="CT" mixed="true"><xs:sequence>
-                <xs:element name="a" type="xs:byte" minOccurs="0"/>
-              </xs:sequence></xs:complexType>
-              <xs:element name="e" type="m:CT" fixed="abc"/>
-            </xs:schema>
-            """;
         const string supplied = "<e xmlns='urn:m'>a<!--keep-->b<![CDATA[c]]></e>";
-        using var fixture = new NodeData.Fixture(schema, supplied);
+        using var fixture = new NodeData.Fixture(NamedMixedFixedSchema, supplied);
         Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
         var fact = Assert.Single(fixture.Assessment.ElementFacts);
         Assert.Same(fixture.Provider.ResolveType(new("urn:m", "CT"), default).Value, fact.Type);
@@ -447,13 +449,13 @@ public sealed class NativeSchemaAdapterTests
 
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
-        using var native = NativeSchemaSession.Create(schema, options).Value!;
-        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        using var native = NativeSchemaSession.Create(NamedMixedFixedSchema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(NamedMixedFixedSchema, options).Value!;
         foreach (var (xml, expected) in new[]
         {
             ("<e xmlns='urn:m'>abd</e>", NativeSchemaOutcome.Invalid),
             ("<e xmlns='urn:m'>a<a xmlns=''>1</a>bc</e>", NativeSchemaOutcome.Invalid),
-            ("<e xmlns='urn:m'><!--keep--></e>", NativeSchemaOutcome.Unsupported)
+            ("<e xmlns='urn:m'> </e>", NativeSchemaOutcome.Invalid)
         })
         {
             Assert.Equal(expected, native.Assess(xml, context).Outcome);
@@ -469,6 +471,47 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("abc", dataDocument!.ReadElement([]).StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(supplied), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(supplied), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks that named mixed fixed text is applied while the captured node stays intact.</summary>
+    /// <param name="instance">An instance without character or element children.</param>
+    /// <param name="expectedExport">The expected XML after application.</param>
+    [Theory]
+    [InlineData("<e xmlns='urn:m'/>", "<e xmlns='urn:m'>abc</e>")]
+    [InlineData("<e xmlns='urn:m'><!--keep--><?keep yes?></e>", "<e xmlns='urn:m'><!--keep--><?keep yes?>abc</e>")]
+    [InlineData("<e xmlns='urn:m'><![CDATA[]]></e>", "<e xmlns='urn:m'><![CDATA[]]>abc</e>")]
+    public void NamedMixedFixedValue_AppliesToEmptyContent(string instance, string expectedExport)
+    {
+        using var fixture = new NodeData.Fixture(NamedMixedFixedSchema, instance);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.ElementFacts);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:m", "CT"), default).Value, fact.Type);
+        Assert.Equal("abc", fact.SchemaSpecifiedText);
+        Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(fixture.Input.Root.ToXmlString())));
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(NamedMixedFixedSchema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(NamedMixedFixedSchema, options).Value!;
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("abc", nativeDocument!.ReadRootScalar().StringValue);
+        Assert.Equal("abc", dataDocument!.ReadElement([]).StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        var expected = XElement.Parse(expectedExport);
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

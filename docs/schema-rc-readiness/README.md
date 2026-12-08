@@ -130,3 +130,7 @@ The ctZ013b controls confirm the named mixed type and optional xs:byte child alr
 ## Named mixed supplied fixed-value candidate
 
 The original ctZ013b now validates through both facades using its original named mixed type. The fresh source audit reaches twenty-two matches in 79 cases. Next qualify fixed-value application when this same named mixed root has empty or markup-only content. [Adoption and verification](NAMED-MIXED-FIXED-ADOPTION.md)
+
+## Named mixed empty fixed-value candidate
+
+Empty and markup-only instances of the admitted named mixed root now validate and export the fixed content through both facades. The fresh source audit stays at twenty-two matches in 79 cases. Next isolate attP011 and attP018, which declare fixed attributes without explicit types under nested choice content. [Adoption and verification](NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
