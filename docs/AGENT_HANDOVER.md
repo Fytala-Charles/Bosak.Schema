@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current implicit fixed attribute checkpoint](#implicit-xsanysimpletype-on-qualified-local-fixed-attributes---8-december-2026) for the pushed commit and the next step.
+See the [current omitted implicit fixed attribute checkpoint](#omitted-optional-implicit-fixed-attributes-on-named-children---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2386,3 +2386,7 @@ The implicit-type and choice preflight is pushed at c4c855f7. The local candidat
 ## Implicit xs:anySimpleType on qualified local fixed attributes - 8 December 2026
 
 The complex choice implementation is pushed at 6c53f645. The local candidate validates attP011 and rejects attP018 with original attribute type identity. The fresh audit reaches twenty-four matches in 79 cases. Next qualify omission of the optional fixed attribute through schema-supplied facts and detached export. [Adoption and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional implicit fixed attributes on named children - 8 December 2026
+
+The supplied implicit fixed-attribute implementation is pushed at 73a54294. The local candidate validates optional omission and exports the qualified attribute on its child while preserving the original fixture outcomes. Next isolate omitted attribute types from group, reference and choice handling in attLb005. [Adoption and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)

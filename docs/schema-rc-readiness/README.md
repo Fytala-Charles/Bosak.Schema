@@ -146,3 +146,7 @@ The attP011 and attP018 controls with an explicit xs:string attribute now assess
 ## Implicit fixed attribute candidate
 
 The original attP011 and attP018 now match their expected valid and invalid outcomes through both facades. The fresh source audit reaches twenty-four matches in 79 cases. Next qualify omitted optional fixed attributes on this admitted child route, with canonical xs:anySimpleType and detached export. [Adoption and verification](IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
+
+## Optional implicit fixed attribute candidate
+
+Both facades now apply an omitted optional fixed attribute on the admitted child route and export it on its original qualified name. The fresh source audit stays at twenty-four matches in 79 cases. Next isolate attLb005, which combines omitted attribute types with group uses, global references and a named choice child. [Adoption and verification](IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)

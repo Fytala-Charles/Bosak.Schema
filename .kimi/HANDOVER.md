@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The complex choice implementation is pushed at 6c53f645. The local candidate qualifies both original fixed attribute fixtures. Next qualify an omitted optional fixed attribute and detached export. [Adoption and verification](../docs/schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
+The supplied implicit fixed-attribute implementation is pushed at 73a54294. The local candidate qualifies optional omission and qualified child export. Next isolate the attLb005 attribute group and reference controls. [Adoption and verification](../docs/schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

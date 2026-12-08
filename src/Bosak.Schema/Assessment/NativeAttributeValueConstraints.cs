@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Apply optional implicit fixed attribute values on their original child.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -138,6 +139,18 @@ internal sealed partial class NativeDecimalSchema
        : null;
   return value is null ? null : value with
       { Declaration = use, IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
+ }
+
+ private NativeElementState? TryAssessOmittedImplicitFixedAttribute(NativeDeclaration use, NativeType ownerType,
+     NativePatternBudget budget, XElement owner)
+ {
+  if (ownerType is not { Name: not null, EmptyContent: true } || use.NamespaceUri.Length == 0 ||
+      !ReferenceEquals(use, use.CanonicalDeclaration) || !IsAnySimpleType(use.Type) ||
+      use.ValueConstraint is not { IsFixed: true, LexicalForm: { } lexical })
+   return null;
+
+  return AssessAttributeValue(lexical, use, budget, owner) with
+      { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
 
  private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType, bool allowMultipleIdDefaults) =>

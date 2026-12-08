@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Verify named complex choice branch identity, bounds and fixed attribute.                 |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Verify implicit anySimpleType identity and fixed attribute comparison.                   |
+//                      | Charles Korthout | 0.18  | 08-12-2026     | Verify omitted implicit fixed attribute type and qualified export.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -618,6 +619,65 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
         Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks qualified detached export and reassessment of an omitted fixed attribute.</summary>
+    /// <param name="instance">An instance that omits its optional fixed attribute.</param>
+    [Theory]
+    [InlineData("<c:doc xmlns:c='urn:c'><c:elem><!--keep--></c:elem></c:doc>")]
+    [InlineData("<doc xmlns='urn:c'><elem><!--keep--></elem></doc>")]
+    public void ImplicitOptionalFixedAttribute_ExportsQualifiedValue(string instance)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c"
+                xmlns:c="urn:c" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:complexType name="Branch">
+                <xs:attribute name="att" fixed="37"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" type="c:Branch"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        using var fixture = new NodeData.Fixture(schema, instance);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Equal("37", fact.SchemaSpecifiedText);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "anySimpleType"), default).Value, fact.Type);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.DoesNotContain("att=", fixture.Input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("37", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        foreach (var exported in new[] { nativeExport, dataExport })
+        {
+            var owner = Assert.Single(XElement.Parse(exported).Elements());
+            var attribute = Assert.Single(owner.Attributes(), attribute => !attribute.IsNamespaceDeclaration);
+            Assert.Equal(XName.Get("att", "urn:c"), attribute.Name);
+            Assert.Equal("37", attribute.Value);
+            Assert.Equal("keep", Assert.IsType<XComment>(Assert.Single(owner.Nodes())).Value);
+        }
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

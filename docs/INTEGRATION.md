@@ -2024,3 +2024,7 @@ Both facades assess the admitted single required choice branch through its named
 ## Implicit xs:anySimpleType on qualified local fixed attributes - 8 December 2026
 
 Both facades assess supplied fixed attributes on the admitted named empty child route with canonical xs:anySimpleType identity. Bosak compares the schema and supplied lexical forms ordinally and exposes the XDM value as xs:untypedAtomic. [Scope and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional implicit fixed attributes on named children - 8 December 2026
+
+Both facades expose an omitted optional fixed value on the admitted qualified child attribute route. Detached export associates the schema-supplied value with the original attribute namespace and child. Required absence remains Invalid. [Scope and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
