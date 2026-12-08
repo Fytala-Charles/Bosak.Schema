@@ -288,3 +288,7 @@ The stZ032 controls confirm that the original relative namespace works and that 
 ### Direct redefinition of an integer enumeration
 
 The unchanged stZ032 fixture now matches through both facades. The frozen source replay reaches 44 matches in 79 cases, with 28 assembly refusals and seven compile refusals. Next isolate stZ034's two-level redefinition and verify that both restrictions retain their original ordering and inherited facets. [Replay and binary hashes](REDEFINE-INTEGER-ENUMERATION-RC-REPLAY.json)
+
+### Chained integer enumeration redefine preflight
+
+The stZ034 controls confirm that the middle restriction is essential. Both roots use the final enumeration when the chain is materialized, and schema compilation rejects widening at either level. [Controls and next implementation contract](REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)

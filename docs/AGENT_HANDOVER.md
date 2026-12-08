@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The stZ032 preflight is pushed in f5ce2a0c. Local integer enumeration redefine support matches the unchanged fixture and brings the frozen sample to 44 matches in 79 cases. Next isolate the two-level redefine in stZ034. [Replay](schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-RC-REPLAY.json)
+The bounded stZ032 implementation is pushed in 2d06b2fc. The local stZ034 preflight verifies both inherited facet restrictions and final-type resolution from each root. Next qualify the direct two-level redefine. [Preflight](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The stZ032 preflight is pushed in f5ce2a0c. Local integer enumeration redefine support matches the unchanged fixture and brings the frozen sample to 44 matches in 79 cases. Next isolate the two-level redefine in stZ034. [Replay](schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-RC-REPLAY.json)
+The bounded stZ032 implementation is pushed in 2d06b2fc. The local stZ034 preflight verifies both inherited facet restrictions and final-type resolution from each root. Next qualify the direct two-level redefine. [Preflight](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
