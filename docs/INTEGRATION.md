@@ -2020,3 +2020,7 @@ Both facades apply the fixed value to empty content on the qualified named mixed
 ## Single required choice over a named empty complex child - 8 December 2026
 
 Both facades assess the admitted single required choice branch through its named empty complex type and check the supplied local fixed xs:string attribute. The original child type and owner are preserved. [Scope and verification](schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType on qualified local fixed attributes - 8 December 2026
+
+Both facades assess supplied fixed attributes on the admitted named empty child route with canonical xs:anySimpleType identity. Bosak compares the schema and supplied lexical forms ordinally and exposes the XDM value as xs:untypedAtomic. [Scope and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)

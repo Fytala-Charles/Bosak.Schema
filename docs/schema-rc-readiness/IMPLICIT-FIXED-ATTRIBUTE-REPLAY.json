@@ -1,0 +1,376 @@
+{
+  "schemaAssemblySha256": "5904a5d293fd1f8347fe6c148c27546e5ed184e0419bb8eddf777024d48af6a4",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "focused": {
+    "observations": 52,
+    "changes": [
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "attP011-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP011-sequence-implicit-type",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "attP011-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP011-sequence-implicit-type",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "attP011-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP011-sequence-implicit-type",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "attP011-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP011-sequence-implicit-type",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "attP018-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP018-sequence-implicit-type",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "attP018-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP018-sequence-implicit-type",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "attP018-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP018-sequence-implicit-type",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "attP018-sequence-implicit-type",
+          "stage": "diagnostic",
+          "caseId": "attP018-sequence-implicit-type",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      }
+    ]
+  },
+  "freshAudit": {
+    "observations": 158,
+    "changes": [
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP011",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Malformed type QName.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Attribute2006-07-15/attP018",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    }
+  ],
+  "catalog": {
+    "observations": 28,
+    "changes": []
+  }
+}

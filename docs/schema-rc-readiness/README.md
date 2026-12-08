@@ -142,3 +142,7 @@ The attP011 and attP018 controls expose two independent compile blockers. An omi
 ## Single named complex choice branch candidate
 
 The attP011 and attP018 controls with an explicit xs:string attribute now assess through the required choice branch. The originals still report Unsupported at the implicit attribute type. The fresh source audit stays at twenty-two matches in 79 cases. Next qualify canonical xs:anySimpleType on the original attributes and the bounded comparison of their fixed values. [Adoption and verification](SINGLE-COMPLEX-CHOICE-ADOPTION.md)
+
+## Implicit fixed attribute candidate
+
+The original attP011 and attP018 now match their expected valid and invalid outcomes through both facades. The fresh source audit reaches twenty-four matches in 79 cases. Next qualify omitted optional fixed attributes on this admitted child route, with canonical xs:anySimpleType and detached export. [Adoption and verification](IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)

@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.23  | 27-11-2026     | Share canonical projection components with bounded empty-owner skip wildcards.            |
 //                      | Charles Korthout | 0.24  | 06-12-2026     | Register untyped components for the bounded local skip particle.                         |
 //                      | Charles Korthout | 0.27  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
+//                      | Charles Korthout | 0.28  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 namespace Bosak.Schema;
@@ -86,6 +87,7 @@ internal sealed partial class NativeDecimalSchema
             Require(!NamedTypes.Any(t => t.Name == "anySimpleType" && t.NamespaceUri == Xs.NamespaceName),
                 "Reserved anySimpleType component redeclaration.", NativeDecimalUnsupportedReason.DeclarationShape);
             NamedTypes = NamedTypes.Add(simpleType);
+            UntypedAtomicType ??= new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
         }
     }
 }

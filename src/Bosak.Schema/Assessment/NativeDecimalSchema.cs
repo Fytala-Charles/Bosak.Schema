@@ -146,6 +146,7 @@
 //                      | Charles Korthout | 1.105 | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
 //                      | Charles Korthout | 1.106 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      | Charles Korthout | 1.107 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
+//                      | Charles Korthout | 1.108 | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -454,9 +455,16 @@ internal sealed partial class NativeDecimalSchema
             ownerSchema.Attribute("defaultAttributes") is null
             ? FindEmptyRootIdRefsDefault(attributeMembers, attributeForm)
             : null;
+        var implicitFixedAttribute = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
+            complex.Parent is { } typeSchema && typeSchema.Name == Xs + "schema" && typeSchema.Attribute("defaultAttributes") is null &&
+            attributeMembers is [var attribute] && attribute.Name == Xs + "attribute" &&
+            attribute.Attribute("ref") is null && attribute.Attribute("type") is null &&
+            attribute.Attribute("fixed") is not null && attribute.Attribute("default") is null &&
+            Elements(attribute).Count == 0 && Form(attribute, "form", attributeForm) == "qualified" && targetNamespace.Length != 0
+            ? attribute : null;
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
             booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults,
-            localIdRefsDefault: localIdRefsDefault);
+            localIdRefsDefault: localIdRefsDefault, implicitFixedAttribute: implicitFixedAttribute);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
@@ -568,7 +576,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
         XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false,
-        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false)
+        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false, XElement? implicitFixedAttribute = null)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -625,7 +633,9 @@ internal sealed partial class NativeDecimalSchema
                 "Reserved attribute declaration.", NativeDecimalUnsupportedReason.Attributes);
             var use = Collapse((string?)attribute.Attribute("use") ?? "optional");
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var type = ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
+            var type = ReferenceEquals(attribute, implicitFixedAttribute)
+                ? AnyTypeCompilation(attribute).UseSimpleType()
+                : ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,
                 allowIdentityDefault: ns.Length == 0 && attribute.Attribute("default") is not null &&
                     ((ReferenceEquals(attribute, localIdDefault) || allowMultipleIdDefaults) && IsBuiltInId(type) ||

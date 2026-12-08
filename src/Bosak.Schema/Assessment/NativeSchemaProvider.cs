@@ -54,6 +54,7 @@
 //                      | Charles Korthout | 1.27  | 07-12-2026     | Use retained schema lexical text during detached export. |
 //                      | Charles Korthout | 1.28  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 1.29  | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+//                      | Charles Korthout | 1.30  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -326,6 +327,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.UriValue is { } uri) value = new IssuedValue(input, origin, type, XdmValue.FromString(uri, "anyURI"), actualType);
             else if (state.TypedValue is { } scalar) value = new IssuedValue(input, origin, type, XdmValue.FromDecimal(scalar), actualType);
             else if (state.StringValue is { } text) value = new IssuedValue(input, origin, type, state.GoverningType.MixedContent ||
+                IsAnySimpleAttribute(state) ||
                 state.Declaration is null && (state.GoverningType.IsAnyType || state.ActualAtomicType is not null)
                 ? XdmValue.FromString(text, "untypedAtomic") : XdmValue.FromString(text), actualType);
             else if (state.BooleanValue is { } logical) value = new IssuedValue(input, origin, type, XdmValue.FromBoolean(logical), actualType);
@@ -335,6 +337,10 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.DateValue is { } date) value = new IssuedValue(input, origin, type, XdmValue.FromDate(date, date.HasTimezone), actualType);
             else if (state.IntegerValue is { } integer) value = new IssuedValue(input, origin, type, XdmValue.FromInteger(integer), actualType);
         }
+        private static bool IsAnySimpleAttribute(NativeElementState state) =>
+            state.Declaration is { IsAttribute: true } && state.GoverningType is
+                { Name: "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" };
+
         internal bool IsListValue { get { Input.Check(); return value?.IsList ?? false; } }
         internal NativeSchemaInput Input { get; }
         internal NativeSessionNode Node { get; }

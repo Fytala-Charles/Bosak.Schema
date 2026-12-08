@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -158,6 +159,14 @@ internal sealed partial class NativeDecimalSchema
  private static void RequireUnconstrainedAttributeAbsence(NativeDeclaration use)=>Require(EffectiveAttributeConstraint(use) is null,"Default/fixed attribute application requires augmented original attribute nodes.",NativeDecimalUnsupportedReason.DeclarationShape);
  private NativeElementState AssessAttributeValue(string text,NativeDeclaration use,NativePatternBudget budget,XElement? scope = null)
  {
+  if (IsAnySimpleType(use.Type) && EffectiveAttributeConstraint(use) is { IsFixed: true, LexicalForm: { } lexical })
+  {
+   Require(text.Length <= maxStringCharacters!.Value, "String capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+   Check(string.Equals(text, lexical, StringComparison.Ordinal), "Provided attribute differs from its effective fixed value.");
+   return new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
+       { ActualAtomicType = UntypedAtomicType };
+  }
+
   var value=AssessScalar(text,use,budget,scope);if(EffectiveAttributeConstraint(use) is { IsFixed:true } constraint)Check(ConstraintEquals(constraint,value),"Provided attribute differs from its effective fixed value.");return value;
  }
 }

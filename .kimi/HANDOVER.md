@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The implicit-type and choice preflight is pushed at c4c855f7. The local candidate qualifies the explicit xs:string choice controls. Next qualify canonical xs:anySimpleType and fixed-value comparison in the original attributes. [Adoption and verification](../docs/schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
+The complex choice implementation is pushed at 6c53f645. The local candidate qualifies both original fixed attribute fixtures. Next qualify an omitted optional fixed attribute and detached export. [Adoption and verification](../docs/schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

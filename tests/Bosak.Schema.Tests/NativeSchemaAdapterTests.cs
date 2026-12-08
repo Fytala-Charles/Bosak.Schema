@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Verify supplied fixed text and original named mixed type identity.                      |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Verify named complex choice branch identity, bounds and fixed attribute.                 |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Verify implicit anySimpleType identity and fixed attribute comparison.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -550,6 +551,58 @@ public sealed class NativeSchemaAdapterTests
             "<c:doc xmlns:c='urn:c'><c:elem/></c:doc>",
             "<c:doc xmlns:c='urn:c'/>",
             "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/><c:elem c:att='37'/></c:doc>"
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("37", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks implicit anySimpleType identity, supplied equality and XDM projection.</summary>
+    [Fact]
+    public void ImplicitFixedAttribute_PreservesAnySimpleType()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c"
+                xmlns:c="urn:c" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:complexType name="Branch">
+                <xs:attribute name="att" use="required" fixed="37"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" type="c:Branch"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/></c:doc>";
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "anySimpleType"), default).Value, fact.Type);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "untypedAtomic"), default).Value, atom.TypeEvidence.ActualType);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace("'37'", "'36'", StringComparison.Ordinal),
+            matching.Replace("'37'", "'037'", StringComparison.Ordinal),
+            matching.Replace(" c:att='37'", "", StringComparison.Ordinal)
         })
         {
             Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);

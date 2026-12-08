@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current named complex choice checkpoint](#single-required-choice-over-a-named-empty-complex-child---8-december-2026) for the pushed commit and the next step.
+See the [current implicit fixed attribute checkpoint](#implicit-xsanysimpletype-on-qualified-local-fixed-attributes---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2382,3 +2382,7 @@ The empty named mixed fixed-value implementation is pushed at 4dfba707. The loca
 ## Single required choice over a named empty complex child - 8 December 2026
 
 The implicit-type and choice preflight is pushed at c4c855f7. The local candidate qualifies the explicit xs:string choice controls, and the original attP011 and attP018 fixtures remain at the implicit-type boundary. Next qualify their canonical xs:anySimpleType declarations and bounded fixed-value comparison. [Adoption and verification](schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType on qualified local fixed attributes - 8 December 2026
+
+The complex choice implementation is pushed at 6c53f645. The local candidate validates attP011 and rejects attP018 with original attribute type identity. The fresh audit reaches twenty-four matches in 79 cases. Next qualify omission of the optional fixed attribute through schema-supplied facts and detached export. [Adoption and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)

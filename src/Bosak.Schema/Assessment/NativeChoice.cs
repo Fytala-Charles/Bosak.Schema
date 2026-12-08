@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
 //                      | Charles Korthout | 0.11  | 06-12-2026     | Assess repeated product branches in physical order.                                      |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -128,7 +129,7 @@ internal sealed partial class NativeDecimalSchema
         plan.Root.Type is { Name: not null, EmptyContent: true } && plan.AttributeWildcard is null &&
         plan.Children.IsEmpty && plan.structuralAssertions.IsEmpty &&
         plan.AttributeUses is [{ ValueConstraint.IsFixed: true,
-            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+            Type: { Name: "string" or "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
         ReferenceEquals(attribute, attribute.CanonicalDeclaration);
 
     private void AssessChoice(XElement owner, NativeDecimalSchema plan, ImmutableArray<NativeElementState>.Builder states,
