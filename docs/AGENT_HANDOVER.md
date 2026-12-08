@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The over006 preflight is pushed in aecffed6. The local bounded recursive override matches both unchanged fixtures and brings the frozen sample to 38 matches in 79 cases. Next isolate over015's NOTATION replacements and content model. [Replay](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-RC-REPLAY.json)
+The bounded over006 implementation is pushed in 26c41b70. The local over015 preflight isolates working NOTATION values from finite complex-branch and unbounded choice compilation. Next qualify the finite mixed-type choice. [Preflight](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The over006 preflight is pushed in aecffed6. The local bounded recursive override matches both unchanged fixtures and brings the frozen sample to 38 matches in 79 cases. Next isolate over015's NOTATION replacements and content model. [Replay](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-RC-REPLAY.json)
+The bounded over006 implementation is pushed in 26c41b70. The local over015 preflight isolates working NOTATION values from finite complex-branch and unbounded choice compilation. Next qualify the finite mixed-type choice. [Preflight](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)

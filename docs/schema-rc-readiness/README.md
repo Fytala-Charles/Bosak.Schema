@@ -240,3 +240,7 @@ The over006 original pair stops at assembly. The materialized replacement reache
 ### Recursive global section through direct override
 
 The unchanged over006 pair now matches through both facades. The frozen source replay reaches 38 matches in 79 cases, with 34 assembly refusals and seven compile refusals. Next isolate over015 by materializing its replacement declarations and testing the NOTATION and content-model requirements independently. [Replay and binary hashes](OVERRIDE-RECURSIVE-SECTION-RC-REPLAY.json)
+
+### NOTATION and choice override preflight
+
+The over015 materialized controls separate working NOTATION values from two choice compile guards. A finite sequence with the expanded enumeration matches the original pair. Even a single-occurrence choice still refuses the named complex branch. [Controls and next implementation contract](OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
