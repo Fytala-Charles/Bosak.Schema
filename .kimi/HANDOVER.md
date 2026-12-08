@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The paired-default preflight is pushed at 7918f4d6. The local candidate validates s3_3_4v27 through both facades. Next isolate the xs:IDREFS default in idZ012. [Adoption and verification](../docs/schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)
+The paired-default implementation is pushed at bbcba3de. The local idZ012 replay isolates the list-valued default and confirms supplied list checks. Next qualify the root-owned xs:IDREFS default and its item bindings. [Controls and evidence](../docs/schema-rc-readiness/IDREFS-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

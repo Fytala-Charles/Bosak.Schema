@@ -106,3 +106,7 @@ The s3_3_4v27 replay confirms that either identity default independently trigger
 ## Paired root ID and IDREF defaults candidate
 
 The original s3_3_4v27 now validates through both facades and detached export contains both default attributes. The fresh source audit reaches nineteen matches in 79 cases. Next isolate idZ012, which uses a list-valued xs:IDREFS default on an empty root. [Adoption and verification](ROOT-ID-IDREF-DEFAULT-ADOPTION.md)
+
+## List-valued root IDREFS default preflight
+
+The idZ012 controls confirm existing xs:IDREFS list parsing and item-by-item reference checks. The default declaration reaches the identity constraint compile guard, while the string control isolates the root omission guard. [Controls and next implementation contract](IDREFS-DEFAULT-NEXT-CONTRACT.md)
