@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Verify paired ID and IDREF defaults in either declaration order.                        |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Verify schema-supplied IDREFS item identity, bindings and export.                        |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Verify multiple nested ID defaults and their original owner.                            |
+//                      | Charles Korthout | 0.14  | 08-12-2026     | Verify supplied fixed text and original named mixed type identity.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -419,6 +420,55 @@ public sealed class NativeSchemaAdapterTests
         using var reopenedDataDocument = reopenedData.Value;
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks that a named mixed type governs supplied fixed content.</summary>
+    [Fact]
+    public void NamedMixedFixedValue_PreservesGoverningType()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:m" xmlns:m="urn:m">
+              <xs:complexType name="CT" mixed="true"><xs:sequence>
+                <xs:element name="a" type="xs:byte" minOccurs="0"/>
+              </xs:sequence></xs:complexType>
+              <xs:element name="e" type="m:CT" fixed="abc"/>
+            </xs:schema>
+            """;
+        const string supplied = "<e xmlns='urn:m'>a<!--keep-->b<![CDATA[c]]></e>";
+        using var fixture = new NodeData.Fixture(schema, supplied);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.ElementFacts);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:m", "CT"), default).Value, fact.Type);
+        Assert.Same(fixture.Provider.ResolveElementDeclaration(new("urn:m", "e"), default).Value, fact.Declaration);
+        Assert.Null(fact.SchemaSpecifiedText);
+        var item = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", item.Value.SchemaTypeName);
+        Assert.Equal("abc", item.Value.StringValue);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var (xml, expected) in new[]
+        {
+            ("<e xmlns='urn:m'>abd</e>", NativeSchemaOutcome.Invalid),
+            ("<e xmlns='urn:m'>a<a xmlns=''>1</a>bc</e>", NativeSchemaOutcome.Invalid),
+            ("<e xmlns='urn:m'><!--keep--></e>", NativeSchemaOutcome.Unsupported)
+        })
+        {
+            Assert.Equal(expected, native.Assess(xml, context).Outcome);
+            Assert.Equal(expected, data.Assess(xml, context).Outcome);
+        }
+        var a = native.Assess(supplied, context);
+        var b = data.Assess(supplied, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("abc", nativeDocument!.ReadRootScalar().StringValue);
+        Assert.Equal("abc", dataDocument!.ReadElement([]).StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(supplied), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(supplied), XElement.Parse(dataDocument.ExportXml())));
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

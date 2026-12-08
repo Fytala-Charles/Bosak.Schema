@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current named mixed fixed-value preflight](#named-mixed-fixed-value-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current named mixed fixed-value checkpoint](#supplied-fixed-values-on-qualified-named-mixed-roots---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2366,3 +2366,7 @@ The nested-ID preflight is pushed at 7252bdb8. The local candidate reports Inval
 ## Named mixed fixed-value preflight - 8 December 2026
 
 The nested-ID implementation is pushed at ef00a498. The local ctZ013b preflight isolates the fixed declaration from its already supported named mixed type and optional child. Next qualify the fixed declaration with the original named type and supplied character content. [Controls and evidence](schema-rc-readiness/NAMED-MIXED-FIXED-NEXT-CONTRACT.md)
+
+## Supplied fixed values on qualified named mixed roots - 8 December 2026
+
+The named mixed fixed-value preflight is pushed at 1d097c07. The local candidate validates ctZ013b and preserves the original named type. The fresh audit reaches twenty-two matches in 79 cases. Next qualify schema-supplied fixed content and detached export for empty instances on this same type. [Adoption and verification](schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)

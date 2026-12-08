@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The nested-ID implementation is pushed at ef00a498. The local ctZ013b preflight isolates the fixed declaration from the already supported mixed type. Next qualify supplied fixed-value assessment with the original named type. [Controls and evidence](../docs/schema-rc-readiness/NAMED-MIXED-FIXED-NEXT-CONTRACT.md)
+The named mixed fixed-value preflight is pushed at 1d097c07. The local candidate validates supplied fixed content in ctZ013b. Next qualify empty instances on the same named type. [Adoption and verification](../docs/schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

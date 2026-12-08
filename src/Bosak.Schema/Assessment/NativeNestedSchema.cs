@@ -128,6 +128,7 @@
 //                      | Charles Korthout | 0.112 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.113 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      | Charles Korthout | 0.114 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
+//                      | Charles Korthout | 0.115 | 08-12-2026     | Admit supplied fixed values on the qualified named mixed type.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -541,8 +542,10 @@ internal sealed partial class NativeDecimalSchema
             Require(scalarRoot is not null || element!.Attribute("block") is null,
                 "Block is supported only on global simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Require(scalarRoot is not null || !HasValueConstraint(element!) ||
-                element!.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Attribute("minOccurs") is not null,
+            var hasNamedFixed = element!.Attribute("type") is not null &&
+                element.Attribute("fixed") is not null && element.Attribute("default") is null;
+            Require(scalarRoot is not null || !HasValueConstraint(element) || hasNamedFixed ||
+                element.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Attribute("minOccurs") is not null,
                 "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;
             else if (element!.Attribute("type") is not null)
@@ -552,7 +555,11 @@ internal sealed partial class NativeDecimalSchema
                     "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 var selector = members.Count == 1 ? CompileGlobalBooleanAlternative(element, members[0], shared) : null;
-                plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits)
+                NativeValueConstraint? fixedValue = null;
+                if (hasNamedFixed && selector is null && AdmitsNamedMixedFixedValue(shared))
+                    fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
+                plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace)
+                    { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
             }
             else
@@ -564,7 +571,7 @@ internal sealed partial class NativeDecimalSchema
                 if (constraints is [var constraint]) CompileRootIdentityConstraint(element!, complex, constraint, plan);
                 else if (constraints.Length >= 2) CompileSharedRootKeys(element!, complex, constraints, plan);
             }
-            Require(scalarRoot is not null || !HasValueConstraint(element!) || plan.optionalMixedSequence,
+            Require(scalarRoot is not null || !HasValueConstraint(element!) || plan.optionalMixedSequence || plan.Root.ValueConstraint is { IsFixed: true },
                 "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             NestedBudget(plan, cancellationToken); visitingElements.Remove(key); roots.Add(key, plan); return plan;
         }

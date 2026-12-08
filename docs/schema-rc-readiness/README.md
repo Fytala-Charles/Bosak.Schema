@@ -126,3 +126,7 @@ The original s3_3_4ii25 now reports Invalid through both facades and the control
 ## Named mixed fixed-value preflight
 
 The ctZ013b controls confirm the named mixed type and optional xs:byte child already assess when the fixed declaration is removed. The fixed declaration reaches the complex value-constraint guard before assessment. [Controls and next implementation contract](NAMED-MIXED-FIXED-NEXT-CONTRACT.md)
+
+## Named mixed supplied fixed-value candidate
+
+The original ctZ013b now validates through both facades using its original named mixed type. The fresh source audit reaches twenty-two matches in 79 cases. Next qualify fixed-value application when this same named mixed root has empty or markup-only content. [Adoption and verification](NAMED-MIXED-FIXED-ADOPTION.md)

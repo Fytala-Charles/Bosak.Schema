@@ -1,0 +1,7 @@
+# Supplied fixed values on the named mixed type in ctZ013b
+
+Adopts XSD 1.1 Structures sections 3.3.4.3 clauses 5.2 and 5.2.2, and 3.3.6.2 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. The slice admits a fixed constraint on a global element with the qualified named mixed type containing one optional local xs:byte particle. The original named type governs assessment. Supplied character content must equal the fixed value and the element must have no element children. Empty-content application remains a separate assessment boundary on this named type. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now validate the original ctZ013b and preserve its supplied content. Matching text split by markup also validates. Unequal text and element children are Invalid. Empty and markup-only instances compile and report Unsupported at assessment. The original and six named fixed-value controls are the only changes among the 36 focused observations. The fresh source audit changes only ctZ013b and reaches twenty-two matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](NAMED-MIXED-FIXED-REPLAY.json)
+
+All 32,859 Release tests passed, including 2,390 internal and 30,469 public consumer tests. The added proof covers the original governing type and declaration, supplied value and markup, invalid supplied content, and the empty-input assessment boundary.

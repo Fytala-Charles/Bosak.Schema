@@ -2008,3 +2008,7 @@ Both facades expose the schema-supplied list through their attribute item reader
 ## Multiple local ID defaults on a named nested owner - 8 December 2026
 
 Both facades expose the schema-supplied ID facts on the admitted nested shape with two local ID uses and two required IDREF children. The original child owns both bindings, and detached export writes both lexical forms on that child. Supplied IDs retain precedence. [Scope and verification](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
+
+## Supplied fixed values on qualified named mixed roots - 8 December 2026
+
+Both facades enforce fixed-value equality on the admitted named mixed root with one optional local xs:byte particle. Supplied text and markup are preserved, and element children report Invalid. Empty-content application remains outside this assessment slice. [Scope and verification](schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)
