@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded stZ032 implementation is pushed in 2d06b2fc. The local stZ034 preflight verifies both inherited facet restrictions and final-type resolution from each root. Next qualify the direct two-level redefine. [Preflight](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
+The stZ034 preflight is pushed in 89819d9b. The local two-level integer redefine matches the unchanged fixture and brings the frozen sample to 45 matches in 79 cases. Next isolate attZ001's prohibited attribute and unbounded global-reference choice. [Replay](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The bounded stZ032 implementation is pushed in 2d06b2fc. The local stZ034 preflight verifies both inherited facet restrictions and final-type resolution from each root. Next qualify the direct two-level redefine. [Preflight](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
+The stZ034 preflight is pushed in 89819d9b. The local two-level integer redefine matches the unchanged fixture and brings the frozen sample to 45 matches in 79 cases. Next isolate attZ001's prohibited attribute and unbounded global-reference choice. [Replay](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-RC-REPLAY.json)

@@ -12,6 +12,7 @@
 //                      | Charles Korthout | 0.39  | 08-12-2026     | Retain the original interleave base during a bounded direct redefine.                    |
 //                      | Charles Korthout | 0.40  | 08-12-2026     | Bind one attribute-group redefine self-reference to the original uses.                 |
 //                      | Charles Korthout | 0.41  | 08-12-2026     | Bind an integer enumeration redefine to its anonymous original restriction.             |
+//                      | Charles Korthout | 0.42  | 08-12-2026     | Bind two successive integer enumeration redefinitions in source order.                  |
 // ===========================================================================================================================================================
 // Change History:      |==================|=======|================|=========================================================================================
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
@@ -79,6 +80,7 @@ internal sealed record NativeRedefinedInterleaveBase(XName Name, NativeStrictAtt
 internal sealed partial class NativeDecimalSchema
 {
  private sealed record OriginalSchemaOrdinal(int Value);
+ private sealed record CatalogRedefinition(XElement Declaration, XElement? OuterIntegerRestriction = null);
 
  private static bool IsCatalogComposition(XElement member) =>
      member.Name == Xs + "include" || member.Name == Xs + "import" ||
@@ -225,6 +227,11 @@ internal sealed partial class NativeDecimalSchema
   Require(ResolveTypeName(originalRestriction, "base") == Xs + "int",
       "Integer enumeration redefine requires an original restriction of xs:int.",
       NativeDecimalUnsupportedReason.DeclarationShape);
+  BindAnonymousIntegerBase(redefinition, original);
+ }
+
+ private static void BindAnonymousIntegerBase(XElement redefinition, XElement original)
+ {
   var anonymous = CopyRedefineComponent(original);
   anonymous.Attribute("name")!.Remove();
   var restriction = redefinition.Element(Xs + "restriction")!;
@@ -277,7 +284,7 @@ internal sealed partial class NativeDecimalSchema
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
    NativeRedefinedInterleaveBase? redefinedBase = null;
-   void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null, XElement? redefinition = null)
+   void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null, CatalogRedefinition? incomingRedefinition = null)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
     {
@@ -311,14 +318,19 @@ internal sealed partial class NativeDecimalSchema
     if(expectedNamespace is not null){if(!importReference)Require(ns.Length!=0 || expectedNamespace.Length==0,"Chameleon include conversion is outside this profile.",NativeDecimalUnsupportedReason.DeclarationShape);Check(ns==expectedNamespace,"Catalog source targetNamespace differs from its reference.");}
     Require(!projectedInclude || chameleon, "Projected libraries can include only no-namespace sources.", NativeDecimalUnsupportedReason.DeclarationShape);
     // Processing configuration is fixed for the lifetime of this catalog invocation.
-    if(!seen.Add((id, ns)))return;
+    if (!seen.Add((id, ns)))
+    {
+     Require(incomingRedefinition is null, "Circular redefine is outside the profile.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
+     return;
+    }
     if(aggregate is null){aggregate=new XElement(source.Name,source.Attributes());target=ns;elementForm=ef;attributeForm=af;assertionNamespace=ax;blockDefault=sourceBlockDefault;}
     else if(!simpleOnly && !chameleon)
     {
      Require(ef==elementForm && af==attributeForm && ax==assertionNamespace,"Per-source form/assertion contexts differ.",NativeDecimalUnsupportedReason.DeclarationShape);
      Require(sourceBlockDefault==blockDefault,"Per-source block defaults differ.",NativeDecimalUnsupportedReason.DeclarationShape);
     }
-    var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements,XElement? Redefinition)>();
+    var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements,CatalogRedefinition? Redefinition)>();
     if (replacements is not null)
     {
      Require(!chameleon && members.All(member => !IsCatalogComposition(member)),
@@ -331,7 +343,19 @@ internal sealed partial class NativeDecimalSchema
        members[index] = replacement;
      }
     }
-    if (redefinition is not null)
+    var redefinition = incomingRedefinition?.Declaration;
+    var chainedIntegerRedefine = redefinition?.Name == Xs + "simpleType" &&
+        incomingRedefinition!.OuterIntegerRestriction is null &&
+        members.Where(IsCatalogComposition).ToArray() is [var inner] && inner.Name == Xs + "redefine" &&
+        Elements(inner).Count != 0;
+    if (chainedIntegerRedefine)
+    {
+     Require(!chameleon && members.All(member => member.Name != Xs + "simpleType" ||
+         Name(member) != Name(redefinition!)),
+         "The middle integer redefine source cannot also declare the redefined name.",
+         NativeDecimalUnsupportedReason.DeclarationShape);
+    }
+    else if (redefinition is not null)
     {
      Require(!chameleon && members.All(member => !IsCatalogComposition(member)),
          "A redefine target must be a same-namespace source without composition directives.",
@@ -343,7 +367,14 @@ internal sealed partial class NativeDecimalSchema
      if (redefinition.Name == Xs + "attributeGroup")
       BindOriginalRedefinedAttributeUses(redefinition, basis, XName.Get(name, ns));
      else if (redefinition.Name == Xs + "simpleType")
+     {
       BindOriginalRedefinedIntegerBase(redefinition, basis);
+      if (incomingRedefinition!.OuterIntegerRestriction is { } outer)
+      {
+       BindAnonymousIntegerBase(outer, redefinition);
+       redefinition = outer;
+      }
+     }
      else
       redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), CompileNamedEmptyInterleave(basis, ns));
      members[members.IndexOf(basis)] = redefinition;
@@ -380,7 +411,7 @@ internal sealed partial class NativeDecimalSchema
       }
       else Check(suppliedLocation is not null, $"{member.Name.LocalName} requires schemaLocation.");
       Dictionary<(XName Kind, string Name), XElement>? nextReplacements = null;
-      XElement? nextRedefinition = null;
+      CatalogRedefinition? nextRedefinition = null;
       if (directOverride)
       {
        Require(id == rootId && members.Count(IsCatalogComposition) == 1,
@@ -389,12 +420,16 @@ internal sealed partial class NativeDecimalSchema
       }
       else if (redefine && Elements(member).Count != 0)
       {
-       Require(id == rootId && members.Count(IsCatalogComposition) == 1,
-           "Nonempty redefine requires a single composition directive on the entry schema.", NativeDecimalUnsupportedReason.DeclarationShape);
+       Require((id == rootId || chainedIntegerRedefine) && members.Count(IsCatalogComposition) == 1,
+           "Nonempty redefine requires one directive in the entry or middle integer schema.", NativeDecimalUnsupportedReason.DeclarationShape);
        var declarations = Elements(member);
        Require(declarations.Count == 1, "Redefine requires exactly one supported declaration.",
            NativeDecimalUnsupportedReason.DeclarationShape);
        var declaration = declarations[0];
+       if (chainedIntegerRedefine)
+        Require(declaration.Name == Xs + "simpleType" && Name(declaration) == Name(redefinition!),
+            "Chained integer redefine requires the same named simple type at both levels.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
        if (declaration.Name == Xs + "attributeGroup")
         ValidateAttributeGroupRedefinition(declaration, members, ns);
        else if (declaration.Name == Xs + "simpleType")
@@ -410,8 +445,9 @@ internal sealed partial class NativeDecimalSchema
             ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
             "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
        }
-       nextRedefinition = CopyRedefineComponent(declaration);
-       if (sourceDefault is not null) ProjectCatalogDefaultSuffix(nextRedefinition, sourceDefault);
+       var projected = CopyRedefineComponent(declaration);
+       if (sourceDefault is not null) ProjectCatalogDefaultSuffix(projected, sourceDefault);
+       nextRedefinition = new CatalogRedefinition(projected, chainedIntegerRedefine ? redefinition : null);
       }
       else Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       var location = Collapse(suppliedLocation!.Value);

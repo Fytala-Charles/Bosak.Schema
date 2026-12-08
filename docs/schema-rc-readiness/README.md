@@ -292,3 +292,7 @@ The unchanged stZ032 fixture now matches through both facades. The frozen source
 ### Chained integer enumeration redefine preflight
 
 The stZ034 controls confirm that the middle restriction is essential. Both roots use the final enumeration when the chain is materialized, and schema compilation rejects widening at either level. [Controls and next implementation contract](REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
+
+### Two-level integer enumeration redefine
+
+The unchanged stZ034 fixture now matches through both facades. The frozen source replay reaches 45 matches in 79 cases, with 27 assembly refusals and seven compile refusals. Next isolate attZ001 by testing prohibited attribute use and the unbounded choice over a global reference independently. [Replay and binary hashes](REDEFINE-INTEGER-CHAIN-RC-REPLAY.json)

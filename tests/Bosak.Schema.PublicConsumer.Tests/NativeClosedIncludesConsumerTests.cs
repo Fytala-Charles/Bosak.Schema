@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Replay the original redefine and the derived wildcard boundaries.                      |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Verify original attribute-group redefine and its effective uses.                        |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Verify the original integer enumeration redefine and its facets.                        |
+//                      | Charles Korthout | 0.18  | 08-12-2026     | Verify chained enumeration redefine at both roots and facet levels.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -171,6 +172,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(DirectRedefineCases))]
  [MemberData(nameof(DirectAttributeGroupRedefineCases))]
  [MemberData(nameof(DirectIntegerEnumerationRedefineCases))]
+ [MemberData(nameof(ChainedIntegerRedefineCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -740,6 +742,68 @@ public sealed class NativeClosedIncludesConsumerTests
  private static JsonDocument ReadIntegerEnumerationRedefineRequests()
  {
      var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineIntegerEnumeration", "cases.json");
+     return JsonDocument.Parse(File.ReadAllText(path));
+ }
+
+ /// <summary>Provides the unchanged chained redefine and final-type controls for both roots.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> ChainedIntegerRedefineCases()
+ {
+     using var payload = ReadIntegerChainRedefineRequests();
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var original = requests["MS-SimpleType2006-07-15/stZ034"];
+     var request = original.GetRawText();
+     var originalCase = original.GetProperty("cases")[0];
+     yield return [originalCase.GetProperty("id").GetString()!, request,
+         originalCase.GetProperty("instance").GetString()!, "Invalid"];
+
+     const string materialized = "nested-anonymous-restrictions";
+     foreach (var item in requests[materialized].GetProperty("cases").EnumerateArray().Skip(1))
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/entry-accepts-equivalent-three", StringComparison.Ordinal) ||
+             id.EndsWith("/included-root-accepts-three", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id.Replace(materialized, "chained-integer-redefine", StringComparison.Ordinal),
+             request, item.GetProperty("instance").GetString()!, expected];
+     }
+ }
+
+ /// <summary>Checks facet narrowing at each level and the closed-catalog cycle guard.</summary>
+ /// <param name="scenario">The change applied to the original catalog.</param>
+ /// <param name="expected">Expected compilation outcome.</param>
+ [Theory]
+ [InlineData("outer-widens-middle", "Invalid")]
+ [InlineData("middle-widens-original", "Invalid")]
+ [InlineData("cycle", "Unsupported")]
+ public void ChainedIntegerRedefineRejectsInvalidComposition(string scenario, string expected)
+ {
+     using var payload = ReadIntegerChainRedefineRequests();
+     var original = payload.RootElement.EnumerateArray().Single(row => row.GetProperty("original").GetBoolean());
+     var rootUri = original.GetProperty("rootUri").GetString()!;
+     var catalog = ReadCatalog(original);
+     var middleUri = catalog.Keys.Single(uri => uri.EndsWith("stZ033_2.xsd", StringComparison.Ordinal));
+     var changedUri = scenario == "outer-widens-middle" ? rootUri : middleUri;
+     XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+     var source = XElement.Parse(catalog[changedUri]);
+     var directive = source.Element(xs + "redefine")!;
+     if (scenario == "cycle")
+         directive.SetAttributeValue("schemaLocation", new Uri(rootUri).Segments[^1]);
+     else
+         directive.Descendants(xs + "enumeration").First().SetAttributeValue("value",
+             scenario == "outer-widens-middle" ? "1" : "4");
+     catalog[changedUri] = source.ToString(SaveOptions.DisableFormatting);
+
+     var scalar = NativeSchemaSession.Create(rootUri, catalog, Options);
+     var data = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+     Assert.Equal(expected, scalar.Outcome.ToString());
+     Assert.Equal(expected, data.Outcome.ToString());
+     Assert.Null(scalar.Value);
+     Assert.Null(data.Value);
+ }
+
+ private static JsonDocument ReadIntegerChainRedefineRequests()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineIntegerChain", "cases.json");
      return JsonDocument.Parse(File.ReadAllText(path));
  }
 }

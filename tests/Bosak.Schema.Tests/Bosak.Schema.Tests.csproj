@@ -58,4 +58,5 @@
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-PROBE-REQUEST.json" Link="TestData/OverrideNotationChoice/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-PROBE-REQUEST.json" Link="TestData/RedefineAttributeGroup/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-PROBE-REQUEST.json" Link="TestData/RedefineIntegerEnumeration/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-INTEGER-CHAIN-PROBE-REQUEST.json" Link="TestData/RedefineIntegerChain/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
