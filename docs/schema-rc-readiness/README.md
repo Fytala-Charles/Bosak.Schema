@@ -256,3 +256,7 @@ The materialized over015 choice now assesses with its original unbounded branch.
 ### Direct multi-declaration NOTATION override
 
 The unchanged over015 pair now matches through both facades. The frozen source replay reaches 40 matches in 79 cases, with 32 assembly refusals and seven compile refusals. Next isolate open042, where the composition refusal precedes a self-base restriction and default open-content mapping. [Replay and binary hashes](OVERRIDE-NOTATION-CHOICE-RC-REPLAY.json)
+
+### Redefinition and restricted open-content preflight
+
+The open042 controls separate the nonempty redefine guard, the original interleave type and the default on a complex-content restriction. The original instances alone cannot distinguish the base's broader wildcard under beta. An unrelated foreign namespace provides that check. [Controls and next implementation contract](REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)

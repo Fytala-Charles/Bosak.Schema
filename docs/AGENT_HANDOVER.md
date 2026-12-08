@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded unbounded-branch implementation is pushed in 8582c5ff. The local four-declaration override matches both unchanged over015 fixtures and brings the frozen sample to 40 matches in 79 cases. Next isolate open042's redefine and open-content mapping. [Replay](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-RC-REPLAY.json)
+The bounded over015 implementation is pushed in 5265b798. The local open042 preflight separates redefine assembly, the original named interleave and the restriction with a source-document default. Next qualify the original interleave with its empty sequence. [Preflight](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The bounded unbounded-branch implementation is pushed in 8582c5ff. The local four-declaration override matches both unchanged over015 fixtures and brings the frozen sample to 40 matches in 79 cases. Next isolate open042's redefine and open-content mapping. [Replay](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-RC-REPLAY.json)
+The bounded over015 implementation is pushed in 5265b798. The local open042 preflight separates redefine assembly, the original named interleave and the restriction with a source-document default. Next qualify the original interleave with its empty sequence. [Preflight](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
