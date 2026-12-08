@@ -2064,3 +2064,7 @@ A closed same-namespace catalog can apply a lax default suffix on a named empty-
 ## Direct catalog override of a named complex type - 8 December 2026
 
 A closed same-namespace catalog can replace a named complex type with a bare empty sequence through a single entry-schema override. The replacement uses the transformed target's default open content. The target's other declarations remain in scope. [Scope and replay](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Repeated typed sequence through direct override - 8 December 2026
+
+A direct same-namespace override can replace a named complex type with a bare sequence of three required integer leaves. A sole unbounded local particle can use that named type under the existing nested assessment budget. Five occurrences fit this shape. A sixth reports Unsupported. [Scope and verification](schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)

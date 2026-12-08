@@ -55,6 +55,7 @@
 //                      | Charles Korthout | 0.45 | 28-11-2026 | Retain scoped opt-out closure on aliases and descendant assessment. |
 //                      | Charles Korthout | 0.124  | 08-12-2026     | Admit bounded explicit lax suffixes on named empty sequences.                            |
 //                      | Charles Korthout | 0.125 | 08-12-2026     | Assess a bounded lax suffix after a mixed root sequence.                                  |
+//                      | Charles Korthout | 0.126 | 08-12-2026     | Qualify a bounded repeated sequence of three integer leaves.                            |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -1560,6 +1561,18 @@ internal sealed partial class NativeDecimalSchema
             plan.Children.Count(child => ReferenceEquals(child.Type, integerType)) == 1 &&
             plan.Children.Count(child => ReferenceEquals(child.Type, stringType)) == 1;
 
+        bool AdmitsRepeatedIntegerTriple(XElement local, NativeDecimalSchema plan) =>
+            local.Attribute("ref") is null && local.Attribute("type") is not null &&
+            local.Attribute("block") is null && !HasValueConstraint(local) &&
+            plan.Root.Type is { Name: not null, ContentType: null, MixedContent: false, EmptyContent: false, IsComplexRestriction: false } &&
+            plan.AttributeUses.IsEmpty && plan.StrictSuffix is null && plan.OptionalElementWildcard is null &&
+            plan.assertions.IsEmpty && plan.integerAssertions.IsEmpty && plan.integerListAssertions.IsEmpty &&
+            plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+            plan.Children.Length == 3 && plan.Children.All(child =>
+                child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null } &&
+                ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty &&
+                ReferenceEquals(child.Type, integerType));
+
         static bool AdmitsSharedSequenceParticle(XElement local, NativeDeclaration owner, string[] terminalTypes,
             bool allowOptionalIntegerAttribute = false) =>
             local.Attribute("ref") is null && local.Attribute("type") is not null && local.Attribute("block") is null &&
@@ -1669,7 +1682,8 @@ internal sealed partial class NativeDecimalSchema
                         container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
                         ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                         (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
-                     AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container)),
+                     AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container) ||
+                     max == int.MaxValue && AdmitsRepeatedIntegerTriple(local, container)),
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);

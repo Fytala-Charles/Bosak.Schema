@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3   | 08-12-2026     | Check explicit lax suffix isolation across an include.                                  |
 //                      | Charles Korthout | 0.4   | 08-12-2026     | Replay original document-scoped suffix cases and controls.                              |
 //                      | Charles Korthout | 0.5   | 08-12-2026     | Verify original override fixtures and competing default scopes.                         |
+//                      | Charles Korthout | 0.6   | 08-12-2026     | Verify repeated integer typing, occurrence capacity and original override.              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -215,4 +216,81 @@ public sealed class NativeClosedIncludesConsumerTests
  private static Dictionary<string, string> ReadCatalog(JsonElement request) =>
      request.GetProperty("documents").EnumerateObject()
          .ToDictionary(item => item.Name, item => item.Value.GetString()!, StringComparer.Ordinal);
+
+ /// <summary>Provides the materialized unbounded shape and the original override instances.</summary>
+ /// <returns>Schema catalog, instance and expected outcome.</returns>
+ public static IEnumerable<object[]> RepeatedIntegerCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideTypedSequence", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     foreach (var name in new[] { "transformed-include-unbounded", "Override/over012" })
+     {
+         var request = requests[name];
+         foreach (var item in request.GetProperty("cases").EnumerateArray())
+         {
+             var id = item.GetProperty("id").GetString()!;
+             var expected = id.EndsWith("/valid", StringComparison.Ordinal) || id.EndsWith(".v01.xml", StringComparison.Ordinal)
+                 ? "Valid" : "Invalid";
+             yield return [id, request.GetRawText(), item.GetProperty("instance").GetString()!, expected];
+         }
+
+         const string valid = "<para><year>2010</year><month>05</month><day>11</day></para>";
+         const string invalid = "<para><year>2011</year><month>May</month><day>12</day></para>";
+         yield return [name + "/later-invalid", request.GetRawText(), "<doc>" + valid + invalid + "</doc>", "Invalid"];
+         yield return [name + "/five", request.GetRawText(), "<doc>" + string.Concat(Enumerable.Repeat(valid, 5)) + "</doc>", "Valid"];
+         yield return [name + "/six", request.GetRawText(), "<doc>" + string.Concat(Enumerable.Repeat(valid, 6)) + "</doc>", "Unsupported"];
+     }
+ }
+
+ /// <summary>Checks typed values and the assessment limit for repeated integer triples.</summary>
+ /// <param name="id">Case identifier.</param>
+ /// <param name="request">Schema catalog.</param>
+ /// <param name="instance">Document to assess.</param>
+ /// <param name="expected">Expected assessment outcome.</param>
+ [Theory]
+ [MemberData(nameof(RepeatedIntegerCases))]
+ public void RepeatedIntegerSequence(string id, string request, string instance, string expected)
+ {
+     using var payload = JsonDocument.Parse(request);
+     var root = payload.RootElement;
+     var rootUri = root.GetProperty("rootUri").GetString()!;
+     var catalog = ReadCatalog(root);
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var compiled = NativeSchemaSession.Create(rootUri, catalog, Options);
+     Assert.True(compiled.Outcome.ToString() == "Valid", id + ": " + JsonSerializer.Serialize(compiled.Diagnostics));
+     using var session = compiled.Value!;
+     var result = session.Assess(instance, context);
+     using var document = result.Value;
+     Assert.True(result.Outcome.ToString() == expected, id + ": " + JsonSerializer.Serialize(result.Diagnostics));
+
+     var compiledData = NativeSchemaNodeDataSession.Create(rootUri, catalog, Options);
+     Assert.True(compiledData.Outcome.ToString() == "Valid", id + ": " + JsonSerializer.Serialize(compiledData.Diagnostics));
+     using var dataSession = compiledData.Value!;
+     var dataResult = dataSession.Assess(instance, context);
+     using var dataDocument = dataResult.Value;
+     Assert.True(dataResult.Outcome.ToString() == expected, id + ": " + JsonSerializer.Serialize(dataResult.Diagnostics));
+     if (expected != "Valid")
+     {
+         Assert.Null(document);
+         Assert.Null(dataDocument);
+         return;
+     }
+
+     var parsed = XElement.Parse(instance);
+     var owners = parsed.Elements("para").Count();
+     string[] values = ["2010", "5", "11"];
+     Assert.Equal(owners * values.Length, document!.ScalarCount);
+     for (var owner = 0; owner < owners; owner++)
+         for (var index = 0; index < values.Length; index++)
+         {
+             var scalar = document.ReadScalar(owner * values.Length + index);
+             var byPath = dataDocument!.ReadElement([owner, index]);
+             Assert.Equal(NativeScalarKind.Integer, scalar.Kind);
+             Assert.Equal(NativeScalarKind.Integer, byPath.Kind);
+             Assert.Equal(values[index], scalar.IntegerValue.ToString(CultureInfo.InvariantCulture));
+             Assert.Equal(scalar.IntegerValue, byPath.IntegerValue);
+         }
+     Assert.True(XNode.DeepEquals(parsed, XElement.Parse(dataDocument!.ExportXml())));
+ }
 }

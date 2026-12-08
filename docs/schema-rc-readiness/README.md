@@ -212,3 +212,7 @@ The bounded same-namespace override now matches both original open043 outcomes. 
 ### Repeated typed replacement preflight
 
 The over012 replacement type validates with a finite occurrence limit. Both APIs reject the original invalid integer text and accept the original valid content. The unbounded form remains compile Unsupported even when the replacement is materialized in the target. [Controls and next implementation contract](OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)
+
+### Repeated typed replacement through direct override
+
+The original over012 pair now matches through both facades. The frozen source replay reaches 32 matches in 79 cases, with 40 assembly refusals and seven compile refusals. The next preflight is over028, which replaces an integer simple type with a bounded integer restriction. [Replay and binary hashes](OVERRIDE-TYPED-SEQUENCE-RC-REPLAY.json)

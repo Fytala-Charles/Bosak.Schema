@@ -45,6 +45,7 @@
 //                      | Charles Korthout | 0.31  | 06-12-2026     | Check the default alternative QName in the original source scope.                        |
 //                      | Charles Korthout | 0.32  | 08-12-2026     | Project bounded open content in its source before catalog flattening.                     |
 //                      | Charles Korthout | 0.33  | 08-12-2026     | Replace one named complex type before applying the target default.                      |
+//                      | Charles Korthout | 0.34  | 08-12-2026     | Admit direct overrides of bare three-integer sequences.                                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -84,8 +85,17 @@ internal sealed partial class NativeDecimalSchema
   _ = Name(replacement);
   var sequence = Single(replacement, "sequence");
   Attributes(sequence);
-  Require(Elements(sequence).Count == 0, "An override replacement requires a bare empty sequence.",
+  var particles = Elements(sequence);
+  Require(particles.Count == 0 || particles.Count == 3 && particles.All(particle =>
+      particle.Name == Xs + "element" && particle.Attribute("type") is not null &&
+      Elements(particle).Count == 0 && ResolveTypeName(particle) == Xs + "integer"),
+      "An override replacement requires an empty sequence or three integer leaves.",
       NativeDecimalUnsupportedReason.DeclarationShape);
+  foreach (var particle in particles)
+  {
+   Attributes(particle, "name", "type");
+   _ = Name(particle);
+  }
   return replacement;
  }
 

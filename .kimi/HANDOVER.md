@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded open043 override is pushed in c9207787. The local over012 preflight confirms that the materialized replacement distinguishes the original integer values under finite occurrence limits. Next qualify the unbounded repeated sequence before widening direct override admission. [Preflight](../docs/schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)
+The over012 preflight is pushed in 817d3a55. The local repeated typed override matches both original fixtures and brings the frozen sample to 32 matches in 79 cases. Next isolate over028 and its bounded integer simple-type replacement. [Replay](../docs/schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
