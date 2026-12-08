@@ -200,3 +200,7 @@ Closed same-namespace catalogs now bind a bounded default suffix before combinin
 The 79-case replay of dd7ba60e has 28 matches, up from 26 in the preceding source replay. Both facades agree across 158 observations, with zero expectation mismatches and zero harness errors. The two unchanged open040 cases account for both gains. Of the 51 remaining refusals, 34 occur during assembly and 17 during compilation. The two open043 refusals moved from compilation to assembly because the source-default ordering guard encounters xs:override. Every other case retains its previous observations. [Replay, source and binary hashes](DOCUMENT-SCOPED-OPEN-CONTENT-RC-REPLAY.json)
 
 The next focused preflight is open043. Compare its original catalog with controls that isolate override replacement and the source of the default applied to the replacement type.
+
+### Override and default open-content preflight
+
+The original open043 pair remains unsupported. In 13 diagnostic controls, materializing the replacement in the target makes the original empty beta shape assess and exposes which schema default applies. A different target wildcard namespace distinguishes the two possible default sources. [Controls and next implementation contract](OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)

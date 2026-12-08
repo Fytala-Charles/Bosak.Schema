@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The document-scoped default suffix implementation is pushed in dd7ba60e. Its frozen 79-case source replay improved from 26 to 28 matches through both facades. Next isolate open043, where xs:override precedes the default and supplies the replacement type. [Frozen replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-RC-REPLAY.json)
+The frozen 79-case replay is pushed in e684f28d. The local open043 preflight isolates directive handling, named replacement and default scope. Next qualify direct same-namespace override before applying the transformed target default. [Preflight](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The document-scoped default suffix implementation is pushed in dd7ba60e. Its frozen 79-case source replay improved from 26 to 28 matches through both facades. Next isolate open043, where xs:override precedes the default and supplies the replacement type. [Frozen replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-RC-REPLAY.json)
+The frozen 79-case replay is pushed in e684f28d. The local open043 preflight isolates directive handling, named replacement and default scope. Next qualify direct same-namespace override before applying the transformed target default. [Preflight](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
