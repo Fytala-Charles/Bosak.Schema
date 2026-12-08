@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The mixed-default preflight is pushed at 2daa6ef7. The local candidate validates isDefault075 through both facades. Next isolate the xs:anySimpleType declaration refusal in valueConstraint00401m9. [Adoption and verification](../docs/schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
+The mixed-default implementation is pushed at 2513fd81. The local valueConstraint00401m9 preflight isolates the direct xs:anySimpleType declaration gap. Next qualify declared type identity and value representation. [Controls and evidence](../docs/schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

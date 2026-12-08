@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current mixed-root default checkpoint](#defaults-on-empty-optional-mixed-roots---8-december-2026) for the pushed commit and the next step.
+See the [current direct xs:anySimpleType preflight](#direct-xsanysimpletype-declaration-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2310,3 +2310,7 @@ The union-default implementation is pushed at 67ae203f. The local isDefault075 p
 ## Defaults on empty optional mixed roots - 8 December 2026
 
 The mixed-default preflight is pushed at 2daa6ef7. The local candidate validates isDefault075 and raises the fresh source audit to fourteen matches in 79 cases. Next isolate the xs:anySimpleType value-constraint compile refusal in valueConstraint00401m9 using the original root and controls for the unused global declaration. [Adoption and verification](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
+
+## Direct xs:anySimpleType declaration preflight - 8 December 2026
+
+The mixed-default implementation is pushed at 2513fd81. The local valueConstraint00401m9 preflight isolates a direct xs:anySimpleType declaration gap even without the constraint. Next qualify a bounded declaration route with original type identity and an explicit value representation contract. [Controls and evidence](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-NEXT-CONTRACT.md)

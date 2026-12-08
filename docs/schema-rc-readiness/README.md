@@ -70,3 +70,7 @@ The isDefault075 preflight isolates the compile-time refusal to the default decl
 ## Optional mixed-root default candidate
 
 The original isDefault075 now validates through both facades and detached export contains its default. The fresh source audit reaches fourteen matches in 79 cases. Next isolate valueConstraint00401m9, where an unused global declaration with an xs:anySimpleType default blocks compilation of an otherwise separate root. [Adoption and verification](OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
+
+## Direct xs:anySimpleType declaration preflight
+
+The valueConstraint00401m9 controls show that removing the default alone still leaves a compile-time refusal. Removing the unused declaration or using xs:string permits assessment of the original root. [Controls and next implementation contract](ANY-SIMPLE-TYPE-DEFAULT-NEXT-CONTRACT.md)

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "ElemDecl/valueconstraint00401m9",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "ElemDecl/valueconstraint00401m9/Positive",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unused-declaration-removed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "unused-declaration-removed",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unused-any-simple-type-unconstrained",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "unused-any-simple-type-unconstrained",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unused-string-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:string\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "unused-string-default",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unused-any-simple-type-fixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" fixed=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "unused-any-simple-type-fixed",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unused-any-atomic-type-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anyAtomicType\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "unused-any-atomic-type-default",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unused-any-type-unconstrained",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anyType\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "unused-any-type-unconstrained",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9_p.xml\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00401m9.xsd\"/>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "selected-any-simple-type-default-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "selected-any-simple-type-default-empty",
+        "instance": "<E xmlns=\"ElemDecl/valueConstraint\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "selected-any-simple-type-default-text",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "selected-any-simple-type-default-text",
+        "instance": "<E xmlns=\"ElemDecl/valueConstraint\">other</E>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "selected-any-simple-type-unconstrained-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "selected-any-simple-type-unconstrained-empty",
+        "instance": "<E xmlns=\"ElemDecl/valueConstraint\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "selected-any-simple-type-unconstrained-text",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:anySimpleType\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "selected-any-simple-type-unconstrained-text",
+        "instance": "<E xmlns=\"ElemDecl/valueConstraint\">other</E>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "selected-string-default-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:string\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "selected-string-default-empty",
+        "instance": "<E xmlns=\"ElemDecl/valueConstraint\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "selected-string-default-text",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00401m/valueConstraint00401m9.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00401m9.xsd\n   generated from: @(#)valueConstraint00401m.jmpp\t1.4 02/11/19\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\"/>\n\n  <xsd:element name=\"E\" type=\"xsd:string\" default=\"alpha\" />\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "selected-string-default-text",
+        "instance": "<E xmlns=\"ElemDecl/valueConstraint\">other</E>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
