@@ -2044,3 +2044,7 @@ Both facades expose the schema-supplied optional grouped fixed value on the admi
 ## Bounded two-item purchase-order sequence - 8 December 2026
 
 The admitted finite two-item purchase-order shape retains both addresses and their existing attribute checks. Its compile budget admits the 21-scalar schema maximum while retaining the existing node, depth and attribute ceilings. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
+
+## Unbounded purchase-order items with explicit assessment capacity - 8 December 2026
+
+The qualified named item sequence retains the original unbounded declaration. Native assessment accepts up to two items while preserving ordinary order and value checks. A third matching item reports Unsupported for capacity. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)

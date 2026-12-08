@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current bounded purchase-order checkpoint](#bounded-two-item-purchase-order-sequence---8-december-2026) for the pushed commit and the next step.
+See the [current unbounded purchase-order checkpoint](#unbounded-purchase-order-items-with-explicit-assessment-capacity---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2414,3 +2414,7 @@ The grouped fixed-value application is pushed at b475267c. The local addD001 rep
 ## Bounded two-item purchase-order sequence - 8 December 2026
 
 The addD001 preflight is pushed at 04bddaa7. The local candidate validates the finite two-item controls with both addresses and supplied country values. The original unbounded fixture remains at its occurrence guard. Next qualify that original declaration with explicit assessed capacity. [Adoption and verification](schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
+
+## Unbounded purchase-order items with explicit assessment capacity - 8 December 2026
+
+The finite two-item implementation is pushed at dc9b4309. The local candidate validates the original addD001 with its unbounded occurrence and a two-item assessment capacity. The fresh audit reaches twenty-six matches in 79 cases. Next qualify omitted country fixed values on the original nested addresses. [Adoption and verification](schema-rc-readiness/PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)

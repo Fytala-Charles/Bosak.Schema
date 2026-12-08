@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The addD001 preflight is pushed at 04bddaa7. The local candidate qualifies the finite two-item controls. Next qualify the original unbounded item declaration under explicit assessed capacity. [Adoption and verification](../docs/schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
+The finite two-item implementation is pushed at dc9b4309. The local candidate validates the original unbounded addD001 under the two-item assessment capacity. Next qualify omitted country fixed attributes. [Adoption and verification](../docs/schema-rc-readiness/PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

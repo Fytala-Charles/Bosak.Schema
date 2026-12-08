@@ -174,3 +174,7 @@ The addD001 controls distinguish extended particle admission, the aggregate repr
 ## Bounded purchase-order item candidate
 
 Both facades now validate the two-address purchase order with a finite two-item declaration and supplied country values. The fresh source audit stays at twenty-five matches in 79 cases. Next qualify the original unbounded item declaration under an explicit assessed capacity. [Adoption and verification](PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
+
+## Unbounded purchase-order item candidate
+
+Both facades now validate the original addD001 and retain the unbounded declaration under a two-item assessment capacity. The fresh source audit reaches twenty-six matches in 79 cases. Next qualify omitted optional fixed country values on the original address owners. [Adoption and verification](PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)

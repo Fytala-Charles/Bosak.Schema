@@ -135,6 +135,7 @@
 //                      | Charles Korthout | 0.119 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      | Charles Korthout | 0.120 | 08-12-2026     | Apply omitted optional grouped fixed values on their original child.                     |
 //                      | Charles Korthout | 0.121 | 08-12-2026     | Qualify the finite two-item purchase-order representation budget.                       |
+//                      | Charles Korthout | 0.122 | 08-12-2026     | Preserve unbounded item occurrence under explicit assessment capacity.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1027,7 +1028,9 @@ internal sealed partial class NativeDecimalSchema
                 Require(originalPair || expandedPair, "Shared occurrence requires the admitted pair of named scalar sequences.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
             }
-            int? complexCapacity = null;
+            int? complexCapacity = children is [{ MinOccurs: 0, MaxOccurs: int.MaxValue, Container: { } purchaseItem }] &&
+                IsUnboundedPurchaseItemSource(locals[0]) && AdmitsPurchaseItem(purchaseItem)
+                ? PurchaseItemAssessmentCapacity : null;
             if (allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
             {
@@ -1600,6 +1603,8 @@ internal sealed partial class NativeDecimalSchema
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
+                    min == 0 && max == int.MaxValue && container is not null &&
+                        IsUnboundedPurchaseItemSource(local) && AdmitsPurchaseItem(container) ||
                     allowExtendedComplex && container is not null &&
                     !type.MixedContent && !container.ClosedDefaultAttributeOptOut &&
                     container.AttributeWildcard is null && container.Interleave is null &&
@@ -1675,6 +1680,17 @@ internal sealed partial class NativeDecimalSchema
     private static int ExtendedSequenceCapacity(NativeType ownerType) =>
         ScalarSequenceOccurrenceLimit - (ownerType.MixedContent ? 1 : 0);
 
+    private const int PurchaseItemAssessmentCapacity = 2;
+
+    private static bool IsUnboundedPurchaseItemSource(XElement particle) =>
+        particle.Parent is { } sequence && sequence.Name == Xs + "sequence" &&
+        sequence.Parent is { } owner && owner.Name == Xs + "complexType" && owner.Attribute("name") is not null &&
+        owner.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
+        Elements(owner) is [var content] && ReferenceEquals(sequence, content) &&
+        Elements(sequence) is [var item] && ReferenceEquals(particle, item) &&
+        particle.Attribute("ref") is null && !HasValueConstraint(particle) && !ReadNillable(particle) &&
+        Elements(particle) is [var inline] && inline.Name == Xs + "complexType";
+
     private static bool AdmitsBoundedPurchaseOrder(NativeDecimalSchema plan)
     {
         if (!IsClosedSequence(plan) ||
@@ -1690,27 +1706,36 @@ internal sealed partial class NativeDecimalSchema
                 Type: { Name: "NMTOKEN", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } }] ||
             items is not { MinOccurs: 1, MaxOccurs: 1, Container: { } collection } ||
             !IsClosedSequence(collection) || !collection.AttributeUses.IsEmpty ||
-            collection.Children is not [{ MinOccurs: 0, MaxOccurs: 2, Container: { } item }] ||
-            !IsClosedSequence(item) ||
+            collection.Children is not [{ MinOccurs: 0, Container: { } item } itemUse] ||
+            !(itemUse.MaxOccurs == PurchaseItemAssessmentCapacity ||
+                itemUse.MaxOccurs == int.MaxValue && collection.extendedComplexCapacity == PurchaseItemAssessmentCapacity) ||
+            !AdmitsPurchaseItem(item))
+            return false;
+
+        return ReferenceEquals(comment.CanonicalDeclaration, item.Children[3].CanonicalDeclaration);
+    }
+
+    private static bool AdmitsPurchaseItem(NativeDecimalSchema item)
+    {
+        if (!IsClosedSequence(item) ||
             item.Children is not [var product, var quantity, var price, var itemComment, var shipDate])
             return false;
 
         return IsLeaf(product, "string", 1) && IsLeaf(price, "decimal", 1) && IsLeaf(itemComment, "string", 0) &&
-            ReferenceEquals(comment.CanonicalDeclaration, itemComment.CanonicalDeclaration) &&
-            IsLeaf(shipDate, "date", 0) &&
+            !ReferenceEquals(itemComment, itemComment.CanonicalDeclaration) && IsLeaf(shipDate, "date", 0) &&
             quantity is { MinOccurs: 1, MaxOccurs: 1, Container: null, Type: { Name: null, IsInteger: true } } &&
             item.AttributeUses is [{ MinOccurs: 1, ValueConstraint: null, Type: { Name: not null, IsString: true } }];
+    }
 
-        static bool IsClosedSequence(NativeDecimalSchema candidate) =>
+    private static bool IsClosedSequence(NativeDecimalSchema candidate) =>
             candidate is { NestedProfile: true, ChoiceMinimum: null, AllMinimum: null, Interleave: null,
                 AttributeWildcard: null, StrictSuffix: null } &&
             candidate.Root.Type is { MixedContent: false, ContentType: null, EmptyContent: false } &&
             candidate.structuralAssertions.IsEmpty && !candidate.assertEvenIntegerChild;
 
-        static bool IsLeaf(NativeDeclaration use, string typeName, int minimum) =>
-            use.MinOccurs == minimum && use is { MaxOccurs: 1, Container: null, IsNillable: false, ValueConstraint: null } &&
-            use.Type.Name == typeName && use.Type.NamespaceUri == Xs.NamespaceName;
-    }
+    private static bool IsLeaf(NativeDeclaration use, string typeName, int minimum) =>
+        use.MinOccurs == minimum && use is { MaxOccurs: 1, Container: null, IsNillable: false, ValueConstraint: null } &&
+        use.Type.Name == typeName && use.Type.NamespaceUri == Xs.NamespaceName;
 
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {

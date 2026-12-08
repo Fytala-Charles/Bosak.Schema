@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.20  | 08-12-2026     | Verify implicit grouped and direct attribute types through both facades.                |
 //                      | Charles Korthout | 0.21  | 08-12-2026     | Verify grouped implicit omission and detached child export.                             |
 //                      | Charles Korthout | 0.22  | 08-12-2026     | Verify the bounded purchase-order maximum and validity checks.                          |
+//                      | Charles Korthout | 0.23  | 08-12-2026     | Verify preserved unbounded occurrence and two-item assessment capacity.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -803,9 +804,17 @@ public sealed class NativeSchemaAdapterTests
 
     /// <summary>Checks the full finite purchase-order budget and rejects a third item.</summary>
     [Fact]
-    public void BoundedPurchaseOrder_PreservesBothAddressesAndTwoItems()
+    public void BoundedPurchaseOrder_PreservesBothAddressesAndTwoItems() =>
+        AssertPurchaseOrderItemCapacity(unbounded: false);
+
+    /// <summary>Checks the preserved unbounded declaration and two-item assessment capacity.</summary>
+    [Fact]
+    public void UnboundedPurchaseOrder_RetainsOccurrenceAndAssessmentCapacity() =>
+        AssertPurchaseOrderItemCapacity(unbounded: true);
+
+    private static void AssertPurchaseOrderItemCapacity(bool unbounded)
     {
-        const string schema = """
+        const string finiteSchema = """
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
               <xs:element name="purchaseOrder" type="Order"/>
               <xs:element name="comment" type="xs:string"/>
@@ -833,6 +842,13 @@ public sealed class NativeSchemaAdapterTests
               </xs:restriction></xs:simpleType>
             </xs:schema>
             """;
+        var schema = unbounded
+            ? finiteSchema.Replace("maxOccurs=\"2\"", "maxOccurs=\"unbounded\"", StringComparison.Ordinal)
+            : finiteSchema;
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var items = Assert.Single(compiled.Value!.Children[3].Container!.Children);
+        Assert.Equal(unbounded ? int.MaxValue : 2, items.MaxOccurs);
         const string address = "<name>N</name><street>S</street><city>C</city><state>ST</state><zip>1</zip>";
         const string item = "<item partNum='123-AB'><productName>P</productName><quantity>1</quantity><USPrice>2</USPrice><comment>i</comment><shipDate>2026-12-08</shipDate></item>";
         const string prefix = "<purchaseOrder orderDate='2026-12-08'><shipTo country='US'>" + address +
@@ -846,7 +862,6 @@ public sealed class NativeSchemaAdapterTests
         using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
         foreach (var invalid in new[]
         {
-            prefix + item + item + item + suffix,
             instance.Replace("<quantity>1</quantity>", "<quantity>100</quantity>", StringComparison.Ordinal),
             instance.Replace("country='US'", "country='CA'", StringComparison.Ordinal)
         })
@@ -854,6 +869,10 @@ public sealed class NativeSchemaAdapterTests
             Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
             Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
         }
+        var overflow = prefix + item + item + item + suffix;
+        var overflowOutcome = unbounded ? NativeSchemaOutcome.Unsupported : NativeSchemaOutcome.Invalid;
+        Assert.Equal(overflowOutcome, native.Assess(overflow, context).Outcome);
+        Assert.Equal(overflowOutcome, data.Assess(overflow, context).Outcome);
         var a = native.Assess(instance, context);
         var b = data.Assess(instance, context);
         using var nativeDocument = a.Value;
