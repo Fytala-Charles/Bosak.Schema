@@ -54,3 +54,7 @@ The isDefault055 preflight isolates omitted optional fixed attributes as the nex
 ## Optional fixed attribute candidate
 
 Both facades now validate the original isDefault055 with its three schema-supplied fixed attributes. This is the only change in the fresh audit, which reaches twelve matches in 79 cases. The signed beta.9 baseline remains seven matches. Next isolate memberType024, whose omitted union-typed defaults are on a simple-content child. [Adoption and verification](FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
+
+## Union attribute default preflight
+
+The original memberType024 and all single-omission controls report Unsupported. Supplied controls validate and select union members in declaration order through both facade readers. Built-in attribute types reproduce the omission refusal on the same child shape. [Controls and next implementation contract](UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)

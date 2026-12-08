@@ -1,8 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
-The fixed-attribute preflight is pushed at 8604dd1e. The local candidate validates isDefault055 through both facades. Next isolate omitted union-typed defaults on the original memberType024 simple-content child. [Adoption and verification](../docs/schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
+The fixed-attribute implementation is pushed at 482ac463. The local memberType024 preflight isolates omitted child attribute defaults and confirms supplied union-member order. Next qualify schema-supplied child attribute facts and detached export. [Controls and evidence](../docs/schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

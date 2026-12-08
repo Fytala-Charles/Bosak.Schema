@@ -1,8 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
-See the [current fixed-attribute checkpoint](#optional-fixed-attributes-on-empty-validation-roots---7-december-2026) for the pushed commit and the next step.
+See the [current union attribute default preflight](#union-attribute-default-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2294,3 +2294,7 @@ The floating-point fixed application is pushed at 61c41da3. The local isDefault0
 ## Optional fixed attributes on empty validation roots - 7 December 2026
 
 The omission preflight is pushed at 8604dd1e. The local candidate validates isDefault055 in both facades and raises the fresh source audit to twelve matches in 79 cases. Next isolate memberType024 by checking supplied union values against omissions on the original simple-content child, including which original union member each literal selects. [Adoption and verification](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
+
+## Union attribute default preflight - 8 December 2026
+
+The fixed-attribute implementation is pushed at 482ac463. The local memberType024 preflight isolates omitted defaults on the original simple-content child and confirms supplied union value kinds and ordering through both facades. Next qualify omitted child attribute facts with original named-member provenance and detached export. [Controls and evidence](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)
