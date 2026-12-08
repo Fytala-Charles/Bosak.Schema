@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The open042 preflight is pushed in 1e49e941. The local base implementation admits its original named lax interleave with a bare empty sequence. The frozen sample remains at 40 matches in 79 cases. Next qualify the narrower restriction under the declaring source default. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-BASE-RC-REPLAY.json)
+The open042 interleave base is pushed in 65c93e84. The local separately named restriction narrows its base wildcard under the declaring source default. The frozen sample remains at 40 matches in 79 cases. Next bind the redefine's self-base to the original included type. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-RESTRICTION-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The open042 preflight is pushed in 1e49e941. The local base implementation admits its original named lax interleave with a bare empty sequence. The frozen sample remains at 40 matches in 79 cases. Next qualify the narrower restriction under the declaring source default. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-BASE-RC-REPLAY.json)
+The open042 interleave base is pushed in 65c93e84. The local separately named restriction narrows its base wildcard under the declaring source default. The frozen sample remains at 40 matches in 79 cases. Next bind the redefine's self-base to the original included type. [Replay](schema-rc-readiness/REDEFINE-OPEN-CONTENT-RESTRICTION-RC-REPLAY.json)

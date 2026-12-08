@@ -264,3 +264,7 @@ The open042 controls separate the nonempty redefine guard, the original interlea
 ### Named lax interleave on the original empty-sequence base
 
 The open042 base compiles through the include control with its original empty sequence. It retains the broader wildcard needed to test restriction later. The frozen sample remains at 40 matches in 79 cases. Next qualify a separately named restriction of the base and verify that the source default narrows its wildcard. [Scope and verification](REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+### Empty restriction under a source-document suffix default
+
+The materialized open042 restriction now accepts the original valid instance and rejects the original invalid instance. Its wildcard narrows the named interleave base, which retains its original identity. The frozen sample remains at 40 matches in 79 cases. Next bind the actual redefine's self-base to the original included type and replay the unchanged schema pair. [Scope and verification](REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)

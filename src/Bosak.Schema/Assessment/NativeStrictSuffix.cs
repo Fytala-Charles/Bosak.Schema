@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.8   | 06-12-2026     | Bind and project a required local skip particle.                                         |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Resolve bounded source-document defaults before flattening includes.                      |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Recognize overrides before a schema default suffix.                                     |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Project a source default onto a bare empty complex-content restriction.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -87,6 +88,20 @@ internal sealed partial class NativeDecimalSchema
         return declaration;
     }
 
+    private static XElement? ReadEmptyComplexContentRestriction(XElement owner)
+    {
+        if (owner.Attribute("name") is null ||
+            Elements(owner) is not [var content] || content.Name != Xs + "complexContent" ||
+            Elements(content) is not [var restriction] || restriction.Name != Xs + "restriction" ||
+            restriction.Element(Xs + "sequence") is not { } sequence || Elements(sequence).Count != 0)
+            return null;
+
+        var members = Elements(restriction);
+        return members is [var first] && first == sequence ||
+            members is [var open, var following] && open.Name == Xs + "openContent" && following == sequence
+            ? restriction : null;
+    }
+
     private static void ProjectCatalogDefaultSuffix(XElement component, XElement declaration)
     {
         foreach (var owner in component.DescendantsAndSelf(Xs + "complexType"))
@@ -94,6 +109,14 @@ internal sealed partial class NativeDecimalSchema
             if (owner.Element(Xs + "openContent") is not null ||
                 Elements(owner) is [var content] && content.Name == Xs + "simpleContent")
                 continue;
+
+            if (owner == component && ReadEmptyComplexContentRestriction(owner) is { } restriction)
+            {
+                if (restriction.Element(Xs + "openContent") is null &&
+                    Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is "true" or "1")
+                    ProjectSuffix(restriction);
+                continue;
+            }
 
             Require(Elements(owner) is [var particle] && particle.Name == Xs + "sequence",
                 "Catalog default suffix requires a bare sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -107,9 +130,11 @@ internal sealed partial class NativeDecimalSchema
             Require(owner == component && empty && !mixed ||
                 component.Name == Xs + "element" && owner.Parent == component && mixed && !empty,
                 "Catalog default suffix owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            owner.AddFirst(new XElement(Xs + "openContent", new XAttribute("mode", "suffix"),
-                new XElement(declaration.Element(Xs + "any")!)));
+            ProjectSuffix(owner);
         }
+
+        void ProjectSuffix(XElement owner) => owner.AddFirst(new XElement(Xs + "openContent",
+            new XAttribute("mode", "suffix"), new XElement(declaration.Element(Xs + "any")!)));
     }
 
     private static XElement? FindDefaultOpenContentEmptyOwner(List<XElement> globals)

@@ -61,6 +61,7 @@
 //                      | Charles Korthout | 0.129 | 08-12-2026     | Compile an unbounded NOTATION choice record within the scalar budget.                   |
 //                      | Charles Korthout | 0.130 | 08-12-2026     | Share NOTATION choice source checks with direct override assembly.                      |
 //                      | Charles Korthout | 0.131 | 08-12-2026     | Admit named lax interleave with its original bare empty sequence.                       |
+//                      | Charles Korthout | 0.132 | 08-12-2026     | Preserve the base of an empty open-content restriction.                                 |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -1331,11 +1332,15 @@ internal sealed partial class NativeDecimalSchema
             Attributes(complex, "name");
             Attributes(content);
             Attributes(restriction, "base");
+            var baseName = ResolveTypeName(restriction, "base");
+            if (ReadEmptyComplexContentRestriction(complex) is not null &&
+                definitions.TryGetValue(baseName, out var openBase) && openBase.Element(Xs + "openContent") is not null)
+                return CompileEmptyOpenContentRestriction(root, restriction, baseName, Resolve(baseName));
+
             var sequence = Single(restriction, "sequence");
             Require(Elements(content).Count == 1 && Elements(restriction).Count == 1,
                 "Sequence restriction requires only a direct sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
 
-            var baseName = ResolveTypeName(restriction, "base");
             Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
                 Elements(baseDefinition) is [var baseSequence, var baseAttribute] &&
                 baseSequence.Name == Xs + "sequence" && baseAttribute.Name == Xs + "attribute",
@@ -1369,6 +1374,41 @@ internal sealed partial class NativeDecimalSchema
             {
                 NestedProfile = true,
                 AttributeUses = basePlan.AttributeUses
+            };
+        }
+
+        NativeDecimalSchema CompileEmptyOpenContentRestriction(NativeDeclaration root, XElement restriction,
+            XName baseName, NativeDecimalSchema basis)
+        {
+            Require(basis.Interleave is { IsLax: true } && basis.Children.IsEmpty && basis.AttributeUses.IsEmpty &&
+                !basis.Root.Type.MixedContent && basis.AttributeWildcard is null,
+                "Empty open-content restriction requires a named lax interleave base.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(restriction.Element(Xs + "sequence")!);
+
+            NativeSuffixOpenContent? suffix = null;
+            if (restriction.Element(Xs + "openContent") is { } openContent)
+            {
+                Attributes(openContent, "mode");
+                Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix",
+                    "Empty open-content restriction requires a suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var wildcard = Single(openContent, "any");
+                Attributes(wildcard, "namespace", "processContents");
+                var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+                Require(constraint.IsLax && constraint.Mode == "enumeration",
+                    "Restricted suffix requires a finite lax namespace set.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Check(constraint.Namespaces.All(basis.Interleave!.Allows),
+                    "Restricted suffix namespaces must be allowed by the base wildcard.");
+                suffix = new NativeSuffixOpenContent(constraint);
+            }
+
+            var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                derivationBase: basis.Root.Type, isComplexRestriction: true) { EmptyContent = suffix is null };
+            return new NativeDecimalSchema(
+                new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
+            {
+                NestedProfile = true,
+                StrictSuffix = suffix
             };
         }
 

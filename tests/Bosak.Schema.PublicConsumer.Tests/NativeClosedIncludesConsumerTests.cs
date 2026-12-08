@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Verify unbounded NOTATION choice selection and assessment limits.                        |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Replay original NOTATION override fixtures and branch controls.                         |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Verify the original lax interleave base and its namespace boundaries.                    |
+//                      | Charles Korthout | 0.14  | 08-12-2026     | Verify source default narrowing on an empty open-content restriction.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -163,6 +164,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(UnboundedNotationChoiceCases))]
  [MemberData(nameof(DirectNotationOverrideCases))]
  [MemberData(nameof(EmptySequenceInterleaveCases))]
+ [MemberData(nameof(RestrictedDefaultSuffixCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -539,5 +541,45 @@ public sealed class NativeClosedIncludesConsumerTests
 
      yield return ["include-original-base/two-foreign-children", request,
          "<doc><a/><b><x xmlns='urn:one'>one</x><y xmlns='urn:two'>two</y></b></doc>", "Valid"];
+ }
+
+ /// <summary>Provides the materialized restriction and its source default controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> RestrictedDefaultSuffixCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineOpenContent", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var group = requests["materialized-restriction-with-default"];
+     var rootUri = group.GetProperty("rootUri").GetString()!;
+     var catalog = ReadCatalog(group);
+     var targetUri = catalog.Keys.Single(uri => uri != rootUri);
+     XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+     var target = XElement.Parse(ReadCatalog(requests["include-original-base"])[targetUri]);
+     var basis = target.Elements(xs + "complexType").Single(type => (string?)type.Attribute("name") == "beta");
+     basis.SetAttributeValue("name", "betaBase");
+     catalog[targetUri] = target.ToString(SaveOptions.DisableFormatting);
+     var request = JsonSerializer.Serialize(new { rootUri, documents = catalog });
+
+     foreach (var item in group.GetProperty("cases").EnumerateArray())
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/valid", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id, request, item.GetProperty("instance").GetString()!, expected];
+     }
+
+     const string allowed = "<doc><a/><b><extra xmlns='http://open.com/'/></b></doc>";
+     yield return ["restricted-default-rejects-unrelated-namespace", request,
+         "<doc><a/><b><extra xmlns='urn:other'/></b></doc>", "Invalid"];
+     yield return ["restricted-default-rejects-local-namespace", request, "<doc><a/><b><extra/></b></doc>", "Invalid"];
+     yield return ["restricted-default-root-suffix", request,
+         "<doc><a/><b/><extra xmlns='http://open.com/'/></doc>", "Valid"];
+
+     var entry = XElement.Parse(catalog[rootUri]);
+     entry.Element(xs + "defaultOpenContent")!.SetAttributeValue("appliesToEmpty", "false");
+     catalog[rootUri] = entry.ToString(SaveOptions.DisableFormatting);
+     var closed = JsonSerializer.Serialize(new { rootUri, documents = catalog });
+     yield return ["restricted-default-excludes-empty", closed, allowed, "Invalid"];
+     yield return ["restricted-default-excludes-empty-valid", closed, "<doc><a/><b/></doc>", "Valid"];
  }
 }

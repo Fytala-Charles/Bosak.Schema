@@ -2096,3 +2096,7 @@ A direct same-namespace closed-catalog override can replace two notation declara
 ## Named lax interleave with a bare empty sequence - 8 December 2026
 
 A supported named complex type with implicit lax interleave may explicitly contain a bare empty sequence. Both native facades preserve the original type and apply the existing wildcard namespace and assessment limits. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Named empty restriction of a lax interleave base - 8 December 2026
+
+A closed same-namespace catalog can apply a source-local default suffix to a separately named empty-sequence restriction of a named lax interleave type. The finite suffix namespace set must fit within the base wildcard, and the derived type keeps its base link. The restriction remains closed when its source default does not apply to empty content. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
