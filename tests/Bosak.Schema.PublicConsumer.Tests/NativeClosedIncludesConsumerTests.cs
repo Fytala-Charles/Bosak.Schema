@@ -16,6 +16,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.3   | 08-12-2026     | Check explicit lax suffix isolation across an include.                                  |
 //                      | Charles Korthout | 0.4   | 08-12-2026     | Replay original document-scoped suffix cases and controls.                              |
+//                      | Charles Korthout | 0.5   | 08-12-2026     | Verify original override fixtures and competing default scopes.                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -146,13 +147,13 @@ public sealed class NativeClosedIncludesConsumerTests
  /// <param name="expected">Expected assessment outcome.</param>
  [Theory]
  [MemberData(nameof(DocumentScopedSuffixCases))]
+ [MemberData(nameof(DirectOverrideCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
      var root = payload.RootElement;
      var rootUri = root.GetProperty("rootUri").GetString()!;
-     var catalog = root.GetProperty("documents").EnumerateObject()
-         .ToDictionary(item => item.Name, item => item.Value.GetString()!, StringComparer.Ordinal);
+     var catalog = ReadCatalog(root);
      var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
      var compiled = NativeSchemaSession.Create(rootUri, catalog, Options);
      Assert.True(compiled.Outcome.ToString() == "Valid", id + ": " + JsonSerializer.Serialize(compiled.Diagnostics));
@@ -170,4 +171,48 @@ public sealed class NativeClosedIncludesConsumerTests
      if (dataDocument is not null)
          Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataDocument.ExportXml())));
  }
+
+ /// <summary>Provides original override fixtures and controls that distinguish replacement and default scope.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> DirectOverrideCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideOpenContent", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var original = requests["Open/open043"];
+     foreach (var instance in original.GetProperty("cases").EnumerateArray())
+     {
+         var expected = instance.GetProperty("expected").GetString() == "valid" ? "Valid" : "Invalid";
+         yield return [instance.GetProperty("id").GetString()!, original.GetRawText(),
+             instance.GetProperty("instance").GetString()!, expected];
+     }
+
+     const string entryExtra = "<doc><a/><b><extra xmlns='http://open.com/'/></b></doc>";
+     var rootUri = original.GetProperty("rootUri").GetString()!;
+     var originalCatalog = ReadCatalog(original);
+     yield return ["override-entry-default-beta-extra", original.GetRawText(), entryExtra, "Invalid"];
+     var targetDefault = requests["override-target-default-beta"];
+     yield return ["override-target-default-beta-extra", targetDefault.GetRawText(),
+         targetDefault.GetProperty("cases")[0].GetProperty("instance").GetString()!, "Valid"];
+     yield return ["override-target-default-entry-namespace-beta", targetDefault.GetRawText(), entryExtra, "Invalid"];
+
+     var oldChildCase = requests["include-without-replacement-old-beta"];
+     var targetUri = originalCatalog.Keys.Single(uri => uri != rootUri);
+     originalCatalog[targetUri] = ReadCatalog(oldChildCase)[targetUri];
+     var oldInstance = oldChildCase.GetProperty("cases")[0].GetProperty("instance").GetString()!;
+     var replacementRequest = JsonSerializer.Serialize(new { rootUri, documents = originalCatalog });
+     yield return ["override-replaces-required-child", replacementRequest, "<doc><a/><b/></doc>", "Valid"];
+     yield return ["override-removes-old-child", replacementRequest, oldInstance, "Invalid"];
+
+     var unmatchedEntry = XElement.Parse(originalCatalog[rootUri]);
+     XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+     unmatchedEntry.Element(xs + "override")!.Element(xs + "complexType")!.SetAttributeValue("name", "unmatched");
+     originalCatalog[rootUri] = unmatchedEntry.ToString(SaveOptions.DisableFormatting);
+     var unmatchedRequest = JsonSerializer.Serialize(new { rootUri, documents = originalCatalog });
+     yield return ["override-ignores-unmatched-replacement", unmatchedRequest, oldInstance, "Valid"];
+ }
+
+ private static Dictionary<string, string> ReadCatalog(JsonElement request) =>
+     request.GetProperty("documents").EnumerateObject()
+         .ToDictionary(item => item.Name, item => item.Value.GetString()!, StringComparer.Ordinal);
 }

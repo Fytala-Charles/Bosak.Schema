@@ -204,3 +204,7 @@ The next focused preflight is open043. Compare its original catalog with control
 ### Override and default open-content preflight
 
 The original open043 pair remains unsupported. In 13 diagnostic controls, materializing the replacement in the target makes the original empty beta shape assess and exposes which schema default applies. A different target wildcard namespace distinguishes the two possible default sources. [Controls and next implementation contract](OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+### Direct named complex-type override
+
+The bounded same-namespace override now matches both original open043 outcomes. The frozen candidate replay has 30 matches in 79 cases, with 42 assembly refusals and seven compile refusals. The next preflight is over012, which replaces a complex type with a three-integer sequence used by an unbounded particle. Materialize the replacement in the target to distinguish sequence compilation and occurrence limits from override assembly. [Replay and binary hashes](OVERRIDE-OPEN-CONTENT-RC-REPLAY.json)

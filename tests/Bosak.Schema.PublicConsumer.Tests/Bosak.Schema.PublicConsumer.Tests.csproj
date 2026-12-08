@@ -117,4 +117,5 @@
 <ItemGroup><None Include="../TestData/ConditionalInclusion/**" Link="TestData/ConditionalInclusion/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/msData/schema/schE4.xsd;../../docs/expanded-conformance/cohort2/upstream/msData/schema/schE4.xml" Link="TestData/LocationFreeImports/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-PROBE-REQUEST.json" Link="TestData/DocumentScopedOpenContent/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-OPEN-CONTENT-PROBE-REQUEST.json" Link="TestData/OverrideOpenContent/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

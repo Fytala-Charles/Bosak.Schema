@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Inherit the schema suffix on a bare mixed sequence                                     |
 //                      | Charles Korthout | 0.8   | 06-12-2026     | Bind and project a required local skip particle.                                         |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Resolve bounded source-document defaults before flattening includes.                      |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Recognize overrides before a schema default suffix.                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -72,7 +73,7 @@ internal sealed partial class NativeDecimalSchema
         Check(defaults.Length == 1, "Only one default open content declaration is allowed per schema document.");
         var declaration = defaults[0];
         Require(members.TakeWhile(member => member != declaration).All(member =>
-            member.Name == Xs + "include" || member.Name == Xs + "redefine"),
+            member.Name == Xs + "include" || member.Name == Xs + "redefine" || member.Name == Xs + "override"),
             "The catalog default suffix must precede global declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
         Attributes(declaration, "mode", "appliesToEmpty");
         var mode = Collapse((string?)declaration.Attribute("mode") ?? "interleave");

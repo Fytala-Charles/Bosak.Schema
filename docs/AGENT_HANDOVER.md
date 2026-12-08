@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The frozen 79-case replay is pushed in e684f28d. The local open043 preflight isolates directive handling, named replacement and default scope. Next qualify direct same-namespace override before applying the transformed target default. [Preflight](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
+The open043 preflight is pushed in 27ebdd4f. The local bounded override matches both original fixtures and brings the frozen sample to 30 matches in 79 cases. Next isolate over012 with the transformed three-integer type and its unbounded owner. [Replay](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2425,4 +2425,4 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
-The frozen 79-case replay is pushed in e684f28d. The local open043 preflight isolates directive handling, named replacement and default scope. Next qualify direct same-namespace override before applying the transformed target default. [Preflight](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
+The open043 preflight is pushed in 27ebdd4f. The local bounded override matches both original fixtures and brings the frozen sample to 30 matches in 79 cases. Next isolate over012 with the transformed three-integer type and its unbounded owner. [Replay](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-RC-REPLAY.json)

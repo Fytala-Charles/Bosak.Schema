@@ -2060,3 +2060,7 @@ Both native facades accept a matching lax wildcard child on a named type with an
 ## Document-scoped default lax suffix - 8 December 2026
 
 A closed same-namespace catalog can apply a lax default suffix on a named empty-sequence type and a supported inline mixed root sequence from the declaring document. An included source may declare its own default. A default from the including document leaves types declared in an included source without a default closed. [Scope and upstream replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Direct catalog override of a named complex type - 8 December 2026
+
+A closed same-namespace catalog can replace a named complex type with a bare empty sequence through a single entry-schema override. The replacement uses the transformed target's default open content. The target's other declarations remain in scope. [Scope and replay](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
