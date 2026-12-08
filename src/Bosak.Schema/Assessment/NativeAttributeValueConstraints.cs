@@ -28,6 +28,7 @@
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Apply optional implicit fixed attribute values on their original child.                  |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
+//                      | Charles Korthout | 0.18  | 08-12-2026     | Apply omitted optional grouped fixed values on their original child.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -146,12 +147,13 @@ internal sealed partial class NativeDecimalSchema
       { Declaration = use, IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
 
- private NativeElementState? TryAssessOmittedImplicitFixedAttribute(NativeDeclaration use, NativeType ownerType,
+ private NativeElementState? TryAssessOmittedImplicitFixedAttribute(NativeDeclaration use, NativeDecimalSchema plan,
      NativePatternBudget budget, XElement owner)
  {
-  if (ownerType is not { Name: not null, EmptyContent: true } || use.NamespaceUri.Length == 0 ||
+  if (plan.Root.Type is not { Name: not null, EmptyContent: true } || use.NamespaceUri.Length == 0 ||
       !ReferenceEquals(use, use.CanonicalDeclaration) || !IsAnySimpleType(use.Type) ||
-      use.ValueConstraint is not { IsFixed: true, LexicalForm: { } lexical })
+      use.ValueConstraint is not { IsFixed: true, LexicalForm: { } lexical } ||
+      plan.AttributeUses.Length != 1 && !AdmitsGroupedComplexChoiceBranch(plan))
    return null;
 
   return AssessAttributeValue(lexical, use, budget, owner) with

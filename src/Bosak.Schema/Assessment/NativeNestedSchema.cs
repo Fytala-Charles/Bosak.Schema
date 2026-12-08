@@ -133,6 +133,7 @@
 //                      | Charles Korthout | 0.117 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 //                      | Charles Korthout | 0.118 | 08-12-2026     | Apply optional implicit fixed attribute values on their original child.                  |
 //                      | Charles Korthout | 0.119 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
+//                      | Charles Korthout | 0.120 | 08-12-2026     | Apply omitted optional grouped fixed values on their original child.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1787,7 +1788,7 @@ internal sealed partial class NativeDecimalSchema
                     }
                     else if (ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "nil") is null &&
                         (OmittedLocalAttributeDefault(use, effectiveType, plan.allowsMultipleIdDefaults) ??
-                            (plan.AttributeUses.Length == 1 ? TryAssessOmittedImplicitFixedAttribute(use, effectiveType, patternBudget, element) : null)) is { } supplied)
+                            TryAssessOmittedImplicitFixedAttribute(use, plan, patternBudget, element)) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);
                 }

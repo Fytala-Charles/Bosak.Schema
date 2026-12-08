@@ -2036,3 +2036,7 @@ Both facades assess the explicitly typed grouped choice shape. Supplied fixed te
 ## Implicit xs:anySimpleType in grouped choice attributes - 8 December 2026
 
 Both facades expose the supplied values of the admitted implicit local and group-declared attributes as xs:untypedAtomic under their canonical xs:anySimpleType declarations. Fixed lexical equality and both global references retain the existing checks. [Scope and verification](schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional grouped fixed attributes on named children - 8 December 2026
+
+Both facades expose the schema-supplied optional grouped fixed value on the admitted child route and export it with the original attribute namespace. Supplied attributes and markup are retained. [Scope and verification](schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)

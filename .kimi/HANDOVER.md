@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The grouped-choice implementation is pushed at ca736d44. The local candidate validates matching controls and rejects the original attLb005. Next qualify omission of the optional grouped fixed attribute. [Adoption and verification](../docs/schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+The grouped implicit-type implementation is pushed at 1ce92f97. The local candidate qualifies optional grouped omission and qualified export. Next isolate the unbounded item sequence in addD001. [Adoption and verification](../docs/schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

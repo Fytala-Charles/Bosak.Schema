@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Verify omitted implicit fixed attribute type and qualified export.                       |
 //                      | Charles Korthout | 0.19  | 08-12-2026     | Verify grouped choice attribute ownership and global reference identity.                |
 //                      | Charles Korthout | 0.20  | 08-12-2026     | Verify implicit grouped and direct attribute types through both facades.                |
+//                      | Charles Korthout | 0.21  | 08-12-2026     | Verify grouped implicit omission and detached child export.                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -690,7 +691,12 @@ public sealed class NativeSchemaAdapterTests
     [Fact]
     public void GroupedComplexChoice_PreservesImplicitAnySimpleType() => AssertGroupedComplexChoice(implicitTypes: true);
 
-    private static void AssertGroupedComplexChoice(bool implicitTypes)
+    /// <summary>Checks omitted grouped fixed values on the original child and after detached export.</summary>
+    [Fact]
+    public void GroupedComplexChoice_ExportsOmittedImplicitFixedValue() =>
+        AssertGroupedComplexChoice(implicitTypes: true, omitFixed: true);
+
+    private static void AssertGroupedComplexChoice(bool implicitTypes, bool omitFixed = false)
     {
         const string explicitSchema = """
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c" xmlns:c="urn:c">
@@ -712,8 +718,9 @@ public sealed class NativeSchemaAdapterTests
             </xs:schema>
             """;
         var schema = implicitTypes ? explicitSchema.Replace(" type=\"xs:string\"", "", StringComparison.Ordinal) : explicitSchema;
-        const string matching = "<c:doc xmlns:c='urn:c' c:ga1='17'><c:elem c:ga2='23' c:fixed='abc' local1='text' other='more'/></c:doc>";
-        using var fixture = new NodeData.Fixture(schema, matching);
+        const string matching = "<c:doc xmlns:c='urn:c' c:ga1='17'><c:elem c:ga2='23' c:fixed='abc' local1='text' other='more'><!--keep--></c:elem></c:doc>";
+        var instance = omitFixed ? matching.Replace(" c:fixed='abc'", "", StringComparison.Ordinal) : matching;
+        using var fixture = new NodeData.Fixture(schema, instance);
         Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
         Assert.Same(fixture.Provider.ResolveType(new("urn:c", "Branch"), default).Value,
             fixture.Assessment.ElementFacts[1].Type);
@@ -727,6 +734,8 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal(0, Assert.Single(grouped.OwnerElementPath));
         Assert.Same(grouped.NativeDeclaration, grouped.NativeDeclaration.CanonicalDeclaration);
         Assert.Equal("abc", grouped.NativeDeclaration.ValueConstraint!.LexicalForm);
+        Assert.Equal(omitFixed ? "abc" : null, grouped.SchemaSpecifiedText);
+        if (omitFixed) Assert.DoesNotContain("fixed=", fixture.Input.Root.ToXmlString());
         if (implicitTypes)
         {
             const string xsd = "http://www.w3.org/2001/XMLSchema";
@@ -753,8 +762,8 @@ public sealed class NativeSchemaAdapterTests
             Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
             Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
         }
-        var a = native.Assess(matching, context);
-        var b = data.Assess(matching, context);
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
         using var nativeDocument = a.Value;
         using var dataDocument = b.Value;
         Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
@@ -762,8 +771,33 @@ public sealed class NativeSchemaAdapterTests
         Assert.Equal(17, (int)nativeDocument!.ReadAttribute(0).Value.IntegerValue);
         Assert.Equal(23, (int)dataDocument!.ReadAttribute([0], "urn:c", "ga2").IntegerValue);
         Assert.Equal("abc", dataDocument.ReadAttribute([0], "urn:c", "fixed").StringValue);
-        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
-        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        if (omitFixed)
+        {
+            foreach (var exported in new[] { nativeExport, dataExport })
+            {
+                var rootElement = XElement.Parse(exported);
+                var owner = Assert.Single(rootElement.Elements());
+                Assert.Null(rootElement.Attribute(XName.Get("fixed", "urn:c")));
+                Assert.Equal("abc", (string?)owner.Attribute(XName.Get("fixed", "urn:c")));
+                Assert.Equal("23", (string?)owner.Attribute(XName.Get("ga2", "urn:c")));
+                Assert.Equal("text", (string?)owner.Attribute("local1"));
+                Assert.Equal("more", (string?)owner.Attribute("other"));
+                Assert.Equal("keep", Assert.IsType<XComment>(Assert.Single(owner.Nodes())).Value);
+            }
+            var reopenedNative = native.Assess(nativeExport, context);
+            var reopenedData = data.Assess(dataExport, context);
+            using var reopenedNativeDocument = reopenedNative.Value;
+            using var reopenedDataDocument = reopenedData.Value;
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+        }
+        else
+        {
+            Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeExport)));
+            Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataExport)));
+        }
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

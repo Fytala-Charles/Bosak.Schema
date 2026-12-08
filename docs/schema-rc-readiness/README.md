@@ -162,3 +162,7 @@ The explicitly typed attLb005 choice controls now assess through both facades. T
 ## Grouped implicit attribute candidate
 
 The original attLb005 now reports Invalid through both facades for its unequal supplied grouped fixed value. The fresh source audit reaches twenty-five matches in 79 cases. Next qualify omission of the optional grouped fixed attribute and detached export on its original owner. [Adoption and verification](GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Grouped optional fixed attribute candidate
+
+Both facades now apply omitted grouped fixed values on the original child and export the qualified attribute. The fresh source audit stays at twenty-five matches in 79 cases. Next isolate addD001, which combines an unbounded nested item sequence and omitted country fixed attributes. [Adoption and verification](GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)

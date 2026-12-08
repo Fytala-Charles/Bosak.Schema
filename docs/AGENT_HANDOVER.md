@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current grouped implicit attribute checkpoint](#implicit-xsanysimpletype-in-grouped-choice-attributes---8-december-2026) for the pushed commit and the next step.
+See the [current grouped fixed attribute checkpoint](#omitted-optional-grouped-fixed-attributes-on-named-children---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2402,3 +2402,7 @@ The attLb005 preflight is pushed at ea6fdd00. The local candidate validates the 
 ## Implicit xs:anySimpleType in grouped choice attributes - 8 December 2026
 
 The explicitly typed grouped-choice implementation is pushed at ca736d44. The local candidate reports Invalid for the original attLb005 and validates the three matching controls. The fresh audit reaches twenty-five matches in 79 cases. Next qualify the omitted optional grouped fixed value and qualified detached export. [Adoption and verification](schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional grouped fixed attributes on named children - 8 December 2026
+
+The grouped implicit-type implementation is pushed at 1ce92f97. The local candidate validates omitted optional grouped fixed values and exports the attribute on its original child. Next isolate the unbounded nested item sequence and country fixed attributes in addD001. [Adoption and verification](schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
