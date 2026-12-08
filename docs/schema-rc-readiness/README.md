@@ -280,3 +280,7 @@ The attgC037 controls confirm that the original and added attribute groups work 
 ### Direct attribute-group redefine with an added group
 
 The unchanged attgC037 fixture now matches through both facades. The frozen source replay reaches 43 matches in 79 cases, with 29 assembly refusals and seven compile refusals. Next isolate stZ032, where a single simple-type redefine narrows an integer enumeration. [Replay and binary hashes](REDEFINE-ATTRIBUTE-GROUP-RC-REPLAY.json)
+
+### Integer enumeration redefine preflight
+
+The stZ032 controls confirm that the original relative namespace works and that the materialized integer restriction narrows its actual base enumeration. The original nonempty redefine still stops during assembly. [Controls and next implementation contract](REDEFINE-INTEGER-ENUMERATION-NEXT-CONTRACT.md)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The attgC037 preflight is pushed in 2f7a189b. Local attribute-group redefine support validates the unchanged fixture and brings the frozen sample to 43 matches in 79 cases. Next isolate the integer enumeration redefine in stZ032. [Replay](../docs/schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-RC-REPLAY.json)
+The bounded attgC037 implementation is pushed in 86690566. The local stZ032 preflight confirms that the relative namespace and inherited integer enumeration already work when the base is separately bound. Next qualify the direct simple-type redefine. [Preflight](../docs/schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
