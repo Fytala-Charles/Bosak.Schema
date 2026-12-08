@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
+//                      | Charles Korthout | 0.11  | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -68,16 +69,35 @@ internal sealed partial class NativeDecimalSchema
  private static bool IsBuiltInId(NativeType type) =>
   type.Name == "ID" && type.NamespaceUri == Xs.NamespaceName && type.TextKind == NativeTextKind.ID;
 
- private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType)
+ private static XElement? FindNamedRootIdDefault(XElement complex, NativeDeclaration owner, NativeDeclaration? child,
+     XElement[] attributes)
+ {
+  if (owner.Type.Name is null || owner.Type.MixedContent ||
+      complex.Parent?.Name != Xs + "schema" || complex.Parent.Attribute("defaultAttributes") is not null ||
+      child is not { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null,
+          Type: { Name: "IDREF", NamespaceUri: "http://www.w3.org/2001/XMLSchema", TextKind: NativeTextKind.IDREF } } ||
+      !ReferenceEquals(child, child.CanonicalDeclaration) ||
+      attributes is not [var attribute] || attribute.Name != Xs + "attribute" ||
+      attribute.Attribute("ref") is not null || attribute.Attribute("default") is null)
+   return null;
+
+  return attribute;
+ }
+
+ private static NativeElementState? OmittedLocalIdDefault(NativeDeclaration use)
  {
   if (use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
       use.ValueConstraint is not { IsFixed: false, LexicalForm: { } lexical, Text: { } text } ||
       !IsBuiltInId(use.Type))
-   return ownerType.AllowsLocalUnionAttributeDefaults ? OmittedLocalUnionAttributeDefault(use) : null;
+   return null;
 
   return new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
       { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
+
+ private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType) =>
+  ownerType.AllowsLocalUnionAttributeDefaults ? OmittedLocalUnionAttributeDefault(use) :
+  ownerType.ContentType is not null ? OmittedLocalIdDefault(use) : null;
 
  private static NativeElementState? OmittedLocalUnionAttributeDefault(NativeDeclaration use)
  {

@@ -1992,3 +1992,7 @@ The admitted direct root sequence can use a sole unbounded global reference to a
 ## Optional local ID defaults on referenced simple-content children - 8 December 2026
 
 Both facades expose the schema-supplied xs:ID on the admitted child route and export its retained lexical form. The validation-root ID table counts the default against the original owner, so collisions with supplied IDs or with defaults on other children report Invalid. [Scope and verification](schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Optional local ID defaults on named validation roots - 8 December 2026
+
+Both facades expose an omitted optional local ID default on the admitted named root with one required local xs:IDREF child. The default binds to the original root and detached export writes its lexical form. Supplied IDs take precedence, and unbound child references report Invalid. [Scope and verification](schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)

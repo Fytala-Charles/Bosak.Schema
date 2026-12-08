@@ -1,0 +1,7 @@
+# Optional local ID defaults on named validation roots
+
+Adopts XSD 1.1 Structures sections 3.4.5.1, 3.3.4.5 and 3.17.5.2 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. The slice covers an admitted named complex validation root with a sole required local xs:IDREF child and one optional unqualified local xs:ID default. The schema-supplied ID binds to the original root and is included in detached export. A supplied root ID takes precedence. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now compile the original s3_3_4ii23 and report Invalid for its unbound reference. The matching omission control validates and exports the root default. Supplied IDs retain precedence, including the control whose reference matches the supplied value. Only the original and the three corresponding ID-default controls change in the focused replay. The fresh source audit changes only s3_3_4ii23 and reaches eighteen matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](ROOT-ID-DEFAULT-REPLAY.json)
+
+All 32,854 Release tests passed, including 2,385 internal and 30,469 public consumer tests. The added proof covers the root-owned ID fact, captured input, supplied-ID precedence, required child validation, export and reassessment in both facades.

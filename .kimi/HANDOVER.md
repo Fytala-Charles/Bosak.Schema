@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The referenced-child ID-default implementation is pushed at ea430df6. The local s3_3_4ii23 preflight isolates the named-root ID default from the supplied child IDREF checks. Next qualify the root-owned schema-supplied ID. [Controls and evidence](../docs/schema-rc-readiness/ROOT-ID-DEFAULT-NEXT-CONTRACT.md)
+The named-root ID preflight is pushed at 9244c905. The local candidate qualifies the bound and unbound child IDREF outcomes in s3_3_4ii23. Next isolate the root-owned ID and IDREF defaults in s3_3_4v27. [Adoption and verification](../docs/schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

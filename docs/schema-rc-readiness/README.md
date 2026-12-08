@@ -94,3 +94,7 @@ The original id010 pair now matches the expected valid and invalid outcomes thro
 ## Named-root ID default preflight
 
 The s3_3_4ii23 replay confirms that supplied root IDs already resolve matching child references. A declared ID default is refused at compilation, and a string default reaches the root omission guard. [Controls and next implementation contract](ROOT-ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Named-root ID default candidate
+
+The original s3_3_4ii23 now reports Invalid through both facades and the control whose reference matches the default validates. The fresh source audit reaches eighteen matches in 79 cases. Next isolate s3_3_4v27, which places both an ID and an IDREF default on the same empty root. [Adoption and verification](ROOT-ID-DEFAULT-ADOPTION.md)

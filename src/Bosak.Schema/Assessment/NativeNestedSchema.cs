@@ -126,6 +126,7 @@
 //                      | Charles Korthout | 0.110 | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      | Charles Korthout | 0.111 | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
 //                      | Charles Korthout | 0.112 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
+//                      | Charles Korthout | 0.113 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1024,8 +1025,12 @@ internal sealed partial class NativeDecimalSchema
                     "Repeated complex sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             }
             Require(!members.Any(a => a.Name == Xs + "assert") || !members.Any(IsAttributeUseMember), "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
+            var localIdDefault = alternative is null && tail.Wildcard is null && tail.Assertions.Length == 0 &&
+                sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence
+                ? FindNamedRootIdDefault(complex, root, children[0], tail.Uses)
+                : null;
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
-                decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable);
+                decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable, localIdDefault);
             var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
                 locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
                 !root.Type.MixedContent &&

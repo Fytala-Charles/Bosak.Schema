@@ -141,6 +141,7 @@
 //                      | Charles Korthout | 1.100 | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 1.101 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 1.102 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
+//                      | Charles Korthout | 1.103 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -520,7 +521,11 @@ internal sealed partial class NativeDecimalSchema
             children.Add(ElementDeclaration(declaration, name, localType, min, max, namespaceUri));
         }
 
-        var attributeUses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+        var localIdDefault = !hasStrictSuffix && tail.Wildcard is null && assertionMembers.Length == 0
+            ? FindNamedRootIdDefault(complex, root, children.Count == 1 ? children[0] : null, attributeMembers)
+            : null;
+        var attributeUses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
+            booleanType, integerType, simple, cancellationToken, localIdDefault: localIdDefault);
 
         var assertionNames = children.Where(c => !c.Type.IsBoolean && !c.Type.IsInteger && !c.Type.IsDate && c.Type.CalendarKind is null && c.Type.InterchangeKind is null && !c.Type.IsCompound && !c.Type.IsUri && c.Type.FloatingKind is null && c.Type.DurationKind is null && c.Type.GregorianKind is null).Select(c => c.ExpandedName.ToString()).ToHashSet(StringComparer.Ordinal);
         var stringNames = stringType is null ? null : children.Where(c => c.Type.IsString).Select(c => c.ExpandedName.ToString()).ToHashSet(StringComparer.Ordinal);
@@ -784,6 +789,9 @@ internal sealed partial class NativeDecimalSchema
                         root.Attribute(Xsi + "nil") is null &&
                         TryAssessOmittedLocalFixedAttribute(use, patternBudget, root) is { } supplied)
                         attributeStates.Add(supplied);
+                    else if (ReferenceEquals(rootType, selected.Root.Type) && rootType!.ContentType is null &&
+                        root.Attribute(Xsi + "nil") is null && OmittedLocalIdDefault(use) is { } idDefault)
+                        attributeStates.Add(idDefault);
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
                 AssessStrictAttributeExtras(root, selected, attributeStates, [], 0, cancellationToken, patternBudget);
