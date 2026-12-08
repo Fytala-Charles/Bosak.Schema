@@ -2004,3 +2004,7 @@ Both facades expose schema-supplied values for the admitted pair of optional loc
 ## Optional local IDREFS defaults on anonymous empty roots - 8 December 2026
 
 Both facades expose the schema-supplied list through their attribute item readers on the admitted anonymous empty-root route. Validation checks each IDREF against the root table. Detached export writes the retained list spelling, and a supplied list takes precedence. [Scope and verification](schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)
+
+## Multiple local ID defaults on a named nested owner - 8 December 2026
+
+Both facades expose the schema-supplied ID facts on the admitted nested shape with two local ID uses and two required IDREF children. The original child owns both bindings, and detached export writes both lexical forms on that child. Supplied IDs retain precedence. [Scope and verification](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)

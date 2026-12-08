@@ -127,6 +127,7 @@
 //                      | Charles Korthout | 0.111 | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
 //                      | Charles Korthout | 0.112 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.113 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
+//                      | Charles Korthout | 0.114 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -278,6 +279,7 @@ internal sealed partial class NativeDecimalSchema
     private bool canExtendIntegerSequence;
     private bool directProductExtension;
     private int? extendedComplexCapacity;
+    private bool allowsMultipleIdDefaults;
     private bool sharedSequenceBudget;
     private bool boundedDeepSequence;
     private (NativeDeclaration Selector, NativeDeclaration Field)? boundedOuterKey;
@@ -1029,8 +1031,12 @@ internal sealed partial class NativeDecimalSchema
                 sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence
                 ? FindNamedRootIdDefault(complex, root, children[0], tail.Uses)
                 : null;
+            var allowMultipleIdDefaults = alternative is null && tail.Wildcard is null && tail.Assertions.Length == 0 &&
+                sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
+                AllowsMultipleNestedIdDefaults(complex, root, children, tail.Uses, attributeForm);
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
-                decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable, localIdDefault);
+                decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable,
+                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults);
             var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
                 locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
                 !root.Type.MixedContent &&
@@ -1046,6 +1052,7 @@ internal sealed partial class NativeDecimalSchema
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
                 extendedComplexCapacity = complexCapacity,
+                allowsMultipleIdDefaults = allowMultipleIdDefaults,
                 sharedSequenceBudget = sharedBudget,
                 boundedDeepSequence = directRootSequence && AdmitsBoundedDeepSequence(children, nestedReference is not null),
                 inheritedScalarAlternative = selector,
@@ -1767,7 +1774,7 @@ internal sealed partial class NativeDecimalSchema
                             inheritedInteger = state.IntegerValue;
                     }
                     else if (ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "nil") is null &&
-                        OmittedLocalAttributeDefault(use, effectiveType) is { } supplied)
+                        OmittedLocalAttributeDefault(use, effectiveType, plan.allowsMultipleIdDefaults) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);
                 }

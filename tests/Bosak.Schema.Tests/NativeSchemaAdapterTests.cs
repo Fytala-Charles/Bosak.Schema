@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Verify a root-owned ID default resolves its child reference.                            |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Verify paired ID and IDREF defaults in either declaration order.                        |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Verify schema-supplied IDREFS item identity, bindings and export.                        |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Verify multiple nested ID defaults and their original owner.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -341,6 +342,75 @@ public sealed class NativeSchemaAdapterTests
         var nativeExport = nativeDocument.ExportXml();
         var dataExport = dataDocument.ExportXml();
         var expected = XElement.Parse("<root id='abc' refs=' abc   abc '><!--keep--></root>");
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Verifies nested ID default ownership, binding, collision and detached export.</summary>
+    [Fact]
+    public void NamedNestedIdDefaults_BindReferencesOnOriginalOwner()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="IDs"><xs:sequence>
+                <xs:element name="first" type="xs:IDREF"/>
+                <xs:element name="second" type="xs:IDREF"/>
+              </xs:sequence>
+                <xs:attribute name="id1" type="xs:ID" default=" abc "/>
+                <xs:attribute name="id2" type="xs:ID" default="xyz"/>
+              </xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="owner" type="IDs" maxOccurs="2"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string owner = "<owner><first>abc</first><second>xyz</second></owner>";
+        const string matching = "<root>" + owner + "</root>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Equal(2, fixture.Assessment.DescendantAttributeFacts.Length);
+        Assert.DoesNotContain("id1=", fixture.Input.Root.ToXmlString());
+        var idType = fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "ID"), default).Value;
+        Assert.All(fixture.Assessment.DescendantAttributeFacts, fact =>
+        {
+            Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+            Assert.Same(fact.NativeDeclaration, fact.NativeDeclaration.CanonicalDeclaration);
+            Assert.Same(idType, Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems).TypeEvidence.ActualType);
+        });
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace(">abc<", ">missing<", StringComparison.Ordinal),
+            matching.Replace("<owner>", "<owner id1='other'>", StringComparison.Ordinal),
+            "<root>" + owner + owner + "</root>"
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("abc", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("xyz", nativeDocument.ReadDescendantAttribute(1).Value.StringValue);
+        Assert.Equal("abc", dataDocument!.ReadAttribute([0], "", "id1").StringValue);
+        Assert.Equal("xyz", dataDocument.ReadAttribute([0], "", "id2").StringValue);
+        var expected = XElement.Parse(matching.Replace("<owner>", "<owner id1=' abc ' id2='xyz'>", StringComparison.Ordinal));
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
         Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
         Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
         var reopenedNative = native.Assess(nativeExport, context);

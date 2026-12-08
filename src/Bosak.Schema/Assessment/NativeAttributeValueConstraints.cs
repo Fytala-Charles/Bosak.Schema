@@ -24,8 +24,10 @@
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
+//                      | Charles Korthout | 0.14  | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
+using System.Collections.Immutable;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 
@@ -100,15 +102,28 @@ internal sealed partial class NativeDecimalSchema
  {
   if (owner.Type.Name is null || owner.Type.MixedContent ||
       complex.Parent?.Name != Xs + "schema" || complex.Parent.Attribute("defaultAttributes") is not null ||
-      child is not { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null,
-          Type: { Name: "IDREF", NamespaceUri: "http://www.w3.org/2001/XMLSchema", TextKind: NativeTextKind.IDREF } } ||
-      !ReferenceEquals(child, child.CanonicalDeclaration) ||
+      child is null || !IsRequiredLocalIdRef(child) ||
       attributes is not [var attribute] || attribute.Name != Xs + "attribute" ||
       attribute.Attribute("ref") is not null || attribute.Attribute("default") is null)
    return null;
 
   return attribute;
  }
+
+ private static bool IsRequiredLocalIdRef(NativeDeclaration child) =>
+  child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
+  IsBuiltInIdRef(child.Type) && ReferenceEquals(child, child.CanonicalDeclaration);
+
+ private static bool AllowsMultipleNestedIdDefaults(XElement complex, NativeDeclaration owner,
+     ImmutableArray<NativeDeclaration> children, XElement[] attributes, string attributeForm) =>
+  owner.Type.Name is not null && !owner.Type.MixedContent &&
+  complex.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
+  children.Length == 2 && children.All(IsRequiredLocalIdRef) &&
+  attributes.Length == 2 && attributes.All(attribute =>
+      attribute.Name == Xs + "attribute" && attribute.Attribute("ref") is null &&
+      attribute.Attribute("type") is not null && ResolveTypeName(attribute) == Xs + "ID" &&
+      Collapse((string?)attribute.Attribute("use") ?? "optional") == "optional" &&
+      Form(attribute, "form", attributeForm) == "unqualified");
 
  private static NativeElementState? OmittedLocalIdentityDefault(NativeDeclaration use)
  {
@@ -124,9 +139,9 @@ internal sealed partial class NativeDecimalSchema
       { Declaration = use, IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
 
- private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType) =>
+ private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType, bool allowMultipleIdDefaults) =>
   ownerType.AllowsLocalUnionAttributeDefaults ? OmittedLocalUnionAttributeDefault(use) :
-  ownerType.ContentType is not null ? OmittedLocalIdentityDefault(use) : null;
+  ownerType.ContentType is not null || allowMultipleIdDefaults ? OmittedLocalIdentityDefault(use) : null;
 
  private static NativeElementState? OmittedLocalUnionAttributeDefault(NativeDeclaration use)
  {

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The IDREFS implementation is pushed at 1c78c6f6. The local s3_3_4ii25 replay isolates both nested ID defaults. Next qualify ID defaults on the original child owner and their references. [Controls and evidence](../docs/schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-NEXT-CONTRACT.md)
+The nested-ID preflight is pushed at 7252bdb8. The local candidate qualifies the bound and unbound child references in s3_3_4ii25. Next isolate the named mixed-content fixed-value fixture ctZ013b. [Adoption and verification](../docs/schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

@@ -118,3 +118,7 @@ The original idZ012 now reports Invalid through both facades and the matching-ID
 ## Multiple nested ID defaults preflight
 
 The s3_3_4ii25 replay isolates the compile and nested omission guards. Without defaults, both facades bind matching child references to the original owner through supplied IDs and reject unmatched references. [Controls and next implementation contract](NESTED-MULTIPLE-ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Multiple nested ID defaults candidate
+
+The original s3_3_4ii25 now reports Invalid through both facades and the control whose references match the defaults validates. The fresh source audit reaches twenty-one matches in 79 cases. Next isolate ctZ013b, where a global element has a fixed value and refers to a named mixed-content type. [Adoption and verification](NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)

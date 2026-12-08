@@ -1,0 +1,7 @@
+# Multiple local ID defaults on a named nested owner
+
+Adopts XSD 1.1 Structures sections 3.4.5.1, 3.3.4.5 and 3.17.5.2 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. This slice covers a named nested element-only sequence with two required local xs:IDREF children and two optional direct unqualified local xs:ID attributes. Defaults contribute values under their original owner before validation-root binding. Supplied attributes take precedence. Detached export writes each default on the owning child and preserves the captured input. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now compile the original s3_3_4ii25 and report Invalid for its unbound references. Matching-reference controls validate with one or both defaults, and a supplied override can leave a reference unbound. The original and seven default controls are the only changes among the 32 focused observations. The fresh source audit changes only s3_3_4ii25 and reaches twenty-one matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](NESTED-MULTIPLE-ID-DEFAULT-REPLAY.json)
+
+All 32,858 Release tests passed, including 2,389 internal and 30,469 public consumer tests. The added proof covers original child ownership and type, unbound references, collisions across distinct owners, detached export and reassessment in both facades.

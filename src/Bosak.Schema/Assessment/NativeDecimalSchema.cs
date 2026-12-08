@@ -144,6 +144,7 @@
 //                      | Charles Korthout | 1.103 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      | Charles Korthout | 1.104 | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 //                      | Charles Korthout | 1.105 | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
+//                      | Charles Korthout | 1.106 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -566,7 +567,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
         XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false,
-        XElement? localIdRefsDefault = null)
+        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -626,7 +627,7 @@ internal sealed partial class NativeDecimalSchema
             var type = ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,
                 allowIdentityDefault: ns.Length == 0 && attribute.Attribute("default") is not null &&
-                    (ReferenceEquals(attribute, localIdDefault) && IsBuiltInId(type) ||
+                    ((ReferenceEquals(attribute, localIdDefault) || allowMultipleIdDefaults) && IsBuiltInId(type) ||
                         ReferenceEquals(attribute, localIdRefsDefault) && IsBuiltInIdRefs(type) ||
                         allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))) });
         }
