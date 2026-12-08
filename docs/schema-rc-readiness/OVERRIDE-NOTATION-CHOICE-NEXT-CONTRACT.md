@@ -12,3 +12,9 @@ The unchanged over015 pair stops at the single-replacement assembly guard. Both 
 | Scalar-only choice with an unbounded string branch | Compilation refuses the unbounded occurrence before assessing either branch. |
 
 Next qualify a finite choice containing the existing named structuredDate branch and the scalar NOTATION branch, with separate cases for each branch and for an invalid mixed sequence. Then qualify the unbounded branch within the existing assessment resource limits and revisit multi-declaration override. The current controls establish validation outcomes for NOTATION values. They do not compare notation component handles or public identifier metadata.
+
+## Finite choice adoption
+
+The implementation adopts single-choice branch selection and occurrence validation in §§3.8.4 and 3.9.4 of the immutable [5 April 2012 XSD 1.1 Structures Recommendation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/). It covers one direct root choice with a scalar NOTATION branch or up to two occurrences of a named complex branch. The complex branch has three required anyType leaves and an optional NOTATION attribute. Each selected branch retains its original declaration. The unbounded form and multi-declaration override remain separate.
+
+The materialized finite choice passes both original instance expectations. The scalar branch accepts bez and rejects baz. Both mixed orders, an empty required choice and a third record are invalid. The two accepted record occurrences retain distinct physical attribute owner paths, and both facades read foo and bez from the corresponding owners. The frozen replay remains at 38 matches in 79 cases with all 158 observations unchanged. [Frozen replay](OVERRIDE-NOTATION-FINITE-CHOICE-RC-REPLAY.json)

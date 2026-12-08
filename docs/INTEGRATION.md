@@ -2080,3 +2080,7 @@ A direct same-namespace closed-catalog override can replace one global element w
 ## Bounded recursive global section through direct override - 8 December 2026
 
 A single global element can declare a required string child, an optional unbounded reference to itself and a required decimal attribute. The same shape can replace a global declaration through direct same-namespace override. Assessment reuses the declaration at every level and allows three recursive owner levels and sixteen owners. Larger instances report Unsupported. [Scope and verification](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)
+
+## Finite choice of named records or a NOTATION scalar - 8 December 2026
+
+A direct root choice can select a branch containing up to two occurrences of a named record with three required text-only anyType leaves and an optional NOTATION attribute, or a single scalar NOTATION branch. Both facades preserve the attribute owner paths of repeated records. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)

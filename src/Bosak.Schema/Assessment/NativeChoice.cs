@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Admit grouped fixed attributes and original integer references in a choice.              |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve owner paths for repeated occurrences of a complex choice branch.                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -34,6 +35,7 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private int? ChoiceMinimum { get; init; }
+    private bool finiteNotationChoice { get; init; }
     private int? RepeatedChoiceMaximum { get; init; }
     private const int RepeatedChoiceScalarLimit = 24;
 
@@ -180,8 +182,9 @@ internal sealed partial class NativeDecimalSchema
         var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
         Check(selected is not null, "No choice alternative matches the original expanded name.");
         Check(nodes.Length >= selected!.MinOccurs && nodes.Length <= selected.MaxOccurs, "Choice selected occurrence violation.");
-        foreach(var node in nodes)
+        for (var index = 0; index < nodes.Length; index++)
         {
+            var node = nodes[index];
             token.ThrowIfCancellationRequested();
             var actual = selected.MatchParticleName(node.Name);
             Check(actual is not null, "Choice mixes alternatives.");
@@ -195,7 +198,11 @@ internal sealed partial class NativeDecimalSchema
             }
             if (actual.Container is { } nested)
             {
-                AssessContainer(node, actual, nested, states, attributes, [0], token, budget, allowDeclarationAbsent: false);
+                if (plan.finiteNotationChoice)
+                    Require(node.Elements().All(child => !child.HasElements && child.Attributes().All(IsNamespaceOrLocationHint)),
+                        "Finite NOTATION choice record children must be text-only leaves.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                AssessContainer(node, actual, nested, states, attributes, [index], token, budget, allowDeclarationAbsent: false);
                 continue;
             }
             InstanceAttributes(node);Check(!node.HasElements, "Scalar choice alternative contains elements.");

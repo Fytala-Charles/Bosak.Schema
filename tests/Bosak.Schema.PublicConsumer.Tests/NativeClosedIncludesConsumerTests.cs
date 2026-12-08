@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct integer-facet override and preserved prefix scope.                        |
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Verify global date override and repeated reference outcomes.                            |
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Verify recursive section assessment and both occurrence budgets.                        |
+//                      | Charles Korthout | 0.10  | 08-12-2026     | Verify finite complex and NOTATION choice branches and owner paths.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -155,6 +156,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(IntegerFacetOverrideCases))]
  [MemberData(nameof(GlobalDateOverrideCases))]
  [MemberData(nameof(RecursiveSectionCases))]
+ [MemberData(nameof(FiniteNotationChoiceCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -402,5 +404,63 @@ public sealed class NativeClosedIncludesConsumerTests
          yield return [name + "/later-invalid-decimal", request,
              start + leaf + "<section nr='NaN'><head>Later</head></section>" + end, "Invalid"];
      }
+ }
+
+ /// <summary>Provides materialized finite choice fixtures and exclusive-selection controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> FiniteNotationChoiceCases()
+ {
+     var group = FiniteNotationChoiceRequest();
+     var request = group.GetRawText();
+     foreach (var item in group.GetProperty("cases").EnumerateArray())
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/valid", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id, request, item.GetProperty("instance").GetString()!, expected];
+     }
+
+     const string record = "<para nota='foo'><year>2010</year><month>05</month><day>11</day></para>";
+     yield return ["notation-choice-scalar", request, "<doc><bezzle>bez</bezzle></doc>", "Valid"];
+     yield return ["notation-choice-invalid-scalar", request, "<doc><bezzle>baz</bezzle></doc>", "Invalid"];
+     yield return ["notation-choice-mixed-branches", request, "<doc>" + record + "<bezzle>bez</bezzle></doc>", "Invalid"];
+     yield return ["notation-choice-reverse-mixed-branches", request, "<doc><bezzle>bez</bezzle>" + record + "</doc>", "Invalid"];
+     yield return ["notation-choice-max-two", request, "<doc>" + record + record + record + "</doc>", "Invalid"];
+     yield return ["notation-choice-required-branch", request, "<doc/>", "Invalid"];
+ }
+
+ /// <summary>Checks that repeated records retain their own NOTATION attribute owners.</summary>
+ [Fact]
+ public void FiniteNotationChoiceRetainsAttributeOwners()
+ {
+     var group = FiniteNotationChoiceRequest();
+     var rootUri = group.GetProperty("rootUri").GetString()!;
+     var xml = group.GetProperty("cases")[1].GetProperty("instance").GetString()!;
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var compiled = NativeSchemaSession.Create(rootUri, ReadCatalog(group), Options);
+     Assert.True(compiled.Outcome.ToString() == "Valid", JsonSerializer.Serialize(compiled.Diagnostics));
+     using var session = compiled.Value!;
+     var assessed = session.Assess(xml, context);
+     Assert.True(assessed.Outcome.ToString() == "Valid", JsonSerializer.Serialize(assessed.Diagnostics));
+     using var document = assessed.Value!;
+     Assert.Equal(2, document.DescendantAttributeCount);
+     Assert.Equal("foo", document.ReadDescendantAttribute(0).Value.QNameValue.LocalName);
+     Assert.Equal("bez", document.ReadDescendantAttribute(1).Value.QNameValue.LocalName);
+
+     var compiledData = NativeSchemaNodeDataSession.Create(rootUri, ReadCatalog(group), Options);
+     Assert.True(compiledData.Outcome.ToString() == "Valid", JsonSerializer.Serialize(compiledData.Diagnostics));
+     using var dataSession = compiledData.Value!;
+     var assessedData = dataSession.Assess(xml, context);
+     Assert.True(assessedData.Outcome.ToString() == "Valid", JsonSerializer.Serialize(assessedData.Diagnostics));
+     using var data = assessedData.Value!;
+     Assert.Equal("foo", data.ReadAttribute([0], "", "nota").QNameValue.LocalName);
+     Assert.Equal("bez", data.ReadAttribute([1], "", "nota").QNameValue.LocalName);
+ }
+
+ private static JsonElement FiniteNotationChoiceRequest()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideNotationChoice", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     return payload.RootElement.EnumerateArray().Single(row =>
+         row.GetProperty("id").GetString() == "materialized-all-finite-para").Clone();
  }
 }

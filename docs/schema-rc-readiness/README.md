@@ -244,3 +244,7 @@ The unchanged over006 pair now matches through both facades. The frozen source r
 ### NOTATION and choice override preflight
 
 The over015 materialized controls separate working NOTATION values from two choice compile guards. A finite sequence with the expanded enumeration matches the original pair. Even a single-occurrence choice still refuses the named complex branch. [Controls and next implementation contract](OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+### Finite choice of repeated records or a NOTATION scalar
+
+The materialized over015 choice now assesses through both facades with the record branch capped at two occurrences. Both select the same branch and enforce the record attribute values at their original positions. The frozen sample remains at 38 matches in 79 cases. Next qualify the unbounded branch with an explicit assessment budget before applying all four replacements. [Finite choice verification](OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
