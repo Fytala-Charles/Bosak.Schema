@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Admit grouped fixed attributes and original integer references in a choice.              |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -152,7 +153,7 @@ internal sealed partial class NativeDecimalSchema
 
         var localUses = plan.AttributeUses.Where(attribute => ReferenceEquals(attribute, attribute.CanonicalDeclaration)).ToArray();
         return localUses.Length == 4 && localUses.All(attribute => attribute is
-                { MinOccurs: 0, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } }) &&
+                { MinOccurs: 0, Type: { Name: "string" or "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } }) &&
             localUses.Count(attribute => attribute.ValueConstraint is not null) == 1 &&
             localUses.Any(attribute => attribute.NamespaceUri.Length != 0 && attribute.ValueConstraint is { IsFixed: true }) &&
             plan.AttributeUses.Where(attribute => !ReferenceEquals(attribute, attribute.CanonicalDeclaration))

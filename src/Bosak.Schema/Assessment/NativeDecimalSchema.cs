@@ -147,6 +147,7 @@
 //                      | Charles Korthout | 1.106 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      | Charles Korthout | 1.107 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 //                      | Charles Korthout | 1.108 | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
+//                      | Charles Korthout | 1.109 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -462,9 +463,16 @@ internal sealed partial class NativeDecimalSchema
             attribute.Attribute("fixed") is not null && attribute.Attribute("default") is null &&
             Elements(attribute).Count == 0 && Form(attribute, "form", attributeForm) == "qualified" && targetNamespace.Length != 0
             ? attribute : null;
+        var allowImplicitGroupChoiceTypes = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
+            targetNamespace.Length != 0 && complex.Parent?.Name == Xs + "schema" &&
+            attributeMembers.Count(attribute => IsOptionalDirectAttribute(attribute) && !HasValueConstraint(attribute)) == 2 &&
+            attributeMembers.Count(attribute => attribute.Name == Xs + "attributeGroup") == 1 &&
+            (attributeMembers.Length == 3 || attributeMembers.Length == 4 &&
+                attributeMembers.Count(attribute => attribute.Name == Xs + "attribute" && attribute.Attribute("ref") is not null) == 1);
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
             booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults,
-            localIdRefsDefault: localIdRefsDefault, implicitFixedAttribute: implicitFixedAttribute);
+            localIdRefsDefault: localIdRefsDefault, implicitFixedAttribute: implicitFixedAttribute,
+            allowImplicitGroupChoiceTypes: allowImplicitGroupChoiceTypes);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
@@ -576,7 +584,8 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
         XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false,
-        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false, XElement? implicitFixedAttribute = null)
+        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false, XElement? implicitFixedAttribute = null,
+        bool allowImplicitGroupChoiceTypes = false)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -633,7 +642,10 @@ internal sealed partial class NativeDecimalSchema
                 "Reserved attribute declaration.", NativeDecimalUnsupportedReason.Attributes);
             var use = Collapse((string?)attribute.Attribute("use") ?? "optional");
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var type = ReferenceEquals(attribute, implicitFixedAttribute)
+            var implicitType = ReferenceEquals(attribute, implicitFixedAttribute) ||
+                allowImplicitGroupChoiceTypes && attribute.Attribute("type") is null && Elements(attribute).Count == 0 &&
+                attribute.Attribute("default") is null;
+            var type = implicitType
                 ? AnyTypeCompilation(attribute).UseSimpleType()
                 : ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,

@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Verify implicit anySimpleType identity and fixed attribute comparison.                   |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Verify omitted implicit fixed attribute type and qualified export.                       |
 //                      | Charles Korthout | 0.19  | 08-12-2026     | Verify grouped choice attribute ownership and global reference identity.                |
+//                      | Charles Korthout | 0.20  | 08-12-2026     | Verify implicit grouped and direct attribute types through both facades.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -683,9 +684,15 @@ public sealed class NativeSchemaAdapterTests
 
     /// <summary>Checks ownership of grouped fixed attributes and both global references under a choice.</summary>
     [Fact]
-    public void GroupedComplexChoice_PreservesGroupAndGlobalReferences()
+    public void GroupedComplexChoice_PreservesGroupAndGlobalReferences() => AssertGroupedComplexChoice(implicitTypes: false);
+
+    /// <summary>Checks canonical implicit types without losing the group and reference identities.</summary>
+    [Fact]
+    public void GroupedComplexChoice_PreservesImplicitAnySimpleType() => AssertGroupedComplexChoice(implicitTypes: true);
+
+    private static void AssertGroupedComplexChoice(bool implicitTypes)
     {
-        const string schema = """
+        const string explicitSchema = """
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c" xmlns:c="urn:c">
               <xs:attribute name="ga1" type="xs:integer"/>
               <xs:attribute name="ga2" type="xs:integer"/>
@@ -704,7 +711,8 @@ public sealed class NativeSchemaAdapterTests
               </xs:choice><xs:attribute ref="c:ga1"/></xs:complexType></xs:element>
             </xs:schema>
             """;
-        const string matching = "<c:doc xmlns:c='urn:c' c:ga1='17'><c:elem c:ga2='23' c:fixed='abc'/></c:doc>";
+        var schema = implicitTypes ? explicitSchema.Replace(" type=\"xs:string\"", "", StringComparison.Ordinal) : explicitSchema;
+        const string matching = "<c:doc xmlns:c='urn:c' c:ga1='17'><c:elem c:ga2='23' c:fixed='abc' local1='text' other='more'/></c:doc>";
         using var fixture = new NodeData.Fixture(schema, matching);
         Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
         Assert.Same(fixture.Provider.ResolveType(new("urn:c", "Branch"), default).Value,
@@ -718,7 +726,18 @@ public sealed class NativeSchemaAdapterTests
         var grouped = Assert.Single(fixture.Assessment.DescendantAttributeFacts, fact => fact.NativeDeclaration.Name == "fixed");
         Assert.Equal(0, Assert.Single(grouped.OwnerElementPath));
         Assert.Same(grouped.NativeDeclaration, grouped.NativeDeclaration.CanonicalDeclaration);
-        Assert.Equal("abc", grouped.NativeDeclaration.ValueConstraint!.Text);
+        Assert.Equal("abc", grouped.NativeDeclaration.ValueConstraint!.LexicalForm);
+        if (implicitTypes)
+        {
+            const string xsd = "http://www.w3.org/2001/XMLSchema";
+            var nominal = fixture.Provider.ResolveType(new(xsd, "anySimpleType"), default).Value;
+            var projected = fixture.Provider.ResolveType(new(xsd, "untypedAtomic"), default).Value;
+            foreach (var fact in fixture.Assessment.DescendantAttributeFacts.Where(f => f.NativeDeclaration.Name != "ga2"))
+            {
+                Assert.Same(nominal, fact.Type);
+                Assert.Same(projected, Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems).TypeEvidence.ActualType);
+            }
+        }
 
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);

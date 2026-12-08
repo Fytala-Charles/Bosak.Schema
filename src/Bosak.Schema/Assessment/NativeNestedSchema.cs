@@ -132,6 +132,7 @@
 //                      | Charles Korthout | 0.116 | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
 //                      | Charles Korthout | 0.117 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 //                      | Charles Korthout | 0.118 | 08-12-2026     | Apply optional implicit fixed attribute values on their original child.                  |
+//                      | Charles Korthout | 0.119 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1786,7 +1787,7 @@ internal sealed partial class NativeDecimalSchema
                     }
                     else if (ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "nil") is null &&
                         (OmittedLocalAttributeDefault(use, effectiveType, plan.allowsMultipleIdDefaults) ??
-                            TryAssessOmittedImplicitFixedAttribute(use, effectiveType, patternBudget, element)) is { } supplied)
+                            (plan.AttributeUses.Length == 1 ? TryAssessOmittedImplicitFixedAttribute(use, effectiveType, patternBudget, element) : null)) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);
                 }

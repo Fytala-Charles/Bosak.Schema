@@ -158,3 +158,7 @@ The attLb005 controls isolate omitted type resolution from the named choice bran
 ## Grouped attributes and named choice candidate
 
 The explicitly typed attLb005 choice controls now assess through both facades. The original remains at the omitted-type guard and the fresh source audit stays at twenty-four matches in 79 cases. Next qualify implicit xs:anySimpleType on its direct and grouped attributes. [Adoption and verification](ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
+
+## Grouped implicit attribute candidate
+
+The original attLb005 now reports Invalid through both facades for its unequal supplied grouped fixed value. The fresh source audit reaches twenty-five matches in 79 cases. Next qualify omission of the optional grouped fixed attribute and detached export on its original owner. [Adoption and verification](GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)

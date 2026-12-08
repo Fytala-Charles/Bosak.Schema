@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Apply optional implicit fixed attribute values on their original child.                  |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -35,6 +36,10 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
+ private static bool IsOptionalDirectAttribute(XElement attribute) =>
+  attribute.Name == Xs + "attribute" && attribute.Attribute("ref") is null &&
+  Collapse((string?)attribute.Attribute("use") ?? "optional") == "optional";
+
  private static void AttributeConstraintRepresentation(XElement source)
  {
   var use=Collapse((string?)source.Attribute("use")??"optional");Check(source.Attribute("default") is null || use=="optional","Explicit default requires optional attribute use.");Check(source.Attribute("fixed") is null || use!="prohibited","Explicit fixed cannot use prohibited.");
@@ -172,10 +177,11 @@ internal sealed partial class NativeDecimalSchema
  private static void RequireUnconstrainedAttributeAbsence(NativeDeclaration use)=>Require(EffectiveAttributeConstraint(use) is null,"Default/fixed attribute application requires augmented original attribute nodes.",NativeDecimalUnsupportedReason.DeclarationShape);
  private NativeElementState AssessAttributeValue(string text,NativeDeclaration use,NativePatternBudget budget,XElement? scope = null)
  {
-  if (IsAnySimpleType(use.Type) && EffectiveAttributeConstraint(use) is { IsFixed: true, LexicalForm: { } lexical })
+  if (IsAnySimpleType(use.Type))
   {
    Require(text.Length <= maxStringCharacters!.Value, "String capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-   Check(string.Equals(text, lexical, StringComparison.Ordinal), "Provided attribute differs from its effective fixed value.");
+   if (EffectiveAttributeConstraint(use) is { IsFixed: true, LexicalForm: { } lexical })
+    Check(string.Equals(text, lexical, StringComparison.Ordinal), "Provided attribute differs from its effective fixed value.");
    return new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
        { ActualAtomicType = UntypedAtomicType };
   }

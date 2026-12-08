@@ -2032,3 +2032,7 @@ Both facades expose an omitted optional fixed value on the admitted qualified ch
 ## Grouped attributes on a single named choice branch - 8 December 2026
 
 Both facades assess the explicitly typed grouped choice shape. Supplied fixed text and optional global integer references on the root and child use the existing attribute checks and preserve their original declaration identities. [Scope and verification](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType in grouped choice attributes - 8 December 2026
+
+Both facades expose the supplied values of the admitted implicit local and group-declared attributes as xs:untypedAtomic under their canonical xs:anySimpleType declarations. Fixed lexical equality and both global references retain the existing checks. [Scope and verification](schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The attLb005 preflight is pushed at ea6fdd00. The local candidate qualifies the explicitly typed choice controls. Next qualify implicit xs:anySimpleType in the direct and grouped original declarations. [Adoption and verification](../docs/schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
+The grouped-choice implementation is pushed at ca736d44. The local candidate validates matching controls and rejects the original attLb005. Next qualify omission of the optional grouped fixed attribute. [Adoption and verification](../docs/schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
