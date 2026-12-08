@@ -272,3 +272,7 @@ The materialized open042 restriction now accepts the original valid instance and
 ### Empty open-content restriction through direct redefine
 
 Both unchanged open042 fixtures now match through both facades. The frozen source replay reaches 42 matches in 79 cases, with 30 assembly refusals and seven compile refusals. Next isolate attgC037, which combines a self-reference to the original attribute group with a second group declared in the redefining schema. [Replay and binary hashes](REDEFINE-OPEN-CONTENT-RC-REPLAY.json)
+
+### Attribute-group redefinition preflight
+
+The attgC037 controls confirm that the original and added attribute groups work together once the self-reference binds to the original uses. Binding it to the redefined group instead reaches the circular-group guard. [Controls and next implementation contract](REDEFINE-ATTRIBUTE-GROUP-NEXT-CONTRACT.md)
