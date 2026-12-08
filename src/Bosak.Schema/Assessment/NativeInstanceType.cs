@@ -44,6 +44,7 @@
 //                      | Charles Korthout | 0.30  | 07-12-2026     | Validate an empty floating constraint against the actual instance-selected type.         |
 //                      | Charles Korthout | 0.31  | 07-12-2026     | Apply compatible floating-point child defaults under an instance override. |
 //                      | Charles Korthout | 0.32  | 07-12-2026     | Apply compatible floating-point fixed values under instance overrides.                   |
+//                      | Charles Korthout | 0.33  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -232,7 +233,7 @@ internal sealed partial class NativeDecimalSchema
         var governing = new NativeDeclaration(declaration.Name, selected, declaration.MinOccurs, declaration.MaxOccurs, declaration.NamespaceUri);
         if (!ReferenceEquals(owner.Type, selected) && element.Attribute(Xsi + "type") is not null &&
             selected.FloatingKind is { } kind && owner.Type.FloatingKind == kind &&
-            owner.ValueConstraint is { FloatingLexicalForm: { } lexical } constraint &&
+            owner.ValueConstraint is { LexicalForm: { } lexical } constraint &&
             !HasProvidedElementContent(element))
         {
             var selectedValue = AssessScalar(lexical, governing, patternBudget, element);

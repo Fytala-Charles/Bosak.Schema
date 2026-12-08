@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 26-11-2026     | Preserve native URI and IEEE floating-point datatype values |
 //                      | Charles Korthout | 0.6   | 26-11-2026     | Preserve bounded exact native duration values and provenance |
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
+//                      | Charles Korthout | 0.8   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -51,6 +52,17 @@ internal sealed partial class NativeDecimalSchema
   return false;
  }
  private static NativeValueConstraint? EffectiveAttributeConstraint(NativeDeclaration use)=>use.ValueConstraint ?? use.CanonicalDeclaration.ValueConstraint;
+ private NativeElementState? TryAssessOmittedLocalFixedAttribute(NativeDeclaration use, NativePatternBudget budget, XElement owner)
+ {
+  if (use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
+      use.Type.NamespaceUri != Xs.NamespaceName || use.Type.Name is not ("int" or "string" or "boolean") ||
+      use.ValueConstraint is not { IsFixed: true, LexicalForm: { } lexical })
+   return null;
+
+  return AssessAttributeValue(lexical, use, budget, owner) with
+      { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
+ }
+
  private static void RequireUnconstrainedAttributeAbsence(NativeDeclaration use)=>Require(EffectiveAttributeConstraint(use) is null,"Default/fixed attribute application requires augmented original attribute nodes.",NativeDecimalUnsupportedReason.DeclarationShape);
  private NativeElementState AssessAttributeValue(string text,NativeDeclaration use,NativePatternBudget budget,XElement? scope = null)
  {

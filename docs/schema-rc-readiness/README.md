@@ -50,3 +50,7 @@ The compatible empty fixed control now validates and exports the applied value t
 ## Optional fixed attribute omission preflight
 
 The isDefault055 preflight isolates omitted optional fixed attributes as the next application gap. Both facades already accept matching supplied values and reject mismatches. The original, each individual omission and each single-declaration omission report Unsupported. [Controls and next implementation contract](FIXED-ATTRIBUTE-OMISSION-NEXT-CONTRACT.md)
+
+## Optional fixed attribute candidate
+
+Both facades now validate the original isDefault055 with its three schema-supplied fixed attributes. This is the only change in the fresh audit, which reaches twelve matches in 79 cases. The signed beta.9 baseline remains seven matches. Next isolate memberType024, whose omitted union-typed defaults are on a simple-content child. [Adoption and verification](FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)

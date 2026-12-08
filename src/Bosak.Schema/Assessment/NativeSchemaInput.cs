@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 20-11-2026     | Resolve original attributes by checked captured owner index, path and expanded names     |
 //                      | Charles Korthout | 0.6   | 07-12-2026     | Export schema-supplied text without changing the captured node tree.                     |
 //                      | Charles Korthout | 0.7   | 07-12-2026     | Write schema-supplied text at the captured element position in detached export.          |
+//                      | Charles Korthout | 0.8   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -68,9 +69,15 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
         if (Volatile.Read(ref publication) is { } current &&
             current.Facts.Any(fact => fact.SchemaSpecifiedText is not null))
         {
-            var suppliedText = current.Facts.Where(fact => fact.SchemaSpecifiedText is not null)
+            var suppliedText = current.Facts.Where(fact => fact.Node.NodeKind != XdmNodeKind.Attribute && fact.SchemaSpecifiedText is not null)
                 .ToDictionary(fact => fact.Node, fact => fact.SchemaSpecifiedText!);
             exportRoot = new XElement(exportRoot);
+            foreach (var fact in current.Facts)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (fact.Node.NodeKind == XdmNodeKind.Attribute && fact.SchemaSpecifiedText is { } lexical)
+                    exportRoot.Add(new XAttribute(fact.ExpandedName, lexical));
+            }
             foreach (var (element, original) in exportRoot.DescendantsAndSelf().Zip(ElementNodes))
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -93,7 +100,8 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
     public ISchemaSnapshotBinding Snapshot { get { Check(); return snapshot; } }
     public bool OwnsNode(IXdmNode node)
     {
-        lock (gate) return !closed && node is NativeSessionNode issued && ReferenceEquals(issued.Input, this) && nodes.ContainsValue(issued);
+        lock (gate) return !closed && node is NativeSessionNode issued && ReferenceEquals(issued.Input, this) && (nodes.ContainsValue(issued) ||
+            publication?.Facts.Any(fact => ReferenceEquals(fact.Node, issued)) == true);
     }
     public void ThrowIfUnavailable(CancellationToken cancellationToken) => Check(cancellationToken);
     internal void Check(CancellationToken cancellationToken = default)
@@ -120,6 +128,20 @@ internal sealed class NativeSchemaInput : ISchemaAssessmentInput, IQueryOperatio
             nodes.Add(raw.UnderlyingObject, node);
             return node;
         }
+    }
+
+    internal NativeSessionNode CreateSchemaSpecifiedAttribute(XName name, string lexical)
+    {
+        Check();
+        return new NativeSessionNode(this, new XDocumentNode(new XAttribute(name, lexical)));
+    }
+
+    internal NativeSessionNode? FindSchemaSpecifiedRootAttribute(XName name)
+    {
+        Check();
+        return Volatile.Read(ref publication)?.Facts.FirstOrDefault(fact =>
+            fact.Node.NodeKind == XdmNodeKind.Attribute && fact.OwnerElementPath.IsEmpty &&
+            fact.ExpandedName == name && fact.SchemaSpecifiedText is not null)?.Node;
     }
 
     internal NativeSessionNode RootAttributeNode(XName name)

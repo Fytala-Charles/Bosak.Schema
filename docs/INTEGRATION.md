@@ -1968,3 +1968,7 @@ Both facades expose the typed default on the admitted empty, non-nilled child ro
 ## Compatible floating-point child fixed values under instance overrides - 7 December 2026
 
 Both facades expose a compatible schema-supplied fixed value on the admitted empty, non-nilled child override route. Detached export preserves the schema lexical form. Supplied contents retain their own spelling and must compare equal to the fixed value. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)
+
+## Optional fixed attributes on empty validation roots - 7 December 2026
+
+The existing attribute readers expose schema-supplied values for omitted optional unqualified local fixed uses of xs:int, xs:string and xs:boolean on admitted anonymous empty complex validation roots with directly declared attributes and without a group, schema default attributes, attribute wildcard or xsi:nil request. Detached export includes the retained schema lexical forms and preserves supplied attribute spelling. [Scope and verification](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)

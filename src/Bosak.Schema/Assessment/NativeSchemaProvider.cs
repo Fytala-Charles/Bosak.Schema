@@ -52,6 +52,7 @@
 //                      | Charles Korthout | 1.25  | 07-12-2026     | Publish original named string facts without requiring a root declaration.                |
 //                      | Charles Korthout | 1.26  | 07-12-2026     | Expose schema-supplied root text to bounded facade export.                               |
 //                      | Charles Korthout | 1.27  | 07-12-2026     | Use retained schema lexical text during detached export. |
+//                      | Charles Korthout | 1.28  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -276,7 +277,9 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
                 provider.TypeComponent(state.GoverningType), state.Declaration is { } declaration ? provider.components[declaration] : null, state,
                 provider.TypeComponent(state.GoverningType.MixedContent ? provider.schema.UntypedAtomicType! : state.GoverningType.ContentType ?? state.GoverningType))).ToImmutableArray();
             cancellationToken.ThrowIfCancellationRequested();
-            var attributeFacts = result.Value.Attributes.Select(state => new Facts(input, input.ElementAttributeNode(state.OwnerElementIndex, state.OwnerElementPath, states[state.OwnerElementIndex].ExpandedName, state.ExpandedName), origin,
+            var attributeFacts = result.Value.Attributes.Select(state => new Facts(input, state.SchemaSpecifiedLexicalForm is { } lexical && state.IsSchemaSpecified
+                    ? input.CreateSchemaSpecifiedAttribute(state.ExpandedName, lexical)
+                    : input.ElementAttributeNode(state.OwnerElementIndex, state.OwnerElementPath, states[state.OwnerElementIndex].ExpandedName, state.ExpandedName), origin,
                 provider.TypeComponent(state.GoverningType), state.Declaration is { } declaration ? provider.components[declaration] : null, state,
                 provider.TypeComponent(state.GoverningType.MixedContent ? provider.schema.UntypedAtomicType! : state.GoverningType.ContentType ?? state.GoverningType))).ToImmutableArray();
             cancellationToken.ThrowIfCancellationRequested();

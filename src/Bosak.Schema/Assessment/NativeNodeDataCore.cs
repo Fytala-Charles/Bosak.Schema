@@ -18,10 +18,12 @@
 //                      | Charles Korthout | 0.5   | 25-11-2026     | Add gated immutable item reads and refuse implicit list flattening |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.6   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
+//                      | Charles Korthout | 0.7   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
 using System.Xml;
+using System.Xml.Linq;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
 using Bosak.XPath.Core.Xdm;
@@ -168,6 +170,8 @@ internal sealed class NativeNodeDataCore : IDisposable
         var owner = Element(document, ownerElementPath, nameof(ownerElementPath));
         foreach (var attribute in owner.Attributes(localName, namespaceUri))
             return Read(document, attribute.NodeValue, cancellationToken, project, allowList);
+        if (ownerElementPath.IsEmpty && document.Input.FindSchemaSpecifiedRootAttribute(XName.Get(localName, namespaceUri)) is { } supplied)
+            return Read(document, supplied, cancellationToken, project, allowList);
         throw new ArgumentException("The requested attribute is absent.", nameof(localName));
     }, cancellationToken);
 

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-The floating-point fixed application is pushed at 61c41da3. The local isDefault055 preflight isolates omitted optional fixed attributes. Next qualify schema-supplied root attribute facts and detached export. [Controls and evidence](../docs/schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-NEXT-CONTRACT.md)
+The fixed-attribute preflight is pushed at 8604dd1e. The local candidate validates isDefault055 through both facades. Next isolate omitted union-typed defaults on the original memberType024 simple-content child. [Adoption and verification](../docs/schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

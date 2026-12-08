@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-07
 
-See the [current fixed-attribute preflight](#optional-fixed-attribute-omission-preflight---7-december-2026) for the pushed commit and the next step.
+See the [current fixed-attribute checkpoint](#optional-fixed-attributes-on-empty-validation-roots---7-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2290,3 +2290,7 @@ The floating-point default application is pushed at 9810e412. The local fixed-va
 ## Optional fixed attribute omission preflight - 7 December 2026
 
 The floating-point fixed application is pushed at 61c41da3. The local isDefault055 preflight confirms all three optional fixed attributes independently reach the omission guard. Next qualify schema-supplied attribute facts and detached export on the original empty root while preserving requiredness and supplied-value checks. [Controls and evidence](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-NEXT-CONTRACT.md)
+
+## Optional fixed attributes on empty validation roots - 7 December 2026
+
+The omission preflight is pushed at 8604dd1e. The local candidate validates isDefault055 in both facades and raises the fresh source audit to twelve matches in 79 cases. Next isolate memberType024 by checking supplied union values against omissions on the original simple-content child, including which original union member each literal selects. [Adoption and verification](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)

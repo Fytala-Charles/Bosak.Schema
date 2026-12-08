@@ -138,6 +138,7 @@
 //                      | Charles Korthout | 1.97  | 07-12-2026     | Carry the schema-supplied flag with the assessed element state.                          |
 //                      | Charles Korthout | 1.98  | 07-12-2026     | Apply the declared xs:string default to an empty non-nilled validation root.             |
 //                      | Charles Korthout | 1.99  | 07-12-2026     | Carry schema-supplied lexical text independently of typed values. |
+//                      | Charles Korthout | 1.100 | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -437,7 +438,14 @@ internal sealed partial class NativeDecimalSchema
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
-        var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri) { EmptyContent = true, AttributeWildcard = wildcard };
+        var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
+        {
+            EmptyContent = true,
+            AttributeWildcard = wildcard,
+            AllowsLocalFixedAttributeApplication = !hasGroup && root.Type.Name is null && wildcard is null &&
+                complex.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
+                attributeMembers.All(a => a.Name == Xs + "attribute" && a.Attribute("ref") is null)
+        };
         return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits) { AttributeUses = uses, NestedProfile = true, structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken) };
     }
 
@@ -756,6 +764,10 @@ internal sealed partial class NativeDecimalSchema
                     var attribute = root.Attribute(use.ExpandedName);
                     Check(attribute is not null || use.MinOccurs == 0, "Required root attribute is missing.");
                     if (attribute is not null) attributeStates.Add(AssessAttributeValue(attribute.Value, use, patternBudget, root));
+                    else if (rootType is { AllowsLocalFixedAttributeApplication: true } &&
+                        root.Attribute(Xsi + "nil") is null &&
+                        TryAssessOmittedLocalFixedAttribute(use, patternBudget, root) is { } supplied)
+                        attributeStates.Add(supplied);
                     else RequireUnconstrainedAttributeAbsence(use);
                 }
                 AssessStrictAttributeExtras(root, selected, attributeStates, [], 0, cancellationToken, patternBudget);
@@ -1194,6 +1206,7 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal NativeNumericPatterns? NumericPatterns { get; } = numericPatterns;
     internal NativeType? ContentType { get; } = contentType;
     internal bool EmptyContent { get; init; }
+    internal bool AllowsLocalFixedAttributeApplication { get; init; }
     internal bool IsParticleFreeMixed { get; set; }
     internal NativeStrictAttributeWildcard? AttributeWildcard { get; init; }
     internal bool MixedContent { get; } = isMixed;
