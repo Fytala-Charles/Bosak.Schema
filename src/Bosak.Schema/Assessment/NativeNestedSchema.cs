@@ -123,6 +123,7 @@
 //                      | Charles Korthout | 0.107 | 07-12-2026     | Scope empty fixed-value application to the admitted mixed validation root.               |
 //                      | Charles Korthout | 0.108 | 07-12-2026     | Enable referenced string defaults on the admitted scalar sequence terminals.             |
 //                      | Charles Korthout | 0.109 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+//                      | Charles Korthout | 0.110 | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -536,8 +537,7 @@ internal sealed partial class NativeDecimalSchema
                 "Block is supported only on global simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || !HasValueConstraint(element!) ||
-                element!.Attribute("fixed") is not null &&
-                element.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Attribute("minOccurs") is not null,
+                element!.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Attribute("minOccurs") is not null,
                 "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (scalarRoot is not null) plan = scalarRoot;
             else if (element!.Attribute("type") is not null)
@@ -902,10 +902,10 @@ internal sealed partial class NativeDecimalSchema
                     Require(requiredChildren.All(child => child is { MinOccurs: 1, MaxOccurs: 1 }),
                         "Members of an optional mixed sequence must each occur exactly once.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
-                    if (complex.Parent!.Attribute("fixed") is not null)
+                    if (HasValueConstraint(complex.Parent!))
                         root = new NativeDeclaration(root.Name, root.Type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri)
                         {
-                            ValueConstraint = CompileValueConstraint(complex.Parent, root.Type, allowFixedMixed: true)
+                            ValueConstraint = CompileValueConstraint(complex.Parent!, root.Type, allowMixedConstraint: true)
                         };
 
                     return new NativeDecimalSchema(root, requiredChildren, [], limits)
@@ -1793,7 +1793,7 @@ internal sealed partial class NativeDecimalSchema
         if (!effectiveType.MixedContent) foreach (var text in element.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only container contains non-whitespace text.");
         Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Container comments or processing instructions are unsupported.");
         states.Add(ContainerValueState(element, declaration, effectiveType,
-            applyMixedFixedValue: isRoot && plan.optionalMixedSequence));
+            applyMixedValueConstraint: isRoot && plan.optionalMixedSequence));
         var nodes = element.Elements().ToArray();
         if (plan.optionalMixedSequence && nodes.Length == 0)
         {

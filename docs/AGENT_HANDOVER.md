@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current mixed-root default preflight](#optional-mixed-root-default-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current mixed-root default checkpoint](#defaults-on-empty-optional-mixed-roots---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2306,3 +2306,7 @@ The union-default preflight is pushed at 83d9f6f8. The local candidate validates
 ## Optional mixed-root default preflight - 8 December 2026
 
 The union-default implementation is pushed at 67ae203f. The local isDefault075 preflight isolates the default declaration from the already supported mixed sequence. Next qualify default application on empty or markup-only roots while preserving supplied content and the group boundary. [Controls and evidence](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-NEXT-CONTRACT.md)
+
+## Defaults on empty optional mixed roots - 8 December 2026
+
+The mixed-default preflight is pushed at 2daa6ef7. The local candidate validates isDefault075 and raises the fresh source audit to fourteen matches in 79 cases. Next isolate the xs:anySimpleType value-constraint compile refusal in valueConstraint00401m9 using the original root and controls for the unused global declaration. [Adoption and verification](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)

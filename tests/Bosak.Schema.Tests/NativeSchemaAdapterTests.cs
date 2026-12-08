@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify declaration-free root provenance and patterned string assessment.                  |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify constraint owner, selected scalar type and nested refusal.                         |
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Verify schema-supplied text, original-node identity and bounded export retry.            |
+//                      | Charles Korthout | 0.6   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -38,11 +39,17 @@ public sealed class NativeSchemaAdapterTests
 
     /// <summary>Checks schema-supplied mixed text without changing the assessed node or its children.</summary>
     [Fact]
-    public void MixedFixedValue_PreservesCapturedIdentity()
+    public void MixedFixedValue_PreservesCapturedIdentity() => AssertMixedSchemaValuePreservesCapture("fixed");
+
+    /// <summary>Checks that the default is schema-supplied while the captured node stays intact.</summary>
+    [Fact]
+    public void MixedDefaultValue_PreservesCapturedIdentity() => AssertMixedSchemaValuePreservesCapture("default");
+
+    private static void AssertMixedSchemaValuePreservesCapture(string constraint)
     {
-        const string schema = """
+        var schema = $$"""
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-              <xs:element name="root" fixed="abc">
+              <xs:element name="root" {{constraint}}="abc">
                 <xs:complexType mixed="true"><xs:sequence minOccurs="0">
                   <xs:element name="e1"/><xs:element name="e2"/>
                 </xs:sequence></xs:complexType>

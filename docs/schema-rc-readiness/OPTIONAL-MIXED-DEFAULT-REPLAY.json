@@ -1,0 +1,656 @@
+{
+  "schemaAssemblySha256": "773986baba974ea13a76147ffd3d42911f3797fddba02abb548d302604e01e14",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "focused": {
+    "observations": 56,
+    "changes": [
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-empty",
+          "stage": "diagnostic",
+          "caseId": "default-empty",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-empty",
+          "stage": "diagnostic",
+          "caseId": "default-empty",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-empty",
+          "stage": "diagnostic",
+          "caseId": "default-empty",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-empty",
+          "stage": "diagnostic",
+          "caseId": "default-empty",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-comment-only",
+          "stage": "diagnostic",
+          "caseId": "default-comment-only",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-comment-only",
+          "stage": "diagnostic",
+          "caseId": "default-comment-only",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-comment-only",
+          "stage": "diagnostic",
+          "caseId": "default-comment-only",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-comment-only",
+          "stage": "diagnostic",
+          "caseId": "default-comment-only",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-matching-text",
+          "stage": "diagnostic",
+          "caseId": "default-matching-text",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-matching-text",
+          "stage": "diagnostic",
+          "caseId": "default-matching-text",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-matching-text",
+          "stage": "diagnostic",
+          "caseId": "default-matching-text",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-matching-text",
+          "stage": "diagnostic",
+          "caseId": "default-matching-text",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-different-text",
+          "stage": "diagnostic",
+          "caseId": "default-different-text",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-different-text",
+          "stage": "diagnostic",
+          "caseId": "default-different-text",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-different-text",
+          "stage": "diagnostic",
+          "caseId": "default-different-text",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-different-text",
+          "stage": "diagnostic",
+          "caseId": "default-different-text",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-whitespace-text",
+          "stage": "diagnostic",
+          "caseId": "default-whitespace-text",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-whitespace-text",
+          "stage": "diagnostic",
+          "caseId": "default-whitespace-text",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-whitespace-text",
+          "stage": "diagnostic",
+          "caseId": "default-whitespace-text",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-whitespace-text",
+          "stage": "diagnostic",
+          "caseId": "default-whitespace-text",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-ordered-pair",
+          "stage": "diagnostic",
+          "caseId": "default-ordered-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-ordered-pair",
+          "stage": "diagnostic",
+          "caseId": "default-ordered-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-ordered-pair",
+          "stage": "diagnostic",
+          "caseId": "default-ordered-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-ordered-pair",
+          "stage": "diagnostic",
+          "caseId": "default-ordered-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-mixed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-mixed-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-mixed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-mixed-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-mixed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-mixed-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-mixed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-mixed-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-partial-pair",
+          "stage": "diagnostic",
+          "caseId": "default-partial-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-partial-pair",
+          "stage": "diagnostic",
+          "caseId": "default-partial-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-partial-pair",
+          "stage": "diagnostic",
+          "caseId": "default-partial-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-partial-pair",
+          "stage": "diagnostic",
+          "caseId": "default-partial-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-reversed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-reversed-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-reversed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-reversed-pair",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "default-reversed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-reversed-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "default-reversed-pair",
+          "stage": "diagnostic",
+          "caseId": "default-reversed-pair",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  "freshAudit": {
+    "observations": 158,
+    "changes": [
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Complex value constraints are outside the provided-content profile.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/isDefault075",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      }
+    ]
+  },
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    }
+  ],
+  "catalog": {
+    "observations": 28,
+    "changes": []
+  }
+}

@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 07-12-2026     | Share the check for supplied character or element content.                               |
 //                      | Charles Korthout | 0.13  | 07-12-2026     | Retain the schema lexical form alongside its compiled floating-point value.              |
 //                      | Charles Korthout | 0.14  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -48,11 +49,11 @@ internal sealed class NativeValueConstraintCompilation(NativeNumericLimits limit
 internal sealed partial class NativeDecimalSchema
 {
  private static bool HasValueConstraint(XElement source)=>source.Attribute("default") is not null || source.Attribute("fixed") is not null;
- private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowFixedMixed=false)
+ private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowMixedConstraint=false)
  {
   var fixedValue=source.Attribute("fixed");var defaultValue=source.Attribute("default");Check(fixedValue is null || defaultValue is null,"Default and fixed are mutually exclusive.");if(fixedValue is null && defaultValue is null)return null;
   Require(!ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
-  Require(!type.IsComplex || type.IsAnyType || allowFixedMixed && type.MixedContent && fixedValue is not null,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+  Require(!type.IsComplex || type.IsAnyType || allowMixedConstraint && type.MixedContent,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
   if (type.MixedContent)
   {

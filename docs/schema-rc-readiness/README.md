@@ -66,3 +66,7 @@ The original memberType024 now validates through both facades and detached expor
 ## Optional mixed-root default preflight
 
 The isDefault075 preflight isolates the compile-time refusal to the default declaration. Removing the constraint exercises the already admitted optional sequence, and the equivalent fixed control applies its value to empty content. [Controls and next implementation contract](OPTIONAL-MIXED-DEFAULT-NEXT-CONTRACT.md)
+
+## Optional mixed-root default candidate
+
+The original isDefault075 now validates through both facades and detached export contains its default. The fresh source audit reaches fourteen matches in 79 cases. Next isolate valueConstraint00401m9, where an unused global declaration with an xs:anySimpleType default blocks compilation of an otherwise separate root. [Adoption and verification](OPTIONAL-MIXED-DEFAULT-ADOPTION.md)

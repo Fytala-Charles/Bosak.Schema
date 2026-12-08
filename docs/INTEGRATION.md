@@ -1976,3 +1976,7 @@ The existing attribute readers expose schema-supplied values for omitted optiona
 ## Optional union defaults on simple-content children - 8 December 2026
 
 Both facades expose schema-supplied values for omitted optional local union attributes on the admitted named xs:string extension path. Assessment retains the original named union member selected during compilation. Detached export writes each schema lexical form on its own child and preserves existing supplied attributes. [Scope and verification](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Defaults on empty optional mixed roots - 8 December 2026
+
+Both facades expose the schema-supplied default for an empty root on the admitted optional mixed sequence. Detached export appends the value after original markup. Supplied character content and complete ordered child groups retain ordinary mixed-content assessment. [Scope and verification](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)

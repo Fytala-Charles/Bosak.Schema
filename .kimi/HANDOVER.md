@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The union-default implementation is pushed at 67ae203f. The local isDefault075 preflight isolates the default declaration from the already supported optional mixed sequence. Next qualify empty-root default application and supplied content. [Controls and evidence](../docs/schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-NEXT-CONTRACT.md)
+The mixed-default preflight is pushed at 2daa6ef7. The local candidate validates isDefault075 through both facades. Next isolate the xs:anySimpleType declaration refusal in valueConstraint00401m9. [Adoption and verification](../docs/schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

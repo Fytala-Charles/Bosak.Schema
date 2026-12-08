@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Verify group-level optionality and ordered singleton children.                           |
 //                      | Charles Korthout | 0.6   | 07-12-2026     | Verify exact supplied text on fixed optional mixed sequence roots.                       |
 //                      | Charles Korthout | 0.7   | 07-12-2026     | Verify fixed value reads, detached export and reassessment in both facades.              |
+//                      | Charles Korthout | 0.8   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -119,11 +120,37 @@ public sealed class NativeMixedSequencesConsumerTests
  [InlineData("<root/>", "<root>abc</root>")]
  [InlineData("<root><!--keep--><?keep data?></root>", "<root><!--keep--><?keep data?>abc</root>")]
  [InlineData("<root><![CDATA[]]></root>", "<root><![CDATA[]]>abc</root>")]
- public void OptionalMixedSequenceAppliesFixedValue(string xml, string expectedExport)
+ public void OptionalMixedSequenceAppliesFixedValue(string xml, string expectedExport) =>
+  AssertAppliesMixedValue(FixedMixedSequenceSchema, xml, expectedExport);
+
+ /// <summary>Exports the mixed-root default when character and element children are absent.</summary>
+ /// <param name="xml">The original instance.</param>
+ /// <param name="expectedExport">The expected XML after application of the default.</param>
+ [Theory]
+ [InlineData("<root/>", "<root>abc</root>")]
+ [InlineData("<root><!--keep--><?keep data?></root>", "<root><!--keep--><?keep data?>abc</root>")]
+ [InlineData("<root><![CDATA[]]></root>", "<root><![CDATA[]]>abc</root>")]
+ public void OptionalMixedSequenceAppliesDefaultValue(string xml, string expectedExport) =>
+  AssertAppliesMixedValue(DefaultMixedSequenceSchema, xml, expectedExport);
+
+ /// <summary>Preserves supplied content and checks particle order under a mixed-root default.</summary>
+ /// <param name="xml">The supplied instance.</param>
+ /// <param name="expected">The assessment outcome.</param>
+ /// <param name="text">The mixed string value for a valid instance.</param>
+ [Theory]
+ [InlineData("<root>other</root>", NativeSchemaOutcome.Valid, "other")]
+ [InlineData("<root> </root>", NativeSchemaOutcome.Valid, " ")]
+ [InlineData("<root>before<e1/>between<e2/>after</root>", NativeSchemaOutcome.Valid, "beforebetweenafter")]
+ [InlineData("<root><e1/></root>", NativeSchemaOutcome.Invalid, null)]
+ [InlineData("<root><e2/><e1/></root>", NativeSchemaOutcome.Invalid, null)]
+ public void OptionalMixedSequenceDefaultWithSuppliedContent(string xml, NativeSchemaOutcome expected, string? text) =>
+  AssessMixedRoot(DefaultMixedSequenceSchema, xml, expected, text);
+
+ private static void AssertAppliesMixedValue(string schema, string xml, string expectedExport)
  {
   var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
-  var native = NativeSchemaSession.Create(FixedMixedSequenceSchema, Options);
-  var data = NativeSchemaNodeDataSession.Create(FixedMixedSequenceSchema, Options);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
   Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
   Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
   using var nativeSession = native.Value!;
@@ -149,6 +176,8 @@ public sealed class NativeMixedSequencesConsumerTests
   Assert.Equal("abc", reopenedNativeDocument.ReadRootScalar().StringValue);
   Assert.Equal("abc", reopenedDataDocument.ReadElement([]).StringValue);
  }
+
+ private static readonly string DefaultMixedSequenceSchema = FixedMixedSequenceSchema.Replace("fixed=", "default=", StringComparison.Ordinal);
 
  private const string FixedMixedSequenceSchema = """
       <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
