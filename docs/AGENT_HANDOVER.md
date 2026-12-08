@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The two-level integer redefine is pushed in 29bc195e and brings the frozen sample to 45 matches in 79 cases. The local attZ001 probe isolates the prohibited attribute and unbounded global-reference choice across 48 observations. Next qualify the explicit prohibition under a separately named restriction. [Controls and next contract](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+The attZ001 probe is pushed in e19cf665. The local named empty restriction now enforces explicit attribute prohibition at the root and through a finite sequence in both facades. Next qualify the unbounded choice over the complex global element reference. [Adoption and verification](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

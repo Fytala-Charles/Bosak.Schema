@@ -77,6 +77,7 @@
 //                      | Charles Korthout | 1.51 | 26-11-2026     | Check original collapsed integer and decimal lexical patterns before issuing facts |
 //                      | Charles Korthout | 1.52 | 26-11-2026     | Carry actual bounded anyType identity separately from ordinary mixed complex types |
 //                      | Charles Korthout | 1.53 | 26-11-2026     | Bound actual anyType input and defer wildcard attributes to original owner assessment |
+//                      | Charles Korthout | 1.111 | 08-12-2026     | Validate closed attributes on empty named restrictions |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 1.60 | 27-11-2026     | Enforce bounded simple-type final derivation controls.                                   |
 //                      | Charles Korthout | 1.61 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
@@ -825,7 +826,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var attributeStates = ImmutableArray.CreateBuilder<NativeElementState>();
             if (found && rootType!.IsAnyType) { /* Actual global wildcard attributes are assessed with the anyType owner below. */ }
-            else if (found && (selected!.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
+            else if (found && (selected!.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
             {
                 Require(root.Attributes().All(a => IsAdmittedInstanceAttribute(a) || a.Name.NamespaceName is not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);
@@ -1280,6 +1281,7 @@ internal sealed class NativeType(string? name, bool hasNoTypedValue, string name
     internal NativeNumericPatterns? NumericPatterns { get; } = numericPatterns;
     internal NativeType? ContentType { get; } = contentType;
     internal bool EmptyContent { get; init; }
+    internal bool HasProhibitedLocalAttribute { get; init; }
     internal bool AllowsLocalFixedAttributeApplication { get; init; }
     internal bool AllowsLocalUnionAttributeDefaults { get; init; }
     internal bool IsParticleFreeMixed { get; set; }

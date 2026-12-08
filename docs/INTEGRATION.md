@@ -2116,3 +2116,7 @@ A closed same-namespace catalog can redefine one named xs:int enumeration throug
 ## Two-level integer enumeration redefine - 8 December 2026
 
 A closed same-namespace catalog can apply two successive redefinitions of the same named xs:int enumeration. Both retained global roots use the final named type. The two original types remain anonymous in the derivation chain, and each restriction must stay within its immediate base enumeration. [Scope and verification](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
+
+## Named empty complex restriction with local attribute prohibition
+
+Both native facades can assess a named empty complex restriction that explicitly prohibits the sole optional unqualified local xs:string attribute inherited from its empty base. Omitting the attribute validates. Supplying it produces Invalid at the root or through a finite sequence with a global reference. Prohibiting the matching required attribute fails schema compilation. [Scope and adoption](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)

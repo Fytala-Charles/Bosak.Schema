@@ -300,3 +300,7 @@ The unchanged stZ034 fixture now matches through both facades. The frozen source
 ### Prohibited attribute and unbounded choice preflight
 
 The original attZ001 stops at redefine assembly. The controls independently isolate the explicit attribute prohibition and the unbounded choice over a complex global element reference. Both facades agree across all 48 observations. [Controls and next implementation contract](REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+
+### Explicit prohibition in a named empty restriction
+
+Both facades qualify the isolated attribute prohibition at the root and through a finite sequence. Next qualify a repeated choice over the complex global element reference, then wire both shapes into the original redefine. [Adoption and verification](REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)

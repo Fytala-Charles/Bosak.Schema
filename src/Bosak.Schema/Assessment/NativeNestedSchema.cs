@@ -47,6 +47,7 @@
 //                      | Charles Korthout | 0.34 | 26-11-2026     | Admit text-only anyType sequence terminals and refuse unqualified wildcard content |
 //                      | Charles Korthout | 0.35 | 26-11-2026     | Assess known global declarations beneath anyType without inventing wildcard-use components |
 //                      | Charles Korthout | 0.102 | 07-12-2026     | Compile named mixed types with an effective empty sequence.                              |
+//                      | Charles Korthout | 0.134 | 08-12-2026     | Compile bounded local attribute prohibition for empty restrictions |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.42 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
@@ -355,6 +356,13 @@ internal sealed partial class NativeDecimalSchema
         type.Element(Xs + "complexContent")?.Element(Xs + "restriction") is { } restriction &&
         restriction.Element(Xs + "sequence") is not null ? restriction : null;
 
+    private static XElement? NamedProhibitedAttributeRestriction(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        Elements(type) is [var content] && content.Name == Xs + "complexContent" &&
+        Elements(content) is [var restriction] && restriction.Name == Xs + "restriction" &&
+        Elements(restriction) is [var attribute] && attribute.Name == Xs + "attribute" &&
+        Collapse((string?)attribute.Attribute("use") ?? "") == "prohibited" ? attribute : null;
+
     private static XElement? FindSelfIdentityConstraint(XElement element) =>
         element.Attribute("type") is null && Elements(element) is [var constraint] &&
         (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") ? constraint : null;
@@ -422,7 +430,7 @@ internal sealed partial class NativeDecimalSchema
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
         if (schema.Descendants(Xs + "complexType").Any(t => t.Attribute("mixed") is not null)) return true;
-        if (types.Any(t => NamedSequenceRestriction(t) is not null) ||
+        if (types.Any(t => NamedSequenceRestriction(t) is not null || NamedProhibitedAttributeRestriction(t) is not null) ||
             schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0 ||
                 FindSelfIdentityConstraint(e) is not null)) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
@@ -1071,6 +1079,8 @@ internal sealed partial class NativeDecimalSchema
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
                 requested => definitions.ContainsKey(requested) ? Resolve(requested) : null) is { } choice) return choice;
             var members = Elements(complex);
+            if (NamedProhibitedAttributeRestriction(complex) is { } prohibited)
+                return CompileProhibitedAttributeRestriction(complex, prohibited, root);
             if (members is [var restrictedContent] && NamedSequenceRestriction(complex) is { } restriction)
                 return CompileSequenceRestriction(complex, restrictedContent, restriction, root);
             if (members is [var content] && content.Name == Xs + "complexContent" &&
@@ -1384,6 +1394,50 @@ internal sealed partial class NativeDecimalSchema
             {
                 NestedProfile = true,
                 AttributeUses = basePlan.AttributeUses
+            };
+        }
+
+        NativeDecimalSchema CompileProhibitedAttributeRestriction(XElement complex, XElement attribute, NativeDeclaration root)
+        {
+            Require(complex.Parent == schema && schema.Attribute("defaultAttributes") is null &&
+                schema.Attribute("finalDefault") is null,
+                "Prohibition requires a named restriction without schema attribute or derivation defaults.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var restriction = attribute.Parent!;
+            Attributes(complex, "name");
+            Attributes(restriction.Parent!);
+            Attributes(restriction, "base");
+            Attributes(attribute, "name", "use", "form");
+            Require(Elements(attribute).Count == 0 && attribute.Attribute("name") is not null &&
+                Form(attribute, "form", attributeForm) == "unqualified",
+                "Prohibition requires a bare unqualified local attribute.", NativeDecimalUnsupportedReason.Attributes);
+            var attributeName = Name(attribute, NativeDecimalUnsupportedReason.Attributes);
+
+            var baseName = ResolveTypeName(restriction, "base");
+            Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
+                Elements(baseDefinition) is [var baseAttribute] && baseAttribute.Name == Xs + "attribute",
+                "Prohibition requires an empty named base with one local attribute.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(baseDefinition!, "name");
+            var basis = Resolve(baseName);
+            Require(basis.Root.Type is { EmptyContent: true, MixedContent: false } &&
+                basis.AttributeUses is [{ NamespaceUri: "", ValueConstraint: null } use] &&
+                use.Name == attributeName && ReferenceEquals(use, use.CanonicalDeclaration) &&
+                ReferenceEquals(use.Type, stringType),
+                "Prohibition requires the matching unconstrained local string attribute.",
+                NativeDecimalUnsupportedReason.Attributes);
+            Check(basis.AttributeUses[0].MinOccurs == 0, "A required base attribute cannot be prohibited.");
+
+            var derived = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, baseName: baseName,
+                derivationBase: basis.Root.Type, isComplexRestriction: true)
+            {
+                EmptyContent = true,
+                HasProhibitedLocalAttribute = true
+            };
+            return new NativeDecimalSchema(
+                new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits)
+            {
+                NestedProfile = true
             };
         }
 
@@ -2074,7 +2128,9 @@ internal sealed partial class NativeDecimalSchema
         BigInteger? inheritedInteger = null;
         if (!isRoot)
         {
-            if (!plan.ClosedDefaultAttributeOptOut && plan.AttributeUses.IsEmpty && plan.Root.Type.ContentType?.IsDate != true && plan.AttributeWildcard is null) InstanceAttributes(element);
+            if (!plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
+                plan.AttributeUses.IsEmpty && plan.Root.Type.ContentType?.IsDate != true && plan.AttributeWildcard is null)
+                InstanceAttributes(element);
             else
             {
                 Require(element.Attributes().All(a => IsAdmittedInstanceAttribute(a) || a.Name.NamespaceName is not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
