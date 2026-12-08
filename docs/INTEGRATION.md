@@ -2000,3 +2000,7 @@ Both facades expose an omitted optional local ID default on the admitted named r
 ## Paired optional ID and IDREF defaults on named empty roots - 8 December 2026
 
 Both facades expose schema-supplied values for the admitted pair of optional local ID and IDREF defaults, and detached export writes both lexical forms on the root. Reference resolution uses supplied values when present and rejects unbound references. [Scope and verification](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)
+
+## Optional local IDREFS defaults on anonymous empty roots - 8 December 2026
+
+Both facades expose the schema-supplied list through their attribute item readers on the admitted anonymous empty-root route. Validation checks each IDREF against the root table. Detached export writes the retained list spelling, and a supplied list takes precedence. [Scope and verification](schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)

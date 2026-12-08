@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Prove schema-supplied ID binding, collision and detached export.                          |
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Verify a root-owned ID default resolves its child reference.                            |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Verify paired ID and IDREF defaults in either declaration order.                        |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Verify schema-supplied IDREFS item identity, bindings and export.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -281,6 +282,67 @@ public sealed class NativeSchemaAdapterTests
             Assert.Equal("zxc", (string?)root.Attribute("ref"));
             Assert.Equal("keep", Assert.IsType<XComment>(Assert.Single(root.Nodes())).Value);
         }
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks schema-supplied IDREFS items, root bindings, and detached export.</summary>
+    [Fact]
+    public void EmptyRootIdRefsDefault_RetainsListItemsAndLexicalForm()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType>
+                <xs:attribute name="id" type="xs:ID"/>
+                <xs:attribute name="refs" type="xs:IDREFS" default=" abc   abc "/>
+              </xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<root id='abc'><!--keep--></root>";
+        using var fixture = new NodeData.Fixture(schema, matching, atoms: 16);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.AttributeFacts, f => f.NativeDeclaration.Name == "refs");
+        Assert.Empty(fact.OwnerElementPath);
+        Assert.Equal(" abc   abc ", fact.SchemaSpecifiedText);
+        var typed = fact.ReadTypedValue(default).Value;
+        Assert.True(typed.IsList);
+        var declared = fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "IDREFS"), default).Value;
+        var itemType = fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "IDREF"), default).Value;
+        Assert.Same(declared, typed.GoverningType);
+        Assert.Equal(2, typed.AtomicItems.Count());
+        Assert.All(typed.AtomicItems, item =>
+        {
+            Assert.Equal("abc", item.Value.StringValue);
+            Assert.Same(itemType, item.TypeEvidence.ActualType);
+        });
+        Assert.DoesNotContain("refs=", fixture.Input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[] { "<root/>", "<root id='abc' refs='abc missing'/>", "<root id='abc' refs=''/>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(new[] { "abc", "abc" }, nativeDocument!.ReadAttributeItems(1).Select(value => value.StringValue));
+        Assert.Equal(new[] { "abc", "abc" }, dataDocument!.ReadAttributeItems([], "", "refs").Select(value => value.StringValue));
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        var expected = XElement.Parse("<root id='abc' refs=' abc   abc '><!--keep--></root>");
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
         var reopenedNative = native.Assess(nativeExport, context);
         var reopenedData = data.Assess(dataExport, context);
         using var reopenedNativeDocument = reopenedNative.Value;

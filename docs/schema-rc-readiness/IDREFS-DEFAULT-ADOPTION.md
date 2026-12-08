@@ -1,0 +1,7 @@
+# Optional local IDREFS defaults on anonymous empty roots
+
+Adopts XSD 1.1 Structures sections 3.4.5.1, 3.3.4.5 and 3.17.5.2 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. The slice covers an admitted anonymous empty global validation root with one directly declared optional unqualified xs:IDREFS default and, optionally, one unconstrained local xs:ID attribute. The compiled list contributes ordered schema-supplied IDREF items to the existing validation-root binding rules. A supplied list takes precedence. Detached export writes the retained schema lexical form while leaving the captured tree intact. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now compile the original idZ012 and report Invalid for its unbound defaulted item. The matching-ID control validates and detached export contains the default. Only the original and the three retained-default controls change among the 30 focused observations. The fresh source audit changes only idZ012 and reaches twenty matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](IDREFS-DEFAULT-REPLAY.json)
+
+All 32,857 Release tests passed, including 2,388 internal and 30,469 public consumer tests. The added proof covers the original list and item types, root ownership, repeated normalized items, preservation of lexical spacing, and detached export and reassessment in both facades.

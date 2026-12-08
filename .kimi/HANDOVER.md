@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The paired-default implementation is pushed at bbcba3de. The local idZ012 replay isolates the list-valued default and confirms supplied list checks. Next qualify the root-owned xs:IDREFS default and its item bindings. [Controls and evidence](../docs/schema-rc-readiness/IDREFS-DEFAULT-NEXT-CONTRACT.md)
+The IDREFS preflight is pushed at 567a80e6. The local candidate qualifies the unbound and bound list-default outcomes for idZ012. Next isolate the multiple-ID default fixture s3_3_4ii25. [Adoption and verification](../docs/schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

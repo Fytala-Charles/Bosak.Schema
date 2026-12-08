@@ -143,6 +143,7 @@
 //                      | Charles Korthout | 1.102 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 1.103 | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      | Charles Korthout | 1.104 | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
+//                      | Charles Korthout | 1.105 | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -445,8 +446,15 @@ internal sealed partial class NativeDecimalSchema
                 attribute.Attribute("ref") is null && attribute.Attribute("type") is not null &&
                 Form(attribute, "form", attributeForm) == "unqualified") &&
             attributeMembers.Select(attribute => ResolveTypeName(attribute)).ToHashSet().SetEquals([Xs + "ID", Xs + "IDREF"]);
+        var localIdRefsDefault = !hasGroup && root.Type.Name is null && wildcardSource is null &&
+            complex.Parent is { } element && element.Name == Xs + "element" &&
+            element.Parent is { } ownerSchema && ownerSchema.Name == Xs + "schema" &&
+            ownerSchema.Attribute("defaultAttributes") is null
+            ? FindEmptyRootIdRefsDefault(attributeMembers, attributeForm)
+            : null;
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
-            booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults);
+            booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults,
+            localIdRefsDefault: localIdRefsDefault);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
@@ -557,7 +565,8 @@ internal sealed partial class NativeDecimalSchema
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
-        XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false)
+        XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false,
+        XElement? localIdRefsDefault = null)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -618,6 +627,7 @@ internal sealed partial class NativeDecimalSchema
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,
                 allowIdentityDefault: ns.Length == 0 && attribute.Attribute("default") is not null &&
                     (ReferenceEquals(attribute, localIdDefault) && IsBuiltInId(type) ||
+                        ReferenceEquals(attribute, localIdRefsDefault) && IsBuiltInIdRefs(type) ||
                         allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))) });
         }
 

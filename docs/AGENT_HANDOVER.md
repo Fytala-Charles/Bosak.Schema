@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current IDREFS default preflight](#list-valued-root-idrefs-default-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current IDREFS default checkpoint](#optional-local-idrefs-defaults-on-anonymous-empty-roots---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2350,3 +2350,7 @@ The paired-default preflight is pushed at 7918f4d6. The local candidate validate
 ## List-valued root IDREFS default preflight - 8 December 2026
 
 The paired-default implementation is pushed at bbcba3de. The local idZ012 replay isolates list-valued default compilation and root omission while confirming existing supplied list checks. Next apply the compiled list as a root-owned fact and qualify both the original unbound case and a matching-ID control. [Controls and evidence](schema-rc-readiness/IDREFS-DEFAULT-NEXT-CONTRACT.md)
+
+## Optional local IDREFS defaults on anonymous empty roots - 8 December 2026
+
+The IDREFS preflight is pushed at 567a80e6. The local candidate reports Invalid for the original idZ012 and validates the control with the matching supplied ID. The fresh audit reaches twenty matches in 79 cases. Next isolate the multiple ID defaults and nested IDREF bindings in s3_3_4ii25. [Adoption and verification](schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)

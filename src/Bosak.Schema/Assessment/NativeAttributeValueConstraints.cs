@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Apply optional local ID defaults on qualified named validation roots.                    |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -73,6 +74,27 @@ internal sealed partial class NativeDecimalSchema
  private static bool IsBuiltInIdRef(NativeType type) =>
   type.Name == "IDREF" && type.NamespaceUri == Xs.NamespaceName && type.TextKind == NativeTextKind.IDREF;
 
+ private static bool IsBuiltInIdRefs(NativeType type) =>
+  type.Name == "IDREFS" && type.NamespaceUri == Xs.NamespaceName &&
+  type.ListItemType is { } item && IsBuiltInIdRef(item);
+
+ private static XElement? FindEmptyRootIdRefsDefault(XElement[] attributes, string attributeForm)
+ {
+  if (attributes.Length is not (1 or 2) ||
+      !attributes.All(attribute => attribute.Name == Xs + "attribute" &&
+          attribute.Attribute("ref") is null && attribute.Attribute("type") is not null &&
+          Form(attribute, "form", attributeForm) == "unqualified"))
+   return null;
+
+  var idRefs = attributes.Where(attribute => ResolveTypeName(attribute) == Xs + "IDREFS").ToArray();
+  if (idRefs is not [var declared] || declared.Attribute("default") is null ||
+      !attributes.All(attribute => ReferenceEquals(attribute, declared) ||
+          ResolveTypeName(attribute) == Xs + "ID" && !HasValueConstraint(attribute)))
+   return null;
+
+  return declared;
+ }
+
  private static XElement? FindNamedRootIdDefault(XElement complex, NativeDeclaration owner, NativeDeclaration? child,
      XElement[] attributes)
  {
@@ -91,12 +113,15 @@ internal sealed partial class NativeDecimalSchema
  private static NativeElementState? OmittedLocalIdentityDefault(NativeDeclaration use)
  {
   if (use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
-      use.ValueConstraint is not { IsFixed: false, LexicalForm: { } lexical, Text: { } text } ||
-      !(IsBuiltInId(use.Type) || IsBuiltInIdRef(use.Type)))
+      use.ValueConstraint is not { IsFixed: false, LexicalForm: { } lexical } constraint)
    return null;
 
-  return new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
-      { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
+  var value = IsBuiltInIdRefs(use.Type) ? constraint.Compound :
+      (IsBuiltInId(use.Type) || IsBuiltInIdRef(use.Type)) && constraint.Text is { } text
+       ? new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
+       : null;
+  return value is null ? null : value with
+      { Declaration = use, IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
 
  private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType) =>

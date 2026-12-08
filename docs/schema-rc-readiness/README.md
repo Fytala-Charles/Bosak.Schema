@@ -110,3 +110,7 @@ The original s3_3_4v27 now validates through both facades and detached export co
 ## List-valued root IDREFS default preflight
 
 The idZ012 controls confirm existing xs:IDREFS list parsing and item-by-item reference checks. The default declaration reaches the identity constraint compile guard, while the string control isolates the root omission guard. [Controls and next implementation contract](IDREFS-DEFAULT-NEXT-CONTRACT.md)
+
+## List-valued root IDREFS default candidate
+
+The original idZ012 now reports Invalid through both facades and the matching-ID control validates with the retained list default. The fresh source audit reaches twenty matches in 79 cases. Next isolate s3_3_4ii25, whose nested element has multiple ID defaults and IDREF children. [Adoption and verification](IDREFS-DEFAULT-ADOPTION.md)
