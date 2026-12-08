@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The supplied implicit fixed-attribute implementation is pushed at 73a54294. The local candidate qualifies optional omission and qualified child export. Next isolate the attLb005 attribute group and reference controls. [Adoption and verification](../docs/schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+The optional implicit fixed-attribute implementation is pushed at 2d70f4b7. The local attLb005 preflight isolates omitted type resolution and the grouped named choice. Next qualify the explicit choice with original group and reference identity. [Controls and evidence](../docs/schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

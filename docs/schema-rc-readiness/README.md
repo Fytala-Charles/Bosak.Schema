@@ -150,3 +150,7 @@ The original attP011 and attP018 now match their expected valid and invalid outc
 ## Optional implicit fixed attribute candidate
 
 Both facades now apply an omitted optional fixed attribute on the admitted child route and export it on its original qualified name. The fresh source audit stays at twenty-four matches in 79 cases. Next isolate attLb005, which combines omitted attribute types with group uses, global references and a named choice child. [Adoption and verification](IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Grouped attributes and named choice preflight
+
+The attLb005 controls isolate omitted type resolution from the named choice branch. The explicit sequence controls already enforce the group fixed value and the root and child global references. [Controls and next implementation contract](ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)

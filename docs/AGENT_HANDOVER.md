@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current omitted implicit fixed attribute checkpoint](#omitted-optional-implicit-fixed-attributes-on-named-children---8-december-2026) for the pushed commit and the next step.
+See the [current grouped attributes and named choice preflight](#grouped-attributes-and-named-choice-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2390,3 +2390,7 @@ The complex choice implementation is pushed at 6c53f645. The local candidate val
 ## Omitted optional implicit fixed attributes on named children - 8 December 2026
 
 The supplied implicit fixed-attribute implementation is pushed at 73a54294. The local candidate validates optional omission and exports the qualified attribute on its child while preserving the original fixture outcomes. Next isolate omitted attribute types from group, reference and choice handling in attLb005. [Adoption and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Grouped attributes and named choice preflight - 8 December 2026
+
+The optional implicit fixed-attribute implementation is pushed at 2d70f4b7. The local attLb005 replay isolates omitted type resolution and the grouped named choice branch. Next qualify the explicitly typed choice controls with original group and global reference identities preserved. [Controls and evidence](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)
