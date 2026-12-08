@@ -145,6 +145,7 @@
 //                      | Charles Korthout | 1.104 | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 //                      | Charles Korthout | 1.105 | 08-12-2026     | Apply optional local IDREFS defaults on admitted anonymous empty roots.                  |
 //                      | Charles Korthout | 1.106 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
+//                      | Charles Korthout | 1.107 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -487,7 +488,7 @@ internal sealed partial class NativeDecimalSchema
         if (stringType is not null && TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
             decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
         if (stringType is not null && TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
-            decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } choice) return choice;
+            decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken, complexResolver) is { } choice) return choice;
         if (stringType is not null && members.Count == 1 && members[0].Name == Xs + "simpleContent")
             return CompileSimpleContent(members[0], root, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, complexResolver, assertionNamespace, nestedContext, maxStringCharacters, patternCompilation);
         var tail = CompileContentWildcardTail(complex, targetNamespace);

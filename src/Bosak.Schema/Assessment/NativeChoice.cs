@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Allow head and member names within one selected choice particle                          |
 //                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
 //                      | Charles Korthout | 0.11  | 06-12-2026     | Assess repeated product branches in physical order.                                      |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -56,7 +57,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
-        NativeNumericLimits limits, CancellationToken token)
+        NativeNumericLimits limits, CancellationToken token, Func<XName, NativeDecimalSchema?>? resolveComplex = null)
     {
         var members = Elements(complex);
         if (members.Count == 0 || members[0].Name != Xs + "choice") return null;
@@ -89,6 +90,17 @@ internal sealed partial class NativeDecimalSchema
                 continue;
             }
             var inline = Elements(declaration);NativeType type;
+            if (minimum == 1 && max == 1 && declarations.Count == 1 && members.Count == 1 &&
+                !root.Type.MixedContent && complex.Parent is { } owner && owner.Name == Xs + "element" &&
+                owner.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
+                inline.Count == 0 && declaration.Attribute("type") is not null &&
+                !ReadNillable(declaration) && !HasValueConstraint(declaration) && declaration.Attribute("block") is null &&
+                resolveComplex?.Invoke(ResolveTypeName(declaration)) is { } nested && AdmitsSingleComplexChoiceBranch(nested))
+            {
+                children.Add(ElementDeclaration(declaration, name, nested.Root.Type, min, max, ns, nested));
+                continue;
+            }
+
             if (inline.Count == 0) type = ResolveScalarType(declaration, decimalType, stringType, booleanType, integerType, simple);
             else
             {
@@ -112,6 +124,13 @@ internal sealed partial class NativeDecimalSchema
             structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, token)
         };
     }
+    private static bool AdmitsSingleComplexChoiceBranch(NativeDecimalSchema plan) =>
+        plan.Root.Type is { Name: not null, EmptyContent: true } && plan.AttributeWildcard is null &&
+        plan.Children.IsEmpty && plan.structuralAssertions.IsEmpty &&
+        plan.AttributeUses is [{ ValueConstraint.IsFixed: true,
+            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+        ReferenceEquals(attribute, attribute.CanonicalDeclaration);
+
     private void AssessChoice(XElement owner, NativeDecimalSchema plan, ImmutableArray<NativeElementState>.Builder states,
         ImmutableArray<NativeElementState>.Builder attributes, NativePatternBudget budget, CancellationToken token)
     {
@@ -138,6 +157,11 @@ internal sealed partial class NativeDecimalSchema
                 Require(!node.HasElements, "Choice anyType terminal descendants await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "AnyType alternative XML node is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 states.Add(ContainerValueState(node, actual, actual.Type));
+                continue;
+            }
+            if (actual.Container is { } nested)
+            {
+                AssessContainer(node, actual, nested, states, attributes, [0], token, budget, allowDeclarationAbsent: false);
                 continue;
             }
             InstanceAttributes(node);Check(!node.HasElements, "Scalar choice alternative contains elements.");

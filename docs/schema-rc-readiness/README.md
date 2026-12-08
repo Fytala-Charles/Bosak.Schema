@@ -138,3 +138,7 @@ Empty and markup-only instances of the admitted named mixed root now validate an
 ## Implicit attribute type and nested choice preflight
 
 The attP011 and attP018 controls expose two independent compile blockers. An omitted attribute type yields the malformed QName diagnostic. An explicit type exposes the choice restriction on named complex branches. Equivalent sequence controls already enforce supplied fixed values. [Controls and next implementation contract](IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)
+
+## Single named complex choice branch candidate
+
+The attP011 and attP018 controls with an explicit xs:string attribute now assess through the required choice branch. The originals still report Unsupported at the implicit attribute type. The fresh source audit stays at twenty-two matches in 79 cases. Next qualify canonical xs:anySimpleType on the original attributes and the bounded comparison of their fixed values. [Adoption and verification](SINGLE-COMPLEX-CHOICE-ADOPTION.md)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current implicit attribute type and nested choice preflight](#implicit-attribute-type-and-nested-choice-preflight---8-december-2026) for the pushed commit and the next step.
+See the [current named complex choice checkpoint](#single-required-choice-over-a-named-empty-complex-child---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2378,3 +2378,7 @@ The supplied fixed-value implementation is pushed at 7fa4ffb0. The local candida
 ## Implicit attribute type and nested choice preflight - 8 December 2026
 
 The empty named mixed fixed-value implementation is pushed at 4dfba707. The local attP011 and attP018 replay isolates implicit typing from the named complex choice branch. Next qualify the choice route with explicit types before implementing the original xs:anySimpleType attribute behavior. [Controls and evidence](schema-rc-readiness/IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)
+
+## Single required choice over a named empty complex child - 8 December 2026
+
+The implicit-type and choice preflight is pushed at c4c855f7. The local candidate qualifies the explicit xs:string choice controls, and the original attP011 and attP018 fixtures remain at the implicit-type boundary. Next qualify their canonical xs:anySimpleType declarations and bounded fixed-value comparison. [Adoption and verification](schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)

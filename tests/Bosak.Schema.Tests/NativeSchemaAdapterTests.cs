@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Verify multiple nested ID defaults and their original owner.                            |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Verify supplied fixed text and original named mixed type identity.                      |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Verify named complex choice branch identity, bounds and fixed attribute.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -512,6 +513,58 @@ public sealed class NativeSchemaAdapterTests
         using var reopenedDataDocument = reopenedData.Value;
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
         Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks a required choice branch with a named empty complex type and fixed attribute.</summary>
+    [Fact]
+    public void SingleComplexChoice_PreservesChildTypeAndFixedAttribute()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c"
+                xmlns:c="urn:c" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:complexType name="Branch">
+                <xs:attribute name="att" type="xs:string" use="required" fixed="37"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" type="c:Branch"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/></c:doc>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:c", "Branch"), default).Value,
+            fixture.Assessment.ElementFacts[1].Type);
+        var fact = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Equal("att", fact.NativeDeclaration.Name);
+        Assert.Equal("urn:c", fact.NativeDeclaration.NamespaceUri);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace("'37'", "'36'", StringComparison.Ordinal),
+            "<c:doc xmlns:c='urn:c'><c:elem/></c:doc>",
+            "<c:doc xmlns:c='urn:c'/>",
+            "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/><c:elem c:att='37'/></c:doc>"
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("37", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

@@ -1,0 +1,7 @@
+# Single required choice over a named empty complex child
+
+Adopts XSD 1.1 Structures sections 3.8.4 and 3.9.4 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. This slice covers a direct inline root choice with one required singleton branch whose named empty complex type has one direct local fixed xs:string attribute. The branch retains its original named type and declaration and uses the existing nested assessment route. Implicit attribute typing and optional fixed-value application remain outside this slice. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now compile the six explicit xs:string choice controls. Matching supplied values validate, mismatches and omitted required attributes report Invalid, and an omitted optional fixed attribute reports Unsupported at assessment. These are the only changes among the 52 focused observations. The two unchanged originals remain Unsupported during compilation at the implicit-type boundary. The fresh source audit stays at twenty-two matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](SINGLE-COMPLEX-CHOICE-REPLAY.json)
+
+All 32,863 Release tests passed, including 2,394 internal and 30,469 public consumer tests. The added proof covers the original child type and owned qualified attribute, required occurrence and attribute checks, fixed text, and unchanged detached XML export through both facades.

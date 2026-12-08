@@ -130,6 +130,7 @@
 //                      | Charles Korthout | 0.114 | 08-12-2026     | Apply optional local ID defaults on the admitted named nested sequence.                  |
 //                      | Charles Korthout | 0.115 | 08-12-2026     | Admit supplied fixed values on the qualified named mixed type.                           |
 //                      | Charles Korthout | 0.116 | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
+//                      | Charles Korthout | 0.117 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -945,7 +946,8 @@ internal sealed partial class NativeDecimalSchema
                     definitions.ContainsKey(ResolveTypeName(branch))))
                 return CompileRepeatedProductChoice(root, repeatedChoice);
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
-                decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } choice) return choice;
+                decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
+                requested => definitions.ContainsKey(requested) ? Resolve(requested) : null) is { } choice) return choice;
             var members = Elements(complex);
             if (members is [var restrictedContent] && NamedSequenceRestriction(complex) is { } restriction)
                 return CompileSequenceRestriction(complex, restrictedContent, restriction, root);

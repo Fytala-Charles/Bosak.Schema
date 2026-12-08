@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The empty named mixed fixed-value implementation is pushed at 4dfba707. The local attP011 and attP018 replay isolates the omitted attribute type and named complex choice branch. Next qualify the choice with explicit types. [Controls and evidence](../docs/schema-rc-readiness/IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)
+The implicit-type and choice preflight is pushed at c4c855f7. The local candidate qualifies the explicit xs:string choice controls. Next qualify canonical xs:anySimpleType and fixed-value comparison in the original attributes. [Adoption and verification](../docs/schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

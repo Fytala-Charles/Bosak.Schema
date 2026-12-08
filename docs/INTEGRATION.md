@@ -2016,3 +2016,7 @@ Both facades enforce fixed-value equality on the admitted named mixed root with 
 ## Fixed values on empty qualified named mixed roots - 8 December 2026
 
 Both facades apply the fixed value to empty content on the qualified named mixed root when its original type governs assessment. Detached export appends the schema-supplied text after original markup. Supplied contents retain the existing fixed-value checks. [Scope and verification](schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Single required choice over a named empty complex child - 8 December 2026
+
+Both facades assess the admitted single required choice branch through its named empty complex type and check the supplied local fixed xs:string attribute. The original child type and owner are preserved. [Scope and verification](schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
