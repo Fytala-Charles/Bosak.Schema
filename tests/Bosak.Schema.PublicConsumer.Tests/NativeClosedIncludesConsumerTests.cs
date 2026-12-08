@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4   | 08-12-2026     | Replay original document-scoped suffix cases and controls.                              |
 //                      | Charles Korthout | 0.5   | 08-12-2026     | Verify original override fixtures and competing default scopes.                         |
 //                      | Charles Korthout | 0.6   | 08-12-2026     | Verify repeated integer typing, occurrence capacity and original override.              |
+//                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct integer-facet override and preserved prefix scope.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -149,6 +150,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [Theory]
  [MemberData(nameof(DocumentScopedSuffixCases))]
  [MemberData(nameof(DirectOverrideCases))]
+ [MemberData(nameof(IntegerFacetOverrideCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -292,5 +294,46 @@ public sealed class NativeClosedIncludesConsumerTests
              Assert.Equal(scalar.IntegerValue, byPath.IntegerValue);
          }
      Assert.True(XNode.DeepEquals(parsed, XElement.Parse(dataDocument!.ExportXml())));
+ }
+
+ /// <summary>Provides integer-bound instances for direct overrides and a shadowed-prefix control.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> IntegerFacetOverrideCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "OverrideIntegerFacet", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var original = requests["Override/over028"];
+     foreach (var item in original.GetProperty("cases").EnumerateArray())
+     {
+         var expected = item.GetProperty("expected").GetString() == "valid" ? "Valid" : "Invalid";
+         yield return [item.GetProperty("id").GetString()!, original.GetRawText(),
+             item.GetProperty("instance").GetString()!, expected];
+     }
+
+     foreach (var item in requests["include-materialized-replacement"].GetProperty("cases").EnumerateArray().Skip(2))
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/below", StringComparison.Ordinal) || id.EndsWith("/signed-padded-bound", StringComparison.Ordinal)
+             ? "Valid" : "Invalid";
+         yield return [id.Replace("include-materialized-replacement", "direct-override", StringComparison.Ordinal),
+             original.GetRawText(), item.GetProperty("instance").GetString()!, expected];
+     }
+
+     XNamespace xs = "http://www.w3.org/2001/XMLSchema";
+     var rootUri = original.GetProperty("rootUri").GetString()!;
+     var catalog = ReadCatalog(original);
+     var targetUri = catalog.Keys.Single(uri => uri != rootUri);
+     var entry = XElement.Parse(catalog[rootUri]);
+     var directive = entry.Element(xs + "override")!;
+     directive.SetAttributeValue(XNamespace.Xmlns + "base", xs.NamespaceName);
+     directive.Descendants(xs + "restriction").Single().SetAttributeValue("base", "base:integer");
+     catalog[rootUri] = entry.ToString(SaveOptions.DisableFormatting);
+     var target = XElement.Parse(catalog[targetUri]);
+     target.SetAttributeValue(XNamespace.Xmlns + "base", "urn:target-shadow");
+     catalog[targetUri] = target.ToString(SaveOptions.DisableFormatting);
+     var request = JsonSerializer.Serialize(new { rootUri, documents = catalog });
+     yield return ["override-shadowed-prefix-at-bound", request, "<newSize>16</newSize>", "Valid"];
+     yield return ["override-shadowed-prefix-above-bound", request, "<newSize>18</newSize>", "Invalid"];
  }
 }

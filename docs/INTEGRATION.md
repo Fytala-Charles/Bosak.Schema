@@ -2068,3 +2068,7 @@ A closed same-namespace catalog can replace a named complex type with a bare emp
 ## Repeated typed sequence through direct override - 8 December 2026
 
 A direct same-namespace override can replace a named complex type with a bare sequence of three required integer leaves. A sole unbounded local particle can use that named type under the existing nested assessment budget. Five occurrences fit this shape. A sixth reports Unsupported. [Scope and verification](schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)
+
+## Integer simple-type restriction through direct override - 8 December 2026
+
+A direct same-namespace closed-catalog override can replace one named simple type with a restriction of built-in xs:integer carrying a single maxInclusive facet. The replacement's QName bindings follow it into the target and the existing integer restriction compiler enforces the inclusive bound. [Scope and verification](schema-rc-readiness/OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)

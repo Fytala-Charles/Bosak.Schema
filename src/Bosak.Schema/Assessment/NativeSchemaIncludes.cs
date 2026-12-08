@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.32  | 08-12-2026     | Project bounded open content in its source before catalog flattening.                     |
 //                      | Charles Korthout | 0.33  | 08-12-2026     | Replace one named complex type before applying the target default.                      |
 //                      | Charles Korthout | 0.34  | 08-12-2026     | Admit direct overrides of bare three-integer sequences.                                |
+//                      | Charles Korthout | 0.35  | 08-12-2026     | Admit direct overrides of integer upper-bound restrictions.                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -78,11 +79,24 @@ internal sealed partial class NativeDecimalSchema
  private static XElement ReadDirectOverrideReplacement(XElement directive)
  {
   var declarations = Elements(directive);
-  Require(declarations.Count == 1 && declarations[0].Name == Xs + "complexType",
-      "Override requires one named complex-type replacement.", NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(declarations.Count == 1 && (declarations[0].Name == Xs + "complexType" ||
+      declarations[0].Name == Xs + "simpleType"),
+      "Override requires one named type replacement.", NativeDecimalUnsupportedReason.DeclarationShape);
   var replacement = declarations[0];
   Attributes(replacement, "name");
   _ = Name(replacement);
+  if (replacement.Name == Xs + "simpleType")
+  {
+   var restriction = Single(replacement, "restriction");
+   Attributes(restriction, "base");
+   Require(restriction.Attribute("base") is not null && ResolveTypeName(restriction, "base") == Xs + "integer",
+       "An override simple type requires an integer restriction.", NativeDecimalUnsupportedReason.DeclarationShape);
+   var bound = Single(restriction, "maxInclusive");
+   Attributes(bound, "value");
+   Require(Elements(bound).Count == 0, "An override facet must be empty.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   return replacement;
+  }
   var sequence = Single(replacement, "sequence");
   Attributes(sequence);
   var particles = Elements(sequence);
@@ -177,7 +191,7 @@ internal sealed partial class NativeDecimalSchema
          NativeDecimalUnsupportedReason.DeclarationShape);
      var replacementName = Name(replacement);
      for (var index = 0; index < members.Count; index++)
-      if (members[index].Name == Xs + "complexType" && Name(members[index]) == replacementName)
+      if (members[index].Name == replacement.Name && Name(members[index]) == replacementName)
        members[index] = replacement;
     }
     var sourceDefault = allowImports ? ReadCatalogDefaultSuffix(members, ns, chameleon || simpleOnly || importReference) : null;

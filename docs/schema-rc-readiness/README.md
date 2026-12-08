@@ -220,3 +220,7 @@ The original over012 pair now matches through both facades. The frozen source re
 ### Integer simple-type override preflight
 
 The over028 originals reach the complex-type-only override guard. The materialized replacement accepts 16 and rejects 18 through both public facades. A prefix-shadowing control confirms that the replacement's QName binding must survive the copy. [Controls and next implementation contract](OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)
+
+### Integer-bound simple-type replacement through direct override
+
+The unchanged over028 pair now matches through both facades. The frozen source replay reaches 34 matches in 79 cases, with 38 assembly refusals and seven compile refusals. Next isolate over004 by materializing its replacement global element and testing the repeated date reference separately. [Replay and binary hashes](OVERRIDE-INTEGER-FACET-RC-REPLAY.json)

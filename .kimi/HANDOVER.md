@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded over012 implementation is pushed in 0aa17d46. The local over028 preflight shows that existing integer restrictions handle the materialized replacement and its boundary. Next admit the bounded simple-type replacement through direct override. [Preflight](../docs/schema-rc-readiness/OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)
+The over028 preflight is pushed in 45e351bf. The local simple-type override matches both unchanged fixtures and brings the frozen sample to 34 matches in 79 cases. Next isolate over004's replacement global element and repeated date reference. [Replay](../docs/schema-rc-readiness/OVERRIDE-INTEGER-FACET-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
