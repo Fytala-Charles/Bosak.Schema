@@ -182,3 +182,7 @@ Both facades now validate the original addD001 and retain the unbounded declarat
 ## Purchase-order country fixed-value candidate
 
 Both facades now apply omitted optional fixed country attributes on their original address owners. The fresh source audit stays at twenty-six matches in 79 cases. Next isolate open040, whose suffix default open content must remain scoped to the schema document that declares it. [Adoption and verification](PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)
+
+## Document-scoped suffix default open content preflight
+
+The open040 controls show that the include and closed named types already assess. Default open content is refused during compilation, and an equivalent explicit suffix exposes a separate named-type shape restriction. [Controls and next implementation contract](DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)

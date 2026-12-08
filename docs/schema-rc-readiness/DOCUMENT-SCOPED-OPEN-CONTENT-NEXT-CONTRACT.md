@@ -1,0 +1,15 @@
+# Document-scoped suffix default open content in open040
+
+The pinned schema declares suffix default open content with appliesToEmpty true in the document that owns alpha and the mixed root. A separate included document owns beta. The positive original adds foreign content to alpha only. The negative original adds it to both alpha and beta. Both facades agree across 34 observations over the original pair and 15 controls. All inputs assemble. [Replay inputs](DOCUMENT-SCOPED-OPEN-CONTENT-PROBE-REQUEST.json) [Replay outcomes and binary hash](DOCUMENT-SCOPED-OPEN-CONTENT-PROBE-RESULTS.json)
+
+| Control | Result through both facades |
+| --- | --- |
+| Original default, with or without extra content or appliesToEmpty | Compile Unsupported at the global schema child guard |
+| Default removed and include retained | Empty children validate. An extra element under either closed type is invalid |
+| Included type inlined with no default | Empty children validate. An extra element under the closed alpha type is invalid |
+| Both types inlined with the root default, or default placed in the included document, or default in both documents | Compile Unsupported at the same global schema child guard |
+| Schema default replaced by an explicit lax suffix on alpha | Compile Unsupported at the named open-content shape guard |
+
+The existing default-open-content preparation covers a separate inline-owner shape. The explicit control reaches a second compile boundary for the named type with an empty sequence. The closed controls establish the include and named type resolution needed to test source ownership.
+
+Next qualify an explicit lax suffix on the named alpha type with its original empty sequence. Then qualify the schema default using the declaring source document for each type. Verify that the original positive instance validates and the original negative instance rejects foreign content beneath beta. Retain the namespace condition and respect appliesToEmpty. [XSD 1.1 Structures, complex type XML representation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/#declare-type)

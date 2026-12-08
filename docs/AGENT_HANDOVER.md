@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current fixed country attribute checkpoint](#omitted-optional-fixed-country-on-purchase-order-addresses---8-december-2026) for the pushed commit and the next step.
+See the [current document-scoped suffix default preflight](#document-scoped-suffix-default-open-content-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2422,3 +2422,7 @@ The finite two-item implementation is pushed at dc9b4309. The local candidate va
 ## Omitted optional fixed country on purchase-order addresses - 8 December 2026
 
 The unbounded item implementation is pushed at d80170ce. The local candidate validates omitted country controls and exports each fixed value on its original address. The fresh audit stays at twenty-six matches in 79 cases. Next isolate document-scoped suffix default open content in open040. [Adoption and verification](schema-rc-readiness/PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)
+
+## Document-scoped suffix default open content preflight - 8 December 2026
+
+The purchase-order country implementation is pushed at e709d4c. The local open040 preflight isolates two compile boundaries. Next qualify an explicit lax suffix on the named empty sequence before applying defaults by source document. [Controls and evidence](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)

@@ -1,0 +1,293 @@
+[
+  {
+    "id": "Open/open040",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open040/open040.n1.xml",
+        "instance": "<doc>\n  <a><extra xmlns=\"http://open.com/\"/></a>\n  <b><extra xmlns=\"http://open.com/\"/></b>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open040/open040.v1.xml",
+        "instance": "<doc>\n  <a><extra xmlns=\"http://open.com/\"/></a>\n  <b/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "root-default-no-extra",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "root-default-no-extra",
+        "instance": "<doc><a/><b/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "root-default-beta-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "root-default-beta-only",
+        "instance": "<doc><a/><b><extra xmlns=\"http://open.com/\"/></b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "root-default-foreign-namespace-miss",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "root-default-foreign-namespace-miss",
+        "instance": "<doc><a><extra xmlns=\"http://other.example/\"/></a><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "root-default-excludes-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "root-default-excludes-empty",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "include-no-default-no-extra",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-no-default-no-extra",
+        "instance": "<doc><a/><b/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "include-no-default-alpha-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-no-default-alpha-only",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "include-no-default-beta-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-no-default-beta-only",
+        "instance": "<doc><a/><b><extra xmlns=\"http://open.com/\"/></b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "inline-no-default-no-extra",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inline-no-default-no-extra",
+        "instance": "<doc><a/><b/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "inline-no-default-alpha-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inline-no-default-alpha-only",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "inline-root-default-both",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n\n\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inline-root-default-both",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b><extra xmlns=\"http://open.com/\"/></b></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "included-default-beta-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "included-default-beta-only",
+        "instance": "<doc><a/><b><extra xmlns=\"http://open.com/\"/></b></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "included-default-alpha-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "included-default-alpha-only",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "both-sources-default-both",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"true\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "both-sources-default-both",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b><extra xmlns=\"http://open.com/\"/></b></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "alpha-explicit-suffix-alpha-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\"><xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "alpha-explicit-suffix-alpha-only",
+        "instance": "<doc><a><extra xmlns=\"http://open.com/\"/></a><b/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "alpha-explicit-suffix-beta-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:include schemaLocation=\"open040x.xsd\"/>\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"alpha\"><xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open040x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "alpha-explicit-suffix-beta-only",
+        "instance": "<doc><a/><b><extra xmlns=\"http://open.com/\"/></b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The unbounded item implementation is pushed at d80170ce. The local candidate validates omitted country controls and preserves each original owner. Next isolate document-scoped default open content in open040. [Adoption and verification](../docs/schema-rc-readiness/PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)
+The purchase-order country implementation is pushed at e709d4c. The local open040 preflight separates schema defaults from the explicit named suffix shape. Next qualify that explicit suffix before applying document-scoped defaults. [Controls and evidence](../docs/schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
