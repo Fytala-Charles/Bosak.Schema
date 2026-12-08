@@ -1,0 +1,331 @@
+[
+  {
+    "id": "Id/id010",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Id/id010/id010.n01.xml",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para001\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Id/id010/id010.v01.xml",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "remove-default-collision",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "remove-default-collision",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para001\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-collision",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:string\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "string-default-collision",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para001\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "supplied-with-default-collision",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "supplied-with-default-collision",
+        "instance": "<doc>\n  <para id=\"para001\"/>\n  <para id=\"para001\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "materialized-id-collision",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-id-collision",
+        "instance": "<doc>\n  <para id=\"para001\"/>\n  <para id=\"para001\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "remove-default-distinct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "remove-default-distinct",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-distinct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:string\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "string-default-distinct",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "supplied-with-default-distinct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "supplied-with-default-distinct",
+        "instance": "<doc>\n  <para id=\"para001\"/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "materialized-id-distinct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-id-distinct",
+        "instance": "<doc>\n  <para id=\"para001\"/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "two-missing-id-defaults",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "two-missing-id-defaults",
+        "instance": "<doc><para/><para/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "two-missing-no-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "two-missing-no-default",
+        "instance": "<doc><para/><para/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "supplied-invalid-id",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "supplied-invalid-id",
+        "instance": "<doc><para id=\"bad id\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-unconstrained-id",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-unconstrained-id",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-materialized-id-collision",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-materialized-id-collision",
+        "instance": "<doc>\n  <para id=\"para001\"/>\n  <para id=\"para001\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-materialized-id-distinct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-materialized-id-distinct",
+        "instance": "<doc>\n  <para id=\"para001\"/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-two-missing-no-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-two-missing-no-default",
+        "instance": "<doc><para/><para/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-supplied-invalid-id",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-supplied-invalid-id",
+        "instance": "<doc><para id=\"bad id\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-two-missing-id-defaults",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:ID\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-two-missing-id-defaults",
+        "instance": "<doc><para/><para/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "bounded-string-default-distinct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- an ID attribute in XSD 1.1 can have a default value -->\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"2\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\">\n    <xs:complexType>\n      <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"id\" type=\"xs:string\" use=\"optional\" default=\"para001\"/>\n        </xs:extension>\n      </xs:simpleContent>\n    </xs:complexType>\n  </xs:element>\n        \n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bounded-string-default-distinct",
+        "instance": "<doc>\n  <para/>\n  <para id=\"para002\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

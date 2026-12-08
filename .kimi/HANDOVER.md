@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The direct anySimpleType preflight is pushed at cf32226f. The local candidate validates the original valueConstraint00401m9 root while retaining the unused declaration. Next isolate the identity-containing constraints in id010. [Adoption and verification](../docs/schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
+The direct anySimpleType implementation is pushed at 9cdf4f14. The local id010 preflight isolates two compile guards. Next qualify the unbounded referenced child with the ID default removed. [Controls and evidence](../docs/schema-rc-readiness/ID-DEFAULT-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

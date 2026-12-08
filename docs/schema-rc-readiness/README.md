@@ -78,3 +78,7 @@ The valueConstraint00401m9 controls show that removing the default alone still l
 ## Direct xs:anySimpleType declaration candidate
 
 The original valueConstraint00401m9 now compiles and validates through both facades. Direct assessment using the xs:anySimpleType declaration remains Unsupported pending typed-value mapping. The fresh source audit reaches fifteen matches in 79 cases. Next isolate identity-containing value constraints using the paired positive and negative id010 inputs. [Adoption and verification](ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
+
+## ID default and referenced occurrence preflight
+
+The paired id010 fixtures expose separate compile guards for identity-containing constraints and the unbounded element reference. Bounded controls confirm existing supplied-ID lexical validation and uniqueness. [Controls and next implementation contract](ID-DEFAULT-NEXT-CONTRACT.md)

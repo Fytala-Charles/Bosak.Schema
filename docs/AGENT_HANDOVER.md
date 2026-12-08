@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current direct xs:anySimpleType checkpoint](#direct-global-xsanysimpletype-declarations---8-december-2026) for the pushed commit and the next step.
+See the [current ID default preflight](#id-default-and-referenced-occurrence-preflight---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2318,3 +2318,7 @@ The mixed-default implementation is pushed at 2513fd81. The local valueConstrain
 ## Direct global xs:anySimpleType declarations - 8 December 2026
 
 The direct anySimpleType preflight is pushed at cf32226f. The local candidate validates valueConstraint00401m9 without losing the unused declaration or assigning a typed default. The fresh audit reaches fifteen matches in 79 cases. Next isolate the compile-time refusal on the paired positive and negative id010 identity-containing value-constraint fixtures. [Adoption and verification](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
+
+## ID default and referenced occurrence preflight - 8 December 2026
+
+The direct anySimpleType implementation is pushed at 9cdf4f14. The local id010 replay isolates the identity default from an independent unbounded reference refusal. Next qualify the latter with the default removed before working on schema-supplied ID bindings. [Controls and evidence](schema-rc-readiness/ID-DEFAULT-NEXT-CONTRACT.md)
