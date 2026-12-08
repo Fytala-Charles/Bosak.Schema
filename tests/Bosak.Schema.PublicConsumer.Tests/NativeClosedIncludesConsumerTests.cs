@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Verify recursive section assessment and both occurrence budgets.                        |
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Verify finite complex and NOTATION choice branches and owner paths.                     |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Verify unbounded NOTATION choice selection and assessment limits.                        |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Replay original NOTATION override fixtures and branch controls.                         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -159,6 +160,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(RecursiveSectionCases))]
  [MemberData(nameof(FiniteNotationChoiceCases))]
  [MemberData(nameof(UnboundedNotationChoiceCases))]
+ [MemberData(nameof(DirectNotationOverrideCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -490,5 +492,22 @@ public sealed class NativeClosedIncludesConsumerTests
      yield return ["unbounded-notation-choice-reverse-mixed", request, "<doc><bezzle>bez</bezzle>" + record + "</doc>", "Invalid"];
      yield return ["unbounded-notation-choice-scalar-maximum", request,
          "<doc><bezzle>bez</bezzle><bezzle>foo</bezzle></doc>", "Invalid"];
+ }
+
+ /// <summary>Provides original multi-declaration override fixtures and direct-choice controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> DirectNotationOverrideCases()
+ {
+     var group = NotationChoiceRequest("Override/over015");
+     var request = group.GetRawText();
+     foreach (var item in group.GetProperty("cases").EnumerateArray())
+     {
+         var expected = item.GetProperty("expected").GetString() == "valid" ? "Valid" : "Invalid";
+         yield return [item.GetProperty("id").GetString()!, request,
+             item.GetProperty("instance").GetString()!, expected];
+     }
+
+     foreach (var control in UnboundedNotationChoiceCases().Skip(2))
+         yield return ["direct-" + (string)control[0], request, control[2], control[3]];
  }
 }

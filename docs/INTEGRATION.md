@@ -2088,3 +2088,7 @@ A direct root choice can select a branch containing up to two occurrences of a n
 ## Unbounded record branch of a NOTATION choice - 8 December 2026
 
 The supported direct root choice also admits an unbounded named record branch. The existing nested scalar budget allows five three-leaf records and reports Unsupported at the sixth. A single scalar NOTATION branch remains an exclusive alternative. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+## Multi-declaration NOTATION choice through direct override - 8 December 2026
+
+A direct same-namespace closed-catalog override can replace two notation declarations, one NOTATION enumeration type and one root choice together. The replacements keep the surrounding target and entry declarations in scope. The choice uses the existing record assessment budget. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)

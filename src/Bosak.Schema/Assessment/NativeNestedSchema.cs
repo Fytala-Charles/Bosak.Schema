@@ -59,6 +59,7 @@
 //                      | Charles Korthout | 0.127 | 08-12-2026     | Assess a bounded optional global self-reference with shared identity.                   |
 //                      | Charles Korthout | 0.128 | 08-12-2026     | Compile a finite choice of a named record and a NOTATION scalar.                        |
 //                      | Charles Korthout | 0.129 | 08-12-2026     | Compile an unbounded NOTATION choice record within the scalar budget.                   |
+//                      | Charles Korthout | 0.130 | 08-12-2026     | Share NOTATION choice source checks with direct override assembly.                      |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -468,6 +469,19 @@ internal sealed partial class NativeDecimalSchema
         Attributes(reference, "ref", "minOccurs", "maxOccurs");
         Attributes(attribute, "name", "type", "use");
         return (head, attribute);
+    }
+
+    private static List<XElement>? ReadNotationChoiceAlternatives(XElement complex)
+    {
+        if (complex.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
+            Elements(complex) is not [var choice] || choice.Name != Xs + "choice" ||
+            choice.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
+            Elements(choice) is not { Count: 2 } alternatives ||
+            alternatives.Any(branch => branch.Name != Xs + "element" ||
+                branch.Attribute("type") is null || branch.Attribute("ref") is not null || Elements(branch).Count != 0))
+            return null;
+
+        return alternatives;
     }
 
     private static NativeDecimalSchema CompileNestedSchema(XElement schema, XElement[] types, XElement[] declarations,
@@ -1232,13 +1246,8 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema? TryCompileNotationChoice(XElement complex, NativeDeclaration root)
         {
             if (complex.Parent?.Name != Xs + "element" || complex.Parent.Parent != schema ||
-                complex.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
                 schema.Attribute("defaultAttributes") is not null ||
-                Elements(complex) is not [var choice] || choice.Name != Xs + "choice" ||
-                choice.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
-                Elements(choice) is not { Count: 2 } alternatives ||
-                alternatives.Any(branch => branch.Name != Xs + "element" ||
-                    branch.Attribute("type") is null || branch.Attribute("ref") is not null || Elements(branch).Count != 0))
+                ReadNotationChoiceAlternatives(complex) is not { } alternatives)
                 return null;
 
             var typeNames = alternatives.Select(branch => ResolveTypeName(branch)).ToArray();
