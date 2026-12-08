@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct anySimpleType identity and lexical-only default retention.                |
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Verify unbounded optional-ID reference identity and assessment limits.                  |
+//                      | Charles Korthout | 0.9   | 08-12-2026     | Prove schema-supplied ID binding, collision and detached export.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -91,6 +92,69 @@ public sealed class NativeSchemaAdapterTests
             Assert.Equal(expected, a.Outcome);
             Assert.Equal(expected, b.Outcome);
         }
+    }
+
+    /// <summary>Checks that omitted ID defaults bind to their original child in both facades.</summary>
+    [Fact]
+    public void ReferencedChildIdDefault_ParticipatesInValidationRootUniqueness()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="doc"><xs:complexType><xs:sequence>
+                <xs:element ref="para" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType></xs:element>
+              <xs:element name="para"><xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="id" type="xs:ID" default=" para001 "/>
+              </xs:extension></xs:simpleContent></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string positive = "<doc><para/><!--keep--><para id='para002'/></doc>";
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var target = Assert.Single(plan.Roots, root => root.Root.Name == "para");
+        var declaration = Assert.Single(target.AttributeUses);
+        var provider = new NativeSchemaProvider(plan);
+        using var session = Session(provider);
+        using var input = Input(positive);
+        var result = Assess(session, input);
+        Assert.Equal(SchemaAssessmentStatus.Valid, result.Status);
+        var fact = result.DescendantAttributeFacts[0];
+        Assert.Same(declaration, fact.NativeDeclaration);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Equal(" para001 ", fact.SchemaSpecifiedText);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(provider.TypeComponent(declaration.Type), atom.TypeEvidence.ActualType);
+        Assert.DoesNotContain("para001", input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[] { "<doc><para/><para id='para001'/></doc>", "<doc><para/><para/></doc>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(positive, context);
+        var b = data.Assess(positive, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("para001", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("para001", dataDocument!.ReadAttribute([0], "", "id").StringValue);
+        var expected = XElement.Parse("<doc><para id=' para001 '/><!--keep--><para id='para002'/></doc>");
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

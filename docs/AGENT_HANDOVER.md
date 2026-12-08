@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-See the [current unbounded ID reference checkpoint](#unbounded-references-to-simple-content-children-with-optional-ids---8-december-2026) for the pushed commit and the next step.
+See the [current ID attribute default checkpoint](#optional-local-id-defaults-on-referenced-simple-content-children---8-december-2026) for the pushed commit and the next step.
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 
@@ -2326,3 +2326,7 @@ The direct anySimpleType implementation is pushed at 9cdf4f14. The local id010 r
 ## Unbounded references to simple-content children with optional IDs - 8 December 2026
 
 The id010 preflight is pushed at ec3b9283. The local candidate admits the unbounded reference with the default removed and keeps both originals at the ID-default compile boundary. Next qualify schema-supplied ID facts and validation-root uniqueness against the original positive and negative instances and the two-omission control. [Adoption and verification](schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)
+
+## Optional local ID defaults on referenced simple-content children - 8 December 2026
+
+The unbounded-reference implementation is pushed at d69de1b3. The local candidate validates the positive id010 original and rejects the negative original through both facades. The fresh audit reaches seventeen matches in 79 cases. Next isolate s3_3_4ii23 with controls that supply or omit the root ID and vary the child IDREF. [Adoption and verification](schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)

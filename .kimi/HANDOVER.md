@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The id010 preflight is pushed at ec3b9283. The local candidate qualifies the unbounded reference with the ID default removed. Next qualify schema-supplied ID bindings and root uniqueness. [Adoption and verification](../docs/schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)
+The unbounded-reference implementation is pushed at d69de1b3. The local ID-default candidate qualifies both id010 originals. Next isolate the named root ID default and supplied child IDREF in s3_3_4ii23. [Adoption and verification](../docs/schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

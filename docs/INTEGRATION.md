@@ -1988,3 +1988,7 @@ A direct global xs:anySimpleType element declaration can retain a bounded lexica
 ## Unbounded references to simple-content children with optional IDs - 8 December 2026
 
 The admitted direct root sequence can use a sole unbounded global reference to an anonymous xs:string simple-content child with one unconstrained optional local xs:ID. The existing nested assessment limits such a sequence to 16 child values, and supplied IDs participate in validation-root identity checks. [Scope and verification](schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)
+
+## Optional local ID defaults on referenced simple-content children - 8 December 2026
+
+Both facades expose the schema-supplied xs:ID on the admitted child route and export its retained lexical form. The validation-root ID table counts the default against the original owner, so collisions with supplied IDs or with defaults on other children report Invalid. [Scope and verification](schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)

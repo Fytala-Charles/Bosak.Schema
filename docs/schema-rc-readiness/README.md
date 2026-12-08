@@ -86,3 +86,7 @@ The paired id010 fixtures expose separate compile guards for identity-containing
 ## Unbounded optional-ID reference candidate
 
 The id010 controls now compile and validate the unbounded reference with the default removed. Both original fixtures still stop at the ID-default guard. The fresh source audit stays at fifteen matches in 79 cases. Next qualify omitted ID attribute defaults and their participation in validation-root uniqueness. [Adoption and verification](ID-UNBOUNDED-REFERENCE-ADOPTION.md)
+
+## Optional ID attribute default candidate
+
+The original id010 pair now matches the expected valid and invalid outcomes through both facades. The fresh source audit reaches seventeen matches in 79 cases. Next isolate s3_3_4ii23, which combines a default ID on a named complex root with a supplied IDREF child. [Adoption and verification](ID-ATTRIBUTE-DEFAULT-ADOPTION.md)

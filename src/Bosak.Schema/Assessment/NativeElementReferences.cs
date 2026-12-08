@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.19  | 05-12-2026     | Keep admitted identity constraints confined to document roots                            |
 //                      | Charles Korthout | 0.20  | 05-12-2026     | Keep shared occurrence budgeting confined to document roots                              |
 //                      | Charles Korthout | 0.21  | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
+//                      | Charles Korthout | 0.22  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -168,7 +169,7 @@ internal sealed partial class NativeDecimalSchema
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplexRestriction: false,
       ContentType: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } } &&
   plan.Children.IsEmpty && plan.AttributeWildcard is null &&
-  plan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
-      Type: { Name: "ID", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+  plan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "" } attribute] &&
+  IsBuiltInId(attribute.Type) && attribute.ValueConstraint is null or { IsFixed: false } &&
   ReferenceEquals(attribute, attribute.CanonicalDeclaration);
 }

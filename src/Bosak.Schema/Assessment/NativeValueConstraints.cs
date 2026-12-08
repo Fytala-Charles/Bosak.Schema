@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.15  | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -50,10 +51,10 @@ internal sealed class NativeValueConstraintCompilation(NativeNumericLimits limit
 internal sealed partial class NativeDecimalSchema
 {
  private static bool HasValueConstraint(XElement source)=>source.Attribute("default") is not null || source.Attribute("fixed") is not null;
- private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowMixedConstraint=false)
+ private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowMixedConstraint=false,bool allowLocalIdDefault=false)
  {
   var fixedValue=source.Attribute("fixed");var defaultValue=source.Attribute("default");Check(fixedValue is null || defaultValue is null,"Default and fixed are mutually exclusive.");if(fixedValue is null && defaultValue is null)return null;
-  Require(!ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
+  Require(allowLocalIdDefault || !ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
   Require(!type.IsComplex || type.IsAnyType || allowMixedConstraint && type.MixedContent,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
   if (type.MixedContent || IsAnySimpleType(type))

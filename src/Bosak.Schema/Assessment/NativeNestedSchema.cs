@@ -125,6 +125,7 @@
 //                      | Charles Korthout | 0.109 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 0.110 | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
 //                      | Charles Korthout | 0.111 | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
+//                      | Charles Korthout | 0.112 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1760,8 +1761,8 @@ internal sealed partial class NativeDecimalSchema
                         if (use.ExpandedName == plan.inheritedIntegerAlternatives?.Attribute)
                             inheritedInteger = state.IntegerValue;
                     }
-                    else if (ReferenceEquals(effectiveType, plan.Root.Type) && effectiveType.AllowsLocalUnionAttributeDefaults &&
-                        element.Attribute(Xsi + "nil") is null && OmittedLocalUnionAttributeDefault(use) is { } supplied)
+                    else if (ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "nil") is null &&
+                        OmittedLocalAttributeDefault(use, effectiveType) is { } supplied)
                         attributes.Add(supplied with { OwnerElementPath = ownerPath, OwnerElementIndex = states.Count });
                     else RequireUnconstrainedAttributeAbsence(use);
                 }

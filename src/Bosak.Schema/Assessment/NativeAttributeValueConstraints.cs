@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 26-11-2026     | Add bounded native Gregorian fragments with original typed provenance |
 //                      | Charles Korthout | 0.8   | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.9   | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+//                      | Charles Korthout | 0.10  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -31,9 +32,9 @@ internal sealed partial class NativeDecimalSchema
  {
   var use=Collapse((string?)source.Attribute("use")??"optional");Check(source.Attribute("default") is null || use=="optional","Explicit default requires optional attribute use.");Check(source.Attribute("fixed") is null || use!="prohibited","Explicit fixed cannot use prohibited.");
  }
- private static NativeValueConstraint? CompileAttributeConstraint(XElement source,NativeType type,NativeDeclaration? global=null)
+ private static NativeValueConstraint? CompileAttributeConstraint(XElement source,NativeType type,NativeDeclaration? global=null,bool allowLocalIdDefault=false)
  {
-  AttributeConstraintRepresentation(source);var constraint=CompileValueConstraint(source,type);
+  AttributeConstraintRepresentation(source);var constraint=CompileValueConstraint(source,type,allowLocalIdDefault:allowLocalIdDefault);
   if(global?.ValueConstraint is { IsFixed:true } declared && constraint is not null)Check(constraint.IsFixed && ConstraintIdentical(declared,constraint),"A use-local override of global fixed must be fixed and identical.");return constraint;
  }
  private static bool ConstraintIdentical(NativeValueConstraint expected,NativeValueConstraint other)
@@ -61,6 +62,20 @@ internal sealed partial class NativeDecimalSchema
    return null;
 
   return AssessAttributeValue(lexical, use, budget, owner) with
+      { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
+ }
+
+ private static bool IsBuiltInId(NativeType type) =>
+  type.Name == "ID" && type.NamespaceUri == Xs.NamespaceName && type.TextKind == NativeTextKind.ID;
+
+ private static NativeElementState? OmittedLocalAttributeDefault(NativeDeclaration use, NativeType ownerType)
+ {
+  if (use.NamespaceUri.Length != 0 || !ReferenceEquals(use, use.CanonicalDeclaration) ||
+      use.ValueConstraint is not { IsFixed: false, LexicalForm: { } lexical, Text: { } text } ||
+      !IsBuiltInId(use.Type))
+   return ownerType.AllowsLocalUnionAttributeDefaults ? OmittedLocalUnionAttributeDefault(use) : null;
+
+  return new NativeElementState(use, null, StringValue: text, NormalizedStringValue: text)
       { IsSchemaSpecified = true, SchemaSpecifiedLexicalForm = lexical };
  }
 

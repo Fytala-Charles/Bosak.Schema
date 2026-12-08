@@ -140,6 +140,7 @@
 //                      | Charles Korthout | 1.99  | 07-12-2026     | Carry schema-supplied lexical text independently of typed values. |
 //                      | Charles Korthout | 1.100 | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 1.101 | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
+//                      | Charles Korthout | 1.102 | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -543,7 +544,7 @@ internal sealed partial class NativeDecimalSchema
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
-        XElement? inheritableAttribute = null)
+        XElement? inheritableAttribute = null, XElement? localIdDefault = null)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -601,7 +602,8 @@ internal sealed partial class NativeDecimalSchema
             var use = Collapse((string?)attribute.Attribute("use") ?? "optional");
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
             var type = ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
-            AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type) });
+            AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,
+                allowLocalIdDefault: ReferenceEquals(attribute, localIdDefault) && ns.Length == 0 && IsBuiltInId(type)) });
         }
 
         return attributeUses.ToImmutable();
@@ -663,7 +665,15 @@ internal sealed partial class NativeDecimalSchema
 
         var wildcardSource = extensionMembers.LastOrDefault()?.Name == Xs + "anyAttribute" ? extensionMembers[^1] : null;
         var attributeMembers = wildcardSource is null ? extensionMembers.ToArray() : extensionMembers.Take(extensionMembers.Count - 1).ToArray();
-        var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+        var schema = content.Ancestors(Xs + "schema").FirstOrDefault();
+        var localIdDefault = root.Type.Name is null && baseName == Xs + "string" && wildcardSource is null &&
+            schema is not null && schema.Attribute("defaultAttributes") is null &&
+            content.Parent?.Parent is { } owner && owner.Name == Xs + "element" && owner.Parent == schema &&
+            attributeMembers is [var attribute] && attribute.Name == Xs + "attribute" &&
+            attribute.Attribute("ref") is null && attribute.Attribute("default") is not null
+                ? attribute : null;
+        var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
+            booleanType, integerType, simple, cancellationToken, localIdDefault: localIdDefault);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType)
         {
