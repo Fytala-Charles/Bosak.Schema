@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The grouped fixed-value application is pushed at b475267c. The local addD001 preflight isolates the nested occurrence, aggregate budget and country omission boundaries. Next qualify a bounded two-item representation. [Controls and evidence](../docs/schema-rc-readiness/PURCHASE-ORDER-ITEMS-NEXT-CONTRACT.md)
+The addD001 preflight is pushed at 04bddaa7. The local candidate qualifies the finite two-item controls. Next qualify the original unbounded item declaration under explicit assessed capacity. [Adoption and verification](../docs/schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

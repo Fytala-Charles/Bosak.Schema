@@ -2040,3 +2040,7 @@ Both facades expose the supplied values of the admitted implicit local and group
 ## Omitted optional grouped fixed attributes on named children - 8 December 2026
 
 Both facades expose the schema-supplied optional grouped fixed value on the admitted child route and export it with the original attribute namespace. Supplied attributes and markup are retained. [Scope and verification](schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Bounded two-item purchase-order sequence - 8 December 2026
+
+The admitted finite two-item purchase-order shape retains both addresses and their existing attribute checks. Its compile budget admits the 21-scalar schema maximum while retaining the existing node, depth and attribute ceilings. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)

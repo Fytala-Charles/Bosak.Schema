@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.19  | 08-12-2026     | Verify grouped choice attribute ownership and global reference identity.                |
 //                      | Charles Korthout | 0.20  | 08-12-2026     | Verify implicit grouped and direct attribute types through both facades.                |
 //                      | Charles Korthout | 0.21  | 08-12-2026     | Verify grouped implicit omission and detached child export.                             |
+//                      | Charles Korthout | 0.22  | 08-12-2026     | Verify the bounded purchase-order maximum and validity checks.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -798,6 +799,71 @@ public sealed class NativeSchemaAdapterTests
             Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeExport)));
             Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataExport)));
         }
+    }
+
+    /// <summary>Checks the full finite purchase-order budget and rejects a third item.</summary>
+    [Fact]
+    public void BoundedPurchaseOrder_PreservesBothAddressesAndTwoItems()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="purchaseOrder" type="Order"/>
+              <xs:element name="comment" type="xs:string"/>
+              <xs:complexType name="Order"><xs:sequence>
+                <xs:element name="shipTo" type="Address"/><xs:element name="billTo" type="Address"/>
+                <xs:element ref="comment" minOccurs="0"/><xs:element name="items" type="Items"/>
+              </xs:sequence><xs:attribute name="orderDate" type="xs:date"/></xs:complexType>
+              <xs:complexType name="Address"><xs:sequence>
+                <xs:element name="name" type="xs:string"/><xs:element name="street" type="xs:string"/>
+                <xs:element name="city" type="xs:string"/><xs:element name="state" type="xs:string"/>
+                <xs:element name="zip" type="xs:decimal"/>
+              </xs:sequence><xs:attribute name="country" type="xs:NMTOKEN" fixed="US"/></xs:complexType>
+              <xs:complexType name="Items"><xs:sequence>
+                <xs:element name="item" minOccurs="0" maxOccurs="2"><xs:complexType><xs:sequence>
+                  <xs:element name="productName" type="xs:string"/>
+                  <xs:element name="quantity"><xs:simpleType><xs:restriction base="xs:positiveInteger">
+                    <xs:maxExclusive value="100"/>
+                  </xs:restriction></xs:simpleType></xs:element>
+                  <xs:element name="USPrice" type="xs:decimal"/><xs:element ref="comment" minOccurs="0"/>
+                  <xs:element name="shipDate" type="xs:date" minOccurs="0"/>
+                </xs:sequence><xs:attribute name="partNum" type="SKU" use="required"/></xs:complexType></xs:element>
+              </xs:sequence></xs:complexType>
+              <xs:simpleType name="SKU"><xs:restriction base="xs:string">
+                <xs:pattern value="[0-9]{3}-[A-Z]{2}"/>
+              </xs:restriction></xs:simpleType>
+            </xs:schema>
+            """;
+        const string address = "<name>N</name><street>S</street><city>C</city><state>ST</state><zip>1</zip>";
+        const string item = "<item partNum='123-AB'><productName>P</productName><quantity>1</quantity><USPrice>2</USPrice><comment>i</comment><shipDate>2026-12-08</shipDate></item>";
+        const string prefix = "<purchaseOrder orderDate='2026-12-08'><shipTo country='US'>" + address +
+            "</shipTo><billTo country='US'>" + address + "</billTo><comment>order</comment><items>";
+        const string suffix = "</items></purchaseOrder>";
+        const string instance = prefix + item + item + suffix;
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            prefix + item + item + item + suffix,
+            instance.Replace("<quantity>1</quantity>", "<quantity>100</quantity>", StringComparison.Ordinal),
+            instance.Replace("country='US'", "country='CA'", StringComparison.Ordinal)
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(21, nativeDocument!.ScalarCount);
+        Assert.Equal("P", dataDocument!.ReadElement([3, 1, 0]).StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataDocument.ExportXml())));
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

@@ -170,3 +170,7 @@ Both facades now apply omitted grouped fixed values on the original child and ex
 ## Nested purchase-order item sequence preflight
 
 The addD001 controls distinguish extended particle admission, the aggregate representation ceiling, and optional fixed country omission. The original supplies both country values. [Controls and next implementation contract](PURCHASE-ORDER-ITEMS-NEXT-CONTRACT.md)
+
+## Bounded purchase-order item candidate
+
+Both facades now validate the two-address purchase order with a finite two-item declaration and supplied country values. The fresh source audit stays at twenty-five matches in 79 cases. Next qualify the original unbounded item declaration under an explicit assessed capacity. [Adoption and verification](PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
