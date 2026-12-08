@@ -13,3 +13,9 @@ The unchanged open042 pair stops at the nonempty composition directive guard. Re
 The original negative fixture adds content under alpha only. It cannot distinguish the base wildcard from the narrower wildcard under beta. The unrelated-namespace control exposes that difference. The explicit suffix control verifies instance behavior alone. It does not establish a base-type relationship.
 
 Next qualify a named lax interleave on a bare empty sequence while preserving the original base declaration. Then bind the empty complex-content restriction to that base and verify the default suffix from the redefining document before admitting the nonempty redefine. [XSD 1.1 Structures Recommendation, Â§Â§3.4.2, 3.4.6 and 4.2.4](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+## Named interleave base adoption
+
+The implementation adopts empty-sequence content mapping and open-content validation in §§3.4.2 and 3.4.4 of the immutable [5 April 2012 XSD 1.1 Structures Recommendation](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/). It extends the existing named lax interleave profile to accept a bare empty sequence after the open-content declaration. The original named type and empty-sequence input are retained. The existing wildcard, leaf and resource limits apply.
+
+The include control now uses the unchanged base schema and matches both original instance expectations. Both facades accept two foreign wildcard children under beta, accept an unrelated foreign namespace under the broader base, and reject a local child. The frozen replay remains at 40 matches in 79 cases with all 158 observations unchanged. The nonempty redefine and narrower restriction remain to be qualified. [Frozen replay](REDEFINE-OPEN-CONTENT-BASE-RC-REPLAY.json)

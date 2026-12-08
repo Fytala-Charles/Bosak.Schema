@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.10  | 08-12-2026     | Verify finite complex and NOTATION choice branches and owner paths.                     |
 //                      | Charles Korthout | 0.11  | 08-12-2026     | Verify unbounded NOTATION choice selection and assessment limits.                        |
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Replay original NOTATION override fixtures and branch controls.                         |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Verify the original lax interleave base and its namespace boundaries.                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -161,6 +162,7 @@ public sealed class NativeClosedIncludesConsumerTests
  [MemberData(nameof(FiniteNotationChoiceCases))]
  [MemberData(nameof(UnboundedNotationChoiceCases))]
  [MemberData(nameof(DirectNotationOverrideCases))]
+ [MemberData(nameof(EmptySequenceInterleaveCases))]
  public void DocumentScopedSuffix(string id, string request, string instance, string expected)
  {
      using var payload = JsonDocument.Parse(request);
@@ -509,5 +511,33 @@ public sealed class NativeClosedIncludesConsumerTests
 
      foreach (var control in UnboundedNotationChoiceCases().Skip(2))
          yield return ["direct-" + (string)control[0], request, control[2], control[3]];
+ }
+
+ /// <summary>Provides the unmodified included base and wildcard namespace controls.</summary>
+ /// <returns>Schema catalog, instance and expected validation outcome.</returns>
+ public static IEnumerable<object[]> EmptySequenceInterleaveCases()
+ {
+     var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineOpenContent", "cases.json");
+     using var payload = JsonDocument.Parse(File.ReadAllText(path));
+     var requests = payload.RootElement.EnumerateArray().ToDictionary(row => row.GetProperty("id").GetString()!);
+     var group = requests["include-original-base"];
+     var request = group.GetRawText();
+     foreach (var item in group.GetProperty("cases").EnumerateArray())
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/valid", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id, request, item.GetProperty("instance").GetString()!, expected];
+     }
+
+     foreach (var item in requests["include-normalized-base"].GetProperty("cases").EnumerateArray().Skip(2))
+     {
+         var id = item.GetProperty("id").GetString()!;
+         var expected = id.EndsWith("/beta-other", StringComparison.Ordinal) ? "Valid" : "Invalid";
+         yield return [id.Replace("include-normalized-base", "include-original-base", StringComparison.Ordinal),
+             request, item.GetProperty("instance").GetString()!, expected];
+     }
+
+     yield return ["include-original-base/two-foreign-children", request,
+         "<doc><a/><b><x xmlns='urn:one'>one</x><y xmlns='urn:two'>two</y></b></doc>", "Valid"];
  }
 }

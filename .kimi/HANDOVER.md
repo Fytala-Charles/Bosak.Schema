@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-08
 
-The bounded over015 implementation is pushed in 5265b798. The local open042 preflight separates redefine assembly, the original named interleave and the restriction with a source-document default. Next qualify the original interleave with its empty sequence. [Preflight](../docs/schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+The open042 preflight is pushed in 1e49e941. The local base implementation admits its original named lax interleave with a bare empty sequence. The frozen sample remains at 40 matches in 79 cases. Next qualify the narrower restriction under the declaring source default. [Replay](../docs/schema-rc-readiness/REDEFINE-OPEN-CONTENT-BASE-RC-REPLAY.json)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

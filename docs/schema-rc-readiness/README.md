@@ -260,3 +260,7 @@ The unchanged over015 pair now matches through both facades. The frozen source r
 ### Redefinition and restricted open-content preflight
 
 The open042 controls separate the nonempty redefine guard, the original interleave type and the default on a complex-content restriction. The original instances alone cannot distinguish the base's broader wildcard under beta. An unrelated foreign namespace provides that check. [Controls and next implementation contract](REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+### Named lax interleave on the original empty-sequence base
+
+The open042 base compiles through the include control with its original empty sequence. It retains the broader wildcard needed to test restriction later. The frozen sample remains at 40 matches in 79 cases. Next qualify a separately named restriction of the base and verify that the source default narrows its wildcard. [Scope and verification](REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)

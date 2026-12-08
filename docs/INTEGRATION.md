@@ -2092,3 +2092,7 @@ The supported direct root choice also admits an unbounded named record branch. T
 ## Multi-declaration NOTATION choice through direct override - 8 December 2026
 
 A direct same-namespace closed-catalog override can replace two notation declarations, one NOTATION enumeration type and one root choice together. The replacements keep the surrounding target and entry declarations in scope. The choice uses the existing record assessment budget. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+## Named lax interleave with a bare empty sequence - 8 December 2026
+
+A supported named complex type with implicit lax interleave may explicitly contain a bare empty sequence. Both native facades preserve the original type and apply the existing wildcard namespace and assessment limits. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)

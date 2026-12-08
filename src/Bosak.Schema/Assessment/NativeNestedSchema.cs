@@ -60,6 +60,7 @@
 //                      | Charles Korthout | 0.128 | 08-12-2026     | Compile a finite choice of a named record and a NOTATION scalar.                        |
 //                      | Charles Korthout | 0.129 | 08-12-2026     | Compile an unbounded NOTATION choice record within the scalar budget.                   |
 //                      | Charles Korthout | 0.130 | 08-12-2026     | Share NOTATION choice source checks with direct override assembly.                      |
+//                      | Charles Korthout | 0.131 | 08-12-2026     | Admit named lax interleave with its original bare empty sequence.                       |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.36  | 26-11-2026     | Add bounded strict attribute wildcards on empty complex owners.                           |
 //                      | Charles Korthout | 0.37  | 26-11-2026     | Retain strict wildcard metadata on finite sequence owners.                               |
@@ -923,9 +924,9 @@ internal sealed partial class NativeDecimalSchema
                 var openMembers = Elements(complex);
                 if (complex.Parent == schema && complex.Attribute("name") is not null)
                 {
-                    if (openMembers is [var first, var emptySequence] && first == openContent &&
-                        emptySequence.Name == Xs + "sequence" && Elements(emptySequence).Count == 0 &&
-                        Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                    var emptySequence = openMembers is [var first, var candidateSequence] && first == openContent &&
+                        candidateSequence.Name == Xs + "sequence" && Elements(candidateSequence).Count == 0 ? candidateSequence : null;
+                    if (emptySequence is not null && Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
                     {
                         Require(complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
                             schema.Attribute("defaultAttributes") is null,
@@ -944,10 +945,12 @@ internal sealed partial class NativeDecimalSchema
                         };
                     }
 
-                    Require(openMembers.Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                    Require((openMembers.Count == 1 || emptySequence is not null) &&
+                        complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
                         schema.Attribute("defaultAttributes") is null,
                         "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Attributes(openContent);
+                    if (emptySequence is not null) Attributes(emptySequence);
                     return new NativeDecimalSchema(root, [], [], limits)
                     {
                         NestedProfile = true,

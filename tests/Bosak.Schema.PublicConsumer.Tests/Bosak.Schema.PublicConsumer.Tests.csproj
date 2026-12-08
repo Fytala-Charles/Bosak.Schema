@@ -123,4 +123,5 @@
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-GLOBAL-DATE-PROBE-REQUEST.json" Link="TestData/OverrideGlobalDate/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-PROBE-REQUEST.json" Link="TestData/OverrideRecursiveSection/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-PROBE-REQUEST.json" Link="TestData/OverrideNotationChoice/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-OPEN-CONTENT-PROBE-REQUEST.json" Link="TestData/RedefineOpenContent/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
