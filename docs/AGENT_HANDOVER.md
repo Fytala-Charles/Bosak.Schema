@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-09
 
+The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
+
 The [current XSD 1.1 conformance status](SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records the signed beta.9 baseline, development replay and remaining gaps. Next preflight idL053 and idL055.
 
 The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)

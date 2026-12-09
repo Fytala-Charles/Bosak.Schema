@@ -10,7 +10,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 
 ## 2. Next Work
 
-1. Isolate the shared sequence and keyref gaps in idL053 and idL055.
+1. Qualify a shared row and scalar key budget for idL053 and idL055, then bind the scalar self-key and direct or descendant keyref field. [Preflight](docs/schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
 2. Rank the remaining assembly refusals by shared mechanism and demonstrated consumer need.
 3. Qualify the exact candidate package and re-run representative consumers before assessing a release candidate.
 

@@ -328,3 +328,7 @@ The idH019 preflight separates the original constraint pair from the two unbound
 ### Two-field key and forward keyref over one repeated table
 
 The original idH019 instance now assesses Valid through both facades. The frozen replay reaches 49 matches in 79 cases, with 26 assembly refusals and four compile refusals. [Adoption and replay](IDENTITY-TUPLE-ADOPTION.md)
+
+## Scalar self-key and named table preflight
+
+Both idL053 and idL055 assemble. The preflight isolates the constraint pair and three occurrence guards. [Controls and results](SCALAR-SELF-KEY-PREFLIGHT.md)

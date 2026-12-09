@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-09
 
+The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](../docs/schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
+
 The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](../docs/schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
