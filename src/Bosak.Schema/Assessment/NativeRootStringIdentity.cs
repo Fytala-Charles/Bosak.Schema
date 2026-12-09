@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Bind one local attribute key over the original empty owner.                              |
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Experiment with a qualified named table unique.                                           |
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Bind standalone table uniqueness to ordered child and attribute tuples.                   |
+//                      | Charles Korthout | 0.10  | 09-12-2026     | Bind unqualified rows in the bounded empty foreign-selector route.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -389,8 +390,14 @@ internal sealed partial class NativeDecimalSchema
         Attributes(members[1], "xpath");
         Require(Elements(members[0]).Count == 0 && Elements(members[1]).Count == 0,
             "The table unique requires simple XPath steps.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return new(ResolveIdentityConstraintName(members[0], allowDescendantSelector: true),
-            ResolveIdentityConstraintName(members[1], allowChildAxis: true), IsAttribute: false);
+        var selector = ResolveIdentityConstraintName(members[0], allowDescendantSelector: true);
+        var fieldPath = Collapse((string?)members[1].Attribute("xpath") ?? "");
+        if (fieldPath.Contains(':'))
+            return new(selector, ResolveIdentityConstraintName(members[1], allowChildAxis: true), IsAttribute: false);
+
+        var field = ReadRootStringPath(members[1], allowDescendant: false, out var isAttribute);
+        Require(!isAttribute, "Unique must select a child field.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return new(selector, field, IsAttribute: false);
     }
 
     private static void CompileQualifiedTableUnique(XElement element, XElement complex, XElement constraint,
@@ -410,10 +417,15 @@ internal sealed partial class NativeDecimalSchema
         }
 
         var field = ReadQualifiedTableUniqueField(constraint);
-        Require(plan.boundedStringTable &&
-            plan.Children is [{ Container: { } table } owner] && owner.ExpandedName == field.Selector &&
-            table.Children is [var row] && row.ExpandedName == field.Name,
-            "Unique must select the admitted qualified table and row.",
+        Require(plan.boundedStringTable && plan.Children is [{ Container: not null }],
+            "Unique must select the admitted qualified table and row.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var owner = plan.Children[0];
+        var table = owner.Container!;
+        var foreignSelector = table.Root.Type.Name is null && field.Selector.LocalName == owner.Name &&
+            field.Selector.NamespaceName.Length != 0 && field.Selector.NamespaceName != owner.NamespaceUri;
+        Require(table.Children is [var row] && row.ExpandedName == field.Name &&
+            (table.Root.Type.Name is null ? foreignSelector : owner.ExpandedName == field.Selector),
+            "Unique must select the admitted qualified table and row or its bounded foreign selector.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(field, null, IsKey: false);
     }

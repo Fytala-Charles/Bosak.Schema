@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Verify local attribute keys on repeated nillable empty owners.                            |
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Cover qualified named-table uniqueness through both compilation routes.                   |
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Cover standalone local table tuple uniqueness and shared capacity.                        |
+//                      | Charles Korthout | 0.10  | 09-12-2026     | Cover empty foreign selection and enforce the table content limits.                       |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -493,6 +494,79 @@ public sealed class NativeRootStringIdentityConsumerTests
     {
         const string uri = "https://example.test/local-table-tuple-unique.xsd";
         var xml = $"<root>{children}</root>";
+        AssessCatalog(uri, schema, xml, expectedCompile, expected);
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private const string ForeignTableUniqueSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:table"
+                   xmlns:f="urn:foreign" targetNamespace="urn:table">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element ref="t:owner" maxOccurs="unbounded"/>
+            </xs:sequence></xs:complexType>
+            <xs:unique name="rows" id="constraint">
+              <xs:selector xpath=".//f:owner"/><xs:field xpath="row"/>
+            </xs:unique>
+          </xs:element>
+          <xs:element name="owner">
+            <xs:complexType>
+              <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+              <xs:attribute name="column" type="xs:string"/>
+            </xs:complexType>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks that an empty foreign selection still requires valid table content.</summary>
+    /// <param name="children">Table owners and rows in the instance.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<t:owner><row>x</row></t:owner><t:owner><row>x</row></t:owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<t:owner column='a'><row>x</row><row>x</row></t:owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<t:owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t:owner><t:row>x</t:row></t:owner>", NativeSchemaOutcome.Invalid)]
+    public void AssessesForeignTableUnique(string children, NativeSchemaOutcome expected) =>
+        AssessForeignTableUnique(ForeignTableUniqueSchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks that the bounded table still limits owners and total rows.</summary>
+    /// <param name="owners">Number of table owners.</param>
+    /// <param name="extraRows">Extra rows in the first table owner.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, 0, NativeSchemaOutcome.Valid)]
+    [InlineData(17, 0, NativeSchemaOutcome.Unsupported)]
+    [InlineData(16, 1, NativeSchemaOutcome.Unsupported)]
+    public void BoundsForeignTableUnique(int owners, int extraRows, NativeSchemaOutcome expected)
+    {
+        const string row = "<row>x</row>";
+        var children = "<t:owner>" + string.Concat(Enumerable.Repeat(row, extraRows + 1)) + "</t:owner>" +
+            string.Concat(Enumerable.Repeat("<t:owner>" + row + "</t:owner>", owners - 1));
+        AssessesForeignTableUnique(children, expected);
+    }
+
+    /// <summary>Checks namespace resolution and the supported selector and field steps.</summary>
+    /// <param name="selector">Owner selector expression.</param>
+    /// <param name="field">Row field expression.</param>
+    /// <param name="expectedCompile">Expected compilation result.</param>
+    [Theory]
+    [InlineData("f:owner", "row", NativeSchemaOutcome.Valid)]
+    [InlineData(".//t:owner", "row", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//missing:owner", "row", NativeSchemaOutcome.Invalid)]
+    [InlineData(".//f:owner/row", "row", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//f:owner", "column", NativeSchemaOutcome.Unsupported)]
+    public void BindsForeignTableUniquePaths(string selector, string field, NativeSchemaOutcome expectedCompile)
+    {
+        var schema = ForeignTableUniqueSchema.Replace(".//f:owner", selector, StringComparison.Ordinal)
+            .Replace("xpath=\"row\"", $"xpath=\"{field}\"", StringComparison.Ordinal);
+        AssessForeignTableUnique(schema, "<t:owner><row>x</row></t:owner>", expectedCompile, NativeSchemaOutcome.Valid);
+    }
+
+    private static void AssessForeignTableUnique(string schema, string children,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+    {
+        const string uri = "https://example.test/foreign-table-unique.xsd";
+        var xml = $"<t:root xmlns:t='urn:table'>{children}</t:root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
     }
