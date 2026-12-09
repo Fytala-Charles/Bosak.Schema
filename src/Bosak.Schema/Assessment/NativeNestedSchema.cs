@@ -158,6 +158,7 @@
 //                      | Charles Korthout | 0.142 | 09-12-2026     | Assess typed scalar leaves under the bounded repeated self-unique sequence.              |
 //                      | Charles Korthout | 0.143 | 09-12-2026     | Bind local attribute keys and assess declared attributes on admitted nilled owners.      |
 //                      | Charles Korthout | 0.144 | 09-12-2026     | Experiment with bounded qualified child-axis uniqueness.                                  |
+//                      | Charles Korthout | 0.145 | 09-12-2026     | Dispatch a standalone local table tuple unique.                                           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -716,6 +717,8 @@ internal sealed partial class NativeDecimalSchema
                         CompileLocalTypedSelfUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalStringSelfKey(complex, constraint))
                         CompileLocalStringSelfKey(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && IsLocalTableTupleUnique(complex, constraint))
+                        CompileLocalTableTupleUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
                         CompileLocalStringFieldConstraint(element!, complex, constraint, plan, identityNames);
                     else

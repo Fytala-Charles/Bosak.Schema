@@ -488,3 +488,7 @@ The source candidate matches 56 of 79 gap-focused cases, with 21 assembly refusa
 ## Qualified named-table unique candidate
 
 The isolated source candidate reaches 57 of 79 gap-focused matches, with 20 assembly refusals and two compile refusals. All 748 earlier outcomes are preserved. The added match is idL004. [Scope and qualification](schema-rc-readiness/QUALIFIED-TABLE-UNIQUE.md)
+
+## Standalone local table tuple uniqueness candidate
+
+The isolated source candidate reaches 58 of 79 gap-focused matches. The added match is idF021, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/LOCAL-TABLE-TUPLE-UNIQUE.md)

@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.6   | 09-12-2026     | Verify typed self-unique equality and nested anyType boundaries.                         |
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Verify local attribute keys on repeated nillable empty owners.                            |
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Cover qualified named-table uniqueness through both compilation routes.                   |
+//                      | Charles Korthout | 0.9   | 09-12-2026     | Cover standalone local table tuple uniqueness and shared capacity.                        |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -414,6 +415,84 @@ public sealed class NativeRootStringIdentityConsumerTests
     {
         const string uri = "https://example.test/qualified-table-unique.xsd";
         var xml = $"<root xmlns='urn:table'>{children}</root>";
+        AssessCatalog(uri, schema, xml, expectedCompile, expected);
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private const string LocalTableTupleUniqueSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element ref="owner" maxOccurs="unbounded"/>
+            </xs:sequence></xs:complexType>
+            <xs:unique name="rows" id="constraint">
+              <xs:selector xpath=".//owner"/>
+              <xs:field xpath="row"/><xs:field xpath="@column"/>
+            </xs:unique>
+          </xs:element>
+          <xs:element name="owner">
+            <xs:complexType>
+              <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+              <xs:attribute name="column" type="xs:string"/>
+            </xs:complexType>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks value equality and field completeness for a standalone table tuple unique.</summary>
+    /// <param name="children">Table owners and rows in the instance.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<owner column='1'><row>x</row></owner><owner column='2'><row>x</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner column='1'><row>x</row></owner><owner column='1'><row>y</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner column='1'><row>x</row></owner><owner column='1'><row>x</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><row>x</row></owner><owner><row>x</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner column=''><row>x</row></owner><owner column=''><row>x</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner column='1'><row>x</row></owner><owner column='1'><row> x </row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner column='1'><row>x</row></owner><owner column=' 1 '><row>x</row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><row>x</row><row>y</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner column='1'><row>x</row><row>y</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner column='1'/>", NativeSchemaOutcome.Invalid)]
+    public void AssessesLocalTableTupleUnique(string children, NativeSchemaOutcome expected) =>
+        AssessLocalTableTupleUnique(LocalTableTupleUniqueSchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks the owner and total row limits for incomplete tuples.</summary>
+    /// <param name="owners">Number of table owners.</param>
+    /// <param name="extraRows">Extra rows on the first owner.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, 0, NativeSchemaOutcome.Valid)]
+    [InlineData(17, 0, NativeSchemaOutcome.Unsupported)]
+    [InlineData(16, 1, NativeSchemaOutcome.Unsupported)]
+    public void BoundsLocalTableTupleUnique(int owners, int extraRows, NativeSchemaOutcome expected)
+    {
+        const string row = "<row>x</row>";
+        var children = "<owner>" + string.Concat(Enumerable.Repeat(row, 1 + extraRows)) + "</owner>" +
+            string.Concat(Enumerable.Repeat("<owner>" + row + "</owner>", owners - 1));
+        AssessesLocalTableTupleUnique(children, expected);
+    }
+
+    /// <summary>Checks table tuple selector and field binding.</summary>
+    /// <param name="selector">Owner selector expression.</param>
+    /// <param name="field">Row field expression.</param>
+    /// <param name="expectedCompile">Expected compilation result.</param>
+    [Theory]
+    [InlineData("owner", "row", NativeSchemaOutcome.Valid)]
+    [InlineData(".//row", "row", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//owner", "column", NativeSchemaOutcome.Unsupported)]
+    public void BindsLocalTableTupleUniquePaths(string selector, string field, NativeSchemaOutcome expectedCompile)
+    {
+        var schema = LocalTableTupleUniqueSchema.Replace(".//owner", selector, StringComparison.Ordinal)
+            .Replace("xpath=\"row\"", $"xpath=\"{field}\"", StringComparison.Ordinal);
+        AssessLocalTableTupleUnique(schema, "<owner column='1'><row>x</row></owner>",
+            expectedCompile, NativeSchemaOutcome.Valid);
+    }
+
+    private static void AssessLocalTableTupleUnique(string schema, string children,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+    {
+        const string uri = "https://example.test/local-table-tuple-unique.xsd";
+        var xml = $"<root>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
     }

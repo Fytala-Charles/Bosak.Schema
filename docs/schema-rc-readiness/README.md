@@ -368,3 +368,7 @@ Both facades now reject the unchanged idG009 instance for its missing key attrib
 ## Qualified named-table unique candidate
 
 The isolated source candidate validates the original idL004 instance through both native facades. The gap sample reaches 57 matches, 20 assembly refusals and two compile refusals. [Scope and qualification](QUALIFIED-TABLE-UNIQUE.md)
+
+## Standalone local table tuple uniqueness candidate
+
+The original idF021 now validates through both native facades in the isolated candidate. The gap sample reaches 58 of 79 matches. [Scope and qualification](LOCAL-TABLE-TUPLE-UNIQUE.md)
