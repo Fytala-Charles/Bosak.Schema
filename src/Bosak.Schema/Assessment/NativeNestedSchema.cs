@@ -149,6 +149,7 @@
 //                      | Charles Korthout | 0.121 | 08-12-2026     | Qualify the finite two-item purchase-order representation budget.                       |
 //                      | Charles Korthout | 0.122 | 08-12-2026     | Preserve unbounded item occurrence under explicit assessment capacity.                  |
 //                      | Charles Korthout | 0.123 | 08-12-2026     | Apply optional fixed country on admitted purchase-order addresses.                       |
+//                      | Charles Korthout | 0.136 | 09-12-2026     | Preserve the private original identity on prohibited-attribute restrictions.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -500,7 +501,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType booleanType, NativeType integerType,
         Dictionary<XName, NativeType> simple, NativeNumericLimits limits, int maxStringCharacters, CancellationToken cancellationToken, Dictionary<XElement, NativeType> anonymousSimple, NativePatternCompilation patternCompilation,
-        NativeRedefinedInterleaveBase? redefinedBase)
+        NativeRedefinedComplexBase? redefinedBase)
     {
         // Structural assertions are parsed eagerly on each complex owner below.
         var definitions = types.Where(t => t.Name == Xs + "complexType")
@@ -1381,9 +1382,9 @@ internal sealed partial class NativeDecimalSchema
             var baseName = ResolveTypeName(restriction, "base");
             if (ReadEmptyComplexContentRestriction(complex) is not null)
             {
-                if (redefinedBase is not null && redefinedBase.Name == baseName && root.ExpandedName == baseName)
+                if (redefinedBase is NativeRedefinedInterleaveBase interleave && interleave.Name == baseName && root.ExpandedName == baseName)
                     return CompileEmptyOpenContentRestriction(root, restriction, null,
-                        new NativeType(null, true, baseName.NamespaceName), redefinedBase.Wildcard);
+                        new NativeType(null, true, baseName.NamespaceName), interleave.Wildcard);
                 if (definitions.TryGetValue(baseName, out var openBase) && openBase.Element(Xs + "openContent") is not null)
                 {
                     var basis = Resolve(baseName);
@@ -1452,22 +1453,36 @@ internal sealed partial class NativeDecimalSchema
             var attributeName = Name(attribute, NativeDecimalUnsupportedReason.Attributes);
 
             var baseName = ResolveTypeName(restriction, "base");
-            Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
-                Elements(baseDefinition) is [var baseAttribute] && baseAttribute.Name == Xs + "attribute",
-                "Prohibition requires an empty named base with one local attribute.",
-                NativeDecimalUnsupportedReason.DeclarationShape);
-            Attributes(baseDefinition!, "name");
-            var basis = Resolve(baseName);
-            Require(basis.Root.Type is { EmptyContent: true, MixedContent: false } &&
-                basis.AttributeUses is [{ NamespaceUri: "", ValueConstraint: null } use] &&
+            NativeType baseType;
+            ImmutableArray<NativeDeclaration> baseUses;
+            if (redefinedBase is NativeRedefinedAttributeBase original && original.Name == baseName &&
+                root.ExpandedName == baseName)
+            {
+                baseType = new NativeType(null, false, baseName.NamespaceName) { EmptyContent = true };
+                baseUses = CompileAttributes([original.Attribute], "", "unqualified",
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+            }
+            else
+            {
+                Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
+                    Elements(baseDefinition) is [var baseAttribute] && baseAttribute.Name == Xs + "attribute",
+                    "Prohibition requires an empty named base with one local attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(baseDefinition!, "name");
+                var basis = Resolve(baseName);
+                baseType = basis.Root.Type;
+                baseUses = basis.AttributeUses;
+            }
+            Require(baseType is { EmptyContent: true, MixedContent: false } &&
+                baseUses is [{ NamespaceUri: "", ValueConstraint: null } use] &&
                 use.Name == attributeName && ReferenceEquals(use, use.CanonicalDeclaration) &&
                 ReferenceEquals(use.Type, stringType),
                 "Prohibition requires the matching unconstrained local string attribute.",
                 NativeDecimalUnsupportedReason.Attributes);
-            Check(basis.AttributeUses[0].MinOccurs == 0, "A required base attribute cannot be prohibited.");
+            Check(baseUses[0].MinOccurs == 0, "A required base attribute cannot be prohibited.");
 
             var derived = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, baseName: baseName,
-                derivationBase: basis.Root.Type, isComplexRestriction: true)
+                derivationBase: baseType, isComplexRestriction: true)
             {
                 EmptyContent = true,
                 HasProhibitedLocalAttribute = true

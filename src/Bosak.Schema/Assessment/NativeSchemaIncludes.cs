@@ -54,6 +54,7 @@
 //                      | Charles Korthout | 0.34  | 08-12-2026     | Admit direct overrides of bare three-integer sequences.                                |
 //                      | Charles Korthout | 0.35  | 08-12-2026     | Admit direct overrides of integer upper-bound restrictions.                             |
 //                      | Charles Korthout | 0.36  | 08-12-2026     | Admit a direct global element override using a same-namespace type.                      |
+//                      | Charles Korthout | 0.43  | 09-12-2026     | Bind a prohibited-attribute redefine to its private original type.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -63,7 +64,7 @@ namespace Bosak.Schema;
 internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,string> SimpleTypeNamespaces,
     ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonOrigins)
 {
- internal NativeRedefinedInterleaveBase? RedefinedInterleaveBase { get; init; }
+ internal NativeRedefinedComplexBase? RedefinedComplexBase { get; init; }
  internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonElementOrigins { get; init; }
      = ImmutableDictionary<XName, NativeChameleonOrigin>.Empty;
  internal ImmutableDictionary<XName, NativeChameleonOrigin> ChameleonComplexTypeOrigins { get; init; }
@@ -75,7 +76,11 @@ internal sealed record NativeSchemaAssembly(string Text,ImmutableDictionary<int,
 }
 internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdinal, string EffectiveNamespace);
 internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
-internal sealed record NativeRedefinedInterleaveBase(XName Name, NativeStrictAttributeWildcard Wildcard);
+internal abstract record NativeRedefinedComplexBase(XName Name);
+internal sealed record NativeRedefinedInterleaveBase(XName Name, NativeStrictAttributeWildcard Wildcard)
+    : NativeRedefinedComplexBase(Name);
+internal sealed record NativeRedefinedAttributeBase(XName Name, XElement Attribute)
+    : NativeRedefinedComplexBase(Name);
 
 internal sealed partial class NativeDecimalSchema
 {
@@ -283,7 +288,7 @@ internal sealed partial class NativeDecimalSchema
    var derivedEnumerationSources = new List<(XElement Original, XElement Projected)>();
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
-   NativeRedefinedInterleaveBase? redefinedBase = null;
+   NativeRedefinedComplexBase? redefinedBase = null;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null, CatalogRedefinition? incomingRedefinition = null)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
@@ -375,6 +380,22 @@ internal sealed partial class NativeDecimalSchema
        redefinition = outer;
       }
      }
+     else if (NamedProhibitedAttributeRestriction(redefinition) is not null)
+     {
+      Attributes(basis, "name");
+      var uses = Elements(basis);
+      Require(ns.Length == 0 && source.Attribute("defaultAttributes") is null &&
+          source.Attribute("finalDefault") is null && uses is [{ } attribute] && attribute.Name == Xs + "attribute",
+          "Redefined attribute restriction requires a no-namespace empty base with one local attribute.",
+          NativeDecimalUnsupportedReason.DeclarationShape);
+      var originalUse = uses[0];
+      Attributes(originalUse, "name", "type", "use", "form");
+      Require(originalUse.Attribute("name") is not null && Elements(originalUse).Count == 0 &&
+          Form(originalUse, "form", af) == "unqualified" && ResolveTypeName(originalUse, "type") == Xs + "string",
+          "Redefined attribute restriction requires a bare unqualified string attribute.",
+          NativeDecimalUnsupportedReason.Attributes);
+      redefinedBase = new NativeRedefinedAttributeBase(XName.Get(name), CopyRedefineComponent(originalUse));
+     }
      else
       redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), CompileNamedEmptyInterleave(basis, ns));
      members[members.IndexOf(basis)] = redefinition;
@@ -440,7 +461,8 @@ internal sealed partial class NativeDecimalSchema
        }
        else
        {
-        var restriction = ReadEmptyComplexContentRestriction(declaration);
+        var restriction = ReadEmptyComplexContentRestriction(declaration) ??
+            (ns.Length == 0 ? NamedProhibitedAttributeRestriction(declaration)?.Parent : null);
         Require(declaration.Name == Xs + "complexType" && restriction is not null &&
             ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
             "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -631,7 +653,7 @@ internal sealed partial class NativeDecimalSchema
     }
    Require(projectedBases.All(origins.ContainsKey), "A projected base must belong to the same bounded chameleon library context.", NativeDecimalUnsupportedReason.ValueType);
    var assembled=aggregate!.ToString(SaveOptions.DisableFormatting);Require(assembled.Length<=32768 && Utf8.GetByteCount(assembled)<=32768,"Assembled schema ceiling exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);return NativeResult<NativeSchemaAssembly>.Valid(new(assembled,namespaces.ToImmutable(),origins.ToImmutable()) {
-       RedefinedInterleaveBase = redefinedBase,
+       RedefinedComplexBase = redefinedBase,
        ChameleonElementOrigins = elementOrigins.ToImmutable(),
        ChameleonComplexTypeOrigins = complexTypeOrigins.ToImmutable(),
        ChameleonAttributeGroupOrigins = attributeGroupOrigins.ToImmutable(),

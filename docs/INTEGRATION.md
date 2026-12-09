@@ -2124,3 +2124,7 @@ Both native facades can assess a named empty complex restriction that explicitly
 ## Unbounded singleton choice over a global reference
 
 Both native facades can assess a global root whose inline type consists of one unbounded choice referencing the named empty restriction with a prohibited local attribute. The choice accepts a group minimum of zero or one and assesses up to sixteen matching siblings. The seventeenth matching sibling exceeds representation capacity. The prohibited attribute remains invalid on any assessed child. [Scope and adoption](schema-rc-readiness/REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)
+
+### Direct redefine of an empty type with a prohibited attribute
+
+Both native catalog facades support the bounded no-namespace self-restriction that removes one optional unqualified string attribute. Global references use the redefined type. The original type remains private to the derivation. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)

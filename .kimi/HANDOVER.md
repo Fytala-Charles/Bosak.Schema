@@ -1,8 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
-The named empty attribute prohibition is pushed in 8003815c. The local unbounded singleton choice over a global reference passes the focused controls. Next bind the original complex type in redefine and replay attZ001. [Adoption and verification](../docs/schema-rc-readiness/REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)
+The repeated reference choice checkpoint is 9cb9142f. The original attZ001 now matches through both Schema catalog facades. The frozen replay reaches 46 matches in 79 cases. [Adoption and replay](../docs/schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

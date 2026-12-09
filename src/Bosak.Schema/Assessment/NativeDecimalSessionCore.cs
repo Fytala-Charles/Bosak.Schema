@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.23  | 08-12-2026     | Pass the private redefine base into catalog compilation.                                |
 // ===========================================================================================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
+//                      | Charles Korthout | 0.24  | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
 
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -71,7 +72,7 @@ internal sealed class NativeDecimalSessionCore : IDisposable
 
     internal static NativeResult<NativeDecimalSessionCore> CreateMixed(string schema, NativeSchemaSessionOptions options,
         CancellationToken cancellationToken = default, IReadOnlyDictionary<int,string>? importedTypeNamespaces = null,
-        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null, NativeRedefinedInterleaveBase? redefinedBase = null)
+        IReadOnlyDictionary<System.Xml.Linq.XName, NativeChameleonOrigin>? chameleonOrigins = null, NativeRedefinedComplexBase? redefinedBase = null)
     {
         var compiled = NativeDecimalSchema.Compile(schema, options.NumericLimits, cancellationToken, options.MaxStringCharacters, importedTypeNamespaces, chameleonOrigins, redefinedBase);
         if (compiled.Outcome != NativeOutcome.Valid)

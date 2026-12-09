@@ -1,0 +1,833 @@
+{
+  "baseCommit": "9cb9142f",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "frozenRequestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+  "priorReplaySha256": "4ebf3b9a38944d4cdf7dd114bebf1f67abafbf8f9c899931e88761580f4e0f83",
+  "runtimeSha256": {
+    "Bosak.Schema.dll": "45b69d320f99d2107078323ad9beb6a1c678be3ef4796b02f5cbcca24a7d0d01",
+    "Bosak.Schema.Tests.dll": "3b692431227c662094d112bcf7ab237edbcf7fc7fa3eb97cfd44681edf568dea",
+    "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+    "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+    "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+    "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+    "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+  },
+  "cases": 79,
+  "observations": 158,
+  "before": {
+    "Assembly Unsupported": 27,
+    "Match": 45,
+    "Compile Unsupported": 7
+  },
+  "after": {
+    "Assembly Unsupported": 26,
+    "Match": 46,
+    "Compile Unsupported": 7
+  },
+  "original": {
+    "id": "MS-Attribute2006-07-15/attZ001",
+    "caseId": "MS-Attribute2006-07-15/attZ001/attZ001.i",
+    "expected": "invalid",
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  "observedCases": [
+    {
+      "id": "Assert/assert020",
+      "caseId": "Assert/assert020/assert020.n1.xml",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "Assert/assert020",
+      "caseId": "Assert/assert020/assert020.v1.xml",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "Open/open040",
+      "caseId": "Open/open040/open040.n1.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Open/open040",
+      "caseId": "Open/open040/open040.v1.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesIc007",
+      "caseId": "MS-Particles2006-07-15/particlesIc007/particlesIc007.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "suntest/xsd024",
+      "caseId": "suntest/xsd024/xsd024.v00",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Schema2006-07-15/schC4",
+      "caseId": "MS-Schema2006-07-15/schC4/schC4.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Schema2006-07-15/schC3",
+      "caseId": "MS-Schema2006-07-15/schC3/schC3.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesDa001",
+      "caseId": "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJk015",
+      "caseId": "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJf015",
+      "caseId": "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJe004",
+      "caseId": "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesJj010",
+      "caseId": "MS-Particles2006-07-15/particlesJj010/particlesJj010.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Particles2006-07-15/particlesR016",
+      "caseId": "MS-Particles2006-07-15/particlesR016/particlesR016.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-AttributeGroup2006-07-15/attgC037",
+      "caseId": "MS-AttributeGroup2006-07-15/attgC037/attgC037.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Open/open042",
+      "caseId": "Open/open042/open042.n1.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Open/open042",
+      "caseId": "Open/open042/open042.v1.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attZ001",
+      "caseId": "MS-Attribute2006-07-15/attZ001/attZ001.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stZ032",
+      "caseId": "MS-SimpleType2006-07-15/stZ032/stZ032.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-Schema2006-07-15/schP2",
+      "caseId": "MS-Schema2006-07-15/schP2/schP2.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stZ034",
+      "caseId": "MS-SimpleType2006-07-15/stZ034/stZ034.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Override/over028",
+      "caseId": "Override/over028/over028.n01.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Override/over028",
+      "caseId": "Override/over028/over028.v01.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Open/open043",
+      "caseId": "Open/open043/open043.n1.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Open/open043",
+      "caseId": "Open/open043/open043.v1.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Override/over006",
+      "caseId": "Override/over006/over006.n01.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Override/over006",
+      "caseId": "Override/over006/over006.v01.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Override/over004",
+      "caseId": "Override/over004/over004.n01.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Override/over004",
+      "caseId": "Override/over004/over004.v01.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Override/over012",
+      "caseId": "Override/over012/over012.n01.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Override/over012",
+      "caseId": "Override/over012/over012.v01.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Override/over015",
+      "caseId": "Override/over015/over015.n01.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Override/over015",
+      "caseId": "Override/over015/over015.v01.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL091",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "Id/id051",
+      "caseId": "Id/id051/id051.n01.xml",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "Id/id051",
+      "caseId": "Id/id051/id051.v01.xml",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL026",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04",
+      "caseId": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v04/s3_11_2v04i",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG008",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "Complex/unique001",
+      "caseId": "Complex/unique001/unique001.n1.xml",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "Complex/unique001",
+      "caseId": "Complex/unique001/unique001.v1.xml",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL004",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF021",
+      "caseId": "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF012",
+      "caseId": "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF023",
+      "caseId": "MS-IdentityConstraint2006-07-15/idF023/idF023.v",
+      "expected": "valid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idF005",
+      "caseId": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+      "expected": "invalid",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "suntest/idc006.nogen",
+      "caseId": "suntest/idc006.nogen/idc006.nogen.n00",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "suntest/idc006.nogen",
+      "caseId": "suntest/idc006.nogen/idc006.nogen.v00",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/idH019.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-Element2006-07-15/elemQ022",
+      "caseId": "MS-Element2006-07-15/elemQ022/elemQ022.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ElemDecl/valueconstraint00501m5",
+      "caseId": "ElemDecl/valueconstraint00501m5/Positive",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ElemDecl/valueconstraint00401m9",
+      "caseId": "ElemDecl/valueconstraint00401m9/Positive",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault027",
+      "caseId": "MS-Additional2006-07-15/isDefault027/isDefault027.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault075",
+      "caseId": "MS-Additional2006-07-15/isDefault075/isDefault075.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ElemDecl/valueconstraint00301m1",
+      "caseId": "ElemDecl/valueconstraint00301m1/Positive",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ElemDecl/valueconstraint01101m2",
+      "caseId": "ElemDecl/valueconstraint01101m2/Negative",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault004",
+      "caseId": "MS-Additional2006-07-15/isDefault004/isDefault004.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-ComplexType2006-07-15/ctZ013b",
+      "caseId": "MS-ComplexType2006-07-15/ctZ013b/ctZ013b.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ElemDecl/valueconstraint01001m7",
+      "caseId": "ElemDecl/valueconstraint01001m7/Positive",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stE059",
+      "caseId": "MS-SimpleType2006-07-15/stE059/stE059.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-SimpleType2006-07-15/stE050",
+      "caseId": "MS-SimpleType2006-07-15/stE050/stE050.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "Id/id010",
+      "caseId": "Id/id010/id010.n01.xml",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "Id/id010",
+      "caseId": "Id/id010/id010.v01.xml",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ID_IDREF/s3_3_4ii25",
+      "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idZ012",
+      "caseId": "MS-IdentityConstraint2006-07-15/idZ012/idZ012.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "ID_IDREF/s3_3_4ii23",
+      "caseId": "ID_IDREF/s3_3_4ii23/s3_3_4ii23i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/memberType024",
+      "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "ID_IDREF/s3_3_4v27",
+      "caseId": "ID_IDREF/s3_3_4v27/s3_3_4v27i",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attP011",
+      "caseId": "MS-Attribute2006-07-15/attP011/attP011.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault064",
+      "caseId": "MS-Additional2006-07-15/isDefault064/isDefault064.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/isDefault055",
+      "caseId": "MS-Additional2006-07-15/isDefault055/isDefault055.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attP018",
+      "caseId": "MS-Attribute2006-07-15/attP018/attP018.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-Additional2006-07-15/addD001",
+      "caseId": "MS-Additional2006-07-15/addD001/addD001.v",
+      "expected": "valid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-Attribute2006-07-15/attLb005",
+      "caseId": "MS-Attribute2006-07-15/attLb005/attLb005.i",
+      "expected": "invalid",
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    }
+  ]
+}

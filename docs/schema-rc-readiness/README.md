@@ -308,3 +308,7 @@ Both facades qualify the isolated attribute prohibition at the root and through 
 ### Unbounded singleton choice over the named empty restriction
 
 Both facades assess an inline root choice over a single global reference to the qualified named empty restriction. The occurrence remains unbounded in the schema and assessment is bounded. Next qualify original complex-type base binding in redefine and replay attZ001. [Adoption and verification](REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)
+
+## Direct redefine of the prohibited attribute in attZ001
+
+Both catalog facades compile the unchanged schema and reject the unchanged invalid instance. The frozen sample has 46 matches, 26 assembly refusals and seven compile refusals across 79 cases. [Adoption](REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md) [Replay](REDEFINE-PROHIBITED-ATTRIBUTE-RC-REPLAY.json)

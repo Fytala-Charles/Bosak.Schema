@@ -17,6 +17,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.4   | 29-11-2026     | Carry original chameleon source coordinates.                                             |
 //                      | Charles Korthout | 0.5  | 08-12-2026     | Use the private original base when opening a redefined catalog.                          |
+//                      | Charles Korthout | 0.6   | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
 // ===========================================================================================================================================================
 
 namespace Bosak.Schema;
@@ -48,7 +49,7 @@ public sealed class NativeSchemaNodeDataSession : IDisposable
         var assembled = NativeDecimalSchema.AssembleCatalog(rootDocumentUri, schemaDocuments, cancellationToken);
         if (assembled.Outcome != NativeOutcome.Valid)
             return NativeSchemaResult<NativeSchemaNodeDataSession>.Refused(assembled.Outcome, "SCHEMA", assembled.UnsupportedReason);
-        var result = NativeNodeDataCore.Create(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins, assembled.Value.RedefinedInterleaveBase);
+        var result = NativeNodeDataCore.Create(assembled.Value!.Text, options, cancellationToken, assembled.Value.SimpleTypeNamespaces, assembled.Value.ChameleonOrigins, assembled.Value.RedefinedComplexBase);
         return result.Outcome == NativeOutcome.Valid
             ? NativeSchemaResult<NativeSchemaNodeDataSession>.Success(new(result.Value!))
             : NativeSchemaResult<NativeSchemaNodeDataSession>.Refused(result.Outcome, "SCHEMA", result.UnsupportedReason);

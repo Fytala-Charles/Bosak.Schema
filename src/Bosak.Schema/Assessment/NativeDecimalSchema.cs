@@ -150,6 +150,7 @@
 //                      | Charles Korthout | 1.107 | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
 //                      | Charles Korthout | 1.108 | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 1.109 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
+//                      | Charles Korthout | 1.112 | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -206,7 +207,7 @@ internal sealed partial class NativeDecimalSchema
 
     internal static NativeResult<NativeDecimalSchema> Compile(string schema, NativeNumericLimits limits,
         CancellationToken cancellationToken, int? maxStringCharacters, IReadOnlyDictionary<int, string>? importedTypeNamespaces,
-        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins, NativeRedefinedInterleaveBase? redefinedBase)
+        IReadOnlyDictionary<XName, NativeChameleonOrigin>? chameleonOrigins, NativeRedefinedComplexBase? redefinedBase)
     {
         ArgumentNullException.ThrowIfNull(schema);
         if (limits.MaxDigits <= 0 || limits.MaxScale < 0) throw new ArgumentOutOfRangeException(nameof(limits));

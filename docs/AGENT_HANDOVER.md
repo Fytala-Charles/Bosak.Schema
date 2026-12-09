@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09
 
-The named empty attribute prohibition is pushed in 8003815c. The unbounded singleton choice over a global reference passed 33,039 Release tests before checkpointing. Next bind the original complex type in redefine and replay attZ001. [Adoption and verification](schema-rc-readiness/REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)
+The repeated global-reference choice checkpoint is 9cb9142f. The original attZ001 now assembles and compiles through both catalog facades, and both reject its unchanged invalid instance. The frozen replay reaches 46 matches in 79 cases. [Adoption and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

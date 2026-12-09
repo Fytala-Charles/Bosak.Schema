@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.1   | 08-12-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================|
 //                      | Charles Korthout | 0.2   | 08-12-2026     | Verify the original redefine base has no public name.                                  |
+//                      | Charles Korthout | 0.3   | 09-12-2026     | Use the shared private complex-type base in the redefine proof.                          |
 // ===========================================================================================================================================================
 using Bosak.Schema;
 using Xunit;
@@ -100,7 +101,7 @@ public sealed class NativeOpenContentRestrictionProofTests
         Assert.True(assembled.Outcome == NativeOutcome.Valid, assembled.Diagnostic);
         var schema = assembled.Value!;
         var compiled = NativeDecimalSchema.Compile(schema.Text, new(256, 256), default, 1024,
-            schema.SimpleTypeNamespaces, schema.ChameleonOrigins, schema.RedefinedInterleaveBase);
+            schema.SimpleTypeNamespaces, schema.ChameleonOrigins, schema.RedefinedComplexBase);
         Assert.True(compiled.Outcome == NativeOutcome.Valid, compiled.Diagnostic);
         var plan = compiled.Value!;
         var derived = Assert.Single(plan.NamedTypes.Where(type => type.Name == "beta"));

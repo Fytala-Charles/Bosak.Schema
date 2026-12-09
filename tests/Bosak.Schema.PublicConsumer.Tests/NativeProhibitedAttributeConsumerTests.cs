@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 08-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 08-12-2026     | Exercise bounded repeated global choice references.                                      |
+//                      | Charles Korthout | 0.3   | 09-12-2026     | Verify private original binding through both catalog facades.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Xunit;
@@ -65,6 +66,56 @@ public sealed class NativeProhibitedAttributeConsumerTests
         var children = string.Concat(Enumerable.Repeat("<item/>", count));
         var instance = $"<root xmlns='urn:probe'>{children}{lastChild}</root>";
         Check(Schema(false, "optional", wrapper), NativeSchemaOutcome.Valid, instance, expected);
+    }
+
+    [Theory]
+    [InlineData("optional", "<root><item/></root>", NativeSchemaOutcome.Valid, NativeSchemaOutcome.Valid)]
+    [InlineData("optional", "<root><item keyField='x'/></root>", NativeSchemaOutcome.Valid, NativeSchemaOutcome.Invalid)]
+    [InlineData("required", "<root><item/></root>", NativeSchemaOutcome.Invalid, NativeSchemaOutcome.Invalid)]
+    public void CatalogRedefinitionBindsPrivateOriginal(string use, string xml,
+        NativeSchemaOutcome compile, NativeSchemaOutcome expected)
+    {
+        const string entry = "https://example.test/entry.xsd";
+        var catalog = new Dictionary<string, string>
+        {
+            [entry] = """
+                <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+                  <xs:redefine schemaLocation="base.xsd">
+                    <xs:complexType name="Record">
+                      <xs:complexContent><xs:restriction base="Record">
+                        <xs:attribute name="keyField" use="prohibited"/>
+                      </xs:restriction></xs:complexContent>
+                    </xs:complexType>
+                  </xs:redefine>
+                  <xs:element name="item" type="Record"/>
+                  <xs:element name="root"><xs:complexType><xs:choice maxOccurs="unbounded">
+                    <xs:element ref="item"/>
+                  </xs:choice></xs:complexType></xs:element>
+                </xs:schema>
+                """,
+            ["https://example.test/base.xsd"] = $$"""
+                <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+                  <xs:complexType name="Record"><xs:attribute name="keyField" type="xs:string" use="{{use}}"/></xs:complexType>
+                </xs:schema>
+                """
+        };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(entry, catalog, options);
+        var node = NativeSchemaNodeDataSession.Create(entry, catalog, options);
+        Assert.Equal(compile, scalar.Outcome);
+        Assert.Equal(compile, node.Outcome);
+        using var scalarSession = scalar.Value;
+        using var nodeSession = node.Value;
+        if (compile == NativeSchemaOutcome.Valid)
+        {
+            var scalarAssessment = scalarSession!.Assess(xml, context);
+            var nodeAssessment = nodeSession!.Assess(xml, context);
+            using var scalarDocument = scalarAssessment.Value;
+            using var nodeDocument = nodeAssessment.Value;
+            Assert.Equal(expected, scalarAssessment.Outcome);
+            Assert.Equal(expected, nodeAssessment.Outcome);
+        }
     }
 
     private static string Schema(bool nested, string use, string? customWrapper = null)
