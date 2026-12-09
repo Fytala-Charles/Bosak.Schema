@@ -348,3 +348,7 @@ The original idG008 and idF005 cases now match both facades. The gap-focused sou
 ## Local self-field preflight
 
 The string occurrence route already works without its key. The anyType route additionally refuses the original occurrence and nested type overrides. [Paired preflight](LOCAL-SELF-FIELD-PREFLIGHT.md)
+
+## Local string self-key candidate
+
+The original idL026 fixture now matches both facades. The gap-focused source replay reaches 54 matches in 79 cases. [Scope and replay](LOCAL-STRING-SELF-KEY-ADOPTION.md)

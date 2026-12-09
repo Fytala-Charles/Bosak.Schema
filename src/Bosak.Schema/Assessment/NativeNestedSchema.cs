@@ -154,6 +154,7 @@
 //                      | Charles Korthout | 0.138 | 09-12-2026     | Bound repeated string table occurrences and compile the two-field key pair.              |
 //                      | Charles Korthout | 0.139 | 09-12-2026     | Share the bounded string table budget with the scalar key tail.                          |
 //                      | Charles Korthout | 0.140 | 09-12-2026     | Bind local key and unique constraints within the repeated string table budget.           |
+//                      | Charles Korthout | 0.141 | 09-12-2026     | Route a bounded local string self-key into identity assessment.                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -688,7 +689,9 @@ internal sealed partial class NativeDecimalSchema
                 else plan = Complex(complex, root);
                 if (constraints is [var constraint])
                 {
-                    if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
+                    if (targetNamespace.Length == 0 && IsLocalStringSelfKey(complex, constraint))
+                        CompileLocalStringSelfKey(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
                         CompileLocalStringFieldConstraint(element!, complex, constraint, plan, identityNames);
                     else
                         CompileRootIdentityConstraint(element!, complex, constraint, plan);

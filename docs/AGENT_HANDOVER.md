@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09
 
-The idG008 and idF005 implementation now matches the two unchanged invalid fixtures. Source replay reaches 53/79 gap-focused matches and preserves 747/748 earlier matches. The local beta.10 package checkpoint remains f99dc6a9. Next isolate the self field in idL026 and idF012. [Source verification](schema-rc-readiness/LOCAL-IDENTITY-PATH-ADOPTION.md)
+The string self-key in idL026 now matches both facades. Source replay reaches 54/79 gap-focused matches and preserves 747/748 earlier matches. The local beta.10 package checkpoint remains f99dc6a9. Next isolate nested anyType instance type selection and typed equality for idF012. [Source verification](schema-rc-readiness/LOCAL-STRING-SELF-KEY-ADOPTION.md)
 
 The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-beta.10.local.1 package replays at 747/748 earlier and 51/79 gap-focused matches through both native facades. Next preflight the thirteen assembly refusals sharing the identity-path prefix diagnostic. [Package checkpoint](schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
 

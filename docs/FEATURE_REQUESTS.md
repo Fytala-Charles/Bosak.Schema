@@ -1886,3 +1886,5 @@ REQ-009 remains In Progress. The bounded single-field root identity pair admits 
 REQ-009 remains In Progress. The bounded two-field key and same-root forward keyref admit the original idH019 case. [Scope and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
 
 REQ-009 remains In Progress. Bounded local single-field key and unique support admits the original idG008 and idF005 outcomes. [Scope and replay](schema-rc-readiness/LOCAL-IDENTITY-PATH-ADOPTION.md)
+
+REQ-009 remains In Progress. Bounded repeated string self-key support admits the original idL026 fixture. [Scope and replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-ADOPTION.md)

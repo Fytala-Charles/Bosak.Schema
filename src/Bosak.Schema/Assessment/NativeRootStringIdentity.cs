@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 09-12-2026     | Assess ordered string tuples with an equivalent same-root keyref.                        |
 //                      | Charles Korthout | 0.3   | 09-12-2026     | Bind a scalar self-key to direct or descendant table row references.                     |
 //                      | Charles Korthout | 0.4   | 09-12-2026     | Assess a standalone local key or unique with existing field cardinality rules.           |
+//                      | Charles Korthout | 0.5   | 09-12-2026     | Bind a local standalone key to an explicit repeated string self field.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -44,6 +45,46 @@ internal sealed partial class NativeDecimalSchema
         if (lexical.Length == 0) return false;
         try { return XmlConvert.VerifyNCName(lexical) == lexical; }
         catch (XmlException) { return false; }
+    }
+
+    private static bool IsLocalStringSelfKey(XElement complex, XElement constraint)
+    {
+        if (constraint.Name != Xs + "key" || Elements(complex) is not [var sequence] ||
+            sequence.Name != Xs + "sequence" || Elements(sequence) is not [var owner] ||
+            !IsUnboundedGlobalReference(owner) || Elements(constraint) is not [var selector, var field] ||
+            selector.Name != Xs + "selector" || field.Name != Xs + "field" ||
+            Collapse((string?)field.Attribute("xpath") ?? "") != "." ||
+            complex.Parent?.Parent is not { } schema)
+            return false;
+
+        var path = Collapse((string?)selector.Attribute("xpath") ?? "");
+        if (!path.StartsWith(".//", StringComparison.Ordinal) || !IsLocalIdentityName(path[3..]))
+            return false;
+
+        // Only the explicit string declaration has an admitted self field.
+        var reference = ResolveTypeName(owner, "ref");
+        return reference.NamespaceName.Length == 0 && schema.Elements(Xs + "element").Any(declaration =>
+            declaration.Attribute("name") is { } name && Collapse(name.Value) == reference.LocalName &&
+            declaration.Attribute("type") is not null && ResolveTypeName(declaration) == Xs + "string");
+    }
+
+    private static void CompileLocalStringSelfKey(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        Require(IsRootSelfField(members[1]) && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            plan.Children is [{ MaxOccurs: int.MaxValue, IsNillable: false, Container: null, ValueConstraint: null,
+                Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } owner] &&
+            owner.ExpandedName == selector && owner.SubstitutionMembers.IsEmpty,
+            "The local self-key requires the original repeated string declaration and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(selector, selector, false, IsSelf: true), null, IsKey: true);
     }
 
     private static void CompileLocalStringFieldConstraint(XElement element, XElement complex, XElement constraint,

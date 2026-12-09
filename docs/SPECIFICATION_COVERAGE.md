@@ -469,3 +469,7 @@ Local candidate 0.56.0-beta.10.local.1 matches 747 of 748 earlier cases with ret
 ## Local key and unique development checkpoint
 
 The native source replay now matches 53 of 79 gap-focused cases, with 24 assembly refusals and two compile refusals. The earlier cohort remains at 747 of 748. The two new matches are idG008 and idF005. [Source replay](schema-rc-readiness/LOCAL-IDENTITY-PATH-RC-REPLAY.json)
+
+## Local string self-key development checkpoint
+
+The source replay now matches 54 of 79 gap-focused cases, with 23 assembly refusals and two compile refusals. The earlier cohort remains at 747 of 748. The newly admitted idL026 case uses a repeated string reference and a local self field. [Source replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-RC-REPLAY.json)

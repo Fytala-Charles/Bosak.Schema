@@ -2144,3 +2144,7 @@ Both native catalog facades admit a scalar string self-key and a same-root keyre
 ### Local single-field key and unique over repeated owners
 
 Both native catalog facades admit a root key or unique with a local descendant selector and a local direct string child field on the bounded no-namespace repeated owner. Key fields must be present. Unique fields may be absent. Multiple field matches and duplicate string values produce Invalid. [Scope and replay](schema-rc-readiness/LOCAL-IDENTITY-PATH-ADOPTION.md)
+
+### Local string self-key
+
+Both native catalog facades admit a root key with a local descendant selector and a self field over the bounded repeated string reference. String comparison preserves whitespace. [Scope and replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-ADOPTION.md)

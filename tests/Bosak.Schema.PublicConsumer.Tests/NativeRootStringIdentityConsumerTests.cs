@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.2   | 09-12-2026     | Cover forward keyrefs, two-field tuples and nested occurrence limits.                      |
 //                      | Charles Korthout | 0.3   | 09-12-2026     | Cover scalar self-key, direct and descendant references and shared limits.               |
 //                      | Charles Korthout | 0.4   | 09-12-2026     | Cover local key and unique fields over repeated string owners.                            |
+//                      | Charles Korthout | 0.5   | 09-12-2026     | Cover repeated standalone string self-keys and value equality.                           |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -207,6 +208,34 @@ public sealed class NativeRootStringIdentityConsumerTests
           </xs:complexType></xs:element>
         </xs:schema>
         """;
+
+    /// <summary>Checks original string values and duplicate detection for a local self-key.</summary>
+    /// <param name="children">Selected string elements within the root.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<uid>1</uid><uid>11</uid><uid>111</uid><uid>a</uid>", NativeSchemaOutcome.Valid)]
+    [InlineData("<uid>1</uid><uid>1</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid>1</uid><uid> 1 </uid>", NativeSchemaOutcome.Valid)]
+    [InlineData("<uid/><uid></uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid>1</uid><uid>1.0</uid>", NativeSchemaOutcome.Valid)]
+    public void AssessesLocalStringSelfKey(string children, NativeSchemaOutcome expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="uid" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:key name="values" id="constraint">
+                  <xs:selector xpath=".//uid"/><xs:field xpath="."/>
+                </xs:key>
+              </xs:element>
+              <xs:element name="uid" type="xs:string"/>
+            </xs:schema>
+            """;
+        AssessCatalog("https://example.test/local-self-key.xsd", schema, $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+    }
 
     private static void AssessCatalog(string uri, string schema, string xml,
         NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)

@@ -59,6 +59,7 @@
 //                      | Charles Korthout | 0.45  | 09-12-2026     | Validate both original field paths in the bounded root string tuple.                     |
 //                      | Charles Korthout | 0.46  | 09-12-2026     | Validate original self and descendant field paths before catalog flattening.             |
 //                      | Charles Korthout | 0.47  | 09-12-2026     | Resolve the bounded standalone identity paths using local XPath defaults.                |
+//                      | Charles Korthout | 0.48  | 09-12-2026     | Resolve the original local selector for explicit string self-keys.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -512,16 +513,17 @@ internal sealed partial class NativeDecimalSchema
           identityMembers.Skip(1).Any(field => field.Name != Xs + "field")) continue;
       var isKeyReference = constraint.Name == Xs + "keyref";
       if (isKeyReference && constraint.Attribute("refer") is not null) _ = ResolveTypeName(constraint, "refer");
-      var localStringField = ns.Length == 0 && rootConstraints.Length == 1 &&
-          member.Element(Xs + "complexType") is { } localOwner &&
-          IsLocalStringFieldConstraint(localOwner, constraint);
-      if (stringIdentityPair || localStringField)
+      var localOwner = ns.Length == 0 && rootConstraints.Length == 1
+          ? member.Element(Xs + "complexType") : null;
+      var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
+      var localStringSelfKey = localOwner is not null && IsLocalStringSelfKey(localOwner, constraint);
+      if (stringIdentityPair || localStringField || localStringSelfKey)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
-        if (!scalarSelfKey || isKeyReference || !IsRootSelfField(field))
+        if ((!scalarSelfKey && !localStringSelfKey) || isKeyReference || !IsRootSelfField(field))
          _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
        continue;
       }
