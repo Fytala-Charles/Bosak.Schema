@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Cover qualified named-table uniqueness through both compilation routes.                   |
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Cover standalone local table tuple uniqueness and shared capacity.                        |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Cover empty foreign selection and enforce the table content limits.                       |
+//                      | Charles Korthout | 0.11  | 09-12-2026     | Cover schema-default integer key binding and optional manager rows.                       |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -567,6 +568,76 @@ public sealed class NativeRootStringIdentityConsumerTests
     {
         const string uri = "https://example.test/foreign-table-unique.xsd";
         var xml = $"<t:root xmlns:t='urn:table'>{children}</t:root>";
+        AssessCatalog(uri, schema, xml, expectedCompile, expected);
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private const string SchemaDefaultIntegerKeySchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:employee"
+                   xmlns="urn:xml-default" targetNamespace="urn:employee"
+                   elementFormDefault="qualified" xpathDefaultNamespace="urn:employee">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element name="employee" type="t:Employee" maxOccurs="unbounded"/>
+            </xs:sequence></xs:complexType>
+            <xs:key name="numbers">
+              <xs:selector xpath="employee"/><xs:field xpath="number"/>
+            </xs:key>
+          </xs:element>
+          <xs:complexType name="Employee"><xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="number" type="xs:integer"/>
+            <xs:element name="manager" type="xs:integer" minOccurs="0"/>
+          </xs:sequence></xs:complexType>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks exact integer key values with variable optional manager rows.</summary>
+    /// <param name="children">Employee records within the root.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<employee><name>A</name><number>23</number><manager>1</manager></employee><employee><name>B</name><number>42</number></employee><employee><name>C</name><number>1</number><manager>1</manager></employee>", NativeSchemaOutcome.Valid)]
+    [InlineData("<employee><name>A</name><number>23</number><manager>42</manager></employee><employee><name>B</name><number>42</number></employee><employee><name>C</name><number>+0023</number><manager>96</manager></employee>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<employee><name>A</name><manager>23</manager></employee>", NativeSchemaOutcome.Invalid)]
+    public void AssessesSchemaDefaultIntegerKey(string children, NativeSchemaOutcome expected) =>
+        AssessSchemaDefaultIntegerKey(SchemaDefaultIntegerKeySchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks the expanded representation limit for the named employee sequence.</summary>
+    /// <param name="owners">Number of employee records.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(5, NativeSchemaOutcome.Valid)]
+    [InlineData(6, NativeSchemaOutcome.Unsupported)]
+    public void BoundsSchemaDefaultIntegerKey(int owners, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(1, owners).Select(i =>
+            $"<employee><name>Employee {i}</name><number>{i}</number><manager>1</manager></employee>"));
+        AssessesSchemaDefaultIntegerKey(children, expected);
+    }
+
+    /// <summary>Checks the explicit XPath namespace and the selector and field bindings.</summary>
+    /// <param name="xpathNamespace">Schema-level XPath default namespace.</param>
+    /// <param name="selector">Owner selector expression.</param>
+    /// <param name="field">Key field expression.</param>
+    [Theory]
+    [InlineData("urn:xml-default", "employee", "number")]
+    [InlineData("urn:employee", "name", "number")]
+    [InlineData("urn:employee", "employee", "manager")]
+    public void RefusesUnsupportedSchemaDefaultIntegerKeyPaths(string xpathNamespace, string selector, string field)
+    {
+        var schema = SchemaDefaultIntegerKeySchema
+            .Replace("xpathDefaultNamespace=\"urn:employee\"", $"xpathDefaultNamespace=\"{xpathNamespace}\"", StringComparison.Ordinal)
+            .Replace("xpath=\"employee\"", $"xpath=\"{selector}\"", StringComparison.Ordinal)
+            .Replace("xpath=\"number\"", $"xpath=\"{field}\"", StringComparison.Ordinal);
+        AssessSchemaDefaultIntegerKey(schema, "<employee><name>A</name><number>23</number></employee>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+    }
+
+    private static void AssessSchemaDefaultIntegerKey(string schema, string children,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+    {
+        const string uri = "https://example.test/schema-default-integer-key.xsd";
+        var xml = $"<root xmlns='urn:employee'>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
     }

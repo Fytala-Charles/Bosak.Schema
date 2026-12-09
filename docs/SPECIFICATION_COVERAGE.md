@@ -496,3 +496,7 @@ The isolated source candidate reaches 58 of 79 gap-focused matches. The added ma
 ## Foreign selector on a bounded qualified table candidate
 
 The isolated source candidate reaches 59 of 79 gap-focused matches. The added match is idF023, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/FOREIGN-TABLE-UNIQUE.md)
+
+## Schema-default namespace integer key candidate
+
+The isolated source candidate reaches 61 of 79 gap-focused matches. The two added matches are the unchanged valid and invalid id051 instances. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/SCHEMA-DEFAULT-INTEGER-KEY.md)

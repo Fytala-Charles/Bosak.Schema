@@ -376,3 +376,7 @@ The original idF021 now validates through both native facades in the isolated ca
 ## Foreign selector on a bounded qualified table
 
 The isolated idF023 candidate validates the original fixture through both facades and raises the gap sample to 59 of 79 matches. [Scope and qualification](FOREIGN-TABLE-UNIQUE.md)
+
+## Schema-default namespace integer key
+
+The isolated id051 candidate matches both unchanged original instances. The gap sample reaches 61 of 79 matches. [Scope and qualification](SCHEMA-DEFAULT-INTEGER-KEY.md)
