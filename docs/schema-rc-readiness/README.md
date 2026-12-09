@@ -412,3 +412,7 @@ The isolated assert020 candidate matches both unchanged originals and raises the
 ## Named strict wildcard restriction with a closed import
 
 The isolated candidate validates unchanged particlesJe004, particlesJf015, particlesJj010 and particlesJk015 through both facades. The frozen gap sample reaches 75 of 79 matches, and all 748 earlier outcomes are preserved. [Scope and qualification](NAMED-STRICT-WILDCARD-RESTRICTION.md)
+
+## Leading element before a named strict wildcard
+
+The isolated particlesR016 candidate validates the unchanged original through both facades and reaches 76 of 79 on the frozen gap-focused sample. All 748 earlier outcomes are preserved. [Scope and qualification](LEADING-ELEMENT-STRICT-WILDCARD.md)

@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.22  | 09-12-2026     | Verify chameleon recursion, qualified attributes and original owner paths.                |
 //                      | Charles Korthout | 0.23  | 09-12-2026     | Verify chameleon child-path assertions and the independent node ceiling.                  |
 //                      | Charles Korthout | 0.24  | 09-12-2026     | Verify strict wildcard restriction with a bounded foreign global import.                 |
+//                      | Charles Korthout | 0.25  | 09-12-2026     | Verify a leading element and no-namespace global in a wildcard restriction.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1395,5 +1396,69 @@ public sealed class NativeClosedIncludesConsumerTests
  public void RefusesOmittedForeignWildcardDeclaration(string xml) =>
      CheckClosedCatalog(ForeignWildcardRoot, ForeignWildcardSource, xml,
          NativeSchemaOutcome.Valid, NativeSchemaOutcome.Unsupported);
+
+ private const string NoNamespaceWildcardRoot = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:wildcard-root"
+                targetNamespace="urn:wildcard-root">
+       <xs:import schemaLocation="member.xsd"/>
+       <xs:complexType name="Base"><xs:sequence>
+         <xs:element name="head"/><xs:any/>
+       </xs:sequence></xs:complexType>
+       <xs:complexType name="Restricted"><xs:complexContent><xs:restriction base="t:Base">
+         <xs:sequence>
+           <xs:element name="head"/>
+           <xs:choice minOccurs="1" maxOccurs="1"><xs:element ref="tail"/></xs:choice>
+         </xs:sequence>
+       </xs:restriction></xs:complexContent></xs:complexType>
+       <xs:element name="doc"><xs:complexType><xs:choice>
+         <xs:element name="body" type="t:Restricted"/>
+       </xs:choice></xs:complexType></xs:element>
+       <xs:element name="tail"/>
+       <xs:element name="baseDoc" type="t:Base"/>
+     </xs:schema>
+     """;
+
+ private const string NoNamespaceWildcardSource = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+       <xs:element name="tail"/>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks presence, ordering and expanded-name matching in the restricted sequence.</summary>
+ /// <param name="children">Instance children in the restricted sequence.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<head/><tail/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<tail/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<head/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<tail/><head/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<head/><tail/><tail/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<head/><t:tail/>", NativeSchemaOutcome.Invalid)]
+ public void AssessesNoNamespaceWildcardRestriction(string children, NativeSchemaOutcome expected)
+ {
+     var xml = $"<t:doc xmlns:t='urn:wildcard-root'><body>{children}</body></t:doc>";
+     CheckClosedCatalog(NoNamespaceWildcardRoot, NoNamespaceWildcardSource, xml, NativeSchemaOutcome.Valid, expected);
+ }
+
+ /// <summary>Checks direct selection of the named base or the imported global.</summary>
+ /// <param name="xml">Document using either declaration.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<t:baseDoc xmlns:t='urn:wildcard-root'><head/><tail/></t:baseDoc>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:baseDoc xmlns:t='urn:wildcard-root'><head/></t:baseDoc>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<tail/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<unknown/>", NativeSchemaOutcome.Invalid)]
+ public void AssessesNoNamespaceWildcardRoots(string xml, NativeSchemaOutcome expected) =>
+     CheckClosedCatalog(NoNamespaceWildcardRoot, NoNamespaceWildcardSource, xml, NativeSchemaOutcome.Valid, expected);
+
+ /// <summary>Checks that additional declarations in the imported source require separate support.</summary>
+ [Fact]
+ public void RefusesAdditionalNoNamespaceWildcardGlobal()
+ {
+     var source = NoNamespaceWildcardSource.Replace("</xs:schema>", "<xs:element name='other'/></xs:schema>",
+         StringComparison.Ordinal);
+     CheckClosedCatalog(NoNamespaceWildcardRoot, source, "<tail/>",
+         NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+ }
 
 }
