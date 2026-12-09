@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.21  | 09-12-2026     | Verify chameleon anyType projection and sequence narrowing.                               |
 //                      | Charles Korthout | 0.22  | 09-12-2026     | Verify chameleon recursion, qualified attributes and original owner paths.                |
 //                      | Charles Korthout | 0.23  | 09-12-2026     | Verify chameleon child-path assertions and the independent node ceiling.                  |
+//                      | Charles Korthout | 0.24  | 09-12-2026     | Verify strict wildcard restriction with a bounded foreign global import.                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1302,10 +1303,14 @@ public sealed class NativeClosedIncludesConsumerTests
  }
 
  private static void CheckChameleonRecursiveAssertion(string source, string xml,
+     NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected) =>
+     CheckClosedCatalog(ChameleonAssertionRoot, source, xml, expectedCompile, expected);
+
+ private static void CheckClosedCatalog(string root, string source, string xml,
      NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
  {
      var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
-         { [StrictChoiceRootUri] = ChameleonAssertionRoot, [StrictChoiceMemberUri] = source };
+         { [StrictChoiceRootUri] = root, [StrictChoiceMemberUri] = source };
      var scalar = NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options);
      var node = NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options);
      Assert.Equal(expectedCompile, scalar.Outcome);
@@ -1327,5 +1332,68 @@ public sealed class NativeClosedIncludesConsumerTests
      Assert.True(XNode.DeepEquals(original, XElement.Parse(scalars!.ExportXml())));
      Assert.True(XNode.DeepEquals(original, XElement.Parse(nodes!.ExportXml())));
  }
+
+ private const string ForeignWildcardRoot = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:wildcard-root"
+                xmlns:f="urn:wildcard-foreign" targetNamespace="urn:wildcard-root">
+       <xs:import namespace="urn:wildcard-foreign" schemaLocation="member.xsd"/>
+       <xs:complexType name="Base"><xs:sequence><xs:any namespace="##other"/></xs:sequence></xs:complexType>
+       <xs:complexType name="Restricted"><xs:complexContent><xs:restriction base="t:Base">
+         <xs:sequence><xs:element ref="f:item"/></xs:sequence>
+       </xs:restriction></xs:complexContent></xs:complexType>
+       <xs:element name="doc"><xs:complexType><xs:choice>
+         <xs:element name="body" type="t:Restricted"/>
+       </xs:choice></xs:complexType></xs:element>
+       <xs:element name="item"/>
+       <xs:element name="baseDoc" type="t:Base"/>
+     </xs:schema>
+     """;
+
+ private const string ForeignWildcardSource = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:f="urn:wildcard-foreign"
+                targetNamespace="urn:wildcard-foreign">
+       <xs:complexType name="WildcardTail"><xs:sequence>
+         <xs:any/><xs:element name="tail" maxOccurs="5"/>
+       </xs:sequence></xs:complexType>
+       <xs:element name="item"/>
+       <xs:element name="unprojected" type="f:Record"/>
+       <xs:complexType name="Record">
+         <xs:sequence><xs:element name="one"/><xs:element name="two"/></xs:sequence>
+         <xs:attribute name="flag"/>
+       </xs:complexType>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks assessment and XML round-trip for the foreign wildcard restriction.</summary>
+ /// <param name="children">Instance children in the restricted sequence.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<f:item/>", NativeSchemaOutcome.Valid)]
+ [InlineData("", NativeSchemaOutcome.Invalid)]
+ [InlineData("<f:item/><f:item/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:item/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<f:unprojected/>", NativeSchemaOutcome.Invalid)]
+ public void AssessesClosedForeignWildcardRestriction(string children, NativeSchemaOutcome expected)
+ {
+     var xml = $"<t:doc xmlns:t='urn:wildcard-root' xmlns:f='urn:wildcard-foreign'><body>{children}</body></t:doc>";
+     CheckClosedCatalog(ForeignWildcardRoot, ForeignWildcardSource, xml, NativeSchemaOutcome.Valid, expected);
+ }
+
+ /// <summary>Checks invalid occurrence widening in the named restriction.</summary>
+ [Fact]
+ public void RejectsWidenedForeignWildcardRestriction()
+ {
+     var root = ForeignWildcardRoot.Replace("ref=\"f:item\"", "ref=\"f:item\" minOccurs=\"0\"", StringComparison.Ordinal);
+     CheckClosedCatalog(root, ForeignWildcardSource, "<doc/>", NativeSchemaOutcome.Invalid, NativeSchemaOutcome.Invalid);
+ }
+
+ /// <summary>Checks refusal when assessment needs a declaration omitted from the bounded projection.</summary>
+ /// <param name="xml">Document using the omitted declaration as root or as a strict wildcard child.</param>
+ [Theory]
+ [InlineData("<f:unprojected xmlns:f='urn:wildcard-foreign'/>")]
+ [InlineData("<t:baseDoc xmlns:t='urn:wildcard-root' xmlns:f='urn:wildcard-foreign'><f:unprojected/></t:baseDoc>")]
+ public void RefusesOmittedForeignWildcardDeclaration(string xml) =>
+     CheckClosedCatalog(ForeignWildcardRoot, ForeignWildcardSource, xml,
+         NativeSchemaOutcome.Valid, NativeSchemaOutcome.Unsupported);
 
 }

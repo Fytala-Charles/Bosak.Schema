@@ -528,3 +528,7 @@ The isolated source candidate reaches 69 of 79 gap-focused matches. The added ma
 ## Chameleon recursive child-path assertion candidate
 
 The isolated source candidate reaches 71 of 79 gap-focused matches. The two added matches are the unchanged valid and invalid assert020 instances. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/CHAMELEON-RECURSIVE-ASSERTION.md)
+
+## Named strict wildcard restriction with a closed import
+
+The isolated candidate validates unchanged particlesJe004, particlesJf015, particlesJj010 and particlesJk015 through both facades. The frozen gap sample reaches 75 of 79 matches, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/NAMED-STRICT-WILDCARD-RESTRICTION.md)

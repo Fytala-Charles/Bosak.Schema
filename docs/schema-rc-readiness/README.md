@@ -408,3 +408,7 @@ The isolated xsd024 candidate validates the unchanged original and raises the ga
 ## Chameleon recursive child-path assertion
 
 The isolated assert020 candidate matches both unchanged originals and raises the gap sample to 71 of 79 matches. [Scope and qualification](CHAMELEON-RECURSIVE-ASSERTION.md)
+
+## Named strict wildcard restriction with a closed import
+
+The isolated candidate validates unchanged particlesJe004, particlesJf015, particlesJj010 and particlesJk015 through both facades. The frozen gap sample reaches 75 of 79 matches, and all 748 earlier outcomes are preserved. [Scope and qualification](NAMED-STRICT-WILDCARD-RESTRICTION.md)
