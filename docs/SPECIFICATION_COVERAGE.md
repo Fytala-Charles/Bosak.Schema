@@ -520,3 +520,7 @@ The isolated source candidate reaches 67 of 79 gap-focused matches. The added ma
 ## Chameleon anyType sequence restriction candidate
 
 The source candidate reaches 68 of 79 gap-focused matches, adding the unchanged particlesIc007 instance. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/CHAMELEON-ANYTYPE-RESTRICTION.md)
+
+## Chameleon model group with bounded recursive attribute use
+
+The isolated source candidate reaches 69 of 79 gap-focused matches. The added match is the original xsd024, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/CHAMELEON-RECURSIVE-GROUP.md)
