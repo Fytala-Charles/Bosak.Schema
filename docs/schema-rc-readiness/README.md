@@ -352,3 +352,11 @@ The string occurrence route already works without its key. The anyType route add
 ## Local string self-key candidate
 
 The original idL026 fixture now matches both facades. The gap-focused source replay reaches 54 matches in 79 cases. [Scope and replay](LOCAL-STRING-SELF-KEY-ADOPTION.md)
+
+## Typed anyType self-unique candidate
+
+The original idF012 case now matches through both facades. The gap-focused source replay reaches 55 matches in 79 cases. [Scope and replay](TYPED-SELF-UNIQUE-ADOPTION.md)
+
+## Second local beta.10 package checkpoint
+
+The exact local package reproduces the 55 gap-focused source matches and the 747 earlier matches. Both facades agree. [Qualification](BETA10-LOCAL2-QUALIFICATION.md)

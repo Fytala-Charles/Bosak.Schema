@@ -155,6 +155,7 @@
 //                      | Charles Korthout | 0.139 | 09-12-2026     | Share the bounded string table budget with the scalar key tail.                          |
 //                      | Charles Korthout | 0.140 | 09-12-2026     | Bind local key and unique constraints within the repeated string table budget.           |
 //                      | Charles Korthout | 0.141 | 09-12-2026     | Route a bounded local string self-key into identity assessment.                          |
+//                      | Charles Korthout | 0.142 | 09-12-2026     | Assess typed scalar leaves under the bounded repeated self-unique sequence.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -188,7 +189,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null;
+        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -689,7 +690,9 @@ internal sealed partial class NativeDecimalSchema
                 else plan = Complex(complex, root);
                 if (constraints is [var constraint])
                 {
-                    if (targetNamespace.Length == 0 && IsLocalStringSelfKey(complex, constraint))
+                    if (targetNamespace.Length == 0 && IsLocalTypedSelfUnique(complex, constraint))
+                        CompileLocalTypedSelfUnique(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && IsLocalStringSelfKey(complex, constraint))
                         CompileLocalStringSelfKey(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
                         CompileLocalStringFieldConstraint(element!, complex, constraint, plan, identityNames);
@@ -1198,6 +1201,9 @@ internal sealed partial class NativeDecimalSchema
             var localStringField = allowExtendedComplex && targetNamespace.Length == 0 &&
                 RootIdentityConstraints(complex.Parent!) is [var fieldConstraint] &&
                 IsLocalStringFieldConstraint(complex, fieldConstraint);
+            var allowTypedSelfUnique = allowExtendedComplex && targetNamespace.Length == 0 &&
+                RootIdentityConstraints(complex.Parent!) is [var typedConstraint] &&
+                IsLocalTypedSelfUnique(complex, typedConstraint);
             var pairedComplexReferences = directRootSequence && locals.Length == 2 &&
                 locals.All(IsUnboundedGlobalReference);
             var tableAndKey = directRootSequence && targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals);
@@ -1214,7 +1220,7 @@ internal sealed partial class NativeDecimalSchema
             if (nestedReference is not null) admittedNestedReferences.Add(nestedReference);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
-                pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField);
+                pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -1245,7 +1251,7 @@ internal sealed partial class NativeDecimalSchema
             var boundedStringTable = tableAndKey || allowExtendedComplex && targetNamespace.Length == 0 &&
                 children is [{ MaxOccurs: int.MaxValue, Container: { } table }] &&
                 IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table, localField: localStringField);
-            if (boundedStringTable) complexCapacity = ScalarSequenceOccurrenceLimit;
+            if (boundedStringTable || allowTypedSelfUnique) complexCapacity = ScalarSequenceOccurrenceLimit;
             if (!boundedStringTable && allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
             {
@@ -1933,7 +1939,7 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
-            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false)
+            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -1960,7 +1966,8 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
-                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField) is { } reference)
+                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
+                    allowTypedSelfUnique: allowTypedSelfUnique) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -2353,6 +2360,7 @@ internal sealed partial class NativeDecimalSchema
         var selectedAtomicType = integerSelectors is not null && inheritedInteger is { } integer
             ? integer <= 10 ? integerSelectors.String : integerSelectors.Integer
             : null;
+        var typedUniqueValues = plan.typedSelfUnique ? new HashSet<(bool?, BigInteger, int)>() : null;
         var interleave = plan.Interleave;
         Require((interleave is null && plan.StrictSuffix is null) || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open content child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -2385,7 +2393,11 @@ internal sealed partial class NativeDecimalSchema
                         "Integer alternatives require an original text-only leaf without instance overrides.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
                 }
-                if (selectedAtomicType is not null)
+                if (typedUniqueValues is not null)
+                {
+                    states.Add(AssessTypedSelfUniqueValue(node, actual, patternBudget, typedUniqueValues));
+                }
+                else if (selectedAtomicType is not null)
                 {
                     states.Add(AssessElementScalar(node, actual, patternBudget, selectedAtomicType));
                 }

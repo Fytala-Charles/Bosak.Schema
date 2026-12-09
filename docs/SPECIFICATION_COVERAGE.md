@@ -473,3 +473,11 @@ The native source replay now matches 53 of 79 gap-focused cases, with 24 assembl
 ## Local string self-key development checkpoint
 
 The source replay now matches 54 of 79 gap-focused cases, with 23 assembly refusals and two compile refusals. The earlier cohort remains at 747 of 748. The newly admitted idL026 case uses a repeated string reference and a local self field. [Source replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-RC-REPLAY.json)
+
+## Typed local self-unique development checkpoint
+
+The source replay now matches 55 of 79 gap-focused cases, with 22 assembly refusals and two compile refusals. The earlier cohort remains at 747 of 748. The newly admitted idF012 case retains distinct Boolean and Decimal values from its nested anyType instance type requests. [Source replay](schema-rc-readiness/TYPED-SELF-UNIQUE-RC-REPLAY.json)
+
+## Second local beta.10 package checkpoint
+
+The exact local 0.56.0-beta.10.local.2 package reproduces 747 of 748 earlier and 55 of 79 gap-focused matches through both facades. The older cohort retains the notation-related refusal, and the gap-focused sample has 22 assembly and two compile refusals. [Package qualification](schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)

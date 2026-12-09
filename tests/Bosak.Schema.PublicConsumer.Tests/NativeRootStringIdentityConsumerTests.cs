@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.3   | 09-12-2026     | Cover scalar self-key, direct and descendant references and shared limits.               |
 //                      | Charles Korthout | 0.4   | 09-12-2026     | Cover local key and unique fields over repeated string owners.                            |
 //                      | Charles Korthout | 0.5   | 09-12-2026     | Cover repeated standalone string self-keys and value equality.                           |
+//                      | Charles Korthout | 0.6   | 09-12-2026     | Verify typed self-unique equality and nested anyType boundaries.                         |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -237,8 +238,56 @@ public sealed class NativeRootStringIdentityConsumerTests
             NativeSchemaOutcome.Valid, expected);
     }
 
+    /// <summary>Checks nested instance type selection and typed equality through a local self field.</summary>
+    /// <param name="children">Selected anyType children and explicit type requests.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    /// <param name="readValues">Whether to verify both original atomic kinds.</param>
+    [Theory]
+    [InlineData("<uid xsi:type='xs:boolean'>1</uid><uid xsi:type='xs:decimal'>1</uid>", NativeSchemaOutcome.Valid, true)]
+    [InlineData("<uid xsi:type='xs:decimal'>1</uid><uid xsi:type='xs:decimal'>1.00</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:decimal'>-0.00</uid><uid xsi:type='xs:decimal'>0</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:boolean'>1</uid><uid xsi:type='xs:boolean'>true</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:boolean'>0</uid><uid xsi:type='xs:boolean'>true</uid>", NativeSchemaOutcome.Valid)]
+    [InlineData("<uid xsi:type='xs:boolean'>2</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:decimal'><nested/></uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:decimal' application='x'>1</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:string'>1</uid>", NativeSchemaOutcome.Unsupported)]
+    [InlineData("<uid>1</uid>", NativeSchemaOutcome.Unsupported)]
+    public void AssessesTypedSelfUnique(string children, NativeSchemaOutcome expected, bool readValues = false)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="uid" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:unique name="values" id="constraint">
+                  <xs:selector xpath=".//uid"/><xs:field xpath="."/>
+                </xs:unique>
+              </xs:element>
+              <xs:element name="uid" type="xs:anyType"/>
+            </xs:schema>
+            """;
+        const string start = "<root xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>";
+        AssessCatalog("https://example.test/typed-unique.xsd", schema, $"{start}{children}</root>",
+            NativeSchemaOutcome.Valid, expected,
+            readValues ? [NativeScalarKind.Boolean, NativeScalarKind.Decimal] : null);
+    }
+
+    /// <summary>Checks the maximum admitted number of selected atomic leaves.</summary>
+    /// <param name="count">Number of selected decimal values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsTypedSelfUnique(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<uid xsi:type='xs:decimal'>{i}</uid>"));
+        AssessesTypedSelfUnique(children, expected);
+    }
+
     private static void AssessCatalog(string uri, string schema, string xml,
-        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected, NativeScalarKind[]? kinds = null)
     {
         var catalog = new Dictionary<string, string> { [uri] = schema };
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
@@ -256,5 +305,12 @@ public sealed class NativeRootStringIdentityConsumerTests
         using var nodeDocument = nodeAssessment.Value;
         Assert.Equal(expected, scalarAssessment.Outcome);
         Assert.Equal(expected, nodeAssessment.Outcome);
+        if (kinds is null) return;
+        Assert.Equal(kinds.Length, scalarDocument!.ScalarCount);
+        for (var index = 0; index < kinds.Length; index++)
+        {
+            Assert.Equal(kinds[index], scalarDocument.ReadScalar(index).Kind);
+            Assert.Equal(kinds[index], nodeDocument!.ReadElement([index]).Kind);
+        }
     }
 }

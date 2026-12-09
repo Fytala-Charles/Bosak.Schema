@@ -10,8 +10,8 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 
 ## 2. Next Work
 
-1. Review the local beta.10 package checkpoint and its two frozen replays. [Qualification](docs/schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
-2. Isolate nested anyType type selection and typed identity comparison in idF012. Rank import work against representative consumer catalogs. [Paired preflight](docs/schema-rc-readiness/LOCAL-SELF-FIELD-PREFLIGHT.md)
+1. Review the second local beta.10 package and prepare the accepted source and controller pins for hosted qualification. [Qualification](docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
+2. Rank the remaining assembly work against representative consumer catalogs. The largest measured first refusal is the identity-path prefix guard. [Candidate replay](docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
 3. Qualify the hosted package and re-run representative consumers before a publication decision.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.

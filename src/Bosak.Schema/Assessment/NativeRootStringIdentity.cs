@@ -16,9 +16,11 @@
 //                      | Charles Korthout | 0.3   | 09-12-2026     | Bind a scalar self-key to direct or descendant table row references.                     |
 //                      | Charles Korthout | 0.4   | 09-12-2026     | Assess a standalone local key or unique with existing field cardinality rules.           |
 //                      | Charles Korthout | 0.5   | 09-12-2026     | Bind a local standalone key to an explicit repeated string self field.                   |
+//                      | Charles Korthout | 0.6   | 09-12-2026     | Bind and compare boolean and exact decimal values in a local self-unique.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
+using System.Numerics;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -29,6 +31,7 @@ internal sealed partial class NativeDecimalSchema
     private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false);
     private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
     private RootStringIdentity? rootStringIdentity;
+    private bool typedSelfUnique;
 
     private static bool IsLocalStringFieldConstraint(XElement complex, XElement constraint) =>
         (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") &&
@@ -47,9 +50,15 @@ internal sealed partial class NativeDecimalSchema
         catch (XmlException) { return false; }
     }
 
-    private static bool IsLocalStringSelfKey(XElement complex, XElement constraint)
+    private static bool IsLocalStringSelfKey(XElement complex, XElement constraint) =>
+        IsLocalSelfConstraint(complex, constraint, Xs + "key", Xs + "string");
+
+    private static bool IsLocalTypedSelfUnique(XElement complex, XElement constraint) =>
+        IsLocalSelfConstraint(complex, constraint, Xs + "unique", Xs + "anyType");
+
+    private static bool IsLocalSelfConstraint(XElement complex, XElement constraint, XName category, XName fieldType)
     {
-        if (constraint.Name != Xs + "key" || Elements(complex) is not [var sequence] ||
+        if (constraint.Name != category || Elements(complex) is not [var sequence] ||
             sequence.Name != Xs + "sequence" || Elements(sequence) is not [var owner] ||
             !IsUnboundedGlobalReference(owner) || Elements(constraint) is not [var selector, var field] ||
             selector.Name != Xs + "selector" || field.Name != Xs + "field" ||
@@ -61,11 +70,48 @@ internal sealed partial class NativeDecimalSchema
         if (!path.StartsWith(".//", StringComparison.Ordinal) || !IsLocalIdentityName(path[3..]))
             return false;
 
-        // Only the explicit string declaration has an admitted self field.
         var reference = ResolveTypeName(owner, "ref");
         return reference.NamespaceName.Length == 0 && schema.Elements(Xs + "element").Any(declaration =>
             declaration.Attribute("name") is { } name && Collapse(name.Value) == reference.LocalName &&
-            declaration.Attribute("type") is not null && ResolveTypeName(declaration) == Xs + "string");
+            declaration.Attribute("type") is not null && ResolveTypeName(declaration) == fieldType);
+    }
+
+    private static void CompileLocalTypedSelfUnique(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        Require(IsRootSelfField(members[1]) && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            plan.Children is [{ MaxOccurs: int.MaxValue, IsNillable: false, ValueConstraint: null, Type.IsAnyType: true } owner] &&
+            owner.ExpandedName == selector && owner.SubstitutionMembers.IsEmpty,
+            "The typed self-unique requires the original repeated anyType declaration and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.typedSelfUnique = true;
+    }
+
+    private NativeElementState AssessTypedSelfUniqueValue(XElement node, NativeDeclaration declaration,
+        NativePatternBudget patternBudget, HashSet<(bool? Boolean, BigInteger Coefficient, int Scale)> values)
+    {
+        Require(node.Attribute(Xsi + "type") is not null && node.Attribute(Xsi + "nil") is null,
+            "The typed self-unique requires an explicit atomic type without xsi:nil.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var type = ResolveInstanceType(node, declaration, allowAnyTypeRootOverride: true);
+        Require(ReferenceEquals(type, BooleanType) || ReferenceEquals(type, DecimalType),
+            "The typed self-unique supports built-in boolean and decimal values.",
+            NativeDecimalUnsupportedReason.ValueType);
+        Check(node.Attributes().All(IsAdmittedInstanceAttribute), "A simple type cannot govern application attributes.");
+        Check(!node.HasElements, "A simple type cannot govern child elements.");
+        var state = AssessElementScalar(node, declaration, patternBudget, type);
+        var identity = state.BooleanValue is { } boolean
+            ? ((bool?)boolean, BigInteger.Zero, 0)
+            : ((bool?)null, state.TypedValue!.Value.Coefficient, state.TypedValue.Value.Scale);
+        Check(values.Add(identity), "Duplicate typed identity-constraint value.");
+        return state with { NormalizedStringValue = NormalizedScalarText(state, node.Value) };
     }
 
     private static void CompileLocalStringSelfKey(XElement element, XElement complex, XElement constraint,

@@ -2148,3 +2148,7 @@ Both native catalog facades admit a root key or unique with a local descendant s
 ### Local string self-key
 
 Both native catalog facades admit a root key with a local descendant selector and a self field over the bounded repeated string reference. String comparison preserves whitespace. [Scope and replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-ADOPTION.md)
+
+### Typed self-unique over explicit anyType references
+
+Both native catalog facades admit a bounded unique self field over repeated no-namespace anyType leaves explicitly selected as built-in Boolean or Decimal. Matching lexical text in different admitted types remains distinct. Equivalent values within a type are duplicate fields. [Scope and replay](schema-rc-readiness/TYPED-SELF-UNIQUE-ADOPTION.md)

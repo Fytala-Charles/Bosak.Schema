@@ -60,6 +60,7 @@
 //                      | Charles Korthout | 0.46  | 09-12-2026     | Validate original self and descendant field paths before catalog flattening.             |
 //                      | Charles Korthout | 0.47  | 09-12-2026     | Resolve the bounded standalone identity paths using local XPath defaults.                |
 //                      | Charles Korthout | 0.48  | 09-12-2026     | Resolve the original local selector for explicit string self-keys.                       |
+//                      | Charles Korthout | 0.49  | 09-12-2026     | Preserve the local selector and self field for the typed unique route.                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -516,14 +517,15 @@ internal sealed partial class NativeDecimalSchema
       var localOwner = ns.Length == 0 && rootConstraints.Length == 1
           ? member.Element(Xs + "complexType") : null;
       var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
-      var localStringSelfKey = localOwner is not null && IsLocalStringSelfKey(localOwner, constraint);
-      if (stringIdentityPair || localStringField || localStringSelfKey)
+      var localSelfConstraint = localOwner is not null &&
+          (IsLocalStringSelfKey(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
+      if (stringIdentityPair || localStringField || localSelfConstraint)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
-        if ((!scalarSelfKey && !localStringSelfKey) || isKeyReference || !IsRootSelfField(field))
+        if ((!scalarSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field))
          _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
        continue;
       }

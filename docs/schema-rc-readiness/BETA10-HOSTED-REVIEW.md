@@ -14,3 +14,9 @@ On 9 December 2026, remote main was c13d6ab18907aaef1a77d018bd7a199ddc53fadf and
 4. Review the hosted package results before any publication decision.
 
 This review records the existing hosted prerequisites. The current qualification applies to the local archive. [Release controller](../../.github/workflows/release.yml)
+
+## Second local checkpoint source review
+
+The updated local package 0.56.0-beta.10.local.2 reproduces all final source outcomes. All 616 qualified build and test inputs and the package, DLL, package-consumer TRX and replay hashes were reverified before source delivery. The candidate passes 2,412 internal tests and 30,684 public consumer tests, with 30,684 passing independently in the fresh package-only run. The signed beta.9 public API and Core dependency identities are preserved. [Second checkpoint](BETA10-LOCAL2-QUALIFICATION.md)
+
+After the source review, the hosted controller needs the accepted source commit in the workflow and release script, version 0.56.0-beta.10, and exact counts of 2,412 internal and 30,684 package-only cases. The seal test also pins the combined count of 33,096. Check that the release tag resolves to the accepted source and that the source is on main before the preparation-only dispatch. Retain the previous dependency and legacy comparison pins for the hosted run.
