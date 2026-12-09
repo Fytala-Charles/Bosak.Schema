@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Experiment with a qualified named table unique.                                           |
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Bind standalone table uniqueness to ordered child and attribute tuples.                   |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Bind unqualified rows in the bounded empty foreign-selector route.                        |
+//                      | Charles Korthout | 0.11  | 09-12-2026     | Recognize the scoped integer simple-content unique shape.                                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -428,6 +429,66 @@ internal sealed partial class NativeDecimalSchema
             "Unique must select the admitted qualified table and row or its bounded foreign selector.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(field, null, IsKey: false);
+    }
+
+    private static XElement? FindLocalIntegerContentUniqueField(XElement complex, XElement constraint)
+    {
+        if (complex.Parent?.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Attribute("xpathDefaultNamespace") is not null || schema.Attribute("defaultAttributes") is not null ||
+            constraint.Name != Xs + "unique" || Elements(constraint) is not [var selector, var field] ||
+            selector.Name != Xs + "selector" || field.Name != Xs + "field" ||
+            !IsUnprefixedIdentityStep(selector) || !IsUnprefixedIdentityStep(field) ||
+            Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var owner] || owner.Name != Xs + "element" ||
+            Collapse((string?)owner.Attribute("minOccurs") ?? "") != "0" ||
+            Collapse((string?)owner.Attribute("maxOccurs") ?? "") != "unbounded" ||
+            Elements(owner) is not [var ownerType] || ownerType.Name != Xs + "complexType" ||
+            Elements(ownerType) is not [var ownerSequence] || ownerSequence.Name != Xs + "sequence" ||
+            Elements(ownerSequence) is not [var terminal] || terminal.Name != Xs + "element" ||
+            Elements(terminal) is not [var terminalType] || terminalType.Name != Xs + "complexType" ||
+            Elements(terminalType) is not [var content] || content.Name != Xs + "simpleContent" ||
+            Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+            extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "integer" ||
+            Elements(extension) is not [var attribute] || attribute.Name != Xs + "attribute" ||
+            !attribute.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") ||
+            Elements(attribute).Count != 0)
+            return null;
+
+        return terminal;
+    }
+
+    private static bool AdmitsLocalIntegerContentUniqueOwner(NativeDecimalSchema owner) =>
+        owner.Root.Type is { Name: null, ContentType: null, MixedContent: false } &&
+        owner.AttributeUses.IsEmpty && owner.Children is
+        [
+            {
+                MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, NamespaceUri: "",
+                Container: { Root.Type.ContentType: { Name: "integer", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } field
+            }
+        ] &&
+        field.AttributeUses is
+        [
+            {
+                MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
+                Type: { Name: "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" }
+            }
+        ];
+
+    private static void CompileLocalIntegerContentUnique(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        var members = Elements(constraint);
+        var selector = ResolveSchemaDefaultIdentityStep(members[0], "");
+        var field = ResolveSchemaDefaultIdentityStep(members[1], "");
+        Require(plan.Children is [{ IsNillable: false, ValueConstraint: null, Container: { } container } owner] &&
+            AdmitsLocalIntegerContentUniqueOwner(container) && selector == owner.ExpandedName &&
+            field == container.Children[0].ExpandedName,
+            "Unique requires the admitted integer simple-content field.", NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.localIntegerContentUnique = plan.Children[0].Container!.Children[0];
     }
 
     private static XName ReadRootStringPath(XElement host, bool allowDescendant, out bool isAttribute)

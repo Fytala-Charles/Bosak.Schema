@@ -162,6 +162,7 @@
 //                      | Charles Korthout | 0.146 | 09-12-2026     | Reuse the bounded table budget for a foreign selector unique.                             |
 //                      | Charles Korthout | 0.147 | 09-12-2026     | Bind a schema-default integer key by captured declaration.                                |
 //                      | Charles Korthout | 0.148 | 09-12-2026     | Admit the bounded scalar choice plan and account for its leaves.                          |
+//                      | Charles Korthout | 0.149 | 09-12-2026     | Bind and assess the required complex integer unique field.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -189,6 +190,7 @@ internal sealed partial class NativeDecimalSchema
     private (NativeDeclaration Integer, NativeDeclaration? Text)? rootAttributeUnique;
     private (int IntegerOffset, int? TextOffset, NativeDeclaration? Attribute)? rootKey;
     private NativeDeclaration? schemaDefaultIntegerKey;
+    private NativeDeclaration? localIntegerContentUnique;
     private sealed record SharedRootKey(XName Name, NativeDeclaration Owner, int FieldOffset, NativeDeclaration? Attribute);
     private ImmutableArray<SharedRootKey> sharedRootKeys = [];
     private sealed record SharedRootKeyReference(NativeDeclaration Owner, int FieldOffset, int KeyIndex);
@@ -196,7 +198,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -245,7 +247,7 @@ internal sealed partial class NativeDecimalSchema
     private void AssessRootKey(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken cancellationToken)
     {
-        if (schemaDefaultIntegerKey is { } keyDeclaration)
+        if ((schemaDefaultIntegerKey ?? localIntegerContentUnique) is { } keyDeclaration)
         {
             var integers = new HashSet<BigInteger>();
             foreach (var element in elements)
@@ -765,6 +767,8 @@ internal sealed partial class NativeDecimalSchema
                         CompileLocalStringSelfKey(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalTableTupleUnique(complex, constraint))
                         CompileLocalTableTupleUnique(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && FindLocalIntegerContentUniqueField(complex, constraint) is not null)
+                        CompileLocalIntegerContentUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
                         CompileLocalStringFieldConstraint(element!, complex, constraint, plan, identityNames);
                     else
@@ -1300,6 +1304,9 @@ internal sealed partial class NativeDecimalSchema
             var qualifiedTableUnique = allowExtendedComplex && schema.Attribute("xpathDefaultNamespace") is null &&
                 RootIdentityConstraints(complex.Parent!) is [var tableConstraint] &&
                 IsQualifiedTableUnique(complex, tableConstraint, targetNamespace);
+            var localContentUnique = allowExtendedComplex && targetNamespace.Length == 0 &&
+                RootIdentityConstraints(complex.Parent!) is [var contentUnique] &&
+                FindLocalIntegerContentUniqueField(complex, contentUnique) is not null;
             var schemaDefaultKey = allowExtendedComplex &&
                 RootIdentityConstraints(complex.Parent!) is [var defaultKey] &&
                 IsSchemaDefaultIntegerKey(schema, complex, defaultKey, targetNamespace);
@@ -1318,7 +1325,8 @@ internal sealed partial class NativeDecimalSchema
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
-                allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey);
+                allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey,
+                localContentUnique: localContentUnique);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -2056,7 +2064,7 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
-            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false)
+            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false, bool localContentUnique = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -2148,6 +2156,7 @@ internal sealed partial class NativeDecimalSchema
                         ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                         (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
                      AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container) ||
+                     localContentUnique && AdmitsLocalIntegerContentUniqueOwner(container) ||
                      max == int.MaxValue && (AdmitsRepeatedIntegerTriple(local, container) ||
                          schemaDefaultKey && AdmitsSchemaDefaultKeySequence(local, container))),
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
