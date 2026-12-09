@@ -344,3 +344,7 @@ The local beta.10 source checkpoint is pushed. Hosted preparation requires sourc
 ## Local single-field key and unique candidate
 
 The original idG008 and idF005 cases now match both facades. The gap-focused source replay reaches 53 matches in 79 cases. [Scope and replay](LOCAL-IDENTITY-PATH-ADOPTION.md)
+
+## Local self-field preflight
+
+The string occurrence route already works without its key. The anyType route additionally refuses the original occurrence and nested type overrides. [Paired preflight](LOCAL-SELF-FIELD-PREFLIGHT.md)
