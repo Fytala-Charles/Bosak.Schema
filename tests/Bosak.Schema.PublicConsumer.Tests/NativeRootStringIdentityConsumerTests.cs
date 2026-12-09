@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.2   | 09-12-2026     | Cover forward keyrefs, two-field tuples and nested occurrence limits.                      |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -62,18 +63,73 @@ public sealed class NativeRootStringIdentityConsumerTests
               <xs:element name="kid"><xs:complexType>{{elementField}}<xs:attribute name="val" type="xs:string"/></xs:complexType></xs:element>
             </xs:schema>
             """;
-        var catalog = new Dictionary<string, string> { [uri] = schema };
         var xml = schemaNamespace.Length == 0 ? $"<root>{children}</root>" : $"<root xmlns='urn:identity'>{children}</root>";
+        AssessCatalog(uri, schema, xml, NativeSchemaOutcome.Valid, expected);
+    }
+
+    /// <summary>Checks forward binding, tuple equality, field cardinality and shared assessment capacity.</summary>
+    /// <param name="children">Owner and string field nodes within the original root shape.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    /// <param name="refer">Key name used by the forward reference.</param>
+    /// <param name="expectedCompile">Expected catalog compile result.</param>
+    [Theory]
+    [InlineData("<t col='1'><row>A</row></t><t col='2'><row>A</row></t>", NativeSchemaOutcome.Valid)]
+    [InlineData("<t col='1'><row>A</row></t><t col='1'><row> A </row></t>", NativeSchemaOutcome.Valid)]
+    [InlineData("<t col='1'><row>A</row></t><t col='1'><row>A</row></t>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t><row>A</row></t>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t col='1'><row>A</row><row>B</row></t>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t col='1'><row>A</row></t>", NativeSchemaOutcome.Invalid, "missing", NativeSchemaOutcome.Invalid)]
+    public void AssessesForwardTuple(string children, NativeSchemaOutcome expected, string refer = "tuples",
+        NativeSchemaOutcome expectedCompile = NativeSchemaOutcome.Valid)
+    {
+        AssessCatalog("https://example.test/tuples.xsd", TupleSchema(refer), $"<root>{children}</root>",
+            expectedCompile, expected);
+    }
+
+    /// <summary>Applies the shared budget at sixteen and seventeen selected owners.</summary>
+    /// <param name="count">Number of owner elements and string values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsTupleSequence(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<t col='1'><row>{i}</row></t>"));
+        AssessCatalog("https://example.test/tuples.xsd", TupleSchema("tuples"), $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+    }
+
+    private static string TupleSchema(string refer) => $$"""
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence><xs:element ref="t" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+            <xs:keyref name="references" refer="{{refer}}">
+              <xs:selector xpath=".//t"/><xs:field xpath="row"/><xs:field xpath="@col"/>
+            </xs:keyref>
+            <xs:key name="tuples"><xs:selector xpath=".//t"/><xs:field xpath="row"/><xs:field xpath="@col"/></xs:key>
+          </xs:element>
+          <xs:element name="t"><xs:complexType>
+            <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="col" type="xs:string"/>
+          </xs:complexType></xs:element>
+        </xs:schema>
+        """;
+
+    private static void AssessCatalog(string uri, string schema, string xml,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+    {
+        var catalog = new Dictionary<string, string> { [uri] = schema };
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
         var scalar = NativeSchemaSession.Create(uri, catalog, options);
         var node = NativeSchemaNodeDataSession.Create(uri, catalog, options);
-        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
-        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
-        using var scalarSession = scalar.Value!;
-        using var nodeSession = node.Value!;
-        var scalarAssessment = scalarSession.Assess(xml, context);
-        var nodeAssessment = nodeSession.Assess(xml, context);
+        Assert.Equal(expectedCompile, scalar.Outcome);
+        Assert.Equal(expectedCompile, node.Outcome);
+        using var scalarSession = scalar.Value;
+        using var nodeSession = node.Value;
+        if (expectedCompile != NativeSchemaOutcome.Valid) return;
+        var scalarAssessment = scalarSession!.Assess(xml, context);
+        var nodeAssessment = nodeSession!.Assess(xml, context);
         using var scalarDocument = scalarAssessment.Value;
         using var nodeDocument = nodeAssessment.Value;
         Assert.Equal(expected, scalarAssessment.Outcome);

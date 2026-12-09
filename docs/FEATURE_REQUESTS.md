@@ -1882,3 +1882,5 @@ The date-plus-skip prerequisite for W3C wild080 is implemented. Its global uncon
 The unchanged W3C wild080 fixture now validates through both native assessment facades. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
 
 REQ-009 remains In Progress. The bounded single-field root identity pair admits the original idH021 and idK010 cases. [Scope and replay](schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)
+
+REQ-009 remains In Progress. The bounded two-field key and same-root forward keyref admit the original idH019 case. [Scope and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)

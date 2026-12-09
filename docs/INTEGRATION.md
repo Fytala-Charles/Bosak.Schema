@@ -2132,3 +2132,7 @@ Both native catalog facades support the bounded no-namespace self-restriction th
 ### Single-field root identity-constraint pairs
 
 Both native catalog facades support a root key or unique constraint paired with a keyref over two distinct unbounded global references in a bare sequence. Assessment supports eight occurrences per particle. Selectors use a single name step with an optional descendant prefix, and fields select an unqualified string attribute or a required string child. Unprefixed XPath names select the local namespace. [Scope and replay](schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)
+
+### Two-field root key with an equivalent forward keyref
+
+The native catalog facades admit a two-string-field key over a no-namespace repeated table and a same-root keyref using the same selector and fields in the same order. Assessment permits up to sixteen owner elements and sixteen string children in total while preserving both schema maxima. [Scope and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)

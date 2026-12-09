@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.21  | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
 //                      | Charles Korthout | 0.22  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.23  | 09-12-2026     | Recognize bounded paired references to closed string containers.                         |
+//                      | Charles Korthout | 0.24  | 09-12-2026     | Admit an unbounded reference to a closed string table.                                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -158,7 +159,7 @@ internal sealed partial class NativeDecimalSchema
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
   var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
-   (allowExtendedComplex && AdmitsUnboundedOptionalIdReference(plan) ||
+   (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan)) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
@@ -166,6 +167,20 @@ internal sealed partial class NativeDecimalSchema
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
+
+ private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan) =>
+  plan.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplex: true,
+      MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
+  plan.Children is [{ NamespaceUri: "", MinOccurs: 1, MaxOccurs: int.MaxValue, IsNillable: false,
+      ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
+  ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty &&
+  plan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+  ReferenceEquals(attribute, attribute.CanonicalDeclaration) &&
+  plan.ChoiceMinimum is null && plan.AllMinimum is null && plan.AttributeWildcard is null &&
+  plan.OptionalElementWildcard is null && plan.Interleave is null && plan.StrictSuffix is null &&
+  plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+  plan.inheritedScalarAlternative is null && plan.inheritedComplexAlternative is null && plan.inheritedIntegerAlternatives is null;
 
  private static bool AdmitsPairedComplexReference(NativeDecimalSchema plan) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplex: true,

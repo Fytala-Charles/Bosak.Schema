@@ -56,6 +56,7 @@
 //                      | Charles Korthout | 0.36  | 08-12-2026     | Admit a direct global element override using a same-namespace type.                      |
 //                      | Charles Korthout | 0.43  | 09-12-2026     | Bind a prohibited-attribute redefine to its private original type.                       |
 //                      | Charles Korthout | 0.44  | 09-12-2026     | Preserve original XPath namespace context for the root string identity pair.              |
+//                      | Charles Korthout | 0.45  | 09-12-2026     | Validate both original field paths in the bounded root string tuple.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -512,7 +513,8 @@ internal sealed partial class NativeDecimalSchema
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity pair requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
-       _ = ReadRootStringPath(identityMembers[1], allowDescendant: false, out _);
+       foreach (var field in identityMembers.Skip(1))
+        _ = ReadRootStringPath(field, allowDescendant: false, out _);
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;

@@ -324,3 +324,7 @@ Both unchanged idH021 and idK010 instances now assess Valid through both facades
 ## Two-field identity constraint preflight
 
 The idH019 preflight separates the original constraint pair from the two unbounded particle ceilings. [Controls and results](IDENTITY-TUPLE-PREFLIGHT.md)
+
+### Two-field key and forward keyref over one repeated table
+
+The original idH019 instance now assesses Valid through both facades. The frozen replay reaches 49 matches in 79 cases, with 26 assembly refusals and four compile refusals. [Adoption and replay](IDENTITY-TUPLE-ADOPTION.md)

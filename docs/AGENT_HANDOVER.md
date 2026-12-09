@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09
 
-The identity-pair preflight is 7ae3e451. Both unchanged idH021 and idK010 now match through both catalog facades. The frozen replay reaches 48 matches in 79 cases, with all other outcomes preserved. [Adoption and replay](schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)
+The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

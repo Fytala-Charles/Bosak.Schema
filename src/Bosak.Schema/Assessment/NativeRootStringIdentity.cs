@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 09-12-2026     | Assess ordered string tuples with an equivalent same-root keyref.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -29,15 +30,26 @@ internal sealed partial class NativeDecimalSchema
     private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
         XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
     {
-        Attributes(element, "name");
-        Attributes(complex);
-        Attributes(key, "name", "id");
-        Attributes(reference, "name", "id", "refer");
         Require(plan.extendedComplexCapacity is not null && plan.Children is [{ MaxOccurs: int.MaxValue }, { MaxOccurs: int.MaxValue }] &&
             complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
             "The root string identity pair requires the bounded two-reference sequence and local XPath defaults.",
             NativeDecimalUnsupportedReason.DeclarationShape);
 
+        ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        // An unprefixed local XPath step can select no rows in a qualified sequence.
+        // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
+        var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
+        var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
+        plan.rootStringIdentityPair = new(keyField, referenceField, key.Name == Xs + "key");
+    }
+
+    private static void ValidateRootStringConstraints(XElement element, XElement complex, XElement key,
+        XElement reference, string targetNamespace, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(key, "name", "id");
+        Attributes(reference, "name", "id", "refer");
         var keyName = Name(key);
         Check(identityNames.Add(keyName) && identityNames.Add(Name(reference)), "Duplicate identity-constraint name.");
         Check(ResolveTypeName(reference, "refer") == XName.Get(keyName, targetNamespace),
@@ -54,12 +66,57 @@ internal sealed partial class NativeDecimalSchema
             }
             Check(ids.Add(idValue), "Duplicate identity-constraint ID.");
         }
+    }
 
-        // An unprefixed local XPath step can select no rows in a qualified sequence.
-        // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
-        var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
-        var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
-        plan.rootStringIdentityPair = new(keyField, referenceField, key.Name == Xs + "key");
+    private sealed record RootStringTuple(XName Child, XName Attribute);
+    private RootStringTuple? rootStringTuple;
+
+    private static void CompileRootStringTuple(XElement element, XElement complex, XElement key, XElement reference,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The root string tuple requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+        ValidateRootStringConstraints(element, complex, key, reference, "", identityNames);
+        var owner = plan.Children[0];
+        var container = owner.Container!;
+        var keyTuple = BindTuple(key);
+        Require(BindTuple(reference) == keyTuple, "The keyref must match the key's ordered tuple.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringTuple = keyTuple;
+
+        RootStringTuple BindTuple(XElement constraint)
+        {
+            var members = Elements(constraint);
+            Require(members is [_, _, _] && members[0].Name == Xs + "selector" &&
+                members[1].Name == Xs + "field" && members[2].Name == Xs + "field",
+                "The root string tuple requires one selector and two fields.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+            var child = ReadRootStringPath(members[1], allowDescendant: false, out var firstAttribute);
+            var attribute = ReadRootStringPath(members[2], allowDescendant: false, out var secondAttribute);
+            Require(selector == owner.ExpandedName && selector != child && !firstAttribute && secondAttribute &&
+                child == container.Children[0].ExpandedName && attribute == container.AttributeUses[0].ExpandedName,
+                "The root string tuple requires the direct owner's string child and attribute in order.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return new(child, attribute);
+        }
+    }
+
+    private void AssessRootStringTuple(XElement[] nodes, CancellationToken token)
+    {
+        if (rootStringTuple is not { } tuple) return;
+        var keys = new HashSet<(string Child, string Attribute)>();
+        foreach (var owner in nodes)
+        {
+            token.ThrowIfCancellationRequested();
+            var children = owner.Elements(tuple.Child).Take(2).ToArray();
+            var attribute = owner.Attribute(tuple.Attribute);
+            Check(children.Length == 1 && attribute is not null, "A selected key node requires exactly one value for each field.");
+            Require(owner.Attribute(Xsi + "type") is null && children[0].Attribute(Xsi + "type") is null,
+                "Instance type overrides on selected identity fields are outside the profile.",
+                NativeDecimalUnsupportedReason.ValueType);
+            Check(keys.Add((children[0].Value, attribute!.Value)), "Duplicate identity-constraint tuple.");
+        }
+        // The keyref binds the identical selector and ordered fields, so every key row is a matching reference row.
     }
 
     private static RootStringField BindRootStringField(XElement constraint, NativeDeclaration owner,
