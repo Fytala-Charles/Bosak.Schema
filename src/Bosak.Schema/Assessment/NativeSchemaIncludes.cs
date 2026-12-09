@@ -64,6 +64,7 @@
 //                      | Charles Korthout | 0.50  | 09-12-2026     | Preserve the local selector and unqualified field for the attribute-key route.           |
 //                      | Charles Korthout | 0.51  | 09-12-2026     | Recognize the experimental qualified unique during catalog validation.                    |
 //                      | Charles Korthout | 0.52  | 09-12-2026     | Validate standalone table tuple paths during catalog assembly.                            |
+//                      | Charles Korthout | 0.53  | 09-12-2026     | Validate schema-default key paths against the catalog target namespace.                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -540,6 +541,13 @@ internal sealed partial class NativeDecimalSchema
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The table unique requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadQualifiedTableUniqueField(constraint);
+       continue;
+      }
+      if (member.Element(Xs + "complexType") is { } defaultKeyOwner &&
+          IsSchemaDefaultIntegerKey(source, defaultKeyOwner, constraint, ns))
+      {
+       _ = ResolveSchemaDefaultIdentityStep(identityMembers[0], ns);
+       _ = ResolveSchemaDefaultIdentityStep(identityMembers[1], ns);
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;
