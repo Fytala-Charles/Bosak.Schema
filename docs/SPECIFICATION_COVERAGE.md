@@ -532,3 +532,7 @@ The isolated source candidate reaches 71 of 79 gap-focused matches. The two adde
 ## Named strict wildcard restriction with a closed import
 
 The isolated candidate validates unchanged particlesJe004, particlesJf015, particlesJj010 and particlesJk015 through both facades. The frozen gap sample reaches 75 of 79 matches, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/NAMED-STRICT-WILDCARD-RESTRICTION.md)
+
+## Leading element before a named strict wildcard
+
+The local source candidate reaches 76 of 79 gap-focused matches by resolving the unchanged particlesR016 closure, including its no-namespace global element. The 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/LEADING-ELEMENT-STRICT-WILDCARD.md)

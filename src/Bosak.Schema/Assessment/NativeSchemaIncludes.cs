@@ -73,6 +73,7 @@
 //                      | Charles Korthout | 0.59  | 09-12-2026     | Project recursive chameleon references while retaining declaration origins.               |
 //                      | Charles Korthout | 0.60  | 09-12-2026     | Project the scoped chameleon assertion owner and retain its origin.                       |
 //                      | Charles Korthout | 0.61  | 09-12-2026     | Project one bounded foreign global for strict wildcard restriction.                     |
+//                      | Charles Korthout | 0.62  | 09-12-2026     | Project one bare no-namespace global for the wildcard sequence tail.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -312,6 +313,35 @@ internal sealed partial class NativeDecimalSchema
   return result.Outcome==NativeOutcome.Valid?NativeResult<string>.Valid(result.Value!.Text):NativeResult<string>.Failure(result.Outcome,result.Diagnostic!,result.UnsupportedReason);
  }
  internal static NativeResult<NativeSchemaAssembly> AssembleCatalog(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)=>AssembleCatalogCore(rootDocumentUri,schemaDocuments,token,true);
+ private static XName? FindNoNamespaceRestrictionReference(XElement entry)
+ {
+  var entryNamespace = TargetNamespace(entry, true);
+  var directives = Elements(entry).Where(IsCatalogComposition).ToArray();
+  if (entryNamespace.Length == 0 || entry.Attribute("defaultAttributes") is not null ||
+      directives is not [var import] || import.Name != Xs + "import" ||
+      import.Attribute("namespace") is not null || import.Attribute("schemaLocation") is null)
+   return null;
+
+  var restrictions = entry.Elements(Xs + "complexType").Select(NamedSequenceRestriction)
+      .OfType<XElement>().ToArray();
+  if (restrictions is not [var restriction] ||
+      Elements(restriction.Element(Xs + "sequence")!) is not [var prefix, var choice] ||
+      prefix.Name != Xs + "element" || prefix.Attribute("ref") is not null || choice.Name != Xs + "choice" ||
+      Elements(choice) is not [var reference] || reference.Name != Xs + "element" || reference.Attribute("ref") is null)
+   return null;
+
+  var name = ResolveTypeName(reference, "ref");
+  if (name.NamespaceName.Length != 0) return null;
+  var basis = ResolveTypeName(restriction, "base");
+  return basis.NamespaceName == entryNamespace && entry.Elements(Xs + "complexType").Any(type =>
+      Name(type) == basis.LocalName &&
+      Elements(type) is [var sequence] && sequence.Name == Xs + "sequence" &&
+      Elements(sequence) is [var leadingElement, var wildcard] && leadingElement.Name == Xs + "element" &&
+      wildcard.Name == Xs + "any" && Collapse((string?)wildcard.Attribute("namespace") ?? "##any") == "##any" &&
+      Collapse((string?)wildcard.Attribute("processContents") ?? "strict") == "strict")
+      ? name : null;
+ }
+
  private static XElement? FindStrictRestrictionImportTarget(XElement entry, XElement library, string ns)
  {
   var directives = Elements(entry).Where(IsCatalogComposition).ToArray();
@@ -474,8 +504,23 @@ internal sealed partial class NativeDecimalSchema
        members[index] = replacement;
      }
     }
-    var strictRestrictionImport = simpleOnly && importReference && catalog.Count == 2 && ns != target
-        ? FindStrictRestrictionImportTarget(parsed[rootId], source, ns) : null;
+    XElement? strictRestrictionImport = null;
+    if (simpleOnly && importReference && catalog.Count == 2 && ns != target)
+    {
+     if (ns.Length != 0)
+      strictRestrictionImport = FindStrictRestrictionImportTarget(parsed[rootId], source, ns);
+     else
+     {
+      var reference = FindNoNamespaceRestrictionReference(parsed[rootId]);
+      Require(reference is not null && members is [var global] && global.Name == Xs + "element" &&
+          Name(global) == reference.LocalName && Elements(global).Count == 0 &&
+          global.Attributes().All(attribute => attribute.IsNamespaceDeclaration || attribute.Name == "name") &&
+          source.Attributes().All(attribute => attribute.IsNamespaceDeclaration),
+          "No-namespace wildcard restriction requires only its original bare imported global.",
+          NativeDecimalUnsupportedReason.DeclarationShape);
+      strictRestrictionImport = members[0];
+     }
+    }
     if (strictRestrictionImport is not null) members = [strictRestrictionImport];
     var redefinition = incomingRedefinition?.Declaration;
     var chainedIntegerRedefine = redefinition?.Name == Xs + "simpleType" && !IsStringMinLengthRedefinition(redefinition) &&
@@ -551,10 +596,19 @@ internal sealed partial class NativeDecimalSchema
       var suppliedLocation = member.Attribute("schemaLocation");
       if (import)
       {
-       Require(member.Attribute("namespace") is not null, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
-       expected = Collapse((string)member.Attribute("namespace")!);
-       Require(expected.Length != 0, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
-       NamespaceUri(expected, allowRelative: true);
+       var importNamespace = member.Attribute("namespace");
+       if (importNamespace is null)
+       {
+        Require(id == rootId && catalog.Count == 2 && FindNoNamespaceRestrictionReference(source) is not null,
+            "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
+        expected = "";
+       }
+       else
+       {
+        expected = Collapse(importNamespace.Value);
+        Require(expected.Length != 0, "No-namespace imports are outside this profile.", NativeDecimalUnsupportedReason.Namespace);
+        NamespaceUri(expected, allowRelative: true);
+       }
        Check(expected != ns, "A schema cannot import its own target namespace.");
        Require(!chameleon, "Imports from projected libraries are outside this experiment.", NativeDecimalUnsupportedReason.DeclarationShape);
        if (suppliedLocation is null)
@@ -626,7 +680,7 @@ internal sealed partial class NativeDecimalSchema
       if (import)
       {
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
-       NamespaceUri(expected);
+       if (expected.Length != 0) NamespaceUri(expected);
       }
       else if (allowImports && !catalog.ContainsKey(referenceId)) continue;
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
