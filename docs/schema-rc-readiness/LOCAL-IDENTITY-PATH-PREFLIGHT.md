@@ -1,0 +1,7 @@
+# Unprefixed identity paths in idG008 and idF005
+
+The two unchanged catalogs stop at the prefixed-child assembly guard. Finite maxima of five outer owners and three inner field elements preserve the refusal when the key or unique constraint remains. Removing constraint IDs has the same result. Removing the constraints exposes the unbounded outer reference guard. Making only the outer reference finite exposes the expanded nested representation ceiling. With both maxima finite and the constraints removed, both unchanged instances assess Valid. Both native facades agree across 28 observations against the exact local beta.10 DLL.
+
+Both schemas use the no-namespace selector .//uid and a direct pid child field. The key case has an owner with no pid, which must be Invalid. The unique case has one owner with three pid elements, which must also be Invalid. The latter schema carries two optional string attributes, and the key schema has one. A bounded common implementation should preserve both unbounded maxima, guard the combined occurrence budget, bind literal local XPath names, and distinguish zero from multiple field matches. A single-field unique constraint permits an empty field result, while a key requires exactly one field value. Duplicate complete string values are Invalid for either constraint.
+
+[Inputs](LOCAL-IDENTITY-PATH-PREFLIGHT-REQUEST.json) [Observations](LOCAL-IDENTITY-PATH-PREFLIGHT-RESULTS.json)

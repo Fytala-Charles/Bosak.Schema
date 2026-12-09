@@ -1,0 +1,192 @@
+[
+  {
+    "id": "MS-SimpleType2006-07-15/stZ032",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:redefine schemaLocation=\"stZ032_2.xsd\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"B\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\t\t\r\n\t</xs:redefine>\r\n\r\n\t<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "MS-SimpleType2006-07-15/stZ032/stZ032.i",
+        "instance": "<a xmlns=\"foo\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"foo stZ032.xsd\"\r\n>2</a>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "absolute-namespace-original-redefine",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"urn:redefine-example\" elementFormDefault=\"qualified\" xmlns=\"urn:redefine-example\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:redefine schemaLocation=\"stZ032_2.xsd\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"B\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\t\t\r\n\t</xs:redefine>\r\n\r\n\t<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"urn:redefine-example\" elementFormDefault=\"qualified\" xmlns=\"urn:redefine-example\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "absolute-namespace-original-redefine/excluded",
+        "instance": "<a xmlns=\"urn:redefine-example\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"urn:redefine-example stZ032.xsd\"\r\n>2</a>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "relative-namespace-empty-redefine",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:redefine schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-namespace-empty-redefine/unchanged",
+        "instance": "<a xmlns=\"foo\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"foo stZ032.xsd\"\r\n>2</a>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "relative-namespace-include-original",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-namespace-include-original/unchanged",
+        "instance": "<a xmlns=\"foo\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"foo stZ032.xsd\"\r\n>2</a>\r\n"
+      },
+      {
+        "id": "relative-namespace-include-original/wider-rejects-three",
+        "instance": "<a xmlns=\"foo\">3</a>"
+      }
+    ]
+  },
+  {
+    "id": "absolute-namespace-include-original",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"urn:redefine-example\" elementFormDefault=\"qualified\" xmlns=\"urn:redefine-example\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"urn:redefine-example\" elementFormDefault=\"qualified\" xmlns=\"urn:redefine-example\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "absolute-namespace-include-original/unchanged",
+        "instance": "<a xmlns=\"urn:redefine-example\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"urn:redefine-example stZ032.xsd\"\r\n>2</a>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "materialized-unbound-self",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"B\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\n<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"OriginalB\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "materialized-unbound-self/unchanged",
+        "instance": "<a xmlns=\"foo\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"foo stZ032.xsd\"\r\n>2</a>\r\n"
+      }
+    ]
+  },
+  {
+    "id": "relative-materialized-derived",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"OriginalB\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\n<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"OriginalB\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-materialized-derived/unchanged",
+        "instance": "<a xmlns=\"foo\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"foo stZ032.xsd\"\r\n>2</a>\r\n"
+      },
+      {
+        "id": "relative-materialized-derived/included",
+        "instance": "<a xmlns=\"foo\">1</a>"
+      },
+      {
+        "id": "relative-materialized-derived/lexically-equivalent",
+        "instance": "<a xmlns=\"foo\"> +01 </a>"
+      },
+      {
+        "id": "relative-materialized-derived/outside-original",
+        "instance": "<a xmlns=\"foo\">3</a>"
+      },
+      {
+        "id": "relative-materialized-derived/malformed",
+        "instance": "<a xmlns=\"foo\">1.0</a>"
+      }
+    ]
+  },
+  {
+    "id": "absolute-materialized-derived",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"urn:redefine-example\" elementFormDefault=\"qualified\" xmlns=\"urn:redefine-example\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"OriginalB\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\n<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"urn:redefine-example\" elementFormDefault=\"qualified\" xmlns=\"urn:redefine-example\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"OriginalB\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "absolute-materialized-derived/unchanged",
+        "instance": "<a xmlns=\"urn:redefine-example\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"urn:redefine-example stZ032.xsd\"\r\n>2</a>\r\n"
+      },
+      {
+        "id": "absolute-materialized-derived/included",
+        "instance": "<a xmlns=\"urn:redefine-example\">1</a>"
+      }
+    ]
+  },
+  {
+    "id": "relative-materialized-widened",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"OriginalB\">\r\n\t\t\t<xs:enumeration value=\"3\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\n<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"OriginalB\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-materialized-widened/outside-original",
+        "instance": "<a xmlns=\"foo\">3</a>"
+      }
+    ]
+  },
+  {
+    "id": "relative-materialized-primitive",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:include schemaLocation=\"stZ032_2.xsd\"/>\r\n\r\n\t<xs:simpleType name=\"B\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\n<xs:element name=\"a\" type=\"B\"/>\r\n</xs:schema>\r\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/simpleType/stZ032_2.xsd": "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\r\n<xs:schema targetNamespace=\"foo\" elementFormDefault=\"qualified\" xmlns=\"foo\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xs:simpleType name=\"OriginalB\">\r\n\t\t<xs:restriction base=\"xs:int\">\r\n\t\t\t<xs:enumeration value=\"1\"/>\r\n\t\t\t<xs:enumeration value=\"2\"/>\r\n\t\t</xs:restriction>\r\n\t</xs:simpleType>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "relative-materialized-primitive/unchanged",
+        "instance": "<a xmlns=\"foo\"\r\nxmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n\txsi:schemaLocation=\"foo stZ032.xsd\"\r\n>2</a>\r\n"
+      },
+      {
+        "id": "relative-materialized-primitive/included",
+        "instance": "<a xmlns=\"foo\">1</a>"
+      }
+    ]
+  }
+]

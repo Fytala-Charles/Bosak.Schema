@@ -1,0 +1,488 @@
+{
+  "schemaAssemblySha256": "af2b2b25065aa1e38e124bf0e385102500cdfddbec816f55d1247f8bcc2e5baf",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "focused": {
+    "observations": 30,
+    "changes": [
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "omit-only-att1",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att1",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "omit-only-att1",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att1",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "omit-only-att1",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att1",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "omit-only-att1",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att1",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "single-omitted-att1",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att1",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "single-omitted-att1",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att1",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "single-omitted-att1",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att1",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "single-omitted-att1",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att1",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "omit-only-att2",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att2",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "omit-only-att2",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att2",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "omit-only-att2",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att2",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "omit-only-att2",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att2",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "single-omitted-att2",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att2",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "single-omitted-att2",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att2",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "single-omitted-att2",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att2",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "single-omitted-att2",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att2",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "omit-only-att3",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att3",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "omit-only-att3",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att3",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "omit-only-att3",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att3",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "omit-only-att3",
+          "stage": "diagnostic",
+          "caseId": "omit-only-att3",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "single-omitted-att3",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att3",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "single-omitted-att3",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att3",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "single-omitted-att3",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att3",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "single-omitted-att3",
+          "stage": "diagnostic",
+          "caseId": "single-omitted-att3",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      }
+    ]
+  },
+  "freshAudit": {
+    "observations": 158,
+    "changes": [
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Unsupported",
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "MS-Additional2006-07-15/memberType024",
+          "stage": "rc-closed-catalog",
+          "caseId": "MS-Additional2006-07-15/memberType024/memberType024.v",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      }
+    ]
+  },
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    }
+  ],
+  "catalog": {
+    "observations": 28,
+    "changes": []
+  }
+}

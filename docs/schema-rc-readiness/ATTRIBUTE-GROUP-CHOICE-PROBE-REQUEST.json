@@ -1,0 +1,274 @@
+[
+  {
+    "id": "MS-Attribute2006-07-15/attLb005",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\"/>\r\n\t\t<xsd:attribute name=\"ca2\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-Attribute2006-07-15/attLb005/attLb005.i",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"123\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "group-types-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\"/>\r\n\t\t<xsd:attribute name=\"ca2\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "group-types-only",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "child-local-types-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "child-local-types-only",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "choice-all-types-matching",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "choice-all-types-matching",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "choice-all-types-mismatching",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "choice-all-types-mismatching",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"123\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "choice-all-types-no-root-reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "choice-all-types-no-root-reference",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "choice-all-types-no-child-reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "choice-all-types-no-child-reference",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "choice-single-direct-fixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\"><xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\r\n\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:choice>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:choice>\r\n\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "choice-single-direct-fixed",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-implicit-types",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\"/>\r\n\t\t<xsd:attribute name=\"ca2\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-implicit-types",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-matching",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-matching",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-mismatching",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-mismatching",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:aga1=\"123\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-both-references",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-both-references",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc x:ga1=\"17\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:ga2=\"23\" x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-invalid-root-reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-invalid-root-reference",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc x:ga1=\"bad\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:ga2=\"23\" x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-invalid-child-reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-invalid-child-reference",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc x:ga1=\"17\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem x:ga2=\"bad\" x:aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-optional-fixed-omitted",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-optional-fixed-omitted",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "sequence-all-types-wrong-attribute-namespace",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/attribute/attLb005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"http://xsdtesting\" xmlns:x=\"http://xsdtesting\">\r\n\t<xsd:attribute name=\"ga1\" type=\"xsd:integer\"/>\r\n\t<xsd:attribute name=\"ga2\" type=\"xsd:integer\"/>\r\n\t<xsd:attributeGroup name=\"attG\">\r\n\t\t<xsd:attribute name=\"aga1\" type=\"xsd:string\" fixed=\"abc\" form=\"qualified\"/>\r\n\t\t<xsd:attribute name=\"aga2\" type=\"xsd:string\"/>\r\n\t</xsd:attributeGroup>\r\n\t<xsd:complexType name=\"attRef\">\r\n\t\t<xsd:attribute name=\"ca1\" type=\"xsd:string\"/>\r\n\t\t<xsd:attribute name=\"ca2\" type=\"xsd:string\"/>\r\n\t\t<xsd:attributeGroup ref=\"x:attG\"/>\r\n\t\t<xsd:attribute ref=\"x:ga2\"/>\r\n\t</xsd:complexType>\r\n\t<xsd:element name=\"doc\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"x:attRef\" form=\"qualified\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute ref=\"x:ga1\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "sequence-all-types-wrong-attribute-namespace",
+        "instance": "<?xml version=\"1.0\"?>\r\n<x:doc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:x=\"http://xsdtesting\" xsi:schemaLocation=\"http://xsdtesting attLb005.xsd\">\r\n\t<x:elem aga1=\"abc\" ca1=\"123\"/>\r\n</x:doc>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

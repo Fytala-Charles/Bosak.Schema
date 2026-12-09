@@ -1,0 +1,141 @@
+{
+  "baseCommit": "c272f6e6",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "requestSha256": "cff38d53b9f7b1ae5fd5508d531b0f2d55355b1cd7b0a1cab98457614b4341af",
+  "schemaSha256": "26ebc6b1f602912b2f64fd7c9c6fc15abc5ea22afddcad17b5aee58a11b1f051",
+  "observations": 24,
+  "cases": [
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/bare-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/bare-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/bare-singleton",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/bare-singleton",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/finite-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/finite-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/one-root-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/one-root-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/bare-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/bare-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/bare-singleton",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/bare-singleton",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/finite-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/finite-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/one-root-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/one-root-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    }
+  ]
+}

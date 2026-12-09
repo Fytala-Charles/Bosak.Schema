@@ -1,0 +1,75 @@
+{
+  "version": "0.56.0-beta.9",
+  "sourceCommit": "e89249381f012b42b87b679e443af84ac479d499",
+  "publicationRun": 47826327124,
+  "registryRepositorySignatureVerified": true,
+  "casesPassed": 30442,
+  "qualifiedHostedCatalogMatches": true,
+  "displayNameDifferences": 1,
+  "displayNameNormalization": "Decode paired UTF-16 surrogate escapes for supplementary Unicode characters",
+  "testResultsSha256": "8af985c251164713ec8b37ad35443e1f1d64453b40c55838b1ad8242504d4e06",
+  "hostedConsumerResultsSha256": "1f82cc53b64e9527a61835448e234e547cbb7e3aed44b99944620edf20f9a363",
+  "packageOnly": true,
+  "registrySources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "registryPackageSha256": "b7b05fd0c7c689f89c625725e81cee9112f006798d510cd8ba4cf970212851d6",
+  "loadedAssemblySha256": "429f86c5235f518fa6a0793fd81e1ff7ed294b3171839cecfcf3169617639bc1",
+  "assetGraphSha256": "15b1fb8c0f5af0de9000f438625625946183253136e421b786953ddbe2b642cc",
+  "core": [
+    {
+      "id": "Bosak.XPath.Api",
+      "version": "1.86.0",
+      "archiveSha256": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XPath.Compiler",
+      "version": "1.86.0",
+      "archiveSha256": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XPath.Core",
+      "version": "1.86.0",
+      "archiveSha256": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XPath.Parser",
+      "version": "1.86.0",
+      "archiveSha256": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XPath.Providers",
+      "version": "1.86.0",
+      "archiveSha256": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XPath.Runtime",
+      "version": "1.86.0",
+      "archiveSha256": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XPath.Standard",
+      "version": "1.86.0",
+      "archiveSha256": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.XQuery",
+      "version": "1.86.0",
+      "archiveSha256": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+      "signatureExitCode": 0
+    },
+    {
+      "id": "Bosak.Xslt",
+      "version": "1.86.0",
+      "archiveSha256": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40",
+      "signatureExitCode": 0
+    }
+  ]
+}

@@ -1,3 +1,17 @@
+## Current handover
+
+Last updated: 2026-12-09
+
+The exact unpublished 0.56.0-beta.10.local.2 package reproduces 55/79 gap-focused and 747/748 earlier matches. Both facade replays agree, the public API matches signed beta.9, and the original invoice workflow passes. Next review accepted source and controller pins for hosted preparation. [Package qualification](schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
+
+The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-beta.10.local.1 package replays at 747/748 earlier and 51/79 gap-focused matches through both native facades. Next preflight the thirteen assembly refusals sharing the identity-path prefix diagnostic. [Package checkpoint](schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
+
+The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
+
+The [current XSD 1.1 conformance status](SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records the signed beta.9 baseline, development replay and remaining gaps. Next preflight idL053 and idL055.
+
+The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.
@@ -2240,3 +2254,187 @@ The supplied-content implementation is pushed at 1b38e455. The local candidate v
 ## Beta.9 local candidate qualification - 7 December 2026
 
 The fixed-value application is pushed at e8924938. The local beta.9 archive is built from that commit. It improves the frozen catalog-adjusted comparison from 737 to 747 matches with the same public signatures and signed Core archives as beta.8. Next review the source for main and prepare the controller for hosted qualification. [Candidate qualification](schema-056-beta9-readiness/README.md)
+
+## Beta.9 hosted preparation - 7 December 2026
+
+Source PR #177 and controller PR #178 merged. The v0.56.0-beta.9 tag points to the exact qualified source. Preparation-only run 47822269505 passed and the hosted seal, frozen replay, API and dependency identities were independently verified. Publication is a separate decision against the recorded run and manifest hash. [Hosted qualification](schema-056-beta9-readiness/README.md)
+
+## Beta.9 NuGet publication - 7 December 2026
+
+Publication run 47826327124 used the approved beta.9 preparation run and manifest. The registry repository signature and all sealed package entries verify. [Publication and verification](schema-056-beta9-readiness/README.md)
+
+## Release-candidate readiness sample - 7 December 2026
+
+The beta.9 receipts are pushed at f9534572 and the public GitHub prerelease links to NuGet. A fresh 79-case replay against the signed package records seven matches and 72 Unsupported outcomes with agreement across both facades. Next qualify schema default application on the original empty xs:string root in valueConstraint00301m1 before reconsidering an RC. [Readiness evidence](schema-rc-readiness/README.md)
+
+## Empty string-root default - 7 December 2026
+
+The signed-package RC audit is pushed at c5dfe9e2. The local candidate validates valueConstraint00301m1 with its declared default, and only that result changes in the 79-case fresh replay. Next isolate elemQ022.v to separate the referenced child and anonymous type from child default application and export. [Adoption and verification](schema-rc-readiness/STRING-ROOT-DEFAULT-ADOPTION.md)
+
+## Referenced string child default preflight - 7 December 2026
+
+The empty string-root implementation is pushed at 90c2babd. The elemQ022.v controls show that original reference and anonymous restriction already compile, and an empty child with a default still reports Unsupported with either local or referenced declaration. Next qualify schema-supplied value facts and detached child export while preserving the original global and anonymous type identities. [Preflight and evidence](schema-rc-readiness/REFERENCED-DEFAULT-NEXT-CONTRACT.md)
+
+## Referenced string child default - 7 December 2026
+
+The referenced-child preflight is pushed at f4108859. The local candidate validates elemQ022.v, preserves the original anonymous type and referenced declaration, and exports its schema-supplied value without changing the captured tree. Next isolate floating-point xsi:type and value-constraint interactions in valueConstraint01101m2 and valueConstraint00501m5. [Adoption and verification](schema-rc-readiness/REFERENCED-DEFAULT-ADOPTION.md)
+
+## Floating-point override value-constraint preflight - 7 December 2026
+
+The referenced-child default implementation is pushed at 7837596c. Both original floating-point override fixtures compile and report Unsupported on empty content. The supplied controls already enforce the selected bounds and pattern. Next preserve the schema lexical form and qualify the selected-type compatibility check for valueConstraint01101m2 before applying compatible values. [Preflight and evidence](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-NEXT-CONTRACT.md)
+
+## Floating-point override value-constraint compatibility - 7 December 2026
+
+The floating-point preflight is pushed at e637d3e2. The local candidate rejects the original valueConstraint01101m2 under the selected type through both facades. The fresh source audit reaches ten matches in 79 cases. Next qualify application for valueConstraint00501m5, carrying its schema lexical form independently of the typed float so detached export still validates under the selected pattern. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)
+
+## Compatible floating-point child defaults under instance overrides - 7 December 2026
+
+The floating-point compatibility check is pushed at 560ebf14. The local candidate validates the original valueConstraint00501m5 through both facades and retains its schema lexical text for detached export. The fresh source audit reaches eleven matches in 79 cases. Next qualify compatible fixed-value application on the same empty-child route while retaining the rejection of valueConstraint01101m2 and fixed-value checks for supplied content. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+
+## Compatible floating-point child fixed values under instance overrides - 7 December 2026
+
+The floating-point default application is pushed at 9810e412. The local fixed-value candidate qualifies compatible empty children and preserves rejection of the original valueConstraint01101m2. Next isolate omissions in isDefault055 using the original root and single-attribute controls for xs:int, xs:string and xs:boolean. [Adoption and verification](schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)
+
+## Optional fixed attribute omission preflight - 7 December 2026
+
+The floating-point fixed application is pushed at 61c41da3. The local isDefault055 preflight confirms all three optional fixed attributes independently reach the omission guard. Next qualify schema-supplied attribute facts and detached export on the original empty root while preserving requiredness and supplied-value checks. [Controls and evidence](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-NEXT-CONTRACT.md)
+
+## Optional fixed attributes on empty validation roots - 7 December 2026
+
+The omission preflight is pushed at 8604dd1e. The local candidate validates isDefault055 in both facades and raises the fresh source audit to twelve matches in 79 cases. Next isolate memberType024 by checking supplied union values against omissions on the original simple-content child, including which original union member each literal selects. [Adoption and verification](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
+
+## Union attribute default preflight - 8 December 2026
+
+The fixed-attribute implementation is pushed at 482ac463. The local memberType024 preflight isolates omitted defaults on the original simple-content child and confirms supplied union value kinds and ordering through both facades. Next qualify omitted child attribute facts with original named-member provenance and detached export. [Controls and evidence](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-NEXT-CONTRACT.md)
+
+## Optional union defaults on simple-content children - 8 December 2026
+
+The union-default preflight is pushed at 83d9f6f8. The local candidate validates memberType024 and the fresh source audit reaches thirteen matches in 79 cases. Next isolate isDefault075 against the existing optional mixed fixed-value route with supplied text, empty content and present particles. [Adoption and verification](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Optional mixed-root default preflight - 8 December 2026
+
+The union-default implementation is pushed at 67ae203f. The local isDefault075 preflight isolates the default declaration from the already supported mixed sequence. Next qualify default application on empty or markup-only roots while preserving supplied content and the group boundary. [Controls and evidence](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-NEXT-CONTRACT.md)
+
+## Defaults on empty optional mixed roots - 8 December 2026
+
+The mixed-default preflight is pushed at 2daa6ef7. The local candidate validates isDefault075 and raises the fresh source audit to fourteen matches in 79 cases. Next isolate the xs:anySimpleType value-constraint compile refusal in valueConstraint00401m9 using the original root and controls for the unused global declaration. [Adoption and verification](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
+
+## Direct xs:anySimpleType declaration preflight - 8 December 2026
+
+The mixed-default implementation is pushed at 2513fd81. The local valueConstraint00401m9 preflight isolates a direct xs:anySimpleType declaration gap even without the constraint. Next qualify a bounded declaration route with original type identity and an explicit value representation contract. [Controls and evidence](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-NEXT-CONTRACT.md)
+
+## Direct global xs:anySimpleType declarations - 8 December 2026
+
+The direct anySimpleType preflight is pushed at cf32226f. The local candidate validates valueConstraint00401m9 without losing the unused declaration or assigning a typed default. The fresh audit reaches fifteen matches in 79 cases. Next isolate the compile-time refusal on the paired positive and negative id010 identity-containing value-constraint fixtures. [Adoption and verification](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
+
+## ID default and referenced occurrence preflight - 8 December 2026
+
+The direct anySimpleType implementation is pushed at 9cdf4f14. The local id010 replay isolates the identity default from an independent unbounded reference refusal. Next qualify the latter with the default removed before working on schema-supplied ID bindings. [Controls and evidence](schema-rc-readiness/ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Unbounded references to simple-content children with optional IDs - 8 December 2026
+
+The id010 preflight is pushed at ec3b9283. The local candidate admits the unbounded reference with the default removed and keeps both originals at the ID-default compile boundary. Next qualify schema-supplied ID facts and validation-root uniqueness against the original positive and negative instances and the two-omission control. [Adoption and verification](schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)
+
+## Optional local ID defaults on referenced simple-content children - 8 December 2026
+
+The unbounded-reference implementation is pushed at d69de1b3. The local candidate validates the positive id010 original and rejects the negative original through both facades. The fresh audit reaches seventeen matches in 79 cases. Next isolate s3_3_4ii23 with controls that supply or omit the root ID and vary the child IDREF. [Adoption and verification](schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Named-root ID default preflight - 8 December 2026
+
+The referenced-child ID-default implementation is pushed at ea430df6. The local s3_3_4ii23 preflight isolates the named-root compile and omission guards while confirming existing supplied IDREF validation. Next qualify a root-owned schema-supplied ID and replay both matching and unbound child references. [Controls and evidence](schema-rc-readiness/ROOT-ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Optional local ID defaults on named validation roots - 8 December 2026
+
+The named-root preflight is pushed at 9244c905. The local candidate reports Invalid for the original s3_3_4ii23 and validates the control whose child reference matches the default. The fresh audit reaches eighteen matches in 79 cases. Next isolate the two root attribute defaults in s3_3_4v27. [Adoption and verification](schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)
+
+## Paired root ID and IDREF defaults preflight - 8 December 2026
+
+The named-root ID implementation is pushed at 7ac86a7a. The local s3_3_4v27 preflight isolates both identity defaults and confirms the existing supplied-attribute binding behavior. Next qualify the paired defaults on the named empty root and verify the original and the unbound controls. [Controls and evidence](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-NEXT-CONTRACT.md)
+
+## Paired optional ID and IDREF defaults on named empty roots - 8 December 2026
+
+The paired-default preflight is pushed at 7918f4d6. The local candidate validates s3_3_4v27 and rejects controls with unbound references. The fresh audit reaches nineteen matches in 79 cases. Next isolate the xs:IDREFS list default in idZ012 and compare omitted and supplied list values. [Adoption and verification](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)
+
+## List-valued root IDREFS default preflight - 8 December 2026
+
+The paired-default implementation is pushed at bbcba3de. The local idZ012 replay isolates list-valued default compilation and root omission while confirming existing supplied list checks. Next apply the compiled list as a root-owned fact and qualify both the original unbound case and a matching-ID control. [Controls and evidence](schema-rc-readiness/IDREFS-DEFAULT-NEXT-CONTRACT.md)
+
+## Optional local IDREFS defaults on anonymous empty roots - 8 December 2026
+
+The IDREFS preflight is pushed at 567a80e6. The local candidate reports Invalid for the original idZ012 and validates the control with the matching supplied ID. The fresh audit reaches twenty matches in 79 cases. Next isolate the multiple ID defaults and nested IDREF bindings in s3_3_4ii25. [Adoption and verification](schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)
+
+## Multiple nested ID defaults preflight - 8 December 2026
+
+The IDREFS implementation is pushed at 1c78c6f6. The local s3_3_4ii25 replay isolates multiple nested ID defaults from existing supplied-ID and child-reference checks. Next qualify defaulted ID facts on the original child owner and replay the matching and unbound references. [Controls and evidence](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-NEXT-CONTRACT.md)
+
+## Multiple local ID defaults on a named nested owner - 8 December 2026
+
+The nested-ID preflight is pushed at 7252bdb8. The local candidate reports Invalid for the original s3_3_4ii25 and validates the control with matching child references. The fresh audit reaches twenty-one matches in 79 cases. Next isolate the named mixed-content fixed-value declaration in ctZ013b. [Adoption and verification](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
+
+## Named mixed fixed-value preflight - 8 December 2026
+
+The nested-ID implementation is pushed at ef00a498. The local ctZ013b preflight isolates the fixed declaration from its already supported named mixed type and optional child. Next qualify the fixed declaration with the original named type and supplied character content. [Controls and evidence](schema-rc-readiness/NAMED-MIXED-FIXED-NEXT-CONTRACT.md)
+
+## Supplied fixed values on qualified named mixed roots - 8 December 2026
+
+The named mixed fixed-value preflight is pushed at 1d097c07. The local candidate validates ctZ013b and preserves the original named type. The fresh audit reaches twenty-two matches in 79 cases. Next qualify schema-supplied fixed content and detached export for empty instances on this same type. [Adoption and verification](schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)
+
+## Fixed values on empty qualified named mixed roots - 8 December 2026
+
+The supplied fixed-value implementation is pushed at 7fa4ffb0. The local candidate validates empty and markup-only controls for the same named type. The fresh audit stays at twenty-two matches in 79 cases. Next isolate the declared-type and choice-shape boundaries in attP011 and attP018. [Adoption and verification](schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Implicit attribute type and nested choice preflight - 8 December 2026
+
+The empty named mixed fixed-value implementation is pushed at 4dfba707. The local attP011 and attP018 replay isolates implicit typing from the named complex choice branch. Next qualify the choice route with explicit types before implementing the original xs:anySimpleType attribute behavior. [Controls and evidence](schema-rc-readiness/IMPLICIT-ATTRIBUTE-TYPE-NEXT-CONTRACT.md)
+
+## Single required choice over a named empty complex child - 8 December 2026
+
+The implicit-type and choice preflight is pushed at c4c855f7. The local candidate qualifies the explicit xs:string choice controls, and the original attP011 and attP018 fixtures remain at the implicit-type boundary. Next qualify their canonical xs:anySimpleType declarations and bounded fixed-value comparison. [Adoption and verification](schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType on qualified local fixed attributes - 8 December 2026
+
+The complex choice implementation is pushed at 6c53f645. The local candidate validates attP011 and rejects attP018 with original attribute type identity. The fresh audit reaches twenty-four matches in 79 cases. Next qualify omission of the optional fixed attribute through schema-supplied facts and detached export. [Adoption and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional implicit fixed attributes on named children - 8 December 2026
+
+The supplied implicit fixed-attribute implementation is pushed at 73a54294. The local candidate validates optional omission and exports the qualified attribute on its child while preserving the original fixture outcomes. Next isolate omitted attribute types from group, reference and choice handling in attLb005. [Adoption and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Grouped attributes and named choice preflight - 8 December 2026
+
+The optional implicit fixed-attribute implementation is pushed at 2d70f4b7. The local attLb005 replay isolates omitted type resolution and the grouped named choice branch. Next qualify the explicitly typed choice controls with original group and global reference identities preserved. [Controls and evidence](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-NEXT-CONTRACT.md)
+
+## Grouped attributes on a single named choice branch - 8 December 2026
+
+The attLb005 preflight is pushed at ea6fdd00. The local candidate validates the explicitly typed choice controls and preserves the original reference identities. Next qualify implicit xs:anySimpleType on the original direct and grouped attribute declarations. [Adoption and verification](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType in grouped choice attributes - 8 December 2026
+
+The explicitly typed grouped-choice implementation is pushed at ca736d44. The local candidate reports Invalid for the original attLb005 and validates the three matching controls. The fresh audit reaches twenty-five matches in 79 cases. Next qualify the omitted optional grouped fixed value and qualified detached export. [Adoption and verification](schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional grouped fixed attributes on named children - 8 December 2026
+
+The grouped implicit-type implementation is pushed at 1ce92f97. The local candidate validates omitted optional grouped fixed values and exports the attribute on its original child. Next isolate the unbounded nested item sequence and country fixed attributes in addD001. [Adoption and verification](schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Nested purchase-order item sequence preflight - 8 December 2026
+
+The grouped fixed-value application is pushed at b475267c. The local addD001 replay isolates unbounded particle admission, the aggregate ceiling and country omission. Next qualify a bounded two-item representation on the original two-address shape with both country values supplied. [Controls and evidence](schema-rc-readiness/PURCHASE-ORDER-ITEMS-NEXT-CONTRACT.md)
+
+## Bounded two-item purchase-order sequence - 8 December 2026
+
+The addD001 preflight is pushed at 04bddaa7. The local candidate validates the finite two-item controls with both addresses and supplied country values. The original unbounded fixture remains at its occurrence guard. Next qualify that original declaration with explicit assessed capacity. [Adoption and verification](schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
+
+## Unbounded purchase-order items with explicit assessment capacity - 8 December 2026
+
+The finite two-item implementation is pushed at dc9b4309. The local candidate validates the original addD001 with its unbounded occurrence and a two-item assessment capacity. The fresh audit reaches twenty-six matches in 79 cases. Next qualify omitted country fixed values on the original nested addresses. [Adoption and verification](schema-rc-readiness/PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)
+
+## Omitted optional fixed country on purchase-order addresses - 8 December 2026
+
+The unbounded item implementation is pushed at d80170ce. The local candidate validates omitted country controls and exports each fixed value on its original address. The fresh audit stays at twenty-six matches in 79 cases. Next isolate document-scoped suffix default open content in open040. [Adoption and verification](schema-rc-readiness/PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)
+
+## Document-scoped suffix default open content preflight - 8 December 2026
+
+The two-level integer redefine is pushed in 29bc195e and brings the frozen sample to 45 matches in 79 cases. The local attZ001 probe isolates the prohibited attribute and unbounded global-reference choice across 48 observations. Next qualify the explicit prohibition under a separately named restriction. [Controls and next contract](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+
+## idH019 preflight
+
+The next bounded case is idH019. The original constraint order and tuple shape are refused, and two occurrence limits are visible with the constraints removed. [Preflight](schema-rc-readiness/IDENTITY-TUPLE-PREFLIGHT.md)

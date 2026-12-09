@@ -40,6 +40,12 @@
 //                      | Charles Korthout | 0.26  | 06-12-2026     | Check instance type overrides against the selected alternative.                          |
 //                      | Charles Korthout | 0.27  | 07-12-2026     | Resolve qualified named mixed types on anyType validation roots.                         |
 //                      | Charles Korthout | 0.28  | 07-12-2026     | Resolve and assess named string restrictions on undeclared validation roots.             |
+//                      | Charles Korthout | 0.29  | 07-12-2026     | Apply the declared default on empty referenced anonymous string children.                |
+//                      | Charles Korthout | 0.30  | 07-12-2026     | Validate an empty floating constraint against the actual instance-selected type.         |
+//                      | Charles Korthout | 0.31  | 07-12-2026     | Apply compatible floating-point child defaults under an instance override. |
+//                      | Charles Korthout | 0.32  | 07-12-2026     | Apply compatible floating-point fixed values under instance overrides.                   |
+//                      | Charles Korthout | 0.33  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 0.34  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -104,6 +110,8 @@ internal sealed partial class NativeDecimalSchema
         NativeType? selectedByAlternative)
     {
         var declared = selectedByAlternative ?? declaration.Type;
+        Require(!IsAnySimpleType(declared),
+            "Direct anySimpleType assessment awaits typed value mapping.", NativeDecimalUnsupportedReason.ValueType);
         var request = element.Attribute(Xsi + "type");
         if (request is null) return declared;
         Require(maxStringCharacters is not null, "Instance type selection is outside the decimal-only profile.", NativeDecimalUnsupportedReason.Attributes);
@@ -209,13 +217,41 @@ internal sealed partial class NativeDecimalSchema
         => Check((declaration.CanonicalDeclaration.Block & NativeElementBlock.Restriction) == 0,
             "The declaration blocks instance type substitution by restriction.");
 
-    private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration, NativePatternBudget patternBudget, NativeType? resolvedType = null)
+    private NativeElementState AssessElementScalar(XElement element, NativeDeclaration declaration,
+        NativePatternBudget patternBudget, NativeType? resolvedType = null, bool applyReferencedStringDefault = false)
     {
         CheckConcreteDeclaration(declaration);
         var selected = resolvedType ?? ResolveInstanceType(element, declaration);
         if (NilledState(element, declaration, selected) is { } nilled) return nilled;
-        RequireProvidedElementValue(element, declaration);
+
+        var owner = declaration.CanonicalDeclaration;
+        if (applyReferencedStringDefault && !ReferenceEquals(declaration, owner) &&
+            ReferenceEquals(selected, owner.Type) && selected is { Name: null, IsString: true } &&
+            ReferenceEquals(selected.DerivationBase, StringType) &&
+            owner.ValueConstraint is { IsFixed: false, Text: { } defaultText } &&
+            !HasProvidedElementContent(element))
+            return new NativeElementState(declaration, null, StringValue: defaultText, NormalizedStringValue: defaultText)
+                { EffectiveType = selected, IsSchemaSpecified = true };
+
         var governing = new NativeDeclaration(declaration.Name, selected, declaration.MinOccurs, declaration.MaxOccurs, declaration.NamespaceUri);
+        if (!ReferenceEquals(owner.Type, selected) && element.Attribute(Xsi + "type") is not null &&
+            selected.FloatingKind is { } kind && owner.Type.FloatingKind == kind &&
+            owner.ValueConstraint is { LexicalForm: { } lexical } constraint &&
+            !HasProvidedElementContent(element))
+        {
+            var selectedValue = AssessScalar(lexical, governing, patternBudget, element);
+            Check(ConstraintEquals(constraint, selectedValue),
+                "The value constraint differs in the instance-selected type.");
+            return selectedValue with
+            {
+                Declaration = declaration,
+                EffectiveType = selected,
+                IsSchemaSpecified = true,
+                SchemaSpecifiedLexicalForm = lexical
+            };
+        }
+
+        RequireProvidedElementValue(element, declaration);
         var state = AssessScalar(element.Value, governing, patternBudget, element) with { Declaration = declaration, EffectiveType = selected };
         CheckFixedValue(declaration, state); return state;
     }

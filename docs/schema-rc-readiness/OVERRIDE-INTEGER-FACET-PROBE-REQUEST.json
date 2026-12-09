@@ -1,0 +1,134 @@
+[
+  {
+    "id": "Override/over028",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:override schemaLocation=\"over028.xsd\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"xs:integer\">\n<xs:maxInclusive value=\"16\"/>\n</xs:restriction>\n</xs:simpleType>\n</xs:override>\n<xs:element name=\"newSize\" type=\"DressSizeType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"xs:integer\"/>\n</xs:simpleType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "Override/over028/over028.n01.xml",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">18</newSize>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over028/over028.v01.xml",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">16</newSize>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "include-original-definition",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:include schemaLocation=\"over028.xsd\"/>\n<xs:element name=\"newSize\" type=\"DressSizeType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"xs:integer\"/>\n</xs:simpleType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "include-original-definition/invalid",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">18</newSize>"
+      },
+      {
+        "id": "include-original-definition/valid",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">16</newSize>"
+      }
+    ]
+  },
+  {
+    "id": "include-materialized-replacement",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:include schemaLocation=\"over028.xsd\"/>\n<xs:element name=\"newSize\" type=\"DressSizeType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"xs:integer\">\n<xs:maxInclusive value=\"16\"/>\n</xs:restriction>\n</xs:simpleType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "include-materialized-replacement/invalid",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">18</newSize>"
+      },
+      {
+        "id": "include-materialized-replacement/valid",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">16</newSize>"
+      },
+      {
+        "id": "include-materialized-replacement/below",
+        "instance": "<newSize>15</newSize>"
+      },
+      {
+        "id": "include-materialized-replacement/above",
+        "instance": "<newSize>17</newSize>"
+      },
+      {
+        "id": "include-materialized-replacement/signed-padded-bound",
+        "instance": "<newSize> +016 </newSize>"
+      },
+      {
+        "id": "include-materialized-replacement/non-integer",
+        "instance": "<newSize>16.0</newSize>"
+      }
+    ]
+  },
+  {
+    "id": "preserved-replacement-prefix",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:include schemaLocation=\"over028.xsd\"/>\n<xs:element name=\"newSize\" type=\"DressSizeType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028.xsd": "<xs:schema xmlns:base=\"urn:target-shadow\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:simpleType xmlns:base=\"http://www.w3.org/2001/XMLSchema\" name=\"DressSizeType\">\n<xs:restriction base=\"base:integer\">\n<xs:maxInclusive value=\"16\"/>\n</xs:restriction>\n</xs:simpleType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "preserved-replacement-prefix/invalid",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">18</newSize>"
+      },
+      {
+        "id": "preserved-replacement-prefix/valid",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">16</newSize>"
+      }
+    ]
+  },
+  {
+    "id": "lost-replacement-prefix",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:include schemaLocation=\"over028.xsd\"/>\n<xs:element name=\"newSize\" type=\"DressSizeType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028.xsd": "<xs:schema xmlns:base=\"urn:target-shadow\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"base:integer\">\n<xs:maxInclusive value=\"16\"/>\n</xs:restriction>\n</xs:simpleType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "lost-replacement-prefix/bound",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">16</newSize>"
+      }
+    ]
+  },
+  {
+    "id": "override-without-facet",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:override schemaLocation=\"over028.xsd\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"xs:integer\">\n\n</xs:restriction>\n</xs:simpleType>\n</xs:override>\n<xs:element name=\"newSize\" type=\"DressSizeType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over028.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<xs:simpleType name=\"DressSizeType\">\n<xs:restriction base=\"xs:integer\"/>\n</xs:simpleType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "override-without-facet/bound",
+        "instance": "<newSize xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxsi:noNamespaceSchemaLocation=\"over028a.xsd\">16</newSize>"
+      }
+    ]
+  }
+]

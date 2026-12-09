@@ -1,0 +1,544 @@
+{
+  "schemaAssemblySha256": "85505c7f5324d2de4f157cc76006b5c7268509ea457359a1b831f060d716000d",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "focused": {
+    "observations": 32,
+    "changes": [
+      {
+        "before": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-omitted-references-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-omitted-references-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-omitted-references-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-omitted-references-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-omitted-references-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-omitted-references-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-omitted-references-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-omitted-references-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-both-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-both-supplied-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-both-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-both-supplied-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-both-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-both-supplied-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-both-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-both-supplied-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-first-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-supplied-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-first-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-supplied-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-first-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-supplied-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-first-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-supplied-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-second-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-second-supplied-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-second-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-second-supplied-match",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-second-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-second-supplied-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-second-supplied-match",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-second-supplied-match",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-first-override-unbinds",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-override-unbinds",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-first-override-unbinds",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-override-unbinds",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "defaults-retained-first-override-unbinds",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-override-unbinds",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "defaults-retained-first-override-unbinds",
+          "stage": "diagnostic",
+          "caseId": "defaults-retained-first-override-unbinds",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "only-first-default-second-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-first-default-second-supplied",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "only-first-default-second-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-first-default-second-supplied",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "only-first-default-second-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-first-default-second-supplied",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "only-first-default-second-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-first-default-second-supplied",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "only-second-default-first-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-second-default-first-supplied",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "only-second-default-first-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-second-default-first-supplied",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "only-second-default-first-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-second-default-first-supplied",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "only-second-default-first-supplied",
+          "stage": "diagnostic",
+          "caseId": "only-second-default-first-supplied",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      }
+    ]
+  },
+  "freshAudit": {
+    "observations": 158,
+    "changes": [
+      {
+        "before": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "ID_IDREF/s3_3_4ii25",
+          "stage": "rc-closed-catalog",
+          "caseId": "ID_IDREF/s3_3_4ii25/s3_3_4ii25i",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    }
+  ],
+  "catalog": {
+    "observations": 28,
+    "changes": []
+  }
+}

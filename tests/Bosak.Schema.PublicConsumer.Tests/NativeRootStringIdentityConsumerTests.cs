@@ -1,0 +1,316 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 09 December 2026
+// PURPOSE              : Verify bounded root identity constraints through both native catalog facades.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.2   | 09-12-2026     | Cover forward keyrefs, two-field tuples and nested occurrence limits.                      |
+//                      | Charles Korthout | 0.3   | 09-12-2026     | Cover scalar self-key, direct and descendant references and shared limits.               |
+//                      | Charles Korthout | 0.4   | 09-12-2026     | Cover local key and unique fields over repeated string owners.                            |
+//                      | Charles Korthout | 0.5   | 09-12-2026     | Cover repeated standalone string self-keys and value equality.                           |
+//                      | Charles Korthout | 0.6   | 09-12-2026     | Verify typed self-unique equality and nested anyType boundaries.                         |
+// ===========================================================================================================================================================
+using Xunit;
+
+namespace Bosak.Schema.PublicConsumer.Tests;
+
+/// <summary>Exercises the bounded key, unique and keyref pair in a repeated root sequence.</summary>
+public sealed class NativeRootStringIdentityConsumerTests
+{
+    /// <summary>Validates populated and empty selector sets, key semantics, and resource boundaries.</summary>
+    /// <param name="category">Key or unique constraint.</param>
+    /// <param name="field">Attribute or element XPath field.</param>
+    /// <param name="prefixSelectors">Whether selectors explicitly use the target namespace.</param>
+    /// <param name="children">Instance children under the assessed root.</param>
+    /// <param name="expected">Expected assessment outcome.</param>
+    /// <param name="noNamespace">Whether the unprefixed control uses a no-namespace schema.</param>
+    [Theory]
+    [InlineData("key", "@val", false, "<uid val='x'/><kid val='x'/>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "@val", false, "<uid val='missing'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "@val", false, "<uid val='x'/><kid val='x'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "@val", false, "<uid/><kid/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "@val", false, "<uid/><kid/>", NativeSchemaOutcome.Valid)]
+    [InlineData("unique", "elem", false, "<uid><elem>1.0</elem></uid><kid><elem>1</elem></kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "elem", false, "<uid><elem>1.0</elem></uid><kid><elem>1.0</elem></kid>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "@val", false, "<uid val='missing'/><kid val='x'/>", NativeSchemaOutcome.Valid, false)]
+    [InlineData("key", "@val", true, "<uid val='missing'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "@val", false, "<uid/><kid val='1'/><kid val='2'/><kid val='3'/><kid val='4'/><kid val='5'/><kid val='6'/><kid val='7'/><kid val='8'/>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "@val", false, "<uid/><kid val='1'/><kid val='2'/><kid val='3'/><kid val='4'/><kid val='5'/><kid val='6'/><kid val='7'/><kid val='8'/><kid val='9'/>", NativeSchemaOutcome.Unsupported)]
+    public void AssessesPair(string category, string field, bool prefixSelectors, string children,
+        NativeSchemaOutcome expected, bool noNamespace = true)
+    {
+        const string uri = "https://example.test/constraints.xsd";
+        var schemaNamespace = noNamespace && !prefixSelectors
+            ? "" : """xmlns="urn:identity" xmlns:p="urn:identity" targetNamespace="urn:identity" """;
+        var prefix = prefixSelectors ? "p:" : "";
+        var elementField = field == "elem" ? """<xs:sequence><xs:element name="elem" type="xs:string"/></xs:sequence>""" : "";
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" {{schemaNamespace}}>
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="uid" maxOccurs="unbounded"/>
+                  <xs:element ref="kid" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:{{category}} name="values"><xs:selector xpath=".//{{prefix}}kid"/><xs:field xpath="{{field}}"/></xs:{{category}}>
+                <xs:keyref name="references" refer="values"><xs:selector xpath=".//{{prefix}}uid"/><xs:field xpath="{{field}}"/></xs:keyref>
+              </xs:element>
+              <xs:element name="uid"><xs:complexType>{{elementField}}<xs:attribute name="val" type="xs:string"/></xs:complexType></xs:element>
+              <xs:element name="kid"><xs:complexType>{{elementField}}<xs:attribute name="val" type="xs:string"/></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var xml = schemaNamespace.Length == 0 ? $"<root>{children}</root>" : $"<root xmlns='urn:identity'>{children}</root>";
+        AssessCatalog(uri, schema, xml, NativeSchemaOutcome.Valid, expected);
+    }
+
+    /// <summary>Checks forward binding, tuple equality, field cardinality and shared assessment capacity.</summary>
+    /// <param name="children">Owner and string field nodes within the original root shape.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    /// <param name="refer">Key name used by the forward reference.</param>
+    /// <param name="expectedCompile">Expected catalog compile result.</param>
+    [Theory]
+    [InlineData("<t col='1'><row>A</row></t><t col='2'><row>A</row></t>", NativeSchemaOutcome.Valid)]
+    [InlineData("<t col='1'><row>A</row></t><t col='1'><row> A </row></t>", NativeSchemaOutcome.Valid)]
+    [InlineData("<t col='1'><row>A</row></t><t col='1'><row>A</row></t>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t><row>A</row></t>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t col='1'><row>A</row><row>B</row></t>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<t col='1'><row>A</row></t>", NativeSchemaOutcome.Invalid, "missing", NativeSchemaOutcome.Invalid)]
+    public void AssessesForwardTuple(string children, NativeSchemaOutcome expected, string refer = "tuples",
+        NativeSchemaOutcome expectedCompile = NativeSchemaOutcome.Valid)
+    {
+        AssessCatalog("https://example.test/tuples.xsd", TupleSchema(refer), $"<root>{children}</root>",
+            expectedCompile, expected);
+    }
+
+    /// <summary>Applies the shared budget at sixteen and seventeen selected owners.</summary>
+    /// <param name="count">Number of owner elements and string values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsTupleSequence(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<t col='1'><row>{i}</row></t>"));
+        AssessCatalog("https://example.test/tuples.xsd", TupleSchema("tuples"), $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+    }
+
+    private static string TupleSchema(string refer) => $$"""
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence><xs:element ref="t" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+            <xs:keyref name="references" refer="{{refer}}">
+              <xs:selector xpath=".//t"/><xs:field xpath="row"/><xs:field xpath="@col"/>
+            </xs:keyref>
+            <xs:key name="tuples"><xs:selector xpath=".//t"/><xs:field xpath="row"/><xs:field xpath="@col"/></xs:key>
+          </xs:element>
+          <xs:element name="t"><xs:complexType>
+            <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="col" type="xs:string"/>
+          </xs:complexType></xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks scalar self-keys and both supported paths to a string table row.</summary>
+    /// <param name="field">Direct or descendant field expression.</param>
+    /// <param name="children">Instance children within the qualified root.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("p:row", "<t><row> a </row></t><kid> a </kid>", NativeSchemaOutcome.Valid)]
+    [InlineData(".//p:row", "<t><row>a</row></t><kid>a</kid>", NativeSchemaOutcome.Valid)]
+    [InlineData("p:row", "<t><row> a </row></t><kid>a</kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData(".//p:row", "<t><row>b</row></t><kid>a</kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("p:row", "<t><row>a</row></t><kid>a</kid><kid>a</kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData(".//p:row", "<t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid>", NativeSchemaOutcome.Invalid)]
+    public void AssessesScalarSelfKey(string field, string children, NativeSchemaOutcome expected) =>
+        AssessCatalog("https://example.test/self-key.xsd", ScalarKeySchema(field), $"<root xmlns='urn:key'>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Measures the shared capacity across string table rows and scalar keys.</summary>
+    /// <param name="keyCount">Number of scalar keys added alongside one table row.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(15, NativeSchemaOutcome.Valid)]
+    [InlineData(16, NativeSchemaOutcome.Unsupported)]
+    public void BoundsTableRowsAndScalarKeys(int keyCount, NativeSchemaOutcome expected)
+    {
+        var keys = string.Concat(Enumerable.Range(0, keyCount).Select(i => $"<kid>{i}</kid>"));
+        AssessesScalarSelfKey("p:row", $"<t><row>0</row></t>{keys}", expected);
+    }
+
+    private static string ScalarKeySchema(string field) => $$"""
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:key"
+                   xmlns:p="urn:key" elementFormDefault="qualified">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element ref="p:t" maxOccurs="unbounded"/>
+              <xs:element name="kid" type="xs:string" maxOccurs="unbounded"/>
+            </xs:sequence></xs:complexType>
+            <xs:key name="keys"><xs:selector xpath=".//p:kid"/><xs:field xpath="."/></xs:key>
+            <xs:keyref name="refs" refer="p:keys"><xs:selector xpath=".//p:t"/><xs:field xpath="{{field}}"/></xs:keyref>
+          </xs:element>
+          <xs:element name="t" type="p:Table"/>
+          <xs:complexType name="Table">
+            <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="col" type="xs:string"/>
+          </xs:complexType>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks absent, singleton, repeated and duplicate local string fields.</summary>
+    /// <param name="category">Key or unique constraint.</param>
+    /// <param name="children">Owner elements and field values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("key", "<owner><value>a</value></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "<owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner/>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "<owner><value>a</value><value>b</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner><value>a</value><value>b</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner><value>a</value></owner><owner><value>a</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "<owner><value>a</value></owner><owner><value>a</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner><value>a</value></owner><owner><value> a </value></owner>", NativeSchemaOutcome.Valid)]
+    public void AssessesLocalStringField(string category, string children, NativeSchemaOutcome expected) =>
+        AssessCatalog("https://example.test/local-field.xsd", LocalFieldSchema(category), $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks the assessment boundary for repeated owners and field nodes.</summary>
+    /// <param name="count">Number of owner elements and string values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsLocalStringField(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<owner><value>{i}</value></owner>"));
+        AssessesLocalStringField("unique", children, expected);
+    }
+
+    private static string LocalFieldSchema(string category) => $$"""
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence><xs:element ref="owner" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+            <xs:{{category}} name="values" id="constraint">
+              <xs:selector xpath=".//owner"/><xs:field xpath="value"/>
+            </xs:{{category}}>
+          </xs:element>
+          <xs:element name="owner"><xs:complexType>
+            <xs:sequence><xs:element name="value" type="xs:string" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="first" type="xs:string"/>
+            <xs:attribute name="second" type="xs:string"/>
+          </xs:complexType></xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks original string values and duplicate detection for a local self-key.</summary>
+    /// <param name="children">Selected string elements within the root.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<uid>1</uid><uid>11</uid><uid>111</uid><uid>a</uid>", NativeSchemaOutcome.Valid)]
+    [InlineData("<uid>1</uid><uid>1</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid>1</uid><uid> 1 </uid>", NativeSchemaOutcome.Valid)]
+    [InlineData("<uid/><uid></uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid>1</uid><uid>1.0</uid>", NativeSchemaOutcome.Valid)]
+    public void AssessesLocalStringSelfKey(string children, NativeSchemaOutcome expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="uid" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:key name="values" id="constraint">
+                  <xs:selector xpath=".//uid"/><xs:field xpath="."/>
+                </xs:key>
+              </xs:element>
+              <xs:element name="uid" type="xs:string"/>
+            </xs:schema>
+            """;
+        AssessCatalog("https://example.test/local-self-key.xsd", schema, $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+    }
+
+    /// <summary>Checks nested instance type selection and typed equality through a local self field.</summary>
+    /// <param name="children">Selected anyType children and explicit type requests.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    /// <param name="readValues">Whether to verify both original atomic kinds.</param>
+    [Theory]
+    [InlineData("<uid xsi:type='xs:boolean'>1</uid><uid xsi:type='xs:decimal'>1</uid>", NativeSchemaOutcome.Valid, true)]
+    [InlineData("<uid xsi:type='xs:decimal'>1</uid><uid xsi:type='xs:decimal'>1.00</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:decimal'>-0.00</uid><uid xsi:type='xs:decimal'>0</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:boolean'>1</uid><uid xsi:type='xs:boolean'>true</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:boolean'>0</uid><uid xsi:type='xs:boolean'>true</uid>", NativeSchemaOutcome.Valid)]
+    [InlineData("<uid xsi:type='xs:boolean'>2</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:decimal'><nested/></uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:decimal' application='x'>1</uid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<uid xsi:type='xs:string'>1</uid>", NativeSchemaOutcome.Unsupported)]
+    [InlineData("<uid>1</uid>", NativeSchemaOutcome.Unsupported)]
+    public void AssessesTypedSelfUnique(string children, NativeSchemaOutcome expected, bool readValues = false)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="uid" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:unique name="values" id="constraint">
+                  <xs:selector xpath=".//uid"/><xs:field xpath="."/>
+                </xs:unique>
+              </xs:element>
+              <xs:element name="uid" type="xs:anyType"/>
+            </xs:schema>
+            """;
+        const string start = "<root xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>";
+        AssessCatalog("https://example.test/typed-unique.xsd", schema, $"{start}{children}</root>",
+            NativeSchemaOutcome.Valid, expected,
+            readValues ? [NativeScalarKind.Boolean, NativeScalarKind.Decimal] : null);
+    }
+
+    /// <summary>Checks the maximum admitted number of selected atomic leaves.</summary>
+    /// <param name="count">Number of selected decimal values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsTypedSelfUnique(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<uid xsi:type='xs:decimal'>{i}</uid>"));
+        AssessesTypedSelfUnique(children, expected);
+    }
+
+    private static void AssessCatalog(string uri, string schema, string xml,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected, NativeScalarKind[]? kinds = null)
+    {
+        var catalog = new Dictionary<string, string> { [uri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(uri, catalog, options);
+        var node = NativeSchemaNodeDataSession.Create(uri, catalog, options);
+        Assert.Equal(expectedCompile, scalar.Outcome);
+        Assert.Equal(expectedCompile, node.Outcome);
+        using var scalarSession = scalar.Value;
+        using var nodeSession = node.Value;
+        if (expectedCompile != NativeSchemaOutcome.Valid) return;
+        var scalarAssessment = scalarSession!.Assess(xml, context);
+        var nodeAssessment = nodeSession!.Assess(xml, context);
+        using var scalarDocument = scalarAssessment.Value;
+        using var nodeDocument = nodeAssessment.Value;
+        Assert.Equal(expected, scalarAssessment.Outcome);
+        Assert.Equal(expected, nodeAssessment.Outcome);
+        if (kinds is null) return;
+        Assert.Equal(kinds.Length, scalarDocument!.ScalarCount);
+        for (var index = 0; index < kinds.Length; index++)
+        {
+            Assert.Equal(kinds[index], scalarDocument.ReadScalar(index).Kind);
+            Assert.Equal(kinds[index], nodeDocument!.ReadElement([index]).Kind);
+        }
+    }
+}

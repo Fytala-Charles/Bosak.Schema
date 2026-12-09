@@ -1,0 +1,262 @@
+[
+  {
+    "id": "Override/over015",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:override schemaLocation=\"over015a.xsd\">\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:choice>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n          <xs:element name=\"bezzle\" type=\"notaFooBar\"/>\n       </xs:choice>\n    </xs:complexType>\n  </xs:element>\n  \n </xs:override>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo\"/>\n  <xs:notation name=\"bar\" public=\"pubbar\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over015/over015.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over015/over015.v01.xml",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "materialized-all-replacements",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:choice>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n          <xs:element name=\"bezzle\" type=\"notaFooBar\"/>\n       </xs:choice>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-all-replacements/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-all-replacements/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-content-choice-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:choice>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n          <xs:element name=\"bezzle\" type=\"notaFooBar\"/>\n       </xs:choice>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo\"/>\n  <xs:notation name=\"bar\" public=\"pubbar\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-content-choice-only/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-content-choice-only/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-notation-declarations-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-notation-declarations-only/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-notation-declarations-only/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-notation-and-type-keeps-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-notation-and-type-keeps-sequence/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-notation-and-type-keeps-sequence/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-all-finite-para",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:choice>\n          <xs:element name=\"para\" maxOccurs=\"2\" type=\"structuredDate\"/>\n          <xs:element name=\"bezzle\" type=\"notaFooBar\"/>\n       </xs:choice>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-all-finite-para/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-all-finite-para/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-all-single-para",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:choice>\n          <xs:element name=\"para\" type=\"structuredDate\"/>\n          <xs:element name=\"bezzle\" type=\"notaFooBar\"/>\n       </xs:choice>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-all-single-para/foo",
+        "instance": "<doc><para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para></doc>"
+      },
+      {
+        "id": "materialized-all-single-para/bez",
+        "instance": "<doc><para nota=\"bez\"><year>2011</year><month>05</month><day>12</day></para></doc>"
+      },
+      {
+        "id": "materialized-all-single-para/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-all-single-para/bezzle-bez",
+        "instance": "<doc><bezzle>bez</bezzle></doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-typed-sequence-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"2\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-typed-sequence-finite/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      },
+      {
+        "id": "materialized-typed-sequence-finite/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para>\n    <para nota=\"bez\"><year>2011</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "materialized-typed-sequence-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" type=\"structuredDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:complexType name=\"structuredDate\">\n     <xs:sequence>\n        <xs:element name=\"year\"/>\n        <xs:element name=\"month\"/>\n        <xs:element name=\"day\"/>\n     </xs:sequence>\n     <xs:attribute name=\"nota\" type=\"notaFooBar\"/>\n  </xs:complexType>\n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "materialized-typed-sequence-single/foo",
+        "instance": "<doc><para nota=\"foo\"><year>2010</year><month>05</month><day>11</day></para></doc>"
+      },
+      {
+        "id": "materialized-typed-sequence-single/bez",
+        "instance": "<doc><para nota=\"bez\"><year>2011</year><month>05</month><day>12</day></para></doc>"
+      },
+      {
+        "id": "materialized-typed-sequence-single/invalid",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para nota=\"baz\"><year>2010</year><month>05</month><day>11</day></para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "notation-scalar-with-expanded-enumeration",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\" type=\"notaFooBar\"/>\n  \n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "notation-scalar-with-expanded-enumeration/foo",
+        "instance": "<doc>foo</doc>"
+      },
+      {
+        "id": "notation-scalar-with-expanded-enumeration/bar",
+        "instance": "<doc>bar</doc>"
+      },
+      {
+        "id": "notation-scalar-with-expanded-enumeration/bez",
+        "instance": "<doc>bez</doc>"
+      },
+      {
+        "id": "notation-scalar-with-expanded-enumeration/baz",
+        "instance": "<doc>baz</doc>"
+      }
+    ]
+  },
+  {
+    "id": "notation-scalar-with-original-enumeration",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\" type=\"notaFooBar\"/>\n  \n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "notation-scalar-with-original-enumeration/bez",
+        "instance": "<doc>bez</doc>"
+      }
+    ]
+  },
+  {
+    "id": "scalar-choice-with-unbounded-string-branch",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- overrides notation declarations. This is rather pointless; it has no effect on document validity, though it does affect the PSVI -->\n <xs:include schemaLocation=\"over015a.xsd\"/>\n <xs:notation name=\"bez\" public=\"pubbez\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over015a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:choice>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"xs:string\"/>\n          <xs:element name=\"bezzle\" type=\"notaFooBar\"/>\n       </xs:choice>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:simpleType name=\"notaFooBar\">\n    <xs:restriction base=\"xs:NOTATION\">\n      <xs:enumeration value=\"foo\"/>\n      <xs:enumeration value=\"bar\"/>\n      <xs:enumeration value=\"bez\"/>\n    </xs:restriction>\n  </xs:simpleType>\n  <xs:notation name=\"foo\" public=\"pubfoo2\"/>\n  <xs:notation name=\"bar\" public=\"pubbar2\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "scalar-choice-with-unbounded-string-branch/two-para",
+        "instance": "<doc><para>a</para><para>b</para></doc>"
+      },
+      {
+        "id": "scalar-choice-with-unbounded-string-branch/bezzle",
+        "instance": "<doc><bezzle>bez</bezzle></doc>"
+      }
+    ]
+  }
+]

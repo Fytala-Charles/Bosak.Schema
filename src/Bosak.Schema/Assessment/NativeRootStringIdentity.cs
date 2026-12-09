@@ -1,0 +1,359 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 09 December 2026
+// PURPOSE              : Bind and assess a bounded single-field root identity-constraint pair.
+// SPECIAL NOTES        : Part of the native document-assessment profile.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 09-12-2026     | Assess ordered string tuples with an equivalent same-root keyref.                        |
+//                      | Charles Korthout | 0.3   | 09-12-2026     | Bind a scalar self-key to direct or descendant table row references.                     |
+//                      | Charles Korthout | 0.4   | 09-12-2026     | Assess a standalone local key or unique with existing field cardinality rules.           |
+//                      | Charles Korthout | 0.5   | 09-12-2026     | Bind a local standalone key to an explicit repeated string self field.                   |
+//                      | Charles Korthout | 0.6   | 09-12-2026     | Bind and compare boolean and exact decimal values in a local self-unique.                |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using System.Collections.Immutable;
+using System.Numerics;
+using System.Xml;
+using System.Xml.Linq;
+
+namespace Bosak.Schema;
+
+internal sealed partial class NativeDecimalSchema
+{
+    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false);
+    private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
+    private RootStringIdentity? rootStringIdentity;
+    private bool typedSelfUnique;
+
+    private static bool IsLocalStringFieldConstraint(XElement complex, XElement constraint) =>
+        (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") &&
+        Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var owner] && IsUnboundedGlobalReference(owner) &&
+        Elements(constraint) is [var selector, var field] &&
+        selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
+        Collapse((string?)selector.Attribute("xpath") ?? "") is var selectorPath &&
+        selectorPath.StartsWith(".//", StringComparison.Ordinal) && IsLocalIdentityName(selectorPath[3..]) &&
+        IsLocalIdentityName(Collapse((string?)field.Attribute("xpath") ?? ""));
+
+    private static bool IsLocalIdentityName(string lexical)
+    {
+        if (lexical.Length == 0) return false;
+        try { return XmlConvert.VerifyNCName(lexical) == lexical; }
+        catch (XmlException) { return false; }
+    }
+
+    private static bool IsLocalStringSelfKey(XElement complex, XElement constraint) =>
+        IsLocalSelfConstraint(complex, constraint, Xs + "key", Xs + "string");
+
+    private static bool IsLocalTypedSelfUnique(XElement complex, XElement constraint) =>
+        IsLocalSelfConstraint(complex, constraint, Xs + "unique", Xs + "anyType");
+
+    private static bool IsLocalSelfConstraint(XElement complex, XElement constraint, XName category, XName fieldType)
+    {
+        if (constraint.Name != category || Elements(complex) is not [var sequence] ||
+            sequence.Name != Xs + "sequence" || Elements(sequence) is not [var owner] ||
+            !IsUnboundedGlobalReference(owner) || Elements(constraint) is not [var selector, var field] ||
+            selector.Name != Xs + "selector" || field.Name != Xs + "field" ||
+            Collapse((string?)field.Attribute("xpath") ?? "") != "." ||
+            complex.Parent?.Parent is not { } schema)
+            return false;
+
+        var path = Collapse((string?)selector.Attribute("xpath") ?? "");
+        if (!path.StartsWith(".//", StringComparison.Ordinal) || !IsLocalIdentityName(path[3..]))
+            return false;
+
+        var reference = ResolveTypeName(owner, "ref");
+        return reference.NamespaceName.Length == 0 && schema.Elements(Xs + "element").Any(declaration =>
+            declaration.Attribute("name") is { } name && Collapse(name.Value) == reference.LocalName &&
+            declaration.Attribute("type") is not null && ResolveTypeName(declaration) == fieldType);
+    }
+
+    private static void CompileLocalTypedSelfUnique(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        Require(IsRootSelfField(members[1]) && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            plan.Children is [{ MaxOccurs: int.MaxValue, IsNillable: false, ValueConstraint: null, Type.IsAnyType: true } owner] &&
+            owner.ExpandedName == selector && owner.SubstitutionMembers.IsEmpty,
+            "The typed self-unique requires the original repeated anyType declaration and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.typedSelfUnique = true;
+    }
+
+    private NativeElementState AssessTypedSelfUniqueValue(XElement node, NativeDeclaration declaration,
+        NativePatternBudget patternBudget, HashSet<(bool? Boolean, BigInteger Coefficient, int Scale)> values)
+    {
+        Require(node.Attribute(Xsi + "type") is not null && node.Attribute(Xsi + "nil") is null,
+            "The typed self-unique requires an explicit atomic type without xsi:nil.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var type = ResolveInstanceType(node, declaration, allowAnyTypeRootOverride: true);
+        Require(ReferenceEquals(type, BooleanType) || ReferenceEquals(type, DecimalType),
+            "The typed self-unique supports built-in boolean and decimal values.",
+            NativeDecimalUnsupportedReason.ValueType);
+        Check(node.Attributes().All(IsAdmittedInstanceAttribute), "A simple type cannot govern application attributes.");
+        Check(!node.HasElements, "A simple type cannot govern child elements.");
+        var state = AssessElementScalar(node, declaration, patternBudget, type);
+        var identity = state.BooleanValue is { } boolean
+            ? ((bool?)boolean, BigInteger.Zero, 0)
+            : ((bool?)null, state.TypedValue!.Value.Coefficient, state.TypedValue.Value.Scale);
+        Check(values.Add(identity), "Duplicate typed identity-constraint value.");
+        return state with { NormalizedStringValue = NormalizedScalarText(state, node.Value) };
+    }
+
+    private static void CompileLocalStringSelfKey(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        Require(IsRootSelfField(members[1]) && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            plan.Children is [{ MaxOccurs: int.MaxValue, IsNillable: false, Container: null, ValueConstraint: null,
+                Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } owner] &&
+            owner.ExpandedName == selector && owner.SubstitutionMembers.IsEmpty,
+            "The local self-key requires the original repeated string declaration and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(selector, selector, false, IsSelf: true), null, IsKey: true);
+    }
+
+    private static void CompileLocalStringFieldConstraint(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        Require(plan.boundedStringTable && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The local key or unique requires a bounded string table and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        var field = ReadRootStringPath(members[1], allowDescendant: false, out _);
+        var owner = plan.Children[0];
+        Require(selector == owner.ExpandedName && field == owner.Container!.Children[0].ExpandedName &&
+            selector != field, "The local key or unique must select only the table owner and its string child.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(selector, field, false), null, constraint.Name == Xs + "key");
+    }
+
+    private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
+        XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
+    {
+        Require(plan.extendedComplexCapacity is not null && plan.Children is [{ MaxOccurs: int.MaxValue }, { MaxOccurs: int.MaxValue }] &&
+            complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The root string identity pair requires the bounded two-reference sequence and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+
+        ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        // An unprefixed local XPath step can select no rows in a qualified sequence.
+        // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
+        var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
+        var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
+        plan.rootStringIdentity = new(keyField, referenceField, key.Name == Xs + "key");
+    }
+
+    private static void CompileScalarSelfKey(XElement element, XElement complex, XElement key, XElement reference,
+        NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
+    {
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The scalar self-key requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+        ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        var keyMembers = Elements(key);
+        var referenceMembers = Elements(reference);
+        Require(keyMembers is [_, _] && referenceMembers is [_, _] &&
+            keyMembers[0].Name == Xs + "selector" && referenceMembers[0].Name == Xs + "selector" &&
+            keyMembers[1].Name == Xs + "field" && referenceMembers[1].Name == Xs + "field",
+            "The scalar self-key requires one selector and one field per constraint.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var keySelector = ReadRootStringPath(keyMembers[0], allowDescendant: true, out _);
+        var ownerSelector = ReadRootStringPath(referenceMembers[0], allowDescendant: true, out _);
+        var rowName = ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
+        var owner = plan.Children[0];
+        var scalar = plan.Children[1];
+        Require(IsRootSelfField(keyMembers[1]) && keySelector == scalar.ExpandedName &&
+            ownerSelector == owner.ExpandedName && rowName == owner.Container!.Children[0].ExpandedName &&
+            rowName != scalar.ExpandedName && rowName != owner.ExpandedName,
+            "The scalar key must select itself and the reference must select only the table row.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(keySelector, keySelector, false, IsSelf: true),
+            new(ownerSelector, rowName, false), IsKey: true);
+    }
+
+    private static bool IsRootSelfField(XElement field)
+    {
+        Attributes(field, "xpath");
+        return Elements(field).Count == 0 && field.Attribute("xpath") is { Value.Length: <= 256 } path &&
+            Collapse(path.Value) == ".";
+    }
+
+    private static void ValidateRootStringConstraints(XElement element, XElement complex, XElement key,
+        XElement reference, string targetNamespace, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(key, "name", "id");
+        Attributes(reference, "name", "id", "refer");
+        var keyName = Name(key);
+        Check(identityNames.Add(keyName) && identityNames.Add(Name(reference)), "Duplicate identity-constraint name.");
+        Check(ResolveTypeName(reference, "refer") == XName.Get(keyName, targetNamespace),
+            "Key reference must name the key or unique constraint on the root.");
+        var keyId = ReadIdentityConstraintId(key);
+        var referenceId = ReadIdentityConstraintId(reference);
+        Check(keyId is null || keyId != referenceId, "Duplicate identity-constraint ID.");
+    }
+
+    private static string? ReadIdentityConstraintId(XElement constraint)
+    {
+        if (constraint.Attribute("id") is not { } id) return null;
+        var idValue = Collapse(id.Value);
+        Check(IsLocalIdentityName(idValue), "Invalid identity-constraint ID.");
+        return idValue;
+    }
+
+    private sealed record RootStringTuple(XName Child, XName Attribute);
+    private RootStringTuple? rootStringTuple;
+
+    private static void CompileRootStringTuple(XElement element, XElement complex, XElement key, XElement reference,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The root string tuple requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+        ValidateRootStringConstraints(element, complex, key, reference, "", identityNames);
+        var owner = plan.Children[0];
+        var container = owner.Container!;
+        var keyTuple = BindTuple(key);
+        Require(BindTuple(reference) == keyTuple, "The keyref must match the key's ordered tuple.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringTuple = keyTuple;
+
+        RootStringTuple BindTuple(XElement constraint)
+        {
+            var members = Elements(constraint);
+            Require(members is [_, _, _] && members[0].Name == Xs + "selector" &&
+                members[1].Name == Xs + "field" && members[2].Name == Xs + "field",
+                "The root string tuple requires one selector and two fields.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+            var child = ReadRootStringPath(members[1], allowDescendant: false, out var firstAttribute);
+            var attribute = ReadRootStringPath(members[2], allowDescendant: false, out var secondAttribute);
+            Require(selector == owner.ExpandedName && selector != child && !firstAttribute && secondAttribute &&
+                child == container.Children[0].ExpandedName && attribute == container.AttributeUses[0].ExpandedName,
+                "The root string tuple requires the direct owner's string child and attribute in order.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return new(child, attribute);
+        }
+    }
+
+    private void AssessRootStringTuple(XElement[] nodes, CancellationToken token)
+    {
+        if (rootStringTuple is not { } tuple) return;
+        var keys = new HashSet<(string Child, string Attribute)>();
+        foreach (var owner in nodes)
+        {
+            token.ThrowIfCancellationRequested();
+            var children = owner.Elements(tuple.Child).Take(2).ToArray();
+            var attribute = owner.Attribute(tuple.Attribute);
+            Check(children.Length == 1 && attribute is not null, "A selected key node requires exactly one value for each field.");
+            Require(owner.Attribute(Xsi + "type") is null && children[0].Attribute(Xsi + "type") is null,
+                "Instance type overrides on selected identity fields are outside the profile.",
+                NativeDecimalUnsupportedReason.ValueType);
+            Check(keys.Add((children[0].Value, attribute!.Value)), "Duplicate identity-constraint tuple.");
+        }
+        // The keyref binds the identical selector and ordered fields, so every key row is a matching reference row.
+    }
+
+    private static RootStringField BindRootStringField(XElement constraint, NativeDeclaration owner,
+        ImmutableArray<NativeDeclaration> owners)
+    {
+        var members = Elements(constraint);
+        Require(members is [_, _] && members[0].Name == Xs + "selector" && members[1].Name == Xs + "field",
+            "The root string identity pair requires one selector and one field.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var selector = members[0];
+        var field = members[1];
+        var selectorName = ReadRootStringPath(selector, allowDescendant: true, out _);
+        var fieldName = ReadRootStringPath(field, allowDescendant: false, out var isAttribute);
+        var container = owner.Container!;
+        Require(selectorName.LocalName == owner.Name &&
+            owners.All(candidate => ReferenceEquals(candidate, owner) || candidate.ExpandedName != selectorName) &&
+            owners.All(candidate => candidate.Container!.Children.All(child => child.ExpandedName != selectorName)),
+            "The selector must select only its direct owner particle or an empty node set.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        Require(isAttribute
+                ? container.AttributeUses[0].ExpandedName == fieldName
+                : container.Children is [var terminal] && terminal.ExpandedName == fieldName,
+            "The field must name the admitted string attribute or child.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return new(selectorName, fieldName, isAttribute);
+    }
+
+    private static XName ReadRootStringPath(XElement host, bool allowDescendant, out bool isAttribute)
+    {
+        Attributes(host, "xpath");
+        Require(Elements(host).Count == 0 && host.Attribute("xpath") is { Value.Length: <= 256 },
+            "Expected one bounded identity-constraint XPath step.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var token = Collapse(host.Attribute("xpath")!.Value);
+        isAttribute = !allowDescendant && token.StartsWith('@');
+        if (isAttribute) token = token[1..];
+        else if (allowDescendant && token.StartsWith(".//", StringComparison.Ordinal)) token = token[3..];
+        else if (token.StartsWith("./", StringComparison.Ordinal)) token = token[2..];
+        if (token.Contains(':')) return ResolveIdentityConstraintName(host,
+            allowDescendantSelector: allowDescendant, allowSelfStep: true);
+        try { return XName.Get(XmlConvert.VerifyNCName(token)); }
+        catch (Exception error) when (error is XmlException or ArgumentException)
+        {
+            throw new NativeProfileException(NativeOutcome.Unsupported, "Expected one identity-constraint name step.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+    }
+
+    private void AssessRootStringIdentity(XElement[] nodes, CancellationToken token)
+    {
+        if (rootStringIdentity is not { } identity) return;
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var node in nodes)
+        {
+            token.ThrowIfCancellationRequested();
+            if (node.Name != identity.Key.Selector) continue;
+            var value = ReadRootStringIdentityValue(node, identity.Key);
+            Check(value is not null || !identity.IsKey, "A selected key node has no field value.");
+            if (value is not null) Check(keys.Add(value), "Duplicate identity-constraint value.");
+        }
+
+        if (identity.Reference is not { } reference) return;
+        foreach (var node in nodes)
+        {
+            token.ThrowIfCancellationRequested();
+            if (node.Name != reference.Selector) continue;
+            var value = ReadRootStringIdentityValue(node, reference);
+            if (value is not null) Check(keys.Contains(value), "Key reference has no corresponding value.");
+        }
+    }
+
+    private static string? ReadRootStringIdentityValue(XElement node, RootStringField field)
+    {
+        var matches = field.IsAttribute || field.IsSelf ? [] : node.Elements(field.Name).Take(2).ToArray();
+        Check(matches.Length <= 1, "An identity-constraint field selects more than one node.");
+        var child = field.IsSelf ? node : matches.FirstOrDefault();
+        Require(node.Attribute(Xsi + "type") is null && child?.Attribute(Xsi + "type") is null,
+            "Instance type overrides on selected identity fields are outside the profile.",
+            NativeDecimalUnsupportedReason.ValueType);
+        return field.IsAttribute ? node.Attribute(field.Name)?.Value : child?.Value;
+    }
+}

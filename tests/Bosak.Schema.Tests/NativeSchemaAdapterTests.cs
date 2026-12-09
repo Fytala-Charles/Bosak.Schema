@@ -16,6 +16,25 @@
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Verify declaration-free root provenance and patterned string assessment.                  |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Verify constraint owner, selected scalar type and nested refusal.                         |
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Verify schema-supplied text, original-node identity and bounded export retry.            |
+//                      | Charles Korthout | 0.6   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.7   | 08-12-2026     | Verify direct anySimpleType identity and lexical-only default retention.                |
+//                      | Charles Korthout | 0.8   | 08-12-2026     | Verify unbounded optional-ID reference identity and assessment limits.                  |
+//                      | Charles Korthout | 0.9   | 08-12-2026     | Prove schema-supplied ID binding, collision and detached export.                          |
+//                      | Charles Korthout | 0.10  | 08-12-2026     | Verify a root-owned ID default resolves its child reference.                            |
+//                      | Charles Korthout | 0.11  | 08-12-2026     | Verify paired ID and IDREF defaults in either declaration order.                        |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Verify schema-supplied IDREFS item identity, bindings and export.                        |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Verify multiple nested ID defaults and their original owner.                            |
+//                      | Charles Korthout | 0.14  | 08-12-2026     | Verify supplied fixed text and original named mixed type identity.                      |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Apply schema-supplied fixed text on the qualified empty named mixed root.                |
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Verify named complex choice branch identity, bounds and fixed attribute.                 |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Verify implicit anySimpleType identity and fixed attribute comparison.                   |
+//                      | Charles Korthout | 0.18  | 08-12-2026     | Verify omitted implicit fixed attribute type and qualified export.                       |
+//                      | Charles Korthout | 0.19  | 08-12-2026     | Verify grouped choice attribute ownership and global reference identity.                |
+//                      | Charles Korthout | 0.20  | 08-12-2026     | Verify implicit grouped and direct attribute types through both facades.                |
+//                      | Charles Korthout | 0.21  | 08-12-2026     | Verify grouped implicit omission and detached child export.                             |
+//                      | Charles Korthout | 0.22  | 08-12-2026     | Verify the bounded purchase-order maximum and validity checks.                          |
+//                      | Charles Korthout | 0.23  | 08-12-2026     | Verify preserved unbounded occurrence and two-item assessment capacity.                  |
+//                      | Charles Korthout | 0.24  | 08-12-2026     | Verify omitted country values on both original address owners.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -36,13 +55,932 @@ public sealed class NativeSchemaAdapterTests
     private static SchemaQueryLimits Limits => new(1, 4, 1, 256, 256);
     private static readonly Episode Context = new(new DateTimeOffset(2026, 11, 15, 12, 0, 0, TimeSpan.Zero), 60);
 
-    /// <summary>Checks schema-supplied mixed text without changing the assessed node or its children.</summary>
+    /// <summary>Checks reference identity, ID validation, and the capacity boundary.</summary>
     [Fact]
-    public void MixedFixedValue_PreservesCapturedIdentity()
+    public void UnboundedOptionalIdReference_PreservesGlobalDeclaration()
     {
         const string schema = """
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-              <xs:element name="root" fixed="abc">
+              <xs:element name="doc"><xs:complexType><xs:sequence>
+                <xs:element ref="para" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType></xs:element>
+              <xs:element name="para"><xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="id" type="xs:ID"/>
+              </xs:extension></xs:simpleContent></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string instance = "<doc><para/><para id='p2'/></doc>";
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var target = Assert.Single(plan.Roots, root => root.Root.Name == "para").Root;
+        var particle = Assert.Single(plan.Children);
+        Assert.Same(target, particle.CanonicalDeclaration);
+        Assert.Equal(int.MaxValue, particle.MaxOccurs);
+        var provider = new NativeSchemaProvider(plan);
+        using var session = Session(provider);
+        using var input = Input(instance);
+        var result = Assess(session, input);
+        Assert.Equal(SchemaAssessmentStatus.Valid, result.Status);
+        var originalDeclaration = provider.ResolveElementDeclaration(new("", "para"), default).Value;
+        Assert.All(result.ElementFacts.Skip(1), fact => Assert.Same(originalDeclaration, fact.Declaration));
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        var cases = new[]
+        {
+            (instance, NativeSchemaOutcome.Valid),
+            ("<doc/>", NativeSchemaOutcome.Invalid),
+            ("<doc><para id='p'/><para id='p'/></doc>", NativeSchemaOutcome.Invalid),
+            ("<doc><para id='bad id'/></doc>", NativeSchemaOutcome.Invalid),
+            ("<doc>" + string.Concat(Enumerable.Repeat("<para/>", 16)) + "</doc>", NativeSchemaOutcome.Valid),
+            ("<doc>" + string.Concat(Enumerable.Repeat("<para/>", 17)) + "</doc>", NativeSchemaOutcome.Unsupported)
+        };
+        foreach (var (xml, expected) in cases)
+        {
+            var a = native.Assess(xml, context);
+            var b = data.Assess(xml, context);
+            using var nativeDocument = a.Value;
+            using var dataDocument = b.Value;
+            Assert.Equal(expected, a.Outcome);
+            Assert.Equal(expected, b.Outcome);
+        }
+    }
+
+    /// <summary>Checks that omitted ID defaults bind to their original child in both facades.</summary>
+    [Fact]
+    public void ReferencedChildIdDefault_ParticipatesInValidationRootUniqueness()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="doc"><xs:complexType><xs:sequence>
+                <xs:element ref="para" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType></xs:element>
+              <xs:element name="para"><xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="id" type="xs:ID" default=" para001 "/>
+              </xs:extension></xs:simpleContent></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string positive = "<doc><para/><!--keep--><para id='para002'/></doc>";
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var target = Assert.Single(plan.Roots, root => root.Root.Name == "para");
+        var declaration = Assert.Single(target.AttributeUses);
+        var provider = new NativeSchemaProvider(plan);
+        using var session = Session(provider);
+        using var input = Input(positive);
+        var result = Assess(session, input);
+        Assert.Equal(SchemaAssessmentStatus.Valid, result.Status);
+        var fact = result.DescendantAttributeFacts[0];
+        Assert.Same(declaration, fact.NativeDeclaration);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Equal(" para001 ", fact.SchemaSpecifiedText);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(provider.TypeComponent(declaration.Type), atom.TypeEvidence.ActualType);
+        Assert.DoesNotContain("para001", input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[] { "<doc><para/><para id='para001'/></doc>", "<doc><para/><para/></doc>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(positive, context);
+        var b = data.Assess(positive, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("para001", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("para001", dataDocument!.ReadAttribute([0], "", "id").StringValue);
+        var expected = XElement.Parse("<doc><para id=' para001 '/><!--keep--><para id='para002'/></doc>");
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Verifies that a root-owned ID default resolves a child reference and exports on the root.</summary>
+    [Fact]
+    public void NamedRootIdDefault_BindsChildReference()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="ids"><xs:sequence>
+                <xs:element name="ref" type="xs:IDREF"/>
+              </xs:sequence><xs:attribute name="id" type="xs:ID" default="zxc"/></xs:complexType>
+              <xs:element name="root" type="ids"/>
+            </xs:schema>
+            """;
+        const string matching = "<root><!--keep--><ref>zxc</ref></root>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.AttributeFacts);
+        Assert.Empty(fact.OwnerElementPath);
+        Assert.Equal("zxc", fact.SchemaSpecifiedText);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "ID"), default).Value,
+            atom.TypeEvidence.ActualType);
+        Assert.DoesNotContain("id=", fixture.Input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var (xml, expected) in new[]
+        {
+            ("<root><ref>abc</ref></root>", NativeSchemaOutcome.Invalid),
+            ("<root id='abc'><ref>zxc</ref></root>", NativeSchemaOutcome.Invalid),
+            ("<root id='abc'><ref>abc</ref></root>", NativeSchemaOutcome.Valid),
+            ("<root/>", NativeSchemaOutcome.Invalid)
+        })
+        {
+            var a = native.Assess(xml, context);
+            var b = data.Assess(xml, context);
+            using var nativeControl = a.Value;
+            using var dataControl = b.Value;
+            Assert.Equal(expected, a.Outcome);
+            Assert.Equal(expected, b.Outcome);
+        }
+        var aMatch = native.Assess(matching, context);
+        var bMatch = data.Assess(matching, context);
+        using var nativeDocument = aMatch.Value;
+        using var dataDocument = bMatch.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, aMatch.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, bMatch.Outcome);
+        Assert.Equal("zxc", nativeDocument!.ReadAttribute(0).Value.StringValue);
+        Assert.Equal("zxc", dataDocument!.ReadAttribute([], "", "id").StringValue);
+        var expectedExport = XElement.Parse("<root id='zxc'><!--keep--><ref>zxc</ref></root>");
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        Assert.True(XNode.DeepEquals(expectedExport, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expectedExport, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks root-owned ID and IDREF defaults in either declaration order.</summary>
+    /// <param name="reverse">Whether the IDREF is declared before the ID.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NamedEmptyRootIdentityDefaults_BindAndExport(bool reverse)
+    {
+        const string id = "<xs:attribute name='id' type='xs:ID' default=' zxc '/>";
+        const string reference = "<xs:attribute name='ref' type='xs:IDREF' default='zxc'/>";
+        var attributes = reverse ? reference + id : id + reference;
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="ids">{{attributes}}</xs:complexType>
+              <xs:element name="root" type="ids"/>
+            </xs:schema>
+            """;
+        const string matching = "<root><!--keep--></root>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Equal(2, fixture.Assessment.AttributeFacts.Length);
+        Assert.DoesNotContain("zxc", fixture.Input.Root.ToXmlString());
+        foreach (var fact in fixture.Assessment.AttributeFacts)
+        {
+            Assert.Empty(fact.OwnerElementPath);
+            var expectedType = fact.NativeDeclaration.Name == "id" ? "ID" : "IDREF";
+            var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+            Assert.Same(fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", expectedType), default).Value,
+                atom.TypeEvidence.ActualType);
+        }
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var xml in new[] { "<root id='other'/>", "<root ref='other'/>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(xml, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(xml, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(2, nativeDocument!.AttributeCount);
+        Assert.Equal("zxc", nativeDocument.ReadAttribute(0).Value.StringValue);
+        Assert.Equal("zxc", nativeDocument.ReadAttribute(1).Value.StringValue);
+        Assert.Equal("zxc", dataDocument!.ReadAttribute([], "", "id").StringValue);
+        Assert.Equal("zxc", dataDocument.ReadAttribute([], "", "ref").StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        foreach (var exported in new[] { nativeExport, dataExport })
+        {
+            var root = XElement.Parse(exported);
+            Assert.Equal(" zxc ", (string?)root.Attribute("id"));
+            Assert.Equal("zxc", (string?)root.Attribute("ref"));
+            Assert.Equal("keep", Assert.IsType<XComment>(Assert.Single(root.Nodes())).Value);
+        }
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks schema-supplied IDREFS items, root bindings, and detached export.</summary>
+    [Fact]
+    public void EmptyRootIdRefsDefault_RetainsListItemsAndLexicalForm()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType>
+                <xs:attribute name="id" type="xs:ID"/>
+                <xs:attribute name="refs" type="xs:IDREFS" default=" abc   abc "/>
+              </xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<root id='abc'><!--keep--></root>";
+        using var fixture = new NodeData.Fixture(schema, matching, atoms: 16);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.AttributeFacts, f => f.NativeDeclaration.Name == "refs");
+        Assert.Empty(fact.OwnerElementPath);
+        Assert.Equal(" abc   abc ", fact.SchemaSpecifiedText);
+        var typed = fact.ReadTypedValue(default).Value;
+        Assert.True(typed.IsList);
+        var declared = fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "IDREFS"), default).Value;
+        var itemType = fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "IDREF"), default).Value;
+        Assert.Same(declared, typed.GoverningType);
+        Assert.Equal(2, typed.AtomicItems.Count());
+        Assert.All(typed.AtomicItems, item =>
+        {
+            Assert.Equal("abc", item.Value.StringValue);
+            Assert.Same(itemType, item.TypeEvidence.ActualType);
+        });
+        Assert.DoesNotContain("refs=", fixture.Input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[] { "<root/>", "<root id='abc' refs='abc missing'/>", "<root id='abc' refs=''/>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(new[] { "abc", "abc" }, nativeDocument!.ReadAttributeItems(1).Select(value => value.StringValue));
+        Assert.Equal(new[] { "abc", "abc" }, dataDocument!.ReadAttributeItems([], "", "refs").Select(value => value.StringValue));
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        var expected = XElement.Parse("<root id='abc' refs=' abc   abc '><!--keep--></root>");
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Verifies nested ID default ownership, binding, collision and detached export.</summary>
+    [Fact]
+    public void NamedNestedIdDefaults_BindReferencesOnOriginalOwner()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="IDs"><xs:sequence>
+                <xs:element name="first" type="xs:IDREF"/>
+                <xs:element name="second" type="xs:IDREF"/>
+              </xs:sequence>
+                <xs:attribute name="id1" type="xs:ID" default=" abc "/>
+                <xs:attribute name="id2" type="xs:ID" default="xyz"/>
+              </xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="owner" type="IDs" maxOccurs="2"/>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string owner = "<owner><first>abc</first><second>xyz</second></owner>";
+        const string matching = "<root>" + owner + "</root>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Equal(2, fixture.Assessment.DescendantAttributeFacts.Length);
+        Assert.DoesNotContain("id1=", fixture.Input.Root.ToXmlString());
+        var idType = fixture.Provider.ResolveType(new("http://www.w3.org/2001/XMLSchema", "ID"), default).Value;
+        Assert.All(fixture.Assessment.DescendantAttributeFacts, fact =>
+        {
+            Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+            Assert.Same(fact.NativeDeclaration, fact.NativeDeclaration.CanonicalDeclaration);
+            Assert.Same(idType, Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems).TypeEvidence.ActualType);
+        });
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace(">abc<", ">missing<", StringComparison.Ordinal),
+            matching.Replace("<owner>", "<owner id1='other'>", StringComparison.Ordinal),
+            "<root>" + owner + owner + "</root>"
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("abc", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("xyz", nativeDocument.ReadDescendantAttribute(1).Value.StringValue);
+        Assert.Equal("abc", dataDocument!.ReadAttribute([0], "", "id1").StringValue);
+        Assert.Equal("xyz", dataDocument.ReadAttribute([0], "", "id2").StringValue);
+        var expected = XElement.Parse(matching.Replace("<owner>", "<owner id1=' abc ' id2='xyz'>", StringComparison.Ordinal));
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    private const string NamedMixedFixedSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:m" xmlns:m="urn:m">
+          <xs:complexType name="CT" mixed="true"><xs:sequence>
+            <xs:element name="a" type="xs:byte" minOccurs="0"/>
+          </xs:sequence></xs:complexType>
+          <xs:element name="e" type="m:CT" fixed="abc"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks that a named mixed type governs supplied fixed content.</summary>
+    [Fact]
+    public void NamedMixedFixedValue_PreservesGoverningType()
+    {
+        const string supplied = "<e xmlns='urn:m'>a<!--keep-->b<![CDATA[c]]></e>";
+        using var fixture = new NodeData.Fixture(NamedMixedFixedSchema, supplied);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.ElementFacts);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:m", "CT"), default).Value, fact.Type);
+        Assert.Same(fixture.Provider.ResolveElementDeclaration(new("urn:m", "e"), default).Value, fact.Declaration);
+        Assert.Null(fact.SchemaSpecifiedText);
+        var item = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", item.Value.SchemaTypeName);
+        Assert.Equal("abc", item.Value.StringValue);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(NamedMixedFixedSchema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(NamedMixedFixedSchema, options).Value!;
+        foreach (var (xml, expected) in new[]
+        {
+            ("<e xmlns='urn:m'>abd</e>", NativeSchemaOutcome.Invalid),
+            ("<e xmlns='urn:m'>a<a xmlns=''>1</a>bc</e>", NativeSchemaOutcome.Invalid),
+            ("<e xmlns='urn:m'> </e>", NativeSchemaOutcome.Invalid)
+        })
+        {
+            Assert.Equal(expected, native.Assess(xml, context).Outcome);
+            Assert.Equal(expected, data.Assess(xml, context).Outcome);
+        }
+        var a = native.Assess(supplied, context);
+        var b = data.Assess(supplied, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("abc", nativeDocument!.ReadRootScalar().StringValue);
+        Assert.Equal("abc", dataDocument!.ReadElement([]).StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(supplied), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(supplied), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks that named mixed fixed text is applied while the captured node stays intact.</summary>
+    /// <param name="instance">An instance without character or element children.</param>
+    /// <param name="expectedExport">The expected XML after application.</param>
+    [Theory]
+    [InlineData("<e xmlns='urn:m'/>", "<e xmlns='urn:m'>abc</e>")]
+    [InlineData("<e xmlns='urn:m'><!--keep--><?keep yes?></e>", "<e xmlns='urn:m'><!--keep--><?keep yes?>abc</e>")]
+    [InlineData("<e xmlns='urn:m'><![CDATA[]]></e>", "<e xmlns='urn:m'><![CDATA[]]>abc</e>")]
+    public void NamedMixedFixedValue_AppliesToEmptyContent(string instance, string expectedExport)
+    {
+        using var fixture = new NodeData.Fixture(NamedMixedFixedSchema, instance);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.ElementFacts);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:m", "CT"), default).Value, fact.Type);
+        Assert.Equal("abc", fact.SchemaSpecifiedText);
+        Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(fixture.Input.Root.ToXmlString())));
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(NamedMixedFixedSchema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(NamedMixedFixedSchema, options).Value!;
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("abc", nativeDocument!.ReadRootScalar().StringValue);
+        Assert.Equal("abc", dataDocument!.ReadElement([]).StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        var expected = XElement.Parse(expectedExport);
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+        Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks a required choice branch with a named empty complex type and fixed attribute.</summary>
+    [Fact]
+    public void SingleComplexChoice_PreservesChildTypeAndFixedAttribute()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c"
+                xmlns:c="urn:c" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:complexType name="Branch">
+                <xs:attribute name="att" type="xs:string" use="required" fixed="37"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" type="c:Branch"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/></c:doc>";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:c", "Branch"), default).Value,
+            fixture.Assessment.ElementFacts[1].Type);
+        var fact = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Equal("att", fact.NativeDeclaration.Name);
+        Assert.Equal("urn:c", fact.NativeDeclaration.NamespaceUri);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace("'37'", "'36'", StringComparison.Ordinal),
+            "<c:doc xmlns:c='urn:c'><c:elem/></c:doc>",
+            "<c:doc xmlns:c='urn:c'/>",
+            "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/><c:elem c:att='37'/></c:doc>"
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("37", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks implicit anySimpleType identity, supplied equality and XDM projection.</summary>
+    [Fact]
+    public void ImplicitFixedAttribute_PreservesAnySimpleType()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c"
+                xmlns:c="urn:c" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:complexType name="Branch">
+                <xs:attribute name="att" use="required" fixed="37"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" type="c:Branch"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string matching = "<c:doc xmlns:c='urn:c'><c:elem c:att='37'/></c:doc>";
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        using var fixture = new NodeData.Fixture(schema, matching);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "anySimpleType"), default).Value, fact.Type);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "untypedAtomic"), default).Value, atom.TypeEvidence.ActualType);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace("'37'", "'36'", StringComparison.Ordinal),
+            matching.Replace("'37'", "'037'", StringComparison.Ordinal),
+            matching.Replace(" c:att='37'", "", StringComparison.Ordinal)
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(matching, context);
+        var b = data.Assess(matching, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("37", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeDocument.ExportXml())));
+        Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataDocument.ExportXml())));
+    }
+
+    /// <summary>Checks qualified detached export and reassessment of an omitted fixed attribute.</summary>
+    /// <param name="instance">An instance that omits its optional fixed attribute.</param>
+    [Theory]
+    [InlineData("<c:doc xmlns:c='urn:c'><c:elem><!--keep--></c:elem></c:doc>")]
+    [InlineData("<doc xmlns='urn:c'><elem><!--keep--></elem></doc>")]
+    public void ImplicitOptionalFixedAttribute_ExportsQualifiedValue(string instance)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c"
+                xmlns:c="urn:c" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:complexType name="Branch">
+                <xs:attribute name="att" fixed="37"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" type="c:Branch"/>
+              </xs:choice></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        using var fixture = new NodeData.Fixture(schema, instance);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        var fact = Assert.Single(fixture.Assessment.DescendantAttributeFacts);
+        Assert.Equal(0, Assert.Single(fact.OwnerElementPath));
+        Assert.Equal("37", fact.SchemaSpecifiedText);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "anySimpleType"), default).Value, fact.Type);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.DoesNotContain("att=", fixture.Input.Root.ToXmlString());
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal("37", nativeDocument!.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("37", dataDocument!.ReadAttribute([0], "urn:c", "att").StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        foreach (var exported in new[] { nativeExport, dataExport })
+        {
+            var owner = Assert.Single(XElement.Parse(exported).Elements());
+            var attribute = Assert.Single(owner.Attributes(), attribute => !attribute.IsNamespaceDeclaration);
+            Assert.Equal(XName.Get("att", "urn:c"), attribute.Name);
+            Assert.Equal("37", attribute.Value);
+            Assert.Equal("keep", Assert.IsType<XComment>(Assert.Single(owner.Nodes())).Value);
+        }
+        var reopenedNative = native.Assess(nativeExport, context);
+        var reopenedData = data.Assess(dataExport, context);
+        using var reopenedNativeDocument = reopenedNative.Value;
+        using var reopenedDataDocument = reopenedData.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+    }
+
+    /// <summary>Checks ownership of grouped fixed attributes and both global references under a choice.</summary>
+    [Fact]
+    public void GroupedComplexChoice_PreservesGroupAndGlobalReferences() => AssertGroupedComplexChoice(implicitTypes: false);
+
+    /// <summary>Checks canonical implicit types without losing the group and reference identities.</summary>
+    [Fact]
+    public void GroupedComplexChoice_PreservesImplicitAnySimpleType() => AssertGroupedComplexChoice(implicitTypes: true);
+
+    /// <summary>Checks omitted grouped fixed values on the original child and after detached export.</summary>
+    [Fact]
+    public void GroupedComplexChoice_ExportsOmittedImplicitFixedValue() =>
+        AssertGroupedComplexChoice(implicitTypes: true, omitFixed: true);
+
+    private static void AssertGroupedComplexChoice(bool implicitTypes, bool omitFixed = false)
+    {
+        const string explicitSchema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:c" xmlns:c="urn:c">
+              <xs:attribute name="ga1" type="xs:integer"/>
+              <xs:attribute name="ga2" type="xs:integer"/>
+              <xs:attributeGroup name="G">
+                <xs:attribute name="fixed" form="qualified" type="xs:string" fixed="abc"/>
+                <xs:attribute name="other" type="xs:string"/>
+              </xs:attributeGroup>
+              <xs:complexType name="Branch">
+                <xs:attribute name="local1" type="xs:string"/>
+                <xs:attribute name="local2" type="xs:string"/>
+                <xs:attributeGroup ref="c:G"/>
+                <xs:attribute ref="c:ga2"/>
+              </xs:complexType>
+              <xs:element name="doc"><xs:complexType><xs:choice>
+                <xs:element name="elem" form="qualified" type="c:Branch"/>
+              </xs:choice><xs:attribute ref="c:ga1"/></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var schema = implicitTypes ? explicitSchema.Replace(" type=\"xs:string\"", "", StringComparison.Ordinal) : explicitSchema;
+        const string matching = "<c:doc xmlns:c='urn:c' c:ga1='17'><c:elem c:ga2='23' c:fixed='abc' local1='text' other='more'><!--keep--></c:elem></c:doc>";
+        var instance = omitFixed ? matching.Replace(" c:fixed='abc'", "", StringComparison.Ordinal) : matching;
+        using var fixture = new NodeData.Fixture(schema, instance);
+        Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+        Assert.Same(fixture.Provider.ResolveType(new("urn:c", "Branch"), default).Value,
+            fixture.Assessment.ElementFacts[1].Type);
+        var root = Assert.Single(fixture.Assessment.AttributeFacts);
+        Assert.Same(fixture.Provider.ResolveAttributeDeclaration(new("urn:c", "ga1"), default).Value, root.Declaration);
+        Assert.Empty(root.OwnerElementPath);
+        var child = Assert.Single(fixture.Assessment.DescendantAttributeFacts, fact => fact.NativeDeclaration.Name == "ga2");
+        Assert.Same(fixture.Provider.ResolveAttributeDeclaration(new("urn:c", "ga2"), default).Value, child.Declaration);
+        Assert.Equal(0, Assert.Single(child.OwnerElementPath));
+        var grouped = Assert.Single(fixture.Assessment.DescendantAttributeFacts, fact => fact.NativeDeclaration.Name == "fixed");
+        Assert.Equal(0, Assert.Single(grouped.OwnerElementPath));
+        Assert.Same(grouped.NativeDeclaration, grouped.NativeDeclaration.CanonicalDeclaration);
+        Assert.Equal("abc", grouped.NativeDeclaration.ValueConstraint!.LexicalForm);
+        Assert.Equal(omitFixed ? "abc" : null, grouped.SchemaSpecifiedText);
+        if (omitFixed) Assert.DoesNotContain("fixed=", fixture.Input.Root.ToXmlString());
+        if (implicitTypes)
+        {
+            const string xsd = "http://www.w3.org/2001/XMLSchema";
+            var nominal = fixture.Provider.ResolveType(new(xsd, "anySimpleType"), default).Value;
+            var projected = fixture.Provider.ResolveType(new(xsd, "untypedAtomic"), default).Value;
+            foreach (var fact in fixture.Assessment.DescendantAttributeFacts.Where(f => f.NativeDeclaration.Name != "ga2"))
+            {
+                Assert.Same(nominal, fact.Type);
+                Assert.Same(projected, Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems).TypeEvidence.ActualType);
+            }
+        }
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            matching.Replace("'abc'", "'unequal'", StringComparison.Ordinal),
+            matching.Replace("'17'", "'bad'", StringComparison.Ordinal),
+            matching.Replace("'23'", "'bad'", StringComparison.Ordinal)
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(17, (int)nativeDocument!.ReadAttribute(0).Value.IntegerValue);
+        Assert.Equal(23, (int)dataDocument!.ReadAttribute([0], "urn:c", "ga2").IntegerValue);
+        Assert.Equal("abc", dataDocument.ReadAttribute([0], "urn:c", "fixed").StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        if (omitFixed)
+        {
+            foreach (var exported in new[] { nativeExport, dataExport })
+            {
+                var rootElement = XElement.Parse(exported);
+                var owner = Assert.Single(rootElement.Elements());
+                Assert.Null(rootElement.Attribute(XName.Get("fixed", "urn:c")));
+                Assert.Equal("abc", (string?)owner.Attribute(XName.Get("fixed", "urn:c")));
+                Assert.Equal("23", (string?)owner.Attribute(XName.Get("ga2", "urn:c")));
+                Assert.Equal("text", (string?)owner.Attribute("local1"));
+                Assert.Equal("more", (string?)owner.Attribute("other"));
+                Assert.Equal("keep", Assert.IsType<XComment>(Assert.Single(owner.Nodes())).Value);
+            }
+            var reopenedNative = native.Assess(nativeExport, context);
+            var reopenedData = data.Assess(dataExport, context);
+            using var reopenedNativeDocument = reopenedNative.Value;
+            using var reopenedDataDocument = reopenedData.Value;
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+        }
+        else
+        {
+            Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(nativeExport)));
+            Assert.True(XNode.DeepEquals(XElement.Parse(matching), XElement.Parse(dataExport)));
+        }
+    }
+
+    /// <summary>Checks the full finite purchase-order budget and rejects a third item.</summary>
+    [Fact]
+    public void BoundedPurchaseOrder_PreservesBothAddressesAndTwoItems() =>
+        AssertPurchaseOrderItemCapacity(unbounded: false);
+
+    /// <summary>Checks the preserved unbounded declaration and two-item assessment capacity.</summary>
+    [Fact]
+    public void UnboundedPurchaseOrder_RetainsOccurrenceAndAssessmentCapacity() =>
+        AssertPurchaseOrderItemCapacity(unbounded: true);
+
+    /// <summary>Checks schema-supplied country values on both original address owners.</summary>
+    [Fact]
+    public void PurchaseOrderFixedCountry_ExportsEachOriginalAddress() =>
+        AssertPurchaseOrderItemCapacity(unbounded: true, omitCountries: true);
+
+    private static void AssertPurchaseOrderItemCapacity(bool unbounded, bool omitCountries = false)
+    {
+        const string finiteSchema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="purchaseOrder" type="Order"/>
+              <xs:element name="comment" type="xs:string"/>
+              <xs:complexType name="Order"><xs:sequence>
+                <xs:element name="shipTo" type="Address"/><xs:element name="billTo" type="Address"/>
+                <xs:element ref="comment" minOccurs="0"/><xs:element name="items" type="Items"/>
+              </xs:sequence><xs:attribute name="orderDate" type="xs:date"/></xs:complexType>
+              <xs:complexType name="Address"><xs:sequence>
+                <xs:element name="name" type="xs:string"/><xs:element name="street" type="xs:string"/>
+                <xs:element name="city" type="xs:string"/><xs:element name="state" type="xs:string"/>
+                <xs:element name="zip" type="xs:decimal"/>
+              </xs:sequence><xs:attribute name="country" type="xs:NMTOKEN" fixed="US"/></xs:complexType>
+              <xs:complexType name="Items"><xs:sequence>
+                <xs:element name="item" minOccurs="0" maxOccurs="2"><xs:complexType><xs:sequence>
+                  <xs:element name="productName" type="xs:string"/>
+                  <xs:element name="quantity"><xs:simpleType><xs:restriction base="xs:positiveInteger">
+                    <xs:maxExclusive value="100"/>
+                  </xs:restriction></xs:simpleType></xs:element>
+                  <xs:element name="USPrice" type="xs:decimal"/><xs:element ref="comment" minOccurs="0"/>
+                  <xs:element name="shipDate" type="xs:date" minOccurs="0"/>
+                </xs:sequence><xs:attribute name="partNum" type="SKU" use="required"/></xs:complexType></xs:element>
+              </xs:sequence></xs:complexType>
+              <xs:simpleType name="SKU"><xs:restriction base="xs:string">
+                <xs:pattern value="[0-9]{3}-[A-Z]{2}"/>
+              </xs:restriction></xs:simpleType>
+            </xs:schema>
+            """;
+        var schema = unbounded
+            ? finiteSchema.Replace("maxOccurs=\"2\"", "maxOccurs=\"unbounded\"", StringComparison.Ordinal)
+            : finiteSchema;
+        if (omitCountries)
+            schema = schema.Replace("fixed=\"US\"", "fixed=\" US \"", StringComparison.Ordinal);
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var items = Assert.Single(compiled.Value!.Children[3].Container!.Children);
+        Assert.Equal(unbounded ? int.MaxValue : 2, items.MaxOccurs);
+        const string address = "<name>N</name><street>S</street><city>C</city><state>ST</state><zip>1</zip>";
+        const string item = "<item partNum='123-AB'><productName>P</productName><quantity>1</quantity><USPrice>2</USPrice><comment>i</comment><shipDate>2026-12-08</shipDate></item>";
+        const string prefix = "<purchaseOrder orderDate='2026-12-08'><shipTo country='US'>" + address +
+            "</shipTo><billTo country='US'>" + address + "</billTo><comment>order</comment><items>";
+        const string suffix = "</items></purchaseOrder>";
+        const string supplied = prefix + item + item + suffix;
+        var instance = omitCountries ? supplied.Replace(" country='US'", "", StringComparison.Ordinal) : supplied;
+        if (omitCountries)
+        {
+            using var fixture = new NodeData.Fixture(schema, instance);
+            Assert.Equal(SchemaAssessmentStatus.Valid, fixture.Assessment.Status);
+            var countries = fixture.Assessment.DescendantAttributeFacts.Where(fact => fact.NativeDeclaration.Name == "country").ToArray();
+            Assert.Equal(2, countries.Length);
+            Assert.Same(countries[0].NativeDeclaration, countries[1].NativeDeclaration);
+            for (var index = 0; index < countries.Length; index++)
+            {
+                Assert.Equal(index, Assert.Single(countries[index].OwnerElementPath));
+                Assert.Equal(" US ", countries[index].SchemaSpecifiedText);
+            }
+            Assert.DoesNotContain("country=", fixture.Input.Root.ToXmlString());
+        }
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        foreach (var invalid in new[]
+        {
+            instance.Replace("<quantity>1</quantity>", "<quantity>100</quantity>", StringComparison.Ordinal),
+            supplied.Replace("country='US'", "country='CA'", StringComparison.Ordinal)
+        })
+        {
+            Assert.Equal(NativeSchemaOutcome.Invalid, native.Assess(invalid, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Invalid, data.Assess(invalid, context).Outcome);
+        }
+        var overflow = prefix + item + item + item + suffix;
+        var overflowOutcome = unbounded ? NativeSchemaOutcome.Unsupported : NativeSchemaOutcome.Invalid;
+        Assert.Equal(overflowOutcome, native.Assess(overflow, context).Outcome);
+        Assert.Equal(overflowOutcome, data.Assess(overflow, context).Outcome);
+        var a = native.Assess(instance, context);
+        var b = data.Assess(instance, context);
+        using var nativeDocument = a.Value;
+        using var dataDocument = b.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, a.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, b.Outcome);
+        Assert.Equal(21, nativeDocument!.ScalarCount);
+        Assert.Equal("P", dataDocument!.ReadElement([3, 1, 0]).StringValue);
+        var nativeExport = nativeDocument.ExportXml();
+        var dataExport = dataDocument.ExportXml();
+        if (omitCountries)
+        {
+            Assert.Equal("US", nativeDocument.ReadDescendantAttribute(0).Value.StringValue);
+            Assert.Equal("US", nativeDocument.ReadDescendantAttribute(1).Value.StringValue);
+            Assert.Equal("US", dataDocument.ReadAttribute([0], "", "country").StringValue);
+            Assert.Equal("US", dataDocument.ReadAttribute([1], "", "country").StringValue);
+            var expected = XElement.Parse(supplied.Replace("country='US'", "country=' US '", StringComparison.Ordinal));
+            Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+            Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+            var reopenedNative = native.Assess(nativeExport, context);
+            var reopenedData = data.Assess(dataExport, context);
+            using var reopenedNativeDocument = reopenedNative.Value;
+            using var reopenedDataDocument = reopenedData.Value;
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+            Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+        }
+        else
+        {
+            Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(nativeExport)));
+            Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataExport)));
+        }
+    }
+
+    /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>
+    [Fact]
+    public void DirectAnySimpleType_RetainsLexicalDefaultAndCanonicalType()
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"/>
+              <xs:element name="E" type="xs:anySimpleType" default="alpha"/>
+            </xs:schema>
+            """;
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        var compiled = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, compiled.Outcome);
+        var plan = compiled.Value!;
+        var declaration = Assert.Single(plan.Roots, root => root.Root.Name == "E").Root;
+        Assert.Same(plan.LaxAttributeType, declaration.Type);
+        Assert.Equal("alpha", declaration.ValueConstraint!.LexicalForm);
+        Assert.Null(declaration.ValueConstraint.Text);
+        var provider = new NativeSchemaProvider(plan);
+        Assert.Same(provider.TypeComponent(declaration.Type), provider.ResolveType(new(xs, "anySimpleType"), default).Value);
+        Assert.Equal(SchemaResultKind.Supported, provider.ResolveElementDeclaration(new("", "E"), default).Kind);
+
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 1, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var native = NativeSchemaSession.Create(schema, options).Value!;
+        using var data = NativeSchemaNodeDataSession.Create(schema, options).Value!;
+        var nativeRoot = native.Assess("<root/>", context);
+        var dataRoot = data.Assess("<root/>", context);
+        using var nativeDocument = nativeRoot.Value;
+        using var dataDocument = dataRoot.Value;
+        Assert.Equal(NativeSchemaOutcome.Valid, nativeRoot.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, dataRoot.Outcome);
+        foreach (var xml in new[] { "<E/>", "<E>other</E>", "<root><E/></root>" })
+        {
+            Assert.Equal(NativeSchemaOutcome.Unsupported, native.Assess(xml, context).Outcome);
+            Assert.Equal(NativeSchemaOutcome.Unsupported, data.Assess(xml, context).Outcome);
+        }
+    }
+
+    /// <summary>Checks schema-supplied mixed text without changing the assessed node or its children.</summary>
+    [Fact]
+    public void MixedFixedValue_PreservesCapturedIdentity() => AssertMixedSchemaValuePreservesCapture("fixed");
+
+    /// <summary>Checks that the default is schema-supplied while the captured node stays intact.</summary>
+    [Fact]
+    public void MixedDefaultValue_PreservesCapturedIdentity() => AssertMixedSchemaValuePreservesCapture("default");
+
+    private static void AssertMixedSchemaValuePreservesCapture(string constraint)
+    {
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" {{constraint}}="abc">
                 <xs:complexType mixed="true"><xs:sequence minOccurs="0">
                   <xs:element name="e1"/><xs:element name="e2"/>
                 </xs:sequence></xs:complexType>

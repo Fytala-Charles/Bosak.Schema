@@ -1,0 +1,342 @@
+[
+  {
+    "id": "fixed-original",
+    "stage": "diagnostic",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"-1\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-original",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\"/>\n\n</test:root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-base-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"-1\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-base-empty",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element/>\n\n</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-base-supplied-fixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"-1\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-base-supplied-fixed",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element>-1</Element>\n\n</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-override-supplied-fixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"-1\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-override-supplied-fixed",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\">-1</Element>\n\n</test:root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-override-supplied-zero",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"-1\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-override-supplied-zero",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\">0</Element>\n\n</test:root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-override-no-constraint-zero",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-override-no-constraint-zero",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\">0</Element>\n\n</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-override-no-constraint-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-override-no-constraint-empty",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\"/>\n\n</test:root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-compatible-constraint-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"0\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-compatible-constraint-empty",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\"/>\n\n</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-compatible-constraint-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"0\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-compatible-constraint-supplied",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\">0</Element>\n\n</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "fixed-original-comment-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint01101m/valueConstraint01101m2.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2.xsd\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element name=\"Element\" type=\"Float\" fixed=\"-1\" />\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:maxInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:minInclusive value=\"0\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "fixed-original-comment-only",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint01101m2_n.xml\n   generated from: @(#)valueConstraint01101m.jmpp\t1.2 02/09/06\n\n-->\n\n<test:root\n    xmlns:test=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint01101m2.xsd\">\n\n    <Element xsi:type=\"test:derivedType\"><!--keep--></Element>\n\n</test:root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-original",
+    "stage": "diagnostic",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-original",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\"/>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-base-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-base-empty",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element/>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-base-supplied-pattern",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-base-supplied-pattern",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element>1.1e-2</Element>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-override-supplied-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-override-supplied-default",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\">1.0e-2</Element>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-override-supplied-case-variant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-override-supplied-case-variant",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\">1.0E-2</Element>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-override-supplied-base-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-override-supplied-base-only",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\">1.1e-2</Element>\n\n</root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-override-no-constraint-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-override-no-constraint-empty",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\"/>\n\n</root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-incompatible-constraint-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.1e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-incompatible-constraint-empty",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\"/>\n\n</root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-incompatible-constraint-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.1e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-incompatible-constraint-supplied",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\">1.0e-2</Element>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-original-comment-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/valueConstraint/valueConstraint00501m/valueConstraint00501m5.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5.xsd\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/valueConstraint\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/valueConstraint\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence>\n              <xsd:element ref=\"Element\"/>\t\n          </xsd:sequence>\n      </xsd:complexType>\n  </xsd:element>\n  \n  <xsd:element name=\"Element\" type=\"Float\" default=\"1.0e-2\" />\t\n\n  <xsd:simpleType name=\"Float\">\n      <xsd:restriction base=\"xsd:float\">\n          <xsd:pattern value=\"...[Ee]..\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n  <xsd:simpleType name=\"derivedType\">\n      <xsd:restriction base=\"Float\">\n          <xsd:pattern value=\"1\\.0[Ee]-2\"/>\n      </xsd:restriction>\n  </xsd:simpleType>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "default-original-comment-only",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)valueConstraint00501m5_p.xml\n   generated from: @(#)valueConstraint00501m.jmpp\t1.3 03/10/10\n\n-->\n\n<root\n    xmlns=\"ElemDecl/valueConstraint\"\n    xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n    xsi:schemaLocation=\"ElemDecl/valueConstraint valueConstraint00501m5.xsd\">\n\n    <Element xsi:type=\"derivedType\"><!--keep--></Element>\n\n</root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

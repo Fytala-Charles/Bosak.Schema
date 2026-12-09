@@ -1,0 +1,488 @@
+{
+  "schemaAssemblySha256": "00dab90eb4e876431b2a755f64830bcb9a67fc2a53592a61111c29fb4312609a",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "focused": {
+    "observations": 40,
+    "changes": [
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "supplied-with-default-collision",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-collision",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "supplied-with-default-collision",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-collision",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "supplied-with-default-collision",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-collision",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "supplied-with-default-collision",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-collision",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "supplied-with-default-distinct",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-distinct",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "supplied-with-default-distinct",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-distinct",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "supplied-with-default-distinct",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-distinct",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "supplied-with-default-distinct",
+          "stage": "diagnostic",
+          "caseId": "supplied-with-default-distinct",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": true,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "two-missing-id-defaults",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "two-missing-id-defaults",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "two-missing-id-defaults",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "two-missing-id-defaults",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "bounded-two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "bounded-two-missing-id-defaults",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "bounded-two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "bounded-two-missing-id-defaults",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "bounded-two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "bounded-two-missing-id-defaults",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "bounded-two-missing-id-defaults",
+          "stage": "diagnostic",
+          "caseId": "bounded-two-missing-id-defaults",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      }
+    ]
+  },
+  "freshAudit": {
+    "observations": 158,
+    "changes": [
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.n01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Invalid",
+          "xmlEqual": null,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": false,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      },
+      {
+        "before": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Unsupported",
+          "nativeDiagnostic": "Identity-containing value constraints await separate adoption.",
+          "assessment": null,
+          "xmlEqual": null,
+          "error": null
+        },
+        "after": {
+          "id": "Id/id010",
+          "stage": "rc-closed-catalog",
+          "caseId": "Id/id010/id010.v01.xml",
+          "data": true,
+          "assembly": "Valid",
+          "assemblyDiagnostic": null,
+          "compile": "Valid",
+          "nativeDiagnostic": null,
+          "assessment": "Valid",
+          "xmlEqual": false,
+          "error": null
+        }
+      }
+    ]
+  },
+  "frozenReplays": [
+    {
+      "suite": "pilot",
+      "observations": 21,
+      "changes": []
+    },
+    {
+      "suite": "expanded1",
+      "observations": 68,
+      "changes": []
+    },
+    {
+      "suite": "expanded2",
+      "observations": 61,
+      "changes": []
+    },
+    {
+      "suite": "datatype",
+      "observations": 598,
+      "changes": []
+    }
+  ],
+  "catalog": {
+    "observations": 28,
+    "changes": []
+  }
+}

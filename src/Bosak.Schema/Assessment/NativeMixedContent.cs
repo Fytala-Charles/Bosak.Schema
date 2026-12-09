@@ -16,6 +16,8 @@
 //                      | Charles Korthout | 0.3   | 07-12-2026     | Compare supplied fixed content under the selected named mixed type.                      |
 //                      | Charles Korthout | 0.4   | 07-12-2026     | Compare supplied character content for admitted mixed fixed declarations.                |
 //                      | Charles Korthout | 0.5   | 07-12-2026     | Apply a fixed mixed root value with explicit schema provenance.                          |
+//                      | Charles Korthout | 0.6   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.7   | 08-12-2026     | Admit supplied fixed values on the qualified named mixed type.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -31,14 +33,22 @@ internal sealed partial class NativeDecimalSchema
  {
   var mixed=ReadMixedContent(source);return new NativeType(name,!mixed,name is null?"":ns,isMixed:mixed);
  }
+ private static bool AdmitsNamedMixedFixedValue(NativeDecimalSchema plan) =>
+  plan.Root.Type is { Name: not null, MixedContent: true } && plan.NestedProfile &&
+  plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null && plan.Interleave is null &&
+  plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+  plan.Children is [{ MinOccurs: 0, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
+      Type: { Name: "byte", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
+  ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty;
+
  private NativeElementState ContainerValueState(XElement element, NativeDeclaration declaration,
-  NativeType effectiveType, bool applyMixedFixedValue = false)
+  NativeType effectiveType, bool applyMixedValueConstraint = false)
  {
   if (effectiveType.MixedContent && declaration.CanonicalDeclaration.ValueConstraint is { } constraint)
   {
-   if (applyMixedFixedValue && constraint is { IsFixed: true, Text: { } fixedText } &&
+   if (applyMixedValueConstraint && constraint.Text is { } schemaText &&
     !HasProvidedElementContent(element))
-    return new NativeElementState(declaration, null, StringValue: fixedText, NormalizedStringValue: fixedText)
+    return new NativeElementState(declaration, null, StringValue: schemaText, NormalizedStringValue: schemaText)
     {
      EffectiveType = effectiveType,
      IsSchemaSpecified = true

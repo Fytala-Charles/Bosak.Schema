@@ -6,14 +6,13 @@
 
 ## 1. Current Direction
 
-Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Published beta.1 and the broader development source have different scopes.
+Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.9 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records published and development replay results.
 
 ## 2. Next Work
 
-1. Re-rank remaining unchanged upstream refusals after original comment/PI and bounded annotation admission.
-2. Qualify additional annotation metadata attributes where original examples justify them; retain opaque payloads and original source budgets.
-3. Select the next application-relevant structural contract across implicit anyType, schema assembly, derivation, wildcards/open content, assertions, identities and type alternatives.
-4. Re-run representative consumers and assess a precisely bounded beta release. Exact-package review and publication are separate decisions.
+1. Review the second local beta.10 package and prepare the accepted source and controller pins for hosted qualification. [Qualification](docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
+2. Rank the remaining assembly work against representative consumer catalogs. The largest measured first refusal is the identity-path prefix guard. [Candidate replay](docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
+3. Qualify the hosted package and re-run representative consumers before a publication decision.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 
@@ -21,7 +20,7 @@ Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling i
 
 No overall conformance percentage is claimed without an exhaustive normative denominator. Selected W3C samples, authored tests, package consumers and repeated lanes must remain distinguishable. Keep historical adoption evidence and sealed receipts intact; record changed expectations separately. See [development history](docs/DEVELOPMENT_HISTORY.md) for earlier checkpoints.
 
-*Last updated: 2026-11-26*
+*Last updated: 2026-12-09*
 
 ## Document identity and remaining specification work
 

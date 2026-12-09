@@ -1,0 +1,7 @@
+# Unbounded references to simple-content children with optional IDs
+
+Adopts XSD 1.1 Structures sections 3.8.4 and 3.9.4 for model-group and particle matching, and section 3.3.4.5 for validation-root ID bindings, from the 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. The existing nested assessment route admits the sole unbounded global reference in the qualified direct root sequence when the referenced child has anonymous xs:string simple content and one unconstrained optional local xs:ID attribute. The bounded profile limits assessment using its existing repeated-complex capacity. The original ID default remains a separate compile boundary. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now compile the unbounded controls after removal of the ID default. The 40-observation replay changes only the six unbounded controls with unconstrained xs:ID. Supplied distinct IDs and omitted unconstrained attributes validate. Duplicate and malformed supplied IDs are invalid. The two unchanged originals remain Unsupported during compilation because of the ID default. The 79-case fresh audit, 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](ID-UNBOUNDED-REFERENCE-REPLAY.json)
+
+All 32,852 Release tests passed, including 2,383 internal and 30,469 public consumer tests. The new proof verifies original global declaration identity, the required minimum, and the 16-child assessed capacity through both facades.

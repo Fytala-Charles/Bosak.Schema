@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Resolve and compile groups under their original expanded names                           |
+//                      | Charles Korthout | 0.3   | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -51,8 +52,18 @@ internal sealed partial class NativeDecimalSchema
    Require(name.Length<=256,"Attribute group name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
    var key=XName.Get(name,DefinitionNamespace(definition,targetNamespace));Check(!map.ContainsKey(key),"Duplicate global attribute group.");map.Add(key,definition);
   }
-  var context=new NativeAttributeGroups(map.ToImmutable(),definition=>CompileAttributes(Elements(definition),DefinitionNamespace(definition,targetNamespace),
-   attributeForm,decimalType,stringType,booleanType,integerType,simple,token),token);
+  var context=new NativeAttributeGroups(map.ToImmutable(),definition=>
+  {
+   var members = Elements(definition);
+   var ns = DefinitionNamespace(definition, targetNamespace);
+   var allowImplicitTypes = ns.Length != 0 && members.Count == 2 &&
+       members.All(IsOptionalDirectAttribute) &&
+       members.Count(attribute => attribute.Attribute("fixed") is not null &&
+           Form(attribute, "form", attributeForm) == "qualified") == 1 &&
+       members.Count(HasValueConstraint) == 1;
+   return CompileAttributes(members, ns, attributeForm, decimalType, stringType,
+       booleanType, integerType, simple, token, allowImplicitGroupChoiceTypes: allowImplicitTypes);
+  },token);
   schema.AddAnnotation(context);foreach(var key in map.Keys)context.Resolve(key);
  }
 }

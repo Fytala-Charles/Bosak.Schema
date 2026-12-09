@@ -1,0 +1,163 @@
+{
+  "baseCommit": "7aeb5b79",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "requestSha256": "db77028e4c7d9dabb8399727e82e2a9a466e42f29fb299c75454265d8d81ae44",
+  "schemaSha256": "ce361f7aa0783f4ae28bc4375183ad00de2d23c891c5c94162880e6e22f82fc7",
+  "observations": 28,
+  "cases": [
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/bare-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/bare-outer-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/bare-outer-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/bare-inner-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/bare-inner-unbounded",
+      "expected": "valid",
+      "diagnostic": "Expanded nested representation ceiling exceeded.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/bare-tail-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/bare-tail-unbounded",
+      "expected": "valid",
+      "diagnostic": "Shared occurrence requires the admitted pair of named scalar sequences.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/bare-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL053/identity-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL053/identity-finite",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/bare-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/bare-outer-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/bare-outer-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/bare-inner-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/bare-inner-unbounded",
+      "expected": "valid",
+      "diagnostic": "Expanded nested representation ceiling exceeded.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/bare-tail-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/bare-tail-unbounded",
+      "expected": "valid",
+      "diagnostic": "Shared occurrence requires the admitted pair of named scalar sequences.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/bare-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL055/identity-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idL055/identity-finite",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    }
+  ]
+}

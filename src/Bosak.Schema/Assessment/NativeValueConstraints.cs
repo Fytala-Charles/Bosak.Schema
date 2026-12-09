@@ -23,6 +23,12 @@
 //                      | Charles Korthout | 0.10  | 02-12-2026     | Compare fixed decimal values with selected integer values exactly                       |
 //                      | Charles Korthout | 0.11  | 07-12-2026     | Compile mixed fixed values and distinguish empty character nodes.                  |
 //                      | Charles Korthout | 0.12  | 07-12-2026     | Share the check for supplied character or element content.                               |
+//                      | Charles Korthout | 0.13  | 07-12-2026     | Retain the schema lexical form alongside its compiled floating-point value.              |
+//                      | Charles Korthout | 0.14  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
+//                      | Charles Korthout | 0.18  | 08-12-2026     | Apply paired optional local ID and IDREF defaults on named empty roots.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Numerics;
@@ -30,7 +36,10 @@ using System.Xml.Linq;
 using Bosak.XPath.Core.Xdm;
 namespace Bosak.Schema;
 
-internal sealed record NativeValueConstraint(bool IsFixed,XdmExactDecimal? Decimal,string? Text,bool? Boolean,BigInteger? Integer,XPathDateTime? Date,XdmExactCalendarValue? Calendar,NativeInterchangeValue? Interchange,NativeElementState? Compound,string? Uri,NativeFloatingValue? Floating,NativeDurationValue? Duration,NativeGregorianValue? Gregorian);
+internal sealed record NativeValueConstraint(bool IsFixed,XdmExactDecimal? Decimal,string? Text,bool? Boolean,BigInteger? Integer,XPathDateTime? Date,XdmExactCalendarValue? Calendar,NativeInterchangeValue? Interchange,NativeElementState? Compound,string? Uri,NativeFloatingValue? Floating,NativeDurationValue? Duration,NativeGregorianValue? Gregorian)
+{
+ internal string? LexicalForm { get; init; }
+}
 internal sealed class NativeValueConstraintCompilation(NativeNumericLimits limits,int maxStringCharacters,CancellationToken token)
 {
  internal NativeNumericLimits Limits=>limits;
@@ -43,22 +52,28 @@ internal sealed class NativeValueConstraintCompilation(NativeNumericLimits limit
 internal sealed partial class NativeDecimalSchema
 {
  private static bool HasValueConstraint(XElement source)=>source.Attribute("default") is not null || source.Attribute("fixed") is not null;
- private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowFixedMixed=false)
+ private static NativeValueConstraint? CompileValueConstraint(XElement source,NativeType type,bool allowMixedConstraint=false,bool allowIdentityDefault=false)
  {
   var fixedValue=source.Attribute("fixed");var defaultValue=source.Attribute("default");Check(fixedValue is null || defaultValue is null,"Default and fixed are mutually exclusive.");if(fixedValue is null && defaultValue is null)return null;
-  Require(!ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
-  Require(!type.IsComplex || type.IsAnyType || allowFixedMixed && type.MixedContent && fixedValue is not null,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
+  Require(allowIdentityDefault || !ContainsIdentityType(type),"Identity-containing value constraints await separate adoption.",NativeDecimalUnsupportedReason.ValueType);
+  Require(!type.IsComplex || type.IsAnyType || allowMixedConstraint && type.MixedContent,"Complex value constraints are outside the provided-content profile.",NativeDecimalUnsupportedReason.DeclarationShape);var text=(fixedValue??defaultValue)!.Value;Require(text.Length<=256,"Value constraint literal capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
   var context=NativeValueConstraintCompilation.For(source);Require(context is not null,"Value constraint compile context unavailable.",NativeDecimalUnsupportedReason.DeclarationShape);context!.Token.ThrowIfCancellationRequested();
-  if (type.MixedContent)
+  if (type.MixedContent || IsAnySimpleType(type))
   {
    Require(text.Length <= context.MaxStringCharacters, "Container value constraint literal capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-   return new(fixedValue is not null, Decimal: null, Text: text, Boolean: null, Integer: null,
-    Date: null, Calendar: null, Interchange: null, Compound: null, Uri: null, Floating: null, Duration: null, Gregorian: null);
+   return new(fixedValue is not null, Decimal: null, Text: type.MixedContent ? text : null, Boolean: null, Integer: null,
+    Date: null, Calendar: null, Interchange: null, Compound: null, Uri: null, Floating: null, Duration: null, Gregorian: null)
+   {
+    LexicalForm = text
+   };
   }
 
   // This scratch declaration is only a pure literal parser input, never registered or issued as a component.
   var scratch=new NativeDeclaration("literal",type,1,1);var parser=new NativeDecimalSchema(scratch,[],[],context.Limits){maxStringCharacters=context.MaxStringCharacters};var value=parser.AssessScalar(text,scratch,context.PatternBudget,source);
-  return new(fixedValue is not null,value.TypedValue,value.StringValue,value.BooleanValue,value.IntegerValue,value.DateValue,value.CalendarValue,value.InterchangeValue,type.IsCompound?value:null,value.UriValue,value.FloatingValue,value.DurationValue,value.GregorianValue);
+  return new(fixedValue is not null,value.TypedValue,value.StringValue,value.BooleanValue,value.IntegerValue,value.DateValue,value.CalendarValue,value.InterchangeValue,type.IsCompound?value:null,value.UriValue,value.FloatingValue,value.DurationValue,value.GregorianValue)
+  {
+   LexicalForm = text
+  };
  }
  private static bool HasProvidedElementContent(XElement element) =>
   element.Nodes().Any(node => node is XText { Value.Length: > 0 } or XElement);

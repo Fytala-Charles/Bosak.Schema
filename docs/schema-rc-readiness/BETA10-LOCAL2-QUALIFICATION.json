@@ -1,0 +1,244 @@
+{
+  "baseCommit": "2a6993acdde9583248c7f2271e60140eaa4713ca",
+  "candidateVersion": "0.56.0-beta.10.local.2",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "package": "Bosak.Schema.0.56.0-beta.10.local.2.nupkg",
+  "packageSha256": "65405742c09685caea4e1164ffd9331f2fb1138d26d570cf789ba689878566b2",
+  "schemaAssemblySha256": "304799ce39fd4e8f5145896acf3d09d6b0dde610abfcda17add8886698eceef9",
+  "coreArchivesMatchingVerifiedBeta9": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "sourceInputManifest": {
+    "files": 616,
+    "sha256": "38e875a9f428fa152106d72d4980ed9441b82de7e4a97cd1576037398bd1e154"
+  },
+  "sourceAndTestChangesSha256": {
+    "src/Bosak.Schema/Assessment/NativeElementReferences.cs": "8f1de9e43685e10edb040e7a76e096c841cefc6cf76892aa83fcf8091fa51dc6",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "2838d1d964aaa0170e5204a38c230afbeed16599f0835394d5298d2c97328e8b",
+    "src/Bosak.Schema/Assessment/NativeRootStringIdentity.cs": "4fb256b85c5b4741380a62d310179a770730867e762f80f822e65483408c99c5",
+    "src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs": "c613b7fb37fc70328913cce60c5af2805c5a50c86db0778d7719cbca411c90b4",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeRootStringIdentityConsumerTests.cs": "7236aefd3d9b531060daf56b4b08859b24cfe590bbfc5621f166632af6c8186e"
+  },
+  "publicApiComparedWithSignedBeta9": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.9+e89249381f012b42b87b679e443af84ac479d499",
+    "newInformationalVersion": "0.56.0-beta.10.local.2+2a6993acdde9583248c7f2271e60140eaa4713ca"
+  },
+  "invoice": {
+    "originalInvoice": true,
+    "bothFacades": true,
+    "exactValues": [
+      "10",
+      "5"
+    ],
+    "originalXml": true,
+    "capacityRecovery": true,
+    "cancellationRecovery": true,
+    "expiredReadsRefused": true,
+    "detachedValuesRetained": true
+  },
+  "earlier": {
+    "cases": 748,
+    "observations": 1496,
+    "requestSha256": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+    "resultsSha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f",
+    "outcomes": {
+      "Match": 747,
+      "Compile Unsupported": 1
+    },
+    "changesSinceLocal1": [],
+    "assemblyRefusals": [],
+    "compileRefusals": [
+      "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v"
+    ]
+  },
+  "gapFocused": {
+    "cases": 79,
+    "observations": 158,
+    "requestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+    "resultsSha256": "9fb6d1f505ea3a6e4ff573d84dc66819fa9678b0a397ffb285f55723efaa753e",
+    "outcomes": {
+      "Assembly Unsupported": 22,
+      "Match": 55,
+      "Compile Unsupported": 2
+    },
+    "changesSinceLocal1": [
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idL026",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "expected": "valid",
+          "assembly": "Unsupported",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idL026",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "expected": "valid",
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Valid",
+          "nodeAssessment": "Valid"
+        }
+      },
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idG008",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+          "expected": "invalid",
+          "assembly": "Unsupported",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idG008",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+          "expected": "invalid",
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Invalid",
+          "nodeAssessment": "Invalid"
+        }
+      },
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idF012",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+          "expected": "valid",
+          "assembly": "Unsupported",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idF012",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+          "expected": "valid",
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Valid",
+          "nodeAssessment": "Valid"
+        }
+      },
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idF005",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+          "expected": "invalid",
+          "assembly": "Unsupported",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idF005",
+          "caseId": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+          "expected": "invalid",
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Invalid",
+          "nodeAssessment": "Invalid"
+        }
+      }
+    ],
+    "assemblyRefusals": [
+      {
+        "diagnostic": "Identity constraint path must name a prefixed child.",
+        "cases": [
+          "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+          "Id/id051/id051.n01.xml",
+          "Id/id051/id051.v01.xml",
+          "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+          "Complex/unique001/unique001.n1.xml",
+          "Complex/unique001/unique001.v1.xml",
+          "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+          "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+          "MS-IdentityConstraint2006-07-15/idF023/idF023.v"
+        ]
+      },
+      {
+        "diagnostic": "Foreign component is outside the closed import profile.",
+        "cases": [
+          "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+          "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+          "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+          "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+          "MS-Particles2006-07-15/particlesJj010/particlesJj010.v"
+        ]
+      },
+      {
+        "diagnostic": "Unsupported schema attribute.",
+        "cases": [
+          "suntest/xsd024/xsd024.v00",
+          "MS-Schema2006-07-15/schC4/schC4.v",
+          "MS-Schema2006-07-15/schC3/schC3.v"
+        ]
+      },
+      {
+        "diagnostic": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+        "cases": [
+          "Assert/assert020/assert020.n1.xml",
+          "Assert/assert020/assert020.v1.xml"
+        ]
+      },
+      {
+        "diagnostic": "Chameleon libraries admit only named simple types.",
+        "cases": [
+          "MS-Particles2006-07-15/particlesIc007/particlesIc007.v"
+        ]
+      },
+      {
+        "diagnostic": "No-namespace imports are outside this profile.",
+        "cases": [
+          "MS-Particles2006-07-15/particlesR016/particlesR016.v"
+        ]
+      },
+      {
+        "diagnostic": "Integer enumeration redefine requires a named base and bounded enumeration facets.",
+        "cases": [
+          "MS-Schema2006-07-15/schP2/schP2.v"
+        ]
+      }
+    ],
+    "compileRefusals": [
+      "suntest/idc006.nogen/idc006.nogen.n00",
+      "suntest/idc006.nogen/idc006.nogen.v00"
+    ]
+  },
+  "packageOnlyTests": {
+    "passed": 30684,
+    "failed": 0,
+    "trxSha256": "47c2e7d8491221c7ca6d1c34afb2128337c943e85b3d0557f192da2f1c9f0741",
+    "retainedNames": 30657,
+    "addedNames": 27
+  },
+  "sourceTests": {
+    "passed": 33096,
+    "failed": 0
+  }
+}

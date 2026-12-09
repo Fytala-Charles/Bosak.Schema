@@ -1,0 +1,308 @@
+[
+  {
+    "id": "MS-ComplexType2006-07-15/ctZ013b",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-ComplexType2006-07-15/ctZ013b/ctZ013b.v",
+        "instance": "<e xmlns=\"ns\">abc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-matching",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-matching",
+        "instance": "<e xmlns=\"ns\">abc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-fixed-different",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-fixed-different",
+        "instance": "<e xmlns=\"ns\">abd</e>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-different",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-different",
+        "instance": "<e xmlns=\"ns\">abd</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-fixed-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-fixed-empty",
+        "instance": "<e xmlns=\"ns\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-empty",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-empty",
+        "instance": "<e xmlns=\"ns\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-fixed-markup-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-fixed-markup-only",
+        "instance": "<e xmlns=\"ns\"><!--keep--><?keep yes?></e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-markup-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-markup-only",
+        "instance": "<e xmlns=\"ns\"><!--keep--><?keep yes?></e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-fixed-matching-with-markup",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-fixed-matching-with-markup",
+        "instance": "<e xmlns=\"ns\">a<!--keep-->b<![CDATA[c]]></e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-matching-with-markup",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-matching-with-markup",
+        "instance": "<e xmlns=\"ns\">a<!--keep-->b<![CDATA[c]]></e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-fixed-ordered-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-fixed-ordered-child",
+        "instance": "<e xmlns=\"ns\">a<a xmlns=\"\">1</a>bc</e>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-ordered-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-ordered-child",
+        "instance": "<e xmlns=\"ns\">a<a xmlns=\"\">1</a>bc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-fixed-invalid-byte",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-fixed-invalid-byte",
+        "instance": "<e xmlns=\"ns\"><a xmlns=\"\">128</a></e>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-unconstrained-invalid-byte",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-unconstrained-invalid-byte",
+        "instance": "<e xmlns=\"ns\"><a xmlns=\"\">128</a></e>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "inline-same-particle-fixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        \r\n\r\n \r\n\r\n        <element name=\"e\" fixed=\"abc\"><complexType mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType></element>\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "inline-same-particle-fixed",
+        "instance": "<e xmlns=\"ns\">abc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "inline-same-particle-unconstrained",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        \r\n\r\n \r\n\r\n        <element name=\"e\"><complexType mixed=\"true\">\r\n\r\n                <sequence>\r\n\r\n                        <element name=\"a\" minOccurs=\"0\" type=\"byte\"/>\r\n\r\n                </sequence>\r\n\r\n        </complexType></element>\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "inline-same-particle-unconstrained",
+        "instance": "<e xmlns=\"ns\">abc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-particle-free-fixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                \r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" fixed=\"abc\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-particle-free-fixed",
+        "instance": "<e xmlns=\"ns\">abc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "named-particle-free-unconstrained",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/complexType/ctZ013.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\r\n\r\ntargetNamespace=\"ns\" xmlns:ns=\"ns\">\r\n\r\n \r\n\r\n        <complexType name=\"CT\" mixed=\"true\">\r\n\r\n                \r\n\r\n        </complexType>\r\n\r\n \r\n\r\n        <element name=\"e\" type=\"ns:CT\" />\r\n\r\n \r\n\r\n</schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "named-particle-free-unconstrained",
+        "instance": "<e xmlns=\"ns\">abc</e>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH019",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:keyref id=\"foo123a\" name=\"krt\" refer=\"kt\">\r\n\t\t\t<xsd:selector xpath=\".//t\"/>\r\n\t\t\t<xsd:field xpath=\"row\"/>\r\n\t\t\t<xsd:field xpath=\"@col\"/>\r\n\t\t</xsd:keyref>\r\n\t\t<xsd:key id=\"foo123\" name=\"kt\">\r\n\t\t\t<xsd:selector xpath=\".//t\"/>\r\n\t\t\t<xsd:field xpath=\"row\"/>\r\n\t\t\t<xsd:field xpath=\"@col\"/>\r\n\t\t</xsd:key>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH019/idH019.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH019.xsd\">\r\n\t<t col=\"1\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"1\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH019/bare-both-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH019/bare-both-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH019.xsd\">\r\n\t<t col=\"1\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"1\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH019/bare-outer-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"1\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH019/bare-outer-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH019.xsd\">\r\n\t<t col=\"1\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"1\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH019/bare-inner-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH019/bare-inner-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH019.xsd\">\r\n\t<t col=\"1\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"1\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH019/bare-both-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH019/bare-both-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH019.xsd\">\r\n\t<t col=\"1\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"1\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH019/tuple-both-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH019.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:keyref id=\"foo123a\" name=\"krt\" refer=\"kt\">\r\n\t\t\t<xsd:selector xpath=\".//t\"/>\r\n\t\t\t<xsd:field xpath=\"row\"/>\r\n\t\t\t<xsd:field xpath=\"@col\"/>\r\n\t\t</xsd:keyref>\r\n\t\t<xsd:key id=\"foo123\" name=\"kt\">\r\n\t\t\t<xsd:selector xpath=\".//t\"/>\r\n\t\t\t<xsd:field xpath=\"row\"/>\r\n\t\t\t<xsd:field xpath=\"@col\"/>\r\n\t\t</xsd:key>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH019/tuple-both-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH019.xsd\">\r\n\t<t col=\"1\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"1\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 1 </row>\r\n\t</t>\r\n\t<t col=\"2\">\r\n\t\t<row> 2 </row>\r\n\t</t>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

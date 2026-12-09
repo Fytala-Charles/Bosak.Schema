@@ -1,0 +1,75 @@
+{
+  "baseCommit": "760ad3dc",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "requestSha256": "3971739aee2bd362aa5aa62580d1a57d892ef0a13b915865baf9a44b02f76bb7",
+  "schemaSha256": "2a9e1448df0b08ae8e5895377789e256748c2b13bb08a915cd5ddd58934f7bb9",
+  "observations": 12,
+  "cases": [
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/idH019.v",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019/bare-both-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/bare-both-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019/bare-outer-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/bare-outer-unbounded",
+      "expected": "valid",
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019/bare-inner-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/bare-inner-unbounded",
+      "expected": "valid",
+      "diagnostic": "Expanded nested representation ceiling exceeded.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019/bare-both-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/bare-both-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH019/tuple-both-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH019/tuple-both-finite",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Compatible floating-point child fixed values under instance overrides
+
+Adopts XSD 1.1 Structures sections 3.3.4.3 clauses 5.1 and 5.2.2, 3.3.5.4 and 3.3.5.5 from the 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. On the existing empty, non-nilled child route with a different same-kind floating-point restriction selected by xsi:type, a compatible fixed constraint supplies the typed value and the retained schema lexical form. Detached export writes that form while preserving the captured input. Supplied contents continue to validate against the selected type and must equal the fixed value. The application scope remains bounded to this override route. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Only the compatible empty fixed control changes in the 40 focused observations. Both facades now validate it and export the applied value. The original incompatible valueConstraint01101m2 still reports Invalid. Public tests cover patterned lexical export with retained markup, reassessment, an equal supplied value with different spelling and a supplied value that passes the selected bound but violates the fixed constraint. The fresh 79-case audit, 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](FLOATING-OVERRIDE-FIXED-REPLAY.json)
+
+The full Release source suite passed all 32,837 tests, including 2,378 internal and 30,459 public consumer tests.

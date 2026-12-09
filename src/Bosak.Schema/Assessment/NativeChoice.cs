@@ -22,7 +22,13 @@
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Allow head and member names within one selected choice particle                          |
 //                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
 //                      | Charles Korthout | 0.11  | 06-12-2026     | Assess repeated product branches in physical order.                                      |
+//                      | Charles Korthout | 0.12  | 08-12-2026     | Admit a single required choice branch with a named empty complex type.                   |
+//                      | Charles Korthout | 0.13  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
+//                      | Charles Korthout | 0.14  | 08-12-2026     | Admit grouped fixed attributes and original integer references in a choice.              |
+//                      | Charles Korthout | 0.15  | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve owner paths for repeated occurrences of a complex choice branch.                |
+//                      | Charles Korthout | 0.17  | 08-12-2026     | Enforce the unbounded NOTATION record assessment budget.                                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -30,6 +36,8 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private int? ChoiceMinimum { get; init; }
+    private bool notationChoice { get; init; }
+    private int? notationChoiceRecordCapacity { get; init; }
     private int? RepeatedChoiceMaximum { get; init; }
     private const int RepeatedChoiceScalarLimit = 24;
 
@@ -56,7 +64,7 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
-        NativeNumericLimits limits, CancellationToken token)
+        NativeNumericLimits limits, CancellationToken token, Func<XName, NativeDecimalSchema?>? resolveComplex = null)
     {
         var members = Elements(complex);
         if (members.Count == 0 || members[0].Name != Xs + "choice") return null;
@@ -66,6 +74,7 @@ internal sealed partial class NativeDecimalSchema
         var declarations = Elements(group);
         Require(declarations.Count is >= 1 and <= 16, "Choice source alternative capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var children = ImmutableArray.CreateBuilder<NativeDeclaration>();var names = new HashSet<XName>();
+        var groupedBranch = false;
         foreach(var declaration in declarations)
         {
             token.ThrowIfCancellationRequested();
@@ -89,6 +98,23 @@ internal sealed partial class NativeDecimalSchema
                 continue;
             }
             var inline = Elements(declaration);NativeType type;
+            if (minimum == 1 && max == 1 && declarations.Count == 1 &&
+                (members.Count == 1 || members is [_, var rootAttribute] && rootAttribute.Name == Xs + "attribute" &&
+                    rootAttribute.Attribute("ref") is not null) &&
+                !root.Type.MixedContent && complex.Parent is { } owner && owner.Name == Xs + "element" &&
+                owner.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
+                inline.Count == 0 && declaration.Attribute("type") is not null &&
+                !ReadNillable(declaration) && !HasValueConstraint(declaration) && declaration.Attribute("block") is null &&
+                resolveComplex?.Invoke(ResolveTypeName(declaration)) is { } nested)
+            {
+                groupedBranch = AdmitsGroupedComplexChoiceBranch(nested);
+                if (groupedBranch || members.Count == 1 && AdmitsSingleComplexChoiceBranch(nested))
+                {
+                    children.Add(ElementDeclaration(declaration, name, nested.Root.Type, min, max, ns, nested));
+                    continue;
+                }
+            }
+
             if (inline.Count == 0) type = ResolveScalarType(declaration, decimalType, stringType, booleanType, integerType, simple);
             else
             {
@@ -104,14 +130,45 @@ internal sealed partial class NativeDecimalSchema
         Require(assertions.All(e => e.Name == Xs + "assert" && IsStructuralAssertion(e)), "Choice child-value assertion grammar is excluded.", NativeDecimalUnsupportedReason.AssertionGrammar);
         Require(assertions.Length <= 8, "Choice assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         Require(assertions.Length == 0 || attributes.Length == 0, "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
+        var uses = CompileAttributes(attributes, targetNamespace, attributeForm, decimalType, stringType,
+            booleanType, integerType, simple, token);
+        Require(!groupedBranch || uses.IsEmpty || uses is [var rootUse] && IsChoiceIntegerReference(rootUse),
+            "Grouped choice root attributes require an optional global integer reference.", NativeDecimalUnsupportedReason.Attributes);
         return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
         {
             ChoiceMinimum = minimum,
             CompiledAttributeWildcard = tail.Wildcard,
-            AttributeUses = CompileAttributes(attributes, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, token),
+            AttributeUses = uses,
             structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, token)
         };
     }
+    private static bool AdmitsSingleComplexChoiceBranch(NativeDecimalSchema plan) =>
+        plan.Root.Type is { Name: not null, EmptyContent: true } && plan.AttributeWildcard is null &&
+        plan.Children.IsEmpty && plan.structuralAssertions.IsEmpty &&
+        plan.AttributeUses is [{ ValueConstraint.IsFixed: true,
+            Type: { Name: "string" or "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+        ReferenceEquals(attribute, attribute.CanonicalDeclaration);
+
+    private static bool AdmitsGroupedComplexChoiceBranch(NativeDecimalSchema plan)
+    {
+        if (plan.Root.Type is not { Name: not null, EmptyContent: true } || plan.AttributeWildcard is not null ||
+            !plan.Children.IsEmpty || !plan.structuralAssertions.IsEmpty || plan.AttributeUses.Length is not (4 or 5))
+            return false;
+
+        var localUses = plan.AttributeUses.Where(attribute => ReferenceEquals(attribute, attribute.CanonicalDeclaration)).ToArray();
+        return localUses.Length == 4 && localUses.All(attribute => attribute is
+                { MinOccurs: 0, Type: { Name: "string" or "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } }) &&
+            localUses.Count(attribute => attribute.ValueConstraint is not null) == 1 &&
+            localUses.Any(attribute => attribute.NamespaceUri.Length != 0 && attribute.ValueConstraint is { IsFixed: true }) &&
+            plan.AttributeUses.Where(attribute => !ReferenceEquals(attribute, attribute.CanonicalDeclaration))
+                .All(IsChoiceIntegerReference);
+    }
+
+    private static bool IsChoiceIntegerReference(NativeDeclaration use) =>
+        !ReferenceEquals(use, use.CanonicalDeclaration) && use is
+            { MinOccurs: 0, ValueConstraint: null, Type: { Name: "integer", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+        use.CanonicalDeclaration.ValueConstraint is null;
+
     private void AssessChoice(XElement owner, NativeDecimalSchema plan, ImmutableArray<NativeElementState>.Builder states,
         ImmutableArray<NativeElementState>.Builder attributes, NativePatternBudget budget, CancellationToken token)
     {
@@ -127,8 +184,9 @@ internal sealed partial class NativeDecimalSchema
         var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(nodes[0].Name) is not null);
         Check(selected is not null, "No choice alternative matches the original expanded name.");
         Check(nodes.Length >= selected!.MinOccurs && nodes.Length <= selected.MaxOccurs, "Choice selected occurrence violation.");
-        foreach(var node in nodes)
+        for (var index = 0; index < nodes.Length; index++)
         {
+            var node = nodes[index];
             token.ThrowIfCancellationRequested();
             var actual = selected.MatchParticleName(node.Name);
             Check(actual is not null, "Choice mixes alternatives.");
@@ -138,6 +196,18 @@ internal sealed partial class NativeDecimalSchema
                 Require(!node.HasElements, "Choice anyType terminal descendants await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(node.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "AnyType alternative XML node is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 states.Add(ContainerValueState(node, actual, actual.Type));
+                continue;
+            }
+            if (actual.Container is { } nested)
+            {
+                if (plan.notationChoiceRecordCapacity is { } capacity)
+                    Require(index < capacity, "NOTATION choice record capacity exceeded.",
+                        NativeDecimalUnsupportedReason.RepresentationCapacity);
+                if (plan.notationChoice)
+                    Require(node.Elements().All(child => !child.HasElements && child.Attributes().All(IsNamespaceOrLocationHint)),
+                        "NOTATION choice record children must be text-only leaves.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                AssessContainer(node, actual, nested, states, attributes, [index], token, budget, allowDeclarationAbsent: false);
                 continue;
             }
             InstanceAttributes(node);Check(!node.HasElements, "Scalar choice alternative contains elements.");

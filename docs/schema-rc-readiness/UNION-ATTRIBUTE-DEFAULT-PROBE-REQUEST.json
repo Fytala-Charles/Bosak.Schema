@@ -1,0 +1,257 @@
+[
+  {
+    "id": "MS-Additional2006-07-15/memberType024",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-Additional2006-07-15/memberType024/memberType024.v",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "all-defaults-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "all-defaults-supplied",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att1=\"false\" att2=\"5\" att3=\"abc\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "all-supplied-overlapping-lexical",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "all-supplied-overlapping-lexical",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att1=\"0\" att2=\"1\" att3=\"+5\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "all-omitted-no-defaults",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "all-omitted-no-defaults",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "omit-only-att1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "omit-only-att1",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att2=\"5\" att3=\"abc\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "single-omitted-att1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\r\n\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "single-omitted-att1",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "single-supplied-att1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\r\n\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "single-supplied-att1",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att1=\"false\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "omit-only-att2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "omit-only-att2",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att1=\"false\" att3=\"abc\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "single-omitted-att2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "single-omitted-att2",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "single-supplied-att2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "single-supplied-att2",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att2=\"5\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "omit-only-att3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "omit-only-att3",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att1=\"false\" att2=\"5\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "single-omitted-att3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\r\n\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "single-omitted-att3",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "single-supplied-att3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\r\n\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "single-supplied-att3",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att3=\"abc\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "omit-built-in-defaults",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myboolean myint mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"xsd:boolean\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"xsd:int\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"xsd:string\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "omit-built-in-defaults",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "all-supplied-reordered-union",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/memberType024.xsd": "<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"foo\" xmlns=\"foo\" elementFormDefault=\"qualified\">\r\n\r\n<xsd:element name=\"root\" >\r\n\t<xsd:complexType>\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"e\" type=\"ct\" maxOccurs=\"3\"/>\r\n\t\t</xsd:sequence>\r\n\t</xsd:complexType>\r\n</xsd:element>\r\n\r\n <xsd:simpleType name=\"myunion\">\r\n \t<xsd:union memberTypes=\"myint myboolean mystring\" />\r\n </xsd:simpleType>\r\n\r\n<xsd:simpleType name=\"myint\">\r\n\t<xsd:restriction base=\"xsd:int\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"myboolean\">\r\n\t<xsd:restriction base=\"xsd:boolean\"/>\r\n</xsd:simpleType>\r\n<xsd:simpleType name=\"mystring\">\r\n\t<xsd:restriction base=\"xsd:string\"/>\r\n</xsd:simpleType>\r\n \r\n <xsd:complexType name=\"ct\">\r\n\t<xsd:simpleContent>\r\n\t\t<xsd:extension base=\"xsd:string\">\r\n\t\t\t<xsd:attribute name=\"att1\" type=\"myunion\" default=\"false\"/>\r\n\t\t\t<xsd:attribute name=\"att2\" type=\"myunion\" default=\"5\"/>\r\n\t\t\t<xsd:attribute name=\"att3\" type=\"myunion\" default=\"abc\"/>\r\n\t\t</xsd:extension>\r\n\t</xsd:simpleContent>\r\n </xsd:complexType>\r\n \r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "all-supplied-reordered-union",
+        "instance": "<root xmlns=\"foo\">\r\n\t<e att1=\"0\" att2=\"5\" att3=\"abc\"/>\r\n</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

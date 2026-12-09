@@ -1,0 +1,57 @@
+{
+  "baseCommit": "95672d8c",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "schemaAssemblySha256": "1cf4029a6f77bf4556ecca12b83116fb4e893cf0ac127428a3d2d1e0d6905007",
+  "earlier": {
+    "cases": 748,
+    "observations": 1496,
+    "requestSha256": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+    "resultSha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f",
+    "outcomes": {
+      "Match": 747,
+      "Compile Unsupported": 1
+    }
+  },
+  "gapFocused": {
+    "cases": 79,
+    "observations": 158,
+    "requestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+    "resultSha256": "96b02eed73f90e4f608177ab3edc29cc63f184fada66ac4b961b78454fa47042",
+    "outcomes": {
+      "Assembly Unsupported": 23,
+      "Match": 54,
+      "Compile Unsupported": 2
+    },
+    "changes": [
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idL026",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "expected": "valid",
+          "diagnostic": null,
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "assembly": "Unsupported",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idL026",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "expected": "valid",
+          "diagnostic": null,
+          "assemblyDiagnostic": null,
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Valid",
+          "nodeAssessment": "Valid"
+        }
+      }
+    ]
+  },
+  "focusedControls": {
+    "passed": 5
+  }
+}

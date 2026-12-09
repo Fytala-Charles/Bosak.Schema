@@ -1,0 +1,158 @@
+[
+  {
+    "id": "Override/over004",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over003a.xsd\"><!-- sic -->\n    <xs:element name=\"para\" type=\"zonelessDate\"/>\n  </xs:override>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          <xs:pattern value=\"[0-9]+-[0-9]+-[0-9]+\"/>\n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"xs:date\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over004/over004.n01.xml",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01Z</para>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over004/over004.v01.xml",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01</para>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "include-original-global-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over003a.xsd\"/>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          <xs:pattern value=\"[0-9]+-[0-9]+-[0-9]+\"/>\n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"xs:date\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-original-global-unbounded/invalid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01Z</para>\n</doc>"
+      },
+      {
+        "id": "include-original-global-unbounded/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01</para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "include-materialized-global-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over003a.xsd\"/>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          <xs:pattern value=\"[0-9]+-[0-9]+-[0-9]+\"/>\n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"zonelessDate\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-materialized-global-unbounded/invalid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01Z</para>\n</doc>"
+      },
+      {
+        "id": "include-materialized-global-unbounded/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01</para>\n</doc>"
+      },
+      {
+        "id": "include-materialized-global-unbounded/two-valid",
+        "instance": "<doc><para>2001-01-01</para><para>2004-02-29</para></doc>"
+      },
+      {
+        "id": "include-materialized-global-unbounded/second-zoned",
+        "instance": "<doc><para>2001-01-01</para><para>2004-02-29+02:00</para></doc>"
+      },
+      {
+        "id": "include-materialized-global-unbounded/missing-required",
+        "instance": "<doc/>"
+      },
+      {
+        "id": "include-materialized-global-unbounded/invalid-calendar-date",
+        "instance": "<doc><para>2001-02-29</para></doc>"
+      }
+    ]
+  },
+  {
+    "id": "include-materialized-global-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over003a.xsd\"/>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          <xs:pattern value=\"[0-9]+-[0-9]+-[0-9]+\"/>\n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"zonelessDate\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-materialized-global-single/invalid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01Z</para>\n</doc>"
+      },
+      {
+        "id": "include-materialized-global-single/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01</para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "include-local-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over003a.xsd\"/>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          <xs:pattern value=\"[0-9]+-[0-9]+-[0-9]+\"/>\n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" type=\"zonelessDate\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-local-unbounded/invalid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01Z</para>\n</doc>"
+      },
+      {
+        "id": "include-local-unbounded/valid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01</para>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "include-materialized-global-as-root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:include schemaLocation=\"over003a.xsd\"/>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          <xs:pattern value=\"[0-9]+-[0-9]+-[0-9]+\"/>\n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"zonelessDate\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "include-materialized-global-as-root/valid",
+        "instance": "<para>2001-01-01</para>"
+      },
+      {
+        "id": "include-materialized-global-as-root/zoned",
+        "instance": "<para>2004-02-29+02:00</para>"
+      }
+    ]
+  },
+  {
+    "id": "override-without-pattern",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over004.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over003a.xsd\"><!-- sic -->\n    <xs:element name=\"para\" type=\"zonelessDate\"/>\n  </xs:override>\n  <xs:simpleType name=\"zonelessDate\">\n       <xs:restriction base=\"xs:date\">\n          \n       </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over003a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"xs:date\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "override-without-pattern/invalid",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2001-01-01Z</para>\n</doc>"
+      }
+    ]
+  }
+]

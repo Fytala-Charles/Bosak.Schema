@@ -1,0 +1,7 @@
+# Optional local union defaults on simple-content children
+
+Adopts XSD 1.1 Structures sections 3.2.4, 3.4.4.2 and 3.4.5.1 from the 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. The omitted optional attribute contributes a schema-supplied value. This slice covers unqualified directly declared defaults of a named union of named direct restrictions of xs:boolean, xs:int or xs:string on admitted children governed by a named direct extension of xs:string. The path excludes default attribute groups, wildcards, instance type changes and xsi:nil requests. The compiled lexical form and the original selected member are carried into owned facts, and detached export writes the lexical form at the assessed owner while retaining the captured tree. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now validate the original memberType024 and its six union-typed omission controls. Supplied controls and the built-in omission control retain their outcomes. The fresh sample changes only memberType024 and reaches thirteen matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](UNION-ATTRIBUTE-DEFAULT-REPLAY.json)
+
+All 32,841 Release source tests passed, including 2,380 internal and 30,461 public consumer tests. The new proofs check original named member and attribute declaration identity, the unchanged captured tree, owner-specific export on repeated children, and reassessment through both facades.

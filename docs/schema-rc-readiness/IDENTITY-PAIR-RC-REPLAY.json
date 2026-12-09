@@ -1,0 +1,211 @@
+{
+  "baseCommit": "7ae3e451",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "frozenRequestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+  "priorReplaySha256": "7b0525a57f255926bb0421b7d49bfc41ae196e33e323885ee18703c9eb123208",
+  "runtimeSha256": {
+    "Bosak.Schema.dll": "cb2928b4129e05a419e42fb11ac48c5439847556c9acfb3a7bb2f23a8f1f6918",
+    "Bosak.Schema.Tests.dll": "ae49daf2add45e310db1ffeea4dede3bcff0169ef4d88291e8cd3f0ee626606d",
+    "Bosak.XPath.Api.dll": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Compiler.dll": "d5b5147a9a89fca763df5ac3926a57bd41415b0e06b964a45fdada7ba62ebc36",
+    "Bosak.XPath.Core.dll": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Parser.dll": "aeb484f0ba9cb4b96a900ef716fdec1225619b931207f9bacd2301360e552920",
+    "Bosak.XPath.Providers.dll": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime.dll": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard.dll": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67",
+    "Bosak.XQuery.dll": "cec0509394ce580a8dc3ab836a5d308d8bd370ecfc8ac9f326ca7cf998ead8f0",
+    "Bosak.Xslt.dll": "22fbb7d9d7f23b26b912efa281cf4290a04489412f7a5ac33a1ebe4ea7cc9572"
+  },
+  "cases": 79,
+  "observations": 158,
+  "before": {
+    "Assembly Unsupported": 26,
+    "Match": 46,
+    "Compile Unsupported": 7
+  },
+  "after": {
+    "Assembly Unsupported": 26,
+    "Match": 48,
+    "Compile Unsupported": 5
+  },
+  "changes": [
+    {
+      "before": {
+        "id": "MS-IdentityConstraint2006-07-15/idH021",
+        "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+        "expected": "valid",
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      "after": {
+        "id": "MS-IdentityConstraint2006-07-15/idH021",
+        "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+        "expected": "valid",
+        "assembly": "Valid",
+        "scalarCompile": "Valid",
+        "nodeCompile": "Valid",
+        "scalarAssessment": "Valid",
+        "nodeAssessment": "Valid"
+      }
+    },
+    {
+      "before": {
+        "id": "MS-IdentityConstraint2006-07-15/idK010",
+        "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+        "expected": "valid",
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      "after": {
+        "id": "MS-IdentityConstraint2006-07-15/idK010",
+        "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+        "expected": "valid",
+        "assembly": "Valid",
+        "scalarCompile": "Valid",
+        "nodeCompile": "Valid",
+        "scalarAssessment": "Valid",
+        "nodeAssessment": "Valid"
+      }
+    }
+  ],
+  "isolatedControls": [
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/bare-unbounded",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/bare-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/bare-singleton",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/bare-singleton",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/finite-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/finite-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH021/one-root-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idH021/one-root-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/bare-unbounded",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/bare-finite",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/bare-singleton",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/bare-singleton",
+      "expected": "valid",
+      "diagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/finite-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/finite-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idK010/one-root-with-pair",
+      "caseId": "MS-IdentityConstraint2006-07-15/idK010/one-root-with-pair",
+      "expected": "valid",
+      "diagnostic": "Unexpected schema child structure.",
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    }
+  ]
+}

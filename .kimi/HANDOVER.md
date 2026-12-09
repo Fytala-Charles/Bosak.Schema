@@ -1,3 +1,15 @@
+## Current handover
+
+Last updated: 2026-12-09
+
+The exact unpublished 0.56.0-beta.10.local.2 package reproduces 55/79 gap-focused and 747/748 earlier matches. Both facade replays agree, the public API matches signed beta.9, and the original invoice workflow passes. Next review accepted source and controller pins for hosted preparation. [Package qualification](../docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
+
+The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-beta.10.local.1 package replays at 747/748 earlier and 51/79 gap-focused matches through both native facades. Next preflight the thirteen assembly refusals sharing the identity-path prefix diagnostic. [Package checkpoint](../docs/schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
+
+The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](../docs/schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
+
+The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](../docs/schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](../docs/suffix-instance-type-refusal/README.md). Earlier entries remain historical.

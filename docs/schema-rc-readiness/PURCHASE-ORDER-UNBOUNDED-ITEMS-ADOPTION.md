@@ -1,0 +1,7 @@
+# Capacity-limited assessment of the unbounded addD001 items
+
+Adopts XSD 1.1 Structures sections 3.8.4 and 3.9.4 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. The qualified original nested item declaration retains an unbounded schema occurrence. Bosak assesses at most two items on this route, preserving the established finite representation budget. A third matching item reports Unsupported due to capacity. The existing requiredness, order, value and fixed-attribute checks still run within the admitted capacity. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now validate the original two-item addD001 and the zero- and one-item controls through the unbounded declaration. The unconstrained-country variant remains Unsupported during compilation and now reaches the aggregate representation ceiling. These are the only four cases with changes among the 54 focused observations. The fresh source audit changes only addD001 and reaches twenty-six matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](PURCHASE-ORDER-UNBOUNDED-ITEMS-REPLAY.json)
+
+All 32,871 Release tests passed, including 2,402 internal and 30,469 public consumer tests. The added proof covers the preserved unbounded occurrence, full 21-scalar two-item assessment, third-item capacity, and existing value checks in both facades.

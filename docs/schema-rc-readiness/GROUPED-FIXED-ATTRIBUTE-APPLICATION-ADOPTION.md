@@ -1,0 +1,7 @@
+# Omitted optional grouped fixed attributes on named children
+
+Adopts XSD 1.1 Structures sections 3.4.5.1 and 3.5.4 from the immutable 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a, and XDM 3.1 section 3.3.1.2 from the immutable 21 March 2017 Recommendation. An omitted optional fixed attribute of implicit xs:anySimpleType on the admitted grouped named child contributes its schema lexical value under the original group declaration and owner. XDM reads expose xs:untypedAtomic. Detached export writes the qualified attribute on the child and retains supplied attributes and markup. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/) [XDM 3.1](https://www.w3.org/TR/2017/REC-xpath-datamodel-31-20170321/)
+
+Both facades now apply the grouped fixed value in the choice and equivalent sequence controls, including markup-only children. Only the eight supplemental facade observations change. The original attLb005 remains Invalid for its unequal supplied attribute. The 32 prior focused observations, the 79-case fresh audit, the 748 frozen case results and the 28 catalog observations show no differences. [Supplemental inputs](GROUPED-FIXED-ATTRIBUTE-APPLICATION-REQUEST.json) [Replay and candidate hash](GROUPED-FIXED-ATTRIBUTE-APPLICATION-REPLAY.json)
+
+All 32,869 Release tests passed, including 2,400 internal and 30,469 public consumer tests. The added proof covers original owner and declaration, qualified export, retained supplied attributes and markup, and reassessment in both facades.

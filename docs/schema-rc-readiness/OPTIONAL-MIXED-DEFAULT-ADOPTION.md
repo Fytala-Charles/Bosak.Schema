@@ -1,0 +1,7 @@
+# Default application on an empty optional mixed root
+
+Adopts XSD 1.1 Structures sections 3.3.4.3 clauses 5.1 and 5.2, 3.3.5.4 and 3.3.5.5 from the 5 April 2012 Recommendation, SHA-256 5ffb773f81fb81cfc9ac54dfb871c333cefb12fbdffe4caeb28170054b21fc6a. On the existing bounded inline optional mixed sequence, the declared default supplies the value when the root has no character or element children. Supplied contents retain normal mixed-sequence assessment. Detached export appends schema-supplied text to the original markup on the exported copy. The mixed exception remains scoped to the qualified root shape. [XSD 1.1 Structures](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/)
+
+Both facades now validate the original isDefault075 and export the applied default. The 56 focused observations change only for the original and the default controls. Supplied text, whitespace and complete particle pairs retain their XML. Partial and reversed pairs report Invalid. Fixed and unconstrained controls retain their outcomes. The fresh source audit changes only isDefault075 and reaches fourteen matches in 79 cases. The 748 frozen case results and 28 catalog observations show no differences. [Replay and candidate hash](OPTIONAL-MIXED-DEFAULT-REPLAY.json)
+
+All 32,850 Release tests passed, including 2,381 internal and 30,469 public consumer tests. The new tests cover detached export and reassessment in both facades, empty CDATA, supplied content, particle order and the schema-supplied fact on the original captured root.

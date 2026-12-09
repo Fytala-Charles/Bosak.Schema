@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 07-12-2026     | Verify typed reads and detached export for omitted optional fixed attributes.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,6 +26,63 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 public sealed class NativeAttributeValueConstraintsConsumerTests
 {
  private static NativeSchemaSessionOptions Options=>new(256,256,16384,65536,2,256,1,256,1024);
+ /// <summary>Reads and exports omitted fixed attributes through both facades.</summary>
+ /// <param name="instance">A root with all or some fixed uses omitted.</param>
+ /// <param name="integerLexical">Expected detached spelling of the integer.</param>
+ [Theory]
+ [InlineData("<root><!--keep--></root>", "123")]
+ [InlineData("<root attr1='+0123'/>", "+0123")]
+ public void OmittedOptionalFixedAttributes(string instance, string integerLexical)
+ {
+  const string schema = """
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <xs:element name="root"><xs:complexType>
+          <xs:attribute name="attr1" type="xs:int" fixed="123"/>
+          <xs:attribute name="attr2" type="xs:string" fixed="abc"/>
+          <xs:attribute name="attr3" type="xs:boolean" fixed="true"/>
+        </xs:complexType></xs:element>
+      </xs:schema>
+      """;
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var native = NativeSchemaSession.Create(schema, Options);
+  var data = NativeSchemaNodeDataSession.Create(schema, Options);
+  Assert.Equal(NativeSchemaOutcome.Valid, native.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, data.Outcome);
+  using var nativeSession = native.Value!;
+  using var dataSession = data.Value!;
+  var assessedNative = nativeSession.Assess(instance, context);
+  var assessedData = dataSession.Assess(instance, context);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, assessedData.Outcome);
+  using var nativeDocument = assessedNative.Value!;
+  using var dataDocument = assessedData.Value!;
+  Assert.Equal(3, nativeDocument.AttributeCount);
+  Assert.Equal(123, (int)nativeDocument.ReadAttribute(0).Value.IntegerValue);
+  Assert.Equal("abc", nativeDocument.ReadAttribute(1).Value.StringValue);
+  Assert.True(nativeDocument.ReadAttribute(2).Value.BooleanValue);
+  Assert.Equal(123, (int)dataDocument.ReadAttribute([], "", "attr1").IntegerValue);
+  Assert.Equal("abc", dataDocument.ReadAttribute([], "", "attr2").StringValue);
+  Assert.True(dataDocument.ReadAttribute([], "", "attr3").BooleanValue);
+  var expected = XElement.Parse(instance);
+  expected.SetAttributeValue("attr1", integerLexical);
+  expected.SetAttributeValue("attr2", "abc");
+  expected.SetAttributeValue("attr3", "true");
+  var nativeExport = nativeDocument.ExportXml();
+  var dataExport = dataDocument.ExportXml();
+  Assert.True(XNode.DeepEquals(expected, XElement.Parse(nativeExport)));
+  Assert.True(XNode.DeepEquals(expected, XElement.Parse(dataExport)));
+  var reopenedNative = nativeSession.Assess(nativeExport, context);
+  var reopenedData = dataSession.Assess(dataExport, context);
+  using var reopenedNativeDocument = reopenedNative.Value;
+  using var reopenedDataDocument = reopenedData.Value;
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedNative.Outcome);
+  Assert.Equal(NativeSchemaOutcome.Valid, reopenedData.Outcome);
+  Assert.Equal(3, reopenedNativeDocument!.AttributeCount);
+  Assert.True(reopenedDataDocument!.ReadAttribute([], "", "attr3").BooleanValue);
+  var mismatch = nativeSession.Assess("<root attr1='124' attr2='abc' attr3='true'/>", context);
+  Assert.Equal(NativeSchemaOutcome.Invalid, mismatch.Outcome);
+ }
+
  /// <summary>Gets authored inputs on both facades and three context timezones.</summary><returns>Original case payloads.</returns>
  public static IEnumerable<object[]> Cases(){using var d=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","AttributeValueConstraints","case-plan.json")));foreach(var r in d.RootElement.GetProperty("cases").EnumerateArray())foreach(bool data in new[]{false,true})foreach(int zone in new[]{-840,0,840})yield return[r.GetProperty("id").GetString()!,r.GetRawText(),data,zone];}
  private static void Value(NativeScalarValue value,JsonElement row)

@@ -1948,3 +1948,207 @@ Both facades accept a fixed declaration on the supported optional mixed root sha
 ## Fixed value application on an empty optional mixed root - 7 December 2026
 
 Both facades expose the schema-supplied fixed value through their existing root value reads. Export writes the applied text after any original comments or processing instructions, and reassessing that export returns the same value. The original captured node retains its physical content and identity. [Scope and verification](expanded-conformance/OPTIONAL-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Defaults on empty string validation roots - 7 December 2026
+
+Both facades expose a schema-supplied default for an empty validation root declared and governed by xs:string. The existing bounded export writes the applied text after original comments or processing instructions, and reassessing that export returns the same value. Supplied text and an explicit true nil retain their existing behavior. [Scope and verification](schema-rc-readiness/STRING-ROOT-DEFAULT-ADOPTION.md)
+
+## Defaults on referenced anonymous string children - 7 December 2026
+
+Both facades expose the schema-supplied default for an empty child on the admitted sequence path when its reference resolves to a global declaration with an anonymous direct restriction of xs:string. Detached export writes the value at the child's original position, retaining the siblings and markup. [Scope and verification](schema-rc-readiness/REFERENCED-DEFAULT-ADOPTION.md)
+
+## Floating-point value constraints under instance overrides - 7 December 2026
+
+On the admitted empty, non-nilled child path, both facades report Invalid when the stored schema lexical value fails validation under the same-kind floating-point restriction selected by xsi:type. A compatible empty constraint still reports Unsupported pending schema-supplied value application. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-CONSTRAINT-ADOPTION.md)
+
+## Compatible floating-point child defaults under instance overrides - 7 December 2026
+
+Both facades expose the typed default on the admitted empty, non-nilled child route when the schema lexical form validates and denotes the declared value under the same-kind floating-point restriction selected by xsi:type. Detached export writes the retained schema text after any original comments or processing instructions, so the exported value still satisfies lexical patterns. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-DEFAULT-ADOPTION.md)
+
+## Compatible floating-point child fixed values under instance overrides - 7 December 2026
+
+Both facades expose a compatible schema-supplied fixed value on the admitted empty, non-nilled child override route. Detached export preserves the schema lexical form. Supplied contents retain their own spelling and must compare equal to the fixed value. [Scope and verification](schema-rc-readiness/FLOATING-OVERRIDE-FIXED-ADOPTION.md)
+
+## Optional fixed attributes on empty validation roots - 7 December 2026
+
+The existing attribute readers expose schema-supplied values for omitted optional unqualified local fixed uses of xs:int, xs:string and xs:boolean on admitted anonymous empty complex validation roots with directly declared attributes and without a group, schema default attributes, attribute wildcard or xsi:nil request. Detached export includes the retained schema lexical forms and preserves supplied attribute spelling. [Scope and verification](schema-rc-readiness/FIXED-ATTRIBUTE-OMISSION-ADOPTION.md)
+
+## Optional union defaults on simple-content children - 8 December 2026
+
+Both facades expose schema-supplied values for omitted optional local union attributes on the admitted named xs:string extension path. Assessment retains the original named union member selected during compilation. Detached export writes each schema lexical form on its own child and preserves existing supplied attributes. [Scope and verification](schema-rc-readiness/UNION-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Defaults on empty optional mixed roots - 8 December 2026
+
+Both facades expose the schema-supplied default for an empty root on the admitted optional mixed sequence. Detached export appends the value after original markup. Supplied character content and complete ordered child groups retain ordinary mixed-content assessment. [Scope and verification](schema-rc-readiness/OPTIONAL-MIXED-DEFAULT-ADOPTION.md)
+
+## Direct global xs:anySimpleType declarations - 8 December 2026
+
+A direct global xs:anySimpleType element declaration can retain a bounded lexical default alongside other assessable roots. The original component remains available. Assessment of the element itself remains Unsupported while the typed-value mapping is unresolved. [Scope and verification](schema-rc-readiness/ANY-SIMPLE-TYPE-DEFAULT-ADOPTION.md)
+
+## Unbounded references to simple-content children with optional IDs - 8 December 2026
+
+The admitted direct root sequence can use a sole unbounded global reference to an anonymous xs:string simple-content child with one unconstrained optional local xs:ID. The existing nested assessment limits such a sequence to 16 child values, and supplied IDs participate in validation-root identity checks. [Scope and verification](schema-rc-readiness/ID-UNBOUNDED-REFERENCE-ADOPTION.md)
+
+## Optional local ID defaults on referenced simple-content children - 8 December 2026
+
+Both facades expose the schema-supplied xs:ID on the admitted child route and export its retained lexical form. The validation-root ID table counts the default against the original owner, so collisions with supplied IDs or with defaults on other children report Invalid. [Scope and verification](schema-rc-readiness/ID-ATTRIBUTE-DEFAULT-ADOPTION.md)
+
+## Optional local ID defaults on named validation roots - 8 December 2026
+
+Both facades expose an omitted optional local ID default on the admitted named root with one required local xs:IDREF child. The default binds to the original root and detached export writes its lexical form. Supplied IDs take precedence, and unbound child references report Invalid. [Scope and verification](schema-rc-readiness/ROOT-ID-DEFAULT-ADOPTION.md)
+
+## Paired optional ID and IDREF defaults on named empty roots - 8 December 2026
+
+Both facades expose schema-supplied values for the admitted pair of optional local ID and IDREF defaults, and detached export writes both lexical forms on the root. Reference resolution uses supplied values when present and rejects unbound references. [Scope and verification](schema-rc-readiness/ROOT-ID-IDREF-DEFAULT-ADOPTION.md)
+
+## Optional local IDREFS defaults on anonymous empty roots - 8 December 2026
+
+Both facades expose the schema-supplied list through their attribute item readers on the admitted anonymous empty-root route. Validation checks each IDREF against the root table. Detached export writes the retained list spelling, and a supplied list takes precedence. [Scope and verification](schema-rc-readiness/IDREFS-DEFAULT-ADOPTION.md)
+
+## Multiple local ID defaults on a named nested owner - 8 December 2026
+
+Both facades expose the schema-supplied ID facts on the admitted nested shape with two local ID uses and two required IDREF children. The original child owns both bindings, and detached export writes both lexical forms on that child. Supplied IDs retain precedence. [Scope and verification](schema-rc-readiness/NESTED-MULTIPLE-ID-DEFAULT-ADOPTION.md)
+
+## Supplied fixed values on qualified named mixed roots - 8 December 2026
+
+Both facades enforce fixed-value equality on the admitted named mixed root with one optional local xs:byte particle. Supplied text and markup are preserved, and element children report Invalid. Empty-content application remains outside this assessment slice. [Scope and verification](schema-rc-readiness/NAMED-MIXED-FIXED-ADOPTION.md)
+
+## Fixed values on empty qualified named mixed roots - 8 December 2026
+
+Both facades apply the fixed value to empty content on the qualified named mixed root when its original type governs assessment. Detached export appends the schema-supplied text after original markup. Supplied contents retain the existing fixed-value checks. [Scope and verification](schema-rc-readiness/NAMED-MIXED-FIXED-APPLICATION-ADOPTION.md)
+
+## Single required choice over a named empty complex child - 8 December 2026
+
+Both facades assess the admitted single required choice branch through its named empty complex type and check the supplied local fixed xs:string attribute. The original child type and owner are preserved. [Scope and verification](schema-rc-readiness/SINGLE-COMPLEX-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType on qualified local fixed attributes - 8 December 2026
+
+Both facades assess supplied fixed attributes on the admitted named empty child route with canonical xs:anySimpleType identity. Bosak compares the schema and supplied lexical forms ordinally and exposes the XDM value as xs:untypedAtomic. [Scope and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional implicit fixed attributes on named children - 8 December 2026
+
+Both facades expose an omitted optional fixed value on the admitted qualified child attribute route. Detached export associates the schema-supplied value with the original attribute namespace and child. Required absence remains Invalid. [Scope and verification](schema-rc-readiness/IMPLICIT-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Grouped attributes on a single named choice branch - 8 December 2026
+
+Both facades assess the explicitly typed grouped choice shape. Supplied fixed text and optional global integer references on the root and child use the existing attribute checks and preserve their original declaration identities. [Scope and verification](schema-rc-readiness/ATTRIBUTE-GROUP-CHOICE-ADOPTION.md)
+
+## Implicit xs:anySimpleType in grouped choice attributes - 8 December 2026
+
+Both facades expose the supplied values of the admitted implicit local and group-declared attributes as xs:untypedAtomic under their canonical xs:anySimpleType declarations. Fixed lexical equality and both global references retain the existing checks. [Scope and verification](schema-rc-readiness/GROUPED-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Omitted optional grouped fixed attributes on named children - 8 December 2026
+
+Both facades expose the schema-supplied optional grouped fixed value on the admitted child route and export it with the original attribute namespace. Supplied attributes and markup are retained. [Scope and verification](schema-rc-readiness/GROUPED-FIXED-ATTRIBUTE-APPLICATION-ADOPTION.md)
+
+## Bounded two-item purchase-order sequence - 8 December 2026
+
+The admitted finite two-item purchase-order shape retains both addresses and their existing attribute checks. Its compile budget admits the 21-scalar schema maximum while retaining the existing node, depth and attribute ceilings. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-BOUNDED-ITEMS-ADOPTION.md)
+
+## Unbounded purchase-order items with explicit assessment capacity - 8 December 2026
+
+The qualified named item sequence retains the original unbounded declaration. Native assessment accepts up to two items while preserving ordinary order and value checks. A third matching item reports Unsupported for capacity. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-UNBOUNDED-ITEMS-ADOPTION.md)
+
+## Omitted optional fixed country on purchase-order addresses - 8 December 2026
+
+Both facades expose the schema-supplied xs:NMTOKEN country value on the admitted nested address route. Detached export writes the retained spelling on the corresponding address. Supplied country values still require fixed-value equality. [Scope and verification](schema-rc-readiness/PURCHASE-ORDER-COUNTRY-FIXED-ADOPTION.md)
+
+## Explicit lax suffix on a named empty-sequence type - 8 December 2026
+
+Both native facades accept a matching lax wildcard child on a named type with an explicit suffix and a bare empty sequence. A sibling using a closed type from an included document rejects extra children. Schema-document default inheritance for this shape remains pending. [Scope and specification pin](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Document-scoped default lax suffix - 8 December 2026
+
+A closed same-namespace catalog can apply a lax default suffix on a named empty-sequence type and a supported inline mixed root sequence from the declaring document. An included source may declare its own default. A default from the including document leaves types declared in an included source without a default closed. [Scope and upstream replay](schema-rc-readiness/DOCUMENT-SCOPED-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Direct catalog override of a named complex type - 8 December 2026
+
+A closed same-namespace catalog can replace a named complex type with a bare empty sequence through a single entry-schema override. The replacement uses the transformed target's default open content. The target's other declarations remain in scope. [Scope and replay](schema-rc-readiness/OVERRIDE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Repeated typed sequence through direct override - 8 December 2026
+
+A direct same-namespace override can replace a named complex type with a bare sequence of three required integer leaves. A sole unbounded local particle can use that named type under the existing nested assessment budget. Five occurrences fit this shape. A sixth reports Unsupported. [Scope and verification](schema-rc-readiness/OVERRIDE-TYPED-SEQUENCE-NEXT-CONTRACT.md)
+
+## Integer simple-type restriction through direct override - 8 December 2026
+
+A direct same-namespace closed-catalog override can replace one named simple type with a restriction of built-in xs:integer carrying a single maxInclusive facet. The replacement's QName bindings follow it into the target and the existing integer restriction compiler enforces the inclusive bound. [Scope and verification](schema-rc-readiness/OVERRIDE-INTEGER-FACET-NEXT-CONTRACT.md)
+
+## Named-type global element replacement through direct override - 8 December 2026
+
+A direct same-namespace closed-catalog override can replace one global element whose replacement supplies a name and a type reference in the same schema namespace. The normal global reference path applies the replacement type at each occurrence. [Scope and verification](schema-rc-readiness/OVERRIDE-GLOBAL-DATE-NEXT-CONTRACT.md)
+
+## Bounded recursive global section through direct override - 8 December 2026
+
+A single global element can declare a required string child, an optional unbounded reference to itself and a required decimal attribute. The same shape can replace a global declaration through direct same-namespace override. Assessment reuses the declaration at every level and allows three recursive owner levels and sixteen owners. Larger instances report Unsupported. [Scope and verification](schema-rc-readiness/OVERRIDE-RECURSIVE-SECTION-NEXT-CONTRACT.md)
+
+## Finite choice of named records or a NOTATION scalar - 8 December 2026
+
+A direct root choice can select a branch containing up to two occurrences of a named record with three required text-only anyType leaves and an optional NOTATION attribute, or a single scalar NOTATION branch. Both facades preserve the attribute owner paths of repeated records. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+## Unbounded record branch of a NOTATION choice - 8 December 2026
+
+The supported direct root choice also admits an unbounded named record branch. The existing nested scalar budget allows five three-leaf records and reports Unsupported at the sixth. A single scalar NOTATION branch remains an exclusive alternative. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+## Multi-declaration NOTATION choice through direct override - 8 December 2026
+
+A direct same-namespace closed-catalog override can replace two notation declarations, one NOTATION enumeration type and one root choice together. The replacements keep the surrounding target and entry declarations in scope. The choice uses the existing record assessment budget. [Scope and verification](schema-rc-readiness/OVERRIDE-NOTATION-CHOICE-NEXT-CONTRACT.md)
+
+## Named lax interleave with a bare empty sequence - 8 December 2026
+
+A supported named complex type with implicit lax interleave may explicitly contain a bare empty sequence. Both native facades preserve the original type and apply the existing wildcard namespace and assessment limits. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Named empty restriction of a lax interleave base - 8 December 2026
+
+A closed same-namespace catalog can apply a source-local default suffix to a separately named empty-sequence restriction of a named lax interleave type. The finite suffix namespace set must fit within the base wildcard, and the derived type keeps its base link. The restriction remains closed when its source default does not apply to empty content. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Direct redefine of a named lax interleave type - 8 December 2026
+
+A closed same-namespace catalog can redefine one included named lax interleave type through a bare empty-sequence restriction. Named references use the redefined type. Its derivation retains the anonymous original base, and the redefining document supplies the applicable default suffix. [Scope and verification](schema-rc-readiness/REDEFINE-OPEN-CONTENT-NEXT-CONTRACT.md)
+
+## Attribute-group self-reference through direct redefine - 8 December 2026
+
+A closed same-namespace catalog can redefine one attribute group by combining its original direct typed attribute uses with one group declared in the redefining document. The original namespace bindings and canonical uses are retained, and duplicate expanded-name checks apply to the resulting group. [Scope and verification](schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-NEXT-CONTRACT.md)
+
+## Direct integer enumeration redefine - 8 December 2026
+
+A closed same-namespace catalog can redefine one named xs:int enumeration through another integer enumeration. The original component remains the anonymous base in its source namespace, and the declared type enforces the narrower inherited value space. [Scope and verification](schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-NEXT-CONTRACT.md)
+
+## Two-level integer enumeration redefine - 8 December 2026
+
+A closed same-namespace catalog can apply two successive redefinitions of the same named xs:int enumeration. Both retained global roots use the final named type. The two original types remain anonymous in the derivation chain, and each restriction must stay within its immediate base enumeration. [Scope and verification](schema-rc-readiness/REDEFINE-INTEGER-CHAIN-NEXT-CONTRACT.md)
+
+## Named empty complex restriction with local attribute prohibition
+
+Both native facades can assess a named empty complex restriction that explicitly prohibits the sole optional unqualified local xs:string attribute inherited from its empty base. Omitting the attribute validates. Supplying it produces Invalid at the root or through a finite sequence with a global reference. Prohibiting the matching required attribute fails schema compilation. [Scope and adoption](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+
+## Unbounded singleton choice over a global reference
+
+Both native facades can assess a global root whose inline type consists of one unbounded choice referencing the named empty restriction with a prohibited local attribute. The choice accepts a group minimum of zero or one and assesses up to sixteen matching siblings. The seventeenth matching sibling exceeds representation capacity. The prohibited attribute remains invalid on any assessed child. [Scope and adoption](schema-rc-readiness/REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)
+
+### Direct redefine of an empty type with a prohibited attribute
+
+Both native catalog facades support the bounded no-namespace self-restriction that removes one optional unqualified string attribute. Global references use the redefined type. The original type remains private to the derivation. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
+
+### Single-field root identity-constraint pairs
+
+Both native catalog facades support a root key or unique constraint paired with a keyref over two distinct unbounded global references in a bare sequence. Assessment supports eight occurrences per particle. Selectors use a single name step with an optional descendant prefix, and fields select an unqualified string attribute or a required string child. Unprefixed XPath names select the local namespace. [Scope and replay](schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)
+
+### Two-field root key with an equivalent forward keyref
+
+The native catalog facades admit a two-string-field key over a no-namespace repeated table and a same-root keyref using the same selector and fields in the same order. Assessment permits up to sixteen owner elements and sixteen string children in total while preserving both schema maxima. [Scope and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
+
+### Scalar self-key with a qualified table keyref
+
+Both native catalog facades admit a scalar string self-key and a same-root keyref selecting a direct or descendant string row within the bounded named table profile. The table rows and keys share the sixteen-scalar assessment limit. [Scope and package replay](schema-rc-readiness/SCALAR-SELF-KEY-ADOPTION.md)
+
+### Local single-field key and unique over repeated owners
+
+Both native catalog facades admit a root key or unique with a local descendant selector and a local direct string child field on the bounded no-namespace repeated owner. Key fields must be present. Unique fields may be absent. Multiple field matches and duplicate string values produce Invalid. [Scope and replay](schema-rc-readiness/LOCAL-IDENTITY-PATH-ADOPTION.md)
+
+### Local string self-key
+
+Both native catalog facades admit a root key with a local descendant selector and a self field over the bounded repeated string reference. String comparison preserves whitespace. [Scope and replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-ADOPTION.md)
+
+### Typed self-unique over explicit anyType references
+
+Both native catalog facades admit a bounded unique self field over repeated no-namespace anyType leaves explicitly selected as built-in Boolean or Decimal. Matching lexical text in different admitted types remains distinct. Equivalent values within a type are duplicate fields. [Scope and replay](schema-rc-readiness/TYPED-SELF-UNIQUE-ADOPTION.md)

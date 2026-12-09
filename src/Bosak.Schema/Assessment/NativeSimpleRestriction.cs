@@ -55,6 +55,8 @@
 //                      | Charles Korthout | 0.41  | 06-12-2026     | Compile a direct enumeration restriction of NOTATION.                                    |
 //                      | Charles Korthout | 0.42  | 06-12-2026     | Allow one enumeration restriction of a direct NOTATION type.                             |
 //                      | Charles Korthout | 0.43  | 06-12-2026     | Compile the global unconditional integer type alternative.                               |
+//                      | Charles Korthout | 0.44  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
+//                      | Charles Korthout | 0.45  | 08-12-2026     | Retain the enclosing type namespace on its inline restriction base.                      |
 // ===========================================================================================================================================================
 
 using System.Xml.Linq;
@@ -85,7 +87,7 @@ internal sealed partial class NativeDecimalSchema
             Require(maxStringCharacters is not null, "Inline restriction bases require the opt-in native profile.", NativeDecimalUnsupportedReason.ValueType);
             Check(restriction.Attribute("base") is null && inlineBases.Length == 1 && ReferenceEquals(Elements(restriction)[0], inlineBases[0]),
                 "Restriction requires one leading inline base or a base attribute, not both.");
-            var inlineBase = CompileRestriction(inlineBases[0], null, "", limits, maxStringCharacters, patternCompilation, simple, inlineDepth + 1);
+            var inlineBase = CompileRestriction(inlineBases[0], null, namespaceUri, limits, maxStringCharacters, patternCompilation, simple, inlineDepth + 1);
             if (!inlineBase.IsCompound)
             {
                 var scalar = CompileAnonymousScalarBase(restriction, inlineBases[0], inlineBase, name, namespaceUri,
@@ -254,7 +256,13 @@ internal sealed partial class NativeDecimalSchema
         {
             Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
             var name = ResolveTypeName(declaration);
-            type = name == Xs + "decimal" ? decimalType : name == Xs + "string" ? stringType :
+            if (name == Xs + "anySimpleType")
+            {
+                Require(declaration.Attribute("fixed") is null,
+                    "Fixed values on direct anySimpleType declarations await typed value mapping.", NativeDecimalUnsupportedReason.ValueType);
+                type = AnyTypeCompilation(declaration).UseSimpleType();
+            }
+            else type = name == Xs + "decimal" ? decimalType : name == Xs + "string" ? stringType :
                 name == Xs + "boolean" ? booleanType : name == Xs + "integer" ? integerType : simple.GetValueOrDefault(name);
         }
         else

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ012",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\" default =\"abc\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idZ012/idZ012.i",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-retained-supplied-list",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\" default =\"abc\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "default-retained-supplied-list",
+        "instance": "<root drefs=\"abc\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-retained-matching-supplied-id",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"id\" type=\"xs:ID\"/>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\" default =\"abc\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "default-retained-matching-supplied-id",
+        "instance": "<root id=\"abc\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-retained-mismatching-supplied-id",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"id\" type=\"xs:ID\"/>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\" default =\"abc\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "default-retained-mismatching-supplied-id",
+        "instance": "<root id=\"xyz\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "default-removed-omitted",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "default-removed-omitted",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unbound-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "unbound-single",
+        "instance": "<root drefs=\"abc\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "unbound-multiple",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "unbound-multiple",
+        "instance": "<root drefs=\"abc xyz\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "empty-list",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "empty-list",
+        "instance": "<root drefs=\"\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "malformed-item",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "malformed-item",
+        "instance": "<root drefs=\"abc :bad\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "matching-one",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"id\" type=\"xs:ID\"/>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "matching-one",
+        "instance": "<root id=\"abc\" drefs=\"abc\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "matching-duplicate-after-collapse",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"id\" type=\"xs:ID\"/>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "matching-duplicate-after-collapse",
+        "instance": "<root id=\"abc\" drefs=\" abc   abc \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "one-unbound-item",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"id\" type=\"xs:ID\"/>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one-unbound-item",
+        "instance": "<root id=\"abc\" drefs=\"abc xyz\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "id-only",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"id\" type=\"xs:ID\"/>\r\n <xs:attribute name=\"drefs\" type=\"xs:IDREFS\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "id-only",
+        "instance": "<root id=\"abc\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-omitted",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:string\" default =\"abc\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "string-default-omitted",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "string-default-supplied",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ012.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\r\n<xs:element name=\"root\">\r\n<xs:complexType>\r\n <xs:attribute name=\"drefs\" type=\"xs:string\" default =\"abc\"/>\r\n</xs:complexType>\r\n</xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "string-default-supplied",
+        "instance": "<root drefs=\"abc\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
