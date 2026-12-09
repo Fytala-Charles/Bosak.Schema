@@ -20,3 +20,11 @@ This review records the existing hosted prerequisites. The current qualification
 The updated local package 0.56.0-beta.10.local.2 reproduces all final source outcomes. All 616 qualified build and test inputs and the package, DLL, package-consumer TRX and replay hashes were reverified before source delivery. The candidate passes 2,412 internal tests and 30,684 public consumer tests, with 30,684 passing independently in the fresh package-only run. The signed beta.9 public API and Core dependency identities are preserved. [Second checkpoint](BETA10-LOCAL2-QUALIFICATION.md)
 
 After the source review, the hosted controller needs the accepted source commit in the workflow and release script, version 0.56.0-beta.10, and exact counts of 2,412 internal and 30,684 package-only cases. The seal test also pins the combined count of 33,096. Check that the release tag resolves to the accepted source and that the source is on main before the preparation-only dispatch. Retain the previous dependency and legacy comparison pins for the hosted run.
+
+## Accepted source and preparation controller
+
+Source PR #179 merged as 0197a6d7ba912df011b6f13da8017760404526ef. Its tree 8b06b5d770487b4c00702a1d639a8a1576ef72fe matches the reviewed head, and the annotated source tag v0.56.0-beta.10 resolves to that accepted commit. Of the 616 qualified build and test inputs, 614 match the original checkout byte for byte. The other two are test sources that differ only by Git checkout line endings: NativeRecursiveSectionProofTests.cs and NativeUnionAttributeDefaultProofTests.cs.
+
+The preparation controller pins the accepted commit, version 0.56.0-beta.10, and the 2,412 internal and 30,684 package-only test counts. The legacy and published-alpha comparison pins and Core 1.86.0 dependencies remain as in the beta.9 controller. After this controller is accepted on main, use the default preparation dispatch with publication disabled, verify the hosted seal and replay both samples against the exact hosted DLL.
+
+[Source PR](https://github.com/Fytala-Charles/Bosak.Schema/pull/179)
