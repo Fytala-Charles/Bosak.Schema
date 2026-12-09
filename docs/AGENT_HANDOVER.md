@@ -2426,3 +2426,7 @@ The unbounded item implementation is pushed at d80170ce. The local candidate val
 ## Document-scoped suffix default open content preflight - 8 December 2026
 
 The two-level integer redefine is pushed in 29bc195e and brings the frozen sample to 45 matches in 79 cases. The local attZ001 probe isolates the prohibited attribute and unbounded global-reference choice across 48 observations. Next qualify the explicit prohibition under a separately named restriction. [Controls and next contract](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+
+## idH019 preflight
+
+The next bounded case is idH019. The original constraint order and tuple shape are refused, and two occurrence limits are visible with the constraints removed. [Preflight](schema-rc-readiness/IDENTITY-TUPLE-PREFLIGHT.md)
