@@ -68,6 +68,7 @@
 //                      | Charles Korthout | 0.54  | 09-12-2026     | Validate the bounded scalar choice union and self field.                                  |
 //                      | Charles Korthout | 0.55  | 09-12-2026     | Validate the locally bound complex integer unique field.                                  |
 //                      | Charles Korthout | 0.56  | 09-12-2026     | Accept optional include ID metadata without changing declaration binding.                 |
+//                      | Charles Korthout | 0.57  | 09-12-2026     | Bind a direct string minLength redefine to its original anonymous base.                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -245,10 +246,38 @@ internal sealed partial class NativeDecimalSchema
   Require(ResolveTypeName(originalRestriction, "base") == Xs + "int",
       "Integer enumeration redefine requires an original restriction of xs:int.",
       NativeDecimalUnsupportedReason.DeclarationShape);
-  BindAnonymousIntegerBase(redefinition, original);
+  BindAnonymousRedefineBase(redefinition, original);
  }
 
- private static void BindAnonymousIntegerBase(XElement redefinition, XElement original)
+ private static bool IsStringMinLengthRedefinition(XElement definition) =>
+  definition.Name == Xs + "simpleType" && Elements(definition) is [var restriction] &&
+  restriction.Name == Xs + "restriction" && restriction.Attribute("base") is not null &&
+  Elements(restriction) is [var minimum] && minimum.Name == Xs + "minLength";
+
+ private static XElement ReadStringMinLengthRedefinition(XElement definition)
+ {
+  Attributes(definition, "name");
+  var restriction = Single(definition, "restriction");
+  Attributes(restriction, "base");
+  var minimum = Single(restriction, "minLength");
+  Attributes(minimum, "value");
+  Require(Elements(minimum).Count == 0, "String minLength facet children are outside the profile.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  return restriction;
+ }
+
+ private static void BindOriginalRedefinedStringBase(XElement redefinition, XElement original)
+ {
+  Attributes(original, "name");
+  var restriction = Single(original, "restriction");
+  Attributes(restriction, "base");
+  Require(ResolveTypeName(restriction, "base") == Xs + "string" && Elements(restriction).Count == 0,
+      "String minLength redefine requires an unfaceted original restriction of xs:string.",
+      NativeDecimalUnsupportedReason.DeclarationShape);
+  BindAnonymousRedefineBase(redefinition, original);
+ }
+
+ private static void BindAnonymousRedefineBase(XElement redefinition, XElement original)
  {
   var anonymous = CopyRedefineComponent(original);
   anonymous.Attribute("name")!.Remove();
@@ -362,7 +391,7 @@ internal sealed partial class NativeDecimalSchema
      }
     }
     var redefinition = incomingRedefinition?.Declaration;
-    var chainedIntegerRedefine = redefinition?.Name == Xs + "simpleType" &&
+    var chainedIntegerRedefine = redefinition?.Name == Xs + "simpleType" && !IsStringMinLengthRedefinition(redefinition) &&
         incomingRedefinition!.OuterIntegerRestriction is null &&
         members.Where(IsCatalogComposition).ToArray() is [var inner] && inner.Name == Xs + "redefine" &&
         Elements(inner).Count != 0;
@@ -386,11 +415,16 @@ internal sealed partial class NativeDecimalSchema
       BindOriginalRedefinedAttributeUses(redefinition, basis, XName.Get(name, ns));
      else if (redefinition.Name == Xs + "simpleType")
      {
-      BindOriginalRedefinedIntegerBase(redefinition, basis);
-      if (incomingRedefinition!.OuterIntegerRestriction is { } outer)
+      if (IsStringMinLengthRedefinition(redefinition))
+       BindOriginalRedefinedStringBase(redefinition, basis);
+      else
       {
-       BindAnonymousIntegerBase(outer, redefinition);
-       redefinition = outer;
+       BindOriginalRedefinedIntegerBase(redefinition, basis);
+       if (incomingRedefinition!.OuterIntegerRestriction is { } outer)
+       {
+        BindAnonymousRedefineBase(outer, redefinition);
+        redefinition = outer;
+       }
       }
      }
      else if (NamedProhibitedAttributeRestriction(redefinition) is not null)
@@ -472,7 +506,11 @@ internal sealed partial class NativeDecimalSchema
         ValidateAttributeGroupRedefinition(declaration, members, ns);
        else if (declaration.Name == Xs + "simpleType")
        {
-        var restriction = ReadIntegerEnumerationRestriction(declaration);
+        var stringRedefinition = IsStringMinLengthRedefinition(declaration);
+        Require(!stringRedefinition || !chainedIntegerRedefine,
+            "Chained string redefine is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var restriction = stringRedefinition ? ReadStringMinLengthRedefinition(declaration) :
+            ReadIntegerEnumerationRestriction(declaration);
         Require(ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
             "Simple-type redefine must name its original type as the base.", NativeDecimalUnsupportedReason.DeclarationShape);
        }

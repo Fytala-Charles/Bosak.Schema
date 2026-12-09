@@ -392,3 +392,7 @@ The isolated unique001 candidate matches both unchanged originals and raises the
 ## Strict repeated catalog choice candidate
 
 The isolated candidate validates the original schC3 and schC4 catalogs and instances through both facades. The gap sample reaches 66 of 79 matches. [Scope and qualification](STRICT-REPEATED-CATALOG-CHOICE.md)
+
+## String minLength redefine with strict scalar choice
+
+The isolated schP2 candidate matches the unchanged original and raises the gap sample to 67 of 79 matches. [Scope and qualification](STRING-MINLENGTH-REDEFINE.md)
