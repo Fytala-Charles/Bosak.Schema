@@ -63,6 +63,7 @@
 //                      | Charles Korthout | 0.49  | 09-12-2026     | Preserve the local selector and self field for the typed unique route.                   |
 //                      | Charles Korthout | 0.50  | 09-12-2026     | Preserve the local selector and unqualified field for the attribute-key route.           |
 //                      | Charles Korthout | 0.51  | 09-12-2026     | Recognize the experimental qualified unique during catalog validation.                    |
+//                      | Charles Korthout | 0.52  | 09-12-2026     | Validate standalone table tuple paths during catalog assembly.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -522,7 +523,8 @@ internal sealed partial class NativeDecimalSchema
       var localSelfConstraint = localOwner is not null &&
           (IsLocalStringSelfKey(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
       var localAttributeKey = localOwner is not null && FindLocalAttributeKeyParticle(localOwner, constraint) is not null;
-      if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeKey)
+      var localTupleUnique = localOwner is not null && IsLocalTableTupleUnique(localOwner, constraint);
+      if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeKey || localTupleUnique)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
