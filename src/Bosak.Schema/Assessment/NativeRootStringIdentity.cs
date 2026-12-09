@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 09-12-2026     | Assess ordered string tuples with an equivalent same-root keyref.                        |
 //                      | Charles Korthout | 0.3   | 09-12-2026     | Bind a scalar self-key to direct or descendant table row references.                     |
+//                      | Charles Korthout | 0.4   | 09-12-2026     | Assess a standalone local key or unique with existing field cardinality rules.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,8 +26,46 @@ namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
     private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false);
-    private sealed record RootStringIdentityPair(RootStringField Key, RootStringField Reference, bool IsKey);
-    private RootStringIdentityPair? rootStringIdentityPair;
+    private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
+    private RootStringIdentity? rootStringIdentity;
+
+    private static bool IsLocalStringFieldConstraint(XElement complex, XElement constraint) =>
+        (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") &&
+        Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var owner] && IsUnboundedGlobalReference(owner) &&
+        Elements(constraint) is [var selector, var field] &&
+        selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
+        Collapse((string?)selector.Attribute("xpath") ?? "") is var selectorPath &&
+        selectorPath.StartsWith(".//", StringComparison.Ordinal) && IsLocalIdentityName(selectorPath[3..]) &&
+        IsLocalIdentityName(Collapse((string?)field.Attribute("xpath") ?? ""));
+
+    private static bool IsLocalIdentityName(string lexical)
+    {
+        if (lexical.Length == 0) return false;
+        try { return XmlConvert.VerifyNCName(lexical) == lexical; }
+        catch (XmlException) { return false; }
+    }
+
+    private static void CompileLocalStringFieldConstraint(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        Require(plan.boundedStringTable && complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The local key or unique requires a bounded string table and local XPath defaults.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        var field = ReadRootStringPath(members[1], allowDescendant: false, out _);
+        var owner = plan.Children[0];
+        Require(selector == owner.ExpandedName && field == owner.Container!.Children[0].ExpandedName &&
+            selector != field, "The local key or unique must select only the table owner and its string child.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(selector, field, false), null, constraint.Name == Xs + "key");
+    }
 
     private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
         XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
@@ -41,7 +80,7 @@ internal sealed partial class NativeDecimalSchema
         // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
         var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
         var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
-        plan.rootStringIdentityPair = new(keyField, referenceField, key.Name == Xs + "key");
+        plan.rootStringIdentity = new(keyField, referenceField, key.Name == Xs + "key");
     }
 
     private static void CompileScalarSelfKey(XElement element, XElement complex, XElement key, XElement reference,
@@ -67,7 +106,7 @@ internal sealed partial class NativeDecimalSchema
             rowName != scalar.ExpandedName && rowName != owner.ExpandedName,
             "The scalar key must select itself and the reference must select only the table row.",
             NativeDecimalUnsupportedReason.DeclarationShape);
-        plan.rootStringIdentityPair = new(new(keySelector, keySelector, false, IsSelf: true),
+        plan.rootStringIdentity = new(new(keySelector, keySelector, false, IsSelf: true),
             new(ownerSelector, rowName, false), IsKey: true);
     }
 
@@ -89,18 +128,17 @@ internal sealed partial class NativeDecimalSchema
         Check(identityNames.Add(keyName) && identityNames.Add(Name(reference)), "Duplicate identity-constraint name.");
         Check(ResolveTypeName(reference, "refer") == XName.Get(keyName, targetNamespace),
             "Key reference must name the key or unique constraint on the root.");
-        var ids = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var constraint in new[] { key, reference })
-        {
-            if (constraint.Attribute("id") is not { } id) continue;
-            var idValue = Collapse(id.Value);
-            try { XmlConvert.VerifyNCName(idValue); }
-            catch (XmlException)
-            {
-                throw new NativeProfileException(NativeOutcome.Invalid, "Invalid identity-constraint ID.");
-            }
-            Check(ids.Add(idValue), "Duplicate identity-constraint ID.");
-        }
+        var keyId = ReadIdentityConstraintId(key);
+        var referenceId = ReadIdentityConstraintId(reference);
+        Check(keyId is null || keyId != referenceId, "Duplicate identity-constraint ID.");
+    }
+
+    private static string? ReadIdentityConstraintId(XElement constraint)
+    {
+        if (constraint.Attribute("id") is not { } id) return null;
+        var idValue = Collapse(id.Value);
+        Check(IsLocalIdentityName(idValue), "Invalid identity-constraint ID.");
+        return idValue;
     }
 
     private sealed record RootStringTuple(XName Child, XName Attribute);
@@ -198,24 +236,25 @@ internal sealed partial class NativeDecimalSchema
         }
     }
 
-    private void AssessRootStringIdentityPair(XElement[] nodes, CancellationToken token)
+    private void AssessRootStringIdentity(XElement[] nodes, CancellationToken token)
     {
-        if (rootStringIdentityPair is not { } pair) return;
+        if (rootStringIdentity is not { } identity) return;
         var keys = new HashSet<string>(StringComparer.Ordinal);
         foreach (var node in nodes)
         {
             token.ThrowIfCancellationRequested();
-            if (node.Name != pair.Key.Selector) continue;
-            var value = ReadRootStringIdentityValue(node, pair.Key);
-            Check(value is not null || !pair.IsKey, "A selected key node has no field value.");
+            if (node.Name != identity.Key.Selector) continue;
+            var value = ReadRootStringIdentityValue(node, identity.Key);
+            Check(value is not null || !identity.IsKey, "A selected key node has no field value.");
             if (value is not null) Check(keys.Add(value), "Duplicate identity-constraint value.");
         }
 
+        if (identity.Reference is not { } reference) return;
         foreach (var node in nodes)
         {
             token.ThrowIfCancellationRequested();
-            if (node.Name != pair.Reference.Selector) continue;
-            var value = ReadRootStringIdentityValue(node, pair.Reference);
+            if (node.Name != reference.Selector) continue;
+            var value = ReadRootStringIdentityValue(node, reference);
             if (value is not null) Check(keys.Contains(value), "Key reference has no corresponding value.");
         }
     }

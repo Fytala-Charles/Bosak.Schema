@@ -153,6 +153,7 @@
 //                      | Charles Korthout | 0.137 | 09-12-2026     | Bind a bounded root identity pair over two unbounded global references.                       |
 //                      | Charles Korthout | 0.138 | 09-12-2026     | Bound repeated string table occurrences and compile the two-field key pair.              |
 //                      | Charles Korthout | 0.139 | 09-12-2026     | Share the bounded string table budget with the scalar key tail.                          |
+//                      | Charles Korthout | 0.140 | 09-12-2026     | Bind local key and unique constraints within the repeated string table budget.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -186,7 +187,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty || rootStringIdentityPair is not null || rootStringTuple is not null;
+        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -685,7 +686,13 @@ internal sealed partial class NativeDecimalSchema
                     };
                 }
                 else plan = Complex(complex, root);
-                if (constraints is [var constraint]) CompileRootIdentityConstraint(element!, complex, constraint, plan);
+                if (constraints is [var constraint])
+                {
+                    if (targetNamespace.Length == 0 && IsLocalStringFieldConstraint(complex, constraint))
+                        CompileLocalStringFieldConstraint(element!, complex, constraint, plan, identityNames);
+                    else
+                        CompileRootIdentityConstraint(element!, complex, constraint, plan);
+                }
                 else if (constraints is [var keyConstraint, var reference] && reference.Name == Xs + "keyref")
                 {
                     if (plan.boundedStringTable && plan.Children.Length == 2)
@@ -1185,6 +1192,9 @@ internal sealed partial class NativeDecimalSchema
                 !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null && alternative is null &&
                 members.Count == 1 && sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence);
             var allowExtendedComplex = directRootSequence && locals.Length == 1;
+            var localStringField = allowExtendedComplex && targetNamespace.Length == 0 &&
+                RootIdentityConstraints(complex.Parent!) is [var fieldConstraint] &&
+                IsLocalStringFieldConstraint(complex, fieldConstraint);
             var pairedComplexReferences = directRootSequence && locals.Length == 2 &&
                 locals.All(IsUnboundedGlobalReference);
             var tableAndKey = directRootSequence && targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals);
@@ -1201,7 +1211,7 @@ internal sealed partial class NativeDecimalSchema
             if (nestedReference is not null) admittedNestedReferences.Add(nestedReference);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
-                pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey);
+                pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -1231,7 +1241,7 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
             var boundedStringTable = tableAndKey || allowExtendedComplex && targetNamespace.Length == 0 &&
                 children is [{ MaxOccurs: int.MaxValue, Container: { } table }] &&
-                IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table);
+                IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table, localField: localStringField);
             if (boundedStringTable) complexCapacity = ScalarSequenceOccurrenceLimit;
             if (!boundedStringTable && allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
@@ -1920,7 +1930,7 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
-            bool pairedComplexReferences = false, bool tableAndKey = false)
+            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -1947,7 +1957,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
-                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey) is { } reference)
+                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -2178,7 +2188,7 @@ internal sealed partial class NativeDecimalSchema
         }
         if (plan.boundedStringTable)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
-                ScalarSequenceOccurrenceLimit);
+                ScalarSequenceOccurrenceLimit * plan.Children[0].Container!.AttributeUses.Length);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
         var depthLimit = plan.boundedDeepSequence ? 5 : 4;
         foreach (var child in plan.Children)
@@ -2431,7 +2441,7 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Check(index == nodes.Length, "Unexpected child or sequence order.");
-        plan.AssessRootStringIdentityPair(nodes, cancellationToken);
+        plan.AssessRootStringIdentity(nodes, cancellationToken);
         plan.AssessRootStringTuple(nodes, cancellationToken);
         if (plan.assertEvenIntegerChild)
             Check(states[^1].IntegerValue is { IsEven: true }, "Integer parity assertion evaluated false.");

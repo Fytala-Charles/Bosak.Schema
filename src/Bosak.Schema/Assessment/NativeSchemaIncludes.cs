@@ -58,6 +58,7 @@
 //                      | Charles Korthout | 0.44  | 09-12-2026     | Preserve original XPath namespace context for the root string identity pair.              |
 //                      | Charles Korthout | 0.45  | 09-12-2026     | Validate both original field paths in the bounded root string tuple.                     |
 //                      | Charles Korthout | 0.46  | 09-12-2026     | Validate original self and descendant field paths before catalog flattening.             |
+//                      | Charles Korthout | 0.47  | 09-12-2026     | Resolve the bounded standalone identity paths using local XPath defaults.                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -511,10 +512,13 @@ internal sealed partial class NativeDecimalSchema
           identityMembers.Skip(1).Any(field => field.Name != Xs + "field")) continue;
       var isKeyReference = constraint.Name == Xs + "keyref";
       if (isKeyReference && constraint.Attribute("refer") is not null) _ = ResolveTypeName(constraint, "refer");
-      if (stringIdentityPair)
+      var localStringField = ns.Length == 0 && rootConstraints.Length == 1 &&
+          member.Element(Xs + "complexType") is { } localOwner &&
+          IsLocalStringFieldConstraint(localOwner, constraint);
+      if (stringIdentityPair || localStringField)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
-           "The root string identity pair requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+           "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
         if (!scalarSelfKey || isKeyReference || !IsRootSelfField(field))

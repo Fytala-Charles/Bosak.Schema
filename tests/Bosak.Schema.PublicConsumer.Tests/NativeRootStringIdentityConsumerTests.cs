@@ -15,6 +15,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.2   | 09-12-2026     | Cover forward keyrefs, two-field tuples and nested occurrence limits.                      |
 //                      | Charles Korthout | 0.3   | 09-12-2026     | Cover scalar self-key, direct and descendant references and shared limits.               |
+//                      | Charles Korthout | 0.4   | 09-12-2026     | Cover local key and unique fields over repeated string owners.                            |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -159,6 +160,51 @@ public sealed class NativeRootStringIdentityConsumerTests
             <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
             <xs:attribute name="col" type="xs:string"/>
           </xs:complexType>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks absent, singleton, repeated and duplicate local string fields.</summary>
+    /// <param name="category">Key or unique constraint.</param>
+    /// <param name="children">Owner elements and field values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("key", "<owner><value>a</value></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "<owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner/>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "<owner><value>a</value><value>b</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner><value>a</value><value>b</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner><value>a</value></owner><owner><value>a</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "<owner><value>a</value></owner><owner><value>a</value></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "<owner><value>a</value></owner><owner><value> a </value></owner>", NativeSchemaOutcome.Valid)]
+    public void AssessesLocalStringField(string category, string children, NativeSchemaOutcome expected) =>
+        AssessCatalog("https://example.test/local-field.xsd", LocalFieldSchema(category), $"<root>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks the assessment boundary for repeated owners and field nodes.</summary>
+    /// <param name="count">Number of owner elements and string values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsLocalStringField(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<owner><value>{i}</value></owner>"));
+        AssessesLocalStringField("unique", children, expected);
+    }
+
+    private static string LocalFieldSchema(string category) => $$"""
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence><xs:element ref="owner" maxOccurs="unbounded"/></xs:sequence></xs:complexType>
+            <xs:{{category}} name="values" id="constraint">
+              <xs:selector xpath=".//owner"/><xs:field xpath="value"/>
+            </xs:{{category}}>
+          </xs:element>
+          <xs:element name="owner"><xs:complexType>
+            <xs:sequence><xs:element name="value" type="xs:string" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="first" type="xs:string"/>
+            <xs:attribute name="second" type="xs:string"/>
+          </xs:complexType></xs:element>
         </xs:schema>
         """;
 

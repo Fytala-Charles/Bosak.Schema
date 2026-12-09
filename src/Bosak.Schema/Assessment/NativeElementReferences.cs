@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.23  | 09-12-2026     | Recognize bounded paired references to closed string containers.                         |
 //                      | Charles Korthout | 0.24  | 09-12-2026     | Admit an unbounded reference to a closed string table.                                   |
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Recognize the qualified named string table in the bounded mixed sequence.                |
+//                      | Charles Korthout | 0.26  | 09-12-2026     | Admit optional repeated string fields and two attributes in the local identity route.    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -136,7 +137,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -162,7 +163,8 @@ internal sealed partial class NativeDecimalSchema
   var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan)) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
-    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true));
+    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
+    allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -170,18 +172,19 @@ internal sealed partial class NativeDecimalSchema
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
 
- private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false) =>
+ private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
   (named ? plan.Root is { NamespaceUri.Length: > 0, Type.Name: not null } :
       plan.Root is { NamespaceUri: "", Type.Name: null }) &&
-  plan.Children is [{ MinOccurs: 1, MaxOccurs: int.MaxValue, IsNillable: false,
+  plan.Children is [{ MinOccurs: 0 or 1, MaxOccurs: int.MaxValue, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
-  child.NamespaceUri == plan.Root.NamespaceUri && ReferenceEquals(child, child.CanonicalDeclaration) &&
+  (localField || child.MinOccurs == 1) && child.NamespaceUri == plan.Root.NamespaceUri && ReferenceEquals(child, child.CanonicalDeclaration) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
-  plan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
-      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
-  ReferenceEquals(attribute, attribute.CanonicalDeclaration) &&
+  (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&
+  plan.AttributeUses.All(attribute => attribute is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+      ReferenceEquals(attribute, attribute.CanonicalDeclaration)) &&
   plan.ChoiceMinimum is null && plan.AllMinimum is null && plan.AttributeWildcard is null &&
   plan.OptionalElementWildcard is null && plan.Interleave is null && plan.StrictSuffix is null &&
   plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&

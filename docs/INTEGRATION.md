@@ -2140,3 +2140,7 @@ The native catalog facades admit a two-string-field key over a no-namespace repe
 ### Scalar self-key with a qualified table keyref
 
 Both native catalog facades admit a scalar string self-key and a same-root keyref selecting a direct or descendant string row within the bounded named table profile. The table rows and keys share the sixteen-scalar assessment limit. [Scope and package replay](schema-rc-readiness/SCALAR-SELF-KEY-ADOPTION.md)
+
+### Local single-field key and unique over repeated owners
+
+Both native catalog facades admit a root key or unique with a local descendant selector and a local direct string child field on the bounded no-namespace repeated owner. Key fields must be present. Unique fields may be absent. Multiple field matches and duplicate string values produce Invalid. [Scope and replay](schema-rc-readiness/LOCAL-IDENTITY-PATH-ADOPTION.md)

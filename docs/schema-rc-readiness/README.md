@@ -340,3 +340,7 @@ Both original cases now match against the exact local beta.10 package. The gap-f
 ## Beta.10 hosted review and local identity path preflight
 
 The local beta.10 source checkpoint is pushed. Hosted preparation requires source acceptance and updated controller pins. The paired preflight isolates the prefixed-child guard and both occurrence limits in idG008 and idF005. [Hosted review](BETA10-HOSTED-REVIEW.md) [Paired preflight](LOCAL-IDENTITY-PATH-PREFLIGHT.md)
+
+## Local single-field key and unique candidate
+
+The original idG008 and idF005 cases now match both facades. The gap-focused source replay reaches 53 matches in 79 cases. [Scope and replay](LOCAL-IDENTITY-PATH-ADOPTION.md)
