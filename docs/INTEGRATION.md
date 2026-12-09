@@ -2152,3 +2152,7 @@ Both native catalog facades admit a root key with a local descendant selector an
 ### Typed self-unique over explicit anyType references
 
 Both native catalog facades admit a bounded unique self field over repeated no-namespace anyType leaves explicitly selected as built-in Boolean or Decimal. Matching lexical text in different admitted types remains distinct. Equivalent values within a type are duplicate fields. [Scope and replay](schema-rc-readiness/TYPED-SELF-UNIQUE-ADOPTION.md)
+
+### Local attribute key over nillable empty owners
+
+Both native catalog facades admit a root key selecting repeated empty owners and their optional unqualified string attribute. A selected owner must supply the key attribute, including when nilled. Assessment permits up to sixteen owners and preserves the unbounded schema maximum. [Scope and replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-ADOPTION.md)

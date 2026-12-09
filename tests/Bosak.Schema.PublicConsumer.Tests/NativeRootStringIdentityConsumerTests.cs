@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4   | 09-12-2026     | Cover local key and unique fields over repeated string owners.                            |
 //                      | Charles Korthout | 0.5   | 09-12-2026     | Cover repeated standalone string self-keys and value equality.                           |
 //                      | Charles Korthout | 0.6   | 09-12-2026     | Verify typed self-unique equality and nested anyType boundaries.                         |
+//                      | Charles Korthout | 0.7   | 09-12-2026     | Verify local attribute keys on repeated nillable empty owners.                            |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -284,6 +285,53 @@ public sealed class NativeRootStringIdentityConsumerTests
     {
         var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<uid xsi:type='xs:decimal'>{i}</uid>"));
         AssessesTypedSelfUnique(children, expected);
+    }
+
+    /// <summary>Checks attribute-key membership and validation on nilled and non-nilled owners.</summary>
+    /// <param name="children">Instance owners and their optional key attributes.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<owner val='1'/><owner val='11'/>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner val='1'/><owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner val='1'/><owner val='1'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner val='1'/><owner val=' 1 '/>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner xsi:nil='true' val='1'/>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner xsi:nil='true'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner xsi:nil='true' val='1'/><owner val='1'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner xsi:nil='true' val='1' extra='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner xsi:nil='true' val='1'>x</owner>", NativeSchemaOutcome.Invalid)]
+    public void AssessesNillableAttributeKey(string children, NativeSchemaOutcome expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="owner" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:key name="values" id="constraint">
+                  <xs:selector xpath=".//owner"/><xs:field xpath="@val"/>
+                </xs:key>
+              </xs:element>
+              <xs:element name="owner" nillable="true">
+                <xs:complexType><xs:attribute name="val" type="xs:string"/></xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        const string start = "<root xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>";
+        AssessCatalog("https://example.test/attribute-key.xsd", schema, $"{start}{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+    }
+
+    /// <summary>Checks the maximum admitted number of empty complex owners.</summary>
+    /// <param name="count">Number of owner elements with distinct values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsNillableAttributeKey(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<owner val='{i}'/>"));
+        AssessesNillableAttributeKey(children, expected);
     }
 
     private static void AssessCatalog(string uri, string schema, string xml,

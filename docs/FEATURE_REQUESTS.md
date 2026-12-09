@@ -1890,3 +1890,5 @@ REQ-009 remains In Progress. Bounded local single-field key and unique support a
 REQ-009 remains In Progress. Bounded repeated string self-key support admits the original idL026 fixture. [Scope and replay](schema-rc-readiness/LOCAL-STRING-SELF-KEY-ADOPTION.md)
 
 REQ-009 remains In Progress. Bounded nested typed self-unique support admits the original idF012 fixture. [Scope and replay](schema-rc-readiness/TYPED-SELF-UNIQUE-ADOPTION.md)
+
+REQ-009 remains In Progress. The bounded local attribute key admits the original idG009 outcome. [Scope and replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-ADOPTION.md)

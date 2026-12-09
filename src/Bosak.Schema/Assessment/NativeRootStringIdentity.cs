@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 09-12-2026     | Assess a standalone local key or unique with existing field cardinality rules.           |
 //                      | Charles Korthout | 0.5   | 09-12-2026     | Bind a local standalone key to an explicit repeated string self field.                   |
 //                      | Charles Korthout | 0.6   | 09-12-2026     | Bind and compare boolean and exact decimal values in a local self-unique.                |
+//                      | Charles Korthout | 0.7   | 09-12-2026     | Bind one local attribute key over the original empty owner.                              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -42,6 +43,47 @@ internal sealed partial class NativeDecimalSchema
         Collapse((string?)selector.Attribute("xpath") ?? "") is var selectorPath &&
         selectorPath.StartsWith(".//", StringComparison.Ordinal) && IsLocalIdentityName(selectorPath[3..]) &&
         IsLocalIdentityName(Collapse((string?)field.Attribute("xpath") ?? ""));
+
+    private static XElement? FindLocalAttributeKeyParticle(XElement complex, XElement constraint)
+    {
+        if (constraint.Name != Xs + "key" || Elements(complex) is not [var sequence] ||
+            sequence.Name != Xs + "sequence" || Elements(sequence) is not [var owner] ||
+            !IsUnboundedGlobalReference(owner) || Elements(constraint) is not [var selector, var field] ||
+            selector.Name != Xs + "selector" || field.Name != Xs + "field")
+            return null;
+
+        var selectorPath = Collapse((string?)selector.Attribute("xpath") ?? "");
+        var fieldPath = Collapse((string?)field.Attribute("xpath") ?? "");
+        return selectorPath.StartsWith(".//", StringComparison.Ordinal) && IsLocalIdentityName(selectorPath[3..]) &&
+            fieldPath.StartsWith('@') && IsLocalIdentityName(fieldPath[1..]) ? owner : null;
+    }
+
+    private static bool AdmitsLocalAttributeKeyOwner(NativeDecimalSchema owner) =>
+        owner.Root is { NamespaceUri: "", ValueConstraint: null, Type: { Name: null, EmptyContent: true, MixedContent: false } } &&
+        owner.Children.IsEmpty && owner.AttributeWildcard is null && owner.structuralAssertions.IsEmpty &&
+        owner.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+        ReferenceEquals(attribute, attribute.CanonicalDeclaration);
+
+    private static void CompileLocalAttributeKey(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        _ = ReadIdentityConstraintId(constraint);
+        var members = Elements(constraint);
+        var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
+        var field = ReadRootStringPath(members[1], allowDescendant: false, out var isAttribute);
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            plan.Children is [{ MaxOccurs: int.MaxValue, Container: { } container } owner] &&
+            AdmitsLocalAttributeKeyOwner(container) && selector == owner.ExpandedName &&
+            isAttribute && field == container.AttributeUses[0].ExpandedName && owner.SubstitutionMembers.IsEmpty,
+            "The local attribute key requires its original repeated empty owner and unqualified string attribute.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(selector, field, true), null, IsKey: true);
+    }
 
     private static bool IsLocalIdentityName(string lexical)
     {

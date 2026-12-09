@@ -156,6 +156,7 @@
 //                      | Charles Korthout | 0.140 | 09-12-2026     | Bind local key and unique constraints within the repeated string table budget.           |
 //                      | Charles Korthout | 0.141 | 09-12-2026     | Route a bounded local string self-key into identity assessment.                          |
 //                      | Charles Korthout | 0.142 | 09-12-2026     | Assess typed scalar leaves under the bounded repeated self-unique sequence.              |
+//                      | Charles Korthout | 0.143 | 09-12-2026     | Bind local attribute keys and assess declared attributes on admitted nilled owners.      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -551,6 +552,13 @@ internal sealed partial class NativeDecimalSchema
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
         var identityNames = new HashSet<string>(StringComparer.Ordinal);
+        var attributeKeyOwners = new HashSet<XName>();
+        if (targetNamespace.Length == 0)
+            foreach (var declaration in declarations)
+                if (RootIdentityConstraints(declaration) is [var identity] &&
+                    declaration.Element(Xs + "complexType") is { } shape &&
+                    FindLocalAttributeKeyParticle(shape, identity) is { } owner)
+                    attributeKeyOwners.Add(ResolveTypeName(owner, "ref"));
         var admittedNestedReferences = new HashSet<XElement>();
         var affiliations = new Dictionary<XName, XName[]>();
         var restrictionFinal = new HashSet<XName>();
@@ -647,7 +655,11 @@ internal sealed partial class NativeDecimalSchema
                 "Final is supported only on global simple element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || element!.Attribute("block") is null,
                 "Block is supported only on global simple or anyType element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
-            Require(scalarRoot is not null || !ReadNillable(element!), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var nillableEmptyOwner = scalarRoot is null && ReadNillable(element!) && attributeKeyOwners.Contains(key) &&
+                element!.Attribute("type") is null && Elements(element) is [var ownerType] &&
+                ownerType.Name == Xs + "complexType";
+            Require(scalarRoot is not null || !ReadNillable(element!) || nillableEmptyOwner,
+                "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             var hasNamedFixed = element!.Attribute("type") is not null &&
                 element.Attribute("fixed") is not null && element.Attribute("default") is null;
             Require(scalarRoot is not null || !HasValueConstraint(element) || hasNamedFixed ||
@@ -673,7 +685,8 @@ internal sealed partial class NativeDecimalSchema
                 var constraints = RootIdentityConstraints(element!);
                 var complex = constraints.Length == 0 ? Single(element!, "complexType") : element!.Element(Xs + "complexType")!;
                 Attributes(complex, "mixed", "defaultAttributesApply");
-                var root = new NativeDeclaration(name, MixedComplexType(complex, null, targetNamespace), 1, 1, targetNamespace);
+                var root = new NativeDeclaration(name, MixedComplexType(complex, null, targetNamespace), 1, 1, targetNamespace)
+                    { IsNillable = nillableEmptyOwner };
                 if (Elements(schema).Count == 1 && schema.Attribute("defaultAttributes") is null &&
                     ReadOptionalGlobalSelfReference(element, targetNamespace) is { } recursive)
                 {
@@ -688,9 +701,14 @@ internal sealed partial class NativeDecimalSchema
                     };
                 }
                 else plan = Complex(complex, root);
+                Require(!nillableEmptyOwner || AdmitsLocalAttributeKeyOwner(plan),
+                    "The nillable attribute-key owner must be an empty type with one optional string attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
                 if (constraints is [var constraint])
                 {
-                    if (targetNamespace.Length == 0 && IsLocalTypedSelfUnique(complex, constraint))
+                    if (targetNamespace.Length == 0 && FindLocalAttributeKeyParticle(complex, constraint) is not null)
+                        CompileLocalAttributeKey(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && IsLocalTypedSelfUnique(complex, constraint))
                         CompileLocalTypedSelfUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalStringSelfKey(complex, constraint))
                         CompileLocalStringSelfKey(element!, complex, constraint, plan, identityNames);
@@ -1204,6 +1222,9 @@ internal sealed partial class NativeDecimalSchema
             var allowTypedSelfUnique = allowExtendedComplex && targetNamespace.Length == 0 &&
                 RootIdentityConstraints(complex.Parent!) is [var typedConstraint] &&
                 IsLocalTypedSelfUnique(complex, typedConstraint);
+            var allowLocalAttributeKey = allowExtendedComplex && targetNamespace.Length == 0 &&
+                RootIdentityConstraints(complex.Parent!) is [var attributeKey] &&
+                FindLocalAttributeKeyParticle(complex, attributeKey) is not null;
             var pairedComplexReferences = directRootSequence && locals.Length == 2 &&
                 locals.All(IsUnboundedGlobalReference);
             var tableAndKey = directRootSequence && targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals);
@@ -1220,7 +1241,8 @@ internal sealed partial class NativeDecimalSchema
             if (nestedReference is not null) admittedNestedReferences.Add(nestedReference);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
-                pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique);
+                pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
+                allowLocalAttributeKey: allowLocalAttributeKey);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -1251,8 +1273,8 @@ internal sealed partial class NativeDecimalSchema
             var boundedStringTable = tableAndKey || allowExtendedComplex && targetNamespace.Length == 0 &&
                 children is [{ MaxOccurs: int.MaxValue, Container: { } table }] &&
                 IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table, localField: localStringField);
-            if (boundedStringTable || allowTypedSelfUnique) complexCapacity = ScalarSequenceOccurrenceLimit;
-            if (!boundedStringTable && allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
+            if (boundedStringTable || allowTypedSelfUnique || allowLocalAttributeKey) complexCapacity = ScalarSequenceOccurrenceLimit;
+            if (!boundedStringTable && !allowLocalAttributeKey && allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
             {
                 var budget = NestedBudget(repeated, cancellationToken);
@@ -1939,7 +1961,7 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
-            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false)
+            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -1967,7 +1989,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
                     allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
-                    allowTypedSelfUnique: allowTypedSelfUnique) is { } reference)
+                    allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -2257,7 +2279,8 @@ internal sealed partial class NativeDecimalSchema
         Require(isRoot || !plan.HasRootIdentityConstraint,
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
-        if (NilledState(element, declaration, effectiveType) is { } nilled)
+        var nilled = NilledState(element, declaration, effectiveType);
+        if (nilled is not null && !effectiveType.EmptyContent)
         {
             var ownerIndex = states.Count;
             states.Add(nilled);
@@ -2301,6 +2324,11 @@ internal sealed partial class NativeDecimalSchema
                 }
                 AssessStrictAttributeExtras(element, plan, attributes, ownerPath, states.Count, cancellationToken, patternBudget);
             }
+        }
+        if (nilled is not null)
+        {
+            states.Add(nilled);
+            return;
         }
         if (plan.Root.Type.ContentType is { } contentType)
         {

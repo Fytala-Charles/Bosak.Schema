@@ -151,6 +151,7 @@
 //                      | Charles Korthout | 1.108 | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 1.109 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      | Charles Korthout | 1.112 | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
+//                      | Charles Korthout | 1.113 | 09-12-2026     | Preserve nillability when compiling the admitted empty owner declaration.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -491,7 +492,13 @@ internal sealed partial class NativeDecimalSchema
                 complex.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
                 attributeMembers.All(a => a.Name == Xs + "attribute" && a.Attribute("ref") is null)
         };
-        return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits) { AttributeUses = uses, NestedProfile = true, structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken) };
+        return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri)
+            { IsNillable = root.IsNillable }, [], [], limits)
+        {
+            AttributeUses = uses,
+            NestedProfile = true,
+            structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken)
+        };
     }
 
     private static NativeDecimalSchema CompileComplexCore(XElement complex, NativeDeclaration root, bool hasStrictSuffix,
