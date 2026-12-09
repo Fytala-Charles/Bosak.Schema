@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 09-12-2026     | Bind a local standalone key to an explicit repeated string self field.                   |
 //                      | Charles Korthout | 0.6   | 09-12-2026     | Bind and compare boolean and exact decimal values in a local self-unique.                |
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Bind one local attribute key over the original empty owner.                              |
+//                      | Charles Korthout | 0.8   | 09-12-2026     | Experiment with a qualified named table unique.                                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -343,6 +344,49 @@ internal sealed partial class NativeDecimalSchema
                 : container.Children is [var terminal] && terminal.ExpandedName == fieldName,
             "The field must name the admitted string attribute or child.", NativeDecimalUnsupportedReason.DeclarationShape);
         return new(selectorName, fieldName, isAttribute);
+    }
+
+    private static bool IsQualifiedTableUnique(XElement complex, XElement constraint, string targetNamespace) =>
+        targetNamespace.Length != 0 && constraint.Name == Xs + "unique" &&
+        Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var particle] && IsUnboundedGlobalReference(particle) &&
+        Elements(constraint) is [var selector, var field] &&
+        selector.Name == Xs + "selector" && field.Name == Xs + "field";
+
+    private static RootStringField ReadQualifiedTableUniqueField(XElement constraint)
+    {
+        var members = Elements(constraint);
+        Attributes(members[0], "xpath");
+        Attributes(members[1], "xpath");
+        Require(Elements(members[0]).Count == 0 && Elements(members[1]).Count == 0,
+            "The table unique requires simple XPath steps.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return new(ResolveIdentityConstraintName(members[0], allowDescendantSelector: true),
+            ResolveIdentityConstraintName(members[1], allowChildAxis: true), IsAttribute: false);
+    }
+
+    private static void CompileQualifiedTableUnique(XElement element, XElement complex, XElement constraint,
+        NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        Attributes(element, "name");
+        Attributes(complex);
+        Attributes(constraint, "name", "id");
+        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+        if (constraint.Attribute("id") is { } id)
+        {
+            try { XmlConvert.VerifyNCName(Collapse(id.Value)); }
+            catch (XmlException)
+            {
+                throw new NativeProfileException(NativeOutcome.Invalid, "Invalid identity-constraint ID.");
+            }
+        }
+
+        var field = ReadQualifiedTableUniqueField(constraint);
+        Require(plan.boundedStringTable &&
+            plan.Children is [{ Container: { } table } owner] && owner.ExpandedName == field.Selector &&
+            table.Children is [var row] && row.ExpandedName == field.Name,
+            "Unique must select the admitted qualified table and row.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(field, null, IsKey: false);
     }
 
     private static XName ReadRootStringPath(XElement host, bool allowDescendant, out bool isAttribute)

@@ -157,6 +157,7 @@
 //                      | Charles Korthout | 0.141 | 09-12-2026     | Route a bounded local string self-key into identity assessment.                          |
 //                      | Charles Korthout | 0.142 | 09-12-2026     | Assess typed scalar leaves under the bounded repeated self-unique sequence.              |
 //                      | Charles Korthout | 0.143 | 09-12-2026     | Bind local attribute keys and assess declared attributes on admitted nilled owners.      |
+//                      | Charles Korthout | 0.144 | 09-12-2026     | Experiment with bounded qualified child-axis uniqueness.                                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -441,13 +442,14 @@ internal sealed partial class NativeDecimalSchema
         return reference;
     }
 
-    private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false, bool allowSelfStep = false)
+    private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false, bool allowSelfStep = false, bool allowChildAxis = false)
     {
         var path = (string?)host.Attribute("xpath") ?? "";
         Require(path.Length <= 256, "Identity constraint path capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var token = Collapse(path);
         if (allowDescendantSelector && token.StartsWith(".//", StringComparison.Ordinal)) token = token[3..];
         if (allowSelfStep && token.StartsWith("./", StringComparison.Ordinal)) token = token[2..];
+        if (allowChildAxis && token.StartsWith("child::", StringComparison.Ordinal)) token = token[7..];
         var parts = token.Split(':');
         Require(parts.Length == 2, "Identity constraint path must name a prefixed child.", NativeDecimalUnsupportedReason.DeclarationShape);
         try
@@ -706,7 +708,9 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 if (constraints is [var constraint])
                 {
-                    if (targetNamespace.Length == 0 && FindLocalAttributeKeyParticle(complex, constraint) is not null)
+                    if (IsQualifiedTableUnique(complex, constraint, targetNamespace))
+                        CompileQualifiedTableUnique(element!, complex, constraint, plan, identityNames);
+                    else if (targetNamespace.Length == 0 && FindLocalAttributeKeyParticle(complex, constraint) is not null)
                         CompileLocalAttributeKey(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && IsLocalTypedSelfUnique(complex, constraint))
                         CompileLocalTypedSelfUnique(element!, complex, constraint, plan, identityNames);
@@ -1227,6 +1231,9 @@ internal sealed partial class NativeDecimalSchema
                 FindLocalAttributeKeyParticle(complex, attributeKey) is not null;
             var pairedComplexReferences = directRootSequence && locals.Length == 2 &&
                 locals.All(IsUnboundedGlobalReference);
+            var qualifiedTableUnique = allowExtendedComplex && schema.Attribute("xpathDefaultNamespace") is null &&
+                RootIdentityConstraints(complex.Parent!) is [var tableConstraint] &&
+                IsQualifiedTableUnique(complex, tableConstraint, targetNamespace);
             var tableAndKey = directRootSequence && targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals);
             var sharedBudget = !pairedComplexReferences && !tableAndKey && directRootSequence && locals.Length == 2 &&
                 locals.Any(HasExtendedSequenceMaximum);
@@ -1242,7 +1249,7 @@ internal sealed partial class NativeDecimalSchema
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
-                allowLocalAttributeKey: allowLocalAttributeKey);
+                allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -1270,7 +1277,9 @@ internal sealed partial class NativeDecimalSchema
                     scalarKey.LocalTypeAlternatives.IsEmpty && ReferenceEquals(scalarKey, scalarKey.CanonicalDeclaration),
                     "The string table requires a qualified local string key particle.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
-            var boundedStringTable = tableAndKey || allowExtendedComplex && targetNamespace.Length == 0 &&
+            var boundedQualifiedTable = qualifiedTableUnique && children is [{ Container: { } qualifiedTable }] &&
+                AdmitsUnboundedStringTable(qualifiedTable, named: true);
+            var boundedStringTable = tableAndKey || boundedQualifiedTable || allowExtendedComplex && targetNamespace.Length == 0 &&
                 children is [{ MaxOccurs: int.MaxValue, Container: { } table }] &&
                 IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table, localField: localStringField);
             if (boundedStringTable || allowTypedSelfUnique || allowLocalAttributeKey) complexCapacity = ScalarSequenceOccurrenceLimit;
@@ -1961,7 +1970,7 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
-            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false)
+            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -1988,7 +1997,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
-                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
+                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey || qualifiedTableUnique, allowLocalStringField: localStringField,
                     allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey) is { } reference)
                 {
                     RegisterNames(reference);
