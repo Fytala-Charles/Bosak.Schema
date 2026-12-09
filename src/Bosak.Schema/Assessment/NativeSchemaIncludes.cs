@@ -55,6 +55,7 @@
 //                      | Charles Korthout | 0.35  | 08-12-2026     | Admit direct overrides of integer upper-bound restrictions.                             |
 //                      | Charles Korthout | 0.36  | 08-12-2026     | Admit a direct global element override using a same-namespace type.                      |
 //                      | Charles Korthout | 0.43  | 09-12-2026     | Bind a prohibited-attribute redefine to its private original type.                       |
+//                      | Charles Korthout | 0.44  | 09-12-2026     | Preserve original XPath namespace context for the root string identity pair.              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -497,13 +498,23 @@ internal sealed partial class NativeDecimalSchema
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
      }
-     foreach (var constraint in RootIdentityConstraints(member))
+     var rootConstraints = RootIdentityConstraints(member);
+     var stringIdentityPair = rootConstraints is [_, var pairedReference] && pairedReference.Name == Xs + "keyref";
+     foreach (var constraint in rootConstraints)
      {
       var identityMembers = Elements(constraint);
       if (identityMembers.Count is not (2 or 3) || identityMembers[0].Name != Xs + "selector" ||
           identityMembers.Skip(1).Any(field => field.Name != Xs + "field")) continue;
       var isKeyReference = constraint.Name == Xs + "keyref";
       if (isKeyReference && constraint.Attribute("refer") is not null) _ = ResolveTypeName(constraint, "refer");
+      if (stringIdentityPair)
+      {
+       Require(source.Attribute("xpathDefaultNamespace") is null,
+           "The root string identity pair requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+       _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
+       _ = ReadRootStringPath(identityMembers[1], allowDescendant: false, out _);
+       continue;
+      }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;
       _ = ResolveIdentityConstraintName(identityMembers[0], isKey);
       if (isKey)

@@ -316,3 +316,7 @@ Both catalog facades compile the unchanged schema and reject the unchanged inval
 ## Identity-constraint pair preflight
 
 The original idH021 and idK010 cases assemble. The preflight isolates the root constraint pair and unbounded sequence as independent compilation gaps. [Controls and results](IDENTITY-PAIR-PREFLIGHT.md)
+
+### Single-field identity constraints over two unbounded references
+
+Both unchanged idH021 and idK010 instances now assess Valid through both facades. The frozen replay reaches 48 matches in 79 cases, with 26 assembly refusals and five compile refusals. [Adoption and controls](IDENTITY-PAIR-SEQUENCE-ADOPTION.md) [Exact replay](IDENTITY-PAIR-RC-REPLAY.json)

@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.20  | 05-12-2026     | Keep shared occurrence budgeting confined to document roots                              |
 //                      | Charles Korthout | 0.21  | 08-12-2026     | Admit bounded assessment of the unbounded reference to an optional-ID child.             |
 //                      | Charles Korthout | 0.22  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
+//                      | Charles Korthout | 0.23  | 09-12-2026     | Recognize bounded paired references to closed string containers.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -133,7 +134,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -156,14 +157,29 @@ internal sealed partial class NativeDecimalSchema
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
-  var admitsExtendedComplexReference = allowExtendedComplex && max == int.MaxValue && members.IsEmpty &&
-   AdmitsUnboundedOptionalIdReference(plan);
+  var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
+   (allowExtendedComplex && AdmitsUnboundedOptionalIdReference(plan) ||
+    allowPairedComplex && AdmitsPairedComplexReference(plan));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   return new NativeDeclaration(global.Name,global.Type,min,max,global.NamespaceUri,referencedDeclaration:global)
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
+
+ private static bool AdmitsPairedComplexReference(NativeDecimalSchema plan) =>
+  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplex: true,
+      MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
+  plan.AttributeWildcard is null && plan.Interleave is null && plan.StrictSuffix is null &&
+  plan.OptionalElementWildcard is null &&
+  plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
+  plan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
+      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
+  ReferenceEquals(attribute, attribute.CanonicalDeclaration) &&
+  (plan.Root.Type.EmptyContent && plan.Children.IsEmpty ||
+   plan.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
+       Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
+   ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty);
 
  private static bool AdmitsUnboundedOptionalIdReference(NativeDecimalSchema plan) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplexRestriction: false,

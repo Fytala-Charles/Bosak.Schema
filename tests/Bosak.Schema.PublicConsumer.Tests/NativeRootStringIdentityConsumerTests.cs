@@ -1,0 +1,82 @@
+// ===========================================================================================================================================================
+// AUTHOR               : Charles Korthout
+// CREATE DATE          : 09 December 2026
+// PURPOSE              : Verify bounded root identity constraints through both native catalog facades.
+// SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
+//
+// COPYRIGHT            : Fytala
+// LICENSE              : LICENSE.md (Apache-2.0)
+// SPDX-License-Identifier: Apache-2.0
+// ===========================================================================================================================================================
+// Change History:      |==================|=======|================|=========================================================================================
+//                      |     Author       |Version|  Date          | Notes                                                                                    |
+//                      |==================|=======|================|=========================================================================================
+//                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
+//                      |==================|=======|================|=========================================================================================
+// ===========================================================================================================================================================
+using Xunit;
+
+namespace Bosak.Schema.PublicConsumer.Tests;
+
+/// <summary>Exercises the bounded key, unique and keyref pair in a repeated root sequence.</summary>
+public sealed class NativeRootStringIdentityConsumerTests
+{
+    /// <summary>Validates populated and empty selector sets, key semantics, and resource boundaries.</summary>
+    /// <param name="category">Key or unique constraint.</param>
+    /// <param name="field">Attribute or element XPath field.</param>
+    /// <param name="prefixSelectors">Whether selectors explicitly use the target namespace.</param>
+    /// <param name="children">Instance children under the assessed root.</param>
+    /// <param name="expected">Expected assessment outcome.</param>
+    /// <param name="noNamespace">Whether the unprefixed control uses a no-namespace schema.</param>
+    [Theory]
+    [InlineData("key", "@val", false, "<uid val='x'/><kid val='x'/>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "@val", false, "<uid val='missing'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "@val", false, "<uid val='x'/><kid val='x'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "@val", false, "<uid/><kid/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "@val", false, "<uid/><kid/>", NativeSchemaOutcome.Valid)]
+    [InlineData("unique", "elem", false, "<uid><elem>1.0</elem></uid><kid><elem>1</elem></kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("unique", "elem", false, "<uid><elem>1.0</elem></uid><kid><elem>1.0</elem></kid>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "@val", false, "<uid val='missing'/><kid val='x'/>", NativeSchemaOutcome.Valid, false)]
+    [InlineData("key", "@val", true, "<uid val='missing'/><kid val='x'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("key", "@val", false, "<uid/><kid val='1'/><kid val='2'/><kid val='3'/><kid val='4'/><kid val='5'/><kid val='6'/><kid val='7'/><kid val='8'/>", NativeSchemaOutcome.Valid)]
+    [InlineData("key", "@val", false, "<uid/><kid val='1'/><kid val='2'/><kid val='3'/><kid val='4'/><kid val='5'/><kid val='6'/><kid val='7'/><kid val='8'/><kid val='9'/>", NativeSchemaOutcome.Unsupported)]
+    public void AssessesPair(string category, string field, bool prefixSelectors, string children,
+        NativeSchemaOutcome expected, bool noNamespace = true)
+    {
+        const string uri = "https://example.test/constraints.xsd";
+        var schemaNamespace = noNamespace && !prefixSelectors
+            ? "" : """xmlns="urn:identity" xmlns:p="urn:identity" targetNamespace="urn:identity" """;
+        var prefix = prefixSelectors ? "p:" : "";
+        var elementField = field == "elem" ? """<xs:sequence><xs:element name="elem" type="xs:string"/></xs:sequence>""" : "";
+        var schema = $$"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" {{schemaNamespace}}>
+              <xs:element name="root">
+                <xs:complexType><xs:sequence>
+                  <xs:element ref="uid" maxOccurs="unbounded"/>
+                  <xs:element ref="kid" maxOccurs="unbounded"/>
+                </xs:sequence></xs:complexType>
+                <xs:{{category}} name="values"><xs:selector xpath=".//{{prefix}}kid"/><xs:field xpath="{{field}}"/></xs:{{category}}>
+                <xs:keyref name="references" refer="values"><xs:selector xpath=".//{{prefix}}uid"/><xs:field xpath="{{field}}"/></xs:keyref>
+              </xs:element>
+              <xs:element name="uid"><xs:complexType>{{elementField}}<xs:attribute name="val" type="xs:string"/></xs:complexType></xs:element>
+              <xs:element name="kid"><xs:complexType>{{elementField}}<xs:attribute name="val" type="xs:string"/></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var catalog = new Dictionary<string, string> { [uri] = schema };
+        var xml = schemaNamespace.Length == 0 ? $"<root>{children}</root>" : $"<root xmlns='urn:identity'>{children}</root>";
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var scalar = NativeSchemaSession.Create(uri, catalog, options);
+        var node = NativeSchemaNodeDataSession.Create(uri, catalog, options);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+        using var scalarSession = scalar.Value!;
+        using var nodeSession = node.Value!;
+        var scalarAssessment = scalarSession.Assess(xml, context);
+        var nodeAssessment = nodeSession.Assess(xml, context);
+        using var scalarDocument = scalarAssessment.Value;
+        using var nodeDocument = nodeAssessment.Value;
+        Assert.Equal(expected, scalarAssessment.Outcome);
+        Assert.Equal(expected, nodeAssessment.Outcome);
+    }
+}

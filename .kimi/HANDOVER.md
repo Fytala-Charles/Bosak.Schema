@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09
 
-The idH021 and idK010 preflight isolates two compiler gaps. The root constraint pair is refused first, and removing it exposes the unbounded complex-reference sequence refusal. [Preflight](../docs/schema-rc-readiness/IDENTITY-PAIR-PREFLIGHT.md)
+The identity-pair preflight is 7ae3e451. Both unchanged idH021 and idK010 now match through both catalog facades. The frozen replay reaches 48 matches in 79 cases, with all other outcomes preserved. [Adoption and replay](../docs/schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

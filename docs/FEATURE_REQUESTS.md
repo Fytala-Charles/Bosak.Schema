@@ -1880,3 +1880,5 @@ The date-plus-skip prerequisite for W3C wild080 is implemented. Its global uncon
 ## Global unconditional integer type alternative - 6 December 2026
 
 The unchanged W3C wild080 fixture now validates through both native assessment facades. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
+
+REQ-009 remains In Progress. The bounded single-field root identity pair admits the original idH021 and idK010 cases. [Scope and replay](schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)

@@ -2128,3 +2128,7 @@ Both native facades can assess a global root whose inline type consists of one u
 ### Direct redefine of an empty type with a prohibited attribute
 
 Both native catalog facades support the bounded no-namespace self-restriction that removes one optional unqualified string attribute. Global references use the redefined type. The original type remains private to the derivation. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
+
+### Single-field root identity-constraint pairs
+
+Both native catalog facades support a root key or unique constraint paired with a keyref over two distinct unbounded global references in a bare sequence. Assessment supports eight occurrences per particle. Selectors use a single name step with an optional descendant prefix, and fields select an unqualified string attribute or a required string child. Unprefixed XPath names select the local namespace. [Scope and replay](schema-rc-readiness/IDENTITY-PAIR-SEQUENCE-ADOPTION.md)
