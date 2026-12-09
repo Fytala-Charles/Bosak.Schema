@@ -516,3 +516,7 @@ The source candidate reaches 66 of 79 gap-focused matches. The two added matches
 ## String minLength redefine with strict scalar choice candidate
 
 The isolated source candidate reaches 67 of 79 gap-focused matches. The added match is the original schP2, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/STRING-MINLENGTH-REDEFINE.md)
+
+## Chameleon anyType sequence restriction candidate
+
+The source candidate reaches 68 of 79 gap-focused matches, adding the unchanged particlesIc007 instance. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/CHAMELEON-ANYTYPE-RESTRICTION.md)

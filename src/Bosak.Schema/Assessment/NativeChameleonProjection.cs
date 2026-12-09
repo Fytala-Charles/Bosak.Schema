@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 03-12-2026     | Admit chameleon owners with an optional lax element wildcard                            |
 //                      | Charles Korthout | 0.5   | 03-12-2026     | Project named simple-content extensions and local attribute groups                       |
 //                      | Charles Korthout | 0.6   | 03-12-2026     | Project simple-content restrictions and global attribute references                      |
+//                      | Charles Korthout | 0.7   | 09-12-2026     | Project two qualified implicit-anyType particles from a named chameleon base.             |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -45,6 +46,36 @@ internal sealed partial class NativeDecimalSchema
             Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
             "Chameleon owner requires an empty sequence and a lax negative attribute wildcard.",
             NativeDecimalUnsupportedReason.DeclarationShape);
+        return XName.Get(Name(original), effectiveNamespace);
+    }
+
+    private static bool IsBoundedImplicitAnyTypeParticle(XElement particle) =>
+        particle.Name == Xs + "element" && particle.Attribute("name") is not null &&
+        Elements(particle).Count == 0 &&
+        particle.Attributes().All(attribute => attribute.IsNamespaceDeclaration ||
+            attribute.Name.Namespace == XNamespace.None &&
+            attribute.Name.LocalName is "name" or "minOccurs" or "maxOccurs" or "form");
+
+    private static bool IsChameleonAnyTypeSequence(XElement original) =>
+        original.Name == Xs + "complexType" && original.Attribute("name") is not null &&
+        Elements(original) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var first, var second] &&
+        IsBoundedImplicitAnyTypeParticle(first) && IsBoundedImplicitAnyTypeParticle(second);
+
+    private static XName ProjectChameleonAnyTypeSequence(XElement original, XElement projection,
+        string effectiveNamespace, string elementForm)
+    {
+        Attributes(original, "name");
+        var sequence = Single(original, "sequence");
+        Attributes(sequence);
+        foreach (var particle in Elements(sequence))
+            Require(Form(particle, "form", elementForm) == "qualified" &&
+                Occurs(particle, "minOccurs", 1) == 1 && Occurs(particle, "maxOccurs", 1) is >= 1 and <= 5,
+                "The chameleon base requires two qualified, required and bounded anyType particles.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+
+        foreach (var particle in Elements(Single(projection, "sequence")))
+            particle.SetAttributeValue("form", "qualified");
         return XName.Get(Name(original), effectiveNamespace);
     }
 

@@ -396,3 +396,7 @@ The isolated candidate validates the original schC3 and schC4 catalogs and insta
 ## String minLength redefine with strict scalar choice
 
 The isolated schP2 candidate matches the unchanged original and raises the gap sample to 67 of 79 matches. [Scope and qualification](STRING-MINLENGTH-REDEFINE.md)
+
+## Chameleon anyType sequence restriction
+
+The isolated particlesIc007 candidate validates the unchanged original and raises the gap sample to 68 of 79 matches. [Scope and qualification](CHAMELEON-ANYTYPE-RESTRICTION.md)
