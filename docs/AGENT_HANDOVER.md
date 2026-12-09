@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09
 
-The repeated global-reference choice checkpoint is 9cb9142f. The original attZ001 now assembles and compiles through both catalog facades, and both reject its unchanged invalid instance. The frozen replay reaches 46 matches in 79 cases. [Adoption and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
+The idH021 and idK010 preflight isolates two compiler gaps. The root constraint pair is refused first, and removing it exposes the unbounded complex-reference sequence refusal. [Preflight](schema-rc-readiness/IDENTITY-PAIR-PREFLIGHT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH021",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"myNS.tempuri.org\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH021/idH021.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH001.xsd\" xsi:schemaLocation=\"myNS.tempuri.org idH021.xsd\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:uid val=\"1\"/>\r\n\t<myNS:uid val=\"11\"/>\r\n\t<myNS:uid val=\"111\"/>\r\n\t<myNS:uid val=\"1.0\"/>\r\n\t<myNS:kid val=\"1\"/>\r\n\t<myNS:kid val=\"11\"/>\r\n\t<myNS:kid val=\"111\"/>\r\n\t<myNS:kid val=\"1.0\"/>\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH021/bare-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"myNS.tempuri.org\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH021/bare-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH001.xsd\" xsi:schemaLocation=\"myNS.tempuri.org idH021.xsd\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:uid val=\"1\"/>\r\n\t<myNS:uid val=\"11\"/>\r\n\t<myNS:uid val=\"111\"/>\r\n\t<myNS:uid val=\"1.0\"/>\r\n\t<myNS:kid val=\"1\"/>\r\n\t<myNS:kid val=\"11\"/>\r\n\t<myNS:kid val=\"111\"/>\r\n\t<myNS:kid val=\"1.0\"/>\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH021/bare-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"myNS.tempuri.org\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"4\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH021/bare-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH001.xsd\" xsi:schemaLocation=\"myNS.tempuri.org idH021.xsd\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:uid val=\"1\"/>\r\n\t<myNS:uid val=\"11\"/>\r\n\t<myNS:uid val=\"111\"/>\r\n\t<myNS:uid val=\"1.0\"/>\r\n\t<myNS:kid val=\"1\"/>\r\n\t<myNS:kid val=\"11\"/>\r\n\t<myNS:kid val=\"111\"/>\r\n\t<myNS:kid val=\"1.0\"/>\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH021/bare-singleton",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"myNS.tempuri.org\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH021/bare-singleton",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH001.xsd\" xsi:schemaLocation=\"myNS.tempuri.org idH021.xsd\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:uid val=\"1\"/>\r\n\t\r\n\t\r\n\t\r\n\t<myNS:kid val=\"1\"/>\r\n\t\r\n\t\r\n\t\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH021/finite-with-pair",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"myNS.tempuri.org\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"4\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH021/finite-with-pair",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH001.xsd\" xsi:schemaLocation=\"myNS.tempuri.org idH021.xsd\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:uid val=\"1\"/>\r\n\t<myNS:uid val=\"11\"/>\r\n\t<myNS:uid val=\"111\"/>\r\n\t<myNS:uid val=\"1.0\"/>\r\n\t<myNS:kid val=\"1\"/>\r\n\t<myNS:kid val=\"11\"/>\r\n\t<myNS:kid val=\"111\"/>\r\n\t<myNS:kid val=\"1.0\"/>\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH021/one-root-with-pair",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH021.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"myNS.tempuri.org\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH021/one-root-with-pair",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH001.xsd\" xsi:schemaLocation=\"myNS.tempuri.org idH021.xsd\" xmlns:fooNS=\"fooNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:uid val=\"1\"/>\r\n\t\r\n\t\r\n\t\r\n\t<myNS:kid val=\"1\"/>\r\n\t\r\n\t\r\n\t\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK010",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:unique>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK010/idK010.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK010.xsd\">\r\n\t<uid><elem>1</elem></uid>\r\n\t<uid><elem>11</elem></uid>\r\n\t<uid><elem>111</elem></uid>\r\n\t<uid><elem>1.0</elem></uid>\r\n\t<kid><elem>1</elem></kid>\r\n\t<kid><elem>11</elem></kid>\r\n\t<kid><elem>111</elem></kid>\r\n\t<kid><elem>1.0</elem></kid>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK010/bare-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK010/bare-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK010.xsd\">\r\n\t<uid><elem>1</elem></uid>\r\n\t<uid><elem>11</elem></uid>\r\n\t<uid><elem>111</elem></uid>\r\n\t<uid><elem>1.0</elem></uid>\r\n\t<kid><elem>1</elem></kid>\r\n\t<kid><elem>11</elem></kid>\r\n\t<kid><elem>111</elem></kid>\r\n\t<kid><elem>1.0</elem></kid>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK010/bare-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"4\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK010/bare-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK010.xsd\">\r\n\t<uid><elem>1</elem></uid>\r\n\t<uid><elem>11</elem></uid>\r\n\t<uid><elem>111</elem></uid>\r\n\t<uid><elem>1.0</elem></uid>\r\n\t<kid><elem>1</elem></kid>\r\n\t<kid><elem>11</elem></kid>\r\n\t<kid><elem>111</elem></kid>\r\n\t<kid><elem>1.0</elem></kid>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK010/bare-singleton",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK010/bare-singleton",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK010.xsd\">\r\n\t<uid><elem>1</elem></uid>\r\n\t\r\n\t\r\n\t\r\n\t<kid><elem>1</elem></kid>\r\n\t\r\n\t\r\n\t\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK010/finite-with-pair",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"4\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"4\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:unique>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK010/finite-with-pair",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK010.xsd\">\r\n\t<uid><elem>1</elem></uid>\r\n\t<uid><elem>11</elem></uid>\r\n\t<uid><elem>111</elem></uid>\r\n\t<uid><elem>1.0</elem></uid>\r\n\t<kid><elem>1</elem></kid>\r\n\t<kid><elem>11</elem></kid>\r\n\t<kid><elem>111</elem></kid>\r\n\t<kid><elem>1.0</elem></kid>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK010/one-root-with-pair",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK010.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:unique>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK010/one-root-with-pair",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK010.xsd\">\r\n\t<uid><elem>1</elem></uid>\r\n\t\r\n\t\r\n\t\r\n\t<kid><elem>1</elem></kid>\r\n\t\r\n\t\r\n\t\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

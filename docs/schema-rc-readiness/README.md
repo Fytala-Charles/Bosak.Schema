@@ -312,3 +312,7 @@ Both facades assess an inline root choice over a single global reference to the 
 ## Direct redefine of the prohibited attribute in attZ001
 
 Both catalog facades compile the unchanged schema and reject the unchanged invalid instance. The frozen sample has 46 matches, 26 assembly refusals and seven compile refusals across 79 cases. [Adoption](REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md) [Replay](REDEFINE-PROHIBITED-ATTRIBUTE-RC-REPLAY.json)
+
+## Identity-constraint pair preflight
+
+The original idH021 and idK010 cases assemble. The preflight isolates the root constraint pair and unbounded sequence as independent compilation gaps. [Controls and results](IDENTITY-PAIR-PREFLIGHT.md)
