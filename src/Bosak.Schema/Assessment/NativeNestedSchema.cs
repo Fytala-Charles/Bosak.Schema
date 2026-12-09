@@ -167,6 +167,7 @@
 //                      | Charles Korthout | 0.151 | 09-12-2026     | Budget strict scalar choice separately from complex record choice.                        |
 //                      | Charles Korthout | 0.152 | 09-12-2026     | Verify same-order singleton anyType particles restrict the projected base.                |
 //                      | Charles Korthout | 0.153 | 09-12-2026     | Assess a bounded optional singleton reference to the projected global root.               |
+//                      | Charles Korthout | 0.154 | 09-12-2026     | Assess the scoped recursive empty child-path assertion and total element budget.          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -546,6 +547,8 @@ internal sealed partial class NativeDecimalSchema
 
     private bool optionalGlobalSelfReference;
     private bool singletonGlobalSelfReference;
+    private bool recursiveEmptinessAssertion;
+    private NativeDecimalSchema? recursiveAssertionChild;
 
     private static (XElement Head, XElement Attribute)? ReadOptionalGlobalSelfReference(XElement element, string targetNamespace)
     {
@@ -1278,6 +1281,34 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 return new NativeDecimalSchema(root, [], [], limits)
                     { NestedProfile = true, singletonGlobalSelfReference = true, AttributeUses = uses };
+            }
+            if (targetNamespace.Length != 0 && complex.Parent?.Parent == schema &&
+                schema.Attribute("defaultAttributes") is null && defaultForm == "qualified" &&
+                schema.Elements(Xs + "element").ToArray() is [_, _] twoRoots &&
+                Elements(schema).Count == 2 && !root.Type.MixedContent &&
+                twoRoots.SingleOrDefault(element => !ReferenceEquals(element, complex.Parent)) is { } other)
+            {
+                var draftDefault = (string?)schema.Attribute("xpathDefaultNamespace") ?? "";
+                if (FindRecursiveAssertionReference(complex.Parent!, targetNamespace, draftDefault) is not null &&
+                    other.Element(Xs + "complexType") is { } documentType &&
+                    Elements(documentType) is [var documentSequence] &&
+                    FindRepeatedRecursiveReference(documentSequence) is { } documentReference &&
+                    ResolveTypeName(documentReference, "ref") == root.ExpandedName)
+                    return new NativeDecimalSchema(root, [], [], limits)
+                        { NestedProfile = true, recursiveEmptinessAssertion = true };
+
+                if (Elements(complex) is [var entrySequence] &&
+                    FindRepeatedRecursiveReference(entrySequence) is { } entryReference &&
+                    FindRecursiveAssertionReference(other, targetNamespace, draftDefault) is not null &&
+                    ResolveTypeName(entryReference, "ref") == XName.Get(Name(other), targetNamespace))
+                {
+                    Attributes(complex);
+                    var assertionOwner = ResolveElement(ResolveTypeName(entryReference, "ref"));
+                    Require(assertionOwner.recursiveEmptinessAssertion, "Expected the admitted recursive assertion declaration.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    return new NativeDecimalSchema(root, [], [], limits)
+                        { NestedProfile = true, recursiveAssertionChild = assertionOwner };
+                }
             }
             var tail = CompileContentWildcardTail(complex, targetNamespace);
             Require(members.Count >= 1 && (members[0].Name == Xs + "sequence" || members[0].Name == Xs + "group") && tail.Uses.Length + (tail.Wildcard is null ? 0 : 1) + tail.Assertions.Count(e => e.Name == Xs + "assert") == members.Count - 1,
@@ -2380,6 +2411,8 @@ internal sealed partial class NativeDecimalSchema
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
+        if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
         if (plan.AllMinimum is not null)
@@ -2475,6 +2508,19 @@ internal sealed partial class NativeDecimalSchema
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
             Require(ownerPath.Length < 3 && states.Count < 2 * ScalarSequenceOccurrenceLimit,
                 "Recursive element assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        if (plan.recursiveEmptinessAssertion)
+        {
+            var name = plan.Root.ExpandedName;
+            foreach (var child in element.Elements(name))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                Check(!child.Elements(name).Any(grandchild => grandchild.Element(name) is not null),
+                    "Recursive child-path emptiness assertion evaluated false.");
+            }
+            var hasWrapper = states.Count != 0 && !ReferenceEquals(states[0].Declaration, plan.Root);
+            Require(states.Count < ScalarSequenceOccurrenceLimit + (hasWrapper ? 1 : 0),
+                "Recursive element assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        }
         CheckConcreteDeclaration(declaration);
         Require(isRoot || plan.globalBooleanAlternative is null,
             "Global alternatives below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -2680,13 +2726,15 @@ internal sealed partial class NativeDecimalSchema
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
         if (plan.StrictSuffix is not null)
             AssessStrictSuffix(nodes, ref index, plan, states, patternBudget, cancellationToken);
-        if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
+        var recursivePlan = plan.recursiveAssertionChild ??
+            (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference || plan.recursiveEmptinessAssertion ? plan : null);
+        if (recursivePlan is not null)
         {
             Check(!plan.singletonGlobalSelfReference || nodes.Length - index <= 1, "Recursive singleton occurrence exceeded.");
-            while (index < nodes.Length && nodes[index].Name == plan.Root.ExpandedName)
+            while (index < nodes.Length && nodes[index].Name == recursivePlan.Root.ExpandedName)
             {
                 var childPath = ownerPath.Add(index);
-                AssessContainer(nodes[index++], plan.Root, plan, states, attributes, childPath,
+                AssessContainer(nodes[index++], recursivePlan.Root, recursivePlan, states, attributes, childPath,
                     cancellationToken, patternBudget, allowDeclarationAbsent: false);
             }
         }

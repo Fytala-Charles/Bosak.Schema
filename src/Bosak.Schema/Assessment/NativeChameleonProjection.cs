@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 03-12-2026     | Project simple-content restrictions and global attribute references                      |
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Project two qualified implicit-anyType particles from a named chameleon base.             |
 //                      | Charles Korthout | 0.8   | 09-12-2026     | Recognize and project the bounded recursive component graph.                              |
+//                      | Charles Korthout | 0.9   | 09-12-2026     | Project the recursive self-reference and its original XPath default.                      |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -89,6 +90,52 @@ internal sealed partial class NativeDecimalSchema
             foreach (var attribute in member.Attributes().Where(a => a.Name == "ref" || a.Name == "type"))
                 attribute.Value = prefix + ":" + Collapse(attribute.Value);
         return XName.Get(Name(original), effectiveNamespace);
+    }
+
+    private static XElement? FindRecursiveAssertionReference(XElement element, string targetNamespace,
+        string defaultXPathNamespace)
+    {
+        if (element.Name != Xs + "element" || element.Attribute("name") is null ||
+            element.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration && attribute.Name != "name") ||
+            Elements(element) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
+            Elements(owner) is not [var sequence, var assertion] ||
+            assertion.Name != Xs + "assert" || Elements(assertion).Count != 0 ||
+            FindRepeatedRecursiveReference(sequence) is not { } reference)
+            return null;
+
+        var name = Name(element);
+        var xpathDefault = Collapse((string?)assertion.Attribute("xpathDefaultNamespace") ?? defaultXPathNamespace);
+        if (ResolveTypeName(reference, "ref") != XName.Get(name, targetNamespace) ||
+            xpathDefault != "##targetNamespace" && (targetNamespace.Length == 0 || xpathDefault != targetNamespace) ||
+            Collapse((string?)assertion.Attribute("test") ?? "") != $"empty({name}/{name}/{name})")
+            return null;
+
+        Attributes(assertion, "test", "xpathDefaultNamespace");
+        return reference;
+    }
+
+    private static XElement? FindRepeatedRecursiveReference(XElement sequence)
+    {
+        if (sequence.Name != Xs + "sequence" || Elements(sequence) is not [var reference] ||
+            reference.Name != Xs + "element" || reference.Attribute("ref") is null || Elements(reference).Count != 0 ||
+            Collapse((string?)reference.Attribute("minOccurs") ?? "") != "0" ||
+            Collapse((string?)reference.Attribute("maxOccurs") ?? "") != "unbounded")
+            return null;
+
+        Attributes(sequence);
+        Attributes(reference, "ref", "minOccurs", "maxOccurs");
+        return reference;
+    }
+
+    private static XName ProjectChameleonRecursiveAssertion(XElement original, XElement projection, string effectiveNamespace)
+    {
+        var prefix = BindChameleonNamespace(projection, effectiveNamespace);
+        var name = Name(original);
+        var owner = Single(projection, "complexType");
+        Single(owner.Element(Xs + "sequence")!, "element").SetAttributeValue("ref", prefix + ":" + name);
+        owner.Element(Xs + "assert")!.SetAttributeValue("xpathDefaultNamespace", effectiveNamespace);
+        return XName.Get(name, effectiveNamespace);
     }
 
     private static XName CheckChameleonWildcardOwner(XElement original, string effectiveNamespace)

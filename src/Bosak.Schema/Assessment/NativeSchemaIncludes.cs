@@ -71,6 +71,7 @@
 //                      | Charles Korthout | 0.57  | 09-12-2026     | Bind a direct string minLength redefine to its original anonymous base.                   |
 //                      | Charles Korthout | 0.58  | 09-12-2026     | Carry projected named anyType sequence origins through catalog assembly.                  |
 //                      | Charles Korthout | 0.59  | 09-12-2026     | Project recursive chameleon references while retaining declaration origins.               |
+//                      | Charles Korthout | 0.60  | 09-12-2026     | Project the scoped chameleon assertion owner and retain its origin.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -718,6 +719,13 @@ internal sealed partial class NativeDecimalSchema
                  Check(attributeGroupOrigins.TryAdd(name, origin), "Duplicate projected attribute group.");
              else if (member.Name == Xs + "attribute")
                  Check(attributeOrigins.TryAdd(name, origin), "Duplicate projected global attribute.");
+         }
+         else if (ns == target && sourceBlockDefault == blockDefault && ef == "qualified" &&
+             Elements(source).Count == 1 && FindRecursiveAssertionReference(member, "",
+                 (string?)source.Attribute("xpathDefaultNamespace") ?? "") is not null)
+         {
+             var name = ProjectChameleonRecursiveAssertion(member, component, ns);
+             Check(elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
          }
          else if (member.Name == Xs + "element" && ns == target && sourceBlockDefault == blockDefault)
          {

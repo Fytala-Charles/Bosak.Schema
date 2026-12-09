@@ -404,3 +404,7 @@ The isolated particlesIc007 candidate validates the unchanged original and raise
 ## Chameleon model group with bounded recursive attribute use
 
 The isolated xsd024 candidate validates the unchanged original and raises the gap sample to 69 of 79 matches. [Scope and qualification](CHAMELEON-RECURSIVE-GROUP.md)
+
+## Chameleon recursive child-path assertion
+
+The isolated assert020 candidate matches both unchanged originals and raises the gap sample to 71 of 79 matches. [Scope and qualification](CHAMELEON-RECURSIVE-ASSERTION.md)
