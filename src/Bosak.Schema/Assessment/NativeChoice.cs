@@ -29,9 +29,11 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Preserve owner paths for repeated occurrences of a complex choice branch.                |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Enforce the unbounded NOTATION record assessment budget.                                |
+//                      | Charles Korthout | 0.18  | 09-12-2026     | Prototype repeating scalar choice with a typed union self key.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
+using Bosak.XPath.Core.Xdm;
 namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
 {
@@ -40,6 +42,74 @@ internal sealed partial class NativeDecimalSchema
     private int? notationChoiceRecordCapacity { get; init; }
     private int? RepeatedChoiceMaximum { get; init; }
     private const int RepeatedChoiceScalarLimit = 24;
+    private bool scalarChoiceUnionKey;
+
+    private static XElement? FindScalarChoiceUnionKey(XElement complex, XElement constraint, string targetNamespace) =>
+        targetNamespace.Length != 0 && constraint.Name == Xs + "key" &&
+        Elements(complex) is [var choice] && choice.Name == Xs + "choice" &&
+        Collapse((string?)choice.Attribute("maxOccurs") ?? "") == "unbounded" &&
+        Elements(choice) is [var first, var second] && IsUnboundedGlobalReference(first) && IsUnboundedGlobalReference(second) &&
+        Elements(constraint) is [var selector, var field] && selector.Name == Xs + "selector" &&
+        field.Name == Xs + "field" && IsRootSelfField(field) ? choice : null;
+
+    private static XName[] ReadScalarChoiceUnionSelector(XElement constraint)
+    {
+        var selector = Elements(constraint)[0];
+        Attributes(selector, "xpath");
+        Require(Elements(selector).Count == 0 && selector.Attribute("xpath") is { Value.Length: <= 256 },
+            "Expected one bounded scalar choice selector.", NativeDecimalUnsupportedReason.DeclarationShape);
+        var steps = selector.Attribute("xpath")!.Value.Split('|');
+        Require(steps.Length == 2, "Scalar choice selector requires exactly two union operands.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        return steps.Select(step => ResolveIdentityConstraintName(selector, allowDescendantSelector: true, unionStep: step)).ToArray();
+    }
+
+    private static NativeDecimalSchema CompileScalarChoiceUnionKey(XElement complex, NativeDeclaration root, XElement choice,
+        XElement constraint, string targetNamespace, NativeNumericLimits limits)
+    {
+        Attributes(complex);
+        Attributes(choice, "maxOccurs");
+        var names = ReadScalarChoiceUnionSelector(constraint).ToHashSet();
+        var children = Elements(choice).Select(branch =>
+            CompileElementReference(branch, allowComplex: false, allowExtendedSequence: true)!).ToImmutableArray();
+        Require(names.Count == 2 && names.SetEquals(children.Select(branch => branch.ExpandedName)) &&
+            children.All(branch => branch is { MinOccurs: 1, MaxOccurs: int.MaxValue, SubstitutionMembers.IsEmpty: true } &&
+                branch.CanonicalDeclaration is { IsNillable: false, ValueConstraint: null } &&
+                branch.NamespaceUri == targetNamespace && branch.Type.NamespaceUri == Xs.NamespaceName) &&
+            children.Count(branch => branch.Type.Name == "string") == 1 &&
+            children.Count(branch => branch.Type.Name == "decimal") == 1,
+            "Scalar choice key requires the two qualified non-nillable string and decimal references.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        return new NativeDecimalSchema(root, children, [], limits)
+        {
+            NestedProfile = true, ChoiceMinimum = 1, scalarChoiceUnionKey = true
+        };
+    }
+
+    private void AssessScalarChoiceUnionKey(XElement[] nodes, NativeDecimalSchema plan,
+        ImmutableArray<NativeElementState>.Builder states, NativePatternBudget budget, CancellationToken token)
+    {
+        Check(nodes.Length != 0, "Required choice is empty.");
+        Require(nodes.Length <= ScalarSequenceOccurrenceLimit, "Repeated choice scalar capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var strings = new HashSet<string>(StringComparer.Ordinal);
+        var decimals = new HashSet<XdmExactDecimal>();
+        foreach (var node in nodes)
+        {
+            token.ThrowIfCancellationRequested();
+            var branch = plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name);
+            Check(branch is not null, "No choice alternative matches the original expanded name.");
+            var value = AssessElementScalar(node, branch!, budget);
+            if (value.StringValue is { } text)
+                Check(strings.Add(text), "Key constraint has a duplicate value.");
+            else
+            {
+                Check(value.TypedValue.HasValue, "Key requires every selected field.");
+                Check(decimals.Add(value.TypedValue.GetValueOrDefault()), "Key constraint has a duplicate value.");
+            }
+            states.Add(value);
+        }
+    }
 
     private void AssessRepeatedChoice(XElement[] nodes, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
@@ -175,6 +245,11 @@ internal sealed partial class NativeDecimalSchema
         foreach(var text in owner.Nodes().OfType<XText>()) Check(IsWhitespace(text.Value), "Element-only choice contains non-whitespace text.");
         Require(owner.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Choice container comments or processing instructions are excluded.");
         var nodes = owner.Elements().ToArray();
+        if (plan.scalarChoiceUnionKey)
+        {
+            AssessScalarChoiceUnionKey(nodes, plan, states, budget, token);
+            return;
+        }
         if (plan.RepeatedChoiceMaximum is not null)
         {
             AssessRepeatedChoice(nodes, plan, states, attributes, budget, token);
