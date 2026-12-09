@@ -159,6 +159,7 @@
 //                      | Charles Korthout | 0.143 | 09-12-2026     | Bind local attribute keys and assess declared attributes on admitted nilled owners.      |
 //                      | Charles Korthout | 0.144 | 09-12-2026     | Experiment with bounded qualified child-axis uniqueness.                                  |
 //                      | Charles Korthout | 0.145 | 09-12-2026     | Dispatch a standalone local table tuple unique.                                           |
+//                      | Charles Korthout | 0.146 | 09-12-2026     | Reuse the bounded table budget for a foreign selector unique.                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1281,7 +1282,7 @@ internal sealed partial class NativeDecimalSchema
                     "The string table requires a qualified local string key particle.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
             var boundedQualifiedTable = qualifiedTableUnique && children is [{ Container: { } qualifiedTable }] &&
-                AdmitsUnboundedStringTable(qualifiedTable, named: true);
+                AdmitsQualifiedTableUnique(qualifiedTable);
             var boundedStringTable = tableAndKey || boundedQualifiedTable || allowExtendedComplex && targetNamespace.Length == 0 &&
                 children is [{ MaxOccurs: int.MaxValue, Container: { } table }] &&
                 IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table, localField: localStringField);
@@ -2000,8 +2001,9 @@ internal sealed partial class NativeDecimalSchema
                 }
                 Require(compilingParticles.Add(local), "Recursive element graphs through model groups are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
-                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey || qualifiedTableUnique, allowLocalStringField: localStringField,
-                    allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey) is { } reference)
+                    allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
+                    allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey,
+                    allowQualifiedTableUnique: qualifiedTableUnique) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;

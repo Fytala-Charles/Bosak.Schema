@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.26  | 09-12-2026     | Admit optional repeated string fields and two attributes in the local identity route.    |
 //                      | Charles Korthout | 0.27  | 09-12-2026     | Permit a bounded repeated anyType reference for the typed self-unique only.              |
 //                      | Charles Korthout | 0.28  | 09-12-2026     | Permit a bounded repeat of an empty local attribute-key owner.                           |
+//                      | Charles Korthout | 0.29  | 09-12-2026     | Admit the bounded anonymous qualified table for standalone unique.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -139,7 +140,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -166,6 +167,7 @@ internal sealed partial class NativeDecimalSchema
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan)) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
+    allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
     allowLocalAttributeKey && AdmitsLocalAttributeKeyOwner(plan));
@@ -176,14 +178,18 @@ internal sealed partial class NativeDecimalSchema
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
 
- private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false) =>
+ private static bool AdmitsQualifiedTableUnique(NativeDecimalSchema plan) =>
+  AdmitsUnboundedStringTable(plan, named: true) || AdmitsUnboundedStringTable(plan, qualifiedAnonymous: true);
+
+ private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false,
+     bool qualifiedAnonymous = false) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
   (named ? plan.Root is { NamespaceUri.Length: > 0, Type.Name: not null } :
-      plan.Root is { NamespaceUri: "", Type.Name: null }) &&
+      plan.Root.Type.Name is null && (qualifiedAnonymous ? plan.Root.NamespaceUri.Length != 0 : plan.Root.NamespaceUri.Length == 0)) &&
   plan.Children is [{ MinOccurs: 0 or 1, MaxOccurs: int.MaxValue, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
-  (localField || child.MinOccurs == 1) && child.NamespaceUri == plan.Root.NamespaceUri && ReferenceEquals(child, child.CanonicalDeclaration) &&
+  (localField || child.MinOccurs == 1) && child.NamespaceUri == (qualifiedAnonymous ? "" : plan.Root.NamespaceUri) && ReferenceEquals(child, child.CanonicalDeclaration) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&
   plan.AttributeUses.All(attribute => attribute is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,

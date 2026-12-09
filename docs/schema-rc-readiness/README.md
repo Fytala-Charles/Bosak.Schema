@@ -372,3 +372,7 @@ The isolated source candidate validates the original idL004 instance through bot
 ## Standalone local table tuple uniqueness candidate
 
 The original idF021 now validates through both native facades in the isolated candidate. The gap sample reaches 58 of 79 matches. [Scope and qualification](LOCAL-TABLE-TUPLE-UNIQUE.md)
+
+## Foreign selector on a bounded qualified table
+
+The isolated idF023 candidate validates the original fixture through both facades and raises the gap sample to 59 of 79 matches. [Scope and qualification](FOREIGN-TABLE-UNIQUE.md)

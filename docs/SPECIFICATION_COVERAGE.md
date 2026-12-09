@@ -492,3 +492,7 @@ The isolated source candidate reaches 57 of 79 gap-focused matches, with 20 asse
 ## Standalone local table tuple uniqueness candidate
 
 The isolated source candidate reaches 58 of 79 gap-focused matches. The added match is idF021, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/LOCAL-TABLE-TUPLE-UNIQUE.md)
+
+## Foreign selector on a bounded qualified table candidate
+
+The isolated source candidate reaches 59 of 79 gap-focused matches. The added match is idF023, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/FOREIGN-TABLE-UNIQUE.md)
