@@ -165,6 +165,7 @@
 //                      | Charles Korthout | 0.149 | 09-12-2026     | Bind and assess the required complex integer unique field.                                |
 //                      | Charles Korthout | 0.150 | 09-12-2026     | Compile the bounded catalog choice and its exact structural budget.                       |
 //                      | Charles Korthout | 0.151 | 09-12-2026     | Budget strict scalar choice separately from complex record choice.                        |
+//                      | Charles Korthout | 0.152 | 09-12-2026     | Verify same-order singleton anyType particles restrict the projected base.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1615,6 +1616,41 @@ internal sealed partial class NativeDecimalSchema
             var sequence = Single(restriction, "sequence");
             Require(Elements(content).Count == 1 && Elements(restriction).Count == 1,
                 "Sequence restriction requires only a direct sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            if (definitions.TryGetValue(baseName, out var implicitBasis) && IsChameleonAnyTypeSequence(implicitBasis))
+            {
+                Attributes(implicitBasis, "name");
+                Attributes(Single(implicitBasis, "sequence"));
+                Attributes(sequence);
+                var basis = Resolve(baseName);
+                Require(basis.AttributeUses.IsEmpty && basis.Children is [_, _] &&
+                    basis.Children.All(child => child is { NamespaceUri.Length: > 0, MinOccurs: 1,
+                        MaxOccurs: >= 1 and <= 5, IsNillable: false, ValueConstraint: null, Type.IsAnyType: true }),
+                    "AnyType sequence restriction requires the admitted bounded qualified base.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var particles = Elements(sequence).ToArray();
+                Require(particles.All(IsBoundedImplicitAnyTypeParticle),
+                    "AnyType sequence restriction requires implicit-anyType particles.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                Check(particles.Length == basis.Children.Length, "Restriction omits or adds a sequence particle.");
+                var restricted = CompileParticles(particles);
+                for (var index = 0; index < restricted.Length; index++)
+                {
+                    var child = restricted[index];
+                    var baseChild = basis.Children[index];
+                    Check(child.ExpandedName == baseChild.ExpandedName, "Restriction adds or reorders a sequence particle.");
+                    Check(child.MinOccurs >= baseChild.MinOccurs && child.MaxOccurs <= baseChild.MaxOccurs,
+                        "Restriction widens a base particle occurrence range.");
+                    Require(child is { MinOccurs: 1, MaxOccurs: 1 } && ReferenceEquals(child.Type, baseChild.Type),
+                        "AnyType sequence restriction requires the original types and singleton derived particles.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                }
+
+                var type = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                    derivationBase: basis.Root.Type, isComplexRestriction: true);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs,
+                    root.MaxOccurs, root.NamespaceUri), restricted, [], limits) { NestedProfile = true };
+            }
 
             Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
                 Elements(baseDefinition) is [var baseSequence, var baseAttribute] &&

@@ -69,6 +69,7 @@
 //                      | Charles Korthout | 0.55  | 09-12-2026     | Validate the locally bound complex integer unique field.                                  |
 //                      | Charles Korthout | 0.56  | 09-12-2026     | Accept optional include ID metadata without changing declaration binding.                 |
 //                      | Charles Korthout | 0.57  | 09-12-2026     | Bind a direct string minLength redefine to its original anonymous base.                   |
+//                      | Charles Korthout | 0.58  | 09-12-2026     | Carry projected named anyType sequence origins through catalog assembly.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -712,6 +713,11 @@ internal sealed partial class NativeDecimalSchema
              member.Element(Xs + "simpleContent") is not null)
          {
              var name = ProjectChameleonSimpleContent(member, component, ns);
+             Check(complexTypeOrigins.TryAdd(name, origin), "Duplicate projected complex type.");
+         }
+         else if (ns == target && sourceBlockDefault == blockDefault && IsChameleonAnyTypeSequence(member))
+         {
+             var name = ProjectChameleonAnyTypeSequence(member, component, ns, ef);
              Check(complexTypeOrigins.TryAdd(name, origin), "Duplicate projected complex type.");
          }
          else if (ns == target && sourceBlockDefault == blockDefault && member.Name == Xs + "attributeGroup")

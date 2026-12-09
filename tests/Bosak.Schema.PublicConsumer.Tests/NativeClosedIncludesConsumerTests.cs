@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Verify chained enumeration redefine at both roots and facet levels.                     |
 //                      | Charles Korthout | 0.19  | 09-12-2026     | Verify bounded strict catalog choice and original child paths.                            |
 //                      | Charles Korthout | 0.20  | 09-12-2026     | Verify string minLength redefine through both strict wildcard declarations.               |
+//                      | Charles Korthout | 0.21  | 09-12-2026     | Verify chameleon anyType projection and sequence narrowing.                               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1019,6 +1020,112 @@ public sealed class NativeClosedIncludesConsumerTests
      using var nodes = node.Value;
      Assert.Equal(expected, scalar.Outcome);
      Assert.Equal(expected, node.Outcome);
+ }
+
+
+ private const string ChameleonRestrictionRoot = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:chameleon"
+                targetNamespace="urn:chameleon" elementFormDefault="qualified">
+       <xs:include schemaLocation="member.xsd"/>
+       <xs:element name="doc" type="t:Derived"/>
+       <xs:complexType name="Derived"><xs:complexContent><xs:restriction base="t:Base">
+         <xs:sequence><xs:element name="first"/><xs:element name="second"/></xs:sequence>
+       </xs:restriction></xs:complexContent></xs:complexType>
+     </xs:schema>
+     """;
+
+ private const string ChameleonRestrictionSource = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+       <xs:complexType name="Base"><xs:sequence>
+         <xs:element name="first" maxOccurs="5"/><xs:element name="second" maxOccurs="5"/>
+       </xs:sequence></xs:complexType>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks projected child names, order and singleton occurrence in the derived type.</summary>
+ /// <param name="children">Children in the derived validation root.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<first/><second/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<first/><first/><second/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<second/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<second/><first/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<first xmlns=''/><second/>", NativeSchemaOutcome.Invalid)]
+ public void AssessesChameleonAnyTypeRestriction(string children, NativeSchemaOutcome expected) =>
+     CheckChameleonAnyTypeRestriction(ChameleonRestrictionRoot, ChameleonRestrictionSource, children,
+         NativeSchemaOutcome.Valid, expected);
+
+ /// <summary>Checks the unchanged occurrence range on the projected base itself.</summary>
+ /// <param name="count">Number of first particles.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData(0, NativeSchemaOutcome.Invalid)]
+ [InlineData(5, NativeSchemaOutcome.Valid)]
+ [InlineData(6, NativeSchemaOutcome.Invalid)]
+ public void AssessesProjectedChameleonBaseOccurrences(int count, NativeSchemaOutcome expected)
+ {
+     const string root = """
+         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:chameleon"
+                    targetNamespace="urn:chameleon" elementFormDefault="qualified">
+           <xs:include schemaLocation="member.xsd"/>
+           <xs:element name="doc" type="t:Base"/>
+         </xs:schema>
+         """;
+     var children = string.Concat(Enumerable.Repeat("<first/>", count)) + "<second/>";
+     CheckChameleonAnyTypeRestriction(root, ChameleonRestrictionSource, children, NativeSchemaOutcome.Valid, expected);
+ }
+
+ /// <summary>Checks that the derived sequence cannot widen, omit, or reorder a base particle.</summary>
+ /// <param name="particles">Derived sequence content.</param>
+ [Theory]
+ [InlineData("<xs:element name='first' maxOccurs='6'/><xs:element name='second'/>")]
+ [InlineData("<xs:element name='first' minOccurs='0'/><xs:element name='second'/>")]
+ [InlineData("<xs:element name='second'/>")]
+ [InlineData("<xs:element name='second'/><xs:element name='first'/>")]
+ public void RefusesInvalidChameleonAnyTypeRestrictions(string particles)
+ {
+     var root = ChameleonRestrictionRoot.Replace("<xs:element name=\"first\"/><xs:element name=\"second\"/>",
+         particles, StringComparison.Ordinal);
+     CheckChameleonAnyTypeRestriction(root, ChameleonRestrictionSource, "<first/><second/>",
+         NativeSchemaOutcome.Invalid, NativeSchemaOutcome.Invalid);
+ }
+
+ /// <summary>Checks that the bounded projection does not promote unqualified library particles.</summary>
+ [Fact]
+ public void RefusesUnqualifiedChameleonAnyTypeBase()
+ {
+     var source = ChameleonRestrictionSource.Replace("elementFormDefault=\"qualified\"",
+         "elementFormDefault=\"unqualified\"", StringComparison.Ordinal);
+     CheckChameleonAnyTypeRestriction(ChameleonRestrictionRoot, source, "<first/><second/>",
+         NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+ }
+
+ private static void CheckChameleonAnyTypeRestriction(string root, string source, string children,
+     NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+ {
+     var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
+         { [StrictChoiceRootUri] = root, [StrictChoiceMemberUri] = source };
+     var scalar = NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options);
+     var node = NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options);
+     Assert.Equal(expectedCompile, scalar.Outcome);
+     Assert.Equal(expectedCompile, node.Outcome);
+     using var scalarSession = scalar.Value;
+     using var nodeSession = node.Value;
+     if (expectedCompile != NativeSchemaOutcome.Valid) return;
+
+     var xml = $"<doc xmlns='urn:chameleon'>{children}</doc>";
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var scalarAssessment = scalarSession!.Assess(xml, context);
+     var nodeAssessment = nodeSession!.Assess(xml, context);
+     using var scalarDocument = scalarAssessment.Value;
+     using var nodeDocument = nodeAssessment.Value;
+     Assert.Equal(expected, scalarAssessment.Outcome);
+     Assert.Equal(expected, nodeAssessment.Outcome);
+     if (expected != NativeSchemaOutcome.Valid) return;
+
+     var original = XElement.Parse(xml);
+     Assert.True(XNode.DeepEquals(original, XElement.Parse(scalarDocument!.ExportXml())));
+     Assert.True(XNode.DeepEquals(original, XElement.Parse(nodeDocument!.ExportXml())));
  }
 
 }
