@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 03-12-2026     | Project named simple-content extensions and local attribute groups                       |
 //                      | Charles Korthout | 0.6   | 03-12-2026     | Project simple-content restrictions and global attribute references                      |
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Project two qualified implicit-anyType particles from a named chameleon base.             |
+//                      | Charles Korthout | 0.8   | 09-12-2026     | Recognize and project the bounded recursive component graph.                              |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 
@@ -25,6 +26,71 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
+    private sealed record ChameleonRecursiveGroup(XElement Type, XElement Group, XElement AttributeGroupUse);
+
+    private static ChameleonRecursiveGroup? ReadChameleonRecursiveGroup(XElement schema, string targetNamespace)
+    {
+        if (schema.Attribute("defaultAttributes") is not null || schema.Attribute("xpathDefaultNamespace") is not null ||
+            Form(schema, "elementFormDefault", "unqualified") != "qualified")
+            return null;
+        var members = Elements(schema);
+        if (members.Count != 6 || members.Any(member => member.Attribute("name") is null)) return null;
+        var root = members.FirstOrDefault(e => e.Name == Xs + "element");
+        var type = members.FirstOrDefault(e => e.Name == Xs + "complexType");
+        var group = members.FirstOrDefault(e => e.Name == Xs + "group");
+        var attributeGroup = members.FirstOrDefault(e => e.Name == Xs + "attributeGroup");
+        var attribute = members.FirstOrDefault(e => e.Name == Xs + "attribute");
+        var simple = members.FirstOrDefault(e => e.Name == Xs + "simpleType");
+        if (root is null || type is null || group is null || attributeGroup is null || attribute is null || simple is null ||
+            root.Attribute("type") is null || Elements(root).Count != 0 ||
+            Elements(type) is not [var groupUse, var attributeGroupUse] ||
+            groupUse.Name != Xs + "group" || attributeGroupUse.Name != Xs + "attributeGroup" ||
+            groupUse.Attribute("ref") is null || attributeGroupUse.Attribute("ref") is null ||
+            Elements(groupUse).Count != 0 || Elements(attributeGroupUse).Count != 0 ||
+            Elements(group) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var self] || self.Name != Xs + "element" ||
+            self.Attribute("ref") is null || Elements(self).Count != 0 ||
+            Collapse((string?)self.Attribute("minOccurs") ?? "") != "0" ||
+            Collapse((string?)self.Attribute("maxOccurs") ?? "1") != "1" ||
+            Elements(attributeGroup) is not [var attributeUse] || attributeUse.Name != Xs + "attribute" ||
+            attributeUse.Attribute("ref") is null || Elements(attributeUse).Count != 0 ||
+            attribute.Attribute("type") is null || Elements(attribute).Count != 0 ||
+            Elements(simple) is not [var restriction] || restriction.Name != Xs + "restriction" ||
+            restriction.Attribute("base") is null || ResolveTypeName(restriction, "base") != Xs + "string" ||
+            Elements(restriction).Count is < 1 or > 16 ||
+            Elements(restriction).Any(facet => facet.Name != Xs + "enumeration" || Elements(facet).Count != 0))
+            return null;
+
+        if (ResolveTypeName(root) != XName.Get(Name(type), targetNamespace) ||
+            ResolveTypeName(groupUse, "ref") != XName.Get(Name(group), targetNamespace) ||
+            ResolveTypeName(attributeGroupUse, "ref") != XName.Get(Name(attributeGroup), targetNamespace) ||
+            ResolveTypeName(self, "ref") != XName.Get(Name(root), targetNamespace) ||
+            ResolveTypeName(attributeUse, "ref") != XName.Get(Name(attribute), targetNamespace) ||
+            ResolveTypeName(attribute) != XName.Get(Name(simple), targetNamespace))
+            return null;
+
+        Attributes(root, "name", "type");
+        Attributes(type, "name");
+        Attributes(group, "name");
+        Attributes(groupUse, "ref");
+        Attributes(sequence);
+        Attributes(self, "ref", "minOccurs", "maxOccurs");
+        Attributes(attributeGroup, "name");
+        Attributes(attributeGroupUse, "ref");
+        Attributes(attributeUse, "ref");
+        Attributes(attribute, "name", "type");
+        return new(type, group, attributeGroupUse);
+    }
+
+    private static XName ProjectChameleonRecursiveComponent(XElement original, XElement projection, string effectiveNamespace)
+    {
+        var prefix = BindChameleonNamespace(projection, effectiveNamespace);
+        foreach (var member in projection.DescendantsAndSelf())
+            foreach (var attribute in member.Attributes().Where(a => a.Name == "ref" || a.Name == "type"))
+                attribute.Value = prefix + ":" + Collapse(attribute.Value);
+        return XName.Get(Name(original), effectiveNamespace);
+    }
+
     private static XName CheckChameleonWildcardOwner(XElement original, string effectiveNamespace)
     {
         Attributes(original, "name");

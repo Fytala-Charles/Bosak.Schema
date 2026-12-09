@@ -400,3 +400,7 @@ The isolated schP2 candidate matches the unchanged original and raises the gap s
 ## Chameleon anyType sequence restriction
 
 The isolated particlesIc007 candidate validates the unchanged original and raises the gap sample to 68 of 79 matches. [Scope and qualification](CHAMELEON-ANYTYPE-RESTRICTION.md)
+
+## Chameleon model group with bounded recursive attribute use
+
+The isolated xsd024 candidate validates the unchanged original and raises the gap sample to 69 of 79 matches. [Scope and qualification](CHAMELEON-RECURSIVE-GROUP.md)

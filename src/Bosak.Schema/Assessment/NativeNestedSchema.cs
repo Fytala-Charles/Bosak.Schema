@@ -166,6 +166,7 @@
 //                      | Charles Korthout | 0.150 | 09-12-2026     | Compile the bounded catalog choice and its exact structural budget.                       |
 //                      | Charles Korthout | 0.151 | 09-12-2026     | Budget strict scalar choice separately from complex record choice.                        |
 //                      | Charles Korthout | 0.152 | 09-12-2026     | Verify same-order singleton anyType particles restrict the projected base.                |
+//                      | Charles Korthout | 0.153 | 09-12-2026     | Assess a bounded optional singleton reference to the projected global root.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -544,6 +545,7 @@ internal sealed partial class NativeDecimalSchema
     }
 
     private bool optionalGlobalSelfReference;
+    private bool singletonGlobalSelfReference;
 
     private static (XElement Head, XElement Attribute)? ReadOptionalGlobalSelfReference(XElement element, string targetNamespace)
     {
@@ -726,7 +728,7 @@ internal sealed partial class NativeDecimalSchema
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace)
                     { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
             }
             else
             {
@@ -1265,6 +1267,18 @@ internal sealed partial class NativeDecimalSchema
             if (members.Count == 1 && members[0].Name == Xs + "simpleContent")
                 return CompileComplex(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                     decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, anonymousSimple, requested => definitions.ContainsKey(requested) ? Resolve(requested) : null, nestedContext: true, maxStringCharacters: maxStringCharacters, patternCompilation: patternCompilation);
+            if (targetNamespace.Length != 0 && complex.Parent == schema &&
+                ReadChameleonRecursiveGroup(schema, targetNamespace) is { } recursive && ReferenceEquals(complex, recursive.Type))
+            {
+                var uses = CompileAttributes([recursive.AttributeGroupUse], targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                Require(uses is [{ MinOccurs: 0, ValueConstraint: null } use] && use.NamespaceUri == targetNamespace &&
+                    use.Type.IsString && (use.Type.StringFacets is not null || use.Type.TextFacets is not null),
+                    "Recursive chameleon group requires the projected optional string enumeration.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, [], [], limits)
+                    { NestedProfile = true, singletonGlobalSelfReference = true, AttributeUses = uses };
+            }
             var tail = CompileContentWildcardTail(complex, targetNamespace);
             Require(members.Count >= 1 && (members[0].Name == Xs + "sequence" || members[0].Name == Xs + "group") && tail.Uses.Length + (tail.Wildcard is null ? 0 : 1) + tail.Assertions.Count(e => e.Name == Xs + "assert") == members.Count - 1,
                 "Expected an element-only sequence and root attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -2235,7 +2249,10 @@ internal sealed partial class NativeDecimalSchema
 
         // Eager resolution includes unused definitions and catches optional cycles.
         foreach (var name in definitions.Keys) Resolve(name);
-        foreach (var name in modelGroups.Names) CompileParticles(modelGroups.Resolve(name).ToArray());
+        var recursiveGroup = targetNamespace.Length != 0 ? ReadChameleonRecursiveGroup(schema, targetNamespace)?.Group : null;
+        foreach (var name in modelGroups.Names)
+            if (recursiveGroup is null || name != XName.Get(Name(recursiveGroup), targetNamespace))
+                CompileParticles(modelGroups.Resolve(name).ToArray());
         NativeDecimalSchema? first = null;
         foreach (var element in declarations)
         {
@@ -2363,6 +2380,7 @@ internal sealed partial class NativeDecimalSchema
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
         if (plan.AllMinimum is not null)
         {
@@ -2454,7 +2472,7 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        if (plan.optionalGlobalSelfReference)
+        if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
             Require(ownerPath.Length < 3 && states.Count < 2 * ScalarSequenceOccurrenceLimit,
                 "Recursive element assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         CheckConcreteDeclaration(declaration);
@@ -2662,8 +2680,9 @@ internal sealed partial class NativeDecimalSchema
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
         if (plan.StrictSuffix is not null)
             AssessStrictSuffix(nodes, ref index, plan, states, patternBudget, cancellationToken);
-        if (plan.optionalGlobalSelfReference)
+        if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
         {
+            Check(!plan.singletonGlobalSelfReference || nodes.Length - index <= 1, "Recursive singleton occurrence exceeded.");
             while (index < nodes.Length && nodes[index].Name == plan.Root.ExpandedName)
             {
                 var childPath = ownerPath.Add(index);

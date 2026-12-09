@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.19  | 09-12-2026     | Verify bounded strict catalog choice and original child paths.                            |
 //                      | Charles Korthout | 0.20  | 09-12-2026     | Verify string minLength redefine through both strict wildcard declarations.               |
 //                      | Charles Korthout | 0.21  | 09-12-2026     | Verify chameleon anyType projection and sequence narrowing.                               |
+//                      | Charles Korthout | 0.22  | 09-12-2026     | Verify chameleon recursion, qualified attributes and original owner paths.                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1126,6 +1127,112 @@ public sealed class NativeClosedIncludesConsumerTests
      var original = XElement.Parse(xml);
      Assert.True(XNode.DeepEquals(original, XElement.Parse(scalarDocument!.ExportXml())));
      Assert.True(XNode.DeepEquals(original, XElement.Parse(nodeDocument!.ExportXml())));
+ }
+
+
+ private const string ChameleonRecursiveRoot = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:recursive"
+                targetNamespace="urn:recursive" elementFormDefault="qualified">
+       <xs:include schemaLocation="member.xsd"/>
+     </xs:schema>
+     """;
+
+ private const string ChameleonRecursiveSource = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+       <xs:element name="root" type="Recursive"/>
+       <xs:complexType name="Recursive"><xs:group ref="children"/><xs:attributeGroup ref="attributes"/></xs:complexType>
+       <xs:attributeGroup name="attributes"><xs:attribute ref="answer"/></xs:attributeGroup>
+       <xs:attribute name="answer" type="Answer"/>
+       <xs:simpleType name="Answer"><xs:restriction base="xs:string">
+         <xs:enumeration value="yes"/><xs:enumeration value="no"/>
+       </xs:restriction></xs:simpleType>
+       <xs:group name="children"><xs:sequence><xs:element ref="root" minOccurs="0"/></xs:sequence></xs:group>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks projected recursive names and independent attribute validation at each owner.</summary>
+ /// <param name="instance">Document with the optional recursive child.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<t:root/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:root t:answer='no'/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:root t:answer='maybe'/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:root><t:root t:answer='maybe'/></t:root>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:root><t:root answer='yes'/></t:root>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:root><t:root/><t:root/></t:root>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:root><t:other/></t:root>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:root><root/></t:root>", NativeSchemaOutcome.Invalid)]
+ public void AssessesChameleonRecursiveGroup(string instance, NativeSchemaOutcome expected) =>
+     CheckChameleonRecursiveGroup(ChameleonRecursiveSource, instance, NativeSchemaOutcome.Valid, expected);
+
+ /// <summary>Checks the existing depth bound for the projected singleton reference.</summary>
+ /// <param name="depth">Number of recursive elements including the document root.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData(3, NativeSchemaOutcome.Valid)]
+ [InlineData(4, NativeSchemaOutcome.Unsupported)]
+ public void BoundsChameleonRecursiveGroup(int depth, NativeSchemaOutcome expected)
+ {
+     var instance = string.Concat(Enumerable.Repeat("<t:root>", depth)) +
+         string.Concat(Enumerable.Repeat("</t:root>", depth));
+     AssessesChameleonRecursiveGroup(instance, expected);
+ }
+
+ /// <summary>Checks that projection keeps the recursive declaration limited to a singleton child.</summary>
+ [Fact]
+ public void RefusesWiderChameleonRecursiveGroup()
+ {
+     var source = ChameleonRecursiveSource.Replace("minOccurs=\"0\"", "minOccurs=\"0\" maxOccurs=\"2\"",
+         StringComparison.Ordinal);
+     CheckChameleonRecursiveGroup(source, "<t:root/>", NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+ }
+
+ /// <summary>Checks the qualified attributes at the root and recursive owner paths.</summary>
+ [Fact]
+ public void PreservesChameleonRecursiveGroupReadback()
+ {
+     const string xml = "<t:root xmlns:t='urn:recursive' t:answer='yes'><t:root t:answer='no'/></t:root>";
+     var catalog = ChameleonRecursiveCatalog(ChameleonRecursiveSource);
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     using var scalarSession = Assert.IsType<NativeSchemaSession>(NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     using var nodeSession = Assert.IsType<NativeSchemaNodeDataSession>(NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     var scalar = scalarSession.Assess(xml, context);
+     var node = nodeSession.Assess(xml, context);
+     Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+     Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+     using var scalars = scalar.Value!;
+     using var nodes = node.Value!;
+     Assert.Equal("yes", scalars.ReadAttribute(0).Value.StringValue);
+     Assert.Equal("no", scalars.ReadDescendantAttribute(0).Value.StringValue);
+     Assert.Equal("yes", nodes.ReadAttribute([], "urn:recursive", "answer").StringValue);
+     Assert.Equal("no", nodes.ReadAttribute([0], "urn:recursive", "answer").StringValue);
+     Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(scalars.ExportXml())));
+     Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nodes.ExportXml())));
+ }
+
+ private static Dictionary<string, string> ChameleonRecursiveCatalog(string source) =>
+     new(StringComparer.Ordinal) { [StrictChoiceRootUri] = ChameleonRecursiveRoot, [StrictChoiceMemberUri] = source };
+
+ private static void CheckChameleonRecursiveGroup(string source, string instance,
+     NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+ {
+     var catalog = ChameleonRecursiveCatalog(source);
+     var scalar = NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options);
+     var node = NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options);
+     Assert.Equal(expectedCompile, scalar.Outcome);
+     Assert.Equal(expectedCompile, node.Outcome);
+     using var scalarSession = scalar.Value;
+     using var nodeSession = node.Value;
+     if (expectedCompile != NativeSchemaOutcome.Valid) return;
+
+     var xml = instance.Insert("<t:root".Length, " xmlns:t='urn:recursive'");
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var scalarAssessment = scalarSession!.Assess(xml, context);
+     var nodeAssessment = nodeSession!.Assess(xml, context);
+     using var scalars = scalarAssessment.Value;
+     using var nodes = nodeAssessment.Value;
+     Assert.Equal(expected, scalarAssessment.Outcome);
+     Assert.Equal(expected, nodeAssessment.Outcome);
  }
 
 }

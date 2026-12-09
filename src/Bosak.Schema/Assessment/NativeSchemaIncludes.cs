@@ -70,6 +70,7 @@
 //                      | Charles Korthout | 0.56  | 09-12-2026     | Accept optional include ID metadata without changing declaration binding.                 |
 //                      | Charles Korthout | 0.57  | 09-12-2026     | Bind a direct string minLength redefine to its original anonymous base.                   |
 //                      | Charles Korthout | 0.58  | 09-12-2026     | Carry projected named anyType sequence origins through catalog assembly.                  |
+//                      | Charles Korthout | 0.59  | 09-12-2026     | Project recursive chameleon references while retaining declaration origins.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -378,6 +379,8 @@ internal sealed partial class NativeDecimalSchema
      Require(ef==elementForm && af==attributeForm && ax==assertionNamespace,"Per-source form/assertion contexts differ.",NativeDecimalUnsupportedReason.DeclarationShape);
      Require(sourceBlockDefault==blockDefault,"Per-source block defaults differ.",NativeDecimalUnsupportedReason.DeclarationShape);
     }
+    var recursiveChameleon = chameleon && ns == target && sourceBlockDefault == blockDefault &&
+        ReadChameleonRecursiveGroup(source, "") is not null;
     var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements,CatalogRedefinition? Redefinition)>();
     if (replacements is not null)
     {
@@ -704,7 +707,19 @@ internal sealed partial class NativeDecimalSchema
      if (chameleon)
          {
          var origin = new NativeChameleonOrigin(id, member.Annotation<OriginalSchemaOrdinal>()!.Value, ns);
-         if (member.Name == Xs + "element" && ns == target && sourceBlockDefault == blockDefault)
+         if (recursiveChameleon && member.Name != Xs + "simpleType")
+         {
+             var name = ProjectChameleonRecursiveComponent(member, component, ns);
+             if (member.Name == Xs + "element")
+                 Check(elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
+             else if (member.Name == Xs + "complexType")
+                 Check(complexTypeOrigins.TryAdd(name, origin), "Duplicate projected complex type.");
+             else if (member.Name == Xs + "attributeGroup")
+                 Check(attributeGroupOrigins.TryAdd(name, origin), "Duplicate projected attribute group.");
+             else if (member.Name == Xs + "attribute")
+                 Check(attributeOrigins.TryAdd(name, origin), "Duplicate projected global attribute.");
+         }
+         else if (member.Name == Xs + "element" && ns == target && sourceBlockDefault == blockDefault)
          {
              var name = CheckChameleonWildcardOwner(member, ns);
              Check(elementOrigins.TryAdd(name, origin), "Duplicate projected global element.");
