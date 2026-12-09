@@ -484,3 +484,7 @@ The exact local 0.56.0-beta.10.local.2 package reproduces 747 of 748 earlier and
 ## Local attribute-key development checkpoint
 
 The source candidate matches 56 of 79 gap-focused cases, with 21 assembly refusals and two compile refusals. All 748 earlier outcomes are preserved, including one Unsupported. The added match is idG009. [Exact source replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-RC-REPLAY.json)
+
+## Qualified named-table unique candidate
+
+The isolated source candidate reaches 57 of 79 gap-focused matches, with 20 assembly refusals and two compile refusals. All 748 earlier outcomes are preserved. The added match is idL004. [Scope and qualification](schema-rc-readiness/QUALIFIED-TABLE-UNIQUE.md)

@@ -364,3 +364,7 @@ The exact local package reproduces the 55 gap-focused source matches and the 747
 ## Local attribute key over a repeated nillable owner
 
 Both facades now reject the unchanged idG009 instance for its missing key attribute. The gap-focused source replay reaches 56 matches in 79 cases. [Scope and replay](LOCAL-ATTRIBUTE-KEY-ADOPTION.md)
+
+## Qualified named-table unique candidate
+
+The isolated source candidate validates the original idL004 instance through both native facades. The gap sample reaches 57 matches, 20 assembly refusals and two compile refusals. [Scope and qualification](QUALIFIED-TABLE-UNIQUE.md)

@@ -62,6 +62,7 @@
 //                      | Charles Korthout | 0.48  | 09-12-2026     | Resolve the original local selector for explicit string self-keys.                       |
 //                      | Charles Korthout | 0.49  | 09-12-2026     | Preserve the local selector and self field for the typed unique route.                   |
 //                      | Charles Korthout | 0.50  | 09-12-2026     | Preserve the local selector and unqualified field for the attribute-key route.           |
+//                      | Charles Korthout | 0.51  | 09-12-2026     | Recognize the experimental qualified unique during catalog validation.                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -529,6 +530,14 @@ internal sealed partial class NativeDecimalSchema
        foreach (var field in identityMembers.Skip(1))
         if ((!scalarSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field))
          _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
+       continue;
+      }
+      if (member.Element(Xs + "complexType") is { } qualifiedOwner &&
+          IsQualifiedTableUnique(qualifiedOwner, constraint, ns))
+      {
+       Require(source.Attribute("xpathDefaultNamespace") is null,
+           "The table unique requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+       _ = ReadQualifiedTableUniqueField(constraint);
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;

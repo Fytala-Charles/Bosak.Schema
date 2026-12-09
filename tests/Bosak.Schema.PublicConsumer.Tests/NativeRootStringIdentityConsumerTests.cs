@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5   | 09-12-2026     | Cover repeated standalone string self-keys and value equality.                           |
 //                      | Charles Korthout | 0.6   | 09-12-2026     | Verify typed self-unique equality and nested anyType boundaries.                         |
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Verify local attribute keys on repeated nillable empty owners.                            |
+//                      | Charles Korthout | 0.8   | 09-12-2026     | Cover qualified named-table uniqueness through both compilation routes.                   |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -334,14 +335,99 @@ public sealed class NativeRootStringIdentityConsumerTests
         AssessesNillableAttributeKey(children, expected);
     }
 
+    private const string QualifiedTableUniqueSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:table"
+                   targetNamespace="urn:table" elementFormDefault="qualified">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element ref="t:owner" maxOccurs="unbounded"/>
+            </xs:sequence></xs:complexType>
+            <xs:unique name="values" id="constraint">
+              <xs:selector xpath=".//t:owner"/>
+              <xs:field xpath="child::t:row"/>
+            </xs:unique>
+          </xs:element>
+          <xs:element name="owner" type="t:table"/>
+          <xs:complexType name="table">
+            <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="column" type="xs:string"/>
+          </xs:complexType>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks qualified string uniqueness through both native facades and compilation entry points.</summary>
+    /// <param name="children">Table owners and rows in the instance.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<owner><row>1</row></owner><owner column='a'><row> 1 </row></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><row>1</row></owner><owner><row>1</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><row>1</row><row>2</row></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner/>", NativeSchemaOutcome.Invalid)]
+    public void AssessesQualifiedTableUnique(string children, NativeSchemaOutcome expected) =>
+        AssessQualifiedTableUnique(QualifiedTableUniqueSchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks equivalent name steps and rejects paths outside the qualified table profile.</summary>
+    /// <param name="selector">Owner selector expression.</param>
+    /// <param name="field">Row field expression.</param>
+    /// <param name="expectedCompile">Expected compilation result.</param>
+    [Theory]
+    [InlineData(".//t:owner", "t:row", NativeSchemaOutcome.Valid)]
+    [InlineData("t:owner", "child::t:row", NativeSchemaOutcome.Valid)]
+    [InlineData(".//xs:owner", "child::t:row", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//t:owner", "child::xs:row", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//t:owner", "descendant::t:row", NativeSchemaOutcome.Unsupported)]
+    public void BindsQualifiedTableUniquePaths(string selector, string field, NativeSchemaOutcome expectedCompile)
+    {
+        var schema = QualifiedTableUniqueSchema.Replace(".//t:owner", selector, StringComparison.Ordinal)
+            .Replace("child::t:row", field, StringComparison.Ordinal);
+        AssessQualifiedTableUnique(schema, "<owner><row>1</row></owner>", expectedCompile, NativeSchemaOutcome.Valid);
+    }
+
+    /// <summary>Checks the shared owner and row ceilings before uniqueness comparison.</summary>
+    /// <param name="owners">Number of table owners.</param>
+    /// <param name="rowsPerOwner">Number of rows in each owner.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, 1, NativeSchemaOutcome.Valid)]
+    [InlineData(17, 1, NativeSchemaOutcome.Unsupported)]
+    [InlineData(1, 17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsQualifiedTableUnique(int owners, int rowsPerOwner, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, owners).Select(owner =>
+            "<owner>" + string.Concat(Enumerable.Range(0, rowsPerOwner).Select(row =>
+                $"<row>{owner}-{row}</row>")) + "</owner>"));
+        AssessesQualifiedTableUnique(children, expected);
+    }
+
+    /// <summary>Checks that both compilation entry points refuse schema-level XPath defaults for the table.</summary>
+    [Fact]
+    public void RefusesQualifiedTableUniqueWithXPathDefaults()
+    {
+        var schema = QualifiedTableUniqueSchema.Replace(" targetNamespace=",
+            " xpathDefaultNamespace='##local' targetNamespace=", StringComparison.Ordinal);
+        AssessQualifiedTableUnique(schema, "<owner><row>1</row></owner>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+    }
+
+    private static void AssessQualifiedTableUnique(string schema, string children,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+    {
+        const string uri = "https://example.test/qualified-table-unique.xsd";
+        var xml = $"<root xmlns='urn:table'>{children}</root>";
+        AssessCatalog(uri, schema, xml, expectedCompile, expected);
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
     private static void AssessCatalog(string uri, string schema, string xml,
-        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected, NativeScalarKind[]? kinds = null)
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected, NativeScalarKind[]? kinds = null, bool rootOnly = false)
     {
         var catalog = new Dictionary<string, string> { [uri] = schema };
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
-        var scalar = NativeSchemaSession.Create(uri, catalog, options);
-        var node = NativeSchemaNodeDataSession.Create(uri, catalog, options);
+        var scalar = rootOnly ? NativeSchemaSession.Create(schema, options)
+            : NativeSchemaSession.Create(uri, catalog, options);
+        var node = rootOnly ? NativeSchemaNodeDataSession.Create(schema, options)
+            : NativeSchemaNodeDataSession.Create(uri, catalog, options);
         Assert.Equal(expectedCompile, scalar.Outcome);
         Assert.Equal(expectedCompile, node.Outcome);
         using var scalarSession = scalar.Value;
