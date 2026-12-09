@@ -161,6 +161,7 @@
 //                      | Charles Korthout | 0.145 | 09-12-2026     | Dispatch a standalone local table tuple unique.                                           |
 //                      | Charles Korthout | 0.146 | 09-12-2026     | Reuse the bounded table budget for a foreign selector unique.                             |
 //                      | Charles Korthout | 0.147 | 09-12-2026     | Bind a schema-default integer key by captured declaration.                                |
+//                      | Charles Korthout | 0.148 | 09-12-2026     | Admit the bounded scalar choice plan and account for its leaves.                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -195,7 +196,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -481,9 +482,9 @@ internal sealed partial class NativeDecimalSchema
         return XName.Get(Collapse(step.Attribute("xpath")!.Value), targetNamespace);
     }
 
-    private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false, bool allowSelfStep = false, bool allowChildAxis = false)
+    private static XName ResolveIdentityConstraintName(XElement host, bool allowDescendantSelector = false, bool allowSelfStep = false, bool allowChildAxis = false, string? unionStep = null)
     {
-        var path = (string?)host.Attribute("xpath") ?? "";
+        var path = unionStep ?? (string?)host.Attribute("xpath") ?? "";
         Require(path.Length <= 256, "Identity constraint path capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var token = Collapse(path);
         if (allowDescendantSelector && token.StartsWith(".//", StringComparison.Ordinal)) token = token[3..];
@@ -747,7 +748,14 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 if (constraints is [var constraint])
                 {
-                    if (IsQualifiedTableUnique(complex, constraint, targetNamespace))
+                    if (plan.scalarChoiceUnionKey)
+                    {
+                        Attributes(element!, "name");
+                        Attributes(constraint, "name", "id");
+                        Check(identityNames.Add(Name(constraint)), "Duplicate identity-constraint name.");
+                        _ = ReadIdentityConstraintId(constraint);
+                    }
+                    else if (IsQualifiedTableUnique(complex, constraint, targetNamespace))
                         CompileQualifiedTableUnique(element!, complex, constraint, plan, identityNames);
                     else if (targetNamespace.Length == 0 && FindLocalAttributeKeyParticle(complex, constraint) is not null)
                         CompileLocalAttributeKey(element!, complex, constraint, plan, identityNames);
@@ -1214,6 +1222,11 @@ internal sealed partial class NativeDecimalSchema
                 Elements(singletonChoice) is [var branch] && branch.Name == Xs + "element" &&
                 branch.Attribute("ref") is not null)
                 return CompileUnboundedSingletonChoice(complex, root, singletonChoice, branch);
+            if (complex.Parent?.Parent == schema && !root.Type.MixedContent &&
+                schema.Attribute("defaultAttributes") is null && schema.Attribute("xpathDefaultNamespace") is null &&
+                RootIdentityConstraints(complex.Parent!) is [var unionKey] &&
+                FindScalarChoiceUnionKey(complex, unionKey, targetNamespace) is { } scalarChoice)
+                return CompileScalarChoiceUnionKey(complex, root, scalarChoice, unionKey, targetNamespace, limits);
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
@@ -2271,6 +2284,8 @@ internal sealed partial class NativeDecimalSchema
             var maximum = plan.Children.Sum(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
+        if (plan.scalarChoiceUnionKey)
+            return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.RepeatedChoiceMaximum is not null)
         {
             var owners = RepeatedChoiceScalarLimit / 4;

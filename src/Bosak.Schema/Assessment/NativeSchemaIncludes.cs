@@ -65,6 +65,7 @@
 //                      | Charles Korthout | 0.51  | 09-12-2026     | Recognize the experimental qualified unique during catalog validation.                    |
 //                      | Charles Korthout | 0.52  | 09-12-2026     | Validate standalone table tuple paths during catalog assembly.                            |
 //                      | Charles Korthout | 0.53  | 09-12-2026     | Validate schema-default key paths against the catalog target namespace.                   |
+//                      | Charles Korthout | 0.54  | 09-12-2026     | Validate the bounded scalar choice union and self field.                                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -548,6 +549,14 @@ internal sealed partial class NativeDecimalSchema
       {
        _ = ResolveSchemaDefaultIdentityStep(identityMembers[0], ns);
        _ = ResolveSchemaDefaultIdentityStep(identityMembers[1], ns);
+       continue;
+      }
+      if (member.Element(Xs + "complexType") is { } unionOwner &&
+          FindScalarChoiceUnionKey(unionOwner, constraint, ns) is not null)
+      {
+       Require(source.Attribute("xpathDefaultNamespace") is null,
+           "Scalar choice key requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+       _ = ReadScalarChoiceUnionSelector(constraint);
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;

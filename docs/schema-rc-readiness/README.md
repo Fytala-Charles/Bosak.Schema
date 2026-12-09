@@ -380,3 +380,7 @@ The isolated idF023 candidate validates the original fixture through both facade
 ## Schema-default namespace integer key
 
 The isolated id051 candidate matches both unchanged original instances. The gap sample reaches 61 of 79 matches. [Scope and qualification](SCHEMA-DEFAULT-INTEGER-KEY.md)
+
+## Repeated scalar choice union self-key candidate
+
+The combined id051 and idL091 source candidate reaches 62 of 79 gap-focused matches. Relative to the id051 review head, only idL091 changes. All 748 earlier outcomes are preserved. [Scope and qualification](SCALAR-CHOICE-UNION-KEY.md)

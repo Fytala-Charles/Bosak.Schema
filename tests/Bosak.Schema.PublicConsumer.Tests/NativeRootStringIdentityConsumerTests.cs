@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Cover standalone local table tuple uniqueness and shared capacity.                        |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Cover empty foreign selection and enforce the table content limits.                       |
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Cover schema-default integer key binding and optional manager rows.                       |
+//                      | Charles Korthout | 0.12  | 09-12-2026     | Cover repeated scalar choice union keys and typed document order.                         |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -640,6 +641,81 @@ public sealed class NativeRootStringIdentityConsumerTests
         var xml = $"<root xmlns='urn:employee'>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
+    }
+
+    private const string ScalarChoiceUnionKeySchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:scalar-choice"
+                   targetNamespace="urn:scalar-choice" elementFormDefault="qualified">
+          <xs:element name="root">
+            <xs:complexType><xs:choice maxOccurs="unbounded">
+              <xs:element ref="t:text" maxOccurs="unbounded"/>
+              <xs:element ref="t:amount" maxOccurs="unbounded"/>
+            </xs:choice></xs:complexType>
+            <xs:key name="values" id="constraint">
+              <xs:selector xpath=".//t:text | .//t:amount"/><xs:field xpath="."/>
+            </xs:key>
+          </xs:element>
+          <xs:element name="text" type="xs:string"/>
+          <xs:element name="amount" type="xs:decimal"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks that interleaved branches preserve physical order and distinct atomic types.</summary>
+    [Fact]
+    public void PreservesScalarChoiceUnionKeyOrder() =>
+        AssessScalarChoiceUnionKey(ScalarChoiceUnionKeySchema,
+            "<text>1</text><amount>1</amount><text>2</text><amount>2</amount>",
+            NativeSchemaOutcome.Valid, NativeSchemaOutcome.Valid,
+            [NativeScalarKind.String, NativeScalarKind.Decimal, NativeScalarKind.String, NativeScalarKind.Decimal]);
+
+    /// <summary>Checks exact value comparison, branch matching and required choice content.</summary>
+    /// <param name="children">Scalar branches within the root.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<text>x</text><text>y</text>", NativeSchemaOutcome.Valid)]
+    [InlineData("<text>x</text><text> x </text>", NativeSchemaOutcome.Valid)]
+    [InlineData("<text>x</text><amount>1</amount><text>x</text>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<amount>1.0</amount><text>1</text><amount>+01.00</amount>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<amount>-0.0</amount><amount>0</amount>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<amount>1e0</amount>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<other>x</other>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", NativeSchemaOutcome.Invalid)]
+    public void AssessesScalarChoiceUnionKey(string children, NativeSchemaOutcome expected) =>
+        AssessScalarChoiceUnionKey(ScalarChoiceUnionKeySchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks the scalar ceiling for repeated choice branches.</summary>
+    /// <param name="count">Number of distinct decimal branch values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsScalarChoiceUnionKey(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<amount>{i}</amount>"));
+        AssessesScalarChoiceUnionKey(children, expected);
+    }
+
+    /// <summary>Checks coverage of both branch names and namespace resolution in the union.</summary>
+    /// <param name="selector">Union selector expression.</param>
+    /// <param name="expectedCompile">Expected compilation result.</param>
+    [Theory]
+    [InlineData("t:amount | t:text", NativeSchemaOutcome.Valid)]
+    [InlineData(".//t:text | .//t:text", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//t:text | .//t:other", NativeSchemaOutcome.Unsupported)]
+    [InlineData(".//t:text | .//missing:amount", NativeSchemaOutcome.Invalid)]
+    public void BindsScalarChoiceUnionKeyPaths(string selector, NativeSchemaOutcome expectedCompile)
+    {
+        var schema = ScalarChoiceUnionKeySchema.Replace(".//t:text | .//t:amount", selector, StringComparison.Ordinal);
+        AssessScalarChoiceUnionKey(schema, "<amount>1</amount>", expectedCompile, NativeSchemaOutcome.Valid);
+    }
+
+    private static void AssessScalarChoiceUnionKey(string schema, string children,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected, NativeScalarKind[]? kinds = null)
+    {
+        const string uri = "https://example.test/scalar-choice-union-key.xsd";
+        var xml = $"<root xmlns='urn:scalar-choice'>{children}</root>";
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, kinds);
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, kinds, rootOnly: true);
     }
 
     private static void AssessCatalog(string uri, string schema, string xml,
