@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Verify the original integer enumeration redefine and its facets.                        |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Verify chained enumeration redefine at both roots and facet levels.                     |
 //                      | Charles Korthout | 0.19  | 09-12-2026     | Verify bounded strict catalog choice and original child paths.                            |
+//                      | Charles Korthout | 0.20  | 09-12-2026     | Verify string minLength redefine through both strict wildcard declarations.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -928,6 +929,96 @@ public sealed class NativeClosedIncludesConsumerTests
      using var nodeDocument = nodeAssessment.Value;
      Assert.Equal(expected, scalarAssessment.Outcome);
      Assert.Equal(expected, nodeAssessment.Outcome);
+ }
+
+
+ private static Dictionary<string, string> StringMinLengthRedefineCatalog() => new(StringComparer.Ordinal)
+ {
+     [StrictChoiceRootUri] = """
+         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:redefine"
+                    targetNamespace="urn:redefine" elementFormDefault="qualified">
+           <xs:redefine schemaLocation="member.xsd">
+             <xs:simpleType name="Bounded">
+               <xs:restriction base="Bounded"><xs:minLength value="4"/></xs:restriction>
+             </xs:simpleType>
+           </xs:redefine>
+           <xs:element name="local" type="Bounded"/>
+           <xs:element name="root"><xs:complexType><xs:choice maxOccurs="unbounded">
+             <xs:any namespace="##any" processContents="strict"/>
+           </xs:choice></xs:complexType></xs:element>
+         </xs:schema>
+         """,
+     [StrictChoiceMemberUri] = """
+         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:redefine"
+                    targetNamespace="urn:redefine" elementFormDefault="qualified">
+           <xs:simpleType name="Bounded"><xs:restriction base="xs:string"/></xs:simpleType>
+           <xs:element name="included" type="Bounded"/>
+         </xs:schema>
+         """
+ };
+
+ /// <summary>Checks the effective string facet through both original declarations.</summary>
+ /// <param name="children">Children selected by the strict wildcard.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<included>abcd</included><local>1234</local>", NativeSchemaOutcome.Valid)]
+ [InlineData("<local>123</local><included>abcd</included>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<local>1234</local><included>abc</included>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<included>a&#x1F600;bc</included>", NativeSchemaOutcome.Valid)]
+ [InlineData("<included>a&#x1F600;b</included>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<unknown>abcd</unknown>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<included xmlns='urn:wrong'>abcd</included>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<included><child/></included>", NativeSchemaOutcome.Invalid)]
+ [InlineData("", NativeSchemaOutcome.Invalid)]
+ public void AssessesStringMinLengthRedefineChoice(string children, NativeSchemaOutcome expected) =>
+     CheckStringMinLengthRedefineChoice(children, expected);
+
+ /// <summary>Checks that string wildcard children each consume one scalar slot.</summary>
+ /// <param name="count">Number of declared wildcard children.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData(16, NativeSchemaOutcome.Valid)]
+ [InlineData(17, NativeSchemaOutcome.Unsupported)]
+ public void BoundsStringMinLengthRedefineChoice(int count, NativeSchemaOutcome expected) =>
+     CheckStringMinLengthRedefineChoice(string.Concat(Enumerable.Repeat("<included>abcd</included>", count)), expected);
+
+ /// <summary>Checks typed reads and physical order from the original local and included declarations.</summary>
+ [Fact]
+ public void PreservesStringMinLengthRedefineChoiceReadback()
+ {
+     var catalog = StringMinLengthRedefineCatalog();
+     const string xml = "<root xmlns='urn:redefine'><included>abcd</included><local>1234</local></root>";
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     using var scalarSession = Assert.IsType<NativeSchemaSession>(NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     using var nodeSession = Assert.IsType<NativeSchemaNodeDataSession>(NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     var scalar = scalarSession.Assess(xml, context);
+     var node = nodeSession.Assess(xml, context);
+     Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+     Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+     using var scalars = scalar.Value!;
+     using var nodes = node.Value!;
+     Assert.Equal(2, scalars.ScalarCount);
+     Assert.Equal("abcd", scalars.ReadScalar(0).StringValue);
+     Assert.Equal("1234", scalars.ReadScalar(1).StringValue);
+     Assert.Equal("abcd", nodes.ReadElement([0]).StringValue);
+     Assert.Equal("1234", nodes.ReadElement([1]).StringValue);
+     Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(scalars.ExportXml())));
+     Assert.True(XNode.DeepEquals(XElement.Parse(xml), XElement.Parse(nodes.ExportXml())));
+ }
+
+ private static void CheckStringMinLengthRedefineChoice(string children, NativeSchemaOutcome expected)
+ {
+     var catalog = StringMinLengthRedefineCatalog();
+     var xml = $"<root xmlns='urn:redefine'>{children}</root>";
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     using var scalarSession = Assert.IsType<NativeSchemaSession>(NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     using var nodeSession = Assert.IsType<NativeSchemaNodeDataSession>(NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     var scalar = scalarSession.Assess(xml, context);
+     var node = nodeSession.Assess(xml, context);
+     using var scalars = scalar.Value;
+     using var nodes = node.Value;
+     Assert.Equal(expected, scalar.Outcome);
+     Assert.Equal(expected, node.Outcome);
  }
 
 }

@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Enforce the unbounded NOTATION record assessment budget.                                |
 //                      | Charles Korthout | 0.18  | 09-12-2026     | Prototype repeating scalar choice with a typed union self key.                            |
 //                      | Charles Korthout | 0.19  | 09-12-2026     | Assess strict catalog choices using original complex declarations.                        |
+//                      | Charles Korthout | 0.20  | 09-12-2026     | Assess shared bounded string declarations under a strict catalog choice.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -45,7 +46,7 @@ internal sealed partial class NativeDecimalSchema
     private const int RepeatedChoiceScalarLimit = 24;
     private bool scalarChoiceUnionKey;
     private bool strictCatalogChoice;
-    private const int StrictCatalogChoiceCapacity = ScalarSequenceOccurrenceLimit / 2;
+    private int strictCatalogChoiceScalarWidth = 2;
 
     private static XElement? FindStrictCatalogChoice(XElement element) =>
         element.Name == Xs + "element" && element.Attribute("type") is null &&
@@ -62,6 +63,21 @@ internal sealed partial class NativeDecimalSchema
         elements.Count(element => FindStrictCatalogChoice(element) is not null) == 1 &&
         elements.Count(element => element.Attribute("type") is not null && Elements(element).Count == 0) == 2;
 
+    private static bool HasStringStrictCatalogChoice(XElement schema, string targetNamespace)
+    {
+        if (targetNamespace.Length == 0) return false;
+        var typedElements = schema.Elements(Xs + "element").Where(element => element.Attribute("type") is not null).ToArray();
+        if (typedElements is not [var first, var second]) return false;
+        var name = ResolveTypeName(first);
+        return name.NamespaceName == targetNamespace && name == ResolveTypeName(second) &&
+            schema.Elements(Xs + "simpleType").Any(type => Name(type) == name.LocalName &&
+                Elements(type) is [var restriction] && restriction.Name == Xs + "restriction" &&
+                Elements(restriction) is [var original, var minimum] && original.Name == Xs + "simpleType" &&
+                minimum.Name == Xs + "minLength" && Elements(original) is [var basis] &&
+                basis.Name == Xs + "restriction" && basis.Attribute("base") is not null &&
+                ResolveTypeName(basis, "base") == Xs + "string" && Elements(basis).Count == 0);
+    }
+
     private static bool AdmitsStrictCatalogChoiceMember(NativeDecimalSchema plan) =>
         plan.Root is { IsNillable: false, ValueConstraint: null, Type:
             { Name: not null, ContentType: null, MixedContent: false, IsComplexRestriction: false } } &&
@@ -76,12 +92,12 @@ internal sealed partial class NativeDecimalSchema
         plan.Children.Count(child => child.Type.Name == "int") == 1 &&
         plan.Children.Count(child => child.Type.Name == "boolean") == 1;
 
-    private void AssessStrictCatalogChoice(XElement[] nodes,
+    private void AssessStrictCatalogChoice(XElement[] nodes, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
         NativePatternBudget budget, CancellationToken token)
     {
         Check(nodes.Length != 0, "Required strict choice is empty.");
-        Require(nodes.Length <= StrictCatalogChoiceCapacity, "Strict choice scalar capacity exceeded.",
+        Require(nodes.Length <= ScalarSequenceOccurrenceLimit / plan.strictCatalogChoiceScalarWidth, "Strict choice scalar capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);
         for (var index = 0; index < nodes.Length; index++)
         {
@@ -91,7 +107,13 @@ internal sealed partial class NativeDecimalSchema
             Require(!global!.strictCatalogChoice && node.Attribute(Xsi + "type") is null,
                 "Recursive or overridden strict choice assessment is outside the profile.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            AssessContainer(node, global.Root, global, states, attributes, [index], token, budget);
+            if (plan.strictCatalogChoiceScalarWidth == 1)
+            {
+                InstanceAttributes(node);
+                Check(!node.HasElements, "Atomic wildcard child cannot contain elements.");
+                states.Add(AssessElementScalar(node, global.Root, budget));
+            }
+            else AssessContainer(node, global.Root, global, states, attributes, [index], token, budget);
         }
     }
 
@@ -298,7 +320,7 @@ internal sealed partial class NativeDecimalSchema
         var nodes = owner.Elements().ToArray();
         if (plan.strictCatalogChoice)
         {
-            AssessStrictCatalogChoice(nodes, states, attributes, budget, token);
+            AssessStrictCatalogChoice(nodes, plan, states, attributes, budget, token);
             return;
         }
         if (plan.scalarChoiceUnionKey)

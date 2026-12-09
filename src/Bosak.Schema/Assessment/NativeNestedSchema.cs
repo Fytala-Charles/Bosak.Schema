@@ -164,6 +164,7 @@
 //                      | Charles Korthout | 0.148 | 09-12-2026     | Admit the bounded scalar choice plan and account for its leaves.                          |
 //                      | Charles Korthout | 0.149 | 09-12-2026     | Bind and assess the required complex integer unique field.                                |
 //                      | Charles Korthout | 0.150 | 09-12-2026     | Compile the bounded catalog choice and its exact structural budget.                       |
+//                      | Charles Korthout | 0.151 | 09-12-2026     | Budget strict scalar choice separately from complex record choice.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1240,7 +1241,8 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(strictChoice, "maxOccurs");
                 Attributes(Single(strictChoice, "any"), "namespace", "processContents");
                 return new NativeDecimalSchema(root, [], [], limits)
-                    { NestedProfile = true, ChoiceMinimum = 1, strictCatalogChoice = true };
+                    { NestedProfile = true, ChoiceMinimum = 1, strictCatalogChoice = true,
+                      strictCatalogChoiceScalarWidth = HasStringStrictCatalogChoice(schema, targetNamespace) ? 1 : 2 };
             }
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
@@ -2204,11 +2206,24 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), targetNamespace));
             first ??= plan;
         }
-        if (roots.Values.Any(plan => plan.strictCatalogChoice))
-            Require(roots.Count == 3 && roots.Values.Count(plan => plan.strictCatalogChoice) == 1 &&
-                roots.Values.Where(plan => !plan.strictCatalogChoice).All(AdmitsStrictCatalogChoiceMember),
-                "Strict choice requires two named int/boolean sequence declarations.",
+        if (roots.Values.FirstOrDefault(plan => plan.strictCatalogChoice) is { } strictPlan)
+        {
+            var members = roots.Values.Where(plan => !plan.strictCatalogChoice).ToArray();
+            Require(roots.Count == 3 && members.Length == 2, "Strict choice requires two admitted declarations.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
+            if (strictPlan.strictCatalogChoiceScalarWidth == 1)
+                Require(ReferenceEquals(members[0].Root.Type, members[1].Root.Type) &&
+                    members.All(member => member.Root is { IsNillable: false, ValueConstraint: null,
+                        Type: { IsString: true, IsComplex: false } type } &&
+                        (type.StringFacets is not null || type.TextFacets is not null) &&
+                        !member.HasRootIdentityConstraint && member.globalBooleanAlternative is null),
+                    "Strict string choice requires the same admitted scalar type on both declarations.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+            else
+                Require(members.All(AdmitsStrictCatalogChoiceMember),
+                    "Strict choice requires two named int/boolean sequence declarations.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         first!.roots = roots.ToImmutableDictionary();
         first.NamedTypes = simple.Values.Concat(named.Values.Select(p => p.Root.Type)).ToImmutableArray();
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
@@ -2319,7 +2334,9 @@ internal sealed partial class NativeDecimalSchema
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
         if (plan.strictCatalogChoice)
-            return (1 + 3 * StrictCatalogChoiceCapacity, 2 * StrictCatalogChoiceCapacity, 3, 0);
+            return plan.strictCatalogChoiceScalarWidth == 1
+                ? (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0)
+                : (1 + 3 * (ScalarSequenceOccurrenceLimit / 2), ScalarSequenceOccurrenceLimit, 3, 0);
         if (plan.scalarChoiceUnionKey)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.RepeatedChoiceMaximum is not null)
