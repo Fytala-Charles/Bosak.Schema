@@ -388,3 +388,7 @@ The combined id051 and idL091 source candidate reaches 62 of 79 gap-focused matc
 ## Integer simple-content uniqueness candidate
 
 The isolated unique001 candidate matches both unchanged originals and raises the gap sample to 64 of 79 matches. [Scope and qualification](COMPLEX-INTEGER-FIELD-UNIQUE.md)
+
+## Strict repeated catalog choice candidate
+
+The isolated candidate validates the original schC3 and schC4 catalogs and instances through both facades. The gap sample reaches 66 of 79 matches. [Scope and qualification](STRICT-REPEATED-CATALOG-CHOICE.md)

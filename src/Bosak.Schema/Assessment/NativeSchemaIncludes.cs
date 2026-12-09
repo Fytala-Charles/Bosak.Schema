@@ -67,6 +67,7 @@
 //                      | Charles Korthout | 0.53  | 09-12-2026     | Validate schema-default key paths against the catalog target namespace.                   |
 //                      | Charles Korthout | 0.54  | 09-12-2026     | Validate the bounded scalar choice union and self field.                                  |
 //                      | Charles Korthout | 0.55  | 09-12-2026     | Validate the locally bound complex integer unique field.                                  |
+//                      | Charles Korthout | 0.56  | 09-12-2026     | Accept optional include ID metadata without changing declaration binding.                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -421,7 +422,11 @@ internal sealed partial class NativeDecimalSchema
      var directOverride = allowImports && member.Name == Xs + "override";
      if(include || import && allowImports || redefine || directOverride)
      {
-      Attributes(member,import?["namespace","schemaLocation"]:["schemaLocation"]);var expected=ns;
+      var allowStrictChoiceIncludeId = include && source.Elements(Xs + "element").Any(element => FindStrictCatalogChoice(element) is not null);
+      Attributes(member, import ? ["namespace", "schemaLocation"] : allowStrictChoiceIncludeId ? ["schemaLocation", "id"] : ["schemaLocation"]);
+      if (include && member.Attribute("id") is { } includeId)
+       Check(IsLocalIdentityName(Collapse(includeId.Value)), "Invalid include ID.");
+      var expected = ns;
       var suppliedLocation = member.Attribute("schemaLocation");
       if (import)
       {
