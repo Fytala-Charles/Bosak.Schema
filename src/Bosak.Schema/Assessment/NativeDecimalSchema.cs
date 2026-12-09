@@ -152,6 +152,7 @@
 //                      | Charles Korthout | 1.109 | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
 //                      | Charles Korthout | 1.112 | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
 //                      | Charles Korthout | 1.113 | 09-12-2026     | Preserve nillability when compiling the admitted empty owner declaration.               |
+//                      | Charles Korthout | 1.114 | 09-12-2026     | Compile the scoped implicit attribute on a selected integer field.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -709,6 +710,17 @@ internal sealed partial class NativeDecimalSchema
                     "Integer extension requires one optional unqualified integer attribute and one string attribute.",
                     NativeDecimalUnsupportedReason.Attributes);
                 return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = integerAttributeUses };
+            }
+            if (nestedContext && targetNamespace.Length == 0 && ReferenceEquals(baseType, integerType) &&
+                content.Parent?.Parent is { } terminal &&
+                terminal.Ancestors(Xs + "element").LastOrDefault() is { } top &&
+                RootIdentityConstraints(top) is [var unique] && top.Element(Xs + "complexType") is { } topType &&
+                ReferenceEquals(FindLocalIntegerContentUniqueField(topType, unique), terminal))
+            {
+                var fieldUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken,
+                    allowImplicitGroupChoiceTypes: true);
+                return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = fieldUses };
             }
             Require(!extensionMembers.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"),
                 "Integer extension attributes are outside the profile.", NativeDecimalUnsupportedReason.Attributes);

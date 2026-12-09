@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Cover empty foreign selection and enforce the table content limits.                       |
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Cover schema-default integer key binding and optional manager rows.                       |
 //                      | Charles Korthout | 0.12  | 09-12-2026     | Cover repeated scalar choice union keys and typed document order.                         |
+//                      | Charles Korthout | 0.13  | 09-12-2026     | Cover integer simple-content uniqueness and original field readback.                      |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -716,6 +717,97 @@ public sealed class NativeRootStringIdentityConsumerTests
         var xml = $"<root xmlns='urn:scalar-choice'>{children}</root>";
         AssessCatalog(uri, schema, xml, expectedCompile, expected, kinds);
         AssessCatalog(uri, schema, xml, expectedCompile, expected, kinds, rootOnly: true);
+    }
+
+    private const string ComplexIntegerFieldUniqueSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element name="owner" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType><xs:sequence>
+                  <xs:element name="field">
+                    <xs:complexType><xs:simpleContent><xs:extension base="xs:integer">
+                      <xs:attribute name="note"/>
+                    </xs:extension></xs:simpleContent></xs:complexType>
+                  </xs:element>
+                </xs:sequence></xs:complexType>
+              </xs:element>
+            </xs:sequence></xs:complexType>
+            <xs:unique name="values"><xs:selector xpath="owner"/><xs:field xpath="field"/></xs:unique>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks that uniqueness compares the integer value and preserves independent attribute validation.</summary>
+    /// <param name="children">Owner elements and their integer simple-content fields.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<owner><field note='x'>17</field></owner><owner><field note='x'>18</field></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><field note='x'>17</field></owner><owner><field note='y'>+0017</field></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><field>17</field></owner><owner><field note='y'>18</field></owner>", NativeSchemaOutcome.Valid)]
+    [InlineData("<owner><field other='x'>17</field></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner><field>17.0</field></owner>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<owner/>", NativeSchemaOutcome.Invalid)]
+    [InlineData("", NativeSchemaOutcome.Valid)]
+    public void AssessesComplexIntegerFieldUnique(string children, NativeSchemaOutcome expected) =>
+        AssessComplexIntegerFieldUnique(ComplexIntegerFieldUniqueSchema, children, NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Checks the owner ceiling for the attributed simple-content field.</summary>
+    /// <param name="count">Number of owner elements with distinct integer values.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void BoundsComplexIntegerFieldUnique(int count, NativeSchemaOutcome expected)
+    {
+        var children = string.Concat(Enumerable.Range(0, count).Select(i => $"<owner><field note='x'>{i}</field></owner>"));
+        AssessesComplexIntegerFieldUnique(children, expected);
+    }
+
+    /// <summary>Checks the scope of the selector, field, and implicit attribute type.</summary>
+    /// <param name="original">Schema text to replace.</param>
+    /// <param name="replacement">Out-of-profile schema text.</param>
+    [Theory]
+    [InlineData("xpath=\"owner\"", "xpath=\"field\"")]
+    [InlineData("xpath=\"field\"", "xpath=\"note\"")]
+    [InlineData("name=\"note\"", "name=\"note\" type=\"xs:string\"")]
+    public void RefusesUnsupportedComplexIntegerFieldUniqueShapes(string original, string replacement)
+    {
+        var schema = ComplexIntegerFieldUniqueSchema.Replace(original, replacement, StringComparison.Ordinal);
+        AssessComplexIntegerFieldUnique(schema, "<owner><field note='x'>17</field></owner>",
+            NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+    }
+
+    /// <summary>Checks that the typed integer and its attribute remain readable from the original field.</summary>
+    [Fact]
+    public void PreservesComplexIntegerFieldUniqueReadback()
+    {
+        const string xml = "<root><owner><field note='answer'>+0017</field></owner></root>";
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        using var scalarSession = Assert.IsType<NativeSchemaSession>(NativeSchemaSession.Create(ComplexIntegerFieldUniqueSchema, options).Value);
+        using var nodeSession = Assert.IsType<NativeSchemaNodeDataSession>(NativeSchemaNodeDataSession.Create(ComplexIntegerFieldUniqueSchema, options).Value);
+        var scalar = scalarSession.Assess(xml, context);
+        var node = nodeSession.Assess(xml, context);
+        Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+        Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+        using var scalarDocument = scalar.Value!;
+        using var nodeDocument = node.Value!;
+        Assert.Equal(17, scalarDocument.ReadScalar(0).IntegerValue);
+        Assert.Equal(17, nodeDocument.ReadElement([0, 0]).IntegerValue);
+        Assert.Equal("answer", scalarDocument.ReadDescendantAttribute(0).Value.StringValue);
+        Assert.Equal("answer", nodeDocument.ReadAttribute([0, 0], "", "note").StringValue);
+        Assert.True(System.Xml.Linq.XNode.DeepEquals(System.Xml.Linq.XElement.Parse(xml), System.Xml.Linq.XElement.Parse(scalarDocument.ExportXml())));
+        Assert.True(System.Xml.Linq.XNode.DeepEquals(System.Xml.Linq.XElement.Parse(xml), System.Xml.Linq.XElement.Parse(nodeDocument.ExportXml())));
+    }
+
+    private static void AssessComplexIntegerFieldUnique(string schema, string children,
+        NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+    {
+        const string uri = "https://example.test/complex-integer-field-unique.xsd";
+        var xml = $"<root>{children}</root>";
+        AssessCatalog(uri, schema, xml, expectedCompile, expected);
+        AssessCatalog(uri, schema, xml, expectedCompile, expected, rootOnly: true);
     }
 
     private static void AssessCatalog(string uri, string schema, string xml,

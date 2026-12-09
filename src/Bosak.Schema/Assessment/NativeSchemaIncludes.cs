@@ -66,6 +66,7 @@
 //                      | Charles Korthout | 0.52  | 09-12-2026     | Validate standalone table tuple paths during catalog assembly.                            |
 //                      | Charles Korthout | 0.53  | 09-12-2026     | Validate schema-default key paths against the catalog target namespace.                   |
 //                      | Charles Korthout | 0.54  | 09-12-2026     | Validate the bounded scalar choice union and self field.                                  |
+//                      | Charles Korthout | 0.55  | 09-12-2026     | Validate the locally bound complex integer unique field.                                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -557,6 +558,12 @@ internal sealed partial class NativeDecimalSchema
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "Scalar choice key requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadScalarChoiceUnionSelector(constraint);
+       continue;
+      }
+      if (localOwner is not null && FindLocalIntegerContentUniqueField(localOwner, constraint) is not null)
+      {
+       _ = ResolveSchemaDefaultIdentityStep(identityMembers[0], "");
+       _ = ResolveSchemaDefaultIdentityStep(identityMembers[1], "");
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;

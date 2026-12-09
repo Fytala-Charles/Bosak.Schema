@@ -504,3 +504,7 @@ The isolated source candidate reaches 61 of 79 gap-focused matches. The two adde
 ## Repeated scalar choice union self-key candidate
 
 The combined id051 and idL091 source candidate reaches 62 of 79 gap-focused matches. Relative to the id051 review head, only idL091 changes. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/SCALAR-CHOICE-UNION-KEY.md)
+
+## Integer simple-content uniqueness candidate
+
+The isolated source candidate reaches 64 of 79 gap-focused matches. The two added matches are the unchanged unique001 instances. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/COMPLEX-INTEGER-FIELD-UNIQUE.md)
