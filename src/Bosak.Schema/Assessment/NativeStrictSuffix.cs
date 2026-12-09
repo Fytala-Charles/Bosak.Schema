@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.12  | 08-12-2026     | Recognize overrides before a schema default suffix.                                     |
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Project a source default onto a bare empty complex-content restriction.                  |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Share named empty interleave compilation with the original redefine base.               |
+//                      | Charles Korthout | 0.15  | 09-12-2026     | Refuse wildcard lookup beyond the projected foreign declaration.                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -282,6 +283,7 @@ internal sealed partial class NativeDecimalSchema
             "Wildcard instance-type selection is outside this bounded profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (!roots.TryGetValue(node.Name, out var global))
         {
+            RequireProjectedForeignDeclaration(node.Name);
             Check(constraint.IsLax, "Strict suffix has no original global declaration.");
             Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
                 "Undeclared lax wildcard children must be text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);

@@ -153,6 +153,7 @@
 //                      | Charles Korthout | 1.112 | 09-12-2026     | Carry the private original complex type through catalog compilation.                     |
 //                      | Charles Korthout | 1.113 | 09-12-2026     | Preserve nillability when compiling the admitted empty owner declaration.               |
 //                      | Charles Korthout | 1.114 | 09-12-2026     | Compile the scoped implicit attribute on a selected integer field.                        |
+//                      | Charles Korthout | 1.115 | 09-12-2026     | Read private namespace metadata for the bounded foreign global element.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -247,7 +248,8 @@ internal sealed partial class NativeDecimalSchema
                 foreach (var entry in importedTypeNamespaces)
                 {
                     Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType" ||
-                        globals[entry.Key].Name == Xs + "attributeGroup"), "Invalid private imported-type projection.");
+                        globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "element" &&
+                        IsAnyTypeElement(globals[entry.Key])), "Invalid private imported-component projection.");
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }
@@ -809,6 +811,7 @@ internal sealed partial class NativeDecimalSchema
             }
 
             var found = roots.TryGetValue(root.Name, out var selected);
+            if (!found) RequireProjectedForeignDeclaration(root.Name);
             if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
                 CheckKnownLaxInput(document, selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);

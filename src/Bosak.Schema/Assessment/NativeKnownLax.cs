@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.22  | 27-11-2026     | Reject abstract known global matches before container dispatch.                           |
 //                      | Charles Korthout | 0.23 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
 //                      | Charles Korthout | 0.24  | 05-12-2026     | Use the qualified root plan depth when checking lax input.                               |
+//                      | Charles Korthout | 0.25  | 09-12-2026     | Refuse lax lookup beyond the projected foreign declaration.                              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -67,6 +68,7 @@ internal sealed partial class NativeDecimalSchema
             token.ThrowIfCancellationRequested();
             if (!roots.TryGetValue(child.Name, out var plan))
             {
+                RequireProjectedForeignDeclaration(child.Name);
                 Require(allowDeclarationAbsent, "Unknown lax element below strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
                 AssessKnownLax(child, null, type, states, attributes, path.Add(index++), token, patternBudget, true);
                 continue;

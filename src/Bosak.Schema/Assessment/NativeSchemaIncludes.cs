@@ -72,6 +72,7 @@
 //                      | Charles Korthout | 0.58  | 09-12-2026     | Carry projected named anyType sequence origins through catalog assembly.                  |
 //                      | Charles Korthout | 0.59  | 09-12-2026     | Project recursive chameleon references while retaining declaration origins.               |
 //                      | Charles Korthout | 0.60  | 09-12-2026     | Project the scoped chameleon assertion owner and retain its origin.                       |
+//                      | Charles Korthout | 0.61  | 09-12-2026     | Project one bounded foreign global for strict wildcard restriction.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -311,6 +312,84 @@ internal sealed partial class NativeDecimalSchema
   return result.Outcome==NativeOutcome.Valid?NativeResult<string>.Valid(result.Value!.Text):NativeResult<string>.Failure(result.Outcome,result.Diagnostic!,result.UnsupportedReason);
  }
  internal static NativeResult<NativeSchemaAssembly> AssembleCatalog(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)=>AssembleCatalogCore(rootDocumentUri,schemaDocuments,token,true);
+ private static XElement? FindStrictRestrictionImportTarget(XElement entry, XElement library, string ns)
+ {
+  var directives = Elements(entry).Where(IsCatalogComposition).ToArray();
+  if (directives is not [var import] || import.Name != Xs + "import" ||
+      Collapse((string?)import.Attribute("namespace") ?? "") != ns ||
+      entry.Attribute("defaultAttributes") is not null)
+   return null;
+
+  var restrictions = entry.Elements(Xs + "complexType").Select(NamedSequenceRestriction)
+      .OfType<XElement>().ToArray();
+  if (restrictions is not [var restriction] ||
+      Elements(restriction.Element(Xs + "sequence")!) is not [var reference] ||
+      reference.Name != Xs + "element" || reference.Attribute("ref") is null)
+   return null;
+  var name = ResolveTypeName(reference, "ref");
+  if (name.NamespaceName != ns) return null;
+  var basisName = ResolveTypeName(restriction, "base");
+  if (basisName.NamespaceName != TargetNamespace(entry, true) ||
+      !entry.Elements(Xs + "complexType").Any(type => Name(type) == basisName.LocalName &&
+          Elements(type) is [var sequence] && sequence.Name == Xs + "sequence" &&
+          Elements(sequence) is [var wildcard] && wildcard.Name == Xs + "any" &&
+          Collapse((string?)wildcard.Attribute("namespace") ?? "##any") is "##any" or "##other" &&
+          Collapse((string?)wildcard.Attribute("processContents") ?? "strict") == "strict"))
+   return null;
+
+  var members = Elements(library);
+  var globals = members.Where(member => member.Name == Xs + "element").ToArray();
+  var matches = globals.Where(element => Name(element) == name.LocalName).ToArray();
+  Check(matches.Length <= 1, "Duplicate imported global element.");
+  if (matches is not [var target] || Elements(target).Count != 0 ||
+      target.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration && attribute.Name != "name"))
+   return null;
+  if (members.Count == 1) return target;
+
+  // Validate the unused sibling shapes before omitting them from the bounded projection.
+  var types = members.Where(member => member.Name == Xs + "complexType").ToArray();
+  if (members.Count != 4 || globals.Length != 2 || types.Length != 2 ||
+      library.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration && attribute.Name != "targetNamespace"))
+   return null;
+  var sibling = globals.Single(element => element != target);
+  Attributes(sibling, "name", "type");
+  if (sibling.Attribute("type") is null || Elements(sibling).Count != 0 ||
+      types.Select(type => Name(type)).Distinct().Count() != 2)
+   return null;
+  var siblingType = ResolveTypeName(sibling);
+  if (siblingType.NamespaceName != ns) return null;
+  var record = types.SingleOrDefault(type => Name(type) == siblingType.LocalName);
+  if (record is null || Elements(record) is not [var sequenceMember, var attributeMember] ||
+      sequenceMember.Name != Xs + "sequence" || attributeMember.Name != Xs + "attribute" ||
+      Elements(sequenceMember) is not [var first, var second] ||
+      first.Name != Xs + "element" || second.Name != Xs + "element")
+   return null;
+  Attributes(record, "name");
+  Attributes(sequenceMember);
+  foreach (var leaf in new[] { first, second, attributeMember })
+  {
+   Attributes(leaf, "name");
+   if (Elements(leaf).Count != 0) return null;
+   _ = Name(leaf);
+  }
+  if (Name(first) == Name(second)) return null;
+
+  var other = types.Single(type => type != record);
+  Attributes(other, "name");
+  if (Elements(other) is not [var otherSequence] || otherSequence.Name != Xs + "sequence" ||
+      Elements(otherSequence) is not [var otherWildcard, var optionalLeaf] ||
+      otherWildcard.Name != Xs + "any" || optionalLeaf.Name != Xs + "element")
+   return null;
+  Attributes(otherSequence);
+  Attributes(otherWildcard, "namespace", "minOccurs", "maxOccurs");
+  Attributes(optionalLeaf, "name", "maxOccurs");
+  _ = Name(optionalLeaf);
+  return Elements(otherWildcard).Count == 0 && Elements(optionalLeaf).Count == 0 &&
+      Collapse((string?)otherWildcard.Attribute("namespace") ?? "##any") == "##any" &&
+      Occurs(otherWildcard, "minOccurs", 1) == 1 && Occurs(otherWildcard, "maxOccurs", 1) == 1 &&
+      Occurs(optionalLeaf, "maxOccurs", 1) is >= 1 and <= 5 ? target : null;
+ }
+
  private static NativeResult<NativeSchemaAssembly> AssembleCatalogCore(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token,bool allowImports)
  {
   try
@@ -395,6 +474,9 @@ internal sealed partial class NativeDecimalSchema
        members[index] = replacement;
      }
     }
+    var strictRestrictionImport = simpleOnly && importReference && catalog.Count == 2 && ns != target
+        ? FindStrictRestrictionImportTarget(parsed[rootId], source, ns) : null;
+    if (strictRestrictionImport is not null) members = [strictRestrictionImport];
     var redefinition = incomingRedefinition?.Declaration;
     var chainedIntegerRedefine = redefinition?.Name == Xs + "simpleType" && !IsStringMinLengthRedefinition(redefinition) &&
         incomingRedefinition!.OuterIntegerRestriction is null &&
@@ -550,7 +632,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && member.Name != Xs + "simpleType")
+     if (simpleOnly && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),

@@ -168,6 +168,8 @@
 //                      | Charles Korthout | 0.152 | 09-12-2026     | Verify same-order singleton anyType particles restrict the projected base.                |
 //                      | Charles Korthout | 0.153 | 09-12-2026     | Assess a bounded optional singleton reference to the projected global root.               |
 //                      | Charles Korthout | 0.154 | 09-12-2026     | Assess the scoped recursive empty child-path assertion and total element budget.          |
+//                      | Charles Korthout | 0.155 | 09-12-2026     | Compile bounded named strict wildcard derivation and its local choice.                   |
+//                      | Charles Korthout | 0.156 | 09-12-2026     | Keep the projected foreign declaration in its original namespace.                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -513,6 +515,15 @@ internal sealed partial class NativeDecimalSchema
         return ns! + parts[1];
     }
 
+    private (NativeStrictAttributeWildcard Constraint, int Minimum)? namedStrictWildcard;
+    private bool namedStrictWildcardRestriction;
+    private bool namedStrictWildcardChoice;
+    private string? boundedForeignElementNamespace;
+
+    private void RequireProjectedForeignDeclaration(XName name) =>
+        Require(name.NamespaceName != boundedForeignElementNamespace,
+            "Foreign global declaration is outside the projected import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (HasBoundedStrictCatalogChoice(schema)) return true;
@@ -617,7 +628,7 @@ internal sealed partial class NativeDecimalSchema
         var restrictionFinal = new HashSet<XName>();
         foreach (var declaration in declarations)
         {
-            var key = XName.Get(Name(declaration), targetNamespace);
+            var key = XName.Get(Name(declaration), DefinitionNamespace(declaration, targetNamespace));
             Require(elementDefinitions.TryAdd(key, declaration), "Duplicate root declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (declaration.Attribute("final") is { } final)
             {
@@ -702,7 +713,7 @@ internal sealed partial class NativeDecimalSchema
                 }
             }
             else scalarRoot = element!.Element(Xs + "alternative") is null
-                ? TryCompileSimpleRoot(element, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits)
+                ? TryCompileSimpleRoot(element, key.NamespaceName, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits)
                 : null;
             Require(element!.Attribute("final") is null || scalarRoot is not null && !scalarRoot.Root.Type.IsComplex,
                 "Final is supported only on global simple element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -731,7 +742,7 @@ internal sealed partial class NativeDecimalSchema
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace)
                     { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
             }
             else
             {
@@ -1084,6 +1095,30 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Parent == schema && complex.Attribute("name") is not null &&
+                Elements(complex) is [var wildcardSequence] && wildcardSequence.Name == Xs + "sequence" &&
+                Elements(wildcardSequence) is [var wildcardParticle] && wildcardParticle.Name == Xs + "any" &&
+                Collapse((string?)wildcardParticle.Attribute("namespace") ?? "##any") is "##any" or "##other" &&
+                Collapse((string?)wildcardParticle.Attribute("processContents") ?? "strict") == "strict")
+            {
+                Require(schema.Attribute("defaultAttributes") is null,
+                    "Named strict wildcard requires a schema without default attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(complex, "name");
+                Attributes(wildcardSequence);
+                Attributes(wildcardParticle, "namespace", "processContents", "minOccurs", "maxOccurs");
+                var minimum = Occurs(wildcardParticle, "minOccurs", 1);
+                Require(minimum <= 1 && Occurs(wildcardParticle, "maxOccurs", 1) == 1,
+                    "Named strict wildcard requires a singleton maximum.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var constraintSource = new XElement(wildcardParticle);
+                constraintSource.Attribute("minOccurs")?.Remove();
+                constraintSource.Attribute("maxOccurs")?.Remove();
+                return new NativeDecimalSchema(root, [], [], limits)
+                {
+                    NestedProfile = true,
+                    namedStrictWildcard = (CompileStrictAttributeWildcard(constraintSource, root.Type.NamespaceUri), minimum)
+                };
+            }
+
             if (complex.Element(Xs + "openContent") is { } openContent)
             {
                 var openMembers = Elements(complex);
@@ -1250,6 +1285,24 @@ internal sealed partial class NativeDecimalSchema
                     { NestedProfile = true, ChoiceMinimum = 1, strictCatalogChoice = true,
                       strictCatalogChoiceScalarWidth = HasStringStrictCatalogChoice(schema, targetNamespace) ? 1 : 2 };
             }
+            if (complex.Parent?.Parent == schema && Elements(complex) is [var boundedChoice] &&
+                boundedChoice.Name == Xs + "choice" && Elements(boundedChoice) is [var restrictedBranch] &&
+                restrictedBranch.Name == Xs + "element" && restrictedBranch.Attribute("type") is not null &&
+                definitions.TryGetValue(ResolveTypeName(restrictedBranch), out var branchDefinition) &&
+                NamedSequenceRestriction(branchDefinition) is { } branchRestriction &&
+                definitions.TryGetValue(ResolveTypeName(branchRestriction, "base"), out var branchBase) &&
+                branchBase.Element(Xs + "sequence")?.Element(Xs + "any") is not null)
+            {
+                Attributes(complex);
+                Attributes(boundedChoice);
+                Attributes(restrictedBranch, "name", "type");
+                var choiceChildren = CompileParticles([restrictedBranch]);
+                Require(choiceChildren[0].Container?.namedStrictWildcardRestriction == true,
+                    "Named choice requires the bounded strict wildcard restriction.", NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, choiceChildren, [], limits)
+                    { NestedProfile = true, ChoiceMinimum = 1, namedStrictWildcardChoice = true };
+            }
+
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
@@ -1661,6 +1714,28 @@ internal sealed partial class NativeDecimalSchema
             var sequence = Single(restriction, "sequence");
             Require(Elements(content).Count == 1 && Elements(restriction).Count == 1,
                 "Sequence restriction requires only a direct sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+            if (definitions.TryGetValue(baseName, out var wildcardBasis) &&
+                wildcardBasis.Element(Xs + "sequence")?.Element(Xs + "any") is not null &&
+                Resolve(baseName) is { namedStrictWildcard: { } wildcard } basisPlan)
+            {
+                Attributes(sequence);
+                Require(Elements(sequence) is [var candidate] && candidate.Name == Xs + "element" &&
+                    candidate.Attribute("ref") is not null,
+                    "Strict wildcard restriction requires one global element reference.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var child = CompileElementReference(Elements(sequence)[0], allowComplex: true)!;
+                Require(child.Type.IsAnyType && !child.IsNillable && child.ValueConstraint is null &&
+                    child.SubstitutionMembers.IsEmpty,
+                    "Strict wildcard restriction requires an implicit anyType declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Check(child.MinOccurs >= wildcard.Minimum && child.MaxOccurs == 1,
+                    "Restriction widens the wildcard occurrence interval.");
+                Check(wildcard.Constraint.AllowsName(child.ExpandedName, false),
+                    "Restriction names an element excluded by the wildcard.");
+                var type = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                    derivationBase: basisPlan.Root.Type, isComplexRestriction: true);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, 1, 1, root.NamespaceUri),
+                    [child], [], limits) { NestedProfile = true, namedStrictWildcardRestriction = true };
+            }
 
             if (definitions.TryGetValue(baseName, out var implicitBasis) && IsChameleonAnyTypeSequence(implicitBasis))
             {
@@ -2287,7 +2362,7 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema? first = null;
         foreach (var element in declarations)
         {
-            var plan = ResolveElement(XName.Get(Name(element), targetNamespace));
+            var plan = ResolveElement(XName.Get(Name(element), DefinitionNamespace(element, targetNamespace)));
             first ??= plan;
         }
         if (roots.Values.FirstOrDefault(plan => plan.strictCatalogChoice) is { } strictPlan)
@@ -2309,6 +2384,9 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
         }
         first!.roots = roots.ToImmutableDictionary();
+        first.boundedForeignElementNamespace = declarations
+            .Select(element => element.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri)
+            .FirstOrDefault(ns => ns is not null);
         first.NamedTypes = simple.Values.Concat(named.Values.Select(p => p.Root.Type)).ToImmutableArray();
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
         first.maxStringCharacters = maxStringCharacters;
@@ -2414,6 +2492,12 @@ internal sealed partial class NativeDecimalSchema
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
+        if (plan.namedStrictWildcard is not null) return (2, 0, 2, 0);
+        if (plan.namedStrictWildcardChoice)
+        {
+            var branch = NestedBudget(plan.Children[0].Container!, cancellationToken);
+            return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, branch.Attributes);
+        }
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
         if (plan.AllMinimum is not null)
         {
@@ -2721,6 +2805,24 @@ internal sealed partial class NativeDecimalSchema
                 if (!child.LocalTypeAlternatives.IsEmpty) break;
             }
             Check(count >= child.MinOccurs, "Required child is missing or out of order.");
+        }
+        if (plan.namedStrictWildcard is { } baseWildcard)
+        {
+            Check(nodes.Length >= baseWildcard.Minimum && nodes.Length <= 1, "Named wildcard occurrence is outside its interval.");
+            if (nodes.Length == 1)
+            {
+                var node = nodes[index];
+                Check(baseWildcard.Constraint.AllowsName(node.Name, false), "Element name is excluded by the wildcard.");
+                if (!roots.TryGetValue(node.Name, out var global))
+                {
+                    RequireProjectedForeignDeclaration(node.Name);
+                    Check(false, "Strict wildcard requires a global declaration.");
+                }
+                Require(global!.Root.Type.IsAnyType, "Named wildcard requires an implicit anyType declaration.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                AssessContainer(node, global.Root, global, states, attributes, ownerPath.Add(index++),
+                    cancellationToken, patternBudget, allowDeclarationAbsent: false);
+            }
         }
         while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)
             AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
