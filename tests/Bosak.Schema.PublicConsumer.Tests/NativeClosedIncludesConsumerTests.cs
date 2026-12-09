@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.16  | 08-12-2026     | Verify original attribute-group redefine and its effective uses.                        |
 //                      | Charles Korthout | 0.17  | 08-12-2026     | Verify the original integer enumeration redefine and its facets.                        |
 //                      | Charles Korthout | 0.18  | 08-12-2026     | Verify chained enumeration redefine at both roots and facet levels.                     |
+//                      | Charles Korthout | 0.19  | 09-12-2026     | Verify bounded strict catalog choice and original child paths.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -806,4 +807,127 @@ public sealed class NativeClosedIncludesConsumerTests
      var path = Path.Combine(AppContext.BaseDirectory, "TestData", "RedefineIntegerChain", "cases.json");
      return JsonDocument.Parse(File.ReadAllText(path));
  }
+
+ private const string StrictChoiceRootUri = "https://strict-choice.test/root.xsd";
+ private const string StrictChoiceMemberUri = "https://strict-choice.test/member.xsd";
+ private const string StrictChoiceFirst = "<first><number>123</number><flag>true</flag></first>";
+ private const string StrictChoiceSecond = "<second><flag>true</flag><number>456</number></second>";
+
+ /// <summary>Checks strict catalog resolution and complete validation of each declared child.</summary>
+ /// <param name="children">Children selected by the wildcard.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData(StrictChoiceFirst + StrictChoiceSecond, NativeSchemaOutcome.Valid)]
+ [InlineData(StrictChoiceSecond + StrictChoiceFirst + StrictChoiceSecond, NativeSchemaOutcome.Valid)]
+ [InlineData(StrictChoiceFirst + "<unknown/>", NativeSchemaOutcome.Invalid)]
+ [InlineData(StrictChoiceFirst + "<second xmlns='urn:wrong'/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<first><number>bad</number><flag>true</flag></first>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<second><flag>bad</flag><number>1</number></second>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<second><number>1</number><flag>true</flag></second>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<first><number>1</number></first>", NativeSchemaOutcome.Invalid)]
+ [InlineData("", NativeSchemaOutcome.Invalid)]
+ [InlineData("<root>" + StrictChoiceFirst + "</root>", NativeSchemaOutcome.Unsupported)]
+ public void AssessesStrictRepeatedCatalogChoice(string children, NativeSchemaOutcome expected) =>
+     CheckStrictRepeatedCatalogChoice(StrictChoiceCatalog(qualified: true), children, NativeSchemaOutcome.Valid, expected);
+
+ /// <summary>Checks that complex wildcard children consume two scalar slots each.</summary>
+ /// <param name="count">Number of declared wildcard children.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData(8, NativeSchemaOutcome.Valid)]
+ [InlineData(9, NativeSchemaOutcome.Unsupported)]
+ public void BoundsStrictRepeatedCatalogChoice(int count, NativeSchemaOutcome expected) =>
+     AssessesStrictRepeatedCatalogChoice(string.Concat(Enumerable.Repeat(StrictChoiceFirst, count)), expected);
+
+ /// <summary>Checks that an include ID must be an NCName in the strict choice profile.</summary>
+ [Fact]
+ public void RefusesInvalidStrictChoiceIncludeId() =>
+     CheckStrictRepeatedCatalogChoice(StrictChoiceCatalog(qualified: true, includeId: "bad id"),
+         StrictChoiceFirst, NativeSchemaOutcome.Invalid, NativeSchemaOutcome.Invalid);
+
+ /// <summary>Checks original scalar paths and order across the local and included global declarations.</summary>
+ /// <param name="qualified">Whether the catalog declares a target namespace.</param>
+ [Theory]
+ [InlineData(false)]
+ [InlineData(true)]
+ public void PreservesStrictRepeatedCatalogChoiceReadback(bool qualified)
+ {
+     var catalog = StrictChoiceCatalog(qualified);
+     var xml = StrictChoiceInstance(StrictChoiceSecond + StrictChoiceFirst, qualified);
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     using var scalarSession = Assert.IsType<NativeSchemaSession>(NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     using var nodeSession = Assert.IsType<NativeSchemaNodeDataSession>(NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options).Value);
+     var scalar = scalarSession.Assess(xml, context);
+     var node = nodeSession.Assess(xml, context);
+     Assert.Equal(NativeSchemaOutcome.Valid, scalar.Outcome);
+     Assert.Equal(NativeSchemaOutcome.Valid, node.Outcome);
+     using var scalarDocument = scalar.Value!;
+     using var nodeDocument = node.Value!;
+     Assert.Equal(4, scalarDocument.ScalarCount);
+     Assert.True(scalarDocument.ReadScalar(0).BooleanValue);
+     Assert.Equal(456, scalarDocument.ReadScalar(1).IntegerValue);
+     Assert.Equal(123, scalarDocument.ReadScalar(2).IntegerValue);
+     Assert.True(scalarDocument.ReadScalar(3).BooleanValue);
+     Assert.True(nodeDocument.ReadElement([0, 0]).BooleanValue);
+     Assert.Equal(456, nodeDocument.ReadElement([0, 1]).IntegerValue);
+     Assert.Equal(123, nodeDocument.ReadElement([1, 0]).IntegerValue);
+     Assert.True(nodeDocument.ReadElement([1, 1]).BooleanValue);
+     var original = XElement.Parse(xml);
+     Assert.True(XNode.DeepEquals(original, XElement.Parse(scalarDocument.ExportXml())));
+     Assert.True(XNode.DeepEquals(original, XElement.Parse(nodeDocument.ExportXml())));
+ }
+
+ private static Dictionary<string, string> StrictChoiceCatalog(bool qualified, string includeId = "include1")
+ {
+     var ns = qualified ? """ targetNamespace="urn:strict" xmlns="urn:strict" elementFormDefault="qualified" """ : "";
+     return new(StringComparer.Ordinal)
+     {
+         [StrictChoiceRootUri] = $$"""
+             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"{{ns}}>
+               <xs:include id="{{includeId}}" schemaLocation="member.xsd">
+                 <xs:annotation id="note1"><xs:appinfo/><xs:documentation source="note"/></xs:annotation>
+               </xs:include>
+               <xs:complexType name="First"><xs:sequence minOccurs="1">
+                 <xs:element name="number" type="xs:int"/><xs:element name="flag" type="xs:boolean"/>
+               </xs:sequence></xs:complexType>
+               <xs:element name="first" type="First"/>
+               <xs:element name="root"><xs:complexType><xs:choice maxOccurs="unbounded">
+                 <xs:any namespace="##any" processContents="strict"/>
+               </xs:choice></xs:complexType></xs:element>
+             </xs:schema>
+             """,
+         [StrictChoiceMemberUri] = $$"""
+             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"{{ns}}>
+               <xs:complexType name="Second"><xs:sequence minOccurs="1">
+                 <xs:element name="flag" type="xs:boolean"/><xs:element name="number" type="xs:int"/>
+               </xs:sequence></xs:complexType>
+               <xs:element name="second" type="Second"/>
+             </xs:schema>
+             """
+     };
+ }
+
+ private static string StrictChoiceInstance(string children, bool qualified) =>
+     qualified ? $"<root xmlns='urn:strict'>{children}</root>" : $"<root>{children}</root>";
+
+ private static void CheckStrictRepeatedCatalogChoice(Dictionary<string, string> catalog, string children,
+     NativeSchemaOutcome compile, NativeSchemaOutcome expected)
+ {
+     var scalar = NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options);
+     var node = NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options);
+     Assert.Equal(compile, scalar.Outcome);
+     Assert.Equal(compile, node.Outcome);
+     using var scalarSession = scalar.Value;
+     using var nodeSession = node.Value;
+     if (compile != NativeSchemaOutcome.Valid) return;
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var xml = StrictChoiceInstance(children, qualified: true);
+     var scalarAssessment = scalarSession!.Assess(xml, context);
+     var nodeAssessment = nodeSession!.Assess(xml, context);
+     using var scalarDocument = scalarAssessment.Value;
+     using var nodeDocument = nodeAssessment.Value;
+     Assert.Equal(expected, scalarAssessment.Outcome);
+     Assert.Equal(expected, nodeAssessment.Outcome);
+ }
+
 }

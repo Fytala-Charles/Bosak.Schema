@@ -163,6 +163,7 @@
 //                      | Charles Korthout | 0.147 | 09-12-2026     | Bind a schema-default integer key by captured declaration.                                |
 //                      | Charles Korthout | 0.148 | 09-12-2026     | Admit the bounded scalar choice plan and account for its leaves.                          |
 //                      | Charles Korthout | 0.149 | 09-12-2026     | Bind and assess the required complex integer unique field.                                |
+//                      | Charles Korthout | 0.150 | 09-12-2026     | Compile the bounded catalog choice and its exact structural budget.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -510,6 +511,7 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
+        if (HasBoundedStrictCatalogChoice(schema)) return true;
         if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement) ||
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
@@ -1231,6 +1233,15 @@ internal sealed partial class NativeDecimalSchema
                 RootIdentityConstraints(complex.Parent!) is [var unionKey] &&
                 FindScalarChoiceUnionKey(complex, unionKey, targetNamespace) is { } scalarChoice)
                 return CompileScalarChoiceUnionKey(complex, root, scalarChoice, unionKey, targetNamespace, limits);
+            if (complex.Parent?.Parent == schema && !root.Type.MixedContent && HasBoundedStrictCatalogChoice(schema) &&
+                FindStrictCatalogChoice(complex.Parent!) is { } strictChoice)
+            {
+                Attributes(complex);
+                Attributes(strictChoice, "maxOccurs");
+                Attributes(Single(strictChoice, "any"), "namespace", "processContents");
+                return new NativeDecimalSchema(root, [], [], limits)
+                    { NestedProfile = true, ChoiceMinimum = 1, strictCatalogChoice = true };
+            }
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
@@ -1255,7 +1266,16 @@ internal sealed partial class NativeDecimalSchema
             Require(members.Count >= 1 && (members[0].Name == Xs + "sequence" || members[0].Name == Xs + "group") && tail.Uses.Length + (tail.Wildcard is null ? 0 : 1) + tail.Assertions.Count(e => e.Name == Xs + "assert") == members.Count - 1,
                 "Expected an element-only sequence and root attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
             var sequence = members[0];
-            var locals = modelGroups.Expand(sequence).ToArray();
+            XElement[] locals;
+            if (complex.Parent == schema && complex.Attribute("name") is not null &&
+                sequence.Name == Xs + "sequence" && sequence.Attribute("minOccurs") is not null &&
+                HasBoundedStrictCatalogChoice(schema))
+            {
+                Attributes(sequence, "minOccurs");
+                Check(Occurs(sequence, "minOccurs", 1) == 1, "The strict choice sequence requires its default minimum.");
+                locals = Elements(sequence).ToArray();
+            }
+            else locals = modelGroups.Expand(sequence).ToArray();
             var alternative = locals.Length == 1 ? locals[0].Element(Xs + "alternative") : null;
             XElement? inheritable = null;
             InheritedScalarAlternative? selector = null;
@@ -2184,6 +2204,11 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), targetNamespace));
             first ??= plan;
         }
+        if (roots.Values.Any(plan => plan.strictCatalogChoice))
+            Require(roots.Count == 3 && roots.Values.Count(plan => plan.strictCatalogChoice) == 1 &&
+                roots.Values.Where(plan => !plan.strictCatalogChoice).All(AdmitsStrictCatalogChoiceMember),
+                "Strict choice requires two named int/boolean sequence declarations.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
         first!.roots = roots.ToImmutableDictionary();
         first.NamedTypes = simple.Values.Concat(named.Values.Select(p => p.Root.Type)).ToImmutableArray();
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
@@ -2293,6 +2318,8 @@ internal sealed partial class NativeDecimalSchema
             var maximum = plan.Children.Sum(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
         }
+        if (plan.strictCatalogChoice)
+            return (1 + 3 * StrictCatalogChoiceCapacity, 2 * StrictCatalogChoiceCapacity, 3, 0);
         if (plan.scalarChoiceUnionKey)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.RepeatedChoiceMaximum is not null)
