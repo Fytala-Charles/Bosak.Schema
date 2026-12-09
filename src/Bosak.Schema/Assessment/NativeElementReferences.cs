@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Recognize the qualified named string table in the bounded mixed sequence.                |
 //                      | Charles Korthout | 0.26  | 09-12-2026     | Admit optional repeated string fields and two attributes in the local identity route.    |
 //                      | Charles Korthout | 0.27  | 09-12-2026     | Permit a bounded repeated anyType reference for the typed self-unique only.              |
+//                      | Charles Korthout | 0.28  | 09-12-2026     | Permit a bounded repeat of an empty local attribute-key owner.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -138,7 +139,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -166,7 +167,8 @@ internal sealed partial class NativeDecimalSchema
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
-    allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null });
+    allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
+    allowLocalAttributeKey && AdmitsLocalAttributeKeyOwner(plan));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);

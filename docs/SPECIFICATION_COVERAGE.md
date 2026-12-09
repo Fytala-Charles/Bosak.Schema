@@ -480,3 +480,7 @@ The source replay now matches 55 of 79 gap-focused cases, with 22 assembly refus
 ## Second local beta.10 package checkpoint
 
 The exact local 0.56.0-beta.10.local.2 package reproduces 747 of 748 earlier and 55 of 79 gap-focused matches through both facades. The older cohort retains the notation-related refusal, and the gap-focused sample has 22 assembly and two compile refusals. [Package qualification](schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
+
+## Local attribute-key development checkpoint
+
+The source candidate matches 56 of 79 gap-focused cases, with 21 assembly refusals and two compile refusals. All 748 earlier outcomes are preserved, including one Unsupported. The added match is idG009. [Exact source replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-RC-REPLAY.json)

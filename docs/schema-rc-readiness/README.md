@@ -360,3 +360,7 @@ The original idF012 case now matches through both facades. The gap-focused sourc
 ## Second local beta.10 package checkpoint
 
 The exact local package reproduces the 55 gap-focused source matches and the 747 earlier matches. Both facades agree. [Qualification](BETA10-LOCAL2-QUALIFICATION.md)
+
+## Local attribute key over a repeated nillable owner
+
+Both facades now reject the unchanged idG009 instance for its missing key attribute. The gap-focused source replay reaches 56 matches in 79 cases. [Scope and replay](LOCAL-ATTRIBUTE-KEY-ADOPTION.md)

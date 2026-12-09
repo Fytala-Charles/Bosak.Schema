@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.4 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Capture explicit block flags with original element declarations                          |
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Initialize ordered local alternatives on element declarations                             |
+//                      | Charles Korthout | 0.7   | 09-12-2026     | Allow nil on the admitted empty complex declaration.                                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -39,7 +40,7 @@ internal sealed partial class NativeDecimalSchema
   if(element.Attribute(Xsi+"nil") is not { } request)return null;
   Check(declaration.CanonicalDeclaration.IsNillable,"Any xsi:nil attribute requires a nillable declaration.");if(!NilBoolean(request.Value))return null;
   Check(declaration.CanonicalDeclaration.ValueConstraint?.IsFixed != true,"A fixed-value element cannot be nilled.");
-  Require(!selected.IsComplex || selected.IsAnyType,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);
+  Require(!selected.IsComplex || selected.IsAnyType || selected.EmptyContent,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(element.Nodes().All(n=>n is XText or XElement or XComment or XProcessingInstruction),"Nilled comments or processing instructions are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);Check(!element.Nodes().Any(n => n is XText or XElement),"Nilled elements cannot contain text or element children.");return new NativeElementState(declaration,null){EffectiveType=selected,IsNilled=true};
  }
 }

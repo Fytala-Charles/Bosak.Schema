@@ -1,0 +1,276 @@
+{
+  "baseCommit": "57c37716059a778dd6c13d9632193004e3338194",
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "schemaAssemblySha256": "493e8c00d3add5e00fb873065430450f5c354c1e26258a116a887374c9cc58af",
+  "baselinePublishedVersion": "0.56.0-beta.10",
+  "earlier": {
+    "cases": 748,
+    "observations": 1496,
+    "requestSha256": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+    "resultSha256": "42ea40139df0c0ae7026f4dd2a53c95fa7e18259a8814693a8b9cdf025f6a8db",
+    "outcomes": {
+      "Match": 747,
+      "Compile Unsupported": 1
+    }
+  },
+  "gapFocused": {
+    "cases": 79,
+    "observations": 158,
+    "requestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+    "resultSha256": "228cd250e2ee8f2843d2d2c3a29da4879003144263fa7bfd66b676d0c51dbe4f",
+    "outcomes": {
+      "Assembly Unsupported": 21,
+      "Match": 56,
+      "Compile Unsupported": 2
+    },
+    "changes": [
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idG009",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+          "expected": "invalid",
+          "diagnostic": null,
+          "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+          "assembly": "Unsupported",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idG009",
+          "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+          "expected": "invalid",
+          "assessmentDiagnostic": "A selected key node has no field value.",
+          "diagnostic": null,
+          "assemblyDiagnostic": null,
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Invalid",
+          "nodeAssessment": "Invalid"
+        }
+      }
+    ]
+  },
+  "focusedControls": {
+    "passed": 11
+  },
+  "preflight": {
+    "version": "0.56.0-beta.10",
+    "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+    "requestSha256": "767d5c54d52db30555a7abf3a0816f3154b13febd3b5e9eeab6557b4860d19ce",
+    "schemaAssemblySha256": "e48288dc0331aeffc0bde30de689ee3192c3a71f270343931af58289df5a12ce",
+    "observations": 16,
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+        "expected": "invalid",
+        "diagnostic": null,
+        "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+        "assembly": "Unsupported",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/bare-unbounded",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-unbounded",
+        "expected": null,
+        "diagnostic": "Complex nillability is outside the simple-valued profile.",
+        "assemblyDiagnostic": null,
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/bare-finite",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-finite",
+        "expected": null,
+        "diagnostic": "Complex nillability is outside the simple-valued profile.",
+        "assemblyDiagnostic": null,
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/key-finite",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/key-finite",
+        "expected": null,
+        "diagnostic": null,
+        "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+        "assembly": "Unsupported",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-unbounded",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-unbounded",
+        "expected": null,
+        "diagnostic": "Element reference occurrence outside the sequence profile.",
+        "assemblyDiagnostic": null,
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-finite",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-finite",
+        "expected": null,
+        "diagnostic": null,
+        "assemblyDiagnostic": null,
+        "assembly": "Valid",
+        "scalarCompile": "Valid",
+        "nodeCompile": "Valid",
+        "scalarAssessment": "Valid",
+        "nodeAssessment": "Valid"
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-nilled",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-nilled",
+        "expected": null,
+        "diagnostic": "Complex nillability is outside the simple-valued profile.",
+        "assemblyDiagnostic": null,
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      },
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-duplicate",
+        "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-duplicate",
+        "expected": null,
+        "diagnostic": null,
+        "assemblyDiagnostic": null,
+        "assembly": "Valid",
+        "scalarCompile": "Valid",
+        "nodeCompile": "Valid",
+        "scalarAssessment": "Valid",
+        "nodeAssessment": "Valid"
+      }
+    ]
+  },
+  "candidateObservations": [
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+      "expected": "invalid",
+      "assessmentDiagnostic": "A selected key node has no field value.",
+      "diagnostic": null,
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Invalid",
+      "nodeAssessment": "Invalid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/bare-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-unbounded",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": "Complex nillability is outside the simple-valued profile.",
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/bare-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-finite",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": "Complex nillability is outside the simple-valued profile.",
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/key-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/key-finite",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": null,
+      "assemblyDiagnostic": "Identity constraint path must name a prefixed child.",
+      "assembly": "Unsupported",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-unbounded",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-unbounded",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": "Element reference occurrence outside the sequence profile.",
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-finite",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-nonnillable-finite",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": null,
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-nilled",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-nilled",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": "Complex nillability is outside the simple-valued profile.",
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Unsupported",
+      "nodeCompile": "Unsupported",
+      "scalarAssessment": null,
+      "nodeAssessment": null
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-duplicate",
+      "caseId": "MS-IdentityConstraint2006-07-15/idG009/bare-finite-duplicate",
+      "expected": null,
+      "assessmentDiagnostic": null,
+      "diagnostic": null,
+      "assemblyDiagnostic": null,
+      "assembly": "Valid",
+      "scalarCompile": "Valid",
+      "nodeCompile": "Valid",
+      "scalarAssessment": "Valid",
+      "nodeAssessment": "Valid"
+    }
+  ],
+  "sourceTests": {
+    "passed": 33107,
+    "failed": 0,
+    "internal": 2412,
+    "publicConsumer": 30695
+  }
+}

@@ -61,6 +61,7 @@
 //                      | Charles Korthout | 0.47  | 09-12-2026     | Resolve the bounded standalone identity paths using local XPath defaults.                |
 //                      | Charles Korthout | 0.48  | 09-12-2026     | Resolve the original local selector for explicit string self-keys.                       |
 //                      | Charles Korthout | 0.49  | 09-12-2026     | Preserve the local selector and self field for the typed unique route.                   |
+//                      | Charles Korthout | 0.50  | 09-12-2026     | Preserve the local selector and unqualified field for the attribute-key route.           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -519,7 +520,8 @@ internal sealed partial class NativeDecimalSchema
       var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
       var localSelfConstraint = localOwner is not null &&
           (IsLocalStringSelfKey(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
-      if (stringIdentityPair || localStringField || localSelfConstraint)
+      var localAttributeKey = localOwner is not null && FindLocalAttributeKeyParticle(localOwner, constraint) is not null;
+      if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeKey)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
