@@ -1,8 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
-The attZ001 probe is pushed in e19cf665. The local named empty restriction now enforces explicit attribute prohibition at the root and through a finite sequence in both facades. Next qualify the unbounded choice over the complex global element reference. [Adoption and verification](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+The named empty attribute prohibition is pushed in 8003815c. The unbounded singleton choice over a global reference passed 33,039 Release tests before checkpointing. Next bind the original complex type in redefine and replay attZ001. [Adoption and verification](schema-rc-readiness/REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)
 
 ## Suffix instance-type refusal ordering - 28 November 2026
 

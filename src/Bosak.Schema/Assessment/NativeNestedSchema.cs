@@ -48,6 +48,7 @@
 //                      | Charles Korthout | 0.35 | 26-11-2026     | Assess known global declarations beneath anyType without inventing wildcard-use components |
 //                      | Charles Korthout | 0.102 | 07-12-2026     | Compile named mixed types with an effective empty sequence.                              |
 //                      | Charles Korthout | 0.134 | 08-12-2026     | Compile bounded local attribute prohibition for empty restrictions |
+//                      | Charles Korthout | 0.135 | 08-12-2026     | Compile unbounded singleton choice over a global empty restriction.                     |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.21  | 26-11-2026     | Preserve absent lax declarations and original node identity.                              |
 //                      | Charles Korthout | 0.42 | 27-11-2026     | Enforce abstract complex types after admitted type resolution.                           |
@@ -1074,6 +1075,13 @@ internal sealed partial class NativeDecimalSchema
                 Elements(repeatedChoice).Any(branch => branch.Attribute("type") is not null &&
                     definitions.ContainsKey(ResolveTypeName(branch))))
                 return CompileRepeatedProductChoice(root, repeatedChoice);
+            if (complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                schema.Attribute("defaultAttributes") is null &&
+                Elements(complex) is [var singletonChoice] && singletonChoice.Name == Xs + "choice" &&
+                Collapse((string?)singletonChoice.Attribute("maxOccurs") ?? "") == "unbounded" &&
+                Elements(singletonChoice) is [var branch] && branch.Name == Xs + "element" &&
+                branch.Attribute("ref") is not null)
+                return CompileUnboundedSingletonChoice(complex, root, singletonChoice, branch);
             if (TryCompileNotationChoice(complex, root) is { } notationChoice) return notationChoice;
             if (TryCompileChoice(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
@@ -1295,6 +1303,36 @@ internal sealed partial class NativeDecimalSchema
                 ChoiceMinimum = 1,
                 notationChoice = true,
                 notationChoiceRecordCapacity = unboundedRecord is null ? null : ScalarSequenceOccurrenceLimit / plan.Children.Length
+            };
+        }
+
+        NativeDecimalSchema CompileUnboundedSingletonChoice(XElement complex, NativeDeclaration root,
+            XElement choice, XElement source)
+        {
+            Attributes(complex);
+            Attributes(choice, "minOccurs", "maxOccurs");
+            var minimum = Occurs(choice, "minOccurs", 1);
+            Require(minimum is 0 or 1, "Singleton choice minimum is outside the profile.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var reference = CompileElementReference(source, allowComplex: true);
+            Require(reference is
+                {
+                    MinOccurs: 1, MaxOccurs: 1, SubstitutionMembers.IsEmpty: true,
+                    Container.Root: { IsNillable: false, ValueConstraint: null, Type.HasProhibitedLocalAttribute: true }
+                },
+                "Unbounded singleton choice requires a bare global reference to the named empty attribute restriction.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+
+            // Repeating a choice with exactly one singleton term is equivalent to repeating that term.
+            var particle = new NativeDeclaration(reference!.Name, reference.Type, minimum, int.MaxValue,
+                reference.NamespaceUri, referencedDeclaration: reference.CanonicalDeclaration)
+            {
+                Container = reference.Container
+            };
+            return new NativeDecimalSchema(root, [particle], [], limits)
+            {
+                NestedProfile = true,
+                extendedComplexCapacity = ScalarSequenceOccurrenceLimit
             };
         }
 

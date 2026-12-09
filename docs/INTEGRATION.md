@@ -2120,3 +2120,7 @@ A closed same-namespace catalog can apply two successive redefinitions of the sa
 ## Named empty complex restriction with local attribute prohibition
 
 Both native facades can assess a named empty complex restriction that explicitly prohibits the sole optional unqualified local xs:string attribute inherited from its empty base. Omitting the attribute validates. Supplying it produces Invalid at the root or through a finite sequence with a global reference. Prohibiting the matching required attribute fails schema compilation. [Scope and adoption](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+
+## Unbounded singleton choice over a global reference
+
+Both native facades can assess a global root whose inline type consists of one unbounded choice referencing the named empty restriction with a prohibited local attribute. The choice accepts a group minimum of zero or one and assesses up to sixteen matching siblings. The seventeenth matching sibling exceeds representation capacity. The prohibited attribute remains invalid on any assessed child. [Scope and adoption](schema-rc-readiness/REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)

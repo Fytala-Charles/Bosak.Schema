@@ -304,3 +304,7 @@ The original attZ001 stops at redefine assembly. The controls independently isol
 ### Explicit prohibition in a named empty restriction
 
 Both facades qualify the isolated attribute prohibition at the root and through a finite sequence. Next qualify a repeated choice over the complex global element reference, then wire both shapes into the original redefine. [Adoption and verification](REDEFINE-PROHIBITED-ATTRIBUTE-NEXT-CONTRACT.md)
+
+### Unbounded singleton choice over the named empty restriction
+
+Both facades assess an inline root choice over a single global reference to the qualified named empty restriction. The occurrence remains unbounded in the schema and assessment is bounded. Next qualify original complex-type base binding in redefine and replay attZ001. [Adoption and verification](REDEFINE-REPEATED-REFERENCE-NEXT-CONTRACT.md)

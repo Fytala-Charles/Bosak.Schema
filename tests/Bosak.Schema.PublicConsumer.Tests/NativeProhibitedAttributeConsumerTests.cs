@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 08-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 08-12-2026     | Exercise bounded repeated global choice references.                                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Xunit;
@@ -39,7 +40,34 @@ public sealed class NativeProhibitedAttributeConsumerTests
     public void RejectsProhibitingRequiredAttribute() =>
         Check(Schema(false, "required"), NativeSchemaOutcome.Invalid, "", NativeSchemaOutcome.Invalid);
 
-    private static string Schema(bool nested, string use)
+    /// <summary>Checks repetition and assessment capacity on the original global reference.</summary>
+    /// <param name="minimum">Minimum occurrence of the choice.</param>
+    /// <param name="count">Number of matching children.</param>
+    /// <param name="lastChild">An optional extra child.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(0, 0, "", NativeSchemaOutcome.Valid)]
+    [InlineData(1, 0, "", NativeSchemaOutcome.Invalid)]
+    [InlineData(1, 1, "", NativeSchemaOutcome.Valid)]
+    [InlineData(1, 16, "", NativeSchemaOutcome.Valid)]
+    [InlineData(1, 17, "", NativeSchemaOutcome.Unsupported)]
+    [InlineData(1, 1, "<item keyField='abc'/>", NativeSchemaOutcome.Invalid)]
+    [InlineData(1, 1, "<original/>", NativeSchemaOutcome.Invalid)]
+    public void AssessesRepeatedGlobalReference(int minimum, int count, string lastChild, NativeSchemaOutcome expected)
+    {
+        var wrapper = $"""
+            <xs:element name="root">
+              <xs:complexType><xs:choice minOccurs="{minimum}" maxOccurs="unbounded">
+                <xs:element ref="t:item"/>
+              </xs:choice></xs:complexType>
+            </xs:element>
+            """;
+        var children = string.Concat(Enumerable.Repeat("<item/>", count));
+        var instance = $"<root xmlns='urn:probe'>{children}{lastChild}</root>";
+        Check(Schema(false, "optional", wrapper), NativeSchemaOutcome.Valid, instance, expected);
+    }
+
+    private static string Schema(bool nested, string use, string? customWrapper = null)
     {
         const string wrapper = """
             <xs:element name="root">
@@ -56,7 +84,7 @@ public sealed class NativeProhibitedAttributeConsumerTests
               </xs:complexType>
               <xs:element name="item" type="t:Derived"/>
               <xs:element name="original" type="t:Base"/>
-              {(nested ? wrapper : "")}
+              {(customWrapper ?? (nested ? wrapper : ""))}
             </xs:schema>
             """;
     }
