@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.20  | 09-12-2026     | Verify string minLength redefine through both strict wildcard declarations.               |
 //                      | Charles Korthout | 0.21  | 09-12-2026     | Verify chameleon anyType projection and sequence narrowing.                               |
 //                      | Charles Korthout | 0.22  | 09-12-2026     | Verify chameleon recursion, qualified attributes and original owner paths.                |
+//                      | Charles Korthout | 0.23  | 09-12-2026     | Verify chameleon child-path assertions and the independent node ceiling.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1233,6 +1234,98 @@ public sealed class NativeClosedIncludesConsumerTests
      using var nodes = nodeAssessment.Value;
      Assert.Equal(expected, scalarAssessment.Outcome);
      Assert.Equal(expected, nodeAssessment.Outcome);
+ }
+
+
+ private const string ChameleonAssertionRoot = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:assertion"
+                targetNamespace="urn:assertion" elementFormDefault="qualified">
+       <xs:include schemaLocation="member.xsd"/>
+       <xs:element name="doc"><xs:complexType><xs:sequence>
+         <xs:element ref="t:temp" minOccurs="0" maxOccurs="unbounded"/>
+       </xs:sequence></xs:complexType></xs:element>
+     </xs:schema>
+     """;
+
+ private const string ChameleonAssertionSource = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+                xpathDefaultNamespace="##targetNamespace">
+       <xs:element name="temp"><xs:complexType>
+         <xs:sequence><xs:element ref="temp" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+         <xs:assert test="empty(temp/temp/temp)"/>
+       </xs:complexType></xs:element>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks assertion validation and structural outcomes in the projected namespace.</summary>
+ /// <param name="children">Recursive children under the document element.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("", NativeSchemaOutcome.Valid)]
+ [InlineData("<temp><temp/><temp><temp/></temp></temp><temp/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<temp><temp><temp><temp/></temp></temp></temp>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<temp/><temp><temp><temp><temp/></temp></temp></temp>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<temp><other/></temp>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<temp><temp xmlns='urn:wrong'/></temp>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<temp>text</temp>", NativeSchemaOutcome.Invalid)]
+ public void AssessesChameleonRecursiveAssertion(string children, NativeSchemaOutcome expected) =>
+     CheckChameleonRecursiveAssertion(ChameleonAssertionSource, $"<doc xmlns='urn:assertion'>{children}</doc>",
+         NativeSchemaOutcome.Valid, expected);
+
+ /// <summary>Checks the same total recursive node bound under either selected catalog root.</summary>
+ /// <param name="root">Selected document element name.</param>
+ /// <param name="count">Number of recursive elements including a recursive root.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("doc", 16, NativeSchemaOutcome.Valid)]
+ [InlineData("doc", 17, NativeSchemaOutcome.Unsupported)]
+ [InlineData("temp", 16, NativeSchemaOutcome.Valid)]
+ [InlineData("temp", 17, NativeSchemaOutcome.Unsupported)]
+ public void BoundsChameleonRecursiveAssertion(string root, int count, NativeSchemaOutcome expected)
+ {
+     var children = string.Concat(Enumerable.Repeat("<temp/>", root == "temp" ? count - 1 : count));
+     CheckChameleonRecursiveAssertion(ChameleonAssertionSource, $"<{root} xmlns='urn:assertion'>{children}</{root}>",
+         NativeSchemaOutcome.Valid, expected);
+ }
+
+ /// <summary>Checks the scoped source namespace and child-path assertion syntax.</summary>
+ /// <param name="original">Original schema text.</param>
+ /// <param name="replacement">Out-of-profile schema text.</param>
+ [Theory]
+ [InlineData("##targetNamespace", "##local")]
+ [InlineData("empty(temp/temp/temp)", "empty(temp/temp)")]
+ public void RefusesUnsupportedChameleonRecursiveAssertion(string original, string replacement)
+ {
+     var source = ChameleonAssertionSource.Replace(original, replacement, StringComparison.Ordinal);
+     CheckChameleonRecursiveAssertion(source, "<doc xmlns='urn:assertion'/>",
+         NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+ }
+
+ private static void CheckChameleonRecursiveAssertion(string source, string xml,
+     NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
+ {
+     var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
+         { [StrictChoiceRootUri] = ChameleonAssertionRoot, [StrictChoiceMemberUri] = source };
+     var scalar = NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options);
+     var node = NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options);
+     Assert.Equal(expectedCompile, scalar.Outcome);
+     Assert.Equal(expectedCompile, node.Outcome);
+     using var scalarSession = scalar.Value;
+     using var nodeSession = node.Value;
+     if (expectedCompile != NativeSchemaOutcome.Valid) return;
+
+     var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+     var scalarAssessment = scalarSession!.Assess(xml, context);
+     var nodeAssessment = nodeSession!.Assess(xml, context);
+     using var scalars = scalarAssessment.Value;
+     using var nodes = nodeAssessment.Value;
+     Assert.Equal(expected, scalarAssessment.Outcome);
+     Assert.Equal(expected, nodeAssessment.Outcome);
+     if (expected != NativeSchemaOutcome.Valid) return;
+
+     var original = XElement.Parse(xml);
+     Assert.True(XNode.DeepEquals(original, XElement.Parse(scalars!.ExportXml())));
+     Assert.True(XNode.DeepEquals(original, XElement.Parse(nodes!.ExportXml())));
  }
 
 }

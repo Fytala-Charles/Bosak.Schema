@@ -524,3 +524,7 @@ The source candidate reaches 68 of 79 gap-focused matches, adding the unchanged 
 ## Chameleon model group with bounded recursive attribute use
 
 The isolated source candidate reaches 69 of 79 gap-focused matches. The added match is the original xsd024, and all 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/CHAMELEON-RECURSIVE-GROUP.md)
+
+## Chameleon recursive child-path assertion candidate
+
+The isolated source candidate reaches 71 of 79 gap-focused matches. The two added matches are the unchanged valid and invalid assert020 instances. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/CHAMELEON-RECURSIVE-ASSERTION.md)
