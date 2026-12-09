@@ -28,3 +28,19 @@ Source PR #179 merged as 0197a6d7ba912df011b6f13da8017760404526ef. Its tree 8b06
 The preparation controller pins the accepted commit, version 0.56.0-beta.10, and the 2,412 internal and 30,684 package-only test counts. The legacy and published-alpha comparison pins and Core 1.86.0 dependencies remain as in the beta.9 controller. After this controller is accepted on main, use the default preparation dispatch with publication disabled, verify the hosted seal and replay both samples against the exact hosted DLL.
 
 [Source PR](https://github.com/Fytala-Charles/Bosak.Schema/pull/179)
+
+## Hosted preparation verified
+
+Controller PR #180 merged as 57c37716059a778dd6c13d9632193004e3338194. Hosted preparation run 48314054337 passed on attempt one with publication disabled. The hosted archive passed 33,096 source tests and 30,684 package-only consumer tests. All 124 retained-binary and 23 published-alpha comparison cases passed, and the nine signed Core dependency archives match the local qualification.
+
+Independent verification reproduced the sealed manifest byte for byte from the hosted package and its qualification receipts. Both facade replays on the hosted DLL reproduce every local package outcome, with 747 of 748 earlier cases and 55 of 79 gap-focused cases matching. Reflection against signed beta.9 preserves all 55 exported types and 663 public member rows. NuGet did not list 0.56.0-beta.10 at preparation time.
+
+The verified manifest SHA-256 is `b509eaca91079f1faae592145299f949ede9c8036e40271e9b3a57353869767b` from preparation run 48314054337. The publication run consumed that exact preparation and digest.
+
+[Hosted preparation run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/48314054337) [Independent verification receipt](BETA10-HOSTED-PREPARATION.json)
+
+## Published beta.10 package
+
+NuGet accepted the sealed archive in publication run 48327076877, using approved preparation run 48314054337 and manifest SHA-256 b509eaca91079f1faae592145299f949ede9c8036e40271e9b3a57353869767b. The public archive verifies with the NuGet repository signature and every sealed entry matches byte for byte. The fresh NuGet.org consumer restore loaded the sealed Schema DLL and the same nine signed Core dependency payloads. All 30,684 package-only tests passed with the same test names as the local qualification. The signed artifact therefore retains the hosted package's 747 of 748 earlier matches and 55 of 79 gap-focused matches.
+
+[NuGet package](https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.10) [Publication run](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/48327076877) [Publication receipt](BETA10-PUBLICATION.json)

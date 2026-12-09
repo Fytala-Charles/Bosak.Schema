@@ -6,13 +6,13 @@
 
 ## 1. Current Direction
 
-Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.9 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records published and development replay results.
+Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.10 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records published and development replay results.
 
 ## 2. Next Work
 
-1. Review the second local beta.10 package and prepare the accepted source and controller pins for hosted qualification. [Qualification](docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
-2. Rank the remaining assembly work against representative consumer catalogs. The largest measured first refusal is the identity-path prefix guard. [Candidate replay](docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
-3. Qualify the hosted package and re-run representative consumers before a publication decision.
+1. Use the signed beta.10 artifact as the baseline for the next round of source and package conformance replays. [Publication](docs/schema-rc-readiness/BETA10-HOSTED-REVIEW.md#published-beta10-package)
+2. Rank the remaining assembly work against representative consumer catalogs. The largest measured first refusal is the identity-path prefix guard. [Published replay](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026)
+3. Run representative consumers and both frozen samples on the next exact package candidate before a publication decision.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 
