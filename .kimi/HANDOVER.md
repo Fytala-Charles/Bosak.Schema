@@ -4,6 +4,8 @@ Last updated: 2026-12-09
 
 The isolated local attribute-key candidate now rejects the original idG009 instance for its missing attribute. The source matches 56/79 gap-focused cases and preserves all earlier outcomes. The signed beta.10 publication baseline remains a separate package checkpoint. [Source replay](../docs/schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-RC-REPLAY.json)
 
+NuGet published the exact sealed 0.56.0-beta.10 package in run 48327076877. Repository signature, reviewed entries, loaded DLL and all nine Core payloads verify. The signed package reproduces 747/748 earlier and 55/79 gap-focused outcomes. [Publication receipt](../docs/schema-rc-readiness/BETA10-PUBLICATION.json)
+
 The exact unpublished 0.56.0-beta.10.local.2 package reproduces 55/79 gap-focused and 747/748 earlier matches. Both facade replays agree, the public API matches signed beta.9, and the original invoice workflow passes. Next review accepted source and controller pins for hosted preparation. [Package qualification](../docs/schema-rc-readiness/BETA10-LOCAL2-QUALIFICATION.md)
 
 The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-beta.10.local.1 package replays at 747/748 earlier and 51/79 gap-focused matches through both native facades. Next preflight the thirteen assembly refusals sharing the identity-path prefix diagnostic. [Package checkpoint](../docs/schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)

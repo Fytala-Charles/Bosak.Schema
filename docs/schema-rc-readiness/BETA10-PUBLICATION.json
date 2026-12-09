@@ -1,0 +1,150 @@
+{
+  "version": "0.56.0-beta.10",
+  "sourceCommit": "0197a6d7ba912df011b6f13da8017760404526ef",
+  "sourceTree": "8b06b5d770487b4c00702a1d639a8a1576ef72fe",
+  "sourceTag": "v0.56.0-beta.10",
+  "controllerCommit": "57c37716059a778dd6c13d9632193004e3338194",
+  "preparationRun": 48314054337,
+  "manifestSha256": "b509eaca91079f1faae592145299f949ede9c8036e40271e9b3a57353869767b",
+  "qualification": {
+    "catalogsOverlap": true,
+    "coreDependencies": "1.86.0",
+    "coreSignatureAndPayloadIdentity": true,
+    "legacyCasesPerLane": 124,
+    "packageCases": 30684,
+    "publishedAlphaCasesPerLane": 23,
+    "publishedAlphaSha256": "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722",
+    "publishedAlphaUpgradeCore": "1.86.0",
+    "sourceCases": 33096
+  },
+  "replays": {
+    "earlier": {
+      "cases": 748,
+      "observations": 1496,
+      "bothFacadesReproduced": true,
+      "requestSha256": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+      "resultsSha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f",
+      "outcomes": {
+        "Match": 747,
+        "Compile Unsupported": 1
+      }
+    },
+    "gapFocused": {
+      "cases": 79,
+      "observations": 158,
+      "bothFacadesReproduced": true,
+      "requestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+      "resultsSha256": "9fb6d1f505ea3a6e4ff573d84dc66819fa9678b0a397ffb285f55723efaa753e",
+      "outcomes": {
+        "Assembly Unsupported": 22,
+        "Match": 55,
+        "Compile Unsupported": 2
+      }
+    }
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.9+e89249381f012b42b87b679e443af84ac479d499",
+    "newInformationalVersion": "0.56.0-beta.10+0197a6d7ba912df011b6f13da8017760404526ef"
+  },
+  "publicationRun": 48327076877,
+  "publicationAttempt": 1,
+  "preparedPackageSha256": "8edb87f33c6d358e019454ab1533c1d348ef7ee658d92eb57ea8c32c5f875627",
+  "registryRepositorySignatureVerified": true,
+  "signatureLogSha256": "e0f793f17435e99c21358eebea5bd0c5bd0c0d10f432679619ed0845964bcca0",
+  "registryUrl": "https://api.nuget.org/v3-flatcontainer/bosak.schema/0.56.0-beta.10/bosak.schema.0.56.0-beta.10.nupkg",
+  "registryPackageSha256": "0bbc72709f3aa478fabf92a904619c01035ee0813ee3d967ff10406cfb867cb6",
+  "schemaAssemblySha256": "e48288dc0331aeffc0bde30de689ee3192c3a71f270343931af58289df5a12ce",
+  "reviewedEntriesMatchRegistry": true,
+  "signedArchiveAdditionalEntry": ".signature.p7s",
+  "reviewedEntryCount": 10,
+  "nuget": "https://www.nuget.org/packages/Bosak.Schema/0.56.0-beta.10",
+  "registryConsumerIdentity": {
+    "core": [
+      {
+        "archiveSha256": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+        "id": "Bosak.XPath.Api",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+        "id": "Bosak.XPath.Compiler",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+        "id": "Bosak.XPath.Core",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+        "id": "Bosak.XPath.Parser",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+        "id": "Bosak.XPath.Providers",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+        "id": "Bosak.XPath.Runtime",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+        "id": "Bosak.XPath.Standard",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+        "id": "Bosak.XQuery",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      },
+      {
+        "archiveSha256": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40",
+        "id": "Bosak.Xslt",
+        "identical": true,
+        "signatureExitCode": 0,
+        "version": "1.86.0"
+      }
+    ],
+    "packageOnly": true,
+    "packageSha256": "0bbc72709f3aa478fabf92a904619c01035ee0813ee3d967ff10406cfb867cb6",
+    "schemaSignatureExitCode": 0,
+    "registrySources": [
+      "https://api.nuget.org/v3/index.json"
+    ],
+    "registryRepositorySignatureVerified": true,
+    "loadedAssemblySha256": "e48288dc0331aeffc0bde30de689ee3192c3a71f270343931af58289df5a12ce",
+    "assetGraphSha256": "43ca1bbb30f106c418cd66fe33bd11e37d8048a5cd20792c4159198008843c7d"
+  },
+  "registryConsumerTests": {
+    "passed": 30684,
+    "failed": 0,
+    "allLocalQualificationNamesRetained": true,
+    "trxSha256": "2782356ae4623b4ab54aa838ed1cc8752189819635a60588f223772024bb20c5"
+  }
+}

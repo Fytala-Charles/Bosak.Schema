@@ -2,16 +2,15 @@
 
 ## Current conformance status (9 December 2026)
 
-Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows and leave no basis for an overall specification percentage.
+Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows and do not provide an overall specification denominator.
 
-| Evidence | Result |
-| --- | --- |
-| Published signed 0.56.0-beta.9, earlier frozen sample with retained catalogs | 747 of 748 match, one Unsupported, zero mismatches or harness errors |
-| Same beta.9 package, later deliberately gap-focused sample | 7 of 79 match, 72 Unsupported, zero mismatches or harness errors |
-| Development source at 406bd3cd, same gap-focused sample | 49 of 79 match, 30 Unsupported, zero mismatches or harness errors |
-| Qualification | Beta.9 passed 30,442 package-only consumer tests. Development source passed 33,061 tests. |
+| Frozen replay | Signed beta.9 | Signed beta.10 |
+| --- | ---: | ---: |
+| Earlier sample with retained catalogs | 747 of 748 | 747 of 748 |
+| Gap-focused sample | 7 of 79 | 55 of 79 |
+| Package-only consumer tests | 30,442 | 30,684 |
 
-The later sample is disjoint from the earlier cohorts and uses the same pinned upstream revision. The two facades agreed on all 79 development cases. The development result applies to the source branch only. The 748-case count is the signed package baseline. [Published package receipts](schema-056-beta9-readiness/README.md) [Gap-focused sample and selection](schema-rc-readiness/README.md) [Development replay](schema-rc-readiness/IDENTITY-TUPLE-RC-REPLAY.json)
+Both facades agree across all 827 beta.10 cases, with zero mismatches or harness errors. The earlier cohort has one Unsupported case in the notation review. The later sample is disjoint from the earlier cohorts and uses the same pinned upstream revision. The signed beta.10 DLL matches the exact hosted DLL used for both replays. [Signed beta.9 baseline](schema-056-beta9-readiness/README.md) [Signed beta.10 verification](schema-rc-readiness/BETA10-HOSTED-REVIEW.md#published-beta10-package) [Frozen sample selection](schema-rc-readiness/README.md)
 
 | Frozen sample stratum | Matches | Assembly Unsupported | Compile Unsupported |
 | --- | ---: | ---: | ---: |
@@ -19,16 +18,16 @@ The later sample is disjoint from the earlier cohorts and uses the same pinned u
 | import | 0 | 6 | 0 |
 | redefine | 6 | 1 | 0 |
 | override | 12 | 0 | 0 |
-| key | 1 | 6 | 0 |
-| unique | 0 | 7 | 0 |
-| keyref | 3 | 0 | 4 |
+| key | 3 | 4 | 0 |
+| unique | 2 | 5 | 0 |
+| keyref | 5 | 0 | 2 |
 | element-default | 6 | 0 | 0 |
 | element-fixed | 6 | 0 | 0 |
 | attribute-default | 7 | 0 | 0 |
 | attribute-fixed | 6 | 0 | 0 |
-| **Total** | **49** | **26** | **4** |
+| **Total** | **55** | **22** | **2** |
 
-The largest remaining measured blocker is assembly, with 26 refusals. The four compile refusals are all in the keyref stratum. Start with idL053 and idL055. They share a scalar self-key, a repeated named complex reference and an unbounded local string branch, and differ in the direct versus descendant field path. First separate the occurrence-budget and identity-path guards. Broader composition, identity-constraint paths and scopes, PSVI and Core C45 acceptance remain separate work.
+Of the 22 assembly refusals, nine share the identity-path prefix diagnostic and six involve import scope. The two compile refusals are in the keyref stratum. Choose the next assembly slice by checking shared mechanisms against representative consumer catalogs. Broader composition, identity-constraint paths and scopes, PSVI and Core C45 acceptance remain separate work.
 
 
 ## Unicode digit escape candidate (1 December 2026)
