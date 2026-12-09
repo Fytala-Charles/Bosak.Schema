@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.2   | 09-12-2026     | Cover forward keyrefs, two-field tuples and nested occurrence limits.                      |
+//                      | Charles Korthout | 0.3   | 09-12-2026     | Cover scalar self-key, direct and descendant references and shared limits.               |
 // ===========================================================================================================================================================
 using Xunit;
 
@@ -112,6 +113,52 @@ public sealed class NativeRootStringIdentityConsumerTests
             <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
             <xs:attribute name="col" type="xs:string"/>
           </xs:complexType></xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks scalar self-keys and both supported paths to a string table row.</summary>
+    /// <param name="field">Direct or descendant field expression.</param>
+    /// <param name="children">Instance children within the qualified root.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("p:row", "<t><row> a </row></t><kid> a </kid>", NativeSchemaOutcome.Valid)]
+    [InlineData(".//p:row", "<t><row>a</row></t><kid>a</kid>", NativeSchemaOutcome.Valid)]
+    [InlineData("p:row", "<t><row> a </row></t><kid>a</kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData(".//p:row", "<t><row>b</row></t><kid>a</kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData("p:row", "<t><row>a</row></t><kid>a</kid><kid>a</kid>", NativeSchemaOutcome.Invalid)]
+    [InlineData(".//p:row", "<t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid>", NativeSchemaOutcome.Invalid)]
+    public void AssessesScalarSelfKey(string field, string children, NativeSchemaOutcome expected) =>
+        AssessCatalog("https://example.test/self-key.xsd", ScalarKeySchema(field), $"<root xmlns='urn:key'>{children}</root>",
+            NativeSchemaOutcome.Valid, expected);
+
+    /// <summary>Measures the shared capacity across string table rows and scalar keys.</summary>
+    /// <param name="keyCount">Number of scalar keys added alongside one table row.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(15, NativeSchemaOutcome.Valid)]
+    [InlineData(16, NativeSchemaOutcome.Unsupported)]
+    public void BoundsTableRowsAndScalarKeys(int keyCount, NativeSchemaOutcome expected)
+    {
+        var keys = string.Concat(Enumerable.Range(0, keyCount).Select(i => $"<kid>{i}</kid>"));
+        AssessesScalarSelfKey("p:row", $"<t><row>0</row></t>{keys}", expected);
+    }
+
+    private static string ScalarKeySchema(string field) => $$"""
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:key"
+                   xmlns:p="urn:key" elementFormDefault="qualified">
+          <xs:element name="root">
+            <xs:complexType><xs:sequence>
+              <xs:element ref="p:t" maxOccurs="unbounded"/>
+              <xs:element name="kid" type="xs:string" maxOccurs="unbounded"/>
+            </xs:sequence></xs:complexType>
+            <xs:key name="keys"><xs:selector xpath=".//p:kid"/><xs:field xpath="."/></xs:key>
+            <xs:keyref name="refs" refer="p:keys"><xs:selector xpath=".//p:t"/><xs:field xpath="{{field}}"/></xs:keyref>
+          </xs:element>
+          <xs:element name="t" type="p:Table"/>
+          <xs:complexType name="Table">
+            <xs:sequence><xs:element name="row" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+            <xs:attribute name="col" type="xs:string"/>
+          </xs:complexType>
         </xs:schema>
         """;
 

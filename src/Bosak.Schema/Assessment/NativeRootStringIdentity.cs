@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 09-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 09-12-2026     | Assess ordered string tuples with an equivalent same-root keyref.                        |
+//                      | Charles Korthout | 0.3   | 09-12-2026     | Bind a scalar self-key to direct or descendant table row references.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -23,7 +24,7 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute);
+    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false);
     private sealed record RootStringIdentityPair(RootStringField Key, RootStringField Reference, bool IsKey);
     private RootStringIdentityPair? rootStringIdentityPair;
 
@@ -41,6 +42,40 @@ internal sealed partial class NativeDecimalSchema
         var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
         var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
         plan.rootStringIdentityPair = new(keyField, referenceField, key.Name == Xs + "key");
+    }
+
+    private static void CompileScalarSelfKey(XElement element, XElement complex, XElement key, XElement reference,
+        NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
+    {
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "The scalar self-key requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+        ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        var keyMembers = Elements(key);
+        var referenceMembers = Elements(reference);
+        Require(keyMembers is [_, _] && referenceMembers is [_, _] &&
+            keyMembers[0].Name == Xs + "selector" && referenceMembers[0].Name == Xs + "selector" &&
+            keyMembers[1].Name == Xs + "field" && referenceMembers[1].Name == Xs + "field",
+            "The scalar self-key requires one selector and one field per constraint.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        var keySelector = ReadRootStringPath(keyMembers[0], allowDescendant: true, out _);
+        var ownerSelector = ReadRootStringPath(referenceMembers[0], allowDescendant: true, out _);
+        var rowName = ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
+        var owner = plan.Children[0];
+        var scalar = plan.Children[1];
+        Require(IsRootSelfField(keyMembers[1]) && keySelector == scalar.ExpandedName &&
+            ownerSelector == owner.ExpandedName && rowName == owner.Container!.Children[0].ExpandedName &&
+            rowName != scalar.ExpandedName && rowName != owner.ExpandedName,
+            "The scalar key must select itself and the reference must select only the table row.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentityPair = new(new(keySelector, keySelector, false, IsSelf: true),
+            new(ownerSelector, rowName, false), IsKey: true);
+    }
+
+    private static bool IsRootSelfField(XElement field)
+    {
+        Attributes(field, "xpath");
+        return Elements(field).Count == 0 && field.Attribute("xpath") is { Value.Length: <= 256 } path &&
+            Collapse(path.Value) == ".";
     }
 
     private static void ValidateRootStringConstraints(XElement element, XElement complex, XElement key,
@@ -187,7 +222,9 @@ internal sealed partial class NativeDecimalSchema
 
     private static string? ReadRootStringIdentityValue(XElement node, RootStringField field)
     {
-        var child = field.IsAttribute ? null : node.Element(field.Name);
+        var matches = field.IsAttribute || field.IsSelf ? [] : node.Elements(field.Name).Take(2).ToArray();
+        Check(matches.Length <= 1, "An identity-constraint field selects more than one node.");
+        var child = field.IsSelf ? node : matches.FirstOrDefault();
         Require(node.Attribute(Xsi + "type") is null && child?.Attribute(Xsi + "type") is null,
             "Instance type overrides on selected identity fields are outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);

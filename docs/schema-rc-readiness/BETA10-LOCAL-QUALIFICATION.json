@@ -1,0 +1,358 @@
+{
+  "baseCommit": "75e1b918",
+  "candidateVersion": "0.56.0-beta.10.local.1",
+  "package": "Bosak.Schema.0.56.0-beta.10.local.1.nupkg",
+  "packageSha256": "0b93c627179d34f0763eb73106feb56e95f7a0c31020a6164e1ff377d670666a",
+  "schemaAssemblySha256": "ebeb872be12c9c93c0e04b412ddf44883015dc18b0a09123ffbc3b2a47d97186",
+  "sourceAndTestChangesSha256": {
+    "src/Bosak.Schema/Assessment/NativeElementReferences.cs": "03526783b8f9068068263a889c799443ada886ffa1185a384a881112b6075867",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "d9ddb2ca1e2ac0617de963f9d9dc70b0800189ca792a3faca32f13b01df692e9",
+    "src/Bosak.Schema/Assessment/NativeRootStringIdentity.cs": "093960f958ebbb54b3ee10e5dba6b7d269378fb45c155642fdc1f1a0af6d039a",
+    "src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs": "d42ef65b3797b8af6210a239bf7a9ee621e54bd7900967237f5e2d6eb17432a8",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeRootStringIdentityConsumerTests.cs": "db83a26ee7d668d06dd28ada851845abd67d36094e048f5de5486469fdd7ad3e"
+  },
+  "coreArchivesMatchingVerifiedBeta9": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "fixtureRevision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "earlier": {
+    "cases": 748,
+    "observations": 1496,
+    "retainedCatalogCases": 14,
+    "outcomes": {
+      "Match": 747,
+      "Compile Unsupported": 1
+    },
+    "requestSha256": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+    "resultSha256": "2b4bfe2dc47909f9757f32ba3a020f44f72cdcc272040a99b31b83c089b8de82",
+    "remaining": [
+      {
+        "id": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "caseId": "MS-DataTypes2006-07-15/anyURI_a002_1337/anyURI_a002_1337.v",
+        "expected": "valid",
+        "diagnostic": "Notation public identifier is outside the XML repertoire.",
+        "assembly": "Valid",
+        "scalarCompile": "Unsupported",
+        "nodeCompile": "Unsupported",
+        "scalarAssessment": null,
+        "nodeAssessment": null
+      }
+    ]
+  },
+  "gapFocused": {
+    "cases": 79,
+    "observations": 158,
+    "requestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+    "resultSha256": "0f5711371e97ec462bd4c957576033f67c0c5e7713e5016a1985b74d01d7dd3f",
+    "outcomes": {
+      "Assembly Unsupported": 26,
+      "Match": 51,
+      "Compile Unsupported": 2
+    },
+    "changesSinceDevelopment": [
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idL053",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+          "expected": "valid",
+          "assembly": "Valid",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idL053",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL053/idL053.v",
+          "expected": "valid",
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Valid",
+          "nodeAssessment": "Valid"
+        }
+      },
+      {
+        "before": {
+          "id": "MS-IdentityConstraint2006-07-15/idL055",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+          "expected": "valid",
+          "assembly": "Valid",
+          "scalarCompile": "Unsupported",
+          "nodeCompile": "Unsupported",
+          "scalarAssessment": null,
+          "nodeAssessment": null
+        },
+        "after": {
+          "id": "MS-IdentityConstraint2006-07-15/idL055",
+          "caseId": "MS-IdentityConstraint2006-07-15/idL055/idL055.v",
+          "expected": "valid",
+          "assembly": "Valid",
+          "scalarCompile": "Valid",
+          "nodeCompile": "Valid",
+          "scalarAssessment": "Valid",
+          "nodeAssessment": "Valid"
+        }
+      }
+    ],
+    "assemblyRefusals": [
+      {
+        "diagnostic": "Identity constraint path must name a prefixed child.",
+        "cases": [
+          "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+          "Id/id051/id051.n01.xml",
+          "Id/id051/id051.v01.xml",
+          "MS-IdentityConstraint2006-07-15/idL026/idL026.v",
+          "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+          "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+          "Complex/unique001/unique001.n1.xml",
+          "Complex/unique001/unique001.v1.xml",
+          "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+          "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+          "MS-IdentityConstraint2006-07-15/idF012/idF012.v",
+          "MS-IdentityConstraint2006-07-15/idF023/idF023.v",
+          "MS-IdentityConstraint2006-07-15/idF005/idF005.i"
+        ]
+      },
+      {
+        "diagnostic": "Foreign component is outside the closed import profile.",
+        "cases": [
+          "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+          "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+          "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+          "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+          "MS-Particles2006-07-15/particlesJj010/particlesJj010.v"
+        ]
+      },
+      {
+        "diagnostic": "Unsupported schema attribute.",
+        "cases": [
+          "suntest/xsd024/xsd024.v00",
+          "MS-Schema2006-07-15/schC4/schC4.v",
+          "MS-Schema2006-07-15/schC3/schC3.v"
+        ]
+      },
+      {
+        "diagnostic": "Chameleon element requires a bare empty sequence and an attribute wildcard.",
+        "cases": [
+          "Assert/assert020/assert020.n1.xml",
+          "Assert/assert020/assert020.v1.xml"
+        ]
+      },
+      {
+        "diagnostic": "Chameleon libraries admit only named simple types.",
+        "cases": [
+          "MS-Particles2006-07-15/particlesIc007/particlesIc007.v"
+        ]
+      },
+      {
+        "diagnostic": "No-namespace imports are outside this profile.",
+        "cases": [
+          "MS-Particles2006-07-15/particlesR016/particlesR016.v"
+        ]
+      },
+      {
+        "diagnostic": "Integer enumeration redefine requires a named base and bounded enumeration facets.",
+        "cases": [
+          "MS-Schema2006-07-15/schP2/schP2.v"
+        ]
+      }
+    ],
+    "compileRefusals": [
+      "suntest/idc006.nogen/idc006.nogen.n00",
+      "suntest/idc006.nogen/idc006.nogen.v00"
+    ]
+  },
+  "identityPathInventory": [
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idL091/idL091.i"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//myNS:t | .//myNS:u"
+        },
+        {
+          "kind": "field",
+          "xpath": "."
+        }
+      ]
+    },
+    {
+      "cases": [
+        "Id/id051/id051.n01.xml",
+        "Id/id051/id051.v01.xml"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": "emp"
+        },
+        {
+          "kind": "field",
+          "xpath": "nr"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idL026/idL026.v"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//uid"
+        },
+        {
+          "kind": "field",
+          "xpath": "."
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idG009/idG009.i"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//uid"
+        },
+        {
+          "kind": "field",
+          "xpath": "@val"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idG008/idG008.i"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//uid"
+        },
+        {
+          "kind": "field",
+          "xpath": "pid"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "Complex/unique001/unique001.n1.xml",
+        "Complex/unique001/unique001.v1.xml"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": "sub"
+        },
+        {
+          "kind": "field",
+          "xpath": "idelt"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idL004/idL004.v"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//myNS:t"
+        },
+        {
+          "kind": "field",
+          "xpath": "child::myNS:row"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idF021/idF021.v"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//t"
+        },
+        {
+          "kind": "field",
+          "xpath": "row"
+        },
+        {
+          "kind": "field",
+          "xpath": "@col"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idF012/idF012.v"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//uid"
+        },
+        {
+          "kind": "field",
+          "xpath": "."
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idF023/idF023.v"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//fooNS:t"
+        },
+        {
+          "kind": "field",
+          "xpath": "row"
+        }
+      ]
+    },
+    {
+      "cases": [
+        "MS-IdentityConstraint2006-07-15/idF005/idF005.i"
+      ],
+      "rootSchemaPaths": [
+        {
+          "kind": "selector",
+          "xpath": ".//uid"
+        },
+        {
+          "kind": "field",
+          "xpath": "pid"
+        }
+      ]
+    }
+  ],
+  "packageOnlyTests": {
+    "passed": 30657,
+    "failed": 0,
+    "trxSha256": "2ceaa22c7692b5ef2a65a413f118bb8ae79f6bdd0e1a4de7c3752f967e8787d8"
+  },
+  "sourceTests": {
+    "passed": 33069,
+    "failed": 0,
+    "internal": 2412,
+    "publicConsumer": 30657
+  }
+}

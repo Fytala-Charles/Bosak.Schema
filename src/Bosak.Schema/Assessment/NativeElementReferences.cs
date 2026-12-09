@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.22  | 08-12-2026     | Apply optional local ID defaults with original owner identity.                           |
 //                      | Charles Korthout | 0.23  | 09-12-2026     | Recognize bounded paired references to closed string containers.                         |
 //                      | Charles Korthout | 0.24  | 09-12-2026     | Admit an unbounded reference to a closed string table.                                   |
+//                      | Charles Korthout | 0.25  | 09-12-2026     | Recognize the qualified named string table in the bounded mixed sequence.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -135,7 +136,7 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -160,7 +161,8 @@ internal sealed partial class NativeDecimalSchema
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
   var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan)) ||
-    allowPairedComplex && AdmitsPairedComplexReference(plan));
+    allowPairedComplex && AdmitsPairedComplexReference(plan) ||
+    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true));
   Require(min is 0 or 1 && max>=1 && min<=max &&
    (max<=ScalarSequenceOccurrenceLimit || allowExtendedSequence && (!global.Type.IsComplex || admitsExtendedComplexReference)),
    "Element reference occurrence outside the sequence profile.",NativeDecimalUnsupportedReason.DeclarationShape);
@@ -168,12 +170,15 @@ internal sealed partial class NativeDecimalSchema
    {Container=global.Type.IsComplex?plan:null, SubstitutionMembers=members};
  }
 
- private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan) =>
-  plan.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplex: true,
+ private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false) =>
+  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
-  plan.Children is [{ NamespaceUri: "", MinOccurs: 1, MaxOccurs: int.MaxValue, IsNillable: false,
+  (named ? plan.Root is { NamespaceUri.Length: > 0, Type.Name: not null } :
+      plan.Root is { NamespaceUri: "", Type.Name: null }) &&
+  plan.Children is [{ MinOccurs: 1, MaxOccurs: int.MaxValue, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
-  ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty &&
+  child.NamespaceUri == plan.Root.NamespaceUri && ReferenceEquals(child, child.CanonicalDeclaration) &&
+  child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   plan.AttributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
       Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
   ReferenceEquals(attribute, attribute.CanonicalDeclaration) &&

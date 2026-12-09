@@ -461,3 +461,7 @@ The wild080 date-plus-skip controls now validate with the global declaration rem
 ## Global unconditional integer type alternative - 6 December 2026
 
 The original W3C wild080 fixture now yields its expected valid assessment. It is the only change among 806 frozen observations relative to the preceding candidate. [Adoption and verification](expanded-conformance/WILD080-ALTERNATIVE-ADOPTION.md)
+
+## Local beta.10 package checkpoint (9 December 2026)
+
+Local candidate 0.56.0-beta.10.local.1 matches 747 of 748 earlier cases with retained catalogs and 51 of 79 gap-focused cases through both facades. The candidate admits idL053 and idL055. The largest remaining first-refusal group is thirteen identity paths stopped by the catalog prefix guard. [Package qualification](schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)

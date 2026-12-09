@@ -2136,3 +2136,7 @@ Both native catalog facades support a root key or unique constraint paired with 
 ### Two-field root key with an equivalent forward keyref
 
 The native catalog facades admit a two-string-field key over a no-namespace repeated table and a same-root keyref using the same selector and fields in the same order. Assessment permits up to sixteen owner elements and sixteen string children in total while preserving both schema maxima. [Scope and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
+
+### Scalar self-key with a qualified table keyref
+
+Both native catalog facades admit a scalar string self-key and a same-root keyref selecting a direct or descendant string row within the bounded named table profile. The table rows and keys share the sixteen-scalar assessment limit. [Scope and package replay](schema-rc-readiness/SCALAR-SELF-KEY-ADOPTION.md)

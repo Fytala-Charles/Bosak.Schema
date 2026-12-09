@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-09
 
+The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-beta.10.local.1 package replays at 747/748 earlier and 51/79 gap-focused matches through both native facades. Next preflight the thirteen assembly refusals sharing the identity-path prefix diagnostic. [Package checkpoint](../docs/schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
+
 The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](../docs/schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
 
 The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](../docs/schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)

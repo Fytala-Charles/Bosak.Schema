@@ -332,3 +332,7 @@ The original idH019 instance now assesses Valid through both facades. The frozen
 ## Scalar self-key and named table preflight
 
 Both idL053 and idL055 assemble. The preflight isolates the constraint pair and three occurrence guards. [Controls and results](SCALAR-SELF-KEY-PREFLIGHT.md)
+
+## Scalar self-key and named table candidate
+
+Both original cases now match against the exact local beta.10 package. The gap-focused sample reaches 51 matches in 79 cases. [Package checkpoint](BETA10-LOCAL-QUALIFICATION.md)

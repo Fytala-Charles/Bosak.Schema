@@ -10,9 +10,9 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 
 ## 2. Next Work
 
-1. Qualify a shared row and scalar key budget for idL053 and idL055, then bind the scalar self-key and direct or descendant keyref field. [Preflight](docs/schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
-2. Rank the remaining assembly refusals by shared mechanism and demonstrated consumer need.
-3. Qualify the exact candidate package and re-run representative consumers before assessing a release candidate.
+1. Review the local beta.10 package checkpoint and its two frozen replays. [Qualification](docs/schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
+2. Preflight idG008 and idF005 against the largest shared assembly diagnostic. Rank import work against representative consumer catalogs.
+3. Qualify the hosted package and re-run representative consumers before a publication decision.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

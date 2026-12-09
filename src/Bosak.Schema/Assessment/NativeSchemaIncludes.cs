@@ -57,6 +57,7 @@
 //                      | Charles Korthout | 0.43  | 09-12-2026     | Bind a prohibited-attribute redefine to its private original type.                       |
 //                      | Charles Korthout | 0.44  | 09-12-2026     | Preserve original XPath namespace context for the root string identity pair.              |
 //                      | Charles Korthout | 0.45  | 09-12-2026     | Validate both original field paths in the bounded root string tuple.                     |
+//                      | Charles Korthout | 0.46  | 09-12-2026     | Validate original self and descendant field paths before catalog flattening.             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -501,6 +502,8 @@ internal sealed partial class NativeDecimalSchema
      }
      var rootConstraints = RootIdentityConstraints(member);
      var stringIdentityPair = rootConstraints is [_, var pairedReference] && pairedReference.Name == Xs + "keyref";
+     var scalarSelfKey = stringIdentityPair && member.Element(Xs + "complexType") is { } rootComplex &&
+         HasScalarSelfKeySequence(rootComplex);
      foreach (var constraint in rootConstraints)
      {
       var identityMembers = Elements(constraint);
@@ -514,7 +517,8 @@ internal sealed partial class NativeDecimalSchema
            "The root string identity pair requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
-        _ = ReadRootStringPath(field, allowDescendant: false, out _);
+        if (!scalarSelfKey || isKeyReference || !IsRootSelfField(field))
+         _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
        continue;
       }
       var isKey = constraint.Name == Xs + "key" || isKeyReference;
