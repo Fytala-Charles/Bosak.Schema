@@ -172,6 +172,8 @@
 //                      | Charles Korthout | 0.156 | 09-12-2026     | Keep the projected foreign declaration in its original namespace.                         |
 //                      | Charles Korthout | 0.157 | 09-12-2026     | Preserve a required leading particle before a named strict wildcard.                     |
 //                      | Charles Korthout | 0.158 | 09-12-2026     | Bind one reference through a singleton sequence-tail choice.                              |
+//                      | Charles Korthout | 0.159 | 09-12-2026     | Assess a named singleton leaf choice under a qualified local owner.                       |
+//                      | Charles Korthout | 0.160 | 09-12-2026     | Bind reciprocal imported declarations and distinct lax wildcard type.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -526,6 +528,19 @@ internal sealed partial class NativeDecimalSchema
         Require(name.NamespaceName != boundedForeignElementNamespace,
             "Foreign global declaration is outside the projected import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
 
+    private NativeStrictAttributeWildcard? importedLaxLeafChoice;
+
+    private static bool AdmitsNestedNamedLeafChoice(NativeDecimalSchema plan) =>
+        plan.Root.Type is { Name: not null, NamespaceUri.Length: > 0, MixedContent: false } &&
+        plan.ChoiceMinimum == 1 && plan.RepeatedChoiceMaximum is null &&
+        plan.AttributeUses.IsEmpty && plan.AttributeWildcard is null && plan.structuralAssertions.IsEmpty &&
+        !plan.ClosedDefaultAttributeOptOut && plan.Children.Length is >= 2 and <= 8 &&
+        plan.Children.All(child =>
+            child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Type.IsAnyType: true,
+                Container: null } &&
+            child.NamespaceUri == plan.Root.Type.NamespaceUri &&
+            ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty);
+
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (HasBoundedStrictCatalogChoice(schema)) return true;
@@ -742,16 +757,19 @@ internal sealed partial class NativeDecimalSchema
                 NativeValueConstraint? fixedValue = null;
                 if (hasNamedFixed && selector is null && AdmitsNamedMixedFixedValue(shared))
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
-                plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, targetNamespace)
+                if (element.Annotation<NativeImportedTypeNamespace>() is not null)
+                    Require(AdmitsNestedNamedLeafChoice(shared),
+                        "Imported named element requires the admitted entry leaf choice.", NativeDecimalUnsupportedReason.DeclarationShape);
+                plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
             }
             else
             {
                 var constraints = RootIdentityConstraints(element!);
                 var complex = constraints.Length == 0 ? Single(element!, "complexType") : element!.Element(Xs + "complexType")!;
                 Attributes(complex, "mixed", "defaultAttributesApply");
-                var root = new NativeDeclaration(name, MixedComplexType(complex, null, targetNamespace), 1, 1, targetNamespace)
+                var root = new NativeDeclaration(name, MixedComplexType(complex, null, key.NamespaceName), 1, 1, key.NamespaceName)
                     { IsNillable = nillableEmptyOwner };
                 if (Elements(schema).Count == 1 && schema.Attribute("defaultAttributes") is null &&
                     ReadOptionalGlobalSelfReference(element, targetNamespace) is { } recursive)
@@ -1097,6 +1115,17 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Annotation<NativeImportedTypeNamespace>() is not null &&
+                Elements(complex) is [var importedChoice] && importedChoice.Name == Xs + "choice" &&
+                Elements(importedChoice) is [var importedWildcard] && importedWildcard.Name == Xs + "any")
+            {
+                return new NativeDecimalSchema(root, [], [], limits)
+                {
+                    NestedProfile = true,
+                    importedLaxLeafChoice = CompileStrictAttributeWildcard(importedWildcard, root.Type.NamespaceUri, allowLax: true)
+                };
+            }
+
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 Elements(complex) is [var wildcardSequence] && wildcardSequence.Name == Xs + "sequence" &&
                 Elements(wildcardSequence) is { Count: 1 or 2 } wildcardMembers &&
@@ -1259,7 +1288,10 @@ internal sealed partial class NativeDecimalSchema
 
                 Require(mixedMembers.Count > 0 && (mixedMembers[0].Name == Xs + "sequence" && Elements(mixedMembers[0]).Count > 0 || mixedMembers[0].Name == Xs + "group"), "Mixed content requires a supported sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
-            if (TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
+            var importedOwner = complex.Parent?.Annotation<NativeImportedTypeNamespace>();
+            if (TryCompileEmpty(complex, root, limits, importedOwner?.NamespaceUri ?? targetNamespace, assertionNamespace,
+                cancellationToken, importedOwner is null ? attributeForm : "unqualified",
+                decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
             if (TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken) is { } all) return all;
             if (complex.Parent == schema && complex.Attribute("name") is not null &&
@@ -2377,7 +2409,14 @@ internal sealed partial class NativeDecimalSchema
                          schemaDefaultKey && AdmitsSchemaDefaultKeySequence(local, container))),
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null, "Nested all containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
-                Require(container?.ChoiceMinimum is null, "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(container?.ChoiceMinimum is null ||
+                    min == 1 && max == 1 && ns == container.Root.Type.NamespaceUri &&
+                    local.Attribute("type") is not null &&
+                    local.Attributes().All(attribute => attribute.IsNamespaceDeclaration ||
+                        attribute.Name.Namespace == XNamespace.None &&
+                        attribute.Name.LocalName is "name" or "type" or "form" or "minOccurs" or "maxOccurs") &&
+                    AdmitsNestedNamedLeafChoice(container),
+                    "Nested choice containers are outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var table = lexicalTable ? CompileLocalTypeAlternatives(local, inline, container, min, max) : [];
                 var particle = ElementDeclaration(local, name, type, min, max, ns, container, table);
                 if (lexicalTable && !lexicalDeclarations.TryAdd(expandedName, particle))
@@ -2422,14 +2461,15 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
         }
         first!.roots = roots.ToImmutableDictionary();
-        first.boundedForeignElementNamespace = declarations
+        first.boundedForeignElementNamespace = declarations.Where(IsAnyTypeElement)
             .Select(element => element.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri)
             .FirstOrDefault(ns => ns is { Length: > 0 });
         first.NamedTypes = simple.Values.Concat(named.Values.Select(p => p.Root.Type)).ToImmutableArray();
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
         first.maxStringCharacters = maxStringCharacters;
         if (schema.Descendants(Xs + "complexType").Any(ReadMixedContent)) first.UntypedAtomicType = new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
-        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null || plan.StrictSuffix?.NamespaceConstraint.IsLax == true));
+        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null ||
+            plan.StrictSuffix?.NamespaceConstraint.IsLax == true || plan.importedLaxLeafChoice is not null));
         first.PrepareInstanceTypes();
         return first;
     }
@@ -2531,6 +2571,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (plan.namedStrictWildcard is not null) return (2 + plan.Children.Length, 0, 2, 0);
+        if (plan.importedLaxLeafChoice is not null) return (3, 0, 3, 2);
         if (plan.namedStrictWildcardChoice)
         {
             var branch = NestedBudget(plan.Children[0].Container!, cancellationToken);
@@ -2734,7 +2775,26 @@ internal sealed partial class NativeDecimalSchema
             declaration.ValueConstraint is { IsFixed: true } && ReferenceEquals(effectiveType, declaration.Type) &&
             AdmitsNamedMixedFixedValue(plan));
         states.Add(ContainerValueState(element, declaration, effectiveType, applyMixedValueConstraint));
+        if (!isRoot && plan.ChoiceMinimum is not null && AdmitsNestedNamedLeafChoice(plan))
+        {
+            Require(ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "type") is null,
+                "Instance type overrides on nested named choices are outside the profile.", NativeDecimalUnsupportedReason.ValueType);
+            AssessChoice(element, plan, states, attributes, patternBudget, cancellationToken);
+            return;
+        }
         var nodes = element.Elements().ToArray();
+        if (plan.importedLaxLeafChoice is { } laxChoice)
+        {
+            Check(nodes.Length == 1, "Imported lax choice requires exactly one child.");
+            var child = nodes[0];
+            Check(laxChoice.AllowsName(child.Name, false), "Element name is excluded by the imported lax choice.");
+            if (!roots.TryGetValue(child.Name, out var global))
+                AssessOpenContentChild(child, laxChoice, states, patternBudget, cancellationToken);
+            else
+                AssessContainer(child, global.Root, global, states, attributes, ownerPath.Add(0),
+                    cancellationToken, patternBudget, allowDeclarationAbsent: false);
+            return;
+        }
         if (plan.optionalMixedSequence && nodes.Length == 0)
         {
             cancellationToken.ThrowIfCancellationRequested();

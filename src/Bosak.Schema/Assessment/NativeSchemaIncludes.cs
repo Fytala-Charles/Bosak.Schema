@@ -74,6 +74,7 @@
 //                      | Charles Korthout | 0.60  | 09-12-2026     | Project the scoped chameleon assertion owner and retain its origin.                       |
 //                      | Charles Korthout | 0.61  | 09-12-2026     | Project one bounded foreign global for strict wildcard restriction.                     |
 //                      | Charles Korthout | 0.62  | 09-12-2026     | Project one bare no-namespace global for the wildcard sequence tail.                     |
+//                      | Charles Korthout | 0.63  | 09-12-2026     | Preserve projected components in a bounded reciprocal import.                            |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -313,6 +314,66 @@ internal sealed partial class NativeDecimalSchema
   return result.Outcome==NativeOutcome.Valid?NativeResult<string>.Valid(result.Value!.Text):NativeResult<string>.Failure(result.Outcome,result.Diagnostic!,result.UnsupportedReason);
  }
  internal static NativeResult<NativeSchemaAssembly> AssembleCatalog(string rootDocumentUri,IReadOnlyDictionary<string,string> schemaDocuments,CancellationToken token)=>AssembleCatalogCore(rootDocumentUri,schemaDocuments,token,true);
+ private static bool AdmitsReciprocalLeafChoiceLibrary(XElement entry, XElement library, Uri libraryUri, string entryId)
+ {
+  var entryNamespace = TargetNamespace(entry, true);
+  var libraryNamespace = TargetNamespace(library, true);
+  if (entryNamespace.Length == 0 || libraryNamespace.Length == 0 ||
+      entry.Attribute("defaultAttributes") is not null || ReadSchemaBlockDefault(entry) != NativeElementBlock.None ||
+      library.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration && attribute.Name != "targetNamespace") ||
+      Elements(entry).Where(IsCatalogComposition).ToArray() is not [var import] ||
+      import.Name != Xs + "import" || Collapse((string?)import.Attribute("namespace") ?? "") != libraryNamespace)
+   return false;
+
+  var members = Elements(library);
+  if (members.Count != 4 || members.Where(IsCatalogComposition).ToArray() is not [var back] ||
+      back.Name != Xs + "import" || Collapse((string?)back.Attribute("namespace") ?? "") != entryNamespace ||
+      back.Attribute("schemaLocation") is not { } backLocation ||
+      !Uri.TryCreate(libraryUri, Collapse(backLocation.Value), out var resolved) || resolved.AbsoluteUri != entryId)
+   return false;
+
+  var globals = members.Where(member => member.Name == Xs + "element").ToArray();
+  if (globals.Length != 2 || globals.Where(element => element.Attribute("type") is not null).ToArray() is not [var alias] ||
+      members.Where(member => member.Name == Xs + "complexType").ToArray() is not [var importedType])
+   return false;
+  Attributes(alias, "name", "type");
+  var aliasName = Name(alias);
+  var aliasType = ResolveTypeName(alias);
+  if (Elements(alias).Count != 0 || aliasType.NamespaceName != entryNamespace ||
+      !entry.Elements(Xs + "complexType").Any(type => Name(type) == aliasType.LocalName &&
+          Elements(type) is [var choice] && choice.Name == Xs + "choice" &&
+          Elements(choice) is { Count: >= 2 and <= 8 } leaves &&
+          leaves.All(leaf => leaf.Name == Xs + "element" && IsAnyTypeElement(leaf))))
+   return false;
+
+  var record = globals.Single(element => element != alias);
+  Attributes(record, "name");
+  if (Name(record) == aliasName || Elements(record) is not [var recordType] || recordType.Name != Xs + "complexType")
+   return false;
+  Attributes(recordType);
+  var uses = Elements(recordType);
+  if (uses.Count != 2 || uses.Any(use => use.Name != Xs + "attribute" || use.Attribute("type") is null))
+   return false;
+  foreach (var use in uses)
+  {
+   Attributes(use, "name", "type");
+   if (Elements(use).Count != 0) return false;
+  }
+  if (Name(uses[0]) == Name(uses[1]) ||
+      !uses.Select(use => ResolveTypeName(use)).ToHashSet().SetEquals([Xs + "string", Xs + "int"]))
+   return false;
+
+  Attributes(importedType, "name");
+  if (Elements(importedType) is not [var wildcardChoice] || wildcardChoice.Name != Xs + "choice" ||
+      Elements(wildcardChoice) is not [var wildcard] || wildcard.Name != Xs + "any")
+   return false;
+  Attributes(wildcardChoice);
+  Attributes(wildcard, "namespace", "processContents");
+  return Elements(wildcard).Count == 0 &&
+      Collapse((string?)wildcard.Attribute("namespace") ?? "") == libraryNamespace &&
+      Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax";
+ }
+
  private static XName? FindNoNamespaceRestrictionReference(XElement entry)
  {
   var entryNamespace = TargetNamespace(entry, true);
@@ -521,6 +582,8 @@ internal sealed partial class NativeDecimalSchema
       strictRestrictionImport = members[0];
      }
     }
+    var reciprocalLeafChoiceLibrary = simpleOnly && importReference && catalog.Count == 2 && ns != target &&
+        strictRestrictionImport is null && AdmitsReciprocalLeafChoiceLibrary(parsed[rootId], source, new Uri(id), rootId);
     if (strictRestrictionImport is not null) members = [strictRestrictionImport];
     var redefinition = incomingRedefinition?.Declaration;
     var chainedIntegerRedefine = redefinition?.Name == Xs + "simpleType" && !IsStringMinLengthRedefinition(redefinition) &&
@@ -686,7 +749,7 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),

@@ -1,6 +1,6 @@
 # Named strict wildcard restriction with a closed import
 
-Specification pin: [W3C XSD 1.1 Structures Recommendation, 5 April 2012](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/), sections 3.4.6.4 and 3.10.2.1�3.10.4 for complex restriction and wildcard validation, and 4.2.5 for import. The unchanged original fixture closures are pinned at W3C xsdtests revision 7bc3365c652a322f3d762021b3879eb92dae7e30.
+Specification pin: [W3C XSD 1.1 Structures Recommendation, 5 April 2012](https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/), sections 3.4.6.4 and 3.10.2.1�3.10.4 for complex restriction and wildcard validation, and 4.2.6 for import. The unchanged original fixture closures are pinned at W3C xsdtests revision 7bc3365c652a322f3d762021b3879eb92dae7e30.
 
 The candidate compiles a named strict wildcard base with a single particle, a named sequence restriction with one referenced implicit-anyType global element, and a singleton local choice branch governed by the restricted type. It compares occurrence intervals and expanded names and preserves the actual base type and referenced declaration.
 
