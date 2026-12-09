@@ -1,0 +1,240 @@
+[
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key id=\"foo123\" name=\"uuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"pid\"/>\r\n\t\t</xsd:key>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/idG008.i",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008/bare-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/bare-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008/bare-outer-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/bare-outer-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008/bare-inner-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/bare-inner-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008/bare-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/bare-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008/identity-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key id=\"foo123\" name=\"uuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"pid\"/>\r\n\t\t</xsd:key>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/identity-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idG008/identity-finite-no-id",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idG008.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"uuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"pid\"/>\r\n\t\t</xsd:key>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" minOccurs=\"0\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idG008/identity-finite-no-id",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idG008.xsd\">\r\n\t<uid val=\"1\"><pid>a</pid></uid>\r\n\t<uid val=\"1\"><pid>b</pid></uid>\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"1\"><pid>d</pid></uid>\r\n\t<uid val=\"1\"><pid>e</pid></uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique id=\"foo123\" name=\"uuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"pid\"/>\r\n\t\t</xsd:unique>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/idF005.i",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005/bare-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/bare-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005/bare-outer-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/bare-outer-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005/bare-inner-unbounded",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/bare-inner-unbounded",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005/bare-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/bare-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005/identity-finite",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique id=\"foo123\" name=\"uuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"pid\"/>\r\n\t\t</xsd:unique>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/identity-finite",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idF005/identity-finite-no-id",
+    "stage": "rc-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idF005.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"5\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique name=\"uuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"pid\"/>\r\n\t\t</xsd:unique>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"pid\" type=\"xsd:string\" maxOccurs=\"3\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"val2\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idF005/identity-finite-no-id",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idF005.xsd\">\r\n\t<uid val=\"1\">\r\n\t\t<pid>a</pid>\r\n\t\t<pid>b</pid>\r\n\t\t<pid>c</pid>\r\n\t</uid>\r\n</root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

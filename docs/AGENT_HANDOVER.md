@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-09
 
+The beta.10 source and local qualification are pushed at f99dc6a9. Hosted preparation awaits source acceptance and controller pins. The idG008 and idF005 preflight isolates local path binding and two nested occurrence guards. [Hosted review](schema-rc-readiness/BETA10-HOSTED-REVIEW.md) [Preflight](schema-rc-readiness/LOCAL-IDENTITY-PATH-PREFLIGHT.md)
+
 The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-beta.10.local.1 package replays at 747/748 earlier and 51/79 gap-focused matches through both native facades. Next preflight the thirteen assembly refusals sharing the identity-path prefix diagnostic. [Package checkpoint](schema-rc-readiness/BETA10-LOCAL-QUALIFICATION.md)
 
 The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
