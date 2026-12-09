@@ -1,5 +1,36 @@
 # XSD 1.1 implementation coverage
 
+## Current conformance status (9 December 2026)
+
+Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows and leave no basis for an overall specification percentage.
+
+| Evidence | Result |
+| --- | --- |
+| Published signed 0.56.0-beta.9, earlier frozen sample with retained catalogs | 747 of 748 match, one Unsupported, zero mismatches or harness errors |
+| Same beta.9 package, later deliberately gap-focused sample | 7 of 79 match, 72 Unsupported, zero mismatches or harness errors |
+| Development source at 406bd3cd, same gap-focused sample | 49 of 79 match, 30 Unsupported, zero mismatches or harness errors |
+| Qualification | Beta.9 passed 30,442 package-only consumer tests. Development source passed 33,061 tests. |
+
+The later sample is disjoint from the earlier cohorts and uses the same pinned upstream revision. The two facades agreed on all 79 development cases. The development result applies to the source branch only. The 748-case count is the signed package baseline. [Published package receipts](schema-056-beta9-readiness/README.md) [Gap-focused sample and selection](schema-rc-readiness/README.md) [Development replay](schema-rc-readiness/IDENTITY-TUPLE-RC-REPLAY.json)
+
+| Frozen sample stratum | Matches | Assembly Unsupported | Compile Unsupported |
+| --- | ---: | ---: | ---: |
+| include | 2 | 6 | 0 |
+| import | 0 | 6 | 0 |
+| redefine | 6 | 1 | 0 |
+| override | 12 | 0 | 0 |
+| key | 1 | 6 | 0 |
+| unique | 0 | 7 | 0 |
+| keyref | 3 | 0 | 4 |
+| element-default | 6 | 0 | 0 |
+| element-fixed | 6 | 0 | 0 |
+| attribute-default | 7 | 0 | 0 |
+| attribute-fixed | 6 | 0 | 0 |
+| **Total** | **49** | **26** | **4** |
+
+The largest remaining measured blocker is assembly, with 26 refusals. The four compile refusals are all in the keyref stratum. Start with idL053 and idL055. They share a scalar self-key, a repeated named complex reference and an unbounded local string branch, and differ in the direct versus descendant field path. First separate the occurrence-budget and identity-path guards. Broader composition, identity-constraint paths and scopes, PSVI and Core C45 acceptance remain separate work.
+
+
 ## Unicode digit escape candidate (1 December 2026)
 
 The isolated Unicode digit escape candidate implements XSD 1.1 Datatypes Appendix G `\d` semantics within the bounded pattern grammar. The original SKU catalog gap closes in both facades. The frozen pilot, structural and datatype sample counts reproduce the prior qualification. [Scope and evidence](unicode-digit-pattern/README.md).
