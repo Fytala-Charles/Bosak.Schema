@@ -440,3 +440,7 @@ Hosted run 48518129623 succeeded with publication disabled. The sealed package r
 ## Published beta.11
 
 NuGet serves the signed 0.56.0-beta.11 package with the exact contents sealed in preparation. The fresh package-only run passed all 30,879 consumer tests. [Publication evidence](BETA11-HOSTED-PREPARATION.md#registry-publication)
+
+## Signed beta.11 broader preflight
+
+A separate 35-case replay measures assertions, type alternatives, and explicit and default open content against signed beta.11. [Selection, results, and next preflight](BETA11-BROADER-PREFLIGHT.md)
