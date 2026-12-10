@@ -1,0 +1,56 @@
+{
+  "preparationRun": 48518129623,
+  "attempt": 1,
+  "publicationJob": "success",
+  "sourceCommit": "212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+  "sourceTree": "1ddcd901bf1b2648ff7bb13b84137e6b49f9012f",
+  "sourceTag": "v0.56.0-beta.11",
+  "controllerCommit": "85638b1678f1656d25a7d485826bf10aec51e89c",
+  "version": "0.56.0-beta.11",
+  "manifestSha256": "7463e9250f3bf20d99696e71fd4b507bd8f212b07453d10d9937fbcfc5f6da9e",
+  "manifestIndependentlyReproduced": true,
+  "packageSha256": "6debcc8ae5fec94050c0c23783870ec6a38a61cda004229f38621cc98b274847",
+  "schemaAssemblySha256": "d3f61c6911870400f1b9687d594e1c5fb71db846ee6f2f0e58b4276727fd8d33",
+  "qualification": {
+    "catalogsOverlap": true,
+    "coreDependencies": "1.86.0",
+    "coreSignatureAndPayloadIdentity": true,
+    "legacyCasesPerLane": 124,
+    "packageCases": 30879,
+    "publishedAlphaCasesPerLane": 23,
+    "publishedAlphaSha256": "6a11b8980b6f7cca68beec160845bff83edf317b51e27fcfd06775da22f48722",
+    "publishedAlphaUpgradeCore": "1.86.0",
+    "sourceCases": 33291
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.10+0197a6d7ba912df011b6f13da8017760404526ef",
+    "newInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2"
+  },
+  "replays": {
+    "gap": {
+      "cases": 79,
+      "matches": 79,
+      "requestSha256": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+      "resultsSha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "earlier": {
+      "cases": 748,
+      "matches": 747,
+      "requestSha256": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+      "resultsSha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    }
+  },
+  "publicationRun": 48521368100,
+  "registryPackageSha256": "bd317cf092eae7aa7f27801c23d54d02998672d2182a91aad82026e804d1eb02",
+  "repositorySignatureVerified": true,
+  "reviewedEntriesMatchRegistry": true,
+  "freshPackageConsumerCases": 30879,
+  "freshPackageConsumerTrxSha256": "eed242360a29967de334952966437f6f53c1132a6610c3129fd07619e7f9638a"
+}

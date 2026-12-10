@@ -432,3 +432,11 @@ The unchanged earlier sample remains at 747 of 748. The remaining observation is
 ## Local beta.11 package qualification
 
 The exact unsigned local package from accepted main reproduces 79 of 79 gap-focused matches and 747 of 748 earlier matches with both facades. All 30,879 package-only consumer tests pass. [Package qualification](BETA11-LOCAL-QUALIFICATION.md)
+
+## Hosted beta.11 preparation
+
+Hosted run 48518129623 succeeded with publication disabled. The sealed package reproduces 79 of 79 gap-focused matches and 747 of 748 earlier matches through both facades. [Hosted qualification and seal](BETA11-HOSTED-PREPARATION.md)
+
+## Published beta.11
+
+NuGet serves the signed 0.56.0-beta.11 package with the exact contents sealed in preparation. The fresh package-only run passed all 30,879 consumer tests. [Publication evidence](BETA11-HOSTED-PREPARATION.md#registry-publication)
