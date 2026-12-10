@@ -416,3 +416,7 @@ The isolated candidate validates unchanged particlesJe004, particlesJf015, parti
 ## Leading element before a named strict wildcard
 
 The isolated particlesR016 candidate validates the unchanged original through both facades and reaches 76 of 79 on the frozen gap-focused sample. All 748 earlier outcomes are preserved. [Scope and qualification](LEADING-ELEMENT-STRICT-WILDCARD.md)
+
+## Nested named choice with reciprocal import
+
+The isolated particlesDa001 candidate rejects the unchanged original as Invalid through both facades and raises the frozen gap-focused sample to 77 of 79. All 748 earlier outcomes are preserved. [Scope and qualification](NESTED-NAMED-CHOICE.md)

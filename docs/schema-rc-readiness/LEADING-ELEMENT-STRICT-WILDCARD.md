@@ -6,7 +6,7 @@ The first slice admits a required local implicit-anyType particle before a stric
 
 The singleton choice control uses sections 3.8.4 and 3.9.4 at the same specification pin. A choice with one referenced element and group bounds of exactly one preserves that element's own occurrence interval. The experiment retains the original reference and the required leading particle and refuses wider wrapper shapes.
 
-The no-namespace import uses sections 4.2.5 and 3.17.6.2 at the same specification pin. It requires a named entry schema, one explicit catalog location on an import without a namespace attribute, and a two-document closure. The imported source must declare exactly the referenced bare global element and no target namespace. The reference keeps its absent namespace and its own declaration identity.
+The no-namespace import uses sections 4.2.6 and 3.17.6.2 at the same specification pin. It requires a named entry schema, one explicit catalog location on an import without a namespace attribute, and a two-document closure. The imported source must declare exactly the referenced bare global element and no target namespace. The reference keeps its absent namespace and its own declaration identity.
 
 Both native facades validate the unchanged particlesR016 schema closure and instance. The frozen gap-focused replay reaches 76 of 79 against PR #194 at ea57d80d, with only particlesR016 changing. The 747 of 748 earlier cohort reproduces byte for byte.
 

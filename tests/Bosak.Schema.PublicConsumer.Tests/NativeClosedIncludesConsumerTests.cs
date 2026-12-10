@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.23  | 09-12-2026     | Verify chameleon child-path assertions and the independent node ceiling.                  |
 //                      | Charles Korthout | 0.24  | 09-12-2026     | Verify strict wildcard restriction with a bounded foreign global import.                 |
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Verify a leading element and no-namespace global in a wildcard restriction.               |
+//                      | Charles Korthout | 0.26  | 09-12-2026     | Verify nested leaf choices and namespace identity across reciprocal imports.              |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1459,6 +1460,70 @@ public sealed class NativeClosedIncludesConsumerTests
          StringComparison.Ordinal);
      CheckClosedCatalog(NoNamespaceWildcardRoot, source, "<tail/>",
          NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
+ }
+
+ private const string ReciprocalChoiceRoot = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:choice-root"
+                xmlns:f="urn:choice-foreign" targetNamespace="urn:choice-root" elementFormDefault="qualified">
+       <xs:import namespace="urn:choice-foreign" schemaLocation="member.xsd"/>
+       <xs:complexType name="A"><xs:choice>
+         <xs:element name="first"/><xs:element name="second"/>
+       </xs:choice></xs:complexType>
+       <xs:element name="doc"><xs:complexType><xs:sequence>
+         <xs:element name="head"/><xs:element name="body" type="t:A"/>
+       </xs:sequence></xs:complexType></xs:element>
+       <xs:element name="wild" type="f:A"/>
+     </xs:schema>
+     """;
+
+ private const string ReciprocalChoiceSource = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:choice-root"
+                targetNamespace="urn:choice-foreign">
+       <xs:import namespace="urn:choice-root" schemaLocation="root.xsd"/>
+       <xs:element name="alias" type="t:A"/>
+       <xs:element name="record"><xs:complexType>
+         <xs:attribute name="label" type="xs:string"/><xs:attribute name="count" type="xs:int"/>
+       </xs:complexType></xs:element>
+       <xs:complexType name="A"><xs:choice>
+         <xs:any namespace="urn:choice-foreign" processContents="lax"/>
+       </xs:choice></xs:complexType>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks nested choice validation and original expanded-name matching.</summary>
+ /// <param name="children">Children of the named choice owner.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<t:first/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:second/>", NativeSchemaOutcome.Valid)]
+ [InlineData("<f:first/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:first/><t:second/>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:first><t:second/></t:first>", NativeSchemaOutcome.Unsupported)]
+ public void AssessesReciprocalNamedChoice(string children, NativeSchemaOutcome expected) =>
+     CheckReciprocalChoice($"<t:doc><t:head/><t:body>{children}</t:body></t:doc>", expected);
+
+ /// <summary>Checks that the alias and imported wildcard use their respective named types.</summary>
+ /// <param name="xml">Document using either projected declaration.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<f:alias><t:first/></f:alias>", NativeSchemaOutcome.Valid)]
+ [InlineData("<f:alias><f:first/></f:alias>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:wild><f:unknown/></t:wild>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:wild><t:first/></t:wild>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<t:wild><f:alias><t:first/></f:alias></t:wild>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:wild><f:record label='ok' count='17'/></t:wild>", NativeSchemaOutcome.Valid)]
+ [InlineData("<t:wild><f:record count='bad'/></t:wild>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<f:record f:count='17'/>", NativeSchemaOutcome.Invalid)]
+ public void AssessesReciprocalImportedChoice(string xml, NativeSchemaOutcome expected) =>
+     CheckReciprocalChoice(xml, expected);
+
+ private static void CheckReciprocalChoice(string xml, NativeSchemaOutcome expected)
+ {
+     var closing = xml.IndexOf('>');
+     var insertion = xml[closing - 1] == '/' ? closing - 1 : closing;
+     var instance = xml.Insert(insertion, " xmlns:t='urn:choice-root' xmlns:f='urn:choice-foreign'");
+     CheckClosedCatalog(ReciprocalChoiceRoot, ReciprocalChoiceSource, instance, NativeSchemaOutcome.Valid, expected);
  }
 
 }

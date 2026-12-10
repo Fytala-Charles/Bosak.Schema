@@ -536,3 +536,7 @@ The isolated candidate validates unchanged particlesJe004, particlesJf015, parti
 ## Leading element before a named strict wildcard
 
 The local source candidate reaches 76 of 79 gap-focused matches by resolving the unchanged particlesR016 closure, including its no-namespace global element. The 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/LEADING-ELEMENT-STRICT-WILDCARD.md)
+
+## Nested named choice with reciprocal import
+
+The isolated source candidate reaches 77 of 79 gap-focused matches by compiling the unchanged particlesDa001 closure and rejecting its instance. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/NESTED-NAMED-CHOICE.md)
