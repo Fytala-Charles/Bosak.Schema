@@ -1,0 +1,91 @@
+{
+  "source": "212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+  "tree": "1ddcd901bf1b2648ff7bb13b84137e6b49f9012f",
+  "package": "Bosak.Schema.0.56.0-beta.11.local.1.nupkg",
+  "packageSha256": "823e4ffa84b9c9699a00e04199c382fc0d1b8ab287b64996d866d0df8083de99",
+  "schemaAssemblySha256": "12e005a39943894656a72606bfeaf059587c0edd78f38207247e70261c41ae19",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "signedBaseline": "0.56.0-beta.10",
+  "samples": {
+    "gap": {
+      "cases": 79,
+      "signedMatches": 55,
+      "localMatches": 79,
+      "resultSha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886",
+      "improved": [
+        "Assert/assert020/assert020.n1.xml",
+        "Assert/assert020/assert020.v1.xml",
+        "MS-Particles2006-07-15/particlesIc007/particlesIc007.v",
+        "suntest/xsd024/xsd024.v00",
+        "MS-Schema2006-07-15/schC4/schC4.v",
+        "MS-Schema2006-07-15/schC3/schC3.v",
+        "MS-Particles2006-07-15/particlesDa001/particlesDa001.i",
+        "MS-Particles2006-07-15/particlesJk015/particlesJk015.v",
+        "MS-Particles2006-07-15/particlesJf015/particlesJf015.v",
+        "MS-Particles2006-07-15/particlesJe004/particlesJe004.v",
+        "MS-Particles2006-07-15/particlesJj010/particlesJj010.v",
+        "MS-Particles2006-07-15/particlesR016/particlesR016.v",
+        "MS-Schema2006-07-15/schP2/schP2.v",
+        "MS-IdentityConstraint2006-07-15/idL091/idL091.i",
+        "Id/id051/id051.n01.xml",
+        "Id/id051/id051.v01.xml",
+        "MS-IdentityConstraint2006-07-15/idG009/idG009.i",
+        "Complex/unique001/unique001.n1.xml",
+        "Complex/unique001/unique001.v1.xml",
+        "MS-IdentityConstraint2006-07-15/idL004/idL004.v",
+        "MS-IdentityConstraint2006-07-15/idF021/idF021.v",
+        "MS-IdentityConstraint2006-07-15/idF023/idF023.v",
+        "suntest/idc006.nogen/idc006.nogen.n00",
+        "suntest/idc006.nogen/idc006.nogen.v00"
+      ]
+    },
+    "earlier": {
+      "cases": 748,
+      "signedMatches": 747,
+      "localMatches": 747,
+      "resultSha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f",
+      "improved": []
+    }
+  },
+  "consumerTests": {
+    "prior": 30684,
+    "local": 30879,
+    "retained": 30684,
+    "added": 195,
+    "trxSha256": "72377b147de36efd12330730899e13d465e999db7ff905b97d2e3f98f477dcbe"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.10+0197a6d7ba912df011b6f13da8017760404526ef",
+    "newInformationalVersion": "0.56.0-beta.11.local.1+212d8a063df04ccc9e19d1e367bbfdced79a80a2"
+  },
+  "invoice": {
+    "originalInvoice": true,
+    "bothFacades": true,
+    "exactValues": [
+      "10",
+      "5"
+    ],
+    "originalXml": true,
+    "capacityRecovery": true,
+    "cancellationRecovery": true,
+    "expiredReadsRefused": true,
+    "detachedValuesRetained": true
+  }
+}
