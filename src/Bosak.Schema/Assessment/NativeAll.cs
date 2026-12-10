@@ -21,6 +21,9 @@
 //                      | Charles Korthout | 0.8   | 27-11-2026     | Admit direct text-only anyType members with original physical-order facts.                |
 //                      | Charles Korthout | 0.9  | 01-12-2026     | Track a head and its substitutes as one all particle                                     |
 //                      | Charles Korthout | 0.10  | 01-12-2026     | Accept explicit block overrides on admitted atomic compositor elements                   |
+//                      | Charles Korthout | 0.11  | 10-12-2026     | Reuse unordered member assessment before a disjoint lax suffix.                         |
+//                      | Charles Korthout | 0.12  | 10-12-2026     | Attribute children after the required all group to the lax suffix.                      |
+//                      | Charles Korthout | 0.13  | 10-12-2026     | Match named all members before lax interleave at each position.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -33,11 +36,13 @@ internal sealed partial class NativeDecimalSchema
         string targetNamespace, string defaultForm, string attributeForm, string assertionNamespace,
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
-        NativeNumericLimits limits, CancellationToken token)
+        NativeNumericLimits limits, CancellationToken token, NativeSuffixOpenContent? suffix = null,
+        NativeStrictAttributeWildcard? interleave = null)
     {
         var members = Elements(complex);
-        if (members.Count == 0 || members[0].Name != Xs + "all") return null;
-        token.ThrowIfCancellationRequested();var group = members[0];Attributes(group, "minOccurs", "maxOccurs");
+        var index = suffix is null && interleave is null ? 0 : 1;
+        if (members.Count <= index || members[index].Name != Xs + "all") return null;
+        token.ThrowIfCancellationRequested();var group = members[index];Attributes(group, "minOccurs", "maxOccurs");
         var minimum = Occurs(group, "minOccurs", 1);var maximum = Occurs(group, "maxOccurs", 1);
         Require(minimum is 0 or 1 && maximum == 1, "Outer all occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
         var declarations = Elements(group);
@@ -74,6 +79,17 @@ internal sealed partial class NativeDecimalSchema
             }
             children.Add(ElementDeclaration(declaration, name, type, min, max, ns));
         }
+        if (suffix is not null || interleave is not null)
+        {
+            Require(minimum == 1 && children.All(child =>
+                    child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Type.IsComplex: false,
+                        Type.IsCompound: false, Type.IsAnyType: false } &&
+                    ReferenceEquals(child, child.CanonicalDeclaration)),
+                "Named open all requires required direct atomic members.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
+                { AllMinimum = minimum, StrictSuffix = suffix, Interleave = interleave, NestedProfile = true };
+        }
         var tail = CompileContentWildcardTail(complex, targetNamespace);
         var attributes = tail.Uses;
         var assertions = tail.Assertions;
@@ -96,10 +112,20 @@ internal sealed partial class NativeDecimalSchema
         var nodes = owner.Elements().ToArray();
         if (nodes.Length == 0 && plan.AllMinimum == 0) return;
         var seen = new HashSet<XName>();
-        foreach (var node in nodes)
+        Require((plan.StrictSuffix is null && plan.Interleave is null) || nodes.Length <= ScalarSequenceOccurrenceLimit,
+            "Open all child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var position = 0;
+        for (; position < nodes.Length && (plan.StrictSuffix is null || seen.Count < plan.Children.Length); position++)
         {
             token.ThrowIfCancellationRequested();
+            var node = nodes[position];
             var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(node.Name) is not null);
+            if (plan.Interleave is { } interleave && (selected is null || seen.Contains(selected.ExpandedName)))
+            {
+                AssessOpenContentChild(node, interleave, states, budget, token);
+                continue;
+            }
+            if (selected is null && plan.StrictSuffix is not null) break;
             Check(selected is not null, "No all member matches the original expanded name.");
             Check(seen.Add(selected!.ExpandedName), "All member occurs more than once.");
             var actual = selected.MatchParticleName(node.Name)!;
@@ -121,5 +147,7 @@ internal sealed partial class NativeDecimalSchema
             token.ThrowIfCancellationRequested();
             Check(member.MinOccurs == 0 || seen.Contains(member.ExpandedName), "Required all member is absent.");
         }
+        if (plan.StrictSuffix is not null)
+            AssessStrictSuffix(nodes, ref position, plan, states, budget, token);
     }
 }

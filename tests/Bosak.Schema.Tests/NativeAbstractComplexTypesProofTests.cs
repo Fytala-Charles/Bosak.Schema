@@ -13,6 +13,9 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 27-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 06-12-2026     | Verify inherited product declaration and type identity.                                  |
+//                      | Charles Korthout | 0.3   | 10-12-2026     | Verify closed all extension type and inherited declaration identity.                     |
+//                      | Charles Korthout | 0.4   | 10-12-2026     | Verify interleaved all extension over the named suffix base.                             |
+//                      | Charles Korthout | 0.5   | 10-12-2026     | Verify closed all restriction retains separate declaration authority.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Bosak.Schema.Tests.NodeData;
@@ -22,6 +25,100 @@ namespace Bosak.Schema.Tests.AbstractComplexTypes;
 /// <summary>Checks abstract actual complex types independently from declaration and content identities.</summary>
 public sealed class NativeAbstractComplexTypesProofTests
 {
+    private const string ClosedAllExtensionSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:complexType name="Base">
+            <xs:all><xs:element name="x" type="xs:integer"/><xs:element name="y" type="xs:integer"/></xs:all>
+          </xs:complexType>
+          <xs:complexType name="Derived">
+            <xs:complexContent><xs:extension base="Base">
+              <xs:all><xs:element name="z" type="xs:integer"/></xs:all>
+            </xs:extension></xs:complexContent>
+          </xs:complexType>
+          <xs:element name="base" type="Base"/>
+          <xs:element name="derived" type="Derived"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Verifies that assessment reuses the named base and inherited member components.</summary>
+    /// <param name="interleaved">Whether to extend a suffix base with explicit interleave.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AllExtensionPreservesIdentity(bool interleaved)
+    {
+        var schema = interleaved
+            ? ClosedAllExtensionSchema
+                .Replace("<xs:complexType name=\"Base\">", """
+                    <xs:complexType name="Base"><xs:openContent mode="suffix"><xs:any processContents="lax"/></xs:openContent>
+                    """, StringComparison.Ordinal)
+                .Replace("<xs:extension base=\"Base\">", """
+                    <xs:extension base="Base"><xs:openContent mode="interleave"><xs:any processContents="lax"/></xs:openContent>
+                    """, StringComparison.Ordinal)
+            : ClosedAllExtensionSchema;
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var compiled = result.Value!;
+        var basis = compiled.Roots.Single(plan => plan.Root.Name == "base");
+        var derived = compiled.Roots.Single(plan => plan.Root.Name == "derived");
+        Assert.Same(compiled.NamedTypes.Single(type => type.Name == "Derived"), derived.Root.Type);
+        Assert.Same(compiled.NamedTypes.Single(type => type.Name == "Base"), basis.Root.Type);
+        Assert.Same(basis.Root.Type, derived.Root.Type.DerivationBase);
+        Assert.Equal("Base", derived.Root.Type.BaseName?.LocalName);
+        Assert.Same(basis.Children[0], derived.Children[0]);
+        Assert.Same(basis.Children[1], derived.Children[1]);
+        Assert.Equal("z", derived.Children[2].Name);
+        Assert.Equal(NativeOutcome.Valid, compiled.Assess("<derived><z>3</z><y>2</y><x>1</x></derived>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, compiled.Assess("<derived><y>2</y><x>1</x></derived>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, compiled.Assess("<base><z>3</z><y>2</y><x>1</x></base>").Outcome);
+        var expected = interleaved ? NativeOutcome.Valid : NativeOutcome.Invalid;
+        Assert.Equal(expected, compiled.Assess("<derived><x>1</x><extra/><z>3</z><y>2</y></derived>").Outcome);
+        Assert.Equal(expected, compiled.Assess("<base><x>1</x><y>2</y><extra/></base>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, compiled.Assess("<base><x>1</x><extra/><y>2</y></base>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, compiled.Assess("<derived><x>1</x><extra/><z>bad</z><y>2</y></derived>").Outcome);
+    }
+
+    /// <summary>Rejects two all particles that compete for the same expanded name after extension.</summary>
+    [Fact]
+    public void ClosedAllExtensionRejectsCompetingNames()
+    {
+        var schema = ClosedAllExtensionSchema.Replace("name=\"z\"", "name=\"x\"", StringComparison.Ordinal);
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Invalid, result.Outcome);
+    }
+
+    /// <summary>Verifies the original base link and the distinct declarations on a closed restriction.</summary>
+    [Fact]
+    public void ClosedAllRestrictionPreservesIdentity()
+    {
+        var schema = ClosedAllExtensionSchema
+            .Replace("<xs:complexType name=\"Base\">", """
+                <xs:complexType name="Base"><xs:openContent mode="interleave"><xs:any processContents="lax"/></xs:openContent>
+                """, StringComparison.Ordinal)
+            .Replace("xs:extension", "xs:restriction", StringComparison.Ordinal)
+            .Replace("""<xs:element name="z" type="xs:integer"/>""",
+                """<xs:element name="y" type="xs:integer"/><xs:element name="x" type="xs:integer"/>""",
+                StringComparison.Ordinal);
+        var result = NativeDecimalSchema.Compile(schema, new(256, 256), maxStringCharacters: 1024);
+        Assert.Equal(NativeOutcome.Valid, result.Outcome);
+        var compiled = result.Value!;
+        var basis = compiled.Roots.Single(plan => plan.Root.Name == "base");
+        var derived = compiled.Roots.Single(plan => plan.Root.Name == "derived");
+        Assert.Same(compiled.NamedTypes.Single(type => type.Name == "Derived"), derived.Root.Type);
+        Assert.Same(basis.Root.Type, derived.Root.Type.DerivationBase);
+        Assert.True(derived.Root.Type.IsComplexRestriction);
+        foreach (var member in derived.Children)
+        {
+            var inherited = basis.Children.Single(child => child.ExpandedName == member.ExpandedName);
+            Assert.NotSame(inherited, member);
+            Assert.Same(member, member.CanonicalDeclaration);
+            Assert.Same(inherited.Type, member.Type);
+        }
+        Assert.Equal(NativeOutcome.Valid, compiled.Assess("<derived><y>2</y><x>1</x></derived>").Outcome);
+        Assert.Equal(NativeOutcome.Invalid, compiled.Assess("<derived><x>1</x><extra/><y>2</y></derived>").Outcome);
+        Assert.Equal(NativeOutcome.Valid, compiled.Assess("<base><x>1</x><extra/><y>2</y></base>").Outcome);
+    }
+
     private static string Content(string profile)=>profile=="empty"?"":profile=="simpleContent"?"01.20":profile=="mixed"?" raw <c>01.20</c> end ":"<c>01.20</c>";
     private static string Schema(string profile="empty",bool flag=true,string place="root")
     {

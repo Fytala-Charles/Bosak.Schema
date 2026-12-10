@@ -1,6 +1,22 @@
 # XSD 1.1 implementation coverage
 
-## Current conformance status (9 December 2026)
+## Current conformance status (10 December 2026)
+
+Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows within their recorded scope.
+
+| Frozen replay | Signed beta.9 | Signed beta.10 | Signed beta.11 |
+| --- | ---: | ---: | ---: |
+| Earlier sample with retained catalogs | 747 of 748 | 747 of 748 | 747 of 748 |
+| Gap-focused sample | 7 of 79 | 55 of 79 | 79 of 79 |
+| Package-only consumer tests | 30,442 | 30,684 | 30,879 |
+
+Both facades agree on all 827 signed beta.11 observations. The notation public identifier accounts for the single earlier nonmatch. The signed beta.11 DLL reproduces both sealed reports byte for byte. It preserves 55 public types and 663 reflected member rows from signed beta.10. [Beta.11 publication](schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication) [Earlier-sample disposition](unused-notation/EARLIER-SAMPLE-DISPOSITION.md)
+
+The local candidate admits named types with a required all group and lax suffix or interleave, including an overlapping wildcard such as `##any`. It also admits bounded closed all-to-all extension, explicit lax interleaved extension over an unrestricted lax suffix, and closed all restriction of an interleaved integer all base. The latter two can govern a required singleton local member of an inline root sequence. On both facades, the unchanged s3_4_1v08 instance is Valid and the unchanged s3_4_1ii05 instance is Invalid as expected. The broader sample moves from 4 of 35 on signed beta.11 to 6 of 35 on the candidate. [Broader preflight and candidate results](schema-rc-readiness/BETA11-BROADER-PREFLIGHT.md)
+
+The local open-content package passed 30,916 package-only consumer tests and reproduced the source candidate's broader replay at 6 of 35. All 55 exported types and 663 reflected member entries match signed beta.11. [Package qualification receipt](schema-rc-readiness/BETA11-OPEN-ALL-LOCAL-PACKAGE-QUALIFICATION.json)
+
+## Beta.10 conformance checkpoint (9 December 2026)
 
 Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows and do not provide an overall specification denominator.
 
@@ -548,3 +564,5 @@ The local candidate matches both unchanged idc006.nogen originals through both f
 ## Earlier-sample notation expectation discrepancy
 
 The unchanged earlier sample remains at 747 of 748. The recorded expectation for anyURI_a002_1337 disagrees with the XML public identifier constraint, as isolated in five controls through both facades. [Disposition and evidence](unused-notation/EARLIER-SAMPLE-DISPOSITION.md)
+
+The separate post-beta.11 preflight covers assertions, type alternatives, and explicit and default open content on the signed package. It finds four matches and 31 Unsupported cases and identifies named open content over an all group as the next diagnostic target. [Broader preflight](schema-rc-readiness/BETA11-BROADER-PREFLIGHT.md)

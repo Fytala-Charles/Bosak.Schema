@@ -1,0 +1,126 @@
+{
+  "package": "Bosak.Schema.0.56.0-beta.11.local.2.nupkg",
+  "packageSha256": "fc118392af97452759723df132cd5ea004ffbea4a8d93f88c42e2b6bb76a21c3",
+  "schemaAssemblySha256": "f89345e346d92390b85e28731fd532cb601fe951c425885b0d3e30fc5d0fd82f",
+  "baselinePackageSha256": "bd317cf092eae7aa7f27801c23d54d02998672d2182a91aad82026e804d1eb02",
+  "baselineAssemblySha256": "d3f61c6911870400f1b9687d594e1c5fb71db846ee6f2f0e58b4276727fd8d33",
+  "dependencies": [
+    [
+      "net10.0",
+      [
+        [
+          [
+            "exclude",
+            "Build,Analyzers"
+          ],
+          [
+            "id",
+            "Bosak.XPath.Api"
+          ],
+          [
+            "version",
+            "1.86.0"
+          ]
+        ],
+        [
+          [
+            "exclude",
+            "Build,Analyzers"
+          ],
+          [
+            "id",
+            "Bosak.XPath.Providers"
+          ],
+          [
+            "version",
+            "1.86.0"
+          ]
+        ],
+        [
+          [
+            "exclude",
+            "Build,Analyzers"
+          ],
+          [
+            "id",
+            "Bosak.XQuery"
+          ],
+          [
+            "version",
+            "1.86.0"
+          ]
+        ],
+        [
+          [
+            "exclude",
+            "Build,Analyzers"
+          ],
+          [
+            "id",
+            "Bosak.Xslt"
+          ],
+          [
+            "version",
+            "1.86.0"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "sourceHead": "04d8e3cb80832348989f985befcf680fa445edbc",
+  "sourceFilesSha256": {
+    "src/Bosak.Schema/Assessment/NativeAll.cs": "680af1874d256a4a4d4a6bbbf5af625667d63d53e97e12533811a494bee6c075",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "411d458af46115a70f9201bc05f30a2a1b1ed410f0175d4225cb30a99936ac11",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeStrictSuffixConsumerTests.cs": "7866a3eb9b8ffe1a5818fcdb857a2c86171ffaa144a38f9b2760c30320b3573a",
+    "tests/Bosak.Schema.Tests/NativeAbstractComplexTypesProofTests.cs": "26bef6448fe84f1bdd4dfb33f83000c7a6755d93b405876ee8a1bbe93e5a38fb"
+  },
+  "candidateCommitted": false,
+  "localPackageVersion": "0.56.0-beta.11.local.2",
+  "published": false,
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.local.2+04d8e3cb80832348989f985befcf680fa445edbc"
+  },
+  "replays": {
+    "gap": {
+      "matches": 79,
+      "cases": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "earlier": {
+      "matches": 747,
+      "cases": 748,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "broader": {
+      "matches": 6,
+      "cases": 35,
+      "sha256": "5f93d69e6d456596ab7e3c94beea6a34dd0214ea9aeea839b0c31fd1ebaf32d0"
+    }
+  },
+  "consumerTests": {
+    "signedBaseline": 30879,
+    "package": 30916,
+    "retained": 30879,
+    "added": 37,
+    "trxSha256": "b0a158f3a6e15babb415d98d3c368a48f2c66f295ad13784ca462b3b39e88483"
+  }
+}
