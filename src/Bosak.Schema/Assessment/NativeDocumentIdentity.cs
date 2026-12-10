@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 26-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Enforce dynamic lax value-state limits before original facts and ID bindings are published |
+//                      | Charles Korthout | 0.3    | 10-12-2026     | Verify compiled string key and reference bindings before fact publication. |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -38,6 +39,9 @@ internal sealed partial class NativeDecimalSchema
         {
             if (NamedTypes.Any(t => t.IsAnyType)) CheckKnownLaxValues(result.Value, cancellationToken);
             result.Value.CheckIdentity(cancellationToken);
+            if (result.Value.Elements[0].Declaration is { } root &&
+                roots.TryGetValue(root.ExpandedName, out var selected) && selected.nestedLaxIdentity is { } identity)
+                CheckNestedLaxIdentity(result.Value, identity, cancellationToken);
             return result;
         }
         catch(NativeProfileException error)

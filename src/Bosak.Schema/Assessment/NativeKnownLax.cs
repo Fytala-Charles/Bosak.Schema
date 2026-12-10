@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.23 | 27-11-2026     | Preserve bounded anyType nil states and independent wildcard attributes.                |
 //                      | Charles Korthout | 0.24  | 05-12-2026     | Use the qualified root plan depth when checking lax input.                               |
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Refuse lax lookup beyond the projected foreign declaration.                              |
+//                      | Charles Korthout | 0.26  | 10-12-2026     | Reuse lax child assessment for a bounded nested wildcard sequence.                        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -66,27 +67,35 @@ internal sealed partial class NativeDecimalSchema
         foreach (var child in element.Elements())
         {
             token.ThrowIfCancellationRequested();
-            if (!roots.TryGetValue(child.Name, out var plan))
-            {
-                RequireProjectedForeignDeclaration(child.Name);
-                Require(allowDeclarationAbsent, "Unknown lax element below strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
-                AssessKnownLax(child, null, type, states, attributes, path.Add(index++), token, patternBudget, true);
-                continue;
-            }
-            CheckConcreteDeclaration(plan!.Root);
-            Require(plan.AllMinimum is null && plan.ChoiceMinimum is null, "Lax all/choice child plans await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var childPath = path.Add(index++);
-            if (plan.Root.Type.IsComplex) AssessContainer(child, plan.Root, plan, states, attributes, childPath, token, patternBudget, allowDeclarationAbsent: allowDeclarationAbsent);
-            else
-            {
-                InstanceAttributes(child);
-                Check(!child.HasElements, "Known scalar lax child cannot contain child elements.");
-                Require(child.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Known scalar lax XML node outside profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                states.Add(AssessElementScalar(child, plan.Root, patternBudget));
-            }
+            AssessKnownLaxChild(child, type, states, attributes, path.Add(index++), token, patternBudget, allowDeclarationAbsent);
         }
         token.ThrowIfCancellationRequested();
     }
+
+    private void AssessKnownLaxChild(XElement child, NativeType type,
+        ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
+        ImmutableArray<int> childPath, CancellationToken token, NativePatternBudget patternBudget, bool allowDeclarationAbsent)
+    {
+        token.ThrowIfCancellationRequested();
+        if (!roots.TryGetValue(child.Name, out var plan))
+        {
+            RequireProjectedForeignDeclaration(child.Name);
+            Require(allowDeclarationAbsent, "Unknown lax element below strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
+            AssessKnownLax(child, null, type, states, attributes, childPath, token, patternBudget, true);
+            return;
+        }
+        CheckConcreteDeclaration(plan!.Root);
+        Require(plan.AllMinimum is null && plan.ChoiceMinimum is null, "Lax all/choice child plans await separate qualification.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (plan.Root.Type.IsComplex) AssessContainer(child, plan.Root, plan, states, attributes, childPath, token, patternBudget, allowDeclarationAbsent: allowDeclarationAbsent);
+        else
+        {
+            InstanceAttributes(child);
+            Check(!child.HasElements, "Known scalar lax child cannot contain child elements.");
+            Require(child.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Known scalar lax XML node outside profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+            states.Add(AssessElementScalar(child, plan.Root, patternBudget));
+        }
+    }
+
     private void AssessKnownLaxAttributes(XElement element, ImmutableArray<NativeElementState>.Builder attributes,
         ImmutableArray<int> path, int ownerIndex, CancellationToken token, NativePatternBudget patternBudget, bool allowDeclarationAbsent)
     {

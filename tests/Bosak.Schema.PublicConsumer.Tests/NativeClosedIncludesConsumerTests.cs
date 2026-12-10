@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.24  | 09-12-2026     | Verify strict wildcard restriction with a bounded foreign global import.                 |
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Verify a leading element and no-namespace global in a wildcard restriction.               |
 //                      | Charles Korthout | 0.26  | 09-12-2026     | Verify nested leaf choices and namespace identity across reciprocal imports.              |
+//                      | Charles Korthout | 0.27  | 10-12-2026     | Verify string key and reference unions over the bounded lax recursive structure.          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -1308,11 +1309,12 @@ public sealed class NativeClosedIncludesConsumerTests
      NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected) =>
      CheckClosedCatalog(ChameleonAssertionRoot, source, xml, expectedCompile, expected);
 
- private static void CheckClosedCatalog(string root, string source, string xml,
+ private static void CheckClosedCatalog(string root, string? source, string xml,
      NativeSchemaOutcome expectedCompile, NativeSchemaOutcome expected)
  {
      var catalog = new Dictionary<string, string>(StringComparer.Ordinal)
-         { [StrictChoiceRootUri] = root, [StrictChoiceMemberUri] = source };
+         { [StrictChoiceRootUri] = root };
+     if (source is not null) catalog.Add(StrictChoiceMemberUri, source);
      var scalar = NativeSchemaSession.Create(StrictChoiceRootUri, catalog, Options);
      var node = NativeSchemaNodeDataSession.Create(StrictChoiceRootUri, catalog, Options);
      Assert.Equal(expectedCompile, scalar.Outcome);
@@ -1524,6 +1526,54 @@ public sealed class NativeClosedIncludesConsumerTests
      var insertion = xml[closing - 1] == '/' ? closing - 1 : closing;
      var instance = xml.Insert(insertion, " xmlns:t='urn:choice-root' xmlns:f='urn:choice-foreign'");
      CheckClosedCatalog(ReciprocalChoiceRoot, ReciprocalChoiceSource, instance, NativeSchemaOutcome.Valid, expected);
+ }
+
+ private const string NestedLaxIdentitySchema = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:lax-identity"
+                targetNamespace="urn:lax-identity" elementFormDefault="qualified">
+       <xs:element name="root">
+         <xs:complexType><xs:sequence>
+           <xs:element name="keys"><xs:complexType><xs:sequence>
+             <xs:any processContents="lax" maxOccurs="unbounded"/>
+           </xs:sequence></xs:complexType></xs:element>
+           <xs:element name="lookup" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+         </xs:sequence></xs:complexType>
+         <xs:key name="ids"><xs:selector xpath=".//t:keys/t:a/*/t:b|.//t:keys/t:a/*/*/t:b|.//t:keys/t:a/*/t:b"/>
+           <xs:field xpath="@id"/></xs:key>
+         <xs:keyref name="refs" refer="t:ids"><xs:selector xpath=".//t:lookup|./t:lookup|./t:lookup"/>
+           <xs:field xpath="."/></xs:keyref>
+       </xs:element>
+       <xs:element name="b"><xs:complexType>
+         <xs:sequence><xs:element ref="t:b" minOccurs="0"/></xs:sequence>
+         <xs:attribute name="id" type="xs:string"/>
+       </xs:complexType></xs:element>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks key values, union deduplication and lax recursive declaration lookup.</summary>
+ /// <param name="keys">Content captured by the lax wildcard.</param>
+ /// <param name="references">String reference elements after the wildcard owner.</param>
+ /// <param name="expected">Expected assessment result.</param>
+ [Theory]
+ [InlineData("<a><a><b id='x'><b id='y'/></b></a></a>", "<lookup>x</lookup><lookup>y</lookup>", NativeSchemaOutcome.Valid)]
+ [InlineData("<a><a><b id='x'/></a></a>", "<lookup>x</lookup><lookup>x</lookup>", NativeSchemaOutcome.Valid)]
+ [InlineData("<a/>", "", NativeSchemaOutcome.Valid)]
+ [InlineData("<a/>", "<lookup>x</lookup>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<a><a><b id='x'><b id='x'/></b></a></a>", "", NativeSchemaOutcome.Invalid)]
+ [InlineData("<a><a><b/></a></a>", "", NativeSchemaOutcome.Invalid)]
+ [InlineData("<a><a><b xmlns='urn:foreign' id='x'/></a></a>", "<lookup>x</lookup>", NativeSchemaOutcome.Invalid)]
+ [InlineData("<a><lookup>x</lookup></a>", "", NativeSchemaOutcome.Unsupported)]
+ public void AssessesNestedLaxIdentity(string keys, string references, NativeSchemaOutcome expected) =>
+     CheckClosedCatalog(NestedLaxIdentitySchema, null,
+         $"<root xmlns='urn:lax-identity'><keys>{keys}</keys>{references}</root>",
+         NativeSchemaOutcome.Valid, expected);
+
+ /// <summary>Checks refusal of a selector outside the bounded child-path grammar.</summary>
+ [Fact]
+ public void RefusesNestedLaxIdentityInteriorDescendantStep()
+ {
+     var source = NestedLaxIdentitySchema.Replace("t:a/*/t:b", "t:a//t:b", StringComparison.Ordinal);
+     CheckClosedCatalog(source, null, "<root/>", NativeSchemaOutcome.Unsupported, NativeSchemaOutcome.Unsupported);
  }
 
 }

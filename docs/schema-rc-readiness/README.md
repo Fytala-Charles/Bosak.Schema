@@ -420,3 +420,7 @@ The isolated particlesR016 candidate validates the unchanged original through bo
 ## Nested named choice with reciprocal import
 
 The isolated particlesDa001 candidate rejects the unchanged original as Invalid through both facades and raises the frozen gap-focused sample to 77 of 79. All 748 earlier outcomes are preserved. [Scope and qualification](NESTED-NAMED-CHOICE.md)
+
+## Bounded nested lax element sequence
+
+The local candidate matches both unchanged idc006.nogen originals. The frozen gap-focused sample reaches 79 of 79, with all earlier outcomes preserved. [Scope and qualification](NESTED-LAX-SEQUENCE.md)

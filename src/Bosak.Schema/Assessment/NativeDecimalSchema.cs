@@ -155,6 +155,7 @@
 //                      | Charles Korthout | 1.114 | 09-12-2026     | Compile the scoped implicit attribute on a selected integer field.                        |
 //                      | Charles Korthout | 1.115 | 09-12-2026     | Read private namespace metadata for the bounded foreign global element.                   |
 //                      | Charles Korthout | 1.116 | 09-12-2026     | Accept private foreign element metadata for the reciprocal import.                        |
+//                      | Charles Korthout | 1.117 | 10-12-2026     | Apply the scoped six-level input bound for a nested lax sequence.                          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -813,7 +814,9 @@ internal sealed partial class NativeDecimalSchema
             var found = roots.TryGetValue(root.Name, out var selected);
             if (!found) RequireProjectedForeignDeclaration(root.Name);
             if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
-                CheckKnownLaxInput(document, selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
+                CheckKnownLaxInput(document,
+                    selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
+                    selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??

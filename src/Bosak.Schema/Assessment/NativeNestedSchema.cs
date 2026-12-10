@@ -174,6 +174,9 @@
 //                      | Charles Korthout | 0.158 | 09-12-2026     | Bind one reference through a singleton sequence-tail choice.                              |
 //                      | Charles Korthout | 0.159 | 09-12-2026     | Assess a named singleton leaf choice under a qualified local owner.                       |
 //                      | Charles Korthout | 0.160 | 09-12-2026     | Bind reciprocal imported declarations and distinct lax wildcard type.                     |
+//                      | Charles Korthout | 0.161 | 10-12-2026     | Assess finite nested lax children with original declaration lookup.                       |
+//                      | Charles Korthout | 0.162 | 10-12-2026     | Qualify recursive string-attributed records and bounded lax reference series.             |
+//                      | Charles Korthout | 0.163 | 10-12-2026     | Bind root key and keyref to the bounded nested lax sequence. |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -209,7 +212,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        selfIdentityConstraint is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -437,7 +440,8 @@ internal sealed partial class NativeDecimalSchema
                 Elements(tableSequence) is [var table] && IsUnboundedGlobalReference(table) &&
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
-                key.Name == Xs + "key" && reference.Name == Xs + "keyref" && HasScalarSelfKeySequence(complex) =>
+                key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
+                (HasScalarSelfKeySequence(complex) || IsNestedLaxIdentityOwner(complex)) =>
                     [key, reference],
             [var complex, var first, var reference] when complex.Name == Xs + "complexType" &&
                 (first.Name == Xs + "key" || first.Name == Xs + "unique") && reference.Name == Xs + "keyref" &&
@@ -529,6 +533,9 @@ internal sealed partial class NativeDecimalSchema
             "Foreign global declaration is outside the projected import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
 
     private NativeStrictAttributeWildcard? importedLaxLeafChoice;
+    private const int NestedLaxWildcardLimit = 4;
+    private (int Minimum, int Maximum)? nestedLaxSequence;
+    private bool recursiveLaxRecord;
 
     private static bool AdmitsNestedNamedLeafChoice(NativeDecimalSchema plan) =>
         plan.Root.Type is { Name: not null, NamespaceUri.Length: > 0, MixedContent: false } &&
@@ -816,7 +823,9 @@ internal sealed partial class NativeDecimalSchema
                 }
                 else if (constraints is [var keyConstraint, var reference] && reference.Name == Xs + "keyref")
                 {
-                    if (plan.boundedStringTable && plan.Children.Length == 2)
+                    if (IsNestedLaxIdentityOwner(complex))
+                        plan.CompileNestedLaxIdentity(element!, keyConstraint, reference, ResolveElement, identityNames);
+                    else if (plan.boundedStringTable && plan.Children.Length == 2)
                         CompileScalarSelfKey(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
                     else if (plan.boundedStringTable)
                         CompileRootStringTuple(element!, complex, keyConstraint, reference, plan, identityNames);
@@ -1115,6 +1124,31 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            if (complex.Parent is { } localOwner && localOwner.Name == Xs + "element" &&
+                localOwner.Parent?.Name == Xs + "sequence" &&
+                localOwner.Parent.Parent?.Parent?.Parent == schema &&
+                schema.Attribute("defaultAttributes") is null &&
+                Elements(complex) is [var laxSequence] && laxSequence.Name == Xs + "sequence" &&
+                Elements(laxSequence) is [var laxParticle] && laxParticle.Name == Xs + "any" &&
+                Collapse((string?)laxParticle.Attribute("processContents") ?? "") == "lax")
+            {
+                Attributes(complex);
+                Attributes(localOwner, "name", "form");
+                Attributes(laxSequence);
+                Attributes(laxParticle, "processContents", "minOccurs", "maxOccurs");
+                Require(Elements(laxParticle).Count == 0,
+                    "Nested lax wildcard requires a bare particle.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var minimum = Occurs(laxParticle, "minOccurs", 1);
+                var maximum = SequenceMaximum(laxParticle, allowExtended: true);
+                Require(minimum <= Math.Min(maximum, NestedLaxWildcardLimit) &&
+                    (maximum is >= 1 and <= NestedLaxWildcardLimit || maximum == int.MaxValue),
+                    "Nested lax wildcard occurrence is outside the profile.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                AnyTypeCompilation(complex).Use();
+                return new NativeDecimalSchema(root, [], [], limits)
+                    { NestedProfile = true, nestedLaxSequence = (minimum, maximum) };
+            }
+
             if (complex.Annotation<NativeImportedTypeNamespace>() is not null &&
                 Elements(complex) is [var importedChoice] && importedChoice.Name == Xs + "choice" &&
                 Elements(importedChoice) is [var importedWildcard] && importedWildcard.Name == Xs + "any")
@@ -1371,6 +1405,32 @@ internal sealed partial class NativeDecimalSchema
                 return new NativeDecimalSchema(root, [], [], limits)
                     { NestedProfile = true, singletonGlobalSelfReference = true, AttributeUses = uses };
             }
+            if (targetNamespace.Length != 0 && complex.Parent is { } recordOwner &&
+                recordOwner.Name == Xs + "element" && recordOwner.Parent == schema &&
+                schema.Attribute("defaultAttributes") is null && !root.Type.MixedContent &&
+                schema.Descendants(Xs + "any").Any(any => any.Parent?.Parent?.Parent?.Parent?.Name == Xs + "sequence" &&
+                    Collapse((string?)any.Attribute("processContents") ?? "") == "lax") &&
+                members is [var selfSequence, var stringAttribute] && selfSequence.Name == Xs + "sequence" &&
+                stringAttribute.Name == Xs + "attribute" && Elements(stringAttribute).Count == 0 &&
+                stringAttribute.Attribute("type") is not null && ResolveTypeName(stringAttribute) == Xs + "string" &&
+                Elements(selfSequence) is [var self] && self.Name == Xs + "element" && self.Attribute("ref") is not null &&
+                ResolveTypeName(self, "ref") == root.ExpandedName)
+            {
+                Attributes(recordOwner, "name");
+                Attributes(complex);
+                Attributes(selfSequence);
+                Attributes(self, "ref", "minOccurs", "maxOccurs");
+                Attributes(stringAttribute, "name", "type", "use", "form");
+                Require(Elements(self).Count == 0 && Occurs(self, "minOccurs", 1) == 0 &&
+                    Occurs(self, "maxOccurs", 1) == 1 && Form(stringAttribute, "form", attributeForm) == "unqualified" &&
+                    Collapse((string?)stringAttribute.Attribute("use") ?? "optional") == "optional",
+                    "Recursive lax records require an optional singleton self-reference and optional local string attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var uses = CompileAttributes([stringAttribute], targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                return new NativeDecimalSchema(root, [], [], limits)
+                    { NestedProfile = true, recursiveLaxRecord = true, AttributeUses = uses };
+            }
             if (targetNamespace.Length != 0 && complex.Parent?.Parent == schema &&
                 schema.Attribute("defaultAttributes") is null && defaultForm == "qualified" &&
                 schema.Elements(Xs + "element").ToArray() is [_, _] twoRoots &&
@@ -1468,7 +1528,13 @@ internal sealed partial class NativeDecimalSchema
                 RootIdentityConstraints(complex.Parent!) is [var defaultKey] &&
                 IsSchemaDefaultIntegerKey(schema, complex, defaultKey, targetNamespace);
             var tableAndKey = directRootSequence && targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals);
-            var sharedBudget = !pairedComplexReferences && !tableAndKey && directRootSequence && locals.Length == 2 &&
+            var laxSeries = directRootSequence && locals is [var laxOwner, var referenceSeries] &&
+                laxOwner.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Element(Xs + "any") is { } elementWildcard &&
+                Collapse((string?)elementWildcard.Attribute("processContents") ?? "") == "lax" &&
+                referenceSeries.Attribute("type") is not null && ResolveTypeName(referenceSeries) == Xs + "string" &&
+                Collapse((string?)referenceSeries.Attribute("maxOccurs") ?? "") == "unbounded" &&
+                Occurs(referenceSeries, "minOccurs", 1) == 0;
+            var sharedBudget = !laxSeries && !pairedComplexReferences && !tableAndKey && directRootSequence && locals.Length == 2 &&
                 locals.Any(HasExtendedSequenceMaximum);
             var directLexicalSequence = locals.Length > 1 && members.Count == 1 && !root.Type.MixedContent &&
                 sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
@@ -1483,7 +1549,9 @@ internal sealed partial class NativeDecimalSchema
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
                 allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey,
-                localContentUnique: localContentUnique);
+                localContentUnique: localContentUnique, unboundedChoiceBranch: laxSeries ? locals[1] : null);
+            Require(!laxSeries || children[0].Container?.nestedLaxSequence is not null,
+                "Unbounded string references require the admitted nested lax owner.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (sharedBudget)
             {
                 var originalPair = AdmitsSharedSequenceParticle(locals[0], children[0], ["int", "string", "string"]) &&
@@ -2572,6 +2640,8 @@ internal sealed partial class NativeDecimalSchema
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
         if (plan.namedStrictWildcard is not null) return (2 + plan.Children.Length, 0, 2, 0);
         if (plan.importedLaxLeafChoice is not null) return (3, 0, 3, 2);
+        if (plan.nestedLaxSequence is { } lax) return (1 + Math.Min(lax.Maximum, NestedLaxWildcardLimit), 0, 2, 0);
+        if (plan.recursiveLaxRecord) return (6, 0, 6, 6);
         if (plan.namedStrictWildcardChoice)
         {
             var branch = NestedBudget(plan.Children[0].Container!, cancellationToken);
@@ -2783,6 +2853,18 @@ internal sealed partial class NativeDecimalSchema
             return;
         }
         var nodes = element.Elements().ToArray();
+        if (plan.nestedLaxSequence is { } laxSequence)
+        {
+            Check(nodes.Length >= laxSequence.Minimum && nodes.Length <= laxSequence.Maximum,
+                "Nested lax wildcard occurrence is outside its interval.");
+            Require(nodes.Length <= NestedLaxWildcardLimit, "Nested lax wildcard assessment capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var anyType = NamedTypes.Single(type => type.IsAnyType);
+            for (var childIndex = 0; childIndex < nodes.Length; childIndex++)
+                AssessKnownLaxChild(nodes[childIndex], anyType, states, attributes, ownerPath.Add(childIndex),
+                    cancellationToken, patternBudget, allowDeclarationAbsent: true);
+            return;
+        }
         if (plan.importedLaxLeafChoice is { } laxChoice)
         {
             Check(nodes.Length == 1, "Imported lax choice requires exactly one child.");
@@ -2929,10 +3011,12 @@ internal sealed partial class NativeDecimalSchema
         if (plan.StrictSuffix is not null)
             AssessStrictSuffix(nodes, ref index, plan, states, patternBudget, cancellationToken);
         var recursivePlan = plan.recursiveAssertionChild ??
-            (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference || plan.recursiveEmptinessAssertion ? plan : null);
+            (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference || plan.recursiveLaxRecord ||
+                plan.recursiveEmptinessAssertion ? plan : null);
         if (recursivePlan is not null)
         {
-            Check(!plan.singletonGlobalSelfReference || nodes.Length - index <= 1, "Recursive singleton occurrence exceeded.");
+            Check(!(plan.singletonGlobalSelfReference || plan.recursiveLaxRecord) || nodes.Length - index <= 1,
+                "Recursive singleton occurrence exceeded.");
             while (index < nodes.Length && nodes[index].Name == recursivePlan.Root.ExpandedName)
             {
                 var childPath = ownerPath.Add(index);

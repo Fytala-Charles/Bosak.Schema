@@ -540,3 +540,7 @@ The local source candidate reaches 76 of 79 gap-focused matches by resolving the
 ## Nested named choice with reciprocal import
 
 The isolated source candidate reaches 77 of 79 gap-focused matches by compiling the unchanged particlesDa001 closure and rejecting its instance. All 748 earlier outcomes are preserved. [Scope and qualification](schema-rc-readiness/NESTED-NAMED-CHOICE.md)
+
+## Bounded nested lax element sequence
+
+The local candidate matches both unchanged idc006.nogen originals through both facades and reaches 79 of 79 on the frozen gap-focused sample. The earlier cohort reproduces byte for byte. [Scope and qualification](schema-rc-readiness/NESTED-LAX-SEQUENCE.md)
