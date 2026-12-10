@@ -544,3 +544,7 @@ The isolated source candidate reaches 77 of 79 gap-focused matches by compiling 
 ## Bounded nested lax element sequence
 
 The local candidate matches both unchanged idc006.nogen originals through both facades and reaches 79 of 79 on the frozen gap-focused sample. The earlier cohort reproduces byte for byte. [Scope and qualification](schema-rc-readiness/NESTED-LAX-SEQUENCE.md)
+
+## Earlier-sample notation expectation discrepancy
+
+The unchanged earlier sample remains at 747 of 748. The recorded expectation for anyURI_a002_1337 disagrees with the XML public identifier constraint, as isolated in five controls through both facades. [Disposition and evidence](unused-notation/EARLIER-SAMPLE-DISPOSITION.md)
