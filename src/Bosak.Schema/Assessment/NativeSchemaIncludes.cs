@@ -75,6 +75,7 @@
 //                      | Charles Korthout | 0.61  | 09-12-2026     | Project one bounded foreign global for strict wildcard restriction.                     |
 //                      | Charles Korthout | 0.62  | 09-12-2026     | Project one bare no-namespace global for the wildcard sequence tail.                     |
 //                      | Charles Korthout | 0.63  | 09-12-2026     | Preserve projected components in a bounded reciprocal import.                            |
+//                      | Charles Korthout | 0.64   | 10-12-2026     | Validate bounded selector unions in the original catalog namespace context. |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -762,6 +763,14 @@ internal sealed partial class NativeDecimalSchema
          HasScalarSelfKeySequence(rootComplex);
      foreach (var constraint in rootConstraints)
      {
+      if (stringIdentityPair && member.Element(Xs + "complexType") is { } laxOwner &&
+          IsNestedLaxIdentityOwner(laxOwner))
+      {
+       Require(source.Attribute("xpathDefaultNamespace") is null,
+           "Nested lax identity requires the default local XPath namespace.", NativeDecimalUnsupportedReason.DeclarationShape);
+       _ = ReadNestedLaxIdentitySelector(constraint);
+       continue;
+      }
       var identityMembers = Elements(constraint);
       if (identityMembers.Count is not (2 or 3) || identityMembers[0].Name != Xs + "selector" ||
           identityMembers.Skip(1).Any(field => field.Name != Xs + "field")) continue;
