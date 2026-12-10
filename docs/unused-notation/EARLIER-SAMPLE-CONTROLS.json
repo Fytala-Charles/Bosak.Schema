@@ -1,0 +1,62 @@
+[
+  {
+    "id": "original",
+    "caseId": "original",
+    "expected": null,
+    "diagnostic": "Notation public identifier is outside the XML repertoire.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "ascii-public",
+    "caseId": "ascii-public",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "system-only",
+    "caseId": "system-only",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "omitted-notation",
+    "caseId": "omitted-notation",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "unlisted-value",
+    "caseId": "unlisted-value",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  }
+]

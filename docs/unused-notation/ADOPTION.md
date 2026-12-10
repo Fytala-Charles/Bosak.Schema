@@ -11,3 +11,5 @@ Both native facades compile and validate the original instance in diagnostics th
 The frozen replay preserves all 806 outcomes. Seven original NOTATION datatype observations proceed from the declaration-shape refusal to the value-type refusal. The unchanged anyURI_a002 catalog remains Unsupported. [Frozen replay](REPLAY-SUMMARY.json)
 
 All 32,003 Release tests passed (2,353 internal and 29,650 public). Five structural cases exercise both facades.
+
+The December 10 review records the same upstream expectation discrepancy in the 748-case earlier sample and supplies five fresh controls. [Earlier-sample disposition](EARLIER-SAMPLE-DISPOSITION.md)

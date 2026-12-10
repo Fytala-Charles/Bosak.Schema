@@ -424,3 +424,7 @@ The isolated particlesDa001 candidate rejects the unchanged original as Invalid 
 ## Bounded nested lax element sequence
 
 The local candidate matches both unchanged idc006.nogen originals. The frozen gap-focused sample reaches 79 of 79, with all earlier outcomes preserved. [Scope and qualification](NESTED-LAX-SEQUENCE.md)
+
+## Earlier-sample notation expectation discrepancy
+
+The unchanged earlier sample remains at 747 of 748. The remaining observation is the upstream expectation for anyURI_a002_1337, whose unused notation has a public identifier outside the XML repertoire. [Disposition and evidence](../unused-notation/EARLIER-SAMPLE-DISPOSITION.md)
