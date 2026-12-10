@@ -428,3 +428,7 @@ The local candidate matches both unchanged idc006.nogen originals. The frozen ga
 ## Earlier-sample notation expectation discrepancy
 
 The unchanged earlier sample remains at 747 of 748. The remaining observation is the upstream expectation for anyURI_a002_1337, whose unused notation has a public identifier outside the XML repertoire. [Disposition and evidence](../unused-notation/EARLIER-SAMPLE-DISPOSITION.md)
+
+## Local beta.11 package qualification
+
+The exact unsigned local package from accepted main reproduces 79 of 79 gap-focused matches and 747 of 748 earlier matches with both facades. All 30,879 package-only consumer tests pass. [Package qualification](BETA11-LOCAL-QUALIFICATION.md)

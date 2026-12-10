@@ -77,7 +77,7 @@ class ReleaseControls(unittest.TestCase):
     def test_qualified_manifest_and_payload_pass_without_launcher(self):
         with patch.object(release.subprocess, "run", side_effect=AssertionError("No process in verification")):
             manifest = self.verify(self.seal().upper())
-        self.assertEqual(manifest["qualification"]["sourceCases"], 33096)
+        self.assertEqual(manifest["qualification"]["sourceCases"], 33291)
 
     def test_manifest_hash_tamper_refuses(self):
         original = self.seal()
