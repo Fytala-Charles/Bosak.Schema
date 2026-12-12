@@ -1,0 +1,950 @@
+[
+  {
+    "id": "assertion/d4_3_15v10/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n    <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n    <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Assert/assert005/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Assert/assert005/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/without-assertions/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/without-assertions/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-restriction/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-restriction/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-base/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  \n\n <xs:element name=\"root\" type=\"baseType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-base",
+        "instance": "<root attr=\"present\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-member",
+        "instance": "<root attr=\"present\"><baseElement/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-member",
+        "instance": "<root attr=\"present\"><baseElement/><baseElement/><baseElement/><baseElement/><baseElement/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-base/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  \n\n <xs:element name=\"root\" type=\"baseType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-base",
+        "instance": "<root attr=\"present\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-member",
+        "instance": "<root attr=\"present\"><baseElement/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-member",
+        "instance": "<root attr=\"present\"><baseElement/><baseElement/><baseElement/><baseElement/><baseElement/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-base-with-base-assertion/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/><xs:assert test=\"@attr\"/>\n    \n  </xs:complexType>\n\n  \n\n <xs:element name=\"root\" type=\"baseType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-base-with-base-assertion/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/><xs:assert test=\"@attr\"/>\n    \n  </xs:complexType>\n\n  \n\n <xs:element name=\"root\" type=\"baseType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/finite-occurrences-without-assertions/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"4\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"4\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"4\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"4\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"4\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/finite-occurrences-without-assertions/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"4\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"4\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"4\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"4\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"4\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/without-alternatives/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/without-alternatives/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/finite-references-with-ordinary-attributes/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/finite-references-with-ordinary-attributes/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/temporal-union-alone/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  \n  \n  \n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "fallback-year-month",
+        "instance": "<when>2010-10</when>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "bad-union",
+        "instance": "<when>Halloween</when>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/temporal-union-alone/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  \n  \n  \n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "fallback-year-month",
+        "instance": "<when>2010-10</when>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "bad-union",
+        "instance": "<when>Halloween</when>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/without-wildcard/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    \n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n    <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "local-only",
+        "instance": "<root><a type=\"1\">42</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/without-wildcard/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    \n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n    <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "local-only",
+        "instance": "<root><a type=\"1\">42</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/without-alternatives/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        \n        \n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    \n    \n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/without-alternatives/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        \n        \n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    \n    \n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/without-wildcard-or-alternatives/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        \n        \n    </xs:element>\n    \n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    \n    \n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "local-only",
+        "instance": "<root><a type=\"1\">42</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/without-wildcard-or-alternatives/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        \n        \n    </xs:element>\n    \n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    \n    \n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "local-only",
+        "instance": "<root><a type=\"1\">42</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Assert/assert005/different-axis/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding-sibling::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Assert/assert005/different-axis/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding-sibling::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Assert/assert005/different-threshold/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 5\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Assert/assert005/different-threshold/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 5\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Assert/assert005/duplicate-form/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"count(.//b) le 4\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Assert/assert005/duplicate-form/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"count(.//b) le 4\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Assert/assert005/different-default-namespace/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert xpathDefaultNamespace=\"urn:other\" test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Assert/assert005/different-default-namespace/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert xpathDefaultNamespace=\"urn:other\" test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/finite-references-with-inheritance/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/unbounded-references-with-ordinary-attributes/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/finite-references-with-inheritance/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/unbounded-references-with-ordinary-attributes/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    \n    \n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

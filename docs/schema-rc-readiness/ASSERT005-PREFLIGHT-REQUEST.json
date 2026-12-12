@@ -1,0 +1,734 @@
+[
+  {
+    "id": "original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "original-without-assertions/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "original-without-assertions/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-original-group-implicit-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-original-group-implicit-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-original-group-typed-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-original-group-typed-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-original-group-no-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-original-group-no-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-equivalent-particle-typed-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-equivalent-particle-typed-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-equivalent-particle-implicit-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-equivalent-particle-implicit-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner x=\"1\"><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner x=\"1\"><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner x=\"1\"><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner x=\"1\"><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-x",
+        "instance": "<inner><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-equivalent-particle-no-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-equivalent-particle-no-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-group",
+        "instance": "<inner><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "multiple-groups",
+        "instance": "<inner><a><b/><b/></a><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-b",
+        "instance": "<inner><a><b/><b/><b/><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "fifth-a",
+        "instance": "<inner><a/><a/><a/><a/><a/></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "outer-equivalent-particles-typed-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"inner\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "outer-equivalent-particles-typed-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"inner\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "outer-single-reference-typed-attrs/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "singleton",
+        "instance": "<outer><inner x=\"1\"><a><b/><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "outer-single-reference-typed-attrs/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence>\n                 <xs:element name=\"b\" minOccurs=\"0\" maxOccurs=\"4\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "singleton",
+        "instance": "<outer><inner x=\"1\"><a><b/><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-group-minimum-only/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inner-group-minimum-only",
+        "instance": "<inner><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-group-maximum-only/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inner-group-maximum-only",
+        "instance": "<inner><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inner-group-minimum-only/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inner-group-minimum-only",
+        "instance": "<inner><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inner-group-maximum-only/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  \n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       \n             \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "inner-group-maximum-only",
+        "instance": "<inner><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

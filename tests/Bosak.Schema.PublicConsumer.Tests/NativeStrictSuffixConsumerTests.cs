@@ -28,6 +28,10 @@
 //                      | Charles Korthout | 0.15  | 12-12-2026     | Verify closed date simple content under a document suffix.                               |
 //                      | Charles Korthout | 0.16  | 12-12-2026     | Verify implicit empty-owner attributes and bounded division assertions.                 |
 //                      | Charles Korthout | 0.17  | 12-12-2026     | Verify date restrictions, bounded references and assertion context.                     |
+//                      | Charles Korthout | 0.18  | 12-12-2026     | Verify finite bounds on the original singleton inner sequence.                           |
+//                      | Charles Korthout | 0.19  | 12-12-2026     | Verify implicit inner attributes and bounded repeated references.                        |
+//                      | Charles Korthout | 0.20  | 12-12-2026     | Verify isolated and combined bounded inner-owner assertions.                              |
+//                      | Charles Korthout | 0.21  | 12-12-2026     | Verify finite named restrictions and inherited assertions.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -39,6 +43,247 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Checks bounded strict suffix validation and original typed reads through both facades.</summary>
 public sealed class NativeStrictSuffixConsumerTests
 {
+    private const string FiniteNamedRestrictionSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:complexType name="baseType">
+            <xs:sequence><xs:element name="baseElement" minOccurs="0" maxOccurs="4"/></xs:sequence>
+            <xs:attribute name="attr" type="xs:string"/>
+          </xs:complexType>
+          <xs:complexType name="derivedType">
+            <xs:complexContent>
+              <xs:restriction base="baseType">
+                <xs:sequence><xs:element name="baseElement" minOccurs="0" maxOccurs="4"/></xs:sequence>
+                <xs:attribute name="attr" type="xs:string"/>
+              </xs:restriction>
+            </xs:complexContent>
+          </xs:complexType>
+          <xs:element name="root" type="derivedType"/>
+        </xs:schema>
+        """;
+
+    /// <summary>Qualifies the finite named restriction independently of assertions.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteNamedRestrictionWithoutAssertions(bool catalog)
+    {
+        AssertNestedSequence(FiniteNamedRestrictionSchema, """<root attr="  original  "/>""", "Valid", catalog);
+        AssertNestedSequence(FiniteNamedRestrictionSchema,
+            "<root><baseElement/><baseElement/><baseElement/><baseElement/></root>", "Valid", catalog);
+        AssertNestedSequence(FiniteNamedRestrictionSchema,
+            "<root><baseElement/><baseElement/><baseElement/><baseElement/><baseElement/></root>", "Invalid", catalog);
+        var source = XElement.Parse(FiniteNamedRestrictionSchema);
+        var xs = source.Name.Namespace;
+        source.Descendants(xs + "element").First().SetAttributeValue("maxOccurs", "3");
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
+
+    /// <summary>Qualifies the base presence assertion on the base type and on the restriction.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteNamedRestrictionInheritedAssertion(bool catalog)
+    {
+        var source = XElement.Parse(FiniteNamedRestrictionSchema);
+        var xs = source.Name.Namespace;
+        var basis = source.Elements(xs + "complexType").First();
+        basis.Add(new XElement(xs + "assert", new XAttribute("test", "@attr")));
+        var root = source.Element(xs + "element")!;
+        root.SetAttributeValue("type", "baseType");
+        AssertNestedSequence(source.ToString(), """<root attr=""/>""", "Valid", catalog);
+        AssertNestedSequence(source.ToString(), "<root/>", "Invalid", catalog);
+        root.SetAttributeValue("type", "derivedType");
+        AssertNestedSequence(source.ToString(), """<root attr=""/>""", "Valid", catalog);
+        AssertNestedSequence(source.ToString(), "<root/>", "Invalid", catalog);
+    }
+
+    /// <summary>Qualifies the derived assertion and isolates a failure from the inherited assertion.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteNamedRestrictionDerivedAssertion(bool catalog)
+    {
+        var source = XElement.Parse(FiniteNamedRestrictionSchema);
+        var xs = source.Name.Namespace;
+        var restriction = source.Descendants(xs + "restriction").Single();
+        var derivedAssertion = new XElement(xs + "assert",
+            new XAttribute("test", "(@attr = 'present' and count(./baseElement) eq 0) or (@attr = 'absent')"));
+        restriction.Add(derivedAssertion);
+        AssertNestedSequence(source.ToString(), """<root attr="present"/>""", "Valid", catalog);
+        AssertNestedSequence(source.ToString(), """<root attr="present"><baseElement/></root>""", "Invalid", catalog);
+        AssertNestedSequence(source.ToString(), """<root attr="absent"><baseElement/></root>""", "Valid", catalog);
+        source.Elements(xs + "complexType").First().Add(new XElement(xs + "assert", new XAttribute("test", "@attr")));
+        AssertNestedSequence(source.ToString(), """<root attr="present"/>""", "Valid", catalog);
+        AssertNestedSequence(source.ToString(), """<root attr="present"><baseElement/></root>""", "Invalid", catalog);
+        derivedAssertion.SetAttributeValue("test", "count(./baseElement) eq 0");
+        AssertNestedSequence(source.ToString(), "<root/>", "Invalid", catalog);
+        source.Elements(xs + "complexType").First().Element(xs + "assert")!.Remove();
+        AssertNestedSequence(source.ToString(), "<root/>", "Valid", catalog);
+        derivedAssertion.SetAttributeValue("xpathDefaultNamespace", "urn:different");
+        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+    }
+
+
+    private const string BoundedInnerSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="inner">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="a" minOccurs="0" maxOccurs="4">
+                  <xs:complexType>
+                    <xs:sequence minOccurs="0" maxOccurs="4"><xs:element name="b"/></xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+              <xs:attribute name="x" use="required"/>
+              <xs:attribute name="y" use="optional"/>
+            </xs:complexType>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Qualifies the implicit attributes without the outer reference.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BoundedInnerImplicitAttributes(bool catalog)
+    {
+        AssertNestedSequence(BoundedInnerSchema, """<inner x="  x  " y="  optional  "><a><b/></a></inner>""",
+            "Valid", catalog);
+        AssertNestedSequence(BoundedInnerSchema, """<inner x="only required"/>""", "Valid", catalog);
+        AssertNestedSequence(BoundedInnerSchema, """<inner y="missing required"/>""", "Invalid", catalog);
+    }
+
+    /// <summary>Exercises both outer repetition forms with explicit and implicit inner attribute types.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    /// <param name="group">Whether the repetition is declared on the sequence.</param>
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void BoundedInnerRepeatedReference(bool catalog, bool group)
+    {
+        var source = XElement.Parse(BoundedInnerSchema);
+        var xs = source.Name.Namespace;
+        var reference = new XElement(xs + "element", new XAttribute("ref", "inner"));
+        var sequence = new XElement(xs + "sequence", reference);
+        (group ? sequence : reference).SetAttributeValue("maxOccurs", "unbounded");
+        source.Add(new XElement(xs + "element", new XAttribute("name", "outer"),
+            new XElement(xs + "complexType", sequence)));
+        var implicitSchema = source.ToString();
+        foreach (var attribute in source.Descendants(xs + "attribute"))
+            attribute.SetAttributeValue("type", "xs:string");
+        var explicitSchema = source.ToString();
+        const string occurrence = """<inner x="  x  "><a><b>value</b></a></inner>""";
+        const string maximumInner = """<inner x="x"><a><b/><b/><b/><b/></a><a><b/><b/><b/><b/></a><a><b/><b/><b/><b/></a><a><b/><b/><b/><b/></a></inner>""";
+        AssertNestedSequence(explicitSchema, $"<outer>{occurrence}{occurrence}{occurrence}</outer>", "Valid", catalog);
+        AssertNestedSequence(implicitSchema, $"<outer>{occurrence}{occurrence}{occurrence}</outer>", "Valid", catalog);
+        AssertNestedSequence(implicitSchema, $"<outer>{maximumInner}<inner x=\"x\"/></outer>", "Valid", catalog);
+        AssertNestedSequence(implicitSchema, $"<outer>{maximumInner}{occurrence}</outer>", "Unsupported", catalog);
+        AssertNestedSequence(implicitSchema, $"<outer>{occurrence}{occurrence}{occurrence}{occurrence}</outer>", "Unsupported", catalog);
+        AssertNestedSequence(implicitSchema, "<outer/>", "Invalid", catalog);
+        AssertNestedSequence(implicitSchema, """<outer><inner x="x"><a><b><child/></b></a></inner></outer>""",
+            "Unsupported", catalog);
+    }
+
+    /// <summary>Qualifies the descendant count independently of the preceding assertion.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BoundedInnerDescendantAssertion(bool catalog)
+    {
+        var schema = Assert005Schema();
+        schema.Descendants(schema.Name.Namespace + "assert").Last().Remove();
+        AssertNestedSequence(schema.ToString(),
+            """<inner x="1"><a><b/><b/></a><a><b/><b/></a></inner>""", "Valid", catalog);
+        AssertNestedSequence(schema.ToString(),
+            """<inner x="1"><a><b/><b/><b/></a><a><b/><b/></a></inner>""", "Invalid", catalog);
+        AssertNestedSequence(schema.ToString(),
+            """<inner x="1"><a/><a><b/></a></inner>""", "Valid", catalog);
+    }
+
+    /// <summary>Qualifies the preceding test independently and checks the boundary between owners.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BoundedInnerPrecedingAssertion(bool catalog)
+    {
+        var schema = Assert005Schema();
+        var xs = schema.Name.Namespace;
+        schema.Descendants(xs + "assert").First().Remove();
+        AssertNestedSequence(schema.ToString(), """<inner x="1"><a/><a><b/></a></inner>""", "Invalid", catalog);
+        AssertNestedSequence(schema.ToString(), """<inner x="1"><a><b/></a><a/></inner>""", "Valid", catalog);
+        AssertNestedSequence(schema.ToString(),
+            """<inner x="1"><a><b/><b/><b/></a><a><b/><b/></a></inner>""", "Valid", catalog);
+        AssertNestedSequence(schema.ToString(),
+            """<outer><inner x="1"><a/></inner><inner x="2"><a><b/></a></inner></outer>""", "Valid", catalog);
+        schema.Descendants(xs + "assert").Single().SetAttributeValue("xpathDefaultNamespace", "urn:different");
+        AssertNestedSequence(schema.ToString(), "", "Unsupported", catalog, compileOnly: true);
+    }
+
+    /// <summary>Assesses unchanged assert005 instances with both assertions enabled.</summary>
+    /// <param name="caseName">Original fixture name.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData("assert005.n1.xml", "Invalid", false)]
+    [InlineData("assert005.v1.xml", "Valid", false)]
+    [InlineData("assert005.n1.xml", "Invalid", true)]
+    [InlineData("assert005.v1.xml", "Valid", true)]
+    public void BoundedInnerAssertionsOriginal(string caseName, string expected, bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions");
+        AssertNestedSequence(File.ReadAllText(Path.Combine(fixture, "assert005.xsd")),
+            File.ReadAllText(Path.Combine(fixture, caseName)), expected, catalog);
+    }
+
+    private static XElement Assert005Schema() =>
+        XElement.Load(Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions", "assert005.xsd"));
+
+    /// <summary>Checks finite group bounds independently for each nested owner.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SingletonInnerSequenceBounds(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="inner">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="a" minOccurs="0" maxOccurs="4">
+                      <xs:complexType>
+                        <xs:sequence minOccurs="0" maxOccurs="4">
+                          <xs:element name="b"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="x" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        AssertNestedSequence(schema, """<inner x="1"><a/></inner>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<inner x="1"><a><b>one</b></a></inner>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<inner x="1"><a><b/><b/><b/><b/></a><a><b/></a></inner>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<inner x="1"><a><b/><b/><b/><b/><b/></a></inner>""", "Invalid", catalog);
+        var required = schema.Replace("""<xs:sequence minOccurs="0" maxOccurs="4">""",
+            """<xs:sequence maxOccurs="4">""", StringComparison.Ordinal);
+        AssertNestedSequence(required, """<inner x="1"><a/></inner>""", "Invalid", catalog);
+        var multiMember = schema.Replace("""<xs:element name="b"/>""",
+            """<xs:element name="b"/><xs:element name="c"/>""", StringComparison.Ordinal);
+        AssertNestedSequence(multiMember, "", "Unsupported", catalog, compileOnly: true);
+    }
+
     /// <summary>Qualifies the restricted date owner apart from references and assertions.</summary>
     /// <param name="catalog">Whether to compile through a closed catalog.</param>
     [Theory]
@@ -50,12 +295,12 @@ public sealed class NativeStrictSuffixConsumerTests
         var xs = source.Name.Namespace;
         source.Elements(xs + "element").Single(e => (string?)e.Attribute("name") == "doc").Remove();
         source.Descendants(xs + "assert").Single().Remove();
-        AssertDateSequence(source.ToString(), "<temp><d>2008-07-01</d></temp>", "Valid", catalog, [0]);
-        AssertDateSequence(source.ToString(), "<temp><d>2008-07-33</d></temp>", "Invalid", catalog);
-        AssertDateSequence(source.ToString(), "<temp><other>2008-07-01</other></temp>", "Invalid", catalog);
+        AssertNestedSequence(source.ToString(), "<temp><d>2008-07-01</d></temp>", "Valid", catalog, [0]);
+        AssertNestedSequence(source.ToString(), "<temp><d>2008-07-33</d></temp>", "Invalid", catalog);
+        AssertNestedSequence(source.ToString(), "<temp><other>2008-07-01</other></temp>", "Invalid", catalog);
         source.Descendants(xs + "restriction").Single().Descendants(xs + "element").Single()
             .SetAttributeValue("name", "other");
-        AssertDateSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
     }
 
     /// <summary>Qualifies repeated references independently of assertion evaluation.</summary>
@@ -69,11 +314,11 @@ public sealed class NativeStrictSuffixConsumerTests
         source.Descendants(source.Name.Namespace + "assert").Single().Remove();
         var schema = source.ToString();
         const string occurrence = "<temp><d>2008-07-01</d></temp>";
-        AssertDateSequence(schema, $"<doc>{occurrence}{occurrence}</doc>", "Valid", catalog, [1, 0]);
-        AssertDateSequence(schema, "<doc/>", "Invalid", catalog);
-        AssertDateSequence(schema, $"<doc>{string.Concat(Enumerable.Repeat(occurrence, 16))}</doc>",
+        AssertNestedSequence(schema, $"<doc>{occurrence}{occurrence}</doc>", "Valid", catalog, [1, 0]);
+        AssertNestedSequence(schema, "<doc/>", "Invalid", catalog);
+        AssertNestedSequence(schema, $"<doc>{string.Concat(Enumerable.Repeat(occurrence, 16))}</doc>",
             "Valid", catalog, [15, 0]);
-        AssertDateSequence(schema, $"<doc>{string.Concat(Enumerable.Repeat(occurrence, 17))}</doc>",
+        AssertNestedSequence(schema, $"<doc>{string.Concat(Enumerable.Repeat(occurrence, 17))}</doc>",
             "Unsupported", catalog);
     }
 
@@ -87,7 +332,7 @@ public sealed class NativeStrictSuffixConsumerTests
         var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions");
         var schema = File.ReadAllText(Path.Combine(fixture, "assert016.xsd"));
         var original = File.ReadAllText(Path.Combine(fixture, "assert016.v1.xml"));
-        AssertDateSequence(schema, original, "Valid", catalog, [1, 0], dateYear: 2010);
+        AssertNestedSequence(schema, original, "Valid", catalog, [1, 0], dateYear: 2010);
 
         var source = LoadAssert016();
         var xs = source.Name.Namespace;
@@ -95,19 +340,19 @@ public sealed class NativeStrictSuffixConsumerTests
         var assertion = source.Descendants(xs + "assert").Single();
         assertion.SetAttributeValue(XNamespace.Xmlns + "types", xs.NamespaceName);
         assertion.SetAttributeValue("test", ". castable as types:date");
-        AssertDateSequence(source.ToString(), "<temp> <d>2008-07-01Z</d> </temp>", "Valid", catalog, [0]);
-        AssertDateSequence(source.ToString(), "<temp><d>2008-07-33</d></temp>", "Invalid", catalog);
+        AssertNestedSequence(source.ToString(), "<temp> <d>2008-07-01Z</d> </temp>", "Valid", catalog, [0]);
+        AssertNestedSequence(source.ToString(), "<temp><d>2008-07-33</d></temp>", "Invalid", catalog);
         assertion.SetAttributeValue(XNamespace.Xmlns + "types", "urn:not-schema");
-        AssertDateSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
     }
 
     private static XElement LoadAssert016() =>
         XElement.Load(Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions", "assert016.xsd"));
 
-    private static void AssertDateSequence(string schema, string xml, string expected, bool catalog,
+    private static void AssertNestedSequence(string schema, string xml, string expected, bool catalog,
         int[]? datePath = null, bool compileOnly = false, long dateYear = 2008)
     {
-        const string schemaUri = "https://example.test/date-sequence.xsd";
+        const string schemaUri = "https://example.test/nested-sequence.xsd";
         var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [schemaUri] = schema };
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);

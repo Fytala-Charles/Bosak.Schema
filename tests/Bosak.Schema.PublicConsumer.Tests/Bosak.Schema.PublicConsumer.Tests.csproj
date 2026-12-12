@@ -117,6 +117,7 @@
 <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open006.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open016.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Assert/assert012.*" Link="TestData/Assertions/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Assert/assert005.*" Link="TestData/Assertions/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Assert/assert016.*" Link="TestData/Assertions/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/StrictSuffix/**" Link="TestData/StrictSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/SuffixInstanceTypeRefusal/**" Link="TestData/SuffixInstanceTypeRefusal/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>

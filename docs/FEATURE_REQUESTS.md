@@ -1,3 +1,19 @@
+## Finite named restriction and inherited assertions - 12 December 2026
+
+The local candidate covers the finite named restriction isolated from `d4_3_15v10`. Base and derived assertions were exercised independently, including failure of the inherited assertion when the derived assertion passes. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
+
+## Bounded inner-owner assertions - 12 December 2026
+
+The local candidate covers both original `assert005` instances on both facades and compilation routes. The two expression forms were qualified independently before replaying the combined schema. [Scope and evidence](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
+
+## Implicit inner attributes and bounded outer repetition - 12 December 2026
+
+The local candidate qualifies the implicit attributes and both outer repetition forms used to isolate `assert005`. The two original fixtures still require the assertion forms. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-ATTRIBUTES-OUTER-ADOPTION.md)
+
+## Finite singleton inner sequence - 12 December 2026
+
+The local candidate qualifies the inner compositor used by `assert005`. The two original instances still require implicit attributes, the outer repeated reference and the assertion forms. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-SEQUENCE-ADOPTION.md)
+
 ## Inline date restriction and assertion - 12 December 2026
 
 The local candidate covers `assert016` on both native facades through direct and closed-catalog compilation. The singleton restriction, repeated reference and assertion context were exercised independently. [Scope and evidence](schema-rc-readiness/ASSERT016-ADOPTION.md)

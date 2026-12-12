@@ -1,0 +1,76 @@
+using System.Text.Json;
+using System.Xml.Linq;
+using Bosak.XPath.Api;
+using Bosak.XPath.Core.Xdm;
+using Bosak.XPath.Providers.Xml;
+using Bosak.XPath.Runtime.Vm;
+using Bosak.XPath.Standard.Functions;
+
+try
+{
+    using var request = JsonDocument.Parse(File.ReadAllText(args[0]));
+    var schema = XElement.Parse(request.RootElement.GetProperty("schema").GetString()!);
+    var expressions = schema.Descendants(schema.Name.Namespace + "assert")
+        .Select(node => (string)node.Attribute("test")!).ToArray();
+    var plans = expressions.Select(expression => XPath31Expression.Compile(expression)).ToArray();
+    var outcomes = new List<object>();
+    foreach (var test in request.RootElement.GetProperty("documents").EnumerateArray())
+    {
+        var root = XElement.Parse(test.GetProperty("xml").GetString()!, LoadOptions.PreserveWhitespace);
+        var owners = root.Name == "inner" ? [root] : root.Elements("inner").ToArray();
+        var rows = owners.Select((owner, index) =>
+        {
+            var detached = new XElement(owner);
+            return new
+            {
+                owner = index + 1,
+                local = Evaluate(detached, plans),
+                attached = Evaluate(owner, plans),
+                descendantCount = owner.Descendants("b").Count(),
+                candidate = EvaluateBounded(owner)
+            };
+        }).ToArray();
+        outcomes.Add(new
+        {
+            id = test.GetProperty("id").GetString(),
+            outcome = rows.All(row => row.local.All(value => value)) ? "valid" : "invalid",
+            owners = rows
+        });
+    }
+
+    var assemblyNames = new[] { "Bosak.XPath.Api", "Bosak.XPath.Core", "Bosak.XPath.Providers", "Bosak.XPath.Runtime", "Bosak.XPath.Standard" };
+    var assemblies = assemblyNames.ToDictionary(name => name, name =>
+        Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(
+            File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, name + ".dll")))));
+    var result = new { expressions, assemblies, outcomes };
+    File.WriteAllText(args[1], JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }));
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    return 1;
+}
+
+static bool[] Evaluate(XElement owner, XPath31Expression[] plans)
+{
+    var context = new EvaluationContext();
+    FunctionLibrary.Populate(context);
+    var focus = context.WithFocus(XdmValue.FromNode(new XDocumentNode(owner)), 1, 1);
+    return plans.Select(plan => plan.Evaluate(focus).GetEffectiveBooleanValue()).ToArray();
+}
+
+static bool[] EvaluateBounded(XElement owner)
+{
+    var count = 0;
+    var sawEmpty = false;
+    var orderValid = true;
+    foreach (var child in owner.Elements("a"))
+    {
+        var leaves = child.Elements("b").Count();
+        count += leaves;
+        orderValid &= !sawEmpty;
+        sawEmpty |= leaves == 0;
+    }
+    return [count <= 4, orderValid];
+}

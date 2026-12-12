@@ -445,8 +445,10 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /src/Bosak.Schema/Assessment/Unicode/*.txt -text
 
 # Preserve the exact replay and qualification bytes referenced by checkpoint hashes.
+/docs/schema-rc-readiness/ASSERT005-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/ASSERT01[26]-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/ASSERTION-CTA-FOLLOW-UP-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/D4-3-15V10-FINITE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/INLINE-LAX-SUFFIX-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/INLINE-SUFFIX-REVIEW-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/NEXT-OPEN-CONTENT-*.json -text whitespace=cr-at-eol

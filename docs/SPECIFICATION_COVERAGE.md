@@ -3,10 +3,13 @@
 ## Current conformance status (12 December 2026)
 
 The local candidate matches the original `open009`, `open006` and
-`open016` pairs, the original `assert012` negative case and the original
-`assert016` positive case. Both facades match 16 of 35 broader sample cases,
+`open016` pairs, the original `assert012` negative case, the original
+`assert016` positive case, and the original `assert005` pair.
+The finite `d4_3_15v10` variants pass across both facades and compilation routes. The original unbounded case remains unsupported. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
+
+Both facades match 18 of 35 broader sample cases,
 79 of 79 gap-focused cases, and 747 of 748 earlier cases.
-[Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md)
+[Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md) · [Inner-owner assertions](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
 
 ## Conformance checkpoint (11 December 2026)
 

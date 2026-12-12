@@ -1,3 +1,19 @@
+## Finite named restriction and inherited assertions - 12 December 2026
+
+Native assessment supports a finite named restriction over one local anyType particle and one optional unqualified string attribute. The bounded profile applies inherited and derived assertions on the original assessed element. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
+
+## Bounded inner-owner assertions - 12 December 2026
+
+The local candidate admits the two `assert005` expression forms on the qualified nested owner. Descendant count and preceding order are evaluated independently within each assessed element. The existing declaration, attribute and repetition limits still apply. [Scope and evidence](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
+
+## Implicit inner attributes and bounded outer repetition - 12 December 2026
+
+The local candidate admits the required and optional implicit attributes on the bounded nested-sequence owner. A sole required outer reference can repeat up to three times, with at most 16 leaf values in total. The bound can be specified on the original reference or on its singleton sequence. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-ATTRIBUTES-OUTER-ADOPTION.md)
+
+## Finite singleton inner sequence - 12 December 2026
+
+The local candidate admits explicit finite occurrence bounds on a nested inline sequence containing one required local anyType particle. Each owner counts its occurrences independently. The existing nested assessment keeps the original declaration and document order. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-SEQUENCE-ADOPTION.md)
+
 ## Inline date restriction and assertion - 12 December 2026
 
 The local candidate admits a global inline restriction of a named singleton date sequence and a sole required repeated reference to that owner under the existing nested budgets. The optional date castability assertion uses the string value of its own element. Descendant date values and the original declaration paths remain available through both assessment facades. [Scope and evidence](schema-rc-readiness/ASSERT016-ADOPTION.md)

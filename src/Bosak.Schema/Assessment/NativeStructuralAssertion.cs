@@ -15,6 +15,8 @@
 //                      | Charles Korthout | 0.2   | 22-11-2026     | Adopt qualified bounded structural and empty-content semantics |
 //                      | Charles Korthout | 0.3   | 12-12-2026     | Assess a bounded integer cast and division comparison on an original attribute.         |
 //                      | Charles Korthout | 0.4   | 12-12-2026     | Cast the assertion owner's string value under the bounded date grammar.                  |
+//                      | Charles Korthout | 0.5   | 12-12-2026     | Assess the bounded descendant count and preceding order within each owner.               |
+//                      | Charles Korthout | 0.6   | 12-12-2026     | Evaluate inherited attribute presence and the finite derived sequence forms.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -87,6 +89,95 @@ internal sealed partial class NativeDecimalSchema
         """\A[ \t\r\n]*(?<numerator>[0-9]{1,6})[ \t\r\n]+div[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):integer[ \t\r\n]*\([ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*\)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private AttributeDivisionAssertion? attributeDivisionAssertion;
+    private sealed record InnerAssertions(XName Container, XName Leaf, bool Count, bool Preceding);
+    private InnerAssertions? boundedInnerAssertions { get; init; }
+    private enum FiniteAssertionKind { AttributePresent, EmptySequence, AttributeOrEmpty }
+    private sealed record FiniteSequenceAssertion(FiniteAssertionKind Kind, XName Attribute, XName Particle);
+    private ImmutableArray<FiniteSequenceAssertion> finiteSequenceAssertions = [];
+
+    private static FiniteSequenceAssertion CompileFiniteSequenceAssertion(XElement assertion, NativeDeclaration attribute,
+        NativeDeclaration particle, string targetNamespace, string defaultNamespace, bool isBase)
+    {
+        Attributes(assertion, "test", "xpathDefaultNamespace");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "Finite sequence assertion capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        Require(Elements(assertion).Count == 0 &&
+            AssertionNamespace(assertion, targetNamespace, defaultNamespace).Length == 0,
+            "Finite sequence assertion requires an empty default namespace and no children.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
+        expression = Collapse(expression);
+        var attributeRef = $"@{attribute.Name}";
+        var empty = $"count(./{particle.Name}) eq 0";
+        var combined = $"({attributeRef} = 'present' and {empty}) or ({attributeRef} = 'absent')";
+        var kind = (isBase, expression) switch
+        {
+            (true, _) when expression == attributeRef => FiniteAssertionKind.AttributePresent,
+            (false, _) when expression == empty => FiniteAssertionKind.EmptySequence,
+            (false, _) when expression == combined => FiniteAssertionKind.AttributeOrEmpty,
+            _ => throw new NativeProfileException(NativeOutcome.Unsupported,
+                "Finite sequence assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar)
+        };
+        return new FiniteSequenceAssertion(kind, attribute.ExpandedName, particle.ExpandedName);
+    }
+
+    private static InnerAssertions CompileBoundedInnerAssertions(XElement[] assertions, NativeDeclaration container,
+        string targetNamespace, string defaultNamespace, CancellationToken token)
+    {
+        Require(assertions.Length <= 2, "Bounded inner assertion capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var leaf = container.Container!.Children.Single();
+        var countForm = $"count(.//{leaf.Name}) le 4";
+        var precedingForm = $"not({container.Name}[preceding::{container.Name}[not({leaf.Name})]])";
+        var count = false;
+        var preceding = false;
+        foreach (var assertion in assertions)
+        {
+            token.ThrowIfCancellationRequested();
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            var expression = (string?)assertion.Attribute("test") ?? "";
+            Require(expression.Length <= 512, "Bounded inner assertion capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(Elements(assertion).Count == 0 &&
+                AssertionNamespace(assertion, targetNamespace, defaultNamespace).Length == 0,
+                "Bounded inner assertions require an empty default namespace and no children.",
+                NativeDecimalUnsupportedReason.AssertionGrammar);
+            expression = Collapse(expression);
+            if (expression == countForm && !count)
+                count = true;
+            else if (expression == precedingForm && !preceding)
+                preceding = true;
+            else
+                Require(false, "Inner assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        }
+        return new InnerAssertions(container.ExpandedName, leaf.ExpandedName, count, preceding);
+    }
+
+    private static void AssessBoundedInnerAssertions(XElement element, InnerAssertions assertions, CancellationToken token)
+    {
+        var count = 0;
+        var sawEmpty = false;
+        var precedingValid = true;
+        foreach (var container in element.Elements(assertions.Container))
+        {
+            token.ThrowIfCancellationRequested();
+            var leaves = 0;
+            foreach (var leaf in container.Elements(assertions.Leaf))
+            {
+                token.ThrowIfCancellationRequested();
+                Require(!leaf.HasElements && leaf.Attributes().All(attribute => attribute.IsNamespaceDeclaration),
+                    "Bounded inner assertions require text leaves without application attributes.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                leaves++;
+            }
+            count += leaves;
+            precedingValid &= !sawEmpty;
+            sawEmpty |= leaves == 0;
+        }
+        Check(!assertions.Count || count <= 4, "Inner descendant count assertion evaluated false.");
+        Check(!assertions.Preceding || precedingValid, "Inner preceding assertion evaluated false.");
+    }
+
     private bool rootDateCastability { get; init; }
     private static readonly Regex RootDateCastabilityPattern = new(
         """\A[ \t\r\n]*\.[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):date[ \t\r\n]*\z""",
@@ -148,6 +239,22 @@ internal sealed partial class NativeDecimalSchema
     {
         var context=new NativeStructuralAssertion.Context(element.Name);
         foreach(var assertion in structuralAssertions){token.ThrowIfCancellationRequested();Check(assertion.Evaluate(context),"Structural assertion evaluated false.");}
+        if (boundedInnerAssertions is { } inner)
+            AssessBoundedInnerAssertions(element, inner, token);
+        foreach (var assertion in finiteSequenceAssertions)
+        {
+            token.ThrowIfCancellationRequested();
+            var attribute = element.Attribute(assertion.Attribute);
+            var passed = assertion.Kind switch
+            {
+                FiniteAssertionKind.AttributePresent => attribute is not null,
+                FiniteAssertionKind.EmptySequence => element.Element(assertion.Particle) is null,
+                FiniteAssertionKind.AttributeOrEmpty => attribute?.Value == "absent" ||
+                    attribute?.Value == "present" && element.Element(assertion.Particle) is null,
+                _ => false
+            };
+            Check(passed, "Finite sequence assertion evaluated false.");
+        }
         if (rootDateCastability)
         {
             token.ThrowIfCancellationRequested();

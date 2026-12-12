@@ -188,6 +188,12 @@
 //                      | Charles Korthout | 0.172 | 12-12-2026     | Route a sole inline all group to bounded lax suffix compilation.                         |
 //                      | Charles Korthout | 0.173 | 12-12-2026     | Compile a bounded inline restriction of a singleton date sequence.                       |
 //                      | Charles Korthout | 0.174 | 12-12-2026     | Bind one date castability assertion to the inline restricted owner.                      |
+//                      | Charles Korthout | 0.175 | 12-12-2026     | Apply finite singleton sequence bounds to the original local particle.                   |
+//                      | Charles Korthout | 0.176 | 12-12-2026     | Bind implicit attributes on the bounded nested singleton owner.                         |
+//                      | Charles Korthout | 0.177 | 12-12-2026     | Assess the required outer reference with shared leaf and node limits.                    |
+//                      | Charles Korthout | 0.178 | 12-12-2026     | Route the qualified inner owner to bounded subtree assertions.                           |
+//                      | Charles Korthout | 0.179 | 12-12-2026     | Preserve original uses in a bounded named sequence restriction.                          |
+//                      | Charles Korthout | 0.180 | 12-12-2026     | Carry finite base and derived assertions into the named root plan.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -406,6 +412,9 @@ internal sealed partial class NativeDecimalSchema
 
     internal bool NestedProfile { get; private set; }
     private bool inlineDateRestriction { get; init; }
+    private bool boundedSingletonSequence { get; init; }
+    private bool boundedInnerOwner { get; init; }
+    private bool boundedInnerSeries { get; init; }
 
     private static XElement? NamedSequenceRestriction(XElement type) =>
         type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
@@ -802,7 +811,7 @@ internal sealed partial class NativeDecimalSchema
                         "Imported named element requires the admitted entry leaf choice.", NativeDecimalUnsupportedReason.DeclarationShape);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
-                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
+                    { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
             }
             else
             {
@@ -1479,6 +1488,22 @@ internal sealed partial class NativeDecimalSchema
                 return CompileProhibitedAttributeRestriction(complex, prohibited, root);
             if (members is [var restrictedContent] && NamedSequenceRestriction(complex) is { } restriction)
                 return CompileSequenceRestriction(complex, restrictedContent, restriction, root);
+            if (targetNamespace.Length == 0 && complex.Parent == schema && complex.Attribute("name") is not null &&
+                schema.Attribute("defaultAttributes") is null &&
+                complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                ReadFiniteAttributeSequence(complex) is { Assertion: { } baseAssertion } finiteBase &&
+                Occurs(finiteBase.Particle, "minOccurs", 1) == 0)
+            {
+                var baseChildren = CompileParticles([finiteBase.Particle]);
+                var baseAttributes = CompileAttributes([finiteBase.Attribute], targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                var assertionPlan = CompileFiniteSequenceAssertion(baseAssertion, baseAttributes[0], baseChildren[0],
+                    targetNamespace, assertionNamespace, isBase: true);
+                return new NativeDecimalSchema(root, baseChildren, [], limits)
+                {
+                    NestedProfile = true, AttributeUses = baseAttributes, finiteSequenceAssertions = [assertionPlan]
+                };
+            }
             if (targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
                 complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                 members is [var dateContent] && dateContent.Name == Xs + "complexContent" &&
@@ -1572,7 +1597,44 @@ internal sealed partial class NativeDecimalSchema
                 "Expected an element-only sequence and root attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
             var sequence = members[0];
             XElement[] locals;
-            if (complex.Parent == schema && complex.Attribute("name") is not null &&
+            (int Minimum, int Maximum)? singletonSequenceBounds = null;
+            if (sequence.Name == Xs + "sequence" && members.Count == 1 && !root.Type.MixedContent &&
+                schema.Attribute("defaultAttributes") is null &&
+                (sequence.Attribute("minOccurs") is not null || sequence.Attribute("maxOccurs") is not null) &&
+                complex.Parent is { } sequenceMember && sequenceMember.Name == Xs + "element" &&
+                sequenceMember.Parent is { } ownerSequence && ownerSequence.Name == Xs + "sequence" &&
+                ownerSequence.Parent?.Parent is { } globalOwner && globalOwner.Name == Xs + "element" &&
+                globalOwner.Parent == schema &&
+                Elements(sequence) is [var singleton] && singleton.Name == Xs + "element" &&
+                singleton.Attribute("ref") is null && IsAnyTypeElement(singleton) && Elements(singleton).Count == 0)
+            {
+                Attributes(sequence, "minOccurs", "maxOccurs");
+                Attributes(singleton, "name", "type", "form", "minOccurs", "maxOccurs");
+                Require(Occurs(singleton, "minOccurs", 1) == 1 && Occurs(singleton, "maxOccurs", 1) == 1,
+                    "Bounded nested sequence requires a required singleton member.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var minimum = Occurs(sequence, "minOccurs", 1);
+                var maximum = Occurs(sequence, "maxOccurs", 1);
+                Check(minimum <= maximum, "Sequence minimum exceeds its maximum.");
+                Require(minimum is 0 or 1 && maximum is >= 1 and <= 4,
+                    "Nested singleton sequence occurrence is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                locals = [singleton];
+                singletonSequenceBounds = (minimum, maximum);
+            }
+            else if (targetNamespace.Length == 0 && sequence.Name == Xs + "sequence" &&
+                members.Count == 1 && !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                Collapse((string?)sequence.Attribute("maxOccurs") ?? "") == "unbounded" &&
+                Elements(sequence) is [var requiredReference] && requiredReference.Name == Xs + "element" &&
+                requiredReference.Attribute("ref") is not null)
+            {
+                Attributes(sequence, "minOccurs", "maxOccurs");
+                Require(Occurs(sequence, "minOccurs", 1) == 1 &&
+                    Occurs(requiredReference, "minOccurs", 1) == 1 && Occurs(requiredReference, "maxOccurs", 1) == 1,
+                    "Repeated singleton group requires a required singleton reference.", NativeDecimalUnsupportedReason.DeclarationShape);
+                locals = [requiredReference];
+                singletonSequenceBounds = (1, int.MaxValue);
+            }
+            else if (complex.Parent == schema && complex.Attribute("name") is not null &&
                 sequence.Name == Xs + "sequence" && sequence.Attribute("minOccurs") is not null &&
                 HasBoundedStrictCatalogChoice(schema))
             {
@@ -1657,7 +1719,8 @@ internal sealed partial class NativeDecimalSchema
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
                 allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey,
-                localContentUnique: localContentUnique, unboundedChoiceBranch: laxSeries ? locals[1] : null);
+                localContentUnique: localContentUnique, unboundedChoiceBranch: laxSeries ? locals[1] : null,
+                singletonSequenceBounds: singletonSequenceBounds);
             Require(!laxSeries || children[0].Container?.nestedLaxSequence is not null,
                 "Unbounded string references require the admitted nested lax owner.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (sharedBudget)
@@ -1693,7 +1756,11 @@ internal sealed partial class NativeDecimalSchema
                 children is [{ MaxOccurs: int.MaxValue, Container: { } table }] &&
                 IsUnboundedGlobalReference(locals[0]) && AdmitsUnboundedStringTable(table, localField: localStringField);
             if (boundedStringTable || allowTypedSelfUnique || allowLocalAttributeKey) complexCapacity = ScalarSequenceOccurrenceLimit;
-            if (!boundedStringTable && !allowLocalAttributeKey && allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
+            var boundedInnerSeries = allowExtendedComplex && children is
+                [{ MinOccurs: 1, MaxOccurs: int.MaxValue, Container: { boundedInnerOwner: true } }];
+            if (boundedInnerSeries)
+                complexCapacity = Math.Min(3, 63 / NestedBudget(children[0].Container!, cancellationToken).Nodes);
+            else if (!boundedStringTable && !allowLocalAttributeKey && allowExtendedComplex && children[0].Container is { } repeated && !children[0].Type.IsAnyType &&
                 (children[0].MaxOccurs > ScalarSequenceOccurrenceLimit || AdmitsRepeatedNamedSequence(locals[0], repeated)))
             {
                 var budget = NestedBudget(repeated, cancellationToken);
@@ -1705,7 +1772,6 @@ internal sealed partial class NativeDecimalSchema
                 Require(budget.Depth < 4 && capacity >= children[0].MinOccurs,
                     "Repeated complex sequence capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
             }
-            Require(!members.Any(a => a.Name == Xs + "assert") || !members.Any(IsAttributeUseMember), "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
             var localIdDefault = alternative is null && tail.Wildcard is null && tail.Assertions.Length == 0 &&
                 sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence
                 ? FindNamedRootIdDefault(complex, root, children[0], tail.Uses)
@@ -1713,9 +1779,28 @@ internal sealed partial class NativeDecimalSchema
             var allowMultipleIdDefaults = alternative is null && tail.Wildcard is null && tail.Assertions.Length == 0 &&
                 sequence.Name == Xs + "sequence" && locals.All(local => local.Parent == sequence) &&
                 AllowsMultipleNestedIdDefaults(complex, root, children, tail.Uses, attributeForm);
+            var boundedImplicitAttributes = targetNamespace.Length == 0 &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                sequence.Name == Xs + "sequence" && locals is [var innerParticle] && innerParticle.Parent == sequence &&
+                innerParticle.Attribute("ref") is null && innerParticle.Element(Xs + "complexType") is not null &&
+                !root.Type.MixedContent && !root.IsNillable && schema.Attribute("defaultAttributes") is null &&
+                tail.Wildcard is null &&
+                children is [{ MinOccurs: 0, MaxOccurs: 4, IsNillable: false, ValueConstraint: null,
+                    Container: { boundedSingletonSequence: true } inner }] &&
+                inner.Children is [{ MinOccurs: 0, MaxOccurs: 4 }] &&
+                tail.Uses.Length == 2 && tail.Uses.All(attribute => attribute.Name == Xs + "attribute" &&
+                    attribute.Attribute("ref") is null && !HasValueConstraint(attribute) && Elements(attribute).Count == 0 &&
+                    Form(attribute, "form", attributeForm) == "unqualified" &&
+                    (attribute.Attribute("type") is null || ResolveTypeName(attribute) == Xs + "string")) &&
+                tail.Uses.Count(attribute => Collapse((string?)attribute.Attribute("use") ?? "optional") == "required") == 1;
+            Require(tail.Uses.Length == 0 || tail.Assertions.Length == 0 || boundedImplicitAttributes,
+                "Structural assertions with application attributes are excluded.", NativeDecimalUnsupportedReason.Attributes);
+            var innerAssertions = boundedImplicitAttributes && tail.Assertions.Length != 0
+                ? CompileBoundedInnerAssertions(tail.Assertions, children[0], targetNamespace, assertionNamespace, cancellationToken)
+                : null;
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
                 decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable,
-                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults);
+                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes);
             var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
                 locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
                 !root.Type.MixedContent &&
@@ -1727,7 +1812,12 @@ internal sealed partial class NativeDecimalSchema
                 AttributeUses = attributes,
                 CompiledAttributeWildcard = tail.Wildcard,
                 NestedProfile = true,
-                structuralAssertions = parity ? [] : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken),
+                boundedSingletonSequence = singletonSequenceBounds is not null,
+                boundedInnerOwner = boundedImplicitAttributes,
+                boundedInnerSeries = boundedInnerSeries,
+                boundedInnerAssertions = innerAssertions,
+                structuralAssertions = parity || innerAssertions is not null ? []
+                    : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
                 extendedComplexCapacity = complexCapacity,
@@ -1960,6 +2050,41 @@ internal sealed partial class NativeDecimalSchema
             Attributes(content);
             Attributes(restriction, "base");
             var baseName = ResolveTypeName(restriction, "base");
+            if (targetNamespace.Length == 0 && Elements(content).Count == 1 &&
+                definitions.TryGetValue(baseName, out var finiteBase) && finiteBase.Parent == schema &&
+                finiteBase.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                ReadFiniteAttributeSequence(finiteBase) is { } finiteBasis &&
+                Occurs(finiteBasis.Particle, "minOccurs", 1) == 0 &&
+                ReadFiniteAttributeSequence(restriction) is { } finite)
+            {
+                var basis = Resolve(baseName);
+                var finiteChildren = CompileParticles([finite.Particle]);
+                var finiteAttributes = CompileAttributes([finite.Attribute], targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                var baseChild = basis.Children.Single();
+                var derivedChild = finiteChildren[0];
+                Check(derivedChild.ExpandedName == baseChild.ExpandedName &&
+                    ReferenceEquals(derivedChild.Type, baseChild.Type),
+                    "Finite restriction changes the original particle name or type.");
+                Check(derivedChild.MinOccurs >= baseChild.MinOccurs && derivedChild.MaxOccurs <= baseChild.MaxOccurs,
+                    "Finite restriction widens the base particle bounds.");
+                var baseUse = basis.AttributeUses.Single();
+                Check(finiteAttributes[0].ExpandedName == baseUse.ExpandedName &&
+                    ReferenceEquals(finiteAttributes[0].Type, baseUse.Type),
+                    "Finite restriction changes the original attribute name or type.");
+                var finiteType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                    derivationBase: basis.Root.Type, isComplexRestriction: true);
+                var finiteAssertions = basis.finiteSequenceAssertions;
+                if (finite.Assertion is { } derivedAssertion)
+                    finiteAssertions = finiteAssertions.Add(CompileFiniteSequenceAssertion(derivedAssertion,
+                        finiteAttributes[0], derivedChild, targetNamespace, assertionNamespace, isBase: false));
+                return new NativeDecimalSchema(
+                    new NativeDeclaration(root.Name, finiteType, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
+                    finiteChildren, [], limits)
+                {
+                    NestedProfile = true, AttributeUses = finiteAttributes, finiteSequenceAssertions = finiteAssertions
+                };
+            }
             if (ReadEmptyComplexContentRestriction(complex) is not null)
             {
                 if (redefinedBase is NativeRedefinedInterleaveBase interleave && interleave.Name == baseName && root.ExpandedName == baseName)
@@ -2092,6 +2217,31 @@ internal sealed partial class NativeDecimalSchema
                 NestedProfile = true,
                 AttributeUses = basePlan.AttributeUses
             };
+        }
+
+        (XElement Particle, XElement Attribute, XElement? Assertion)? ReadFiniteAttributeSequence(XElement source)
+        {
+            var members = Elements(source);
+            if (members.Count is < 2 or > 3 || members.Count == 3 && members[2].Name != Xs + "assert")
+                return null;
+            var sequence = members[0];
+            var attribute = members[1];
+            if (sequence.Name != Xs + "sequence" || attribute.Name != Xs + "attribute" ||
+                sequence.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                Elements(sequence) is not [var particle] || particle.Name != Xs + "element" ||
+                particle.Attribute("ref") is not null || !IsAnyTypeElement(particle) ||
+                particle.Attributes().Any(a => !a.IsNamespaceDeclaration &&
+                    a.Name != "name" && a.Name != "type" && a.Name != "form" && a.Name != "minOccurs" && a.Name != "maxOccurs") ||
+                !int.TryParse(Collapse((string?)particle.Attribute("maxOccurs") ?? "1"),
+                    NumberStyles.None, CultureInfo.InvariantCulture, out var max) || max is < 1 or > 4 ||
+                !int.TryParse(Collapse((string?)particle.Attribute("minOccurs") ?? "1"),
+                    NumberStyles.None, CultureInfo.InvariantCulture, out var min) || min is < 0 or > 1 ||
+                attribute.Attribute("type") is null || ResolveTypeName(attribute) != Xs + "string" ||
+                attribute.Attribute("ref") is not null || Elements(attribute).Count != 0 ||
+                Collapse((string?)attribute.Attribute("use") ?? "optional") != "optional" ||
+                Form(attribute, "form", attributeForm) != "unqualified" || HasValueConstraint(attribute))
+                return null;
+            return (particle, attribute, members.Count == 3 ? members[2] : null);
         }
 
         NativeDecimalSchema CompileProhibitedAttributeRestriction(XElement complex, XElement attribute, NativeDeclaration root)
@@ -2608,7 +2758,8 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
-            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false, bool localContentUnique = false)
+            bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false, bool localContentUnique = false,
+            (int Minimum, int Maximum)? singletonSequenceBounds = null)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -2637,7 +2788,8 @@ internal sealed partial class NativeDecimalSchema
                 if (CompileElementReference(local, allowComplex: true, allowExtendedSequence: allowExtended,
                     allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
                     allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey,
-                    allowQualifiedTableUnique: qualifiedTableUnique) is { } reference)
+                    allowQualifiedTableUnique: qualifiedTableUnique,
+                    singletonSequenceBounds: singletonSequenceBounds) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -2647,8 +2799,8 @@ internal sealed partial class NativeDecimalSchema
                 var ns = Form(local, "form", defaultForm) == "qualified" ? targetNamespace : "";
                 var expandedName = XName.Get(name, ns);
                 var duplicate = !names.Add(expandedName);
-                var min = Occurs(local, "minOccurs", 1);
-                var max = SequenceMaximum(local, allowExtended);
+                var min = singletonSequenceBounds?.Minimum ?? Occurs(local, "minOccurs", 1);
+                var max = singletonSequenceBounds?.Maximum ?? SequenceMaximum(local, allowExtended);
                 Require(min <= ScalarSequenceOccurrenceLimit && max >= 1 && min <= max &&
                     (allowExtended || max <= ScalarSequenceOccurrenceLimit),
                     "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -2952,6 +3104,7 @@ internal sealed partial class NativeDecimalSchema
                 (child.MaxOccurs <= ScalarSequenceOccurrenceLimit ? child.MaxOccurs : ExtendedSequenceCapacity(plan.Root.Type));
             nodes += assessedMaximum * budget.Nodes;
             scalars += assessedMaximum * (plan.extendedComplexCapacity is null ? budget.Scalars : Math.Max(1, budget.Scalars));
+            if (plan.boundedInnerSeries) scalars = Math.Min(scalars, ScalarSequenceOccurrenceLimit);
             depth = Math.Max(depth, 1 + budget.Depth);
             attributes += assessedMaximum * budget.Attributes;
             Require(nodes <= 64 && depth <= depthLimit && attributes <= 64 &&
@@ -3143,6 +3296,21 @@ internal sealed partial class NativeDecimalSchema
 
         var index = 0;
         if (plan.sharedSequenceBudget) plan.CheckSharedSequenceBudget(nodes, cancellationToken);
+        if (plan.boundedInnerSeries)
+        {
+            Require(nodes.Length <= plan.extendedComplexCapacity,
+                "Repeated inner owner capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var leafCount = 0;
+            foreach (var leaf in nodes.SelectMany(owner => owner.Elements()).SelectMany(container => container.Elements()))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                Require(!leaf.HasElements && leaf.Attributes().All(attribute => attribute.IsNamespaceDeclaration),
+                    "Repeated inner sequence admits only text leaves without application attributes.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(++leafCount <= ScalarSequenceOccurrenceLimit,
+                    "Repeated inner sequence value capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            }
+        }
         if (plan.boundedStringTable)
             Require(nodes.Length <= 2 * ScalarSequenceOccurrenceLimit &&
                 nodes.Count(node => node.Name == plan.Children[0].ExpandedName) <= ScalarSequenceOccurrenceLimit &&

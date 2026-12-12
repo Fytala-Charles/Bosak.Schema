@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.28  | 09-12-2026     | Permit a bounded repeat of an empty local attribute-key owner.                           |
 //                      | Charles Korthout | 0.29  | 09-12-2026     | Admit the bounded anonymous qualified table for standalone unique.                        |
 //                      | Charles Korthout | 0.30  | 12-12-2026     | Admit a sole required repetition of the bounded date restriction.                       |
+//                      | Charles Korthout | 0.31  | 12-12-2026     | Bind group or particle repetition for the bounded inner owner.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -141,7 +142,8 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false,
+   (int Minimum, int Maximum)? singletonSequenceBounds = null)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -158,15 +160,18 @@ internal sealed partial class NativeDecimalSchema
    NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!plan.HasRootIdentityConstraint,"References to global identity constraints are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
-  Require(!plan.sharedSequenceBudget,"References to global shared occurrence are outside the profile.",
+  Require(!plan.sharedSequenceBudget && !plan.boundedInnerSeries,"References to global shared occurrence are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
   var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-  var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
+  Require(singletonSequenceBounds is null || allowExtendedComplex && members.IsEmpty && plan.boundedInnerOwner,
+   "Repeated singleton reference group requires the admitted inner owner.",NativeDecimalUnsupportedReason.DeclarationShape);
+  var min=singletonSequenceBounds?.Minimum ?? Occurs(source,"minOccurs",1);
+  var max=singletonSequenceBounds?.Maximum ?? SequenceMaximum(source,allowExtendedSequence);
   var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
-       min == 1 && plan.inlineDateRestriction) ||
+       min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
