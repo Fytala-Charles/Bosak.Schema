@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.20  | 12-12-2026     | Verify isolated and combined bounded inner-owner assertions.                              |
 //                      | Charles Korthout | 0.21  | 12-12-2026     | Verify finite named restrictions and inherited assertions.                               |
 //                      | Charles Korthout | 0.22  | 12-12-2026     | Verify unbounded named restriction occurrence and assessment budgets.                   |
+//                      | Charles Korthout | 0.23  | 12-12-2026     | Verify omitted attribute types on the finite temporal reference owners.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -171,6 +172,50 @@ public sealed class NativeStrictSuffixConsumerTests
         baseParticle.SetAttributeValue("maxOccurs", "4");
         derivedParticle.SetAttributeValue("maxOccurs", "unbounded");
         AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks omitted attribute types on each finite temporal reference owner.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteTemporalReferencesWithImplicitAttributes(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:element name="doc"><xs:complexType>
+                <xs:sequence><xs:element ref="event" maxOccurs="4"/></xs:sequence>
+                <xs:attribute name="type" type="xs:string"/>
+              </xs:complexType></xs:element>
+              <xs:element name="event"><xs:complexType>
+                <xs:sequence><xs:element ref="when"/></xs:sequence>
+                <xs:attribute name="type" type="xs:string"/>
+              </xs:complexType></xs:element>
+              <xs:element name="when" type="temporal"/>
+              <xs:simpleType name="temporal">
+                <xs:union memberTypes="xs:date xs:time xs:dateTime xs:gYearMonth"/>
+              </xs:simpleType>
+            </xs:schema>
+            """;
+        const string xml = """<doc type="  date  "><event type=" time "><when>2010-10</when></event><event><when>12:12:12</when></event></doc>""";
+        var source = XElement.Parse(schema);
+        var xs = source.Name.Namespace;
+        var attributes = source.Descendants(xs + "attribute").ToArray();
+        for (var mask = 1; mask <= 3; mask++)
+        {
+            attributes[0].SetAttributeValue("type", (mask & 1) == 0 ? "xs:string" : null);
+            attributes[1].SetAttributeValue("type", (mask & 2) == 0 ? "xs:string" : null);
+            var candidate = source.ToString();
+            AssertNestedSequence(candidate, xml, "Valid", catalog);
+            AssertNestedSequence(candidate, "<doc><event><when>Halloween</when></event></doc>", "Invalid", catalog);
+            AssertNestedSequence(candidate, "<doc/>", "Invalid", catalog);
+        }
+
+        attributes[1].SetAttributeValue("inheritable", "true");
+        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+        attributes[1].SetAttributeValue("inheritable", null);
+        source.Descendants(xs + "element").Single(e => (string?)e.Attribute("name") == "when").SetAttributeValue("type", "xs:string");
+        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """

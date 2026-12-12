@@ -1,3 +1,7 @@
+## Implicit attribute types on temporal reference owners - 12 December 2026
+
+The local candidate qualifies omitted attribute types on the isolated finite `cta0015` reference owners. The original cases still require inheritable uses, alternative selection and the unbounded reference. [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
 ## Unbounded named anyType restriction - 12 December 2026
 
 The local candidate admits the unchanged `d4_3_15v10` fixture through both compilation routes and assessment facades. The unbounded maximum is preserved in the named restriction check. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)

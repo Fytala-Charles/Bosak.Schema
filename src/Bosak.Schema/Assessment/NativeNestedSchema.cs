@@ -195,6 +195,7 @@
 //                      | Charles Korthout | 0.179 | 12-12-2026     | Preserve original uses in a bounded named sequence restriction.                          |
 //                      | Charles Korthout | 0.180 | 12-12-2026     | Carry finite base and derived assertions into the named root plan.                       |
 //                      | Charles Korthout | 0.181 | 12-12-2026     | Budget the unbounded anyType particle in a named sequence restriction.                 |
+//                      | Charles Korthout | 0.182 | 12-12-2026     | Retain implicit attribute types on the finite temporal reference owners.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1802,9 +1803,25 @@ internal sealed partial class NativeDecimalSchema
             var innerAssertions = boundedImplicitAttributes && tail.Assertions.Length != 0
                 ? CompileBoundedInnerAssertions(tail.Assertions, children[0], targetNamespace, assertionNamespace, cancellationToken)
                 : null;
+            var allowImplicitReferenceAttribute = targetNamespace.Length == 0 &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                schema.Attribute("defaultAttributes") is null && !root.Type.MixedContent && !root.IsNillable &&
+                sequence.Name == Xs + "sequence" && locals is [var reference] &&
+                reference.Parent == sequence && reference.Attribute("ref") is not null &&
+                tail.Wildcard is null && tail.Assertions.Length == 0 && tail.Uses is [var implicitUse] &&
+                implicitUse.Name == Xs + "attribute" && implicitUse.Attribute("type") is null &&
+                implicitUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "use" || a.Name == "form") &&
+                Elements(implicitUse).Count == 0 &&
+                Collapse((string?)implicitUse.Attribute("use") ?? "optional") == "optional" &&
+                children is [{ MinOccurs: 1, MaxOccurs: <= ScalarSequenceOccurrenceLimit } referenced] &&
+                referenced.SubstitutionMembers.IsEmpty &&
+                (IsTemporalUnionReference(referenced) ||
+                    referenced.Container is { Children: [var temporalTerminal], AttributeUses.Length: 1 } eventOwner &&
+                    eventOwner.AttributeUses[0] is { MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } &&
+                    IsTemporalUnionReference(temporalTerminal));
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
                 decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable,
-                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes);
+                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes || allowImplicitReferenceAttribute);
             var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
                 locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
                 !root.Type.MixedContent &&
@@ -2967,6 +2984,16 @@ internal sealed partial class NativeDecimalSchema
             SingletonLocal(use) && use.MinOccurs == 1 && use.Container is null &&
             use.Type.Name == "string" && use.Type.NamespaceUri == Xs.NamespaceName;
     }
+
+    private static bool IsTemporalUnionReference(NativeDeclaration use) =>
+        !ReferenceEquals(use, use.CanonicalDeclaration) && use.Container is null &&
+        use is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
+        use.SubstitutionMembers.IsEmpty && use.Type.CompoundFacets?.HasFacets != true &&
+        use.Type is { IsUnion: true, Name: not null, UnionMembers: [var date, var time, var dateTime, var yearMonth] } &&
+        date.NamespaceUri == Xs.NamespaceName && date.Name == "date" &&
+        time.NamespaceUri == Xs.NamespaceName && time.Name == "time" &&
+        dateTime.NamespaceUri == Xs.NamespaceName && dateTime.Name == "dateTime" &&
+        yearMonth.NamespaceUri == Xs.NamespaceName && yearMonth.Name == "gYearMonth";
 
     private static int ExtendedSequenceCapacity(NativeType ownerType) =>
         ScalarSequenceOccurrenceLimit - (ownerType.MixedContent ? 1 : 0);

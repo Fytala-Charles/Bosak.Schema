@@ -1,3 +1,7 @@
+## Implicit attribute types on temporal reference owners - 12 December 2026
+
+A single optional local attribute on each qualified finite temporal reference owner can omit its type. Assessment keeps the original declaration, assigns canonical `xs:anySimpleType`, and preserves untyped lexical values and attribute absence. [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
 ## Unbounded named anyType restriction - 12 December 2026
 
 Native assessment supports the unbounded form of the qualified sole local anyType particle in a named restriction. It applies the existing 16-occurrence limit and dynamic lax value and input ceilings. Undeclared nested payload still requires projection. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
