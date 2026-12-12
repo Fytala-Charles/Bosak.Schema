@@ -454,3 +454,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/NEXT-OPEN-CONTENT-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/OPEN00[169]-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/OPEN016-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/D4-3-15V10-UNBOUNDED-*.json -text whitespace=cr-at-eol

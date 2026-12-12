@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Preflight the unbounded particle in the original `d4_3_15v10` restriction against the assessment budget. [Finite checkpoint](docs/schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
+2. Qualify bounded assessment for the original unbounded `d4_3_15v10` particle and enforce restriction compatibility. [Preflight](docs/schema-rc-readiness/D4-3-15V10-UNBOUNDED-PREFLIGHT.md)
 3. Isolate finite references and inherited attributes for the `cta0015` type-alternative route.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
