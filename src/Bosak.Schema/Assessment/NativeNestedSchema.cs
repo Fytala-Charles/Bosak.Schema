@@ -184,6 +184,10 @@
 //                      | Charles Korthout | 0.168 | 10-12-2026     | Assess the named interleaved all extension under a singleton local owner.                |
 //                      | Charles Korthout | 0.169 | 10-12-2026     | Compile a named closed all restriction of a lax interleaved all base.                   |
 //                      | Charles Korthout | 0.170 | 10-12-2026     | Assess the named closed all restriction under a singleton local owner.                  |
+//                      | Charles Korthout | 0.171 | 11-12-2026     | Compile bounded inline lax suffix sequences.                                             |
+//                      | Charles Korthout | 0.172 | 12-12-2026     | Route a sole inline all group to bounded lax suffix compilation.                         |
+//                      | Charles Korthout | 0.173 | 12-12-2026     | Compile a bounded inline restriction of a singleton date sequence.                       |
+//                      | Charles Korthout | 0.174 | 12-12-2026     | Bind one date castability assertion to the inline restricted owner.                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -401,6 +405,7 @@ internal sealed partial class NativeDecimalSchema
             ? int.MaxValue : Occurs(element, "maxOccurs", 1);
 
     internal bool NestedProfile { get; private set; }
+    private bool inlineDateRestriction { get; init; }
 
     private static XElement? NamedSequenceRestriction(XElement type) =>
         type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
@@ -573,6 +578,11 @@ internal sealed partial class NativeDecimalSchema
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (HasBoundedStrictCatalogChoice(schema)) return true;
+        if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
+            element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
+                .Element(Xs + "restriction")?.Element(Xs + "sequence") is { } sequence &&
+            ReadSingletonDateParticle(sequence) is not null))
+            return true;
         if (schema.Descendants(Xs + "element").Any(IsAnyTypeElement) ||
             schema.Elements(Xs + "element").Any(e => e.Attribute("substitutionGroup") is not null ||
                 e.Attribute("block") is not null || e.Attribute("final") is not null)) return true;
@@ -1212,6 +1222,23 @@ internal sealed partial class NativeDecimalSchema
             if (complex.Element(Xs + "openContent") is { } openContent)
             {
                 var openMembers = Elements(complex);
+                if (openMembers is [var firstOpen, var inlineAll] && firstOpen == openContent &&
+                    inlineAll.Name == Xs + "all" && complex.Parent?.Name == Xs + "element" &&
+                    complex.Parent.Parent == schema &&
+                    Elements(schema).Count(member => member.Name != Xs + "defaultOpenContent") == 1 &&
+                    Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                {
+                    Attributes(complex);
+                    Attributes(openContent, "mode");
+                    Require(schema.Attribute("defaultAttributes") is null,
+                        "Inline open all requires a schema without default attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var wildcard = CompileLaxInterleaveWildcard(openContent, targetNamespace);
+                    Require(Elements(Single(openContent, "any")).Count == 0,
+                        "Inline open all requires a bare lax wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    return TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
+                        decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
+                        suffix: new NativeSuffixOpenContent(wildcard), inlineLaxSuffix: true)!;
+                }
                 if (complex.Parent == schema && complex.Attribute("name") is not null)
                 {
                     var mode = Collapse((string?)openContent.Attribute("mode") ?? "interleave");
@@ -1292,7 +1319,40 @@ internal sealed partial class NativeDecimalSchema
                 Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                     Elements(schema).Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
                     openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
-                    "Interleave owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    "Inline open content owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+                if (Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                {
+                    Require(schema.Attribute("defaultAttributes") is null,
+                        "Inline suffix requires a schema without default attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(openContent, "mode", "id");
+                    if (openContent.Attribute("id") is { } id)
+                        _ = ReadSchemaMetadataId(id, "Invalid open-content ID.");
+                    var wildcard = Single(openContent, "any");
+                    Attributes(wildcard, "namespace", "processContents");
+                    var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+                    Require(suffixConstraint.IsLax && Elements(wildcard).Count == 0,
+                        "Inline suffix requires a bare lax wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(openMembers[1]);
+                    var suffixParticles = Elements(openMembers[1]);
+                    Require(suffixParticles.Count > 0 && suffixParticles.All(p =>
+                        p.Name == Xs + "element" && IsAnyTypeElement(p) &&
+                        p.Attribute("ref") is null && Elements(p).Count == 0),
+                        "Inline suffix requires local anyType particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    foreach (var particle in suffixParticles)
+                        Attributes(particle, "name", "type", "form", "minOccurs", "maxOccurs");
+                    var suffixChildren = CompileParticles(suffixParticles.ToArray());
+                    Require(suffixChildren.All(child => child.MaxOccurs == 1 &&
+                        !suffixConstraint.AllowsName(child.ExpandedName, false)) &&
+                        suffixChildren.Select(child => child.ExpandedName).Distinct().Count() == suffixChildren.Length,
+                        "Inline suffix requires distinct singleton particles disjoint from the wildcard.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    return new NativeDecimalSchema(root, suffixChildren, [], limits)
+                    {
+                        NestedProfile = true,
+                        StrictSuffix = new NativeSuffixOpenContent(suffixConstraint)
+                    };
+                }
+
                 Attributes(openContent, "mode");
                 Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "interleave",
                     "Only explicit interleave is supported on this owner.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -1419,6 +1479,13 @@ internal sealed partial class NativeDecimalSchema
                 return CompileProhibitedAttributeRestriction(complex, prohibited, root);
             if (members is [var restrictedContent] && NamedSequenceRestriction(complex) is { } restriction)
                 return CompileSequenceRestriction(complex, restrictedContent, restriction, root);
+            if (targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                members is [var dateContent] && dateContent.Name == Xs + "complexContent" &&
+                Elements(dateContent) is [var dateRestriction] && dateRestriction.Name == Xs + "restriction" &&
+                dateRestriction.Element(Xs + "sequence") is { } dateSequence &&
+                ReadSingletonDateParticle(dateSequence) is { } dateParticle)
+                return CompileInlineDateRestriction(complex, dateContent, dateRestriction, dateSequence, dateParticle, root);
             if (members is [var content] && content.Name == Xs + "complexContent" &&
                 content.Element(Xs + "extension")?.Element(Xs + "assert") is not null)
                 return CompileAssertionExtension(complex, content, root);
@@ -1843,6 +1910,46 @@ internal sealed partial class NativeDecimalSchema
                 "The strict wildcard prefix requires exactly one occurrence.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             return CompileParticles([element]);
+        }
+
+        NativeDecimalSchema CompileInlineDateRestriction(XElement complex, XElement content, XElement restriction,
+            XElement sequence, XElement particle, NativeDeclaration root)
+        {
+            Attributes(complex);
+            Attributes(content);
+            Attributes(restriction, "base");
+            Attributes(sequence);
+            Attributes(particle, "name", "type", "form");
+            var members = Elements(restriction);
+            Require(members[0] == sequence && (members.Count == 1 ||
+                members.Count == 2 && members[1].Name == Xs + "assert"),
+                "Inline date restriction admits one sequence and an optional assertion.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            if (members.Count == 2) CompileRootDateCastability(members[1]);
+            Require(!root.IsNillable && !HasValueConstraint(complex.Parent!),
+                "Inline date restriction requires a non-nillable owner without a value constraint.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var baseName = ResolveTypeName(restriction, "base");
+            Require(definitions.TryGetValue(baseName, out var definition) && definition.Parent == schema &&
+                Elements(definition) is [var baseSequence] && ReadSingletonDateParticle(baseSequence) is { } baseParticle &&
+                baseSequence.Attributes().All(a => a.IsNamespaceDeclaration) &&
+                baseParticle.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form"),
+                "Inline date restriction requires a named bare singleton date sequence.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var basis = Resolve(baseName);
+            var children = CompileParticles([particle]);
+            Require(basis.Children is [{ } baseChild] && basis.AttributeUses.IsEmpty &&
+                !basis.Root.Type.MixedContent && basis.AttributeWildcard is null &&
+                ReferenceEquals(children[0].Type, baseChild.Type),
+                "Inline date restriction requires the original built-in date type.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            Check(children[0].ExpandedName == basis.Children[0].ExpandedName,
+                "Inline date restriction changes the base particle name.");
+            var type = new NativeType(null, true, root.Type.NamespaceUri, baseName: baseName,
+                derivationBase: basis.Root.Type, isComplexRestriction: true);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs,
+                root.MaxOccurs, root.NamespaceUri), children, [], limits)
+                { NestedProfile = true, inlineDateRestriction = true, rootDateCastability = members.Count == 2 };
         }
 
         NativeDecimalSchema CompileSequenceRestriction(XElement complex, XElement content, XElement restriction, NativeDeclaration root)
@@ -2702,6 +2809,12 @@ internal sealed partial class NativeDecimalSchema
 
     private static int ExtendedSequenceCapacity(NativeType ownerType) =>
         ScalarSequenceOccurrenceLimit - (ownerType.MixedContent ? 1 : 0);
+
+    private static XElement? ReadSingletonDateParticle(XElement sequence) =>
+        sequence.Name == Xs + "sequence" && Elements(sequence) is [var particle] &&
+        particle.Name == Xs + "element" && particle.Attribute("ref") is null &&
+        particle.Attribute("type") is not null && ResolveTypeName(particle) == Xs + "date" &&
+        Elements(particle).Count == 0 ? particle : null;
 
     private const int PurchaseItemAssessmentCapacity = 2;
 

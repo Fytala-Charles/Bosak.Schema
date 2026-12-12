@@ -1,6 +1,21 @@
 # XSD 1.1 implementation coverage
 
-## Current conformance status (10 December 2026)
+## Current conformance status (12 December 2026)
+
+The local candidate matches the original `open009`, `open006` and
+`open016` pairs, the original `assert012` negative case and the original
+`assert016` positive case. Both facades match 16 of 35 broader sample cases,
+79 of 79 gap-focused cases, and 747 of 748 earlier cases.
+[Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md)
+
+## Conformance checkpoint (11 December 2026)
+
+The local inline lax suffix candidate matches the original `open001` pair.
+Both facades match 8 of 35 broader sample cases, 79 of 79 gap-focused cases,
+and 747 of 748 earlier cases. The signed release results below still apply.
+[Local qualification](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
+## Conformance checkpoint (10 December 2026)
 
 Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows within their recorded scope.
 

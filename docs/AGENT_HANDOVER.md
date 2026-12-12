@@ -1,6 +1,16 @@
 ## Current handover
 
-Last updated: 2026-12-09
+Last updated: 2026-12-12
+
+The isolated branch `feature/inline-lax-suffix` starts from upstream Schema main `89ada6988ed4a34bd1335900d9218a8f22d8a979`. It reuses the bounded nested sequence and suffix evaluator for the unchanged `open001` pair. Both native facades match both originals on direct and catalog compilation. The candidate is local and awaiting source review. [Scope and evidence](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
+The same branch now follows the `open009` preflight with bounded inline `all` counts and explicit and document-default suffix support. Both facades match both unchanged originals on direct and closed-catalog compilation. The two slices are local. [Preflight](schema-rc-readiness/OPEN009-PREFLIGHT.md) · [Adoption and verification](schema-rc-readiness/OPEN009-ADOPTION.md)
+
+The local suffix review found no blocking regression in the exercised scope. The subsequent `open006` slice reuses explicit interleave assessment after projecting a bounded source-document default, and `open016` preserves closed date simple content with an implicit attribute. Both original pairs match through both facades and compilation routes. [Review and follow-up replay](schema-rc-readiness/INLINE-SUFFIX-FOLLOW-UP.md) · [Interleave adoption](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date adoption](schema-rc-readiness/OPEN016-ADOPTION.md)
+
+The local `assert012` candidate qualifies the empty-owner implicit attribute pair and the bounded integer division assertion. Both facades match the unchanged negative fixture on both compilation routes. [Preflight and replay](schema-rc-readiness/ASSERT012-PREFLIGHT.md) · [Adoption](schema-rc-readiness/ASSERT012-ADOPTION.md)
+
+The local `assert012` review passed 15 focused package tests. Both facades agreed on 76 follow-up observations. The subsequent `assert016` candidate qualifies the restricted date owner, repeated reference and assertion context. The next preflight isolates the repeated inner group used by `assert005`. [Review and ranked evidence](schema-rc-readiness/ASSERTION-CTA-FOLLOW-UP.md) · [Date assertion adoption](schema-rc-readiness/ASSERT016-ADOPTION.md)
 
 The isolated local attribute-key candidate now rejects the original idG009 instance for its missing attribute. The source matches 56/79 gap-focused cases and preserves all earlier outcomes. The signed beta.10 publication baseline remains a separate package checkpoint. [Source replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-RC-REPLAY.json)
 

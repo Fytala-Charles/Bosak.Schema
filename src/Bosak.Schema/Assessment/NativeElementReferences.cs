@@ -40,6 +40,7 @@
 //                      | Charles Korthout | 0.27  | 09-12-2026     | Permit a bounded repeated anyType reference for the typed self-unique only.              |
 //                      | Charles Korthout | 0.28  | 09-12-2026     | Permit a bounded repeat of an empty local attribute-key owner.                           |
 //                      | Charles Korthout | 0.29  | 09-12-2026     | Admit the bounded anonymous qualified table for standalone unique.                        |
+//                      | Charles Korthout | 0.30  | 12-12-2026     | Admit a sole required repetition of the bounded date restriction.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -164,7 +165,8 @@ internal sealed partial class NativeDecimalSchema
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
   var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
-   (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan)) ||
+   (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
+       min == 1 && plan.inlineDateRestriction) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||

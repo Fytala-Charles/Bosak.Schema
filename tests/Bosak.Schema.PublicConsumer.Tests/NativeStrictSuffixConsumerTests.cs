@@ -22,6 +22,12 @@
 //                      | Charles Korthout | 0.9   | 10-12-2026     | Verify wildcard placement and attribution in named all interleave.                      |
 //                      | Charles Korthout | 0.10  | 10-12-2026     | Verify nested interleaved extension and child facts through both facades.                |
 //                      | Charles Korthout | 0.11  | 10-12-2026     | Verify closed restriction under its nested owner through both facades.                   |
+//                      | Charles Korthout | 0.12  | 11-12-2026     | Verify the bounded inline lax suffix on both facades.                                    |
+//                      | Charles Korthout | 0.13  | 12-12-2026     | Verify bounded inline all suffix counts and document defaults.                           |
+//                      | Charles Korthout | 0.14  | 12-12-2026     | Verify explicit and implicit document-default interleave.                                |
+//                      | Charles Korthout | 0.15  | 12-12-2026     | Verify closed date simple content under a document suffix.                               |
+//                      | Charles Korthout | 0.16  | 12-12-2026     | Verify implicit empty-owner attributes and bounded division assertions.                 |
+//                      | Charles Korthout | 0.17  | 12-12-2026     | Verify date restrictions, bounded references and assertion context.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -33,6 +39,401 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Checks bounded strict suffix validation and original typed reads through both facades.</summary>
 public sealed class NativeStrictSuffixConsumerTests
 {
+    /// <summary>Qualifies the restricted date owner apart from references and assertions.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void InlineDateRestrictionOwner(bool catalog)
+    {
+        var source = LoadAssert016();
+        var xs = source.Name.Namespace;
+        source.Elements(xs + "element").Single(e => (string?)e.Attribute("name") == "doc").Remove();
+        source.Descendants(xs + "assert").Single().Remove();
+        AssertDateSequence(source.ToString(), "<temp><d>2008-07-01</d></temp>", "Valid", catalog, [0]);
+        AssertDateSequence(source.ToString(), "<temp><d>2008-07-33</d></temp>", "Invalid", catalog);
+        AssertDateSequence(source.ToString(), "<temp><other>2008-07-01</other></temp>", "Invalid", catalog);
+        source.Descendants(xs + "restriction").Single().Descendants(xs + "element").Single()
+            .SetAttributeValue("name", "other");
+        AssertDateSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
+
+    /// <summary>Qualifies repeated references independently of assertion evaluation.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void InlineDateRestrictionRepeatedReference(bool catalog)
+    {
+        var source = LoadAssert016();
+        source.Descendants(source.Name.Namespace + "assert").Single().Remove();
+        var schema = source.ToString();
+        const string occurrence = "<temp><d>2008-07-01</d></temp>";
+        AssertDateSequence(schema, $"<doc>{occurrence}{occurrence}</doc>", "Valid", catalog, [1, 0]);
+        AssertDateSequence(schema, "<doc/>", "Invalid", catalog);
+        AssertDateSequence(schema, $"<doc>{string.Concat(Enumerable.Repeat(occurrence, 16))}</doc>",
+            "Valid", catalog, [15, 0]);
+        AssertDateSequence(schema, $"<doc>{string.Concat(Enumerable.Repeat(occurrence, 17))}</doc>",
+            "Unsupported", catalog);
+    }
+
+    /// <summary>Checks the date cast's owner context and the unchanged assert016 fixture.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void InlineDateRestrictionAssertion(bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions");
+        var schema = File.ReadAllText(Path.Combine(fixture, "assert016.xsd"));
+        var original = File.ReadAllText(Path.Combine(fixture, "assert016.v1.xml"));
+        AssertDateSequence(schema, original, "Valid", catalog, [1, 0], dateYear: 2010);
+
+        var source = LoadAssert016();
+        var xs = source.Name.Namespace;
+        source.Elements(xs + "element").Single(e => (string?)e.Attribute("name") == "doc").Remove();
+        var assertion = source.Descendants(xs + "assert").Single();
+        assertion.SetAttributeValue(XNamespace.Xmlns + "types", xs.NamespaceName);
+        assertion.SetAttributeValue("test", ". castable as types:date");
+        AssertDateSequence(source.ToString(), "<temp> <d>2008-07-01Z</d> </temp>", "Valid", catalog, [0]);
+        AssertDateSequence(source.ToString(), "<temp><d>2008-07-33</d></temp>", "Invalid", catalog);
+        assertion.SetAttributeValue(XNamespace.Xmlns + "types", "urn:not-schema");
+        AssertDateSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+    }
+
+    private static XElement LoadAssert016() =>
+        XElement.Load(Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions", "assert016.xsd"));
+
+    private static void AssertDateSequence(string schema, string xml, string expected, bool catalog,
+        int[]? datePath = null, bool compileOnly = false, long dateYear = 2008)
+    {
+        const string schemaUri = "https://example.test/date-sequence.xsd";
+        var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [schemaUri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var compiled = catalog ? NativeSchemaSession.Create(schemaUri, sources, options)
+            : NativeSchemaSession.Create(schema, options);
+        var dataCompiled = catalog ? NativeSchemaNodeDataSession.Create(schemaUri, sources, options)
+            : NativeSchemaNodeDataSession.Create(schema, options);
+        using var session = compiled.Value;
+        using var dataSession = dataCompiled.Value;
+        Assert.Equal(compileOnly ? expected : "Valid", compiled.Outcome.ToString());
+        Assert.Equal(compileOnly ? expected : "Valid", dataCompiled.Outcome.ToString());
+        if (compileOnly) return;
+
+        var assessed = session!.Assess(xml, context);
+        var dataAssessed = dataSession!.Assess(xml, context);
+        using var document = assessed.Value;
+        using var dataDocument = dataAssessed.Value;
+        Assert.Equal(expected, assessed.Outcome.ToString());
+        Assert.Equal(expected, dataAssessed.Outcome.ToString());
+        if (expected != "Valid") return;
+
+        var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
+        Assert.True(XNode.DeepEquals(original, XElement.Parse(document!.ExportXml(), LoadOptions.PreserveWhitespace)));
+        Assert.True(XNode.DeepEquals(original, XElement.Parse(dataDocument!.ExportXml(), LoadOptions.PreserveWhitespace)));
+        if (datePath is not null)
+            Assert.Equal(dateYear, Assert.Single(dataDocument.ReadElementItems([..datePath])).DateValue.Year);
+    }
+
+    /// <summary>Qualifies the implicit attribute pair independent of assertion evaluation.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void EmptyAttributeAssertionWithoutAssertion(bool catalog)
+    {
+        var source = XElement.Load(Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions", "assert012.xsd"));
+        source.Descendants(source.Name.Namespace + "assert").Single().Remove();
+        var schema = source.ToString();
+        AssertInlineLaxSuffix(schema, """<temp x=" 0 " y="  raw  "/>""", "Valid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="bad"/>""", "Valid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp y="optional"/>""", "Invalid", catalog);
+    }
+
+    /// <summary>Checks the unchanged assert012 instance and independent arithmetic controls.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void EmptyAttributeAssertionDivision(bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "Assertions");
+        var schema = File.ReadAllText(Path.Combine(fixture, "assert012.xsd"));
+        AssertInlineLaxSuffix(schema, File.ReadAllText(Path.Combine(fixture, "assert012.n1.xml")), "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="  +001  " y="  raw  "/>""", "Valid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="2"/>""", "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="-1"/>""", "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="-0"/>""", "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="1.0"/>""", "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp y="missing required x"/>""", "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, """<temp x="1"><child/></temp>""", "Invalid", catalog);
+        AssertInlineLaxSuffix(schema, $"<temp x=\"{new string('1', 257)}\"/>", "Unsupported", catalog);
+        var rebound = schema.Replace("xs:integer(@x)", "types:integer(@x)", StringComparison.Ordinal)
+            .Replace("<xs:assert ", """<xs:assert xmlns:types="http://www.w3.org/2001/XMLSchema" """, StringComparison.Ordinal);
+        AssertInlineLaxSuffix(rebound, """<temp x="1"/>""", "Valid", catalog);
+    }
+
+    /// <summary>Assesses unchanged open016 fixtures through both assessment facades.</summary>
+    /// <param name="caseName">Original fixture name.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData("open016.v1.xml", "Valid", false)]
+    [InlineData("open016.n1.xml", "Invalid", false)]
+    [InlineData("open016.v1.xml", "Valid", true)]
+    [InlineData("open016.n1.xml", "Invalid", true)]
+    public void ClosedDateSimpleContentOpen016(string caseName, string expected, bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
+        AssertClosedDateSimpleContent(File.ReadAllText(Path.Combine(fixture, "open016.xsd")),
+            File.ReadAllText(Path.Combine(fixture, caseName)), expected, catalog);
+    }
+
+    /// <summary>Checks an implicit attribute independent of the schema default and rejects a bad date.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ClosedDateSimpleContentControls(bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix", "open016.xsd");
+        var defaultSchema = XElement.Load(fixture);
+        var schema = new XElement(defaultSchema);
+        schema.Element(schema.Name.Namespace + "defaultOpenContent")!.Remove();
+        AssertClosedDateSimpleContent(schema.ToString(), """<doc evidence="  raw  ">2009-12-12</doc>""", "Valid", catalog);
+        AssertClosedDateSimpleContent(schema.ToString(), "<doc>2009-12-12</doc>", "Valid", catalog);
+        AssertClosedDateSimpleContent(schema.ToString(), "<doc>2009-02-31</doc>", "Invalid", catalog);
+        defaultSchema.Element(defaultSchema.Name.Namespace + "defaultOpenContent")!.SetAttributeValue("appliesToEmpty", "true");
+        AssertClosedDateSimpleContent(defaultSchema.ToString(), "<doc>2009-12-12</doc>", "Valid", catalog);
+        AssertClosedDateSimpleContent(defaultSchema.ToString(),
+            """<doc>2009-12-12<x xmlns="http://open.com/"/></doc>""", "Invalid", catalog);
+    }
+
+    private static void AssertClosedDateSimpleContent(string schema, string xml, string expected, bool catalog)
+    {
+        const string schemaUri = "https://example.test/date-content.xsd";
+        var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [schemaUri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var compiled = catalog ? NativeSchemaSession.Create(schemaUri, sources, options)
+            : NativeSchemaSession.Create(schema, options);
+        var dataCompiled = catalog ? NativeSchemaNodeDataSession.Create(schemaUri, sources, options)
+            : NativeSchemaNodeDataSession.Create(schema, options);
+        Assert.Equal("Valid", compiled.Outcome.ToString());
+        Assert.Equal("Valid", dataCompiled.Outcome.ToString());
+        using var session = Assert.IsType<NativeSchemaSession>(compiled.Value);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(dataCompiled.Value);
+        var assessed = session.Assess(xml, context);
+        var dataAssessed = dataSession.Assess(xml, context);
+        using var document = assessed.Value;
+        using var dataDocument = dataAssessed.Value;
+        Assert.Equal(expected, assessed.Outcome.ToString());
+        Assert.Equal(expected, dataAssessed.Outcome.ToString());
+        if (expected != "Valid") return;
+
+        var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
+        Assert.True(XNode.DeepEquals(original, XElement.Parse(document!.ExportXml(), LoadOptions.PreserveWhitespace)));
+        Assert.True(XNode.DeepEquals(original, XElement.Parse(dataDocument!.ExportXml(), LoadOptions.PreserveWhitespace)));
+        Assert.Equal(NativeScalarKind.Date, Assert.Single(document.ReadRootItems()).Kind);
+        Assert.Equal(NativeScalarKind.Date, Assert.Single(dataDocument.ReadElementItems([])).Kind);
+        if (original.Attribute("evidence") is { } evidence)
+        {
+            Assert.Equal(evidence.Value, Assert.Single(document.ReadAttributeItems(0)).StringValue);
+            Assert.Equal(evidence.Value, Assert.Single(dataDocument.ReadAttributeItems([], "", "evidence")).StringValue);
+        }
+        else
+            Assert.Equal(0, document.AttributeCount);
+    }
+
+    /// <summary>Assesses unchanged open006 fixtures on the direct and catalog routes.</summary>
+    /// <param name="caseName">Original fixture name.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData("open006.v1.xml", "Valid", false)]
+    [InlineData("open006.n1.xml", "Invalid", false)]
+    [InlineData("open006.v1.xml", "Valid", true)]
+    [InlineData("open006.n1.xml", "Invalid", true)]
+    public void DocumentDefaultInterleaveOpen006(string caseName, string expected, bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
+        AssertInlineLaxSuffix(File.ReadAllText(Path.Combine(fixture, "open006.xsd")),
+            File.ReadAllText(Path.Combine(fixture, caseName)), expected, catalog);
+    }
+
+    /// <summary>Checks omitted mode, wildcard placement and explicit precedence on both routes.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void DocumentDefaultInterleaveControls(bool catalog)
+    {
+        var fixture = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix", "open006.xsd");
+        var schema = File.ReadAllText(fixture).Replace(" mode=\"interleave\"", "", StringComparison.Ordinal);
+        AssertInlineLaxSuffix(schema, """<doc><x xmlns="http://open.com/">1</x><a/><b/><x xmlns="http://open.com/">2</x><c/></doc>""",
+            "Valid", catalog);
+        AssertInlineLaxSuffix(schema, """<doc><x xmlns="http://open.com/"/><b/></doc>""", "Invalid", catalog);
+        var explicitSchema = schema.Replace("<xs:complexType>", """
+            <xs:complexType>
+              <xs:openContent mode="interleave"><xs:any namespace="urn:override" processContents="lax"/></xs:openContent>
+            """, StringComparison.Ordinal);
+        AssertInlineLaxSuffix(explicitSchema, """<doc><x xmlns="urn:override"/><a/></doc>""", "Valid", catalog);
+        AssertInlineLaxSuffix(explicitSchema, """<doc><x xmlns="http://open.com/"/><a/></doc>""", "Invalid", catalog);
+    }
+
+    private const string InlineAllSuffixSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="doc">
+            <xs:complexType>
+              <xs:openContent mode="suffix"><xs:any namespace="urn:suffix" processContents="lax"/></xs:openContent>
+              <xs:all>
+                <xs:element name="a" maxOccurs="2"/>
+                <xs:element name="b" minOccurs="0"/>
+              </xs:all>
+            </xs:complexType>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks unordered member counts and the boundary of the inline lax suffix.</summary>
+    /// <param name="children">Instance children in document order.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    [Theory]
+    [InlineData("<a>1</a><b>2</b><a>3</a><x xmlns=\"urn:suffix\">4</x>", "Valid")]
+    [InlineData("<b/><a/><x xmlns=\"urn:suffix\"/>", "Valid")]
+    [InlineData("<a/>", "Valid")]
+    [InlineData("<a/><b/><a/><a/>", "Invalid")]
+    [InlineData("<b/><x xmlns=\"urn:suffix\"/>", "Invalid")]
+    [InlineData("<a/><x xmlns=\"urn:suffix\"/><a/>", "Invalid")]
+    [InlineData("<a/><x xmlns=\"urn:suffix\"/><b/>", "Invalid")]
+    public void InlineAllSuffixCounts(string children, string expected)
+        => AssertInlineLaxSuffix(InlineAllSuffixSchema, $"<doc>{children}</doc>", expected);
+
+    /// <summary>Checks the unchanged open009 instances through both source routes and facades.</summary>
+    /// <param name="caseName">Original fixture name.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData("open009.v1.xml", "Valid", false)]
+    [InlineData("open009.n1.xml", "Invalid", false)]
+    [InlineData("open009.v1.xml", "Valid", true)]
+    [InlineData("open009.n1.xml", "Invalid", true)]
+    public void InlineAllSuffixOpen009(string caseName, string expected, bool catalog)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
+        AssertInlineLaxSuffix(File.ReadAllText(Path.Combine(path, "open009.xsd")),
+            File.ReadAllText(Path.Combine(path, caseName)), expected, catalog);
+    }
+
+    /// <summary>Checks that an explicit inline suffix overrides the source default.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void InlineAllSuffixExplicitPrecedence(bool catalog)
+    {
+        var schema = InlineAllSuffixSchema.Replace("""<xs:element name="doc">""", """
+            <xs:defaultOpenContent mode="suffix" appliesToEmpty="false">
+              <xs:any namespace="urn:default" processContents="lax"/>
+            </xs:defaultOpenContent>
+            <xs:element name="doc">
+            """, StringComparison.Ordinal);
+        AssertInlineLaxSuffix(schema, """<doc><a/><x xmlns="urn:suffix"/></doc>""", "Valid", catalog);
+        AssertInlineLaxSuffix(schema, """<doc><a/><x xmlns="urn:default"/></doc>""", "Invalid", catalog);
+    }
+
+    private const string InlineLaxSuffixSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+          <xs:element name="doc">
+            <xs:complexType>
+              <xs:openContent mode="suffix"><xs:any namespace="http://open.com/" processContents="lax"/></xs:openContent>
+              <xs:sequence>
+                <xs:element name="a"/>
+                <xs:element name="b" minOccurs="0"/>
+                <xs:element name="c" minOccurs="0"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks that the declared sequence ends before lax wildcard assessment starts.</summary>
+    /// <param name="children">Instance children in document order.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    [Theory]
+    [InlineData("<a/><b/><c/><extra xmlns=\"http://open.com/\">42</extra>", "Valid")]
+    [InlineData("<a/><extra xmlns=\"http://open.com/\">42</extra>", "Valid")]
+    [InlineData("<a/><c/>", "Valid")]
+    [InlineData("<a/><extra xmlns=\"http://open.com/\"/><c/>", "Invalid")]
+    [InlineData("<extra xmlns=\"http://open.com/\"/>", "Invalid")]
+    [InlineData("<a/><extra xmlns=\"urn:outside\"/>", "Invalid")]
+    [InlineData("<a/><b/><b/>", "Invalid")]
+    public void InlineLaxSuffixSequence(string children, string expected)
+        => AssertInlineLaxSuffix(InlineLaxSuffixSchema, $"<doc>{children}</doc>", expected);
+
+    /// <summary>Assesses unchanged open001 fixtures through both assessment facades.</summary>
+    /// <param name="caseName">Original fixture name.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    [Theory]
+    [InlineData("open001.v1.xml", "Valid")]
+    [InlineData("open001.n1.xml", "Invalid")]
+    public void InlineLaxSuffixOpen001(string caseName, string expected)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "TestData", "StrictSuffix");
+        AssertInlineLaxSuffix(File.ReadAllText(Path.Combine(path, "open001.xsd")),
+            File.ReadAllText(Path.Combine(path, caseName)), expected);
+    }
+
+    /// <summary>Rejects malformed open-content IDs and collisions with annotation IDs.</summary>
+    /// <param name="id">Open-content ID value.</param>
+    /// <param name="annotation">Optional wrapper annotation with an ID.</param>
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("prefix:name", "")]
+    [InlineData(" shared ", "<xs:annotation id=\"shared\"/>")]
+    public void InlineLaxSuffixRejectsInvalidMetadata(string id, string annotation)
+    {
+        var schema = InlineLaxSuffixSchema.Replace("<xs:openContent mode=\"suffix\">",
+            $"<xs:openContent mode=\"suffix\" id=\"{id}\">{annotation}", StringComparison.Ordinal);
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        Assert.Equal("Invalid", NativeSchemaSession.Create(schema, options).Outcome.ToString());
+        Assert.Equal("Invalid", NativeSchemaNodeDataSession.Create(schema, options).Outcome.ToString());
+    }
+
+    private static void AssertInlineLaxSuffix(string schema, string xml, string expected, bool catalog = false)
+    {
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        const string schemaUri = "https://example.test/inline-suffix.xsd";
+        var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [schemaUri] = schema };
+        var compiled = catalog ? NativeSchemaSession.Create(schemaUri, sources, options)
+            : NativeSchemaSession.Create(schema, options);
+        var dataCompiled = catalog ? NativeSchemaNodeDataSession.Create(schemaUri, sources, options)
+            : NativeSchemaNodeDataSession.Create(schema, options);
+        Assert.Equal("Valid", compiled.Outcome.ToString());
+        Assert.Equal("Valid", dataCompiled.Outcome.ToString());
+        using var session = Assert.IsType<NativeSchemaSession>(compiled.Value);
+        using var dataSession = Assert.IsType<NativeSchemaNodeDataSession>(dataCompiled.Value);
+        var assessed = session.Assess(xml, context);
+        var dataAssessed = dataSession.Assess(xml, context);
+        using var document = assessed.Value;
+        using var dataDocument = dataAssessed.Value;
+        Assert.Equal(expected, assessed.Outcome.ToString());
+        Assert.Equal(expected, dataAssessed.Outcome.ToString());
+        if (expected == "Valid")
+        {
+            var original = XElement.Parse(xml, LoadOptions.PreserveWhitespace);
+            Assert.True(XNode.DeepEquals(original, XElement.Parse(document!.ExportXml(), LoadOptions.PreserveWhitespace)));
+            Assert.True(XNode.DeepEquals(original, XElement.Parse(dataDocument!.ExportXml(), LoadOptions.PreserveWhitespace)));
+            foreach (var (child, index) in original.Elements().Select((child, index) => (child, index)))
+            {
+                Assert.Equal(child.Value, Assert.Single(document.ReadScalarItems(index)).StringValue);
+                Assert.Equal(child.Value, Assert.Single(dataDocument.ReadElementItems([index])).StringValue);
+            }
+        }
+    }
+
     /// <summary>Assesses an interleaved extension declared on a singleton local sequence member.</summary>
     /// <param name="children">Children of the local member.</param>
     /// <param name="expected">Expected assessment result on both facades.</param>

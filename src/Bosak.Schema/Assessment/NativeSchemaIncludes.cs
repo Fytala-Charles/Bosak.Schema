@@ -76,6 +76,7 @@
 //                      | Charles Korthout | 0.62  | 09-12-2026     | Project one bare no-namespace global for the wildcard sequence tail.                     |
 //                      | Charles Korthout | 0.63  | 09-12-2026     | Preserve projected components in a bounded reciprocal import.                            |
 //                      | Charles Korthout | 0.64   | 10-12-2026     | Validate bounded selector unions in the original catalog namespace context. |
+//                      | Charles Korthout | 0.65   | 12-12-2026     | Route validated source-default open content before catalog flattening.                    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -643,7 +644,7 @@ internal sealed partial class NativeDecimalSchema
       redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), CompileNamedEmptyInterleave(basis, ns));
      members[members.IndexOf(basis)] = redefinition;
     }
-    var sourceDefault = allowImports ? ReadCatalogDefaultSuffix(members, ns, chameleon || simpleOnly || importReference) : null;
+    var sourceDefault = allowImports ? ReadCatalogDefaultOpenContent(members, ns, chameleon || simpleOnly || importReference) : null;
     foreach(var member in members)
     {
      if (sourceDefault is not null && member.Name == Xs + "defaultOpenContent") continue;
@@ -728,7 +729,7 @@ internal sealed partial class NativeDecimalSchema
             "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
        }
        var projected = CopyRedefineComponent(declaration);
-       if (sourceDefault is not null) ProjectCatalogDefaultSuffix(projected, sourceDefault);
+       if (sourceDefault is not null) ProjectCatalogDefaultOpenContent(projected, sourceDefault);
        nextRedefinition = new CatalogRedefinition(projected, chainedIntegerRedefine ? redefinition : null);
       }
       else Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -891,7 +892,7 @@ internal sealed partial class NativeDecimalSchema
      if (!ReferenceEquals(member, redefinition))
      {
       CopyNamespaceBindings(component, namespaceSources);
-      if (sourceDefault is not null) ProjectCatalogDefaultSuffix(component, sourceDefault);
+      if (sourceDefault is not null) ProjectCatalogDefaultOpenContent(component, sourceDefault);
      }
      var originalRestrictions = member.Descendants(Xs + "restriction").ToArray();
      var projectedRestrictions = component.Descendants(Xs + "restriction").ToArray();

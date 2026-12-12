@@ -13,11 +13,15 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation of isolated structural assertion prototype |
 //                      | Charles Korthout | 0.2   | 22-11-2026     | Adopt qualified bounded structural and empty-content semantics |
+//                      | Charles Korthout | 0.3   | 12-12-2026     | Assess a bounded integer cast and division comparison on an original attribute.         |
+//                      | Charles Korthout | 0.4   | 12-12-2026     | Cast the assertion owner's string value under the bounded date grammar.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
 
 using System.Collections.Immutable;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 internal sealed class NativeStructuralAssertion
@@ -78,6 +82,44 @@ internal sealed class NativeStructuralAssertion
 }
 internal sealed partial class NativeDecimalSchema
 {
+    private sealed record AttributeDivisionAssertion(XName Attribute, int Numerator, int Threshold);
+    private static readonly Regex AttributeDivisionPattern = new(
+        """\A[ \t\r\n]*(?<numerator>[0-9]{1,6})[ \t\r\n]+div[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):integer[ \t\r\n]*\([ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*\)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private AttributeDivisionAssertion? attributeDivisionAssertion;
+    private bool rootDateCastability { get; init; }
+    private static readonly Regex RootDateCastabilityPattern = new(
+        """\A[ \t\r\n]*\.[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):date[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+
+    private static void CompileRootDateCastability(XElement assertion)
+    {
+        Attributes(assertion, "test");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "Date assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var match = RootDateCastabilityPattern.Match(expression);
+        Require(Elements(assertion).Count == 0 && match.Success &&
+            assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs,
+            "Root date castability assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+    }
+
+    private static AttributeDivisionAssertion CompileAttributeDivision(XElement assertion, NativeDeclaration requiredUse)
+    {
+        Attributes(assertion, "test");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "Attribute assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var match = AttributeDivisionPattern.Match(expression);
+        Require(Elements(assertion).Count == 0 && match.Success &&
+            assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs &&
+            match.Groups["attribute"].Value == requiredUse.Name,
+            "Attribute division assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        var numerator = int.Parse(match.Groups["numerator"].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+        var threshold = int.Parse(match.Groups["threshold"].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+        Require(numerator > 0 && threshold > 0, "Attribute division requires positive literals.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
+        return new AttributeDivisionAssertion(requiredUse.ExpandedName, numerator, threshold);
+    }
+
     private ImmutableArray<NativeStructuralAssertion> structuralAssertions=[];
     internal ImmutableArray<NativeStructuralAssertion> StructuralAssertions=>structuralAssertions;
     private static bool IsStructuralAssertion(XElement element)
@@ -106,5 +148,20 @@ internal sealed partial class NativeDecimalSchema
     {
         var context=new NativeStructuralAssertion.Context(element.Name);
         foreach(var assertion in structuralAssertions){token.ThrowIfCancellationRequested();Check(assertion.Evaluate(context),"Structural assertion evaluated false.");}
+        if (rootDateCastability)
+        {
+            token.ThrowIfCancellationRequested();
+            _ = NativeDateParser.Parse(element.Value);
+        }
+        if (attributeDivisionAssertion is { } division)
+        {
+            token.ThrowIfCancellationRequested();
+            var value = element.Attribute(division.Attribute);
+            Check(value is not null, "Assertion attribute is missing.");
+            var divisor = NativeIntegerFacets.ParseValue(value!.Value, limits, NativeOutcome.Invalid);
+            Check(!divisor.IsZero, "Attribute division assertion divides by zero.");
+            Check(divisor.Sign > 0 && division.Numerator > divisor * division.Threshold,
+                "Attribute division assertion evaluated false.");
+        }
     }
 }

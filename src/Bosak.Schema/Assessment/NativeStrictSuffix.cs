@@ -28,6 +28,9 @@
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Project a source default onto a bare empty complex-content restriction.                  |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Share named empty interleave compilation with the original redefine base.               |
 //                      | Charles Korthout | 0.15  | 09-12-2026     | Refuse wildcard lookup beyond the projected foreign declaration.                          |
+//                      | Charles Korthout | 0.16  | 12-12-2026     | Project a source document lax suffix onto its sole inline all owner.                     |
+//                      | Charles Korthout | 0.17  | 12-12-2026     | Project bounded source-default lax interleave onto inline sequences.                     |
+//                      | Charles Korthout | 0.18  | 12-12-2026     | Keep sole inline date simple content closed under a lax schema suffix.                   |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -42,13 +45,18 @@ internal sealed partial class NativeDecimalSchema
         if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
 
         var emptyOwner = FindDefaultOpenContentEmptyOwner(globals);
-        if (emptyOwner is null && globals.Skip(1).Any(e => e.Name != Xs + "element" ||
+        var allOwner = globals.Count == 2 ? FindInlineDefaultAllOwner(globals[1]) : null;
+        var schemaDefault = globals[0];
+        var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
+        var interleaveOwner = mode == "interleave" && globals.Count == 2
+            ? FindInlineInterleaveDefaultOwner(globals[1]) : null;
+        var closedDateOwner = mode == "suffix" && globals.Count == 2 && FindInlineDateAttribute(globals[1]) is not null;
+        if (emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
+            globals.Skip(1).Any(e => e.Name != Xs + "element" ||
             e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
             return;
 
-        var schemaDefault = globals[0];
         Attributes(schemaDefault, "mode", "appliesToEmpty");
-        var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
         Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
         var appliesToEmpty = Collapse((string?)schemaDefault.Attribute("appliesToEmpty") ?? "false");
         Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
@@ -64,10 +72,74 @@ internal sealed partial class NativeDecimalSchema
             if (appliesToEmpty is "true" or "1" || ReadMixedContent(emptyOwner))
                 emptyOwner.AddAnnotation(new NativeSuffixOpenContent(constraint));
         }
+        if (allOwner is not null)
+        {
+            Require(mode == "suffix" && constraint.IsLax, "Inline all requires a lax schema suffix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            ProjectSuffix(allOwner, schemaDefault);
+        }
+        if (interleaveOwner is not null)
+        {
+            Require(constraint.IsLax || interleaveOwner.Element(Xs + "openContent") is not null,
+                "Inline sequence requires a lax interleave default.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (constraint.IsLax)
+            {
+                ProjectInlineInterleaveDefault(interleaveOwner, schemaDefault);
+                schemaDefault.Remove();
+            }
+        }
+        if (closedDateOwner)
+        {
+            Require(constraint.IsLax && Elements(wildcard).Count == 0,
+                "Inline date simple content requires a bare lax schema suffix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            schemaDefault.Remove();
+        }
         globals.RemoveAt(0);
     }
 
-    private static XElement? ReadCatalogDefaultSuffix(List<XElement> members, string targetNamespace, bool projected)
+    private static XElement? FindInlineInterleaveDefaultOwner(XElement component)
+    {
+        if (component.Name != Xs + "element" ||
+            Elements(component) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration))
+            return null;
+
+        var members = Elements(owner);
+        var sequence = members switch
+        {
+            [var closed] => closed,
+            [var open, var content] when open.Name == Xs + "openContent" => content,
+            _ => null
+        };
+        return sequence?.Name == Xs + "sequence" && Elements(sequence).Count != 0 ? owner : null;
+    }
+
+    private static void ProjectInlineInterleaveDefault(XElement owner, XElement declaration)
+    {
+        if (owner.Element(Xs + "openContent") is not null) return;
+        var wildcard = Single(declaration, "any");
+        Require(Elements(wildcard).Count == 0, "Default interleave requires a bare lax wildcard.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        owner.AddFirst(new XElement(Xs + "openContent",
+            new XAttribute("mode", "interleave"), new XElement(wildcard)));
+    }
+
+    private static XElement? FindInlineDefaultAllOwner(XElement component)
+    {
+        if (component.Name != Xs + "element" ||
+            Elements(component) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
+            Elements(owner) is not [var particle] || particle.Name != Xs + "all")
+            return null;
+        return owner;
+    }
+
+    private static void ProjectSuffix(XElement owner, XElement declaration) =>
+        owner.AddFirst(new XElement(Xs + "openContent",
+            new XAttribute("mode", "suffix"), new XElement(declaration.Element(Xs + "any")!)));
+
+    private static XElement? ReadCatalogDefaultOpenContent(List<XElement> members, string targetNamespace, bool projected)
     {
         var defaults = members.Where(member => member.Name == Xs + "defaultOpenContent").ToArray();
         if (defaults.Length == 0) return null;
@@ -85,7 +157,10 @@ internal sealed partial class NativeDecimalSchema
         Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
         var wildcard = Single(declaration, "any");
         Attributes(wildcard, "namespace", "processContents");
-        Require(mode == "suffix" && CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true).IsLax,
+        var inlineInterleave = mode == "interleave" && members is [var first, var component] &&
+            first == declaration && FindInlineInterleaveDefaultOwner(component) is not null;
+        Require((mode == "suffix" || inlineInterleave) &&
+            CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true).IsLax,
             "Catalog default open content requires a lax suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
         return declaration;
     }
@@ -104,8 +179,24 @@ internal sealed partial class NativeDecimalSchema
             ? restriction : null;
     }
 
-    private static void ProjectCatalogDefaultSuffix(XElement component, XElement declaration)
+    private static void ProjectCatalogDefaultOpenContent(XElement component, XElement declaration)
     {
+        if (Collapse((string?)declaration.Attribute("mode") ?? "interleave") == "interleave")
+        {
+            var owner = FindInlineInterleaveDefaultOwner(component);
+            Require(owner is not null, "Catalog default interleave requires a sole inline sequence.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            ProjectInlineInterleaveDefault(owner!, declaration);
+            return;
+        }
+
+        if (declaration.Parent is { } source && Elements(source).Count == 2 &&
+            FindInlineDefaultAllOwner(component) is { } allOwner)
+        {
+            ProjectSuffix(allOwner, declaration);
+            return;
+        }
+
         foreach (var owner in component.DescendantsAndSelf(Xs + "complexType"))
         {
             if (owner.Element(Xs + "openContent") is not null ||
@@ -116,7 +207,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 if (restriction.Element(Xs + "openContent") is null &&
                     Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is "true" or "1")
-                    ProjectSuffix(restriction);
+                    ProjectSuffix(restriction, declaration);
                 continue;
             }
 
@@ -132,11 +223,8 @@ internal sealed partial class NativeDecimalSchema
             Require(owner == component && empty && !mixed ||
                 component.Name == Xs + "element" && owner.Parent == component && mixed && !empty,
                 "Catalog default suffix owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            ProjectSuffix(owner);
+            ProjectSuffix(owner, declaration);
         }
-
-        void ProjectSuffix(XElement owner) => owner.AddFirst(new XElement(Xs + "openContent",
-            new XAttribute("mode", "suffix"), new XElement(declaration.Element(Xs + "any")!)));
     }
 
     private static XElement? FindDefaultOpenContentEmptyOwner(List<XElement> globals)

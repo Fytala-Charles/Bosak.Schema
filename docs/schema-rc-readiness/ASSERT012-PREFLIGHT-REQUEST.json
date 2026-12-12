@@ -1,0 +1,398 @@
+[
+  {
+    "id": "original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"100 div xs:integer(@x) > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert012/assert012.n1.xml",
+        "instance": "<temp x=\"0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"100 div xs:integer(@x) > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert012/assert012.n1.xml",
+        "instance": "<temp x=\"0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "original-schema-authored-instances/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"100 div xs:integer(@x) > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<temp x=\"1\" y=\"  original  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two-equals-threshold",
+        "instance": "<temp x=\"2\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "negative",
+        "instance": "<temp x=\"-1\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "negative-zero",
+        "instance": "<temp x=\"-0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "bad-cast",
+        "instance": "<temp x=\"1.0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "collapsed-integer",
+        "instance": "<temp x=\"  +001  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-x",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unexpected-child",
+        "instance": "<temp x=\"1\"><child/></temp>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "original-schema-authored-instances/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"100 div xs:integer(@x) > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<temp x=\"1\" y=\"  original  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two-equals-threshold",
+        "instance": "<temp x=\"2\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "negative",
+        "instance": "<temp x=\"-1\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "negative-zero",
+        "instance": "<temp x=\"-0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "bad-cast",
+        "instance": "<temp x=\"1.0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "collapsed-integer",
+        "instance": "<temp x=\"  +001  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-x",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unexpected-child",
+        "instance": "<temp x=\"1\"><child/></temp>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "implicit-attributes-alone/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x=\"0\" y=\"  y  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "implicit-attributes-alone/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x=\"0\" y=\"  y  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "typed-attributes-alone/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x=\"0\" y=\"  y  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "child",
+        "instance": "<temp x=\"1\"><child/></temp>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "typed-attributes-alone/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x=\"0\" y=\"  y  \"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "child",
+        "instance": "<temp x=\"1\"><child/></temp>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "typed-attributes-plus-original-assertion/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       <xs:assert test=\"100 div xs:integer(@x) > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert012/assert012.n1.xml",
+        "instance": "<temp x=\"0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "typed-attributes-plus-original-assertion/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       <xs:assert test=\"100 div xs:integer(@x) > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert012/assert012.n1.xml",
+        "instance": "<temp x=\"0\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "typed-attributes-plus-structural-assertion/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       <xs:assert test=\"namespace-uri(.) = ''\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x=\"1\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "typed-attributes-plus-structural-assertion/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       <xs:assert test=\"namespace-uri(.) = ''\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x=\"1\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "arithmetic-alone/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       \n             \n       <xs:assert test=\"100 div 0 > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "division-error",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "arithmetic-alone/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       \n             \n       <xs:assert test=\"100 div 0 > 50\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "division-error",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "structural-assertion-alone/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       \n             \n       <xs:assert test=\"namespace-uri(.) = ''\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "namespace-matches",
+        "instance": "<temp/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "structural-assertion-alone/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert012.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    <!-- dynamic error evaluating XPath expression -->\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       \n             \n       <xs:assert test=\"namespace-uri(.) = ''\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "namespace-matches",
+        "instance": "<temp/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

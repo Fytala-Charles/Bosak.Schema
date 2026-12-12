@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 25-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 02-12-2026     | Resolve and compile groups under their original expanded names                           |
 //                      | Charles Korthout | 0.3   | 08-12-2026     | Preserve implicit anySimpleType on local attributes in the grouped choice profile.       |
+//                      | Charles Korthout | 0.4   | 12-12-2026     | Use the shared option for implicit local attribute types.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -62,7 +63,7 @@ internal sealed partial class NativeDecimalSchema
            Form(attribute, "form", attributeForm) == "qualified") == 1 &&
        members.Count(HasValueConstraint) == 1;
    return CompileAttributes(members, ns, attributeForm, decimalType, stringType,
-       booleanType, integerType, simple, token, allowImplicitGroupChoiceTypes: allowImplicitTypes);
+       booleanType, integerType, simple, token, allowImplicitTypes: allowImplicitTypes);
   },token);
   schema.AddAnnotation(context);foreach(var key in map.Keys)context.Resolve(key);
  }

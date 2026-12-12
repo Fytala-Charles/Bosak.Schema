@@ -161,3 +161,12 @@ The open-content candidate was packed from the working tree as `Bosak.Schema 0.5
 The extracted DLL matches all 55 exported types and 663 reflected member entries from signed beta.11. The dependency declarations and packaged license and notice documents also match. The earlier and gap-focused replays on the extracted DLL match the signed release reports byte for byte. The broader replay matches the source candidate report byte for byte at 6 of 35. This package is unsigned and local to the qualification workspace.
 
 All 30,916 consumer tests passed against the restored package, retaining all 30,879 signed beta.11 test names and adding 37. The restore used a fresh cache, contained only package references, and reproduced the candidate archive and DLL hashes. All nine resolved Bosak 1.86.0 dependency archives matched the previously recorded signed archive hashes. The receipt records the accepted source base and hashes of the modified source and test files used for this local build. [Package qualification receipt](BETA11-OPEN-ALL-LOCAL-PACKAGE-QUALIFICATION.json)
+
+## Inline lax suffix follow-up
+
+The named `all`-group checkpoint merged as `89ada698` in PR #201 and passed hosted main CI. The subsequent local inline lax suffix candidate matches both unchanged `open001` cases, bringing the broader sample to 8 matches and 27 Unsupported cases. The earlier and gap-focused replays retain every previous row. [Hosted main CI](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/48588414602) [Inline suffix scope and evidence](INLINE-LAX-SUFFIX-ADOPTION.md)
+
+The local inline `all` suffix candidate then matches both unchanged
+`open009` cases, bringing the broader sample to 10 matches and 25 Unsupported
+cases. The earlier and gap-focused rows are identical to the preceding checkpoint.
+[Inline all-group scope and evidence](OPEN009-ADOPTION.md)

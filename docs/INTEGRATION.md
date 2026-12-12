@@ -1,3 +1,27 @@
+## Inline date restriction and assertion - 12 December 2026
+
+The local candidate admits a global inline restriction of a named singleton date sequence and a sole required repeated reference to that owner under the existing nested budgets. The optional date castability assertion uses the string value of its own element. Descendant date values and the original declaration paths remain available through both assessment facades. [Scope and evidence](schema-rc-readiness/ASSERT016-ADOPTION.md)
+
+## Bounded empty-owner attribute assertion - 12 December 2026
+
+The local candidate admits one required and one optional implicit attribute on a sole inline empty-sequence owner. Its bounded assertion casts the original required attribute to an integer and compares the quotient against a positive literal. False results, invalid casts and division by zero return Invalid. The integer parser's capacity refusals return Unsupported. [Scope and evidence](schema-rc-readiness/ASSERT012-ADOPTION.md)
+
+## Inline date simple content - 12 December 2026
+
+The local candidate admits one implicit optional unqualified attribute on a sole inline root extending built-in `xs:date`. The original attribute declaration uses `xs:anySimpleType` and its value is preserved as `xs:untypedAtomic`. The bounded document lax suffix leaves this simple-content owner closed to child elements on direct and closed-catalog routes. [Scope and evidence](schema-rc-readiness/OPEN016-ADOPTION.md)
+
+## Document-default lax interleave - 12 December 2026
+
+The local candidate admits a source-document lax interleave default for a sole inline root on the existing bounded sequence route. An omitted default mode means interleave. An explicit open-content declaration takes precedence. Declared particles retain their order while admitted wildcard children can appear before, between or after them. [Scope and evidence](schema-rc-readiness/OPEN006-ADOPTION.md)
+
+## Inline all-group lax suffix - 12 December 2026
+
+The local candidate admits an explicit or document-default lax suffix on a sole inline root with a bounded `all` group of local anyType leaves. Group members may be optional or repeat twice, including at nonadjacent positions. A declared member cannot follow the start of the suffix. An explicit suffix takes precedence over the source document default on direct and closed-catalog routes. [Scope and evidence](schema-rc-readiness/OPEN009-ADOPTION.md)
+
+## Inline lax suffix open content - 11 December 2026
+
+The local candidate admits explicit lax suffixes after a single inline root's bounded sequence of distinct local anyType declarations. A wildcard child can follow the required members and any selected optional members. The declared sequence cannot resume afterward. Both native facades preserve the original child order and values. The supported open-content `id` and annotation are schema metadata. [Scope and evidence](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.

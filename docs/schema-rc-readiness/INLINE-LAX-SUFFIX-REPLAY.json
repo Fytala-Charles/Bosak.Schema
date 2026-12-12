@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Open/open001",
+    "caseId": "Open/open001/open001.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "Open/open001",
+    "caseId": "Open/open001/open001.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "no-id",
+    "caseId": "no-id/open001.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "no-id",
+    "caseId": "no-id/open001.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "no-annotation",
+    "caseId": "no-annotation/open001.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "no-annotation",
+    "caseId": "no-annotation/open001.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "bare-wildcard",
+    "caseId": "bare-wildcard/open001.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "bare-wildcard",
+    "caseId": "bare-wildcard/open001.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Open/open001/direct",
+    "caseId": "Open/open001/open001.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": null,
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "Open/open001/direct",
+    "caseId": "Open/open001/open001.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": null,
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  }
+]

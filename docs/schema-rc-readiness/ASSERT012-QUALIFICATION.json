@@ -1,0 +1,86 @@
+{
+  "sourceBase": "89ada6988ed4a34bd1335900d9218a8f22d8a979",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeAll.cs": "92c999b8eff525a02a74443b8f35f34926fbe62533a37bd10e66e2e17d2a82d6",
+    "src/Bosak.Schema/Assessment/NativeAttributeGroups.cs": "6ba679116cd60d9d946cad31cf9bd77616a5a9870cf75b6b235618f2186ef1e0",
+    "src/Bosak.Schema/Assessment/NativeDecimalSchema.cs": "18e4852b90c8a71a89ef68d515b5199d80c93832b7917fea319e4999038395cc",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "8446ed233d4ec98de0445030ead13b88b7edc95a71406ac0d467c12226f5e7fb",
+    "src/Bosak.Schema/Assessment/NativeSchemaAnnotations.cs": "dc3663f7317dc4d2e8aa0b8b371fe94495292581bb51f2639eea1353535265d5",
+    "src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs": "7c3ae073cf8d77aa50d0f9302623ca8dca1bdebe9f0f66981b430758f8c127c0",
+    "src/Bosak.Schema/Assessment/NativeStrictSuffix.cs": "e7f5f369bb753e7805e72b2a09a99e0ec5fec4d224e74156d962774564216b03",
+    "src/Bosak.Schema/Assessment/NativeStructuralAssertion.cs": "b452e22c61d40b4108792e271a5f518d6b61156d27339b4834f351c5a9688fb7",
+    "tests/Bosak.Schema.PublicConsumer.Tests/Bosak.Schema.PublicConsumer.Tests.csproj": "3ff4073eca9a2c54d8237da21efe3c53933b7ba5ccc656eb8550dd4b5a0b7655",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeStrictSuffixConsumerTests.cs": "ffc208456aab8775d4b6e775cb58f1e45c94e6b06559f5fb8e431b294e6a1e80"
+  },
+  "originalFixturesSha256": {
+    "assert012.xsd": {
+      "source": "saxonData/Assert/assert012.xsd",
+      "sha256": "1e5e143d81d63e11afa502b956f5d498b0b8560324d46629f8c4d1e5b352ba35"
+    },
+    "assert012.n1.xml": {
+      "source": "saxonData/Assert/assert012.n1.xml",
+      "sha256": "fe14870ec56d490470e302e6eafe0e1a7bb8813a218bed78c5744a9e864b3c6d"
+    }
+  },
+  "sourceTests": {
+    "internal": 2416,
+    "public": 30957,
+    "total": 33373
+  },
+  "packageConsumerTests": {
+    "total": 30957,
+    "priorNamesRetained": 30953,
+    "added": 4
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.7.nupkg",
+  "packageSha256": "4b3b98ce8fe1df3a527816a67a10431faeac59a51063138136149416f432426d",
+  "schemaAssemblySha256": "3d6a9d95acba5c938ab1f3391f1b4eb9ebf44d1527cbcfe814a48bfb747703e8",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.3+89ada6988ed4a34bd1335900d9218a8f22d8a979"
+  },
+  "replay": {
+    "GAP": {
+      "cases": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886",
+      "matches": 79
+    },
+    "EARLIER": {
+      "cases": 748,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f",
+      "matches": 747
+    },
+    "BROADER": {
+      "cases": 35,
+      "sha256": "601a8be1484b480647d6baee303f1d42ce2c8350ccbf18de85eb78ff0b57c661",
+      "matches": 15
+    },
+    "ASSERT012": {
+      "cases": 34,
+      "sha256": "d4171eaca3e357ec31972da57b1f884f6294d73822a00c2c93fc4f44720b76d6",
+      "originalMatches": 2
+    }
+  },
+  "broaderChangedCases": [
+    "Assert/assert012/assert012.n1.xml"
+  ]
+}
