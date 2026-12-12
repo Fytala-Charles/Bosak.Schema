@@ -196,6 +196,7 @@
 //                      | Charles Korthout | 0.180 | 12-12-2026     | Carry finite base and derived assertions into the named root plan.                       |
 //                      | Charles Korthout | 0.181 | 12-12-2026     | Budget the unbounded anyType particle in a named sequence restriction.                 |
 //                      | Charles Korthout | 0.182 | 12-12-2026     | Retain implicit attribute types on the finite temporal reference owners.              |
+//                      | Charles Korthout | 0.183 | 12-12-2026     | Propagate inherited attributes through the finite temporal reference chain.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -213,6 +214,8 @@ internal sealed partial class NativeDecimalSchema
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private sealed record InheritedScalarAlternative(XName Attribute, string Value, NativeType Type);
     private InheritedScalarAlternative? inheritedScalarAlternative;
+    private ImmutableArray<InheritedScalarAlternative> temporalAlternatives = [];
+    private bool temporalReferenceOwner;
     private static readonly Regex InheritedBooleanCast = new(
         """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+cast[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):boolean[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
@@ -782,7 +785,7 @@ internal sealed partial class NativeDecimalSchema
             }
             else scalarRoot = element!.Element(Xs + "alternative") is null
                 ? TryCompileSimpleRoot(element, key.NamespaceName, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits)
-                : null;
+                : CompileTemporalAlternatives(element);
             Require(element!.Attribute("final") is null || scalarRoot is not null && !scalarRoot.Root.Type.IsComplex,
                 "Final is supported only on global simple element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || element!.Attribute("block") is null,
@@ -884,6 +887,38 @@ internal sealed partial class NativeDecimalSchema
         }
         schema.AddAnnotation(new NativeElementDeclarations(ResolveElement,
             substitutionMembers.ToDictionary(pair => pair.Key, pair => pair.Value.ToImmutable())));
+
+        NativeDecimalSchema? CompileTemporalAlternatives(XElement element)
+        {
+            if (targetNamespace.Length != 0 || element.Attribute("type") is null ||
+                Elements(element) is not [var first, var second, var third] ||
+                first.Name != Xs + "alternative" || second.Name != Xs + "alternative" || third.Name != Xs + "alternative" ||
+                !simple.TryGetValue(ResolveTypeName(element), out var fallback) || !IsTemporalUnion(fallback))
+                return null;
+            Attributes(element, "name", "type");
+            var alternatives = ImmutableArray.CreateBuilder<InheritedScalarAlternative>(3);
+            foreach (var alternative in new[] { first, second, third })
+            {
+                Attributes(alternative, "test", "type");
+                var test = (string?)alternative.Attribute("test") ?? "";
+                Require(test.Length <= 1024, "Alternative test exceeds the native character ceiling.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedAttributeEquality.Match(test);
+                var name = ResolveTypeName(alternative);
+                Require(match.Success && Elements(alternative).Count == 0 && name.Namespace == Xs &&
+                    name.LocalName is "date" or "dateTime" or "time" &&
+                    match.Groups["value"].Value == name.LocalName,
+                    "Temporal alternatives require the admitted attribute comparisons and built-in types.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var member = fallback.UnionMembers.Single(type => type.Name == name.LocalName);
+                alternatives.Add(new InheritedScalarAlternative(XName.Get(match.Groups["name"].Value), name.LocalName, member));
+            }
+            Require(alternatives.Select(branch => branch.Attribute).Distinct().Count() == 1 &&
+                alternatives.Select(branch => branch.Type).Distinct().Count() == 3,
+                "Temporal alternatives require one selector and three distinct branches.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(ElementDeclaration(element, Name(element), fallback, 1, 1, ""), [], [], limits)
+                { temporalAlternatives = alternatives.MoveToImmutable() };
+        }
 
         NativeDecimalSchema CompileSelfIdentityConstraint(XElement element, XElement constraint)
         {
@@ -1803,25 +1838,32 @@ internal sealed partial class NativeDecimalSchema
             var innerAssertions = boundedImplicitAttributes && tail.Assertions.Length != 0
                 ? CompileBoundedInnerAssertions(tail.Assertions, children[0], targetNamespace, assertionNamespace, cancellationToken)
                 : null;
-            var allowImplicitReferenceAttribute = targetNamespace.Length == 0 &&
+            var temporalOwner = targetNamespace.Length == 0 &&
                 complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                 schema.Attribute("defaultAttributes") is null && !root.Type.MixedContent && !root.IsNillable &&
                 sequence.Name == Xs + "sequence" && locals is [var reference] &&
                 reference.Parent == sequence && reference.Attribute("ref") is not null &&
-                tail.Wildcard is null && tail.Assertions.Length == 0 && tail.Uses is [var implicitUse] &&
-                implicitUse.Name == Xs + "attribute" && implicitUse.Attribute("type") is null &&
-                implicitUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "use" || a.Name == "form") &&
-                Elements(implicitUse).Count == 0 &&
-                Collapse((string?)implicitUse.Attribute("use") ?? "optional") == "optional" &&
+                tail.Wildcard is null && tail.Assertions.Length == 0 && tail.Uses is [var temporalUse] &&
+                temporalUse.Name == Xs + "attribute" && (temporalUse.Attribute("type") is null || ResolveTypeName(temporalUse) == Xs + "string") &&
+                temporalUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "use" || a.Name == "form" ||
+                    a.Name == "type" || a.Name == "inheritable") &&
+                Elements(temporalUse).Count == 0 &&
+                Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional" &&
                 children is [{ MinOccurs: 1, MaxOccurs: <= ScalarSequenceOccurrenceLimit } referenced] &&
                 referenced.SubstitutionMembers.IsEmpty &&
                 (IsTemporalUnionReference(referenced) ||
                     referenced.Container is { Children: [var temporalTerminal], AttributeUses.Length: 1 } eventOwner &&
                     eventOwner.AttributeUses[0] is { MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } &&
                     IsTemporalUnionReference(temporalTerminal));
+            if (temporalOwner && tail.Uses[0].Attribute("inheritable") is { } inheritableFlag)
+            {
+                Check(Collapse(inheritableFlag.Value) is "true" or "1" or "false" or "0",
+                    "Invalid inheritable attribute flag.");
+                inheritable = tail.Uses[0];
+            }
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
                 decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable,
-                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes || allowImplicitReferenceAttribute);
+                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes || temporalOwner);
             var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
                 locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
                 !root.Type.MixedContent &&
@@ -1835,6 +1877,7 @@ internal sealed partial class NativeDecimalSchema
                 NestedProfile = true,
                 boundedSingletonSequence = singletonSequenceBounds is not null,
                 boundedInnerOwner = boundedImplicitAttributes,
+                temporalReferenceOwner = temporalOwner,
                 boundedInnerSeries = boundedInnerSeries,
                 boundedInnerAssertions = innerAssertions,
                 structuralAssertions = parity || innerAssertions is not null ? []
@@ -2926,6 +2969,15 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), DefinitionNamespace(element, targetNamespace)));
             first ??= plan;
         }
+        if (roots.Values.Any(plan => !plan.temporalAlternatives.IsEmpty))
+        {
+            Require(roots.Count == 3 && roots.Values.Count(plan => !plan.temporalAlternatives.IsEmpty) == 1 &&
+                roots.Values.Any(plan => plan.temporalReferenceOwner && !plan.HasRootIdentityConstraint &&
+                    plan.Children is [{ Container: { temporalReferenceOwner: true, HasRootIdentityConstraint: false } middle }] &&
+                    middle.Children is [var terminal] && roots.TryGetValue(terminal.ExpandedName, out var leaf) &&
+                    ReferenceEquals(terminal.CanonicalDeclaration, leaf.Root) && !leaf.temporalAlternatives.IsEmpty),
+                "Temporal alternatives require two finite reference owners.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         if (roots.Values.FirstOrDefault(plan => plan.strictCatalogChoice) is { } strictPlan)
         {
             var members = roots.Values.Where(plan => !plan.strictCatalogChoice).ToArray();
@@ -2988,8 +3040,11 @@ internal sealed partial class NativeDecimalSchema
     private static bool IsTemporalUnionReference(NativeDeclaration use) =>
         !ReferenceEquals(use, use.CanonicalDeclaration) && use.Container is null &&
         use is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
-        use.SubstitutionMembers.IsEmpty && use.Type.CompoundFacets?.HasFacets != true &&
-        use.Type is { IsUnion: true, Name: not null, UnionMembers: [var date, var time, var dateTime, var yearMonth] } &&
+        use.SubstitutionMembers.IsEmpty && IsTemporalUnion(use.Type);
+
+    private static bool IsTemporalUnion(NativeType type) =>
+        type.CompoundFacets?.HasFacets != true &&
+        type is { IsUnion: true, Name: not null, UnionMembers: [var date, var time, var dateTime, var yearMonth] } &&
         date.NamespaceUri == Xs.NamespaceName && date.Name == "date" &&
         time.NamespaceUri == Xs.NamespaceName && time.Name == "time" &&
         dateTime.NamespaceUri == Xs.NamespaceName && dateTime.Name == "dateTime" &&
@@ -3174,7 +3229,8 @@ internal sealed partial class NativeDecimalSchema
 
     private void AssessContainer(XElement element, NativeDeclaration declaration, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
-        ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null)
+        ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null,
+        ImmutableDictionary<XName, string>? inheritedTemporalAttributes = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
@@ -3353,6 +3409,10 @@ internal sealed partial class NativeDecimalSchema
                 nodes.Sum(node => node.Name == plan.Children[0].ExpandedName ? node.Elements().Count() : 1)
                     <= ScalarSequenceOccurrenceLimit,
                 "Repeated string table capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        if (plan.temporalReferenceOwner && plan.AttributeUses[0] is { IsInheritable: true } temporalUse &&
+            element.Attribute(temporalUse.ExpandedName) is { } presentTemporalAttribute)
+            inheritedTemporalAttributes = (inheritedTemporalAttributes ?? ImmutableDictionary<XName, string>.Empty)
+                .SetItem(temporalUse.ExpandedName, presentTemporalAttribute.Value);
         var selector = plan.inheritedScalarAlternative;
         var inheritedType = selector is not null && (string?)element.Attribute(selector.Attribute) == selector.Value
             ? selector.Type
@@ -3431,7 +3491,8 @@ internal sealed partial class NativeDecimalSchema
                     }
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
-                        conditionalType: conditionalPlan?.Root.Type);
+                        conditionalType: conditionalPlan?.Root.Type,
+                        inheritedTemporalAttributes: inheritedTemporalAttributes);
                 }
                 else
                 {
@@ -3441,7 +3502,16 @@ internal sealed partial class NativeDecimalSchema
                     Require(selector is null || node.Attribute(Xsi + "type") is null,
                         "Instance type overrides on inherited alternatives are outside the profile.",
                         NativeDecimalUnsupportedReason.ValueType);
-                    states.Add(AssessElementScalar(node, actual, patternBudget, inheritedType,
+                    var selectedType = inheritedType;
+                    if (plan.temporalReferenceOwner && roots.TryGetValue(actual.ExpandedName, out var temporalLeaf) &&
+                        ReferenceEquals(actual.CanonicalDeclaration, temporalLeaf.Root) && !temporalLeaf.temporalAlternatives.IsEmpty)
+                    {
+                        Require(node.Attribute(Xsi + "type") is null, "Temporal alternative instance type override is outside the profile.",
+                            NativeDecimalUnsupportedReason.ValueType);
+                        selectedType = temporalLeaf.temporalAlternatives.FirstOrDefault(branch =>
+                            inheritedTemporalAttributes?.GetValueOrDefault(branch.Attribute) == branch.Value)?.Type;
+                    }
+                    states.Add(AssessElementScalar(node, actual, patternBudget, selectedType,
                         applyReferencedStringDefault: true));
                 }
                 Check(++count <= child.MaxOccurs, "Maximum occurrence exceeded.");

@@ -159,6 +159,7 @@
 //                      | Charles Korthout | 1.118 | 12-12-2026     | Bind one implicit optional attribute on a sole inline date extension.                   |
 //                      | Charles Korthout | 1.119 | 12-12-2026     | Bind required and optional implicit attributes on a bounded empty owner.                 |
 //                      | Charles Korthout | 1.120 | 12-12-2026     | Compile one integer division assertion on the bounded implicit pair.                     |
+//                      | Charles Korthout | 1.121 | 12-12-2026     | Preserve inheritable flags on the admitted local attribute uses.                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -691,7 +692,10 @@ internal sealed partial class NativeDecimalSchema
                 allowIdentityDefault: ns.Length == 0 && attribute.Attribute("default") is not null &&
                     ((ReferenceEquals(attribute, localIdDefault) || allowMultipleIdDefaults) && IsBuiltInId(type) ||
                         ReferenceEquals(attribute, localIdRefsDefault) && IsBuiltInIdRefs(type) ||
-                        allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))) });
+                        allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))),
+                IsInheritable = attribute == inheritableAttribute &&
+                    Collapse((string?)attribute.Attribute("inheritable") ?? "") is "true" or "1"
+            });
         }
 
         return attributeUses.ToImmutable();
@@ -1387,6 +1391,7 @@ internal sealed class NativeDeclaration(string name, NativeType type, int minOcc
         names.Add(ExpandedName) && SubstitutionMembers.Keys.All(names.Add);
 
     internal bool IsAttribute { get; } = isAttribute;
+    internal bool IsInheritable { get; init; }
     internal NativeDeclaration CanonicalDeclaration => referencedDeclaration ?? this;
     internal NativeElementBlock Block { get; init; }
     internal string Name { get; } = name;

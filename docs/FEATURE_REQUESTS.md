@@ -1,3 +1,7 @@
+## Inherited temporal alternatives on finite references - 12 December 2026
+
+The local candidate qualifies inheritance and temporal type selection for the finite `cta0015` reference chain. The unchanged unbounded schema still requires occurrence admission. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md)
+
 ## Implicit attribute types on temporal reference owners - 12 December 2026
 
 The local candidate qualifies omitted attribute types on the isolated finite `cta0015` reference owners. The original cases still require inheritable uses, alternative selection and the unbounded reference. [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md)

@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.21  | 12-12-2026     | Verify finite named restrictions and inherited assertions.                               |
 //                      | Charles Korthout | 0.22  | 12-12-2026     | Verify unbounded named restriction occurrence and assessment budgets.                   |
 //                      | Charles Korthout | 0.23  | 12-12-2026     | Verify omitted attribute types on the finite temporal reference owners.                |
+//                      | Charles Korthout | 0.24  | 12-12-2026     | Verify finite inherited temporal type selection.                                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -212,10 +213,55 @@ public sealed class NativeStrictSuffixConsumerTests
         }
 
         attributes[1].SetAttributeValue("inheritable", "true");
-        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+        AssertNestedSequence(source.ToString(), xml, "Valid", catalog);
         attributes[1].SetAttributeValue("inheritable", null);
         source.Descendants(xs + "element").Single(e => (string?)e.Attribute("name") == "when").SetAttributeValue("type", "xs:string");
         AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks inherited temporal branch selection and independent sibling scope.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteTemporalReferencesWithInheritance(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:element name="doc"><xs:complexType>
+                <xs:sequence><xs:element ref="event" maxOccurs="4"/></xs:sequence>
+                <xs:attribute name="type" inheritable="true"/>
+              </xs:complexType></xs:element>
+              <xs:element name="event"><xs:complexType>
+                <xs:sequence><xs:element ref="when"/></xs:sequence>
+                <xs:attribute name="type" inheritable="true"/>
+              </xs:complexType></xs:element>
+              <xs:element name="when" type="temporal">
+                <xs:alternative test="@type='date'" type="xs:date"/>
+                <xs:alternative test="@type='dateTime'" type="xs:dateTime"/>
+                <xs:alternative test="@type='time'" type="xs:time"/>
+              </xs:element>
+              <xs:simpleType name="temporal">
+                <xs:union memberTypes="xs:date xs:time xs:dateTime xs:gYearMonth"/>
+              </xs:simpleType>
+            </xs:schema>
+            """;
+        const string yearMonth = "<event><when>2010-10</when></event>";
+        const string date = "<event><when>2010-10-16</when></event>";
+        const string timeOverride = """<event type="time"><when>12:12:12</when></event>""";
+        AssertNestedSequence(schema, $"<doc>{yearMonth}</doc>", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<doc type="date">{yearMonth}</doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, $"""<doc type="date">{timeOverride}{date}</doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<doc type="date">{timeOverride}{yearMonth}</doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc type="time"><event type="date"><when>12:12:12</when></event></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc type="dateTime"><event><when>2010-10-16T13:13:00</when></event></doc>""", "Valid", catalog);
+        var source = XElement.Parse(schema);
+        var eventUse = source.Descendants(source.Name.Namespace + "attribute").Last();
+        eventUse.SetAttributeValue("inheritable", "0");
+        AssertNestedSequence(source.ToString(), $"""<doc type="date">{timeOverride}</doc>""", "Invalid", catalog);
+        AssertNestedSequence(source.ToString(), """<doc type="date"><event type="time"><when>2010-10-16</when></event></doc>""", "Valid", catalog);
+        eventUse.SetAttributeValue("inheritable", "invalid");
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """

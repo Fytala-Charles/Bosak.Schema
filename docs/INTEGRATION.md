@@ -1,3 +1,7 @@
+## Inherited temporal alternatives on finite references - 12 December 2026
+
+The finite `cta0015` profile uses the nearest present inheritable attribute for temporal branch selection. Missing or non-inheritable intervening uses preserve an earlier value. Selection does not insert attributes into the instance. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md)
+
 ## Implicit attribute types on temporal reference owners - 12 December 2026
 
 A single optional local attribute on each qualified finite temporal reference owner can omit its type. Assessment keeps the original declaration, assigns canonical `xs:anySimpleType`, and preserves untyped lexical values and attribute absence. [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md)
