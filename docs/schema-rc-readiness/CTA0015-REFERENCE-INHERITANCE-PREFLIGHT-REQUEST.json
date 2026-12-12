@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "CTA/cta0015/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-1/direct",
+    "stage": "explicit-finite-1",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"1\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-4/direct",
+    "stage": "explicit-finite-4",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-5/direct",
+    "stage": "explicit-finite-5",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"5\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-16/direct",
+    "stage": "explicit-finite-16",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"16\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-17/direct",
+    "stage": "explicit-finite-17",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"17\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/implicit-doc/direct",
+    "stage": "implicit-doc",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/implicit-event/direct",
+    "stage": "implicit-event",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/implicit-both/direct",
+    "stage": "implicit-both",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/inheritable-doc/direct",
+    "stage": "inheritable-doc",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/inheritable-event/direct",
+    "stage": "inheritable-event",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/inheritable-explicit-both/direct",
+    "stage": "inheritable-explicit-both",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/inheritance-false-doc/direct",
+    "stage": "inheritance-false-doc",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"false\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/inheritance-false-event/direct",
+    "stage": "inheritance-false-event",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"false\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/original-attributes/direct",
+    "stage": "original-attributes",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/ordinary-unbounded/direct",
+    "stage": "ordinary-unbounded",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/selector-sensitive-finite/direct",
+    "stage": "selector-sensitive-finite",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "fallback-year-month",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-rejects-year-month",
+        "instance": "<doc type=\"date\"><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-accepts-date",
+        "instance": "<doc type=\"date\"><event><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-time-overrides-date",
+        "instance": "<doc type=\"date\"><event type=\"time\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-date-rejects-time",
+        "instance": "<doc type=\"time\"><event type=\"date\"><when>12:12:12</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/union-baseline-finite/direct",
+    "stage": "union-baseline-finite",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "fallback-year-month",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-rejects-year-month",
+        "instance": "<doc type=\"date\"><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-accepts-date",
+        "instance": "<doc type=\"date\"><event><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-time-overrides-date",
+        "instance": "<doc type=\"date\"><event type=\"time\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-date-rejects-time",
+        "instance": "<doc type=\"time\"><event type=\"date\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0015/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-1/catalog",
+    "stage": "explicit-finite-1",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"1\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-4/catalog",
+    "stage": "explicit-finite-4",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-5/catalog",
+    "stage": "explicit-finite-5",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"5\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-16/catalog",
+    "stage": "explicit-finite-16",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"16\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/explicit-finite-17/catalog",
+    "stage": "explicit-finite-17",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"17\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "zero-events",
+        "instance": "<doc/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "one-event",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "at-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-maximum",
+        "instance": "<doc><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/implicit-doc/catalog",
+    "stage": "implicit-doc",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/implicit-event/catalog",
+    "stage": "implicit-event",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/implicit-both/catalog",
+    "stage": "implicit-both",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/inheritable-doc/catalog",
+    "stage": "inheritable-doc",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/inheritable-event/catalog",
+    "stage": "inheritable-event",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/inheritable-explicit-both/catalog",
+    "stage": "inheritable-explicit-both",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/inheritance-false-doc/catalog",
+    "stage": "inheritance-false-doc",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"false\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/inheritance-false-event/catalog",
+    "stage": "inheritance-false-event",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\" inheritable=\"false\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/original-attributes/catalog",
+    "stage": "original-attributes",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/ordinary-unbounded/catalog",
+    "stage": "ordinary-unbounded",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0015/cta0015.n01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event type=\"other\"><when>Halloween</when></event>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0015/cta0015.v01",
+        "instance": "<doc>\n  <event type=\"date\"><when>2010-10-16</when></event>\n  <event type=\"time\"><when>12:12:12</when></event>\n  <event type=\"dateTime\"><when>2010-10-16T13:13:00</when></event>\n  <event><when>2010-10</when></event>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/selector-sensitive-finite/catalog",
+    "stage": "selector-sensitive-finite",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "fallback-year-month",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-rejects-year-month",
+        "instance": "<doc type=\"date\"><event><when>2010-10</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-accepts-date",
+        "instance": "<doc type=\"date\"><event><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-time-overrides-date",
+        "instance": "<doc type=\"date\"><event type=\"time\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-date-rejects-time",
+        "instance": "<doc type=\"time\"><event type=\"date\"><when>12:12:12</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0015/union-baseline-finite/catalog",
+    "stage": "union-baseline-finite",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0015.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an implicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" type=\"xs:string\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "fallback-year-month",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-rejects-year-month",
+        "instance": "<doc type=\"date\"><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "root-date-accepts-date",
+        "instance": "<doc type=\"date\"><event><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-time-overrides-date",
+        "instance": "<doc type=\"date\"><event type=\"time\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-date-rejects-time",
+        "instance": "<doc type=\"time\"><event type=\"date\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]
