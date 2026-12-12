@@ -1,3 +1,7 @@
+## Unbounded named anyType restriction - 12 December 2026
+
+The local candidate admits the unchanged `d4_3_15v10` fixture through both compilation routes and assessment facades. The unbounded maximum is preserved in the named restriction check. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
+
 ## Finite named restriction and inherited assertions - 12 December 2026
 
 The local candidate covers the finite named restriction isolated from `d4_3_15v10`. Base and derived assertions were exercised independently, including failure of the inherited assertion when the derived assertion passes. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)

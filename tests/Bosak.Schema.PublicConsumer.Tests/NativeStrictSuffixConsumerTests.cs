@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.19  | 12-12-2026     | Verify implicit inner attributes and bounded repeated references.                        |
 //                      | Charles Korthout | 0.20  | 12-12-2026     | Verify isolated and combined bounded inner-owner assertions.                              |
 //                      | Charles Korthout | 0.21  | 12-12-2026     | Verify finite named restrictions and inherited assertions.                               |
+//                      | Charles Korthout | 0.22  | 12-12-2026     | Verify unbounded named restriction occurrence and assessment budgets.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -126,6 +127,51 @@ public sealed class NativeStrictSuffixConsumerTests
         AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
     }
 
+
+    /// <summary>Qualifies unbounded anyType occurrences within the shared assessment budget.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnboundedNamedRestrictionBudget(bool catalog)
+    {
+        var source = XElement.Parse(FiniteNamedRestrictionSchema);
+        var xs = source.Name.Namespace;
+        var basis = source.Elements(xs + "complexType").First();
+        var restriction = source.Descendants(xs + "restriction").Single();
+        var baseParticle = basis.Descendants(xs + "element").Single();
+        var derivedParticle = restriction.Descendants(xs + "element").Single();
+        baseParticle.SetAttributeValue("maxOccurs", "unbounded");
+        derivedParticle.SetAttributeValue("maxOccurs", "unbounded");
+        basis.Add(new XElement(xs + "assert", new XAttribute("test", "@attr")));
+        restriction.Add(new XElement(xs + "assert",
+            new XAttribute("test", "(@attr = 'present' and count(./baseElement) eq 0) or (@attr = 'absent')")));
+
+        var schema = source.ToString();
+        AssertNestedSequence(schema, """<root attr="present"/>""", "Valid", catalog);
+        var emptyChildren = string.Concat(Enumerable.Repeat("<baseElement/>", 16));
+        AssertNestedSequence(schema, $"""<root attr="absent">{emptyChildren}</root>""", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<root attr="absent">{emptyChildren}<baseElement/></root>""", "Unsupported", catalog);
+
+        const string contentChild = "<baseElement><payload>value</payload></baseElement>";
+        AssertNestedSequence(schema, $"""<root attr="absent">{contentChild}</root>""", "Unsupported", catalog);
+        var payload = new XElement(xs + "element", new XAttribute("name", "payload"), new XAttribute("type", "xs:string"));
+        source.Add(payload);
+        var contentSchema = source.ToString();
+        var contentChildren = string.Concat(Enumerable.Repeat(contentChild, 8));
+        AssertNestedSequence(contentSchema, $"""<root attr="absent">{contentChildren}</root>""", "Valid", catalog);
+        AssertNestedSequence(contentSchema, $"""<root attr="absent">{contentChildren}{contentChild}</root>""", "Unsupported", catalog);
+        payload.Remove();
+
+        restriction.Element(xs + "assert")!.SetAttributeValue("test", "count(./baseElement) eq 0");
+        AssertNestedSequence(source.ToString(), "<root/>", "Invalid", catalog);
+        restriction.Element(xs + "assert")!.Remove();
+        derivedParticle.SetAttributeValue("maxOccurs", "4");
+        AssertNestedSequence(source.ToString(), """<root attr="absent"><baseElement/></root>""", "Valid", catalog);
+        baseParticle.SetAttributeValue("maxOccurs", "4");
+        derivedParticle.SetAttributeValue("maxOccurs", "unbounded");
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
 
     private const string BoundedInnerSchema = """
         <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">

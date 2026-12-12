@@ -1,3 +1,7 @@
+## Unbounded named anyType restriction - 12 December 2026
+
+Native assessment supports the unbounded form of the qualified sole local anyType particle in a named restriction. It applies the existing 16-occurrence limit and dynamic lax value and input ceilings. Undeclared nested payload still requires projection. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
+
 ## Finite named restriction and inherited assertions - 12 December 2026
 
 Native assessment supports a finite named restriction over one local anyType particle and one optional unqualified string attribute. The bounded profile applies inherited and derived assertions on the original assessed element. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
