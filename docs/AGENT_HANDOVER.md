@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-12
 
+The finite cta0015 inheritance checkpoint was pushed as `013dd80b30db8c249980c2cdf175e1bbb437eb12`. The local unbounded-reference preflight confirmed the 16-event boundary with the original alternative table, and the unchanged schema reaches the reference occurrence guard. [Preflight](schema-rc-readiness/CTA0015-UNBOUNDED-PREFLIGHT.md)
+
 The isolated branch `feature/inline-lax-suffix` starts from upstream Schema main `89ada6988ed4a34bd1335900d9218a8f22d8a979`. It reuses the bounded nested sequence and suffix evaluator for the unchanged `open001` pair. Both native facades match both originals on direct and catalog compilation. The candidate is local and awaiting source review. [Scope and evidence](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
 
 The same branch now follows the `open009` preflight with bounded inline `all` counts and explicit and document-default suffix support. Both facades match both unchanged originals on direct and closed-catalog compilation. The two slices are local. [Preflight](schema-rc-readiness/OPEN009-PREFLIGHT.md) · [Adoption and verification](schema-rc-readiness/OPEN009-ADOPTION.md)
