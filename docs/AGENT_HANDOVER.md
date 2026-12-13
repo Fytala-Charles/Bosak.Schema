@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The original s3_4_1ii04 QName exclusion was pushed as `635fe5e998661a1c2c0871384f8c91773f27d8b3`. The local s3_4_1ii02 preflight isolated catalog default projection, a required named empty child, and wildcard overlap. [Preflight](schema-rc-readiness/S3-4-1II02-DEFAULT-OPEN-PREFLIGHT.md)
+
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 
 The original wild082 checkpoint was pushed as `a4984d8952590807ada17d9e80580ce1ad331eb9`. The local broader review reproduced the 24-of-35 report and isolated the leading s3_4_1ii04 QName exclusion. [Review and preflight](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-PREFLIGHT.md)

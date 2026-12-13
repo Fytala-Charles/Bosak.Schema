@@ -469,3 +469,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/WILD082-TYPED-GLOBAL-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/S3-4-1II04-OPEN-QNAME-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/S3-4-1II02-DEFAULT-OPEN-PREFLIGHT-*.json -text whitespace=cr-at-eol
