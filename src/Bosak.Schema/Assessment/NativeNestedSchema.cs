@@ -200,6 +200,7 @@
 //                      | Charles Korthout | 0.184 | 13-12-2026     | Admit the original unbounded temporal reference under the sequence budget.               |
 //                      | Charles Korthout | 0.185 | 13-12-2026     | Select bounded inline chapter types and the explicit error default.                      |
 //                      | Charles Korthout | 0.186 | 13-12-2026     | Inherit the original ancestor attributes for finite chapter selection.                 |
+//                      | Charles Korthout | 0.187 | 13-12-2026     | Share the chapter assessment budget across both original reference levels.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1842,13 +1843,13 @@ internal sealed partial class NativeDecimalSchema
                     a.Name == "type" || a.Name == "inheritable") &&
                 Elements(temporalUse).Count == 0 &&
                 Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional";
-            var allowUnboundedTemporalReference = inheritableReferenceOwnerShape && IsUnboundedGlobalReference(locals[0]);
+            var allowUnboundedInheritedReference = inheritableReferenceOwnerShape && IsUnboundedGlobalReference(locals[0]);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
                 allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey,
                 localContentUnique: localContentUnique, unboundedChoiceBranch: laxSeries ? locals[1] : null,
-                singletonSequenceBounds: singletonSequenceBounds, allowUnboundedTemporalReference: allowUnboundedTemporalReference);
+                singletonSequenceBounds: singletonSequenceBounds, allowUnboundedInheritedReference: allowUnboundedInheritedReference);
             Require(!laxSeries || children[0].Container?.nestedLaxSequence is not null,
                 "Unbounded string references require the admitted nested lax owner.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (sharedBudget)
@@ -1929,14 +1930,16 @@ internal sealed partial class NativeDecimalSchema
             var temporalOwner = inheritableReferenceOwnerShape &&
                 children is [{ MinOccurs: 1 } referenced] &&
                 (referenced.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
-                    allowUnboundedTemporalReference && referenced.MaxOccurs == int.MaxValue) &&
+                    allowUnboundedInheritedReference && referenced.MaxOccurs == int.MaxValue) &&
                 referenced.SubstitutionMembers.IsEmpty &&
                 (IsTemporalUnionReference(referenced) ||
                     referenced.Container is { Children: [var temporalTerminal], AttributeUses.Length: 1 } eventOwner &&
                     eventOwner.AttributeUses[0] is { MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } &&
                     IsTemporalUnionReference(temporalTerminal));
             var chapterOwner = inheritableReferenceOwnerShape &&
-                children is [{ MinOccurs: 1, MaxOccurs: <= 4, Container: { } chapterTarget } chapterReference] &&
+                children is [{ MinOccurs: 1, Container: { } chapterTarget } chapterReference] &&
+                (chapterReference.MaxOccurs <= 4 ||
+                    allowUnboundedInheritedReference && chapterReference.MaxOccurs == int.MaxValue) &&
                 chapterReference.SubstitutionMembers.IsEmpty &&
                 (!chapterTarget.chapterAlternatives.IsEmpty || chapterTarget.chapterReferenceOwner);
             if ((temporalOwner || chapterOwner) && tail.Uses[0].Attribute("inheritable") is { } inheritableFlag)
@@ -2912,7 +2915,7 @@ internal sealed partial class NativeDecimalSchema
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
             bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false, bool localContentUnique = false,
             (int Minimum, int Maximum)? singletonSequenceBounds = null, XElement? unboundedRestrictionParticle = null,
-            bool allowUnboundedTemporalReference = false)
+            bool allowUnboundedInheritedReference = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -2942,7 +2945,7 @@ internal sealed partial class NativeDecimalSchema
                     allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
                     allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey,
                     allowQualifiedTableUnique: qualifiedTableUnique,
-                    singletonSequenceBounds: singletonSequenceBounds, allowUnboundedTemporalReference: allowUnboundedTemporalReference) is { } reference)
+                    singletonSequenceBounds: singletonSequenceBounds, allowUnboundedInheritedReference: allowUnboundedInheritedReference) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;
@@ -3057,10 +3060,10 @@ internal sealed partial class NativeDecimalSchema
         }
         if (roots.Values.FirstOrDefault(plan => !plan.chapterAlternatives.IsEmpty) is { } chapter)
         {
-            Require(roots.Count == 3 && roots.Values.Any(plan => IsFiniteChapterReferenceOwner(plan) &&
-                plan.Children[0].Container is { } middle && IsFiniteChapterReferenceOwner(middle) &&
+            Require(roots.Count == 3 && roots.Values.Any(plan => IsChapterReferenceOwner(plan) &&
+                plan.Children[0].Container is { } middle && IsChapterReferenceOwner(middle) &&
                 ReferenceEquals(middle.Children[0].Container, chapter)),
-                "Chapter alternatives require two finite reference owners.", NativeDecimalUnsupportedReason.DeclarationShape);
+                "Chapter alternatives require two qualified reference owners.", NativeDecimalUnsupportedReason.DeclarationShape);
         }
         if (roots.Values.Any(plan => !plan.temporalAlternatives.IsEmpty))
         {
@@ -3130,12 +3133,18 @@ internal sealed partial class NativeDecimalSchema
             use.Type.Name == "string" && use.Type.NamespaceUri == Xs.NamespaceName;
     }
 
-    private static bool IsFiniteChapterReferenceOwner(NativeDecimalSchema plan) =>
+    private static bool IsChapterReferenceOwner(NativeDecimalSchema plan) =>
         plan is { Root.Type.MixedContent: false, Root.IsNillable: false, HasRootIdentityConstraint: false,
             Interleave: null, StrictSuffix: null, AllMinimum: null, ChoiceMinimum: null,
             chapterReferenceOwner: true,
-            Children: [{ MinOccurs: 1, MaxOccurs: <= 4, IsNillable: false, ValueConstraint: null } child] } &&
+            Children: [{ MinOccurs: 1, MaxOccurs: <= 4 or int.MaxValue, IsNillable: false, ValueConstraint: null } child] } &&
         !ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty;
+
+    private (NativeDeclaration Part, NativeDeclaration Chapter)? SharedChapterReferences() =>
+        chapterReferenceOwner && Children is [{ Container: { chapterReferenceOwner: true } middle } part] &&
+        middle.Children is [{ Container: { } leaf } chapter] && !leaf.chapterAlternatives.IsEmpty &&
+        (part.MaxOccurs == int.MaxValue || chapter.MaxOccurs == int.MaxValue)
+            ? (part, chapter) : null;
 
     private static bool IsTemporalUnionReference(NativeDeclaration use) =>
         !ReferenceEquals(use, use.CanonicalDeclaration) && use.Container is null &&
@@ -3227,6 +3236,9 @@ internal sealed partial class NativeDecimalSchema
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (!plan.chapterAlternatives.IsEmpty) return (2, 1, 2, 1);
+        if (plan.SharedChapterReferences() is not null)
+            return (1 + 3 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 4,
+                1 + 2 * ScalarSequenceOccurrenceLimit);
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
@@ -3494,6 +3506,20 @@ internal sealed partial class NativeDecimalSchema
 
         var index = 0;
         if (plan.sharedSequenceBudget) plan.CheckSharedSequenceBudget(nodes, cancellationToken);
+        if (plan.SharedChapterReferences() is { } chapterReferences)
+        {
+            var chapterCount = 0;
+            foreach (var part in element.Elements(chapterReferences.Part.ExpandedName))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                foreach (var chapter in part.Elements(chapterReferences.Chapter.ExpandedName))
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    Require(++chapterCount <= ScalarSequenceOccurrenceLimit, "Shared chapter capacity exceeded.",
+                        NativeDecimalUnsupportedReason.RepresentationCapacity);
+                }
+            }
+        }
         if (plan.boundedInnerSeries)
         {
             Require(nodes.Length <= plan.extendedComplexCapacity,

@@ -1,3 +1,7 @@
+## Shared chapter budget on unbounded references - 13 December 2026
+
+Both original `cta0013` instance outcomes match across both compilation routes and assessment facades. Both source maxima remain unbounded and assessment shares a 16-chapter limit. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
 ## Inherited chapter alternatives on finite references - 13 December 2026
 
 The local candidate qualifies inherited chapter selection in the finite `cta0013` graph. Both original instance outcomes match when only the reference maxima are bounded. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)

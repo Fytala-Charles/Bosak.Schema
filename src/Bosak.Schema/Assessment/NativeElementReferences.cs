@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.30  | 12-12-2026     | Admit a sole required repetition of the bounded date restriction.                       |
 //                      | Charles Korthout | 0.31  | 12-12-2026     | Bind group or particle repetition for the bounded inner owner.                           |
 //                      | Charles Korthout | 0.32 | 13-12-2026     | Permit an unbounded required event reference in the qualified temporal graph.            |
+//                      | Charles Korthout | 0.33 | 13-12-2026     | Admit the original unbounded global chapter and part references.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -144,7 +145,7 @@ internal sealed partial class NativeDecimalSchema
  }
 
  private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false,
-   (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedTemporalReference = false)
+   (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -173,9 +174,10 @@ internal sealed partial class NativeDecimalSchema
   var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
        min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
-    allowUnboundedTemporalReference && min == 1 && plan.temporalReferenceOwner &&
-       plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
-       !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty ||
+    allowUnboundedInheritedReference && min == 1 &&
+       (!plan.chapterAlternatives.IsEmpty || plan.chapterReferenceOwner ||
+        plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
+        !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||

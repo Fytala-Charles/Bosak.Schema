@@ -1,3 +1,7 @@
+## Shared chapter budget on unbounded references - 13 December 2026
+
+Either or both required references in the qualified chapter graph can be unbounded. Assessment applies the 16-chapter budget across all parts. The original source minima still require one part and one chapter per part. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
 ## Inherited chapter alternatives on finite references - 13 December 2026
 
 A non-inheritable intervening attribute leaves an ancestor's inheritable value available to a chapter selector. A nearer inheritable attribute overrides the same expanded name. A physical chapter attribute takes precedence over inherited context. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)

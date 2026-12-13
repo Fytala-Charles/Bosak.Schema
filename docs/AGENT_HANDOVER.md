@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The two-level cta0013 preflight was pushed as `b53a48936bcb48c105a3d72cad5ac671b253d4b2`. The local implementation admits both original cases and verifies the shared 16-chapter limit. Next, isolate the remaining wild082 requirements. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
 The finite cta0013 inheritance checkpoint was pushed as `29acc0edc90c29e04d74d074aa30c02733b58e42`. The local preflight isolates both unbounded occurrence refusals and the combined 16-chapter capacity. [Preflight](schema-rc-readiness/CTA0013-UNBOUNDED-PREFLIGHT.md)
 
 The inline chapter checkpoint was pushed as `250287cf7357016d67cc02a70e6c4b7e58653633`. The local implementation qualifies inherited chapter selection on both finite references, including the original non-inheritable intervening use. Next, isolate the two unbounded references and their combined budget. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)

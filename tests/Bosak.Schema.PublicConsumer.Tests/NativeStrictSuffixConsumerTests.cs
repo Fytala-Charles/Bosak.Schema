@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.25  | 13-12-2026     | Verify the unbounded temporal reference assessment limit.                               |
 //                      | Charles Korthout | 0.26  | 13-12-2026     | Verify finite chapter alternative bodies and the explicit error default.                |
 //                      | Charles Korthout | 0.27  | 13-12-2026     | Verify finite inherited chapter selection and physical precedence.                      |
+//                      | Charles Korthout | 0.28  | 13-12-2026     | Verify shared capacity across the two original chapter references.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -378,6 +379,49 @@ public sealed class NativeStrictSuffixConsumerTests
 
         owners[1].SetAttributeValue("inheritable", "unknown");
         AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks two unbounded chapter references against a shared assessment limit.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnboundedChapterSharedBudget(bool catalog)
+    {
+        var source = XElement.Parse(FiniteChapterAlternativeSchema);
+        var xs = source.Name.Namespace;
+        var owners = source.Elements(xs + "element").Take(2).Select(owner => owner.Element(xs + "complexType")!).ToArray();
+        var outer = owners[0].Descendants(xs + "element").Single();
+        var inner = owners[1].Descendants(xs + "element").Single();
+        outer.SetAttributeValue("maxOccurs", "unbounded");
+        inner.SetAttributeValue("maxOccurs", "unbounded");
+        for (var index = 0; index < owners.Length; index++)
+        {
+            var use = owners[index].Element(xs + "attribute")!;
+            use.SetAttributeValue("type", null);
+            use.SetAttributeValue("inheritable", index == 0 ? "true" : "false");
+        }
+
+        static string Part(int count, bool wrongLast = false) => """<part lang="fr">""" +
+            string.Concat(Enumerable.Repeat("<chap><de/></chap>", count - 1)) +
+            (wrongLast ? "<chap><fr/></chap>" : "<chap><de/></chap>") + "</part>";
+
+        var schema = source.ToString();
+        AssertNestedSequence(schema, $"""<doc lang="de">{Part(16)}</doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<doc lang="de">{string.Concat(Enumerable.Repeat(Part(1), 16))}</doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<doc lang="de">{Part(5)}{Part(1)}{Part(6)}{Part(4)}</doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<doc lang="de">{Part(5)}{Part(1)}{Part(6)}{Part(5)}</doc>""", "Unsupported", catalog);
+        AssertNestedSequence(schema, $"""<doc lang="de">{Part(16, wrongLast: true)}</doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part/></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"/>""", "Invalid", catalog);
+
+        inner.SetAttributeValue("maxOccurs", "4");
+        AssertNestedSequence(source.ToString(), $"""<doc lang="de">{string.Concat(Enumerable.Repeat(Part(1), 16))}</doc>""",
+            "Valid", catalog);
+        outer.SetAttributeValue("maxOccurs", "4");
+        inner.SetAttributeValue("maxOccurs", "unbounded");
+        AssertNestedSequence(source.ToString(), $"""<doc lang="de">{Part(16)}</doc>""", "Valid", catalog);
+        AssertNestedSequence(source.ToString(), $"""<doc lang="de">{Part(16)}{Part(1)}</doc>""", "Unsupported", catalog);
     }
 
     private const string BoundedInnerSchema = """
