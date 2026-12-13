@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The original wild082 checkpoint was pushed as `a4984d8952590807ada17d9e80580ce1ad331eb9`. The local broader review reproduced the 24-of-35 report and isolated the leading s3_4_1ii04 QName exclusion. [Review and preflight](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-PREFLIGHT.md)
+
 The wild082 typed-global checkpoint was pushed as `ead2d481b4381fc830e36430f0df39bacbe6a58f`. The local implementation admits the original and rejects inconsistent overlap tables. Next, review the 11 remaining broader-sample gaps. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
 
 The wild082 typed-prefix checkpoint was pushed as `a019a63c819392f47dc3fdf1a81183bf2cc7f58c`. The local implementation qualifies typed global dispatch with both alternative tables removed. The next slice is local and global table selection and equivalence at the wildcard overlap. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
