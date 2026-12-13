@@ -11,7 +11,9 @@ Both original `cta0015` instances match through direct and closed-catalog compil
 
 Both original `cta0013` instances match through direct and closed-catalog compilation. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
 
-Both facades match 23 of 35 broader sample cases,
+The original `wild082` case matches through both compilation routes. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
+Both facades match 24 of 35 broader sample cases,
 79 of 79 gap-focused cases, and 747 of 748 earlier cases.
 [Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md) · [Inner-owner assertions](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
 

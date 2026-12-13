@@ -1,3 +1,7 @@
+## Equivalent type tables at a strict wildcard overlap - 13 December 2026
+
+The original `wild082` fixture matches through both compilation routes and assessment facades. The qualified local and global type tables compare at the strict wildcard overlap. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
 ## Typed global strict wildcard dispatch - 13 December 2026
 
 The table-free `wild082` control now dispatches the strict suffix to its original typed global declaration. The original fixture still requires local and global type tables. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)

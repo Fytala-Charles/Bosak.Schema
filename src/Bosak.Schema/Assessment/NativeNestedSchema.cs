@@ -204,6 +204,7 @@
 //                      | Charles Korthout | 0.188 | 13-12-2026     | Admit the local namespace token on named strict singleton wildcards.                   |
 //                      | Charles Korthout | 0.189 | 13-12-2026     | Preserve the typed local prefix of the strict local wildcard sequence.                  |
 //                      | Charles Korthout | 0.190 | 13-12-2026     | Dispatch a strict local wildcard to its original typed global declaration.             |
+//                      | Charles Korthout | 0.191 | 13-12-2026     | Bind and compare the original lexical alternatives at strict wildcard overlap.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -227,6 +228,15 @@ internal sealed partial class NativeDecimalSchema
     private XName? chapterSelector;
     private bool chapterReferenceOwner;
     internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans => chapterAlternatives.Select(branch => branch.Plan);
+
+    private static NativeDecimalSchema? SelectLexicalAlternative(XElement element, NativeDeclaration declaration)
+    {
+        if (declaration.LocalTypeAlternatives.IsEmpty) return null;
+        Require(element.Attribute(Xsi + "type") is null, "Instance type overrides on lexical alternatives are outside the profile.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var value = (string?)element.Attribute("type");
+        return declaration.LocalTypeAlternatives.FirstOrDefault(branch => branch.Value == value)?.Plan;
+    }
 
     private NativeDecimalSchema SelectChapterAlternative(XElement element, ImmutableDictionary<XName, string>? inheritedAttributes)
     {
@@ -824,10 +834,14 @@ internal sealed partial class NativeDecimalSchema
             else if (element!.Attribute("type") is not null)
             {
                 var members = Elements(element);
-                Require(members.Count == 0 || members is [var alternative] && alternative.Name == Xs + "alternative",
+                var lexicalTable = key.NamespaceName.Length == 0 && members.Count == 2 &&
+                    members.All(member => member.Name == Xs + "alternative");
+                Require(members.Count == 0 || members is [var alternative] && alternative.Name == Xs + "alternative" || lexicalTable,
                     "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var shared = Resolve(ResolveTypeName(element));
                 var selector = members.Count == 1 ? CompileGlobalBooleanAlternative(element, members[0], shared) : null;
+                if (lexicalTable) Attributes(element, "name", "type");
+                var table = lexicalTable ? CompileLocalTypeAlternatives(element, members, shared, 1, 1) : [];
                 NativeValueConstraint? fixedValue = null;
                 if (hasNamedFixed && selector is null && AdmitsNamedMixedFixedValue(shared))
                     fixedValue = CompileValueConstraint(element, shared.Root.Type, allowMixedConstraint: true);
@@ -835,7 +849,7 @@ internal sealed partial class NativeDecimalSchema
                     Require(AdmitsNestedNamedLeafChoice(shared),
                         "Imported named element requires the admitted entry leaf choice.", NativeDecimalUnsupportedReason.DeclarationShape);
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
-                    { ValueConstraint = fixedValue }, shared.Children, shared.assertions, limits)
+                    { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference };
             }
             else
@@ -2150,13 +2164,15 @@ internal sealed partial class NativeDecimalSchema
         ImmutableArray<NativeDeclaration> CompileStrictWildcardPrefix(XElement element, bool allowTypedLocalPrefix = false)
         {
             var typed = allowTypedLocalPrefix && element.Attribute("type") is not null;
+            var members = Elements(element);
+            var lexicalTable = typed && members.Count == 2 && members.All(member => member.Name == Xs + "alternative");
             Require(element.Name == Xs + "element" && element.Attribute("ref") is null &&
-                (typed || element.Attribute("type") is null) && Elements(element).Count == 0,
+                (typed || element.Attribute("type") is null) && (members.Count == 0 || lexicalTable),
                 "The strict wildcard prefix requires a local implicit-anyType element.", NativeDecimalUnsupportedReason.DeclarationShape);
             Attributes(element, typed ? ["name", "type", "form", "minOccurs", "maxOccurs"] : ["name", "form", "minOccurs", "maxOccurs"]);
             Require(Occurs(element, "minOccurs", 1) == 1 && Occurs(element, "maxOccurs", 1) == 1,
                 "The strict wildcard prefix requires exactly one occurrence.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var prefix = CompileParticles([element]);
+            var prefix = CompileParticles([element], directLexicalSequence: lexicalTable);
             if (typed)
                 Require(prefix[0].Container is
                     {
@@ -3073,6 +3089,22 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), DefinitionNamespace(element, targetNamespace)));
             first ??= plan;
         }
+        var overlappingGlobalTables = new HashSet<NativeDeclaration>();
+        foreach (var owner in named.Values.Concat(roots.Values))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (owner.namedStrictWildcard is not { } wildcard || owner.Children is not [var local] ||
+                !wildcard.Constraint.AllowsName(local.ExpandedName, false) ||
+                !roots.TryGetValue(local.ExpandedName, out var global) ||
+                local.LocalTypeAlternatives.IsEmpty && global.Root.LocalTypeAlternatives.IsEmpty)
+                continue;
+            Check(ReferenceEquals(local.Type, global.Root.Type) &&
+                local.LocalTypeAlternatives.SequenceEqual(global.Root.LocalTypeAlternatives),
+                "Overlapping strict wildcard declarations require equivalent type tables.");
+            overlappingGlobalTables.Add(global.Root);
+        }
+        Require(roots.Values.All(plan => plan.Root.LocalTypeAlternatives.IsEmpty || overlappingGlobalTables.Contains(plan.Root)),
+            "A global lexical type table requires the admitted strict wildcard overlap.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (roots.Values.FirstOrDefault(plan => !plan.chapterAlternatives.IsEmpty) is { } chapter)
         {
             Require(roots.Count == 3 && roots.Values.Any(plan => IsChapterReferenceOwner(plan) &&
@@ -3647,14 +3679,8 @@ internal sealed partial class NativeDecimalSchema
                         Require(leaf is null || !leaf.HasElements && leaf.Attributes().All(IsAdmittedInstanceAttribute),
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }
-                    var conditionalPlan = selectedContainer;
-                    if (!actual.LocalTypeAlternatives.IsEmpty)
-                    {
-                        Require(node.Attribute(Xsi + "type") is null, "Instance type overrides on local alternatives are outside the profile.",
-                            NativeDecimalUnsupportedReason.ValueType);
-                        var lexicalType = (string?)node.Attribute("type");
-                        conditionalPlan = actual.LocalTypeAlternatives.FirstOrDefault(branch => branch.Value == lexicalType)?.Plan;
-                    }
+                    var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
+                        ? selectedContainer : SelectLexicalAlternative(node, actual);
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,
@@ -3701,8 +3727,9 @@ internal sealed partial class NativeDecimalSchema
                 Require(global!.Root.Type.IsAnyType || AdmitsTypedStrictLocalGlobal(plan, baseWildcard.Constraint, global),
                     "Named wildcard requires an implicit anyType declaration or an admitted typed local match.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
-                AssessContainer(node, global.Root, global, states, attributes, ownerPath.Add(index++),
-                    cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                var selectedGlobal = SelectLexicalAlternative(node, global.Root);
+                AssessContainer(node, global.Root, selectedGlobal ?? global, states, attributes, ownerPath.Add(index++),
+                    cancellationToken, patternBudget, allowDeclarationAbsent: false, conditionalType: selectedGlobal?.Root.Type);
             }
         }
         while (index < nodes.Length && interleave?.AllowsName(nodes[index].Name, false) == true)

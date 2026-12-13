@@ -1,3 +1,7 @@
+## Equivalent type tables at a strict wildcard overlap - 13 December 2026
+
+Within the qualified strict local wildcard shape, the two ordered lexical type tables must select equivalent named restrictions and the same default at the overlapping local and global positions. Same-name positions retain distinct original declarations. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
 ## Typed global strict wildcard dispatch - 13 December 2026
 
 A qualified typed prefix followed by a strict `##local` wildcard can assess the same-name global declaration with the prefix type or its admitted direct restriction. The suffix validates its own attributes and content assertions. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)

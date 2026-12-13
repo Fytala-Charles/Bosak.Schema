@@ -161,6 +161,7 @@
 //                      | Charles Korthout | 1.120 | 12-12-2026     | Compile one integer division assertion on the bounded implicit pair.                     |
 //                      | Charles Korthout | 1.121 | 12-12-2026     | Preserve inheritable flags on the admitted local attribute uses.                         |
 //                      | Charles Korthout | 1.122 | 13-12-2026     | Assess a directly validated chapter with its selected inline type.                       |
+//                      | Charles Korthout | 1.123 | 13-12-2026     | Assess a directly validated lexical table with its selected named restriction.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -866,13 +867,15 @@ internal sealed partial class NativeDecimalSchema
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
                     selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
-            if (selected is { chapterAlternatives.IsEmpty: false })
+            if (selected is not null && (!selected.chapterAlternatives.IsEmpty || !selected.Root.LocalTypeAlternatives.IsEmpty))
             {
-                var chapterStates = ImmutableArray.CreateBuilder<NativeElementState>();
-                var chapterAttributes = ImmutableArray.CreateBuilder<NativeElementState>();
-                AssessContainer(root, selected.Root, selected, chapterStates, chapterAttributes, [], cancellationToken, patternBudget);
+                var alternativeStates = ImmutableArray.CreateBuilder<NativeElementState>();
+                var alternativeAttributes = ImmutableArray.CreateBuilder<NativeElementState>();
+                var lexicalPlan = SelectLexicalAlternative(root, selected.Root);
+                AssessContainer(root, selected.Root, lexicalPlan ?? selected, alternativeStates, alternativeAttributes, [],
+                    cancellationToken, patternBudget, conditionalType: lexicalPlan?.Root.Type);
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document,
-                    chapterStates.ToImmutable(), chapterAttributes.ToImmutable()));
+                    alternativeStates.ToImmutable(), alternativeAttributes.ToImmutable()));
             }
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??

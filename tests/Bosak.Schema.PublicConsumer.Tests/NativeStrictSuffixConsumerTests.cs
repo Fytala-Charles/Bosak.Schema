@@ -42,6 +42,7 @@
 //                      | Charles Korthout | 0.29  | 13-12-2026     | Verify strict local namespace lookup and singleton occurrence.                          |
 //                      | Charles Korthout | 0.30  | 13-12-2026     | Verify named string content on a strict local wildcard prefix.                          |
 //                      | Charles Korthout | 0.31  | 13-12-2026     | Verify typed global strict dispatch and content assertions.                             |
+//                      | Charles Korthout | 0.32  | 13-12-2026     | Verify equal and unequal type tables at a strict wildcard overlap.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -516,6 +517,59 @@ public sealed class NativeStrictSuffixConsumerTests
         var xs = source.Name.Namespace;
         source.Elements(xs + "element").Last().SetAttributeValue("name", "b");
         AssertNestedSequence(source.ToString(), "<root><a>prefix</a><b>93.7</b></root>", "Unsupported", catalog);
+    }
+
+    /// <summary>Checks equivalent lexical tables and original local and global branch dispatch.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NamedStrictLocalWildcardMatchingTables(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="sequence"/>
+              <xs:complexType name="sequence"><xs:sequence>
+                <xs:element name="a" type="zz">
+                  <xs:alternative test="@type='1'" type="zz-integer"/>
+                  <xs:alternative test="@type='2'" type="zz-double"/>
+                </xs:element>
+                <xs:any namespace="##local" processContents="strict"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="zz"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:integer"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:complexType name="zz-integer"><xs:simpleContent><xs:restriction base="zz">
+                <xs:assertion test="$value castable as xs:integer"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:complexType name="zz-double"><xs:simpleContent><xs:restriction base="zz">
+                <xs:assertion test="$value castable as xs:double"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:element name="a" type="zz">
+                <xs:alternative test="@type = &quot;1&quot;" type="zz-integer"/>
+                <xs:alternative test="@type = &quot;2&quot;" type="zz-double"/>
+              </xs:element>
+            </xs:schema>
+            """;
+        AssertNestedSequence(schema, """<root><a type="1">42</a><a type="2">93.7</a></root>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<root><a type="1">93.7</a><a type="2">93.7</a></root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<root><a type="1">42</a><a type="2">bad</a></root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<root><a>free</a><a type="3">free</a></root>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<a type="2">bad</a>""", "Invalid", catalog);
+
+        var source = XElement.Parse(schema);
+        var xs = source.Name.Namespace;
+        var global = source.Elements(xs + "element").Last();
+        var last = global.Elements(xs + "alternative").Last();
+        last.SetAttributeValue("type", "zz-integer");
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+        last.SetAttributeValue("type", "zz-double");
+        last.Remove();
+        global.AddFirst(last);
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+        foreach (var alternative in global.Elements(xs + "alternative").ToArray())
+            alternative.Remove();
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """
