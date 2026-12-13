@@ -1,3 +1,7 @@
+## Exact QName exclusion for named lax interleave - 13 December 2026
+
+The original `s3_4_1ii04` invalid instance now returns Invalid on both compilation routes and assessment facades. The explicit exclusion on its named lax interleave owner matches the expanded name before lookup. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
+
 ## Equivalent type tables at a strict wildcard overlap - 13 December 2026
 
 The original `wild082` fixture matches through both compilation routes and assessment facades. The qualified local and global type tables compare at the strict wildcard overlap. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)

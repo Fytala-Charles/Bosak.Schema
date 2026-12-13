@@ -43,6 +43,7 @@
 //                      | Charles Korthout | 0.30  | 13-12-2026     | Verify named string content on a strict local wildcard prefix.                          |
 //                      | Charles Korthout | 0.31  | 13-12-2026     | Verify typed global strict dispatch and content assertions.                             |
 //                      | Charles Korthout | 0.32  | 13-12-2026     | Verify equal and unequal type tables at a strict wildcard overlap.                     |
+//                      | Charles Korthout | 0.33  | 13-12-2026     | Verify exact named lax interleave exclusions before global lookup.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -570,6 +571,36 @@ public sealed class NativeStrictSuffixConsumerTests
         foreach (var alternative in global.Elements(xs + "alternative").ToArray())
             alternative.Remove();
         AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks an exact QName exclusion on a named lax interleave owner.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NamedLaxInterleaveExactQNameExclusion(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="a" xmlns:a="a" elementFormDefault="qualified">
+              <xs:complexType name="c">
+                <xs:openContent><xs:any processContents="lax" notQName="a:a"/></xs:openContent>
+              </xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="p" type="a:c"/>
+              </xs:sequence></xs:complexType></xs:element>
+              <xs:element name="a" type="xs:int"/>
+              <xs:element name="k" type="xs:int"/>
+            </xs:schema>
+            """;
+        AssertNestedSequence(schema, """<a:root xmlns:a="a"><a:p><a:a>1</a:a></a:p></a:root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<a:root xmlns:a="a" xmlns:x="a"><a:p><x:a>1</x:a></a:p></a:root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<a:root xmlns:a="a" xmlns:b="urn:other"><a:p><b:a>1</b:a></a:p></a:root>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<a:root xmlns:a="a"><a:p><a:k>3</a:k></a:p></a:root>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<a:root xmlns:a="a"><a:p><a:k>bad</a:k></a:p></a:root>""", "Invalid", catalog);
+        AssertNestedSequence(schema.Replace("a:a", "##defined", StringComparison.Ordinal), "", "Unsupported",
+            catalog, compileOnly: true);
+        AssertNestedSequence(schema.Replace("a:a", "a:a a:k", StringComparison.Ordinal), "", "Unsupported",
+            catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """

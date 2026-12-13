@@ -31,6 +31,7 @@
 //                      | Charles Korthout | 0.16  | 12-12-2026     | Project a source document lax suffix onto its sole inline all owner.                     |
 //                      | Charles Korthout | 0.17  | 12-12-2026     | Project bounded source-default lax interleave onto inline sequences.                     |
 //                      | Charles Korthout | 0.18  | 12-12-2026     | Keep sole inline date simple content closed under a lax schema suffix.                   |
+//                      | Charles Korthout | 0.19 | 13-12-2026     | Bind one explicit QName exclusion on the qualified lax interleave owner.                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -331,7 +332,8 @@ internal sealed partial class NativeDecimalSchema
         return CompileStrictAttributeWildcard(constraintSource, targetNamespace, allowLax: true);
     }
 
-    private static NativeStrictAttributeWildcard CompileNamedEmptyInterleave(XElement complex, string targetNamespace)
+    private static NativeStrictAttributeWildcard CompileNamedEmptyInterleave(XElement complex, string targetNamespace,
+        bool allowExactExclusion = false)
     {
         Attributes(complex, "name");
         var openContent = complex.Element(Xs + "openContent");
@@ -343,13 +345,21 @@ internal sealed partial class NativeDecimalSchema
             "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
         Attributes(openContent!);
         if (sequence is not null) Attributes(sequence);
-        return CompileLaxInterleaveWildcard(openContent!, targetNamespace);
+        return CompileLaxInterleaveWildcard(openContent!, targetNamespace, allowExactExclusion);
     }
 
-    private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace)
+    private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace,
+        bool allowExactExclusion = false)
     {
         var wildcard = Single(openContent, "any");
-        Attributes(wildcard, "namespace", "processContents");
+        if (allowExactExclusion && wildcard.Attribute("notQName") is { } exclusion)
+        {
+            Attributes(wildcard, "namespace", "processContents", "notQName");
+            var token = Collapse(exclusion.Value);
+            Require(token.Length != 0 && !token.Contains(' ') && !token.StartsWith("##", StringComparison.Ordinal),
+                "Named lax interleave supports one explicit QName exclusion.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        else Attributes(wildcard, "namespace", "processContents");
         Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
             "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
         return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);

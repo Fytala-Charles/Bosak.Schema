@@ -205,6 +205,7 @@
 //                      | Charles Korthout | 0.189 | 13-12-2026     | Preserve the typed local prefix of the strict local wildcard sequence.                  |
 //                      | Charles Korthout | 0.190 | 13-12-2026     | Dispatch a strict local wildcard to its original typed global declaration.             |
 //                      | Charles Korthout | 0.191 | 13-12-2026     | Bind and compare the original lexical alternatives at strict wildcard overlap.           |
+//                      | Charles Korthout | 0.192 | 13-12-2026     | Admit the original exact QName exclusion on named empty interleave.                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1424,7 +1425,7 @@ internal sealed partial class NativeDecimalSchema
                     return new NativeDecimalSchema(root, [], [], limits)
                     {
                         NestedProfile = true,
-                        Interleave = CompileNamedEmptyInterleave(complex, targetNamespace)
+                        Interleave = CompileNamedEmptyInterleave(complex, targetNamespace, allowExactExclusion: true)
                     };
                 }
 

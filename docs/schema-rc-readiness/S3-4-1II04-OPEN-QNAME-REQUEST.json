@@ -1,0 +1,482 @@
+[
+  {
+    "id": "PopenContent/s3_4_1ii04/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii04/s3_4_1ii04i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii04.xsd\">\n <a:p>\n  <a:a>1</a:a>\t<!-- QName a:a is not allowed for wildcard -->\n </a:p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/absolute-namespace-with-exclusion/direct",
+    "stage": "absolute-namespace-with-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"urn:a\"\n        xmlns:a=\"urn:a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "excluded",
+        "instance": "<a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/no-exclusion-nested/direct",
+    "stage": "no-exclusion-nested",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "same-namespace-undeclared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-undeclared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><b:a>1</b:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/no-open-content/direct",
+    "stage": "no-open-content",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "original-content",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/direct-type-with-exclusion/direct",
+    "stage": "direct-type-with-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"probe\" type=\"a:c\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "excluded",
+        "instance": "<a:probe xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:a>1</a:a></a:probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "different-namespace-same-local",
+        "instance": "<a:probe xmlns:a=\"a\" xmlns:b=\"urn:other\"><b:a>1</b:a></a:probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/direct-type-no-exclusion/direct",
+    "stage": "direct-type-no-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"probe\" type=\"a:c\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "global-undeclared",
+        "instance": "<a:probe xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:a>1</a:a></a:probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/nested-known-lax-no-exclusion/direct",
+    "stage": "nested-known-lax-no-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"k\" type=\"int\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "known-valid",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:k>3</a:k></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "known-invalid",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:k>bad</a:k></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/known-global-excluded/direct",
+    "stage": "known-global-excluded",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"a\" type=\"int\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "declared-and-excluded",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:a>3</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/absolute-namespace-no-exclusion/direct",
+    "stage": "absolute-namespace-no-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"urn:a\"\n        xmlns:a=\"urn:a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "undeclared",
+        "instance": "<a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii04/s3_4_1ii04i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii04.xsd\">\n <a:p>\n  <a:a>1</a:a>\t<!-- QName a:a is not allowed for wildcard -->\n </a:p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/absolute-namespace-with-exclusion/catalog",
+    "stage": "absolute-namespace-with-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"urn:a\"\n        xmlns:a=\"urn:a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "excluded",
+        "instance": "<a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/no-exclusion-nested/catalog",
+    "stage": "no-exclusion-nested",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "same-namespace-undeclared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-undeclared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><b:a>1</b:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/no-open-content/catalog",
+    "stage": "no-open-content",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "original-content",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/direct-type-with-exclusion/catalog",
+    "stage": "direct-type-with-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"probe\" type=\"a:c\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "excluded",
+        "instance": "<a:probe xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:a>1</a:a></a:probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "different-namespace-same-local",
+        "instance": "<a:probe xmlns:a=\"a\" xmlns:b=\"urn:other\"><b:a>1</b:a></a:probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/direct-type-no-exclusion/catalog",
+    "stage": "direct-type-no-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"probe\" type=\"a:c\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "global-undeclared",
+        "instance": "<a:probe xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:a>1</a:a></a:probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/nested-known-lax-no-exclusion/catalog",
+    "stage": "nested-known-lax-no-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"k\" type=\"int\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "known-valid",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:k>3</a:k></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "known-invalid",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:k>bad</a:k></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/known-global-excluded/catalog",
+    "stage": "known-global-excluded",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"a\" type=\"int\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "declared-and-excluded",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:other\"><a:p><a:a>3</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/absolute-namespace-no-exclusion/catalog",
+    "stage": "absolute-namespace-no-exclusion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"urn:a\"\n        xmlns:a=\"urn:a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "undeclared",
+        "instance": "<a:root xmlns:a=\"urn:a\" xmlns:b=\"urn:other\"><a:p><a:a>1</a:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/qualified-known-control/direct",
+    "stage": "qualified-known-control",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"a\" type=\"int\"/><element name=\"k\" type=\"int\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "declared-excluded",
+        "instance": "<a:root xmlns:a=\"a\"><a:p><a:a>3</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "declared-excluded-through-alias",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"a\"><a:p><x:a>3</x:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "different-namespace-same-local",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><a:p><x:a>3</x:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "other-known-valid",
+        "instance": "<a:root xmlns:a=\"a\"><a:p><a:k>3</a:k></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "other-known-invalid",
+        "instance": "<a:root xmlns:a=\"a\"><a:p><a:k>bad</a:k></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "excluded-declaration-works-as-root",
+        "instance": "<a:a xmlns:a=\"a\">3</a:a>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii04/qualified-known-control/catalog",
+    "stage": "qualified-known-control",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests wildcard in opencontent with restrictions (notQName)\n-->\n\n<complexType name=\"c\">\n  <openContent>\n   <any processContents=\"lax\" notQName=\"a:a\"/>\n  </openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n<element name=\"a\" type=\"int\"/><element name=\"k\" type=\"int\"/>\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "declared-excluded",
+        "instance": "<a:root xmlns:a=\"a\"><a:p><a:a>3</a:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "declared-excluded-through-alias",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"a\"><a:p><x:a>3</x:a></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "different-namespace-same-local",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><a:p><x:a>3</x:a></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "other-known-valid",
+        "instance": "<a:root xmlns:a=\"a\"><a:p><a:k>3</a:k></a:p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "other-known-invalid",
+        "instance": "<a:root xmlns:a=\"a\"><a:p><a:k>bad</a:k></a:p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "excluded-declaration-works-as-root",
+        "instance": "<a:a xmlns:a=\"a\">3</a:a>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

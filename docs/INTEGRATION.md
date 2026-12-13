@@ -1,3 +1,7 @@
+## Exact QName exclusion for named lax interleave - 13 December 2026
+
+A qualified named empty lax interleave type can declare one explicit QName in `notQName`. The expanded name is excluded even when a global declaration exists. The same local name in another namespace remains eligible for lax lookup. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
+
 ## Equivalent type tables at a strict wildcard overlap - 13 December 2026
 
 Within the qualified strict local wildcard shape, the two ordered lexical type tables must select equivalent named restrictions and the same default at the overlapping local and global positions. Same-name positions retain distinct original declarations. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
