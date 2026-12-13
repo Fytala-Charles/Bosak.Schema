@@ -1,3 +1,7 @@
+## Explicit lax suffix on a finite named sequence - 13 December 2026
+
+A bounded named owner can declare a lax suffix after a finite sequence of disjoint local required or optional singleton anyType elements. The global element retains its named type, and its suffix uses the existing lax wildcard rules. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
+
 ## Source-default lax interleave on a named empty child - 13 December 2026
 
 On the bounded inline sequence, an omitted mode defaults to interleave. An omitted or false `appliesToEmpty` keeps the named empty child closed while the outer owner inherits the wildcard. The required child retains its declaration and governing type. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)

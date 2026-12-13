@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-The s3_4_1ii02 default interleave checkpoint was pushed as `90421cc922bac5992cd26d799f71f7d8d2c61a59`. The local open024 preflight isolates the named suffix owner guard, an unbounded leading particle and the closed restriction guard. Next, qualify a finite named sequence with an explicit lax suffix. [Preflight](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-PREFLIGHT.md)
+The open024 preflight was pushed as `840409faa33cf299e87c8ce843af7458ff1a5cc6`. The local finite named sequence lax suffix assesses both routes and preserves the named owner and original local particles. Next, isolate explicit skip suffix on the same finite sequence. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

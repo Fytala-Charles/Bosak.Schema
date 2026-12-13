@@ -47,6 +47,7 @@
 //                      | Charles Korthout | 0.34  | 13-12-2026     | Verify disjoint lax interleave around a required named empty child.                       |
 //                      | Charles Korthout | 0.35  | 13-12-2026     | Verify particle attribution before same-name lax wildcard fallback.                      |
 //                      | Charles Korthout | 0.36  | 13-12-2026     | Verify source default interleave with an independently closed named empty child.          |
+//                      | Charles Korthout | 0.37  | 13-12-2026     | Verify finite named sequence lax suffix through both compilation routes and facades.      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1182,6 +1183,40 @@ public sealed class NativeStrictSuffixConsumerTests
         var compileOnly = expected == "Unsupported";
         AssertNestedSequence(schema, xml, expected, catalog: false, compileOnly: compileOnly);
         AssertNestedSequence(schema, xml, expected, catalog: true, compileOnly: compileOnly);
+    }
+
+    /// <summary>Assesses the finite named sequence control of open024.</summary>
+    /// <param name="children">Instance children of the named-type owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<a/><b/><c/><extra xmlns='http://open.com/'>42</extra>", "Valid")]
+    [InlineData("<a/><c/>", "Valid")]
+    [InlineData("<a/><extra xmlns='http://open.com/'/>", "Valid")]
+    [InlineData("<extra xmlns='http://open.com/'/>", "Invalid")]
+    [InlineData("<a/><extra xmlns='urn:outside'/>", "Invalid")]
+    [InlineData("<extra xmlns='http://open.com/'/><a/>", "Invalid")]
+    [InlineData("<a/><extra xmlns='http://open.com/'/><c/>", "Invalid")]
+    [InlineData("<a/><a/>", "Invalid")]
+    public void FiniteNamedSequenceLaxSuffix(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="B">
+                <xs:openContent mode="suffix">
+                  <xs:any namespace="http://open.com/" processContents="lax"/>
+                </xs:openContent>
+                <xs:sequence>
+                  <xs:element name="a"/>
+                  <xs:element name="b" minOccurs="0"/>
+                  <xs:element name="c" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+              <xs:element name="doc" type="B"/>
+            </xs:schema>
+            """;
+        var xml = $"<doc>{children}</doc>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
     }
 
     private static void AssessNamedEmptyChildInterleave(string children, string expected, string namespaceConstraint)

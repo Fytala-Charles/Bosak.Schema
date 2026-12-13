@@ -1,3 +1,7 @@
+## Explicit lax suffix on a finite named sequence - 13 December 2026
+
+The finite named lax suffix control of `open024` assesses on both compilation routes and facades. The original fixture awaits the skip base, unbounded leading particle and derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
+
 ## Source-default lax interleave on a named empty child - 13 December 2026
 
 The unchanged `s3_4_1ii02` instance returns Invalid on both compilation routes and assessment facades. The broader sample advances to 26 of 35 matches. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)

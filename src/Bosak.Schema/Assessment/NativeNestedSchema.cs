@@ -208,6 +208,7 @@
 //                      | Charles Korthout | 0.192 | 13-12-2026     | Admit the original exact QName exclusion on named empty interleave.                      |
 //                      | Charles Korthout | 0.193 | 13-12-2026     | Admit disjoint inline lax interleave around a required named empty child.                  |
 //                      | Charles Korthout | 0.194 | 13-12-2026     | Give the available required singleton precedence over overlapping open content.          |
+//                      | Charles Korthout | 0.195 | 13-12-2026     | Share bounded singleton lax suffix compilation with a finite named sequence owner.      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1422,6 +1423,16 @@ internal sealed partial class NativeDecimalSchema
                         };
                     }
 
+                    if (mode == "suffix" && openMembers is [var suffix, var namedSequence] &&
+                        suffix == openContent && namedSequence.Name == Xs + "sequence" &&
+                        Elements(schema).Count == 2 && definitions.Count == 1 && declarations.Length == 1 &&
+                        schema.Attribute("defaultAttributes") is null &&
+                        complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name"))
+                    {
+                        Attributes(openContent, "mode");
+                        return CompileSingletonLaxSuffix(root, openContent, namedSequence, "Named");
+                    }
+
                     Require(schema.Attribute("defaultAttributes") is null,
                         "Named interleave requires a type without default attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
                     return new NativeDecimalSchema(root, [], [], limits)
@@ -1480,30 +1491,7 @@ internal sealed partial class NativeDecimalSchema
                     Attributes(openContent, "mode", "id");
                     if (openContent.Attribute("id") is { } id)
                         _ = ReadSchemaMetadataId(id, "Invalid open-content ID.");
-                    var wildcard = Single(openContent, "any");
-                    Attributes(wildcard, "namespace", "processContents");
-                    var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
-                    Require(suffixConstraint.IsLax && Elements(wildcard).Count == 0,
-                        "Inline suffix requires a bare lax wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
-                    Attributes(openMembers[1]);
-                    var suffixParticles = Elements(openMembers[1]);
-                    Require(suffixParticles.Count > 0 && suffixParticles.All(p =>
-                        p.Name == Xs + "element" && IsAnyTypeElement(p) &&
-                        p.Attribute("ref") is null && Elements(p).Count == 0),
-                        "Inline suffix requires local anyType particles.", NativeDecimalUnsupportedReason.DeclarationShape);
-                    foreach (var particle in suffixParticles)
-                        Attributes(particle, "name", "type", "form", "minOccurs", "maxOccurs");
-                    var suffixChildren = CompileParticles(suffixParticles.ToArray());
-                    Require(suffixChildren.All(child => child.MaxOccurs == 1 &&
-                        !suffixConstraint.AllowsName(child.ExpandedName, false)) &&
-                        suffixChildren.Select(child => child.ExpandedName).Distinct().Count() == suffixChildren.Length,
-                        "Inline suffix requires distinct singleton particles disjoint from the wildcard.",
-                        NativeDecimalUnsupportedReason.DeclarationShape);
-                    return new NativeDecimalSchema(root, suffixChildren, [], limits)
-                    {
-                        NestedProfile = true,
-                        StrictSuffix = new NativeSuffixOpenContent(suffixConstraint)
-                    };
+                    return CompileSingletonLaxSuffix(root, openContent, openMembers[1], "Inline");
                 }
 
                 Attributes(openContent, "mode");
@@ -2966,6 +2954,34 @@ internal sealed partial class NativeDecimalSchema
                 child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null } &&
                 child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
                 child.SubstitutionMembers.IsEmpty);
+
+        NativeDecimalSchema CompileSingletonLaxSuffix(NativeDeclaration root, XElement openContent, XElement sequence, string ownerKind)
+        {
+            var wildcard = Single(openContent, "any");
+            Attributes(wildcard, "namespace", "processContents");
+            var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+            Require(suffixConstraint.IsLax && Elements(wildcard).Count == 0,
+                $"{ownerKind} suffix requires a bare lax wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(sequence);
+            var suffixParticles = Elements(sequence);
+            Require(suffixParticles.Count > 0 && suffixParticles.All(p =>
+                p.Name == Xs + "element" && IsAnyTypeElement(p) &&
+                p.Attribute("ref") is null && Elements(p).Count == 0),
+                $"{ownerKind} suffix requires local anyType particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+            foreach (var particle in suffixParticles)
+                Attributes(particle, "name", "type", "form", "minOccurs", "maxOccurs");
+            var suffixChildren = CompileParticles(suffixParticles.ToArray());
+            Require(suffixChildren.All(child => child.MaxOccurs == 1 &&
+                !suffixConstraint.AllowsName(child.ExpandedName, false)) &&
+                suffixChildren.Select(child => child.ExpandedName).Distinct().Count() == suffixChildren.Length,
+                $"{ownerKind} suffix requires distinct singleton particles disjoint from the wildcard.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(root, suffixChildren, [], limits)
+            {
+                NestedProfile = true,
+                StrictSuffix = new NativeSuffixOpenContent(suffixConstraint)
+            };
+        }
 
         ImmutableArray<NativeDeclaration> CompileParticles(XElement[] locals, XElement? admittedAlternative = null,
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
