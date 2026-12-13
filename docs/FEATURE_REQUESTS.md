@@ -1,3 +1,7 @@
+## Explicit lax interleave around a named empty child - 13 December 2026
+
+The bounded disjoint explicit control of `s3_4_1ii02` assesses on both compilation routes and facades. The original source-default case still awaits overlap routing and default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
+
 ## Exact QName exclusion for named lax interleave - 13 December 2026
 
 The original `s3_4_1ii04` invalid instance now returns Invalid on both compilation routes and assessment facades. The explicit exclusion on its named lax interleave owner matches the expanded name before lookup. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)

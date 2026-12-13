@@ -1,3 +1,7 @@
+## Explicit lax interleave around a named empty child - 13 December 2026
+
+On the bounded inline owner, foreign elements admitted by the disjoint lax wildcard can appear before or after a required local element of a named empty type. The required element retains its declaration and governing type. Missing, duplicate or nonempty required elements are Invalid. Ordinary attributes on the closed child retain the existing Unsupported classification. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
+
 ## Exact QName exclusion for named lax interleave - 13 December 2026
 
 A qualified named empty lax interleave type can declare one explicit QName in `notQName`. The expanded name is excluded even when a global declaration exists. The same local name in another namespace remains eligible for lax lookup. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)

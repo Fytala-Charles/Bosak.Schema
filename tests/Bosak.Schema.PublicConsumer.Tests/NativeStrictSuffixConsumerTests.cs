@@ -44,6 +44,7 @@
 //                      | Charles Korthout | 0.31  | 13-12-2026     | Verify typed global strict dispatch and content assertions.                             |
 //                      | Charles Korthout | 0.32  | 13-12-2026     | Verify equal and unequal type tables at a strict wildcard overlap.                     |
 //                      | Charles Korthout | 0.33  | 13-12-2026     | Verify exact named lax interleave exclusions before global lookup.                      |
+//                      | Charles Korthout | 0.34  | 13-12-2026     | Verify disjoint lax interleave around a required named empty child.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1120,6 +1121,37 @@ public sealed class NativeStrictSuffixConsumerTests
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
         Assert.Equal("Invalid", NativeSchemaSession.Create(schema, options).Outcome.ToString());
         Assert.Equal("Invalid", NativeSchemaNodeDataSession.Create(schema, options).Outcome.ToString());
+    }
+
+    /// <summary>Assesses explicit lax interleave around a required named empty child.</summary>
+    /// <param name="children">Instance children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both facades and compilation routes.</param>
+    [Theory]
+    [InlineData("<foreign:before/><p/><foreign:after/>", "Valid")]
+    [InlineData("<p/>", "Valid")]
+    [InlineData("<foreign:before/><foreign:after/>", "Invalid")]
+    [InlineData("<foreign:before/><p><a>1</a></p><foreign:after/>", "Invalid")]
+    [InlineData("<p/><p/>", "Invalid")]
+    [InlineData("<p/><outside/>", "Invalid")]
+    [InlineData("<p unexpected='1'/>", "Unsupported")]
+    public void NamedEmptyChildInterleave(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:a="a" targetNamespace="a">
+              <xs:complexType name="c"/>
+              <xs:element name="root">
+                <xs:complexType>
+                  <xs:openContent mode="interleave">
+                    <xs:any processContents="lax" namespace="urn:other"/>
+                  </xs:openContent>
+                  <xs:sequence><xs:element name="p" type="a:c"/></xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var xml = $"<a:root xmlns:a='a' xmlns:foreign='urn:other'>{children}</a:root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
     }
 
     private static void AssertInlineLaxSuffix(string schema, string xml, string expected, bool catalog = false)

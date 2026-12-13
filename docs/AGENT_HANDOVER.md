@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-The original s3_4_1ii04 QName exclusion was pushed as `635fe5e998661a1c2c0871384f8c91773f27d8b3`. The local s3_4_1ii02 preflight isolated catalog default projection, a required named empty child, and wildcard overlap. [Preflight](schema-rc-readiness/S3-4-1II02-DEFAULT-OPEN-PREFLIGHT.md)
+The s3_4_1ii02 preflight was pushed as `1f16ecc08538198ceedf93de8f007f67d50c0fbc`. The local implementation assesses explicit disjoint lax interleave around the original named empty child. Next, isolate explicit overlap attribution, then source-default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

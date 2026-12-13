@@ -206,6 +206,7 @@
 //                      | Charles Korthout | 0.190 | 13-12-2026     | Dispatch a strict local wildcard to its original typed global declaration.             |
 //                      | Charles Korthout | 0.191 | 13-12-2026     | Bind and compare the original lexical alternatives at strict wildcard overlap.           |
 //                      | Charles Korthout | 0.192 | 13-12-2026     | Admit the original exact QName exclusion on named empty interleave.                      |
+//                      | Charles Korthout | 0.193 | 13-12-2026     | Admit disjoint inline lax interleave around a required named empty child.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1460,11 +1461,18 @@ internal sealed partial class NativeDecimalSchema
                     };
                 }
 
+                var openMode = Collapse((string?)openContent.Attribute("mode") ?? "");
+                var schemaMembers = Elements(schema);
+                var namedEmptyChildOwner = openMode == "interleave" && schema.Attribute("defaultAttributes") is null &&
+                    schemaMembers.Count == 2 && definitions.Count == 1 &&
+                    definitions.Values.Single() is { } emptyDefinition &&
+                    Elements(emptyDefinition).Count == 0 &&
+                    emptyDefinition.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name");
                 Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
-                    Elements(schema).Count == 1 && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
+                    (schemaMembers.Count == 1 || namedEmptyChildOwner) && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
                     openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
                     "Inline open content owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-                if (Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                if (openMode == "suffix")
                 {
                     Require(schema.Attribute("defaultAttributes") is null,
                         "Inline suffix requires a schema without default attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -1498,20 +1506,35 @@ internal sealed partial class NativeDecimalSchema
                 }
 
                 Attributes(openContent, "mode");
-                Require(Collapse((string?)openContent.Attribute("mode") ?? "") == "interleave",
+                Require(openMode == "interleave",
                     "Only explicit interleave is supported on this owner.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var constraint = CompileLaxInterleaveWildcard(openContent, targetNamespace);
                 Attributes(openMembers[1]);
                 var localParticles = Elements(openMembers[1]);
                 Require(localParticles.All(e => e.Name == Xs + "element" && e.Attribute("ref") is null),
                     "Interleave requires local element particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+                if (namedEmptyChildOwner)
+                {
+                    Require(localParticles.Count == 1 && localParticles[0].Attribute("type") is not null &&
+                        Elements(localParticles[0]).Count == 0 && definitions.ContainsKey(ResolveTypeName(localParticles[0])),
+                        "Interleave requires a single local particle of the named empty type.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(localParticles[0], "name", "type", "form", "minOccurs", "maxOccurs");
+                }
+
                 var particles = CompileParticles(localParticles.ToArray());
-                Require(particles.Any(p => p.Type.IsAnyType) &&
-                    particles.All(p => p.MaxOccurs <= ScalarSequenceOccurrenceLimit &&
-                        (p.Type.IsAnyType || p.Container is null && !p.Type.IsComplex && !p.Type.IsCompound) &&
-                        !constraint.AllowsName(p.ExpandedName, false)),
+                var admitsParticles = namedEmptyChildOwner
+                    ? particles is [{ MinOccurs: 1, MaxOccurs: 1, Container: { } emptyChild }] &&
+                        emptyChild.Root.Type.EmptyContent && emptyChild.Children.IsEmpty &&
+                        emptyChild.AttributeUses.IsEmpty && emptyChild.AttributeWildcard is null
+                    : particles.Any(p => p.Type.IsAnyType) &&
+                        particles.All(p => p.MaxOccurs <= ScalarSequenceOccurrenceLimit &&
+                            (p.Type.IsAnyType || p.Container is null && !p.Type.IsComplex && !p.Type.IsCompound));
+                Require(admitsParticles && particles.All(p => !constraint.AllowsName(p.ExpandedName, false)),
                     "Interleave requires bounded leaf particles disjoint from the wildcard.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
+                if (namedEmptyChildOwner)
+                    AnyTypeCompilation(schema).Use();
                 return new NativeDecimalSchema(root, particles, [], limits)
                     { NestedProfile = true, Interleave = constraint };
             }
@@ -3669,7 +3692,8 @@ internal sealed partial class NativeDecimalSchema
                 }
                 else if (actual.Container is { } nested)
                 {
-                    Require(interleave is null || !node.HasElements, "Interleaved anyType particles must be leaves.",
+                    Require(interleave is null || !node.HasElements || nested.Root.Type.EmptyContent,
+                        "Interleaved anyType particles must be leaves.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(complexSelector is null || node.Attribute(Xsi + "type") is null,
                         "Instance type overrides on inherited alternatives are outside the profile.",
