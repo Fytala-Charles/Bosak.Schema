@@ -1,3 +1,7 @@
+## Inherited chapter alternatives on finite references - 13 December 2026
+
+A non-inheritable intervening attribute leaves an ancestor's inheritable value available to a chapter selector. A nearer inheritable attribute overrides the same expanded name. A physical chapter attribute takes precedence over inherited context. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
+
 ## Inline chapter alternatives on finite references - 13 December 2026
 
 A physical chapter selector can select the German or French inline type within the bounded `cta0013` graph. An absent or unmatched selector reaches `xs:error` and returns Invalid. Assessment retains the original local declarations of the selected type. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)

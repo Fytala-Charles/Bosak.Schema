@@ -199,6 +199,7 @@
 //                      | Charles Korthout | 0.183 | 12-12-2026     | Propagate inherited attributes through the finite temporal reference chain.              |
 //                      | Charles Korthout | 0.184 | 13-12-2026     | Admit the original unbounded temporal reference under the sequence budget.               |
 //                      | Charles Korthout | 0.185 | 13-12-2026     | Select bounded inline chapter types and the explicit error default.                      |
+//                      | Charles Korthout | 0.186 | 13-12-2026     | Inherit the original ancestor attributes for finite chapter selection.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -220,13 +221,14 @@ internal sealed partial class NativeDecimalSchema
     private bool temporalReferenceOwner;
     private ImmutableArray<(string Value, NativeDecimalSchema Plan)> chapterAlternatives = [];
     private XName? chapterSelector;
+    private bool chapterReferenceOwner;
     internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans => chapterAlternatives.Select(branch => branch.Plan);
 
-    private NativeDecimalSchema SelectChapterAlternative(XElement element)
+    private NativeDecimalSchema SelectChapterAlternative(XElement element, ImmutableDictionary<XName, string>? inheritedAttributes)
     {
         Require(element.Attribute(Xsi + "type") is null, "Chapter instance type override is outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);
-        var value = (string?)element.Attribute(chapterSelector!);
+        var value = (string?)element.Attribute(chapterSelector!) ?? inheritedAttributes?.GetValueOrDefault(chapterSelector!);
         return chapterAlternatives.FirstOrDefault(branch => branch.Value == value).Plan ??
             throw new NativeProfileException(NativeOutcome.Invalid, "The chapter type alternative selects xs:error.");
     }
@@ -1829,7 +1831,7 @@ internal sealed partial class NativeDecimalSchema
                 ? FindBoundedNestedKeyReference(locals[0])
                 : null;
             if (nestedReference is not null) admittedNestedReferences.Add(nestedReference);
-            var temporalOwnerShape = targetNamespace.Length == 0 &&
+            var inheritableReferenceOwnerShape = targetNamespace.Length == 0 &&
                 complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
                 schema.Attribute("defaultAttributes") is null && !root.Type.MixedContent && !root.IsNillable &&
                 sequence.Name == Xs + "sequence" && locals is [var reference] &&
@@ -1840,7 +1842,7 @@ internal sealed partial class NativeDecimalSchema
                     a.Name == "type" || a.Name == "inheritable") &&
                 Elements(temporalUse).Count == 0 &&
                 Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional";
-            var allowUnboundedTemporalReference = temporalOwnerShape && IsUnboundedGlobalReference(locals[0]);
+            var allowUnboundedTemporalReference = inheritableReferenceOwnerShape && IsUnboundedGlobalReference(locals[0]);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
@@ -1924,7 +1926,7 @@ internal sealed partial class NativeDecimalSchema
             var innerAssertions = boundedImplicitAttributes && tail.Assertions.Length != 0
                 ? CompileBoundedInnerAssertions(tail.Assertions, children[0], targetNamespace, assertionNamespace, cancellationToken)
                 : null;
-            var temporalOwner = temporalOwnerShape &&
+            var temporalOwner = inheritableReferenceOwnerShape &&
                 children is [{ MinOccurs: 1 } referenced] &&
                 (referenced.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
                     allowUnboundedTemporalReference && referenced.MaxOccurs == int.MaxValue) &&
@@ -1933,7 +1935,11 @@ internal sealed partial class NativeDecimalSchema
                     referenced.Container is { Children: [var temporalTerminal], AttributeUses.Length: 1 } eventOwner &&
                     eventOwner.AttributeUses[0] is { MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } &&
                     IsTemporalUnionReference(temporalTerminal));
-            if (temporalOwner && tail.Uses[0].Attribute("inheritable") is { } inheritableFlag)
+            var chapterOwner = inheritableReferenceOwnerShape &&
+                children is [{ MinOccurs: 1, MaxOccurs: <= 4, Container: { } chapterTarget } chapterReference] &&
+                chapterReference.SubstitutionMembers.IsEmpty &&
+                (!chapterTarget.chapterAlternatives.IsEmpty || chapterTarget.chapterReferenceOwner);
+            if ((temporalOwner || chapterOwner) && tail.Uses[0].Attribute("inheritable") is { } inheritableFlag)
             {
                 Check(Collapse(inheritableFlag.Value) is "true" or "1" or "false" or "0",
                     "Invalid inheritable attribute flag.");
@@ -1941,7 +1947,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var attributes = CompileAttributes(tail.Uses, targetNamespace, attributeForm,
                 decimalType, stringType, booleanType, integerType, simple, cancellationToken, inheritable,
-                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes || temporalOwner);
+                localIdDefault, allowMultipleIdDefaults: allowMultipleIdDefaults, allowImplicitTypes: boundedImplicitAttributes || temporalOwner || chapterOwner);
             var parityEligible = sequence.Name == Xs + "sequence" && locals.Length == 1 && locals[0].Parent == sequence &&
                 locals[0].Attribute("ref") is null && alternative is null && attributes.IsEmpty && tail.Wildcard is null &&
                 !root.Type.MixedContent &&
@@ -1956,6 +1962,7 @@ internal sealed partial class NativeDecimalSchema
                 boundedSingletonSequence = singletonSequenceBounds is not null,
                 boundedInnerOwner = boundedImplicitAttributes,
                 temporalReferenceOwner = temporalOwner,
+                chapterReferenceOwner = chapterOwner,
                 boundedInnerSeries = boundedInnerSeries,
                 boundedInnerAssertions = innerAssertions,
                 structuralAssertions = parity || innerAssertions is not null ? []
@@ -3126,7 +3133,7 @@ internal sealed partial class NativeDecimalSchema
     private static bool IsFiniteChapterReferenceOwner(NativeDecimalSchema plan) =>
         plan is { Root.Type.MixedContent: false, Root.IsNillable: false, HasRootIdentityConstraint: false,
             Interleave: null, StrictSuffix: null, AllMinimum: null, ChoiceMinimum: null,
-            AttributeUses: [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null, Type.Name: "string" }],
+            chapterReferenceOwner: true,
             Children: [{ MinOccurs: 1, MaxOccurs: <= 4, IsNillable: false, ValueConstraint: null } child] } &&
         !ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty;
 
@@ -3324,7 +3331,7 @@ internal sealed partial class NativeDecimalSchema
     private void AssessContainer(XElement element, NativeDeclaration declaration, NativeDecimalSchema plan,
         ImmutableArray<NativeElementState>.Builder states, ImmutableArray<NativeElementState>.Builder attributes,
         ImmutableArray<int> ownerPath, CancellationToken cancellationToken, NativePatternBudget patternBudget, bool isRoot = false, bool allowDeclarationAbsent = true, NativeType? conditionalType = null,
-        ImmutableDictionary<XName, string>? inheritedTemporalAttributes = null)
+        ImmutableDictionary<XName, string>? inheritedAttributes = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
@@ -3354,7 +3361,7 @@ internal sealed partial class NativeDecimalSchema
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (!plan.chapterAlternatives.IsEmpty)
         {
-            plan = plan.SelectChapterAlternative(element);
+            plan = plan.SelectChapterAlternative(element, inheritedAttributes);
             conditionalType = plan.Root.Type;
         }
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
@@ -3508,10 +3515,11 @@ internal sealed partial class NativeDecimalSchema
                 nodes.Sum(node => node.Name == plan.Children[0].ExpandedName ? node.Elements().Count() : 1)
                     <= ScalarSequenceOccurrenceLimit,
                 "Repeated string table capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-        if (plan.temporalReferenceOwner && plan.AttributeUses[0] is { IsInheritable: true } temporalUse &&
-            element.Attribute(temporalUse.ExpandedName) is { } presentTemporalAttribute)
-            inheritedTemporalAttributes = (inheritedTemporalAttributes ?? ImmutableDictionary<XName, string>.Empty)
-                .SetItem(temporalUse.ExpandedName, presentTemporalAttribute.Value);
+        if ((plan.temporalReferenceOwner || plan.chapterReferenceOwner) &&
+            plan.AttributeUses[0] is { IsInheritable: true } inheritedUse &&
+            element.Attribute(inheritedUse.ExpandedName) is { } presentAttribute)
+            inheritedAttributes = (inheritedAttributes ?? ImmutableDictionary<XName, string>.Empty)
+                .SetItem(inheritedUse.ExpandedName, presentAttribute.Value);
         var selector = plan.inheritedScalarAlternative;
         var inheritedType = selector is not null && (string?)element.Attribute(selector.Attribute) == selector.Value
             ? selector.Type
@@ -3591,7 +3599,7 @@ internal sealed partial class NativeDecimalSchema
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,
-                        inheritedTemporalAttributes: inheritedTemporalAttributes);
+                        inheritedAttributes: inheritedAttributes);
                 }
                 else
                 {
@@ -3608,7 +3616,7 @@ internal sealed partial class NativeDecimalSchema
                         Require(node.Attribute(Xsi + "type") is null, "Temporal alternative instance type override is outside the profile.",
                             NativeDecimalUnsupportedReason.ValueType);
                         selectedType = temporalLeaf.temporalAlternatives.FirstOrDefault(branch =>
-                            inheritedTemporalAttributes?.GetValueOrDefault(branch.Attribute) == branch.Value)?.Type;
+                            inheritedAttributes?.GetValueOrDefault(branch.Attribute) == branch.Value)?.Type;
                     }
                     states.Add(AssessElementScalar(node, actual, patternBudget, selectedType,
                         applyReferencedStringDefault: true));

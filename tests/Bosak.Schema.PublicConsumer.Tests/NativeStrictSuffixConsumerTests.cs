@@ -37,6 +37,7 @@
 //                      | Charles Korthout | 0.24  | 12-12-2026     | Verify finite inherited temporal type selection.                                         |
 //                      | Charles Korthout | 0.25  | 13-12-2026     | Verify the unbounded temporal reference assessment limit.                               |
 //                      | Charles Korthout | 0.26  | 13-12-2026     | Verify finite chapter alternative bodies and the explicit error default.                |
+//                      | Charles Korthout | 0.27  | 13-12-2026     | Verify finite inherited chapter selection and physical precedence.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -298,6 +299,28 @@ public sealed class NativeStrictSuffixConsumerTests
         AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
     }
 
+    private const string FiniteChapterAlternativeSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
+          <xs:element name="doc"><xs:complexType>
+            <xs:sequence><xs:element ref="part" maxOccurs="4"/></xs:sequence>
+            <xs:attribute name="lang" type="xs:string"/>
+          </xs:complexType></xs:element>
+          <xs:element name="part"><xs:complexType>
+            <xs:sequence><xs:element ref="chap" maxOccurs="4"/></xs:sequence>
+            <xs:attribute name="lang" type="xs:string"/>
+          </xs:complexType></xs:element>
+          <xs:element name="chap">
+            <xs:alternative test="@lang='de'"><xs:complexType>
+              <xs:sequence><xs:element name="de"/></xs:sequence><xs:attribute name="lang"/>
+            </xs:complexType></xs:alternative>
+            <xs:alternative test="@lang='fr'"><xs:complexType>
+              <xs:sequence><xs:element name="fr"/></xs:sequence><xs:attribute name="lang"/>
+            </xs:complexType></xs:alternative>
+            <xs:alternative type="xs:error"/>
+          </xs:element>
+        </xs:schema>
+        """;
+
     /// <summary>Checks inline chapter alternatives selected by an original attribute.</summary>
     /// <param name="catalog">Whether to compile through a closed catalog.</param>
     [Theory]
@@ -305,27 +328,7 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData(true)]
     public void FiniteChapterInlineAlternatives(bool catalog)
     {
-        const string schema = """
-            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
-              <xs:element name="doc"><xs:complexType>
-                <xs:sequence><xs:element ref="part" maxOccurs="4"/></xs:sequence>
-                <xs:attribute name="lang" type="xs:string"/>
-              </xs:complexType></xs:element>
-              <xs:element name="part"><xs:complexType>
-                <xs:sequence><xs:element ref="chap" maxOccurs="4"/></xs:sequence>
-                <xs:attribute name="lang" type="xs:string"/>
-              </xs:complexType></xs:element>
-              <xs:element name="chap">
-                <xs:alternative test="@lang='de'"><xs:complexType>
-                  <xs:sequence><xs:element name="de"/></xs:sequence><xs:attribute name="lang"/>
-                </xs:complexType></xs:alternative>
-                <xs:alternative test="@lang='fr'"><xs:complexType>
-                  <xs:sequence><xs:element name="fr"/></xs:sequence><xs:attribute name="lang"/>
-                </xs:complexType></xs:alternative>
-                <xs:alternative type="xs:error"/>
-              </xs:element>
-            </xs:schema>
-            """;
+        const string schema = FiniteChapterAlternativeSchema;
         const string german = """<chap lang="de"><de/></chap>""";
         const string french = """<chap lang="fr"><fr/></chap>""";
         AssertNestedSequence(schema, german, "Valid", catalog);
@@ -339,6 +342,42 @@ public sealed class NativeStrictSuffixConsumerTests
             "", "Unsupported", catalog, compileOnly: true);
         AssertNestedSequence(schema.Replace("""<xs:alternative type="xs:error"/>""", "", StringComparison.Ordinal),
             "", "Unsupported", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks chapter selector inheritance through the two finite reference owners.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteChapterInheritedAlternatives(bool catalog)
+    {
+        var source = XElement.Parse(FiniteChapterAlternativeSchema);
+        var xs = source.Name.Namespace;
+        var owners = source.Elements(xs + "element").Take(2)
+            .Select(owner => owner.Element(xs + "complexType")!.Element(xs + "attribute")!).ToArray();
+        owners[0].SetAttributeValue("type", null);
+        owners[0].SetAttributeValue("inheritable", "true");
+        owners[1].SetAttributeValue("type", null);
+        owners[1].SetAttributeValue("inheritable", "false");
+        var schema = source.ToString();
+
+        AssertNestedSequence(schema, """<doc lang="de"><part lang="fr"><chap><de/></chap></part></doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part lang="fr"><chap><fr/></chap></part></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc lang="fr"><part lang="de"><chap><fr/></chap></part></doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<doc><part lang="fr"><chap><fr/></chap></part></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part><chap lang="fr"><fr/></chap><chap><de/></chap></part></doc>""",
+            "Valid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part><chap lang=""><de/></chap></part></doc>""", "Invalid", catalog);
+
+        owners[1].SetAttributeValue("inheritable", "1");
+        schema = source.ToString();
+        AssertNestedSequence(schema, """<doc lang="de"><part lang="fr"><chap><fr/></chap></part><part><chap><de/></chap></part></doc>""",
+            "Valid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part lang="fr"><chap><de/></chap></part></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part lang="other"><chap><de/></chap></part></doc>""", "Invalid", catalog);
+
+        owners[1].SetAttributeValue("inheritable", "unknown");
+        AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """

@@ -1,3 +1,7 @@
+## Inherited chapter alternatives on finite references - 13 December 2026
+
+The local candidate qualifies inherited chapter selection in the finite `cta0013` graph. Both original instance outcomes match when only the reference maxima are bounded. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
+
 ## Inline chapter alternatives on finite references - 13 December 2026
 
 The local candidate qualifies the two original `cta0013` chapter branch types and explicit `xs:error` default on finite references with ordinary outer attribute uses. The original cases still need inherited selection and both unbounded references. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)

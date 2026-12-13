@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The inline chapter checkpoint was pushed as `250287cf7357016d67cc02a70e6c4b7e58653633`. The local implementation qualifies inherited chapter selection on both finite references, including the original non-inheritable intervening use. Next, isolate the two unbounded references and their combined budget. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
+
 The cta0013 reference preflight was pushed as `33651279543fa965d56db09022c4b0e43c50cc3c`. The local implementation supports both original inline chapter types and the explicit error default on finite references. Next, qualify the original ancestor attribute uses. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
 
 The original cta0015 checkpoint was pushed as `9c9ddbebc2622a02d65aa60611bdcb31fd0fe71a`. The local cta0013 preflight isolated its inline chapter table, omitted attribute types, inheritance flags and independently unbounded references. [Preflight](schema-rc-readiness/CTA0013-REFERENCE-ALTERNATIVE-PREFLIGHT.md)
