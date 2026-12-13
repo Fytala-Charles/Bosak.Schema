@@ -41,6 +41,7 @@
 //                      | Charles Korthout | 0.28  | 13-12-2026     | Verify shared capacity across the two original chapter references.                      |
 //                      | Charles Korthout | 0.29  | 13-12-2026     | Verify strict local namespace lookup and singleton occurrence.                          |
 //                      | Charles Korthout | 0.30  | 13-12-2026     | Verify named string content on a strict local wildcard prefix.                          |
+//                      | Charles Korthout | 0.31  | 13-12-2026     | Verify typed global strict dispatch and content assertions.                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -482,7 +483,39 @@ public sealed class NativeStrictSuffixConsumerTests
         var source = XElement.Parse(schema);
         var xs = source.Name.Namespace;
         source.Elements(xs + "element").Last().SetAttributeValue("type", "zz");
-        AssertNestedSequence(source.ToString(), "<root><a>prefix</a><a>suffix</a></root>", "Unsupported", catalog);
+        AssertNestedSequence(source.ToString(), "<root><a>prefix</a><a>suffix</a></root>", "Valid", catalog);
+    }
+
+    /// <summary>Checks strict dispatch against the governing global type and its assertions.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NamedStrictLocalWildcardTypedGlobal(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="sequence"/>
+              <xs:complexType name="sequence"><xs:sequence>
+                <xs:element name="a" type="zz"/><xs:any namespace="##local" processContents="strict"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="zz"><xs:simpleContent><xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:integer"/>
+              </xs:extension></xs:simpleContent></xs:complexType>
+              <xs:complexType name="zz-double"><xs:simpleContent><xs:restriction base="zz">
+                <xs:assertion test="$value castable as xs:double"/>
+              </xs:restriction></xs:simpleContent></xs:complexType>
+              <xs:element name="a" type="zz-double"/>
+            </xs:schema>
+            """;
+        AssertNestedSequence(schema, """<root><a type="1">prefix</a><a type="2">93.7</a></root>""", "Valid", catalog);
+        AssertNestedSequence(schema, """<root><a type="1">prefix</a><a type="2">bad</a></root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<root><a type="1">prefix</a><a type="bad">93.7</a></root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, "<root><a>prefix</a><unknown/></root>", "Invalid", catalog);
+        var source = XElement.Parse(schema);
+        var xs = source.Name.Namespace;
+        source.Elements(xs + "element").Last().SetAttributeValue("name", "b");
+        AssertNestedSequence(source.ToString(), "<root><a>prefix</a><b>93.7</b></root>", "Unsupported", catalog);
     }
 
     private const string BoundedInnerSchema = """

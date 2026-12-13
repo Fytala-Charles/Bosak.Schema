@@ -1,0 +1,350 @@
+[
+  {
+    "id": "Wild/wild082/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n    <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/typed-prefix-implicit-suffix/direct",
+    "stage": "typed-prefix-implicit-suffix",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "named-string-and-integer-attribute",
+        "instance": "<root><a type=\"7\">  prefix  </a><a>suffix</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional-attribute-absent",
+        "instance": "<root><a>prefix</a><a>suffix</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "invalid-integer-attribute",
+        "instance": "<root><a type=\"bad\">prefix</a><a>suffix</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "invalid-simple-content",
+        "instance": "<root><a><child/></a><a>suffix</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unknown-global",
+        "instance": "<root><a>prefix</a><unknown/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/typed-prefix-and-global/direct",
+    "stage": "typed-prefix-and-global",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/typed-global-direct-even-with-wildcard/direct",
+    "stage": "typed-global-direct-even-with-wildcard",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "double-branch-type-direct",
+        "instance": "<a type=\"2\">93.7</a>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "double-branch-type-rejects-text",
+        "instance": "<a type=\"2\">bad</a>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/typed-double-global-wildcard-match/direct",
+    "stage": "typed-double-global-wildcard-match",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "double-branch-type-in-suffix",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "invalid-double-in-suffix",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">bad</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n        <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n        <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n    <xs:alternative test=\"@type='1'\" type=\"zz-integer\"/>\n    <xs:alternative test=\"@type='2'\" type=\"zz-double\"/>\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/typed-prefix-implicit-suffix/catalog",
+    "stage": "typed-prefix-implicit-suffix",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "named-string-and-integer-attribute",
+        "instance": "<root><a type=\"7\">  prefix  </a><a>suffix</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional-attribute-absent",
+        "instance": "<root><a>prefix</a><a>suffix</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "invalid-integer-attribute",
+        "instance": "<root><a type=\"bad\">prefix</a><a>suffix</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "invalid-simple-content",
+        "instance": "<root><a><child/></a><a>suffix</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unknown-global",
+        "instance": "<root><a>prefix</a><unknown/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/typed-prefix-and-global/catalog",
+    "stage": "typed-prefix-and-global",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild082/wild082.v1.xml",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/typed-global-direct-even-with-wildcard/catalog",
+    "stage": "typed-global-direct-even-with-wildcard",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "double-branch-type-direct",
+        "instance": "<a type=\"2\">93.7</a>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "double-branch-type-rejects-text",
+        "instance": "<a type=\"2\">bad</a>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/typed-double-global-wildcard-match/catalog",
+    "stage": "typed-double-global-wildcard-match",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "double-branch-type-in-suffix",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">93.7</a></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "invalid-double-in-suffix",
+        "instance": "<root><a type=\"1\">42</a><a type=\"2\">bad</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/typed-global-negative-controls/direct",
+    "stage": "typed-global-negative-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bad-global-attribute",
+        "instance": "<root><a type=\"1\">prefix</a><a type=\"bad\">93.7</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "no-global-match",
+        "instance": "<root><a>prefix</a><unknown/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-match",
+        "instance": "<root xmlns:n=\"urn:foreign\"><a>prefix</a><n:a>93.7</n:a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/different-name-typed-global/direct",
+    "stage": "different-name-typed-global",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"b\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "different-name-suffix",
+        "instance": "<root><a>prefix</a><b>93.7</b></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Wild/wild082/typed-global-negative-controls/catalog",
+    "stage": "typed-global-negative-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"a\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "bad-global-attribute",
+        "instance": "<root><a type=\"1\">prefix</a><a type=\"bad\">93.7</a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "no-global-match",
+        "instance": "<root><a>prefix</a><unknown/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-match",
+        "instance": "<root xmlns:n=\"urn:foreign\"><a>prefix</a><n:a>93.7</n:a></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Wild/wild082/different-name-typed-global/catalog",
+    "stage": "different-name-typed-global",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild082.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- Element Declarations Consistent is not violated because a wildcard matches a global element declaration whose type\n     table is \"the same as\" that of a like-named local element particle.\n     See bug 11076 on comparing type tables -->\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element name=\"a\" type=\"zz\">\n    </xs:element>\n    <xs:any namespace=\"##local\" processContents=\"strict\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:complexType name=\"zz\">\n    <xs:simpleContent>\n        <xs:extension base=\"xs:string\">\n            <xs:attribute name=\"type\" type=\"xs:integer\"/>\n        </xs:extension>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-integer\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:integer\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:complexType name=\"zz-double\">\n    <xs:simpleContent>\n        <xs:restriction base=\"zz\">\n            <xs:assertion test=\"$value castable as xs:double\"/>\n        </xs:restriction>\n    </xs:simpleContent>\n</xs:complexType>\n\n<xs:element name=\"b\" type=\"zz-double\">\n</xs:element>\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "different-name-suffix",
+        "instance": "<root><a>prefix</a><b>93.7</b></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

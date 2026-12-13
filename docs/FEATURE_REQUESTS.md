@@ -1,3 +1,7 @@
+## Typed global strict wildcard dispatch - 13 December 2026
+
+The table-free `wild082` control now dispatches the strict suffix to its original typed global declaration. The original fixture still requires local and global type tables. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
+
 ## Typed prefix of a strict local wildcard - 13 December 2026
 
 The local candidate qualifies the typed local prefix in the `wild082` control with an implicit-anyType global suffix. With both tables removed, a typed global now reaches the wildcard dispatch refusal. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)

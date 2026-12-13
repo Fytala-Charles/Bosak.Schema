@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The wild082 typed-prefix checkpoint was pushed as `a019a63c819392f47dc3fdf1a81183bf2cc7f58c`. The local implementation qualifies typed global dispatch with both alternative tables removed. The next slice is local and global table selection and equivalence at the wildcard overlap. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
+
 The wild082 strict-local checkpoint was pushed as `7ac6f96ad9a7e3782cc08eedd9edca01c79a2579`. The local implementation qualifies the original typed local prefix. The table-free typed global control reaches the wildcard dispatch refusal. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
 
 The wild082 lookup and table preflight was pushed as `b746481ca76774627d785f87ae308298963d822b`. The local implementation qualifies strict ##local lookup with implicit anyType declarations. The original advances to the typed-prefix guard. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)

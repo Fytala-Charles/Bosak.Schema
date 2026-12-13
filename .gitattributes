@@ -466,3 +466,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/WILD082-LOOKUP-TABLE-PREFLIGHT-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/WILD082-STRICT-LOCAL-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/WILD082-TYPED-PREFIX-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/WILD082-TYPED-GLOBAL-*.json -text whitespace=cr-at-eol

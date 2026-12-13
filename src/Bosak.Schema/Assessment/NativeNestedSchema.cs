@@ -203,6 +203,7 @@
 //                      | Charles Korthout | 0.187 | 13-12-2026     | Share the chapter assessment budget across both original reference levels.               |
 //                      | Charles Korthout | 0.188 | 13-12-2026     | Admit the local namespace token on named strict singleton wildcards.                   |
 //                      | Charles Korthout | 0.189 | 13-12-2026     | Preserve the typed local prefix of the strict local wildcard sequence.                  |
+//                      | Charles Korthout | 0.190 | 13-12-2026     | Dispatch a strict local wildcard to its original typed global declaration.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -3160,6 +3161,16 @@ internal sealed partial class NativeDecimalSchema
         (part.MaxOccurs == int.MaxValue || chapter.MaxOccurs == int.MaxValue)
             ? (part, chapter) : null;
 
+    private static bool AdmitsTypedStrictLocalGlobal(NativeDecimalSchema owner, NativeStrictAttributeWildcard wildcard,
+        NativeDecimalSchema global) =>
+        wildcard is { Mode: "enumeration", TargetNamespace: "" } && wildcard.Namespaces.SetEquals([""]) &&
+        owner.Children is [{ Type.ContentType: { IsString: true }, Container: { } prefix } local] &&
+        global is { Root: { IsNillable: false, ValueConstraint: null }, AttributeWildcard: null, HasRootIdentityConstraint: false } &&
+        global.globalBooleanAlternative is null && local.ExpandedName == global.Root.ExpandedName &&
+        (ReferenceEquals(global.Root.Type, local.Type) ||
+            global.Root.Type.IsComplexRestriction && ReferenceEquals(global.Root.Type.DerivationBase, local.Type)) &&
+        global.AttributeUses.SequenceEqual(prefix.AttributeUses);
+
     private static bool IsTemporalUnionReference(NativeDeclaration use) =>
         !ReferenceEquals(use, use.CanonicalDeclaration) && use.Container is null &&
         use is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null } &&
@@ -3261,7 +3272,7 @@ internal sealed partial class NativeDecimalSchema
             if (plan.Children is [{ Type.ContentType: not null, Container: { } typedPrefix }])
             {
                 var prefix = NestedBudget(typedPrefix, cancellationToken);
-                return (2 + prefix.Nodes, 1 + prefix.Scalars, 1 + prefix.Depth, prefix.Attributes);
+                return (2 + prefix.Nodes, 1 + prefix.Scalars, 1 + prefix.Depth, 2 * prefix.Attributes);
             }
             return (2 + plan.Children.Length, 0, 2, 0);
         }
@@ -3687,7 +3698,8 @@ internal sealed partial class NativeDecimalSchema
                     RequireProjectedForeignDeclaration(node.Name);
                     Check(false, "Strict wildcard requires a global declaration.");
                 }
-                Require(global!.Root.Type.IsAnyType, "Named wildcard requires an implicit anyType declaration.",
+                Require(global!.Root.Type.IsAnyType || AdmitsTypedStrictLocalGlobal(plan, baseWildcard.Constraint, global),
+                    "Named wildcard requires an implicit anyType declaration or an admitted typed local match.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 AssessContainer(node, global.Root, global, states, attributes, ownerPath.Add(index++),
                     cancellationToken, patternBudget, allowDeclarationAbsent: false);

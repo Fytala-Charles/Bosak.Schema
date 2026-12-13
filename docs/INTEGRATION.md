@@ -1,3 +1,7 @@
+## Typed global strict wildcard dispatch - 13 December 2026
+
+A qualified typed prefix followed by a strict `##local` wildcard can assess the same-name global declaration with the prefix type or its admitted direct restriction. The suffix validates its own attributes and content assertions. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
+
 ## Typed prefix of a strict local wildcard - 13 December 2026
 
 A named strict `##local` sequence can assess a required local prefix with the qualified named string simple-content type and optional unqualified integer attribute. The suffix resolves its own global declaration. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
