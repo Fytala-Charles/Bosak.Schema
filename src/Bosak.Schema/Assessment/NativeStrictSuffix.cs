@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.17  | 12-12-2026     | Project bounded source-default lax interleave onto inline sequences.                     |
 //                      | Charles Korthout | 0.18  | 12-12-2026     | Keep sole inline date simple content closed under a lax schema suffix.                   |
 //                      | Charles Korthout | 0.19 | 13-12-2026     | Bind one explicit QName exclusion on the qualified lax interleave owner.                 |
+//                      | Charles Korthout | 0.20  | 13-12-2026     | Project document interleave onto a singleton sequence with a closed named empty child.    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -49,8 +50,8 @@ internal sealed partial class NativeDecimalSchema
         var allOwner = globals.Count == 2 ? FindInlineDefaultAllOwner(globals[1]) : null;
         var schemaDefault = globals[0];
         var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
-        var interleaveOwner = mode == "interleave" && globals.Count == 2
-            ? FindInlineInterleaveDefaultOwner(globals[1]) : null;
+        var interleaveOwner = mode == "interleave"
+            ? FindInterleaveDefaultOwner(globals, targetNamespace) : null;
         var closedDateOwner = mode == "suffix" && globals.Count == 2 && FindInlineDateAttribute(globals[1]) is not null;
         if (emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
             globals.Skip(1).Any(e => e.Name != Xs + "element" ||
@@ -116,6 +117,31 @@ internal sealed partial class NativeDecimalSchema
         return sequence?.Name == Xs + "sequence" && Elements(sequence).Count != 0 ? owner : null;
     }
 
+    private static XElement? FindInterleaveDefaultOwner(List<XElement> members, string targetNamespace)
+    {
+        if (members is [_, var soleElement])
+            return FindInlineInterleaveDefaultOwner(soleElement);
+        if (members is not [var declaration, var first, var second] ||
+            Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is not ("false" or "0"))
+            return null;
+
+        var named = first.Name == Xs + "complexType" ? first : second;
+        var component = named == first ? second : first;
+        if (!IsBareNamedEmptyInterleaveType(named) ||
+            FindInlineInterleaveDefaultOwner(component) is not { } owner ||
+            Elements(owner.Element(Xs + "sequence")!) is not [var child] ||
+            child.Name != Xs + "element" || child.Attribute("type") is null ||
+            ResolveTypeName(child) != XName.Get(Name(named), targetNamespace))
+            return null;
+
+        return owner;
+    }
+
+    private static bool IsBareNamedEmptyInterleaveType(XElement component) =>
+        component.Name == Xs + "complexType" && component.Attribute("name") is not null &&
+        Elements(component).Count == 0 &&
+        component.Attributes().All(attribute => attribute.IsNamespaceDeclaration || attribute.Name == "name");
+
     private static void ProjectInlineInterleaveDefault(XElement owner, XElement declaration)
     {
         if (owner.Element(Xs + "openContent") is not null) return;
@@ -158,8 +184,8 @@ internal sealed partial class NativeDecimalSchema
         Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
         var wildcard = Single(declaration, "any");
         Attributes(wildcard, "namespace", "processContents");
-        var inlineInterleave = mode == "interleave" && members is [var first, var component] &&
-            first == declaration && FindInlineInterleaveDefaultOwner(component) is not null;
+        var inlineInterleave = mode == "interleave" && members[0] == declaration &&
+            FindInterleaveDefaultOwner(members, targetNamespace) is not null;
         Require((mode == "suffix" || inlineInterleave) &&
             CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true).IsLax,
             "Catalog default open content requires a lax suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -184,8 +210,11 @@ internal sealed partial class NativeDecimalSchema
     {
         if (Collapse((string?)declaration.Attribute("mode") ?? "interleave") == "interleave")
         {
+            // Admission already checked that the source default does not apply to this empty type.
+            if (IsBareNamedEmptyInterleaveType(component)) return;
+
             var owner = FindInlineInterleaveDefaultOwner(component);
-            Require(owner is not null, "Catalog default interleave requires a sole inline sequence.",
+            Require(owner is not null, "Catalog default interleave requires an inline sequence.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             ProjectInlineInterleaveDefault(owner!, declaration);
             return;

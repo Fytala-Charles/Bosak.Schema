@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.33  | 13-12-2026     | Verify exact named lax interleave exclusions before global lookup.                      |
 //                      | Charles Korthout | 0.34  | 13-12-2026     | Verify disjoint lax interleave around a required named empty child.                       |
 //                      | Charles Korthout | 0.35  | 13-12-2026     | Verify particle attribution before same-name lax wildcard fallback.                      |
+//                      | Charles Korthout | 0.36  | 13-12-2026     | Verify source default interleave with an independently closed named empty child.          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1152,6 +1153,36 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData("<foreign:p>lax</foreign:p><p/>", "Valid")]
     public void NamedEmptyChildInterleaveOverlap(string children, string expected)
         => AssessNamedEmptyChildInterleave(children, expected, "");
+
+    /// <summary>Projects the source default onto the sequence while keeping the named type closed.</summary>
+    /// <param name="defaultAttributes">Lexical attributes of the default declaration.</param>
+    /// <param name="children">Instance children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("", "<p/><p>lax</p>", "Valid")]
+    [InlineData("appliesToEmpty='false'", "<p><a>1</a></p>", "Invalid")]
+    [InlineData("mode='interleave' appliesToEmpty='0'", "<foreign:before/><p/><foreign:after/>", "Valid")]
+    [InlineData("appliesToEmpty='false'", "<foreign:before/>", "Invalid")]
+    [InlineData("appliesToEmpty='true'", "<p/>", "Unsupported")]
+    [InlineData("appliesToEmpty='1'", "<p/>", "Unsupported")]
+    public void NamedEmptyChildDefaultInterleave(string defaultAttributes, string children, string expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:a="a" targetNamespace="a">
+              <xs:defaultOpenContent {defaultAttributes}><xs:any processContents="lax"/></xs:defaultOpenContent>
+              <xs:complexType name="c"/>
+              <xs:element name="root">
+                <xs:complexType>
+                  <xs:sequence><xs:element name="p" type="a:c"/></xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var xml = $"<a:root xmlns:a='a' xmlns:foreign='urn:other'>{children}</a:root>";
+        var compileOnly = expected == "Unsupported";
+        AssertNestedSequence(schema, xml, expected, catalog: false, compileOnly: compileOnly);
+        AssertNestedSequence(schema, xml, expected, catalog: true, compileOnly: compileOnly);
+    }
 
     private static void AssessNamedEmptyChildInterleave(string children, string expected, string namespaceConstraint)
     {

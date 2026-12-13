@@ -1,3 +1,7 @@
+## Source-default lax interleave on a named empty child - 13 December 2026
+
+The unchanged `s3_4_1ii02` instance returns Invalid on both compilation routes and assessment facades. The broader sample advances to 26 of 35 matches. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)
+
 ## Explicit lax interleave overlap - 13 December 2026
 
 The bounded explicit overlap control of `s3_4_1ii02` assesses on both compilation routes and facades. The original source-default case still awaits default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)

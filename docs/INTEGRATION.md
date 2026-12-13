@@ -1,3 +1,7 @@
+## Source-default lax interleave on a named empty child - 13 December 2026
+
+On the bounded inline sequence, an omitted mode defaults to interleave. An omitted or false `appliesToEmpty` keeps the named empty child closed while the outer owner inherits the wildcard. The required child retains its declaration and governing type. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)
+
 ## Explicit lax interleave overlap - 13 December 2026
 
 When the wildcard also admits the required local expanded name, its first occurrence uses the local declaration and named empty type. Later same-name elements use the wildcard and its existing lax assessment rules. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
