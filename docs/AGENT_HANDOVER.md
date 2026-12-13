@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The finite cta0013 inheritance checkpoint was pushed as `29acc0edc90c29e04d74d074aa30c02733b58e42`. The local preflight isolates both unbounded occurrence refusals and the combined 16-chapter capacity. [Preflight](schema-rc-readiness/CTA0013-UNBOUNDED-PREFLIGHT.md)
+
 The inline chapter checkpoint was pushed as `250287cf7357016d67cc02a70e6c4b7e58653633`. The local implementation qualifies inherited chapter selection on both finite references, including the original non-inheritable intervening use. Next, isolate the two unbounded references and their combined budget. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
 
 The cta0013 reference preflight was pushed as `33651279543fa965d56db09022c4b0e43c50cc3c`. The local implementation supports both original inline chapter types and the explicit error default on finite references. Next, qualify the original ancestor attribute uses. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
