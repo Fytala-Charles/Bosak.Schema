@@ -1,3 +1,7 @@
+## Explicit lax interleave overlap - 13 December 2026
+
+When the wildcard also admits the required local expanded name, its first occurrence uses the local declaration and named empty type. Later same-name elements use the wildcard and its existing lax assessment rules. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
+
 ## Explicit lax interleave around a named empty child - 13 December 2026
 
 On the bounded inline owner, foreign elements admitted by the disjoint lax wildcard can appear before or after a required local element of a named empty type. The required element retains its declaration and governing type. Missing, duplicate or nonempty required elements are Invalid. Ordinary attributes on the closed child retain the existing Unsupported classification. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)

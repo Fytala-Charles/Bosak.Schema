@@ -1,3 +1,7 @@
+## Explicit lax interleave overlap - 13 December 2026
+
+The bounded explicit overlap control of `s3_4_1ii02` assesses on both compilation routes and facades. The original source-default case still awaits default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
+
 ## Explicit lax interleave around a named empty child - 13 December 2026
 
 The bounded disjoint explicit control of `s3_4_1ii02` assesses on both compilation routes and facades. The original source-default case still awaits overlap routing and default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)

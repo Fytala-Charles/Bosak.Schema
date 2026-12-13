@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Qualify explicit lax interleave when the wildcard overlaps the required named empty child in `s3_4_1ii02`. Then qualify source-default projection. [Disjoint control](docs/schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
+2. Qualify source-default open-content projection for the original `s3_4_1ii02` case. Verify that the default applies to the inline sequence owner and that the named empty child remains closed when `appliesToEmpty` is false. [Explicit overlap control](docs/schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

@@ -207,6 +207,7 @@
 //                      | Charles Korthout | 0.191 | 13-12-2026     | Bind and compare the original lexical alternatives at strict wildcard overlap.           |
 //                      | Charles Korthout | 0.192 | 13-12-2026     | Admit the original exact QName exclusion on named empty interleave.                      |
 //                      | Charles Korthout | 0.193 | 13-12-2026     | Admit disjoint inline lax interleave around a required named empty child.                  |
+//                      | Charles Korthout | 0.194 | 13-12-2026     | Give the available required singleton precedence over overlapping open content.          |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1530,7 +1531,8 @@ internal sealed partial class NativeDecimalSchema
                     : particles.Any(p => p.Type.IsAnyType) &&
                         particles.All(p => p.MaxOccurs <= ScalarSequenceOccurrenceLimit &&
                             (p.Type.IsAnyType || p.Container is null && !p.Type.IsComplex && !p.Type.IsCompound));
-                Require(admitsParticles && particles.All(p => !constraint.AllowsName(p.ExpandedName, false)),
+                Require(admitsParticles && (namedEmptyChildOwner ||
+                    particles.All(p => !constraint.AllowsName(p.ExpandedName, false))),
                     "Interleave requires bounded leaf particles disjoint from the wildcard.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 if (namedEmptyChildOwner)
@@ -3659,14 +3661,16 @@ internal sealed partial class NativeDecimalSchema
             var count = 0;
             while (index < nodes.Length)
             {
-                if (interleave?.AllowsName(nodes[index].Name, false) == true)
+                var nextName = nodes[index].Name;
+                var actual = child.MatchParticleName(nextName);
+                if (interleave?.AllowsName(nextName, false) == true &&
+                    (actual is null || count == child.MaxOccurs))
                 {
                     AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
                     continue;
                 }
 
                 if (plan.namedStrictWildcard is not null && count == child.MaxOccurs) break;
-                var actual = child.MatchParticleName(nodes[index].Name);
                 if (actual is null) break;
                 cancellationToken.ThrowIfCancellationRequested();
                 Require(plan.extendedComplexCapacity is { } capacity

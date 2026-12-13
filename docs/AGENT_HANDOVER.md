@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-The s3_4_1ii02 preflight was pushed as `1f16ecc08538198ceedf93de8f007f67d50c0fbc`. The local implementation assesses explicit disjoint lax interleave around the original named empty child. Next, isolate explicit overlap attribution, then source-default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
+The s3_4_1ii02 disjoint interleave checkpoint was pushed as `314c32f0365cc268955007da73febe83b109d4b0`. The local implementation assesses explicit overlap and preserves required-particle attribution. Next, project the source default onto the nonempty owner while leaving the named empty child closed. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

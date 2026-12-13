@@ -45,6 +45,7 @@
 //                      | Charles Korthout | 0.32  | 13-12-2026     | Verify equal and unequal type tables at a strict wildcard overlap.                     |
 //                      | Charles Korthout | 0.33  | 13-12-2026     | Verify exact named lax interleave exclusions before global lookup.                      |
 //                      | Charles Korthout | 0.34  | 13-12-2026     | Verify disjoint lax interleave around a required named empty child.                       |
+//                      | Charles Korthout | 0.35  | 13-12-2026     | Verify particle attribution before same-name lax wildcard fallback.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1136,13 +1137,31 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData("<p unexpected='1'/>", "Unsupported")]
     public void NamedEmptyChildInterleave(string children, string expected)
     {
-        const string schema = """
+        AssessNamedEmptyChildInterleave(children, expected, " namespace=\"urn:other\"");
+    }
+
+    /// <summary>Assesses explicit lax interleave when both routes match the required child.</summary>
+    /// <param name="children">Instance children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both facades and compilation routes.</param>
+    [Theory]
+    [InlineData("<foreign:before/><p/><p>lax</p><foreign:after/>", "Valid")]
+    [InlineData("<p>invalid</p><p/>", "Invalid")]
+    [InlineData("<p><a/></p><p/>", "Invalid")]
+    [InlineData("<foreign:before/><foreign:after/>", "Invalid")]
+    [InlineData("<p/><p><a/></p>", "Unsupported")]
+    [InlineData("<foreign:p>lax</foreign:p><p/>", "Valid")]
+    public void NamedEmptyChildInterleaveOverlap(string children, string expected)
+        => AssessNamedEmptyChildInterleave(children, expected, "");
+
+    private static void AssessNamedEmptyChildInterleave(string children, string expected, string namespaceConstraint)
+    {
+        var schema = $"""
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:a="a" targetNamespace="a">
               <xs:complexType name="c"/>
               <xs:element name="root">
                 <xs:complexType>
                   <xs:openContent mode="interleave">
-                    <xs:any processContents="lax" namespace="urn:other"/>
+                    <xs:any processContents="lax"{namespaceConstraint}/>
                   </xs:openContent>
                   <xs:sequence><xs:element name="p" type="a:c"/></xs:sequence>
                 </xs:complexType>
