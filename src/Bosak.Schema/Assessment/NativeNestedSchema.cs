@@ -197,6 +197,7 @@
 //                      | Charles Korthout | 0.181 | 12-12-2026     | Budget the unbounded anyType particle in a named sequence restriction.                 |
 //                      | Charles Korthout | 0.182 | 12-12-2026     | Retain implicit attribute types on the finite temporal reference owners.              |
 //                      | Charles Korthout | 0.183 | 12-12-2026     | Propagate inherited attributes through the finite temporal reference chain.              |
+//                      | Charles Korthout | 0.184 | 13-12-2026     | Admit the original unbounded temporal reference under the sequence budget.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1755,12 +1756,24 @@ internal sealed partial class NativeDecimalSchema
                 ? FindBoundedNestedKeyReference(locals[0])
                 : null;
             if (nestedReference is not null) admittedNestedReferences.Add(nestedReference);
+            var temporalOwnerShape = targetNamespace.Length == 0 &&
+                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                schema.Attribute("defaultAttributes") is null && !root.Type.MixedContent && !root.IsNillable &&
+                sequence.Name == Xs + "sequence" && locals is [var reference] &&
+                reference.Parent == sequence && reference.Attribute("ref") is not null &&
+                tail.Wildcard is null && tail.Assertions.Length == 0 && tail.Uses is [var temporalUse] &&
+                temporalUse.Name == Xs + "attribute" && (temporalUse.Attribute("type") is null || ResolveTypeName(temporalUse) == Xs + "string") &&
+                temporalUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "use" || a.Name == "form" ||
+                    a.Name == "type" || a.Name == "inheritable") &&
+                Elements(temporalUse).Count == 0 &&
+                Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional";
+            var allowUnboundedTemporalReference = temporalOwnerShape && IsUnboundedGlobalReference(locals[0]);
             var children = CompileParticles(locals, alternative, allowExtendedComplex, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
                 allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey,
                 localContentUnique: localContentUnique, unboundedChoiceBranch: laxSeries ? locals[1] : null,
-                singletonSequenceBounds: singletonSequenceBounds);
+                singletonSequenceBounds: singletonSequenceBounds, allowUnboundedTemporalReference: allowUnboundedTemporalReference);
             Require(!laxSeries || children[0].Container?.nestedLaxSequence is not null,
                 "Unbounded string references require the admitted nested lax owner.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (sharedBudget)
@@ -1838,18 +1851,10 @@ internal sealed partial class NativeDecimalSchema
             var innerAssertions = boundedImplicitAttributes && tail.Assertions.Length != 0
                 ? CompileBoundedInnerAssertions(tail.Assertions, children[0], targetNamespace, assertionNamespace, cancellationToken)
                 : null;
-            var temporalOwner = targetNamespace.Length == 0 &&
-                complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
-                schema.Attribute("defaultAttributes") is null && !root.Type.MixedContent && !root.IsNillable &&
-                sequence.Name == Xs + "sequence" && locals is [var reference] &&
-                reference.Parent == sequence && reference.Attribute("ref") is not null &&
-                tail.Wildcard is null && tail.Assertions.Length == 0 && tail.Uses is [var temporalUse] &&
-                temporalUse.Name == Xs + "attribute" && (temporalUse.Attribute("type") is null || ResolveTypeName(temporalUse) == Xs + "string") &&
-                temporalUse.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "use" || a.Name == "form" ||
-                    a.Name == "type" || a.Name == "inheritable") &&
-                Elements(temporalUse).Count == 0 &&
-                Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional" &&
-                children is [{ MinOccurs: 1, MaxOccurs: <= ScalarSequenceOccurrenceLimit } referenced] &&
+            var temporalOwner = temporalOwnerShape &&
+                children is [{ MinOccurs: 1 } referenced] &&
+                (referenced.MaxOccurs <= ScalarSequenceOccurrenceLimit ||
+                    allowUnboundedTemporalReference && referenced.MaxOccurs == int.MaxValue) &&
                 referenced.SubstitutionMembers.IsEmpty &&
                 (IsTemporalUnionReference(referenced) ||
                     referenced.Container is { Children: [var temporalTerminal], AttributeUses.Length: 1 } eventOwner &&
@@ -2826,7 +2831,8 @@ internal sealed partial class NativeDecimalSchema
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
             bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false, bool localContentUnique = false,
-            (int Minimum, int Maximum)? singletonSequenceBounds = null, XElement? unboundedRestrictionParticle = null)
+            (int Minimum, int Maximum)? singletonSequenceBounds = null, XElement? unboundedRestrictionParticle = null,
+            bool allowUnboundedTemporalReference = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             var children = ImmutableArray.CreateBuilder<NativeDeclaration>();
@@ -2856,7 +2862,7 @@ internal sealed partial class NativeDecimalSchema
                     allowExtendedComplex: allowExtendedComplex, allowPairedComplex: pairedComplexReferences, allowNamedStringTable: tableAndKey, allowLocalStringField: localStringField,
                     allowTypedSelfUnique: allowTypedSelfUnique, allowLocalAttributeKey: allowLocalAttributeKey,
                     allowQualifiedTableUnique: qualifiedTableUnique,
-                    singletonSequenceBounds: singletonSequenceBounds) is { } reference)
+                    singletonSequenceBounds: singletonSequenceBounds, allowUnboundedTemporalReference: allowUnboundedTemporalReference) is { } reference)
                 {
                     RegisterNames(reference);
                     compilingParticles.Remove(local); particles.Add(local, reference); children.Add(reference); continue;

@@ -1,6 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
+
+The unbounded cta0015 preflight was pushed as `e16c6d48c95ac6a53dbb5e1bce00ba60c9c3be0f`. The local implementation admits both original cases and enforces the 16-event assessment limit. Next, isolate the remaining cta0013 reference and alternative requirements. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
 
 The finite cta0015 inheritance checkpoint was pushed as `013dd80b30db8c249980c2cdf175e1bbb437eb12`. The local unbounded-reference preflight confirmed the 16-event boundary with the original alternative table, and the unchanged schema reaches the reference occurrence guard. [Preflight](schema-rc-readiness/CTA0015-UNBOUNDED-PREFLIGHT.md)
 

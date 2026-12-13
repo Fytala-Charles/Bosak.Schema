@@ -1,3 +1,7 @@
+## Unbounded temporal event reference - 13 December 2026
+
+Native assessment supports the original unbounded event reference in the qualified three-declaration temporal graph. The original maximum remains unbounded in the schema. An otherwise valid seventeenth event returns Unsupported. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
 ## Inherited temporal alternatives on finite references - 12 December 2026
 
 The finite `cta0015` profile uses the nearest present inheritable attribute for temporal branch selection. Missing or non-inheritable intervening uses preserve an earlier value. Selection does not insert attributes into the instance. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md)

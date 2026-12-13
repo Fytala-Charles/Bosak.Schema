@@ -1,0 +1,84 @@
+{
+  "sourceBase": "e16c6d48c95ac6a53dbb5e1bce00ba60c9c3be0f",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeElementReferences.cs": "acd0ad387a236b48b1078ced459e8bdc08fa354563ce87b2d8ca83a8460c4be9",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "11c81e02e0473885bc74c16b6f1a68172201539cdcd071a7681b7f90ab6802e4",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeStrictSuffixConsumerTests.cs": "8c588183564f9e61099f731daf1b62b22859fd8ce31b6ade9ec298751069fc57"
+  },
+  "originalFixturesSha256": {
+    "saxonData/CTA/cta0015.xsd": "8bfe286e2bc643493cb671ac9e9dd4ccd6a9a3da3aab24d6269acd99cbf08627",
+    "saxonData/CTA/cta0014.n01.xml": "d5ef6a3b6797addfc6d1a408467e3fa14f49e8037dd8fa926e1d278dd180c1d0",
+    "saxonData/CTA/cta0014.v01.xml": "2726d95fdc76ddf47df963811d733923c889112c5e106722ff086d61b32aa5a0"
+  },
+  "sourceTests": {
+    "internal": 2416,
+    "public": 30993,
+    "total": 33409
+  },
+  "packageConsumerTests": {
+    "total": 30993,
+    "priorNamesRetained": 30991,
+    "added": 2
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.17.nupkg",
+  "packageSha256": "e1ecefc60dc60f9909e307dbf06b9afe04e0251c6a017551d17ff5760007d998",
+  "schemaAssemblySha256": "9c4ec9d1cfe347160bb340c4fcf74dc9cbbf9b79acec34685b62a159f2e71776",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.11+e16c6d48c95ac6a53dbb5e1bce00ba60c9c3be0f"
+  },
+  "replay": {
+    "GAP": {
+      "cases": 79,
+      "matches": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "EARLIER": {
+      "cases": 748,
+      "matches": 747,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "BROADER": {
+      "cases": 35,
+      "matches": 21,
+      "sha256": "6d0ad1f0ebea42f7b2449affbd0fa7d08cccb0dc618de75ec1d56a7c87580401"
+    },
+    "D4": {
+      "cases": 26,
+      "matches": 26,
+      "sha256": "7041aead5facea70fa128005d77fd180183fc0883c593675441c04263048ebb3"
+    },
+    "CTA-INHERITANCE": {
+      "cases": 32,
+      "matches": 32,
+      "sha256": "3c89b36786ae8e20752248bbab476b3337bca822fad2d82be7b1e9cf69e02e41"
+    }
+  },
+  "cta0015Replay": {
+    "cases": 36,
+    "profileMatches": 36,
+    "originalMatches": 4,
+    "verifiedUnboundedReferenceRoutes": 2,
+    "requestSha256": "4af1693a4a6183ce22dd1b53b4477a1edd76bdfb57c369c15ac98e02072a0d55",
+    "resultSha256": "25324cd64979bc7ee356759aa48638628c01a2f88b99d9ca5ef4d23900d63445"
+  }
+}

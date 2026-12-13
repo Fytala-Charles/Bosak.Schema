@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.22  | 12-12-2026     | Verify unbounded named restriction occurrence and assessment budgets.                   |
 //                      | Charles Korthout | 0.23  | 12-12-2026     | Verify omitted attribute types on the finite temporal reference owners.                |
 //                      | Charles Korthout | 0.24  | 12-12-2026     | Verify finite inherited temporal type selection.                                         |
+//                      | Charles Korthout | 0.25  | 13-12-2026     | Verify the unbounded temporal reference assessment limit.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -219,6 +220,27 @@ public sealed class NativeStrictSuffixConsumerTests
         AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
     }
 
+    private const string FiniteTemporalInheritanceSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
+          <xs:element name="doc"><xs:complexType>
+            <xs:sequence><xs:element ref="event" maxOccurs="4"/></xs:sequence>
+            <xs:attribute name="type" inheritable="true"/>
+          </xs:complexType></xs:element>
+          <xs:element name="event"><xs:complexType>
+            <xs:sequence><xs:element ref="when"/></xs:sequence>
+            <xs:attribute name="type" inheritable="true"/>
+          </xs:complexType></xs:element>
+          <xs:element name="when" type="temporal">
+            <xs:alternative test="@type='date'" type="xs:date"/>
+            <xs:alternative test="@type='dateTime'" type="xs:dateTime"/>
+            <xs:alternative test="@type='time'" type="xs:time"/>
+          </xs:element>
+          <xs:simpleType name="temporal">
+            <xs:union memberTypes="xs:date xs:time xs:dateTime xs:gYearMonth"/>
+          </xs:simpleType>
+        </xs:schema>
+        """;
+
     /// <summary>Checks inherited temporal branch selection and independent sibling scope.</summary>
     /// <param name="catalog">Whether to compile through a closed catalog.</param>
     [Theory]
@@ -226,26 +248,7 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData(true)]
     public void FiniteTemporalReferencesWithInheritance(bool catalog)
     {
-        const string schema = """
-            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
-              <xs:element name="doc"><xs:complexType>
-                <xs:sequence><xs:element ref="event" maxOccurs="4"/></xs:sequence>
-                <xs:attribute name="type" inheritable="true"/>
-              </xs:complexType></xs:element>
-              <xs:element name="event"><xs:complexType>
-                <xs:sequence><xs:element ref="when"/></xs:sequence>
-                <xs:attribute name="type" inheritable="true"/>
-              </xs:complexType></xs:element>
-              <xs:element name="when" type="temporal">
-                <xs:alternative test="@type='date'" type="xs:date"/>
-                <xs:alternative test="@type='dateTime'" type="xs:dateTime"/>
-                <xs:alternative test="@type='time'" type="xs:time"/>
-              </xs:element>
-              <xs:simpleType name="temporal">
-                <xs:union memberTypes="xs:date xs:time xs:dateTime xs:gYearMonth"/>
-              </xs:simpleType>
-            </xs:schema>
-            """;
+        const string schema = FiniteTemporalInheritanceSchema;
         const string yearMonth = "<event><when>2010-10</when></event>";
         const string date = "<event><when>2010-10-16</when></event>";
         const string timeOverride = """<event type="time"><when>12:12:12</when></event>""";
@@ -262,6 +265,36 @@ public sealed class NativeStrictSuffixConsumerTests
         AssertNestedSequence(source.ToString(), """<doc type="date"><event type="time"><when>2010-10-16</when></event></doc>""", "Valid", catalog);
         eventUse.SetAttributeValue("inheritable", "invalid");
         AssertNestedSequence(source.ToString(), "", "Invalid", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks the original unbounded reference against the assessed event budget.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void UnboundedTemporalReferenceBudget(bool catalog)
+    {
+        var source = XElement.Parse(FiniteTemporalInheritanceSchema);
+        var xs = source.Name.Namespace;
+        var reference = source.Descendants(xs + "element").First(element => element.Attribute("ref") is not null);
+        reference.SetAttributeValue("maxOccurs", "unbounded");
+        var schema = source.ToString();
+        const string time = """<event type="time"><when>12:12:12</when></event>""";
+        const string date = "<event><when>2010-10-16</when></event>";
+        var firstFifteen = string.Concat(Enumerable.Repeat(time, 15));
+        AssertNestedSequence(schema, "<doc/>", "Invalid", catalog);
+        AssertNestedSequence(schema, $"""<doc type="date">{firstFifteen}{date}</doc>""", "Valid", catalog);
+        AssertNestedSequence(schema, $"""<doc type="date">{firstFifteen}<event><when>2010-10</when></event></doc>""",
+            "Invalid", catalog);
+        AssertNestedSequence(schema, $"""<doc type="date">{firstFifteen}{date}{date}</doc>""", "Unsupported", catalog);
+
+        foreach (var alternative in source.Descendants(xs + "alternative").ToArray())
+            alternative.Remove();
+        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+        source = XElement.Parse(FiniteTemporalInheritanceSchema);
+        source.Descendants(xs + "element").First(element => element.Attribute("ref") is not null)
+            .SetAttributeValue("maxOccurs", 17);
+        AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """

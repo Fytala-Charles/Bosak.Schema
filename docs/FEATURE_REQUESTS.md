@@ -1,3 +1,7 @@
+## Unbounded temporal event reference - 13 December 2026
+
+Both original `cta0015` instances match through both compilation routes and assessment facades. The unbounded event reference retains its declared maximum and uses the existing 16-event assessment budget. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
 ## Inherited temporal alternatives on finite references - 12 December 2026
 
 The local candidate qualifies inheritance and temporal type selection for the finite `cta0015` reference chain. The unchanged unbounded schema still requires occurrence admission. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md)

@@ -1,13 +1,15 @@
 # XSD 1.1 implementation coverage
 
-## Current conformance status (12 December 2026)
+## Current conformance status (13 December 2026)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original
 `assert016` positive case, and the original `assert005` pair.
 The original `d4_3_15v10` case and its finite variants match across both facades and compilation routes. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
 
-Both facades match 19 of 35 broader sample cases,
+Both original `cta0015` instances match through direct and closed-catalog compilation. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
+Both facades match 21 of 35 broader sample cases,
 79 of 79 gap-focused cases, and 747 of 748 earlier cases.
 [Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md) · [Inner-owner assertions](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
 
