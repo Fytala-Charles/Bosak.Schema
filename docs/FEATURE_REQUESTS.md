@@ -1,3 +1,7 @@
+## Typed prefix of a strict local wildcard - 13 December 2026
+
+The local candidate qualifies the typed local prefix in the `wild082` control with an implicit-anyType global suffix. With both tables removed, a typed global now reaches the wildcard dispatch refusal. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
+
 ## Strict local wildcard lookup - 13 December 2026
 
 The local candidate qualifies strict `##local` lookup in the implicit-anyType control isolated from `wild082`. The original fixture now reaches the typed-prefix guard. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)

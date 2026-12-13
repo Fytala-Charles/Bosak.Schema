@@ -1,3 +1,7 @@
+## Typed prefix of a strict local wildcard - 13 December 2026
+
+A named strict `##local` sequence can assess a required local prefix with the qualified named string simple-content type and optional unqualified integer attribute. The suffix resolves its own global declaration. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
+
 ## Strict local wildcard lookup - 13 December 2026
 
 A named strict singleton wildcard sequence accepts `##local` and resolves the matching no-namespace global declaration. A same-name prefix remains a distinct local declaration. An undeclared wildcard match or foreign namespace is Invalid. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)

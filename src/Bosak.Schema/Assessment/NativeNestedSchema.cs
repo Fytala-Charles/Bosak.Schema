@@ -202,6 +202,7 @@
 //                      | Charles Korthout | 0.186 | 13-12-2026     | Inherit the original ancestor attributes for finite chapter selection.                 |
 //                      | Charles Korthout | 0.187 | 13-12-2026     | Share the chapter assessment budget across both original reference levels.               |
 //                      | Charles Korthout | 0.188 | 13-12-2026     | Admit the local namespace token on named strict singleton wildcards.                   |
+//                      | Charles Korthout | 0.189 | 13-12-2026     | Preserve the typed local prefix of the strict local wildcard sequence.                  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1335,7 +1336,10 @@ internal sealed partial class NativeDecimalSchema
                 var constraintSource = new XElement(wildcardParticle);
                 constraintSource.Attribute("minOccurs")?.Remove();
                 constraintSource.Attribute("maxOccurs")?.Remove();
-                var prefix = wildcardMembers.Count == 2 ? CompileStrictWildcardPrefix(wildcardMembers[0]) : [];
+                var prefix = wildcardMembers.Count == 2
+                    ? CompileStrictWildcardPrefix(wildcardMembers[0], allowTypedLocalPrefix: targetNamespace.Length == 0 &&
+                        Collapse((string?)wildcardParticle.Attribute("namespace") ?? "") == "##local")
+                    : [];
                 return new NativeDecimalSchema(root, prefix, [], limits)
                 {
                     NestedProfile = true,
@@ -2142,17 +2146,26 @@ internal sealed partial class NativeDecimalSchema
             };
         }
 
-        ImmutableArray<NativeDeclaration> CompileStrictWildcardPrefix(XElement element)
+        ImmutableArray<NativeDeclaration> CompileStrictWildcardPrefix(XElement element, bool allowTypedLocalPrefix = false)
         {
+            var typed = allowTypedLocalPrefix && element.Attribute("type") is not null;
             Require(element.Name == Xs + "element" && element.Attribute("ref") is null &&
-                element.Attribute("type") is null && Elements(element).Count == 0,
-                "The strict wildcard prefix requires a local implicit-anyType element.",
-                NativeDecimalUnsupportedReason.DeclarationShape);
-            Attributes(element, "name", "form", "minOccurs", "maxOccurs");
+                (typed || element.Attribute("type") is null) && Elements(element).Count == 0,
+                "The strict wildcard prefix requires a local implicit-anyType element.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(element, typed ? ["name", "type", "form", "minOccurs", "maxOccurs"] : ["name", "form", "minOccurs", "maxOccurs"]);
             Require(Occurs(element, "minOccurs", 1) == 1 && Occurs(element, "maxOccurs", 1) == 1,
-                "The strict wildcard prefix requires exactly one occurrence.",
-                NativeDecimalUnsupportedReason.DeclarationShape);
-            return CompileParticles([element]);
+                "The strict wildcard prefix requires exactly one occurrence.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var prefix = CompileParticles([element]);
+            if (typed)
+                Require(prefix[0].Container is
+                    {
+                        Root.Type: { Name: not null, IsComplexRestriction: false, ContentType.IsString: true },
+                        AttributeUses: [{ Name: "type", NamespaceUri: "", MinOccurs: 0, ValueConstraint: null } use],
+                        AttributeWildcard: null
+                    } && use.Type.Name == "integer" && use.Type.NamespaceUri == Xs.NamespaceName,
+                    "The typed strict wildcard prefix requires named string simple content and an optional integer attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+            return prefix;
         }
 
         NativeDecimalSchema CompileInlineDateRestriction(XElement complex, XElement content, XElement restriction,
@@ -3243,7 +3256,15 @@ internal sealed partial class NativeDecimalSchema
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
-        if (plan.namedStrictWildcard is not null) return (2 + plan.Children.Length, 0, 2, 0);
+        if (plan.namedStrictWildcard is not null)
+        {
+            if (plan.Children is [{ Type.ContentType: not null, Container: { } typedPrefix }])
+            {
+                var prefix = NestedBudget(typedPrefix, cancellationToken);
+                return (2 + prefix.Nodes, 1 + prefix.Scalars, 1 + prefix.Depth, prefix.Attributes);
+            }
+            return (2 + plan.Children.Length, 0, 2, 0);
+        }
         if (plan.importedLaxLeafChoice is not null) return (3, 0, 3, 2);
         if (plan.nestedLaxSequence is { } lax) return (1 + Math.Min(lax.Maximum, NestedLaxWildcardLimit), 0, 2, 0);
         if (plan.recursiveLaxRecord) return (6, 0, 6, 6);
