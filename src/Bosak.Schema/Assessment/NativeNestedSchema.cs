@@ -198,6 +198,7 @@
 //                      | Charles Korthout | 0.182 | 12-12-2026     | Retain implicit attribute types on the finite temporal reference owners.              |
 //                      | Charles Korthout | 0.183 | 12-12-2026     | Propagate inherited attributes through the finite temporal reference chain.              |
 //                      | Charles Korthout | 0.184 | 13-12-2026     | Admit the original unbounded temporal reference under the sequence budget.               |
+//                      | Charles Korthout | 0.185 | 13-12-2026     | Select bounded inline chapter types and the explicit error default.                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -217,6 +218,18 @@ internal sealed partial class NativeDecimalSchema
     private InheritedScalarAlternative? inheritedScalarAlternative;
     private ImmutableArray<InheritedScalarAlternative> temporalAlternatives = [];
     private bool temporalReferenceOwner;
+    private ImmutableArray<(string Value, NativeDecimalSchema Plan)> chapterAlternatives = [];
+    private XName? chapterSelector;
+    internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans => chapterAlternatives.Select(branch => branch.Plan);
+
+    private NativeDecimalSchema SelectChapterAlternative(XElement element)
+    {
+        Require(element.Attribute(Xsi + "type") is null, "Chapter instance type override is outside the profile.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var value = (string?)element.Attribute(chapterSelector!);
+        return chapterAlternatives.FirstOrDefault(branch => branch.Value == value).Plan ??
+            throw new NativeProfileException(NativeOutcome.Invalid, "The chapter type alternative selects xs:error.");
+    }
     private static readonly Regex InheritedBooleanCast = new(
         """\A[ \t\r\n]*@(?<name>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]+cast[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):boolean[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
@@ -786,7 +799,7 @@ internal sealed partial class NativeDecimalSchema
             }
             else scalarRoot = element!.Element(Xs + "alternative") is null
                 ? TryCompileSimpleRoot(element, key.NamespaceName, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits)
-                : CompileTemporalAlternatives(element);
+                : CompileTemporalAlternatives(element) ?? CompileChapterAlternatives(element);
             Require(element!.Attribute("final") is null || scalarRoot is not null && !scalarRoot.Root.Type.IsComplex,
                 "Final is supported only on global simple element declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(scalarRoot is not null || element!.Attribute("block") is null,
@@ -919,6 +932,66 @@ internal sealed partial class NativeDecimalSchema
                 "Temporal alternatives require one selector and three distinct branches.", NativeDecimalUnsupportedReason.DeclarationShape);
             return new NativeDecimalSchema(ElementDeclaration(element, Name(element), fallback, 1, 1, ""), [], [], limits)
                 { temporalAlternatives = alternatives.MoveToImmutable() };
+        }
+
+        NativeDecimalSchema? CompileChapterAlternatives(XElement element)
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                element.Attribute("type") is not null ||
+                Elements(element) is not [var first, var second, var fallback] ||
+                first.Name != Xs + "alternative" || second.Name != Xs + "alternative" ||
+                fallback.Name != Xs + "alternative" || fallback.Attribute("type") is null ||
+                ResolveTypeName(fallback) != Xs + "error")
+                return null;
+
+            Attributes(element, "name");
+            Attributes(fallback, "type");
+            Require(Elements(fallback).Count == 0, "The chapter default requires an empty xs:error alternative.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var alternatives = ImmutableArray.CreateBuilder<(string Value, NativeDecimalSchema Plan)>(2);
+            var chapter = CompileAnyTypeTerminal(element, Name(element), 1, 1, "", limits);
+            XName? selector = null;
+            foreach (var alternative in new[] { first, second })
+            {
+                Attributes(alternative, "test");
+                var test = (string?)alternative.Attribute("test") ?? "";
+                Require(test.Length <= 1024, "Alternative test exceeds the native character ceiling.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedAttributeEquality.Match(test);
+                var value = match.Groups["value"].Value;
+                var attributeName = XName.Get(match.Success ? match.Groups["name"].Value : "_");
+                Require(match.Success && value is "de" or "fr" && (selector is null || selector == attributeName),
+                    "Chapter alternatives require the admitted comparisons on one attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                selector = attributeName;
+                var complex = Single(alternative, "complexType");
+                Attributes(complex);
+                Require(Elements(complex) is [var sequence, var attribute] && sequence.Name == Xs + "sequence" &&
+                    attribute.Name == Xs + "attribute", "Chapter alternative requires one sequence and one attribute.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var members = Elements(complex);
+                Attributes(members[0]);
+                var child = Single(members[0], "element");
+                Attributes(child, "name");
+                Require(Name(child) == value && IsAnyTypeElement(child), "Chapter branch requires its original anyType child.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var use = members[1];
+                Attributes(use, "name", "type", "use", "form");
+                Require(Name(use) == attributeName.LocalName && Elements(use).Count == 0 &&
+                    Collapse((string?)use.Attribute("use") ?? "optional") == "optional" &&
+                    (use.Attribute("type") is null || ResolveTypeName(use) == Xs + "string"),
+                    "Chapter branch requires its optional selector attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var uses = CompileAttributes([use], "", attributeForm, decimalType, stringType, booleanType, integerType,
+                    simple, cancellationToken, implicitAttribute: use.Attribute("type") is null ? use : null);
+                var branchRoot = new NativeDeclaration(chapter.Root.Name, MixedComplexType(complex, null, ""), 1, 1, "");
+                alternatives.Add((value, new NativeDecimalSchema(branchRoot, CompileParticles([child]), [], limits)
+                    { NestedProfile = true, AttributeUses = uses }));
+            }
+            Require(alternatives[0].Value != alternatives[1].Value, "Chapter alternatives require distinct tests.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            chapter.chapterSelector = selector;
+            chapter.chapterAlternatives = alternatives.MoveToImmutable();
+            return chapter;
         }
 
         NativeDecimalSchema CompileSelfIdentityConstraint(XElement element, XElement constraint)
@@ -2975,6 +3048,13 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), DefinitionNamespace(element, targetNamespace)));
             first ??= plan;
         }
+        if (roots.Values.FirstOrDefault(plan => !plan.chapterAlternatives.IsEmpty) is { } chapter)
+        {
+            Require(roots.Count == 3 && roots.Values.Any(plan => IsFiniteChapterReferenceOwner(plan) &&
+                plan.Children[0].Container is { } middle && IsFiniteChapterReferenceOwner(middle) &&
+                ReferenceEquals(middle.Children[0].Container, chapter)),
+                "Chapter alternatives require two finite reference owners.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         if (roots.Values.Any(plan => !plan.temporalAlternatives.IsEmpty))
         {
             Require(roots.Count == 3 && roots.Values.Count(plan => !plan.temporalAlternatives.IsEmpty) == 1 &&
@@ -3042,6 +3122,13 @@ internal sealed partial class NativeDecimalSchema
             SingletonLocal(use) && use.MinOccurs == 1 && use.Container is null &&
             use.Type.Name == "string" && use.Type.NamespaceUri == Xs.NamespaceName;
     }
+
+    private static bool IsFiniteChapterReferenceOwner(NativeDecimalSchema plan) =>
+        plan is { Root.Type.MixedContent: false, Root.IsNillable: false, HasRootIdentityConstraint: false,
+            Interleave: null, StrictSuffix: null, AllMinimum: null, ChoiceMinimum: null,
+            AttributeUses: [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null, Type.Name: "string" }],
+            Children: [{ MinOccurs: 1, MaxOccurs: <= 4, IsNillable: false, ValueConstraint: null } child] } &&
+        !ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty;
 
     private static bool IsTemporalUnionReference(NativeDeclaration use) =>
         !ReferenceEquals(use, use.CanonicalDeclaration) && use.Container is null &&
@@ -3132,6 +3219,7 @@ internal sealed partial class NativeDecimalSchema
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (!plan.chapterAlternatives.IsEmpty) return (2, 1, 2, 1);
         if (plan.recursiveAssertionChild is not null) return (1 + ScalarSequenceOccurrenceLimit, 0, 4, 0);
         if (plan.recursiveEmptinessAssertion) return (ScalarSequenceOccurrenceLimit, 0, 3, 0);
         if (plan.singletonGlobalSelfReference) return (3, 0, 3, 3);
@@ -3264,6 +3352,11 @@ internal sealed partial class NativeDecimalSchema
             "The global default alternative is outside the nested profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.HasRootIdentityConstraint,
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (!plan.chapterAlternatives.IsEmpty)
+        {
+            plan = plan.SelectChapterAlternative(element);
+            conditionalType = plan.Root.Type;
+        }
         var effectiveType = conditionalType ?? ResolveInstanceType(element, declaration);
         var nilled = NilledState(element, declaration, effectiveType);
         if (nilled is not null && !effectiveType.EmptyContent)

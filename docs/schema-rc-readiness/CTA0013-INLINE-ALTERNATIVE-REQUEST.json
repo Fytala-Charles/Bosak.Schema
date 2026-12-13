@@ -1,0 +1,350 @@
+[
+  {
+    "id": "CTA/cta0013/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"true\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"false\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0013/cta0013.n01",
+        "instance": "<doc lang=\"de\">\n  <part lang=\"fr\">\n    <chap><fr/></chap>\n  </part>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0013/cta0013.v01",
+        "instance": "<doc lang=\"de\">\n  <part lang=\"fr\">\n    <chap><de/></chap>\n  </part>\n  <part lang=\"en\">\n    <chap><de/></chap>\n  </part>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0013/explicit-ordinary-attributes-table-finite/direct",
+    "stage": "explicit-ordinary-attributes-table-finite",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "ancestor-de-through-fr",
+        "instance": "<doc lang=\"de\"><part lang=\"fr\"><chap><de/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-non-inheritable-fr",
+        "instance": "<doc lang=\"de\"><part lang=\"fr\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "ancestor-fr-through-de",
+        "instance": "<doc lang=\"fr\"><part lang=\"de\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearest-unmarked-fr",
+        "instance": "<doc><part lang=\"fr\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unknown-ancestor",
+        "instance": "<doc lang=\"en\"><part><chap><de/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0013/physical-selector/direct",
+    "stage": "physical-selector",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "direct-german",
+        "instance": "<chap lang=\"de\"><de/></chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "direct-french",
+        "instance": "<chap lang=\"fr\"><fr/></chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "direct-missing",
+        "instance": "<chap><de/></chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "direct-unmatched",
+        "instance": "<chap lang=\"en\"><de/></chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "alternating",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-ordinary-does-not-inherit",
+        "instance": "<doc lang=\"fr\"><part lang=\"fr\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "physical-overrides-ordinary-ancestor",
+        "instance": "<doc lang=\"fr\"><part lang=\"fr\"><chap lang=\"de\"><de/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "wrong-branch",
+        "instance": "<doc><part><chap lang=\"de\"><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "four-by-four",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-finite-outer",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0013/missing-explicit-default/direct",
+    "stage": "missing-explicit-default",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    \n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "german",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0013/unbounded-reference/direct",
+    "stage": "unbounded-reference",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "german",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "CTA/cta0013/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"true\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"false\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0013/cta0013.n01",
+        "instance": "<doc lang=\"de\">\n  <part lang=\"fr\">\n    <chap><fr/></chap>\n  </part>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0013/cta0013.v01",
+        "instance": "<doc lang=\"de\">\n  <part lang=\"fr\">\n    <chap><de/></chap>\n  </part>\n  <part lang=\"en\">\n    <chap><de/></chap>\n  </part>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0013/explicit-ordinary-attributes-table-finite/catalog",
+    "stage": "explicit-ordinary-attributes-table-finite",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "ancestor-de-through-fr",
+        "instance": "<doc lang=\"de\"><part lang=\"fr\"><chap><de/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-non-inheritable-fr",
+        "instance": "<doc lang=\"de\"><part lang=\"fr\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "ancestor-fr-through-de",
+        "instance": "<doc lang=\"fr\"><part lang=\"de\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearest-unmarked-fr",
+        "instance": "<doc><part lang=\"fr\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unknown-ancestor",
+        "instance": "<doc lang=\"en\"><part><chap><de/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0013/physical-selector/catalog",
+    "stage": "physical-selector",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "direct-german",
+        "instance": "<chap lang=\"de\"><de/></chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "direct-french",
+        "instance": "<chap lang=\"fr\"><fr/></chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "direct-missing",
+        "instance": "<chap><de/></chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "direct-unmatched",
+        "instance": "<chap lang=\"en\"><de/></chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "alternating",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "nearer-ordinary-does-not-inherit",
+        "instance": "<doc lang=\"fr\"><part lang=\"fr\"><chap><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "physical-overrides-ordinary-ancestor",
+        "instance": "<doc lang=\"fr\"><part lang=\"fr\"><chap lang=\"de\"><de/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "wrong-branch",
+        "instance": "<doc><part><chap lang=\"de\"><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "four-by-four",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-finite-outer",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part><part><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap><chap lang=\"de\"><de/></chap><chap lang=\"fr\"><fr/></chap></part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0013/missing-explicit-default/catalog",
+    "stage": "missing-explicit-default",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    \n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "german",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "CTA/cta0013/unbounded-reference/catalog",
+    "stage": "unbounded-reference",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0013.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A non-inheritable attribute does not mask an inheritable one on an ancestor -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"part\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"part\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" type=\"xs:string\" use=\"optional\"/>\n    </xs:complexType>\n  </xs:element>    \n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n             <xs:attribute name=\"lang\" use=\"optional\"/>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "german",
+        "instance": "<doc><part><chap lang=\"de\"><de/></chap></part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

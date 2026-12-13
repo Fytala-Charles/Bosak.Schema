@@ -460,3 +460,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/CTA0015-INHERITANCE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/CTA0015-UNBOUNDED-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/CTA0013-REFERENCE-ALTERNATIVE-PREFLIGHT-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-*.json -text whitespace=cr-at-eol

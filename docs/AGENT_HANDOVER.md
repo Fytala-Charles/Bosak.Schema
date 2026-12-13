@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The cta0013 reference preflight was pushed as `33651279543fa965d56db09022c4b0e43c50cc3c`. The local implementation supports both original inline chapter types and the explicit error default on finite references. Next, qualify the original ancestor attribute uses. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
+
 The original cta0015 checkpoint was pushed as `9c9ddbebc2622a02d65aa60611bdcb31fd0fe71a`. The local cta0013 preflight isolated its inline chapter table, omitted attribute types, inheritance flags and independently unbounded references. [Preflight](schema-rc-readiness/CTA0013-REFERENCE-ALTERNATIVE-PREFLIGHT.md)
 
 The unbounded cta0015 preflight was pushed as `e16c6d48c95ac6a53dbb5e1bce00ba60c9c3be0f`. The local implementation admits both original cases and enforces the 16-event assessment limit. Next, isolate the remaining cta0013 reference and alternative requirements. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)

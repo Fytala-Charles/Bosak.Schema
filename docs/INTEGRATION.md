@@ -1,3 +1,7 @@
+## Inline chapter alternatives on finite references - 13 December 2026
+
+A physical chapter selector can select the German or French inline type within the bounded `cta0013` graph. An absent or unmatched selector reaches `xs:error` and returns Invalid. Assessment retains the original local declarations of the selected type. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
+
 ## Unbounded temporal event reference - 13 December 2026
 
 Native assessment supports the original unbounded event reference in the qualified three-declaration temporal graph. The original maximum remains unbounded in the schema. An otherwise valid seventeenth event returns Unsupported. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)

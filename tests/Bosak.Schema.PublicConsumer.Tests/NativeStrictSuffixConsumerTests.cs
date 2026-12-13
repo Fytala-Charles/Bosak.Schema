@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.23  | 12-12-2026     | Verify omitted attribute types on the finite temporal reference owners.                |
 //                      | Charles Korthout | 0.24  | 12-12-2026     | Verify finite inherited temporal type selection.                                         |
 //                      | Charles Korthout | 0.25  | 13-12-2026     | Verify the unbounded temporal reference assessment limit.                               |
+//                      | Charles Korthout | 0.26  | 13-12-2026     | Verify finite chapter alternative bodies and the explicit error default.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -295,6 +296,49 @@ public sealed class NativeStrictSuffixConsumerTests
         source.Descendants(xs + "element").First(element => element.Attribute("ref") is not null)
             .SetAttributeValue("maxOccurs", 17);
         AssertNestedSequence(source.ToString(), "", "Unsupported", catalog, compileOnly: true);
+    }
+
+    /// <summary>Checks inline chapter alternatives selected by an original attribute.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FiniteChapterInlineAlternatives(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="qualified">
+              <xs:element name="doc"><xs:complexType>
+                <xs:sequence><xs:element ref="part" maxOccurs="4"/></xs:sequence>
+                <xs:attribute name="lang" type="xs:string"/>
+              </xs:complexType></xs:element>
+              <xs:element name="part"><xs:complexType>
+                <xs:sequence><xs:element ref="chap" maxOccurs="4"/></xs:sequence>
+                <xs:attribute name="lang" type="xs:string"/>
+              </xs:complexType></xs:element>
+              <xs:element name="chap">
+                <xs:alternative test="@lang='de'"><xs:complexType>
+                  <xs:sequence><xs:element name="de"/></xs:sequence><xs:attribute name="lang"/>
+                </xs:complexType></xs:alternative>
+                <xs:alternative test="@lang='fr'"><xs:complexType>
+                  <xs:sequence><xs:element name="fr"/></xs:sequence><xs:attribute name="lang"/>
+                </xs:complexType></xs:alternative>
+                <xs:alternative type="xs:error"/>
+              </xs:element>
+            </xs:schema>
+            """;
+        const string german = """<chap lang="de"><de/></chap>""";
+        const string french = """<chap lang="fr"><fr/></chap>""";
+        AssertNestedSequence(schema, german, "Valid", catalog);
+        AssertNestedSequence(schema, $"<doc><part>{german}{french}</part></doc>", "Valid", catalog);
+        AssertNestedSequence(schema, """<doc><part><chap lang="de"><fr/></chap></part></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<doc lang="de"><part lang="fr"><chap><de/></chap></part></doc>""", "Invalid", catalog);
+        AssertNestedSequence(schema, """<chap lang="it"><de/></chap>""", "Invalid", catalog);
+        var part = $"<part>{german}{french}{german}{french}</part>";
+        AssertNestedSequence(schema, $"<doc>{part}{part}{part}{part}</doc>", "Valid", catalog);
+        AssertNestedSequence(schema.Replace("maxOccurs=\"4\"", "maxOccurs=\"5\"", StringComparison.Ordinal),
+            "", "Unsupported", catalog, compileOnly: true);
+        AssertNestedSequence(schema.Replace("""<xs:alternative type="xs:error"/>""", "", StringComparison.Ordinal),
+            "", "Unsupported", catalog, compileOnly: true);
     }
 
     private const string BoundedInnerSchema = """

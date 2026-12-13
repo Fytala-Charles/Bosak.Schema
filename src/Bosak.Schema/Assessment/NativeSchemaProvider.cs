@@ -55,6 +55,7 @@
 //                      | Charles Korthout | 1.28  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 1.29  | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 1.30  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
+//                      | Charles Korthout | 1.31  | 13-12-2026     | Register original components from the selected inline chapter types.                    |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -97,6 +98,11 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
 
     private void RegisterChildren(NativeDecimalSchema plan)
     {
+        foreach (var branch in plan.ChapterAlternativePlans)
+        {
+            Add(branch.Root.Type);
+            RegisterChildren(branch);
+        }
         if (plan.InheritedComplexAlternativeType is { } alternativeType) Add(alternativeType);
         if (plan.GlobalBooleanAlternativePlan is { } alternativePlan) RegisterChildren(alternativePlan);
         foreach (var declaration in plan.Children.Concat(plan.AttributeUses))

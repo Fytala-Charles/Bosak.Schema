@@ -1,3 +1,7 @@
+## Inline chapter alternatives on finite references - 13 December 2026
+
+The local candidate qualifies the two original `cta0013` chapter branch types and explicit `xs:error` default on finite references with ordinary outer attribute uses. The original cases still need inherited selection and both unbounded references. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
+
 ## Unbounded temporal event reference - 13 December 2026
 
 Both original `cta0015` instances match through both compilation routes and assessment facades. The unbounded event reference retains its declared maximum and uses the existing 16-event assessment budget. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)

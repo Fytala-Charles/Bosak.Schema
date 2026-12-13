@@ -160,6 +160,7 @@
 //                      | Charles Korthout | 1.119 | 12-12-2026     | Bind required and optional implicit attributes on a bounded empty owner.                 |
 //                      | Charles Korthout | 1.120 | 12-12-2026     | Compile one integer division assertion on the bounded implicit pair.                     |
 //                      | Charles Korthout | 1.121 | 12-12-2026     | Preserve inheritable flags on the admitted local attribute uses.                         |
+//                      | Charles Korthout | 1.122 | 13-12-2026     | Assess a directly validated chapter with its selected inline type.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -865,6 +866,14 @@ internal sealed partial class NativeDecimalSchema
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
                     selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
+            if (selected is { chapterAlternatives.IsEmpty: false })
+            {
+                var chapterStates = ImmutableArray.CreateBuilder<NativeElementState>();
+                var chapterAttributes = ImmutableArray.CreateBuilder<NativeElementState>();
+                AssessContainer(root, selected.Root, selected, chapterStates, chapterAttributes, [], cancellationToken, patternBudget);
+                return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document,
+                    chapterStates.ToImmutable(), chapterAttributes.ToImmutable()));
+            }
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
             var rootType = conditionalRoot?.Root.Type ??
                 (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootOverride: true,
