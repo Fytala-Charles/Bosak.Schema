@@ -1,3 +1,7 @@
+## Strict local wildcard lookup - 13 December 2026
+
+A named strict singleton wildcard sequence accepts `##local` and resolves the matching no-namespace global declaration. A same-name prefix remains a distinct local declaration. An undeclared wildcard match or foreign namespace is Invalid. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)
+
 ## Shared chapter budget on unbounded references - 13 December 2026
 
 Either or both required references in the qualified chapter graph can be unbounded. Assessment applies the 16-chapter budget across all parts. The original source minima still require one part and one chapter per part. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)

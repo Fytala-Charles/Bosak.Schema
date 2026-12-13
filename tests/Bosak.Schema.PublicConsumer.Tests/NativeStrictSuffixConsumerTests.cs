@@ -39,6 +39,7 @@
 //                      | Charles Korthout | 0.26  | 13-12-2026     | Verify finite chapter alternative bodies and the explicit error default.                |
 //                      | Charles Korthout | 0.27  | 13-12-2026     | Verify finite inherited chapter selection and physical precedence.                      |
 //                      | Charles Korthout | 0.28  | 13-12-2026     | Verify shared capacity across the two original chapter references.                      |
+//                      | Charles Korthout | 0.29  | 13-12-2026     | Verify strict local namespace lookup and singleton occurrence.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -422,6 +423,33 @@ public sealed class NativeStrictSuffixConsumerTests
         inner.SetAttributeValue("maxOccurs", "unbounded");
         AssertNestedSequence(source.ToString(), $"""<doc lang="de">{Part(16)}</doc>""", "Valid", catalog);
         AssertNestedSequence(source.ToString(), $"""<doc lang="de">{Part(16)}{Part(1)}</doc>""", "Unsupported", catalog);
+    }
+
+    /// <summary>Checks strict local wildcard lookup after a same-name local prefix.</summary>
+    /// <param name="catalog">Whether to compile through a closed catalog.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NamedStrictLocalWildcardLookup(bool catalog)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="sequence"/>
+              <xs:complexType name="sequence"><xs:sequence>
+                <xs:element name="a"/><xs:any namespace="##local" processContents="strict"/>
+              </xs:sequence></xs:complexType>
+              <xs:element name="a"/>
+            </xs:schema>
+            """;
+        AssertNestedSequence(schema, "<root><a>local</a><a>global</a></root>", "Valid", catalog);
+        AssertNestedSequence(schema, "<root><a/><unknown/></root>", "Invalid", catalog);
+        AssertNestedSequence(schema, """<root xmlns:n="urn:other"><a/><n:a/></root>""", "Invalid", catalog);
+        AssertNestedSequence(schema, "<root><a/></root>", "Invalid", catalog);
+        AssertNestedSequence(schema, "<root><a/><a/><a/></root>", "Invalid", catalog);
+        var source = XElement.Parse(schema);
+        var xs = source.Name.Namespace;
+        source.Elements(xs + "element").Last().Remove();
+        AssertNestedSequence(source.ToString(), "<root><a/><a/></root>", "Invalid", catalog);
     }
 
     private const string BoundedInnerSchema = """

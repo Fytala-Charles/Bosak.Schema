@@ -201,6 +201,7 @@
 //                      | Charles Korthout | 0.185 | 13-12-2026     | Select bounded inline chapter types and the explicit error default.                      |
 //                      | Charles Korthout | 0.186 | 13-12-2026     | Inherit the original ancestor attributes for finite chapter selection.                 |
 //                      | Charles Korthout | 0.187 | 13-12-2026     | Share the chapter assessment budget across both original reference levels.               |
+//                      | Charles Korthout | 0.188 | 13-12-2026     | Admit the local namespace token on named strict singleton wildcards.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1320,7 +1321,7 @@ internal sealed partial class NativeDecimalSchema
                 Elements(complex) is [var wildcardSequence] && wildcardSequence.Name == Xs + "sequence" &&
                 Elements(wildcardSequence) is { Count: 1 or 2 } wildcardMembers &&
                 wildcardMembers[^1] is { } wildcardParticle && wildcardParticle.Name == Xs + "any" &&
-                Collapse((string?)wildcardParticle.Attribute("namespace") ?? "##any") is "##any" or "##other" &&
+                Collapse((string?)wildcardParticle.Attribute("namespace") ?? "##any") is "##any" or "##other" or "##local" &&
                 Collapse((string?)wildcardParticle.Attribute("processContents") ?? "strict") == "strict")
             {
                 Require(schema.Attribute("defaultAttributes") is null,

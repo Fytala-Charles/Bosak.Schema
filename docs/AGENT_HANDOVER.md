@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+The wild082 lookup and table preflight was pushed as `b746481ca76774627d785f87ae308298963d822b`. The local implementation qualifies strict ##local lookup with implicit anyType declarations. The original advances to the typed-prefix guard. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)
+
 The original cta0013 checkpoint was pushed as `3e9f23772186c5869c2fcf5a69de34ac8440063f`. The local wild082 preflight isolated ##local lookup, typed declaration admission, and local/global table comparison. [Preflight](schema-rc-readiness/WILD082-LOOKUP-TABLE-PREFLIGHT.md)
 
 The two-level cta0013 preflight was pushed as `b53a48936bcb48c105a3d72cad5ac671b253d4b2`. The local implementation admits both original cases and verifies the shared 16-chapter limit. Next, isolate the remaining wild082 requirements. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)

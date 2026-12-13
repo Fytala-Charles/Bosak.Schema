@@ -1,3 +1,7 @@
+## Strict local wildcard lookup - 13 December 2026
+
+The local candidate qualifies strict `##local` lookup in the implicit-anyType control isolated from `wild082`. The original fixture now reaches the typed-prefix guard. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)
+
 ## Shared chapter budget on unbounded references - 13 December 2026
 
 Both original `cta0013` instance outcomes match across both compilation routes and assessment facades. Both source maxima remain unbounded and assessment shares a 16-chapter limit. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
