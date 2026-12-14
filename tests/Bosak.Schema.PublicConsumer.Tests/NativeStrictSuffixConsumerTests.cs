@@ -60,6 +60,7 @@
 //                      | Charles Korthout | 0.47  | 14-12-2026     | Verify unbounded recursive occurrence and the shared traversal capacity.                |
 //                      | Charles Korthout | 0.48  | 14-12-2026     | Verify ordered recursive particles, independent bounds and omitted members.             |
 //                      | Charles Korthout | 0.49  | 14-12-2026     | Verify distinct named recursive targets and their original return edges.                 |
+//                      | Charles Korthout | 0.50  | 14-12-2026     | Verify recursive extension-local and inherited descendant assertions.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1602,6 +1603,42 @@ public sealed class NativeStrictSuffixConsumerTests
                 <xs:element name="fromD" type="A" minOccurs="0" maxOccurs="2"/>
               </xs:sequence></xs:complexType>
               <xs:element name="root" type="A"/>
+            </xs:schema>
+            """;
+        var xml = $"<root>{children}</root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses local and inherited assertions on recursive extension owners.</summary>
+    /// <param name="children">Children of the recursive global root.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<d2><back2><d1><back1><b1/></back1></d1><d1><back1><b1/></back1></d1></back2></d2>", "Valid")]
+    [InlineData("<d1><back1><b1/></back1></d1><d2><back2><d1><back1><b1/></back1></d1></back2></d2>", "Invalid")]
+    [InlineData("<b1/><d1/>", "Invalid")]
+    [InlineData("<d1><back1><b1/><b1/></back1></d1>", "Invalid")]
+    [InlineData("<d2><back1/></d2>", "Invalid")]
+    public void RecursiveNamedExtensionAssertions(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="R"/>
+              <xs:complexType name="R"><xs:sequence>
+                <xs:element name="b1" type="B1" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="d1" type="D1" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="d2" type="D2" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="B1"><xs:sequence>
+                <xs:element name="back1" type="R" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="D1"><xs:complexContent><xs:extension base="B1">
+                <xs:assert test="count(//b1) eq 1"/>
+              </xs:extension></xs:complexContent></xs:complexType>
+              <xs:complexType name="B2"><xs:sequence>
+                <xs:element name="back2" type="R" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence><xs:assert test="count(//d1) eq 2"/></xs:complexType>
+              <xs:complexType name="D2"><xs:complexContent><xs:extension base="B2"/></xs:complexContent></xs:complexType>
             </xs:schema>
             """;
         var xml = $"<root>{children}</root>";

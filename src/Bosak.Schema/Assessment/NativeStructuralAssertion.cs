@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 12-12-2026     | Evaluate inherited attribute presence and the finite derived sequence forms.              |
 //                      | Charles Korthout | 0.7   | 14-12-2026     | Count the bound descendant name within the finite assertion owner.                      |
 //                      | Charles Korthout | 0.8   | 14-12-2026     | Share bounded descendant-count recognition with named extensions.                       |
+//                      | Charles Korthout | 0.9   | 14-12-2026     | Allow an explicitly bound equality threshold for recursive assertion owners.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -43,20 +44,20 @@ internal sealed class NativeStructuralAssertion
     private static void Need(bool condition,bool capacity=false)=>NativeDecimalSchema.Require(condition,
         capacity?"Structural assertion capacity exceeded.":"Structural assertion grammar is outside the profile.",
         capacity?NativeDecimalUnsupportedReason.RepresentationCapacity:NativeDecimalUnsupportedReason.AssertionGrammar);
-    internal static bool MatchesDescendantCount(string expression, XName leaf)
+    internal static bool MatchesDescendantCount(string expression, XName leaf, int expectedCount = 1)
     {
         var form = expression.Trim();
-        return form == $"count(//{leaf.LocalName}) eq 1" || form == $"count(.//{leaf.LocalName}) eq 1";
+        return form == $"count(//{leaf.LocalName}) eq {expectedCount}" || form == $"count(.//{leaf.LocalName}) eq {expectedCount}";
     }
 
     private sealed record Token(string Text,bool Literal=false);
-    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null)
+    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null, int expectedCount = 1)
     {
         Need(expression.Length<=512,true);
         if (descendantLeaf is not null && descendantLeaf.NamespaceName == defaultNamespace &&
-            MatchesDescendantCount(expression, descendantLeaf))
+            MatchesDescendantCount(expression, descendantLeaf, expectedCount))
             return new(expression, namespaces, defaultNamespace, baseUri,
-                context => context.Element.Descendants(descendantLeaf).Take(2).Count() == 1);
+                context => context.Element.Descendants(descendantLeaf).Take(expectedCount + 1).Count() == expectedCount);
         var tokens=new List<Token>();
         for(var i=0;i<expression.Length;)
         {
@@ -233,7 +234,7 @@ internal sealed partial class NativeDecimalSchema
         var unquoted=System.Text.RegularExpressions.Regex.Replace(text,"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"", " ",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
         return System.Text.RegularExpressions.Regex.IsMatch(unquoted,@"(?:^|[^\w.:-])(?:[A-Za-z_][\w.-]*:)?namespace-uri\s*\(",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
     }
-    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token, XName? descendantLeaf = null)
+    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token, XName? descendantLeaf = null, int expectedCount = 1)
     {
         var result=ImmutableArray.CreateBuilder<NativeStructuralAssertion>();
         foreach(var element in elements)
@@ -243,7 +244,7 @@ internal sealed partial class NativeDecimalSchema
             var text=(string?)element.Attribute("test");Require(text is not null,"Assertion expression required.",NativeDecimalUnsupportedReason.AssertionGrammar);
             var ns=ImmutableDictionary.CreateBuilder<string,string>(StringComparer.Ordinal);ns["xml"]=XNamespace.Xml.NamespaceName;
             foreach(var scope in element.AncestorsAndSelf().Reverse())foreach(var a in scope.Attributes().Where(a=>a.IsNamespaceDeclaration))ns[a.Name.LocalName=="xmlns"?"":a.Name.LocalName]=a.Value;
-            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri,descendantLeaf));
+            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri,descendantLeaf,expectedCount));
             Require(result.Count<=8,"Structural assertion capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return result.ToImmutable();

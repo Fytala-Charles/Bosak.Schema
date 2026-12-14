@@ -221,6 +221,7 @@
 //                      | Charles Korthout | 0.205 | 14-12-2026     | Preserve unbounded cycle edges under the existing total traversal budget.               |
 //                      | Charles Korthout | 0.206 | 14-12-2026     | Admit distinct ordered recursive particles sharing the same named target.               |
 //                      | Charles Korthout | 0.207 | 14-12-2026     | Bind ordered recursive edges to distinct original named target types.                   |
+//                      | Charles Korthout | 0.208 | 14-12-2026     | Preserve assertion scope and base identity on recursive named extensions.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1305,7 +1306,7 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema? TryCompileOptionalNamedCycle()
         {
             if (targetNamespace.Length != 0 || schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
-                definitions.Count is < 2 or > 4 || Elements(schema).Count != definitions.Count + 1 ||
+                definitions.Count is < 2 or > 7 || Elements(schema).Count != definitions.Count + 1 ||
                 declarations is not [var entry] || entry.Attributes().Any(a =>
                     !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type") ||
                 entry.Attribute("type") is null || Elements(entry).Count != 0 ||
@@ -1327,16 +1328,8 @@ internal sealed partial class NativeDecimalSchema
                 var targetName = ResolveTypeName(edge);
                 if (!targets.TryGetValue(targetName, out var target))
                 {
-                    if (targetName == firstName || !definitions.TryGetValue(targetName, out var targetSource) ||
-                        ReadCycleEdges(targetSource) is not [var returnEdge] ||
-                        ResolveTypeName(returnEdge) != firstName)
-                        return null;
-
-                    var targetType = MixedComplexType(targetSource, targetName.LocalName, "");
-                    var backEdge = new NativeDeclaration(Name(returnEdge), firstType, 0, CycleMaximum(returnEdge));
-                    target = new NativeDecimalSchema(
-                        new NativeDeclaration(targetName.LocalName, targetType, 1, 1), [backEdge], [], limits)
-                        { NestedProfile = true, namedCycleBackEdge = true };
+                    target = BindCycleTarget(targetName);
+                    if (target is null) return null;
                     targets.Add(targetName, target);
                 }
 
@@ -1361,14 +1354,89 @@ internal sealed partial class NativeDecimalSchema
             first.PrepareInstanceTypes();
             return first;
 
+            NativeDecimalSchema? BindCycleTarget(XName name)
+            {
+                if (name == firstName || !definitions.TryGetValue(name, out var source))
+                    return null;
+                if (ReadCycleEdges(source, allowAssertion: true) is not null)
+                    return BindCycleBase(name, source);
+                if (source.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration && attribute.Name != "name") ||
+                    Elements(source) is not [var content] || content.Name != Xs + "complexContent" ||
+                    Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+                    extension.Attribute("base") is null)
+                    return null;
+
+                Attributes(content);
+                Attributes(extension, "base");
+                var baseName = ResolveTypeName(extension, "base");
+                if (baseName == firstName || !definitions.TryGetValue(baseName, out var baseSource))
+                    return null;
+                if (!targets.TryGetValue(baseName, out var basis))
+                {
+                    basis = BindCycleBase(baseName, baseSource);
+                    if (basis is null) return null;
+                    targets.Add(baseName, basis);
+                }
+                var assertions = basis.structuralAssertions;
+                var members = Elements(extension);
+                if (members.Count != 0)
+                {
+                    if (!assertions.IsEmpty || members is not [var assertion] || !TryBindCycleCount(assertion, out assertions))
+                        return null;
+                }
+                var derivedType = new NativeType(name.LocalName, true, "", baseName: baseName, derivationBase: basis.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(name.LocalName, derivedType, 1, 1), basis.Children, [], limits)
+                    { NestedProfile = true, namedCycleBackEdge = true, structuralAssertions = assertions };
+            }
+
+            NativeDecimalSchema? BindCycleBase(XName name, XElement source)
+            {
+                if (ReadCycleEdges(source, allowAssertion: true) is not [var returnEdge] ||
+                    ResolveTypeName(returnEdge) != firstName)
+                    return null;
+                ImmutableArray<NativeStructuralAssertion> assertions = [];
+                if (Elements(source) is [_, var assertion] && !TryBindCycleCount(assertion, out assertions))
+                    return null;
+                var type = MixedComplexType(source, name.LocalName, "");
+                var backEdge = new NativeDeclaration(Name(returnEdge), firstType, 0, CycleMaximum(returnEdge));
+                return new NativeDecimalSchema(new NativeDeclaration(name.LocalName, type, 1, 1), [backEdge], [], limits)
+                    { NestedProfile = true, namedCycleBackEdge = true, structuralAssertions = assertions };
+            }
+
+            bool TryBindCycleCount(XElement assertion, out ImmutableArray<NativeStructuralAssertion> compiled)
+            {
+                compiled = [];
+                if (assertion.Name != Xs + "assert" || assertion.Attribute("test") is not { Value.Length: <= 512 } test ||
+                    AssertionNamespace(assertion, targetNamespace, assertionNamespace).Length != 0)
+                    return false;
+                foreach (var edge in firstEdges)
+                {
+                    var name = XName.Get(Name(edge));
+                    for (var expected = 1; expected <= 2; expected++)
+                    {
+                        if (!NativeStructuralAssertion.MatchesDescendantCount(test.Value, name, expected)) continue;
+                        compiled = CompileStructuralAssertions([assertion], targetNamespace, assertionNamespace,
+                            cancellationToken, name, expected);
+                        return true;
+                    }
+                }
+                return false;
+            }
+
             static int CycleMaximum(XElement edge) =>
                 Collapse((string?)edge.Attribute("maxOccurs") ?? "1") == "unbounded"
                     ? int.MaxValue : Occurs(edge, "maxOccurs", 1);
 
-            static List<XElement>? ReadCycleEdges(XElement definition)
+            static List<XElement>? ReadCycleEdges(XElement definition, bool allowAssertion = false)
             {
+                var members = Elements(definition);
+                if (members.Count != 1 && (!allowAssertion || members is not [_, { Name.LocalName: "assert" } assertion] ||
+                    assertion.Name != Xs + "assert"))
+                    return null;
+
+                var sequence = members[0];
                 return definition.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
-                    Elements(definition) is [var sequence] && sequence.Name == Xs + "sequence" &&
+                    sequence.Name == Xs + "sequence" &&
                     sequence.Attributes().All(a => a.IsNamespaceDeclaration) &&
                     Elements(sequence) is { Count: >= 1 and <= 3 } edges && edges.All(IsCycleEdge)
                     ? edges : null;

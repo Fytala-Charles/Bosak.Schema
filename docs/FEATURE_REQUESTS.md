@@ -1,3 +1,7 @@
+## Recursive named extension assertions - 14 December 2026
+
+The original `d4_3_15ii12` fixture now returns Invalid on both compilation routes and assessment facades. The broader sample advances to 28 of 35 matches. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
+
 ## Distinct named recursive targets - 14 December 2026
 
 The bounded `d4_3_15ii12` cycle control now assesses distinct named recursive targets through both compilation routes and facades. Recursive extension and the combined assertions on the unchanged original remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)

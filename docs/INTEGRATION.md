@@ -1,3 +1,7 @@
+## Recursive named extension assertions - 14 December 2026
+
+The bounded recursive sequence supports assertion-only and empty named extensions. Each owner evaluates its inherited or local count over its own subtree. The derived type retains its original base and return particle. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
+
 ## Distinct named recursive targets - 14 December 2026
 
 The bounded entry sequence can use distinct named targets on its optional particles. Each target keeps its own governing type and optional return particle. All occurrences share the existing traversal limit. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)
