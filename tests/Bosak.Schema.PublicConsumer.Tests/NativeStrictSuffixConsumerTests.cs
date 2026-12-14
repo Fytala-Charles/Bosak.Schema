@@ -56,6 +56,7 @@
 //                      | Charles Korthout | 0.43  | 14-12-2026     | Verify descendant assertions added by a finite named extension.                       |
 //                      | Charles Korthout | 0.44  | 14-12-2026     | Verify named extension inheritance of a base descendant assertion.                     |
 //                      | Charles Korthout | 0.45  | 14-12-2026     | Verify bounded optional named cycles and illegal instance edges.                        |
+//                      | Charles Korthout | 0.46  | 14-12-2026     | Verify finite repeated cycle edges and the shared traversal capacity.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1489,15 +1490,48 @@ public sealed class NativeStrictSuffixConsumerTests
         AssessNamedCycle(xml, expected);
     }
 
-    private static void AssessNamedCycle(string xml, string expected)
+    /// <summary>Assesses finite repeated edges on both named cycle types.</summary>
+    /// <param name="children">Children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<b><a/><a/></b><b/>", "Valid")]
+    [InlineData("<b/><b/><b/>", "Invalid")]
+    [InlineData("<b><a/><a/><a/></b>", "Invalid")]
+    [InlineData("<b><a/><b/></b>", "Invalid")]
+    public void FiniteRepeatedNamedTypeCycle(string children, string expected)
+        => AssessNamedCycle($"<root>{children}</root>", expected, maximum: 2);
+
+    /// <summary>Verifies that shallow branches share a single traversal capacity.</summary>
+    /// <param name="secondBranchLength">Length of the second branch.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData(7, "Valid")]
+    [InlineData(8, "Unsupported")]
+    public void FiniteRepeatedNamedTypeCycleCapacity(int secondBranchLength, string expected)
     {
-        const string schema = """
+        static string Branch(int length)
+        {
+            var xml = "";
+            for (var depth = length - 1; depth >= 0; depth--)
+            {
+                var name = depth % 2 == 0 ? "b" : "a";
+                xml = $"<{name}>{xml}</{name}>";
+            }
+            return xml;
+        }
+
+        AssessNamedCycle($"<root>{Branch(8)}{Branch(secondBranchLength)}</root>", expected, maximum: 2);
+    }
+
+    private static void AssessNamedCycle(string xml, string expected, int maximum = 1)
+    {
+        var schema = $"""
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
               <xs:complexType name="A"><xs:sequence>
-                <xs:element name="b" type="B" minOccurs="0"/>
+                <xs:element name="b" type="B" minOccurs="0" maxOccurs="{maximum}"/>
               </xs:sequence></xs:complexType>
               <xs:complexType name="B"><xs:sequence>
-                <xs:element name="a" type="A" minOccurs="0"/>
+                <xs:element name="a" type="A" minOccurs="0" maxOccurs="{maximum}"/>
               </xs:sequence></xs:complexType>
               <xs:element name="root" type="A"/>
             </xs:schema>

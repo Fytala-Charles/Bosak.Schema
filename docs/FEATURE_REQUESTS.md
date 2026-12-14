@@ -1,3 +1,7 @@
+## Finite repeated edges in a named cycle - 14 December 2026
+
+The bounded two-type cycle for `d4_3_15ii12` now assesses finite repeated edges on both compilation routes and facades. The unchanged original still awaits unbounded recursive references and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)
+
 ## Optional singleton cycle between two named types - 14 December 2026
 
 The bounded two-type cycle for `d4_3_15ii12` assesses on both compilation routes and facades. The unchanged original still awaits repeated recursive references and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)

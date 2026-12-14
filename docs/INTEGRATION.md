@@ -1,3 +1,7 @@
+## Finite repeated edges in a named cycle - 14 December 2026
+
+Each optional cycle edge can have a maximum of one or two. Its original maximum applies independently to each owner, and all branches share one 16-element assessment limit including the root. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)
+
 ## Optional singleton cycle between two named types - 14 December 2026
 
 Within the bounded unqualified schema, each of two named types can declare one optional singleton local element of the other type. Assessment uses the original types and local declarations and admits up to sixteen elements, including the root. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)

@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Qualify finite repeated edges on the named cycle for `d4_3_15ii12`, then isolate the original unbounded occurrences and combined assertion routes. [Singleton cycle](docs/schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)
+2. Qualify optional unbounded edges on the isolated named cycle for `d4_3_15ii12`. Then isolate the original multi-particle sequence and combined assertion routes. [Finite repeated cycle](docs/schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

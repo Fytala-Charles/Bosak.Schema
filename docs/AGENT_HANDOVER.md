@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The d4_3_15ii12 cycle preflight was pushed as `153338c3916d5894d2821cd982e8356db30f44a3`. The local optional singleton cycle retains both original type and edge identities. Next, qualify finite repeated edges with a total traversal budget. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)
+The d4_3_15ii12 optional singleton cycle was pushed as `0497c26fe7f83c02c0fb3086258a882f73fafa84`. The local finite repeated cycle preserves individual occurrence maxima and shares a traversal budget across branches. Next, isolate unbounded occurrences on the same pair. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 
