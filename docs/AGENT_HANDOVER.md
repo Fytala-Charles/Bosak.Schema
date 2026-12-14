@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The d4_3_15ii12 distinct-target cycle was pushed as `c13b209c3e94fafd8955f3d537493c2d85f84b1a`. The local combined recursive assertion checkpoint matches the original invalid fixture and advances the broader sample to 28 of 35. Next, preflight the original vc008 version-availability controls. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
+The original d4_3_15ii12 recursive assertions were pushed as `72a61c95d7e16d221d862936b79bb806c8581d18`. The local vc008 preflight isolates the empty availability predicates and retained attribute comparison. Next, qualify empty-list conditional inclusion. [Preflight](schema-rc-readiness/VC008-AVAILABILITY-PREFLIGHT.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

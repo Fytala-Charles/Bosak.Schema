@@ -1,0 +1,878 @@
+[
+  {
+    "id": "VC/vc008/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc008/vc008.n1.xml",
+        "instance": "<!-- Should be invalid under 1.1 but valid under 1.0 -->\n<temp x=\"204\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc008/vc008.v1.xml",
+        "instance": "<temp x=\"304\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/root-type-available-alone/direct",
+    "stage": "root-type-available-alone",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/sequence-facet-available-alone/direct",
+    "stage": "sequence-facet-available-alone",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/assertion-facet-available-alone/direct",
+    "stage": "assertion-facet-available-alone",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/without-availability/direct",
+    "stage": "without-availability",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "boundary",
+        "instance": "<temp x='300'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/without-availability-or-sequence/direct",
+    "stage": "without-availability-or-sequence",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n            \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/without-assertion/direct",
+    "stage": "without-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/without-assertion-or-sequence/direct",
+    "stage": "without-assertion-or-sequence",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n            \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/assertion-filtered-at-1-2/direct",
+    "stage": "assertion-filtered-at-1-2",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.2\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/explicit-attribute-types/direct",
+    "stage": "explicit-attribute-types",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:integer\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/explicit-types-without-assertion/direct",
+    "stage": "explicit-types-without-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:integer\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-baseline/direct",
+    "stage": "scalar-baseline",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-empty/direct",
+    "stage": "scalar-type-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-facet-available-empty/direct",
+    "stage": "scalar-facet-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-whitespace/direct",
+    "stage": "scalar-type-available-whitespace",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\" &#9; \"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-facet-unavailable-empty/direct",
+    "stage": "scalar-facet-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-type-unavailable-empty/direct",
+    "stage": "scalar-type-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc008/vc008.n1.xml",
+        "instance": "<!-- Should be invalid under 1.1 but valid under 1.0 -->\n<temp x=\"204\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc008/vc008.v1.xml",
+        "instance": "<temp x=\"304\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/root-type-available-alone/catalog",
+    "stage": "root-type-available-alone",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/sequence-facet-available-alone/catalog",
+    "stage": "sequence-facet-available-alone",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/assertion-facet-available-alone/catalog",
+    "stage": "assertion-facet-available-alone",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/without-availability/catalog",
+    "stage": "without-availability",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "boundary",
+        "instance": "<temp x='300'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/without-availability-or-sequence/catalog",
+    "stage": "without-availability-or-sequence",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n            \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/without-assertion/catalog",
+    "stage": "without-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/without-assertion-or-sequence/catalog",
+    "stage": "without-assertion-or-sequence",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n            \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/assertion-filtered-at-1-2/catalog",
+    "stage": "assertion-filtered-at-1-2",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.2\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/explicit-attribute-types/catalog",
+    "stage": "explicit-attribute-types",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:integer\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "below",
+        "instance": "<temp x='204'/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "above",
+        "instance": "<temp x='304'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/explicit-types-without-assertion/catalog",
+    "stage": "explicit-types-without-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\">\n    <xs:complexType>\n       <xs:sequence/>     \n       <xs:attribute name=\"x\" type=\"xs:integer\" use=\"required\"/>\n       <xs:attribute name=\"y\" type=\"xs:string\" use=\"optional\"/>      \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "present",
+        "instance": "<temp x='204'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional",
+        "instance": "<temp x='304' y='free text'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<temp/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-baseline/catalog",
+    "stage": "scalar-baseline",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-empty/catalog",
+    "stage": "scalar-type-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-facet-available-empty/catalog",
+    "stage": "scalar-facet-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-whitespace/catalog",
+    "stage": "scalar-type-available-whitespace",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\" &#9; \"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-facet-unavailable-empty/catalog",
+    "stage": "scalar-facet-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-type-unavailable-empty/catalog",
+    "stage": "scalar-type-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]
