@@ -483,3 +483,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/D4-3-15II12-NAMED-CYCLE-PREFLIGHT-*.json -text whitespace=cr-at-eol

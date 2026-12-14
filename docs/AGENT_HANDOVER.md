@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The d4_3_15ii12 extension-local descendant count was pushed as `ccffa2c0423bcf403bddeada1e451c1eb53c45c6`. The local empty named extension retains the base assertion and its namespace context. Next, isolate the recursive content model with a bounded assertion-free control. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)
+The d4_3_15ii12 inherited descendant count was pushed as `c77f4e413f34ff3e2f2f2598a741cc2b44f84f10`. The local named cycle preflight isolates recursive type binding on an assertion-free two-type model. Next, qualify the optional singleton cycle and its instance traversal bound. [Preflight](schema-rc-readiness/D4-3-15II12-NAMED-CYCLE-PREFLIGHT.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 
