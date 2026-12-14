@@ -55,6 +55,7 @@
 //                      | Charles Korthout | 0.42  | 14-12-2026     | Verify nested descendant assertions cannot see ancestors or sibling owners.             |
 //                      | Charles Korthout | 0.43  | 14-12-2026     | Verify descendant assertions added by a finite named extension.                       |
 //                      | Charles Korthout | 0.44  | 14-12-2026     | Verify named extension inheritance of a base descendant assertion.                     |
+//                      | Charles Korthout | 0.45  | 14-12-2026     | Verify bounded optional named cycles and illegal instance edges.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1455,6 +1456,52 @@ public sealed class NativeStrictSuffixConsumerTests
             </xs:schema>
             """;
         var xml = $"<root>{children}</root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses both edges of an optional singleton cycle between original named types.</summary>
+    /// <param name="children">Children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("", "Valid")]
+    [InlineData("<b><a><b/></a></b>", "Valid")]
+    [InlineData("<b><b/></b>", "Invalid")]
+    [InlineData("<b/><b/>", "Invalid")]
+    [InlineData("<b><a/><a/></b>", "Invalid")]
+    public void BoundedMutualNamedTypeCycle(string children, string expected)
+        => AssessNamedCycle($"<root>{children}</root>", expected);
+
+    /// <summary>Verifies the total number of elements admitted along the cycle.</summary>
+    /// <param name="count">Number of elements including the global root.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData(16, "Valid")]
+    [InlineData(17, "Unsupported")]
+    public void BoundedMutualNamedTypeCycleCapacity(int count, string expected)
+    {
+        var xml = "";
+        for (var depth = count - 1; depth >= 0; depth--)
+        {
+            var name = depth == 0 ? "root" : depth % 2 == 0 ? "a" : "b";
+            xml = $"<{name}>{xml}</{name}>";
+        }
+        AssessNamedCycle(xml, expected);
+    }
+
+    private static void AssessNamedCycle(string xml, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="A"><xs:sequence>
+                <xs:element name="b" type="B" minOccurs="0"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="B"><xs:sequence>
+                <xs:element name="a" type="A" minOccurs="0"/>
+              </xs:sequence></xs:complexType>
+              <xs:element name="root" type="A"/>
+            </xs:schema>
+            """;
         AssertNestedSequence(schema, xml, expected, catalog: false);
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }

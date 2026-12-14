@@ -216,6 +216,7 @@
 //                      | Charles Korthout | 0.200 | 14-12-2026     | Bind finite descendant counts on an inline local sequence owner.                        |
 //                      | Charles Korthout | 0.201 | 14-12-2026     | Compile a bounded descendant count introduced by a named extension.                    |
 //                      | Charles Korthout | 0.202 | 14-12-2026     | Preserve original descendant assertions across an empty named extension.                |
+//                      | Charles Korthout | 0.203 | 14-12-2026     | Bind optional named cycle edges without a cyclic compiled object graph.                 |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -618,6 +619,8 @@ internal sealed partial class NativeDecimalSchema
     private const int NestedLaxWildcardLimit = 4;
     private (int Minimum, int Maximum)? nestedLaxSequence;
     private bool recursiveLaxRecord;
+    private bool namedCycleRoot;
+    private bool namedCycleBackEdge;
 
     private static bool AdmitsNestedNamedLeafChoice(NativeDecimalSchema plan) =>
         plan.Root.Type is { Name: not null, NamespaceUri.Length: > 0, MixedContent: false } &&
@@ -720,6 +723,9 @@ internal sealed partial class NativeDecimalSchema
         // Structural assertions are parsed eagerly on each complex owner below.
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
+        if (TryCompileOptionalNamedCycle() is { } cycle)
+            return cycle;
+
         var named = new Dictionary<XName, NativeDecimalSchema>();
         XElement? admittedSuffixRestrictionBase = null;
         if (Elements(schema).Count == 3 && definitions.Count == 2 &&
@@ -1290,6 +1296,65 @@ internal sealed partial class NativeDecimalSchema
             var use = uses.FirstOrDefault(candidate => candidate.Name == path[1..]);
             Require(use is not null, "Identity constraint field must name a declared attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
             return use!;
+        }
+
+        NativeDecimalSchema? TryCompileOptionalNamedCycle()
+        {
+            if (targetNamespace.Length != 0 || schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+                definitions.Count != 2 || Elements(schema).Count != 3 ||
+                declarations is not [var entry] || entry.Attributes().Any(a =>
+                    !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type") ||
+                entry.Attribute("type") is null || Elements(entry).Count != 0 ||
+                !definitions.TryGetValue(ResolveTypeName(entry), out var firstTypeSource))
+                return null;
+
+            var secondTypeSource = definitions.Values.Single(source => source != firstTypeSource);
+            var firstEdge = ReadCycleEdge(firstTypeSource);
+            var secondEdge = ReadCycleEdge(secondTypeSource);
+            var firstName = Name(firstTypeSource);
+            var secondName = Name(secondTypeSource);
+            if (firstEdge is null || secondEdge is null ||
+                ResolveTypeName(firstEdge) != XName.Get(secondName) ||
+                ResolveTypeName(secondEdge) != XName.Get(firstName))
+                return null;
+
+            var firstType = MixedComplexType(firstTypeSource, firstName, "");
+            var secondType = MixedComplexType(secondTypeSource, secondName, "");
+            var backEdge = new NativeDeclaration(Name(secondEdge), firstType, 0, 1);
+            var second = new NativeDecimalSchema(
+                new NativeDeclaration(secondName, secondType, 1, 1), [backEdge], [], limits)
+                { NestedProfile = true, namedCycleBackEdge = true };
+            var forwardEdge = new NativeDeclaration(Name(firstEdge), secondType, 0, 1) { Container = second };
+            var global = new NativeDeclaration(Name(entry), firstType, 1, 1);
+            var first = new NativeDecimalSchema(global, [forwardEdge], [], limits)
+            {
+                NestedProfile = true,
+                namedCycleRoot = true,
+                NamedTypes = [.. simple.Values, firstType, secondType],
+                DecimalType = decimalType,
+                StringType = stringType,
+                BooleanType = booleanType,
+                IntegerType = integerType,
+                maxStringCharacters = maxStringCharacters
+            };
+            first.roots = ImmutableDictionary<XName, NativeDecimalSchema>.Empty.Add(global.ExpandedName, first);
+            first.PrepareInstanceTypes();
+            return first;
+
+            static XElement? ReadCycleEdge(XElement definition)
+            {
+                return definition.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+                    Elements(definition) is [var sequence] && sequence.Name == Xs + "sequence" &&
+                    sequence.Attributes().All(a => a.IsNamespaceDeclaration) &&
+                    Elements(sequence) is [var particle] && particle.Name == Xs + "element" &&
+                    particle.Attribute("name") is not null && particle.Attribute("type") is not null &&
+                    particle.Attributes().All(a => a.IsNamespaceDeclaration ||
+                        a.Name == "name" || a.Name == "type" || a.Name == "minOccurs" || a.Name == "maxOccurs") &&
+                    Elements(particle).Count == 0 &&
+                    Collapse((string?)particle.Attribute("minOccurs") ?? "") == "0" &&
+                    Collapse((string?)particle.Attribute("maxOccurs") ?? "1") == "1"
+                    ? particle : null;
+            }
         }
 
         NativeDecimalSchema Resolve(XName name)
@@ -3574,6 +3639,9 @@ internal sealed partial class NativeDecimalSchema
         ImmutableDictionary<XName, string>? inheritedAttributes = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (namedCycleRoot)
+            Require(ownerPath.Length < ScalarSequenceOccurrenceLimit,
+                "Named cycle assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
             Require(ownerPath.Length < 3 && states.Count < 2 * ScalarSequenceOccurrenceLimit,
                 "Recursive element assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -3830,6 +3898,11 @@ internal sealed partial class NativeDecimalSchema
                 else if (selectedAtomicType is not null)
                 {
                     states.Add(AssessElementScalar(node, actual, patternBudget, selectedAtomicType));
+                }
+                else if (plan.namedCycleBackEdge)
+                {
+                    AssessContainer(node, actual, this, states, attributes, childPath,
+                        cancellationToken, patternBudget, allowDeclarationAbsent: false);
                 }
                 else if (actual.Container is { } nested)
                 {

@@ -1,0 +1,112 @@
+{
+  "sourceBase": "153338c3916d5894d2821cd982e8356db30f44a3",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "1bebbd0dd668e79b8479f78c3a046247484f8733b66b11790c9b29467d6ac1eb",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeStrictSuffixConsumerTests.cs": "1af59f278cfb60a8e9489bc4c725528960ef4467b698f7ba4ad48b6c5c07f258"
+  },
+  "originalFixturesSha256": {
+    "ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "060ebf73348cba200e3363244a07549ee2d1ca5e78d9ad4d8209715c4d6ea0b4",
+    "ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xml": "5359fb7a0bf03059c752637cd34ac0af3df49ce9dd839a5af7666168177a4833"
+  },
+  "sourceTests": {
+    "internal": 2416,
+    "public": 31087,
+    "total": 33503
+  },
+  "packageConsumerTests": {
+    "total": 31087,
+    "priorNamesRetained": 31080,
+    "added": 7
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.37.nupkg",
+  "packageSha256": "febc9c09303b8b176914358b20d1a123c1443d884497786b403b6c5506e9f675",
+  "schemaAssemblySha256": "da18959c0ce781dfa4e2ed739e58c4557e320a1153a812a9a3e7a0023a3118ff",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.39+153338c3916d5894d2821cd982e8356db30f44a3"
+  },
+  "replay": {
+    "GAP": {
+      "cases": 79,
+      "matches": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "EARLIER": {
+      "cases": 748,
+      "matches": 747,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "BROADER": {
+      "cases": 35,
+      "matches": 27,
+      "sha256": "de374a44693d4a4cee3894fc1f8c5e963ce801e3011c5a712254157fb857b168"
+    },
+    "QNAME": {
+      "cases": 40,
+      "matches": 40,
+      "sha256": "684f058f1d63110c0a01e3c61df4ac09c2f7239d5ac0a659e2f5b3c6f7b9e434"
+    },
+    "DEFAULT": {
+      "cases": 46,
+      "matches": 36,
+      "sha256": "c25a5c90588fc22651313385b72520565d11b35d9fb6e23e8d2d943aefed5948"
+    },
+    "OPEN024": {
+      "cases": 16,
+      "matches": 16,
+      "sha256": "e50c1f534a9238c50632224d75c93f34921e1e8da585a227f16c263613ca99dc"
+    },
+    "DESCENDANT": {
+      "cases": 26,
+      "matches": 24,
+      "sha256": "11a4dfbe3cbc1afab9902fbd18055874516230eb67d8ffbe14b07274fcd63f2e"
+    },
+    "OWNER": {
+      "cases": 26,
+      "matches": 24,
+      "sha256": "c7b51e13d15e7a05fd1754ebd7e996f817248dc56a6b9b8789b94548bb2cc531"
+    },
+    "INHERITED": {
+      "cases": 32,
+      "matches": 30,
+      "sha256": "0da658d559d8bf16df99013d46c16fc2380f9ecdf684b4dd06108699f2968318"
+    },
+    "EXTENSION": {
+      "cases": 28,
+      "matches": 26,
+      "sha256": "dfeefa5522c53a583fc2a8740e08b9c2bb8318a4c9dbfdb5e272f39ccf891e86"
+    }
+  },
+  "preflightReplay": {
+    "cases": 52,
+    "changedOutcomes": 20,
+    "sha256": "75b2663a928b9d7d04e46f27c0c99f8c80764a6d1bbdcb049f6c80aaea952abe"
+  },
+  "mutualSingletonCycleReplay": {
+    "cases": 40,
+    "profileMatches": 28,
+    "compileRefusals": 12,
+    "verifiedIdentityRoutes": 4,
+    "requestSha256": "6d6b3f8a1992558509a3404efb005df7155fa0fdbd21b51dac31db8fa1aba4c1",
+    "resultSha256": "97e4292c0dbb075c4e17a853beae42eb7f428c4cbd67110e7558a506dd719459"
+  }
+}

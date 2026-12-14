@@ -1,3 +1,7 @@
+## Optional singleton cycle between two named types - 14 December 2026
+
+Within the bounded unqualified schema, each of two named types can declare one optional singleton local element of the other type. Assessment uses the original types and local declarations and admits up to sixteen elements, including the root. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)
+
 ## Descendant count inherited from a named base - 14 December 2026
 
 An empty named extension of the bounded finite base retains its original descendant assertion and namespace context. Each derived owner evaluates the assertion against its own subtree. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)

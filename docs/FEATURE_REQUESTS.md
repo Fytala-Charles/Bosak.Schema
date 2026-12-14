@@ -1,3 +1,7 @@
+## Optional singleton cycle between two named types - 14 December 2026
+
+The bounded two-type cycle for `d4_3_15ii12` assesses on both compilation routes and facades. The unchanged original still awaits repeated recursive references and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)
+
 ## Descendant count inherited from a named base - 14 December 2026
 
 The finite inherited-assertion control for `d4_3_15ii12` matches through both compilation routes and facades. The original recursive fixture remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)
