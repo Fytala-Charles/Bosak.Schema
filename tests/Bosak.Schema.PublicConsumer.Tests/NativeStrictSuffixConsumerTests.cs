@@ -53,6 +53,7 @@
 //                      | Charles Korthout | 0.40  | 14-12-2026     | Verify named suffix restriction contracts through both routes and facades.             |
 //                      | Charles Korthout | 0.41  | 14-12-2026     | Verify finite nested descendant counts through both routes and facades.                |
 //                      | Charles Korthout | 0.42  | 14-12-2026     | Verify nested descendant assertions cannot see ancestors or sibling owners.             |
+//                      | Charles Korthout | 0.43  | 14-12-2026     | Verify descendant assertions added by a finite named extension.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1386,6 +1387,38 @@ public sealed class NativeStrictSuffixConsumerTests
                   </xs:sequence></xs:complexType></xs:element></xs:sequence>
                   <xs:assert test="count({path}) eq 1"/>
                 </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var xml = $"<root>{children}</root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses a descendant assertion introduced by a finite named extension.</summary>
+    /// <param name="path">Absolute or relative descendant path in the assertion data model.</param>
+    /// <param name="children">Root children containing independently assessed named owners.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("//n", "<n>outside</n><owner><n>one</n></owner>", "Valid")]
+    [InlineData("//n", "<n>outside</n><owner/>", "Invalid")]
+    [InlineData("//n", "<owner><n>one</n></owner><owner><n>two</n></owner>", "Valid")]
+    [InlineData("//n", "<owner><n>one</n></owner><owner/>", "Invalid")]
+    [InlineData(".//n", "<owner><n>one</n></owner>", "Valid")]
+    [InlineData(".//n", "<owner><n>one</n><n>two</n></owner>", "Invalid")]
+    public void NamedExtensionDescendantCount(string path, string children, string expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="B"><xs:sequence>
+                <xs:element name="n" type="xs:string" minOccurs="0" maxOccurs="2"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="D"><xs:complexContent><xs:extension base="B">
+                <xs:assert test="count({path}) eq 1"/>
+              </xs:extension></xs:complexContent></xs:complexType>
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="n" type="xs:string" minOccurs="0"/>
+                <xs:element name="owner" type="D" maxOccurs="2"/>
               </xs:sequence></xs:complexType></xs:element>
             </xs:schema>
             """;

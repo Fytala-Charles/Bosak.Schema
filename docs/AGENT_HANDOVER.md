@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The d4_3_15ii12 finite descendant count was pushed as `ab1c26e57f99ef9003445d40c5eb984c8c0344c0`. The local nested-owner controls verify sibling isolation for both path forms. Next, isolate the assertion introduced by a named extension before testing inheritance. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)
+The d4_3_15ii12 nested-owner scope checkpoint was pushed as `0530a27031417966b9f6a975622667eca181cd03`. The local named extension now introduces the finite descendant count while preserving its original base and instance scope. Next, qualify inheritance of a base assertion. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

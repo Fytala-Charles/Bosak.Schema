@@ -1,3 +1,7 @@
+## Descendant count introduced by a named extension - 14 December 2026
+
+The finite extension-local assertion control for `d4_3_15ii12` matches through both compilation routes and facades. Base assertion inheritance and the original recursive fixture remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)
+
 ## Descendant assertion scope on a finite nested owner - 14 December 2026
 
 An inline local owner can evaluate both supported descendant count forms independently of sibling owners and the surrounding document. The original recursive assertion case remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)

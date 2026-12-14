@@ -1,3 +1,7 @@
+## Descendant count introduced by a named extension - 14 December 2026
+
+The bounded named extension can introduce one owner-local descendant-count assertion over its inherited finite string particle. Each derived owner evaluates its own subtree, with the original base type and inherited particle retained. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)
+
 ## Descendant assertion scope on a finite nested owner - 14 December 2026
 
 On the bounded inline local sequence owner, each occurrence evaluates its own descendant assertion. Matching elements in the surrounding sequence or under another owner do not contribute. The absolute and relative forms both use the same owner-local subtree. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)

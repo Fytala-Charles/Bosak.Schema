@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5   | 12-12-2026     | Assess the bounded descendant count and preceding order within each owner.               |
 //                      | Charles Korthout | 0.6   | 12-12-2026     | Evaluate inherited attribute presence and the finite derived sequence forms.              |
 //                      | Charles Korthout | 0.7   | 14-12-2026     | Count the bound descendant name within the finite assertion owner.                      |
+//                      | Charles Korthout | 0.8   | 14-12-2026     | Share bounded descendant-count recognition with named extensions.                       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -42,18 +43,20 @@ internal sealed class NativeStructuralAssertion
     private static void Need(bool condition,bool capacity=false)=>NativeDecimalSchema.Require(condition,
         capacity?"Structural assertion capacity exceeded.":"Structural assertion grammar is outside the profile.",
         capacity?NativeDecimalUnsupportedReason.RepresentationCapacity:NativeDecimalUnsupportedReason.AssertionGrammar);
+    internal static bool MatchesDescendantCount(string expression, XName leaf)
+    {
+        var form = expression.Trim();
+        return form == $"count(//{leaf.LocalName}) eq 1" || form == $"count(.//{leaf.LocalName}) eq 1";
+    }
+
     private sealed record Token(string Text,bool Literal=false);
     internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null)
     {
         Need(expression.Length<=512,true);
-        if (descendantLeaf is not null && descendantLeaf.NamespaceName == defaultNamespace)
-        {
-            var form = expression.Trim();
-            if (form == $"count(//{descendantLeaf.LocalName}) eq 1" ||
-                form == $"count(.//{descendantLeaf.LocalName}) eq 1")
-                return new(expression, namespaces, defaultNamespace, baseUri,
-                    context => context.Element.Descendants(descendantLeaf).Take(2).Count() == 1);
-        }
+        if (descendantLeaf is not null && descendantLeaf.NamespaceName == defaultNamespace &&
+            MatchesDescendantCount(expression, descendantLeaf))
+            return new(expression, namespaces, defaultNamespace, baseUri,
+                context => context.Element.Descendants(descendantLeaf).Take(2).Count() == 1);
         var tokens=new List<Token>();
         for(var i=0;i<expression.Length;)
         {
