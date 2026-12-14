@@ -213,6 +213,7 @@
 //                      | Charles Korthout | 0.197 | 14-12-2026     | Preserve unbounded leading anyType on the qualified skip suffix base.                     |
 //                      | Charles Korthout | 0.198 | 14-12-2026     | Bind the original narrowed sequence and strengthened suffix in a named restriction.     |
 //                      | Charles Korthout | 0.199 | 14-12-2026     | Bind the descendant assertion to a finite nested string particle.                       |
+//                      | Charles Korthout | 0.200 | 14-12-2026     | Bind finite descendant counts on an inline local sequence owner.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2009,7 +2010,8 @@ internal sealed partial class NativeDecimalSchema
                 children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: null } child] &&
                 ReferenceEquals(child.Type, integerType) && child.ValueConstraint is null;
             var parity = tail.Assertions is [var assertion] && TryCompileIntegerParity(assertion, children, parityEligible);
-            var descendantLeaf = complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+            var descendantLeaf = complex.Parent?.Name == Xs + "element" &&
+                (complex.Parent.Parent == schema || complex.Parent.Parent?.Name == Xs + "sequence") &&
                 members.Count == 2 && sequence.Name == Xs + "sequence" && tail.Assertions.Length == 1 && attributes.IsEmpty &&
                 tail.Wildcard is null && !root.Type.MixedContent &&
                 locals is [var branchSource] && branchSource.Parent == sequence &&

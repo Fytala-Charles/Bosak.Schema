@@ -52,6 +52,7 @@
 //                      | Charles Korthout | 0.39  | 14-12-2026     | Verify the unbounded leading skip suffix base and its shared child budget.              |
 //                      | Charles Korthout | 0.40  | 14-12-2026     | Verify named suffix restriction contracts through both routes and facades.             |
 //                      | Charles Korthout | 0.41  | 14-12-2026     | Verify finite nested descendant counts through both routes and facades.                |
+//                      | Charles Korthout | 0.42  | 14-12-2026     | Verify nested descendant assertions cannot see ancestors or sibling owners.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1358,6 +1359,37 @@ public sealed class NativeStrictSuffixConsumerTests
             </xs:schema>
             """;
         var xml = $"<root><branch>{leaves}</branch></root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Verifies that each inline owner counts only its own descendants.</summary>
+    /// <param name="path">Absolute or relative descendant path in the assertion data model.</param>
+    /// <param name="children">Root children containing independently assessed owners.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("//n", "<n>outside</n><owner><branch><n>one</n></branch></owner>", "Valid")]
+    [InlineData("//n", "<n>outside</n><owner><branch/></owner>", "Invalid")]
+    [InlineData("//n", "<owner><branch><n>one</n></branch></owner><owner><branch><n>two</n></branch></owner>", "Valid")]
+    [InlineData("//n", "<owner><branch><n>one</n></branch></owner><owner><branch/></owner>", "Invalid")]
+    [InlineData(".//n", "<n>outside</n><owner><branch><n>one</n></branch></owner>", "Valid")]
+    [InlineData(".//n", "<owner><branch/><n>misplaced</n></owner>", "Invalid")]
+    public void FiniteNestedDescendantOwnerScope(string path, string children, string expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:complexType><xs:sequence>
+                <xs:element name="n" type="xs:string" minOccurs="0"/>
+                <xs:element name="owner" maxOccurs="2"><xs:complexType>
+                  <xs:sequence><xs:element name="branch"><xs:complexType><xs:sequence>
+                    <xs:element name="n" type="xs:string" minOccurs="0" maxOccurs="2"/>
+                  </xs:sequence></xs:complexType></xs:element></xs:sequence>
+                  <xs:assert test="count({path}) eq 1"/>
+                </xs:complexType></xs:element>
+              </xs:sequence></xs:complexType></xs:element>
+            </xs:schema>
+            """;
+        var xml = $"<root>{children}</root>";
         AssertNestedSequence(schema, xml, expected, catalog: false);
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }

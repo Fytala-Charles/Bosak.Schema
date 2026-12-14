@@ -1,3 +1,7 @@
+## Descendant assertion scope on a finite nested owner - 14 December 2026
+
+On the bounded inline local sequence owner, each occurrence evaluates its own descendant assertion. Matching elements in the surrounding sequence or under another owner do not contribute. The absolute and relative forms both use the same owner-local subtree. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)
+
 ## Owner-local descendant count on a finite nested sequence - 14 December 2026
 
 The bounded inline root supports `count(//n) eq 1` and `count(.//n) eq 1` for its declared nested string leaf. The assertion default namespace binds the leaf's expanded name. Zero or multiple matches are Invalid. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DESCENDANT-COUNT-ADOPTION.md)

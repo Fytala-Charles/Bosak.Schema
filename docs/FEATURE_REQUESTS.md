@@ -1,3 +1,7 @@
+## Descendant assertion scope on a finite nested owner - 14 December 2026
+
+An inline local owner can evaluate both supported descendant count forms independently of sibling owners and the surrounding document. The original recursive assertion case remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)
+
 ## Owner-local descendant count on a finite nested sequence - 14 December 2026
 
 Both absolute and relative descendant counts assess on the finite nested control of `d4_3_15ii12`. The original recursive assertion case remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DESCENDANT-COUNT-ADOPTION.md)
