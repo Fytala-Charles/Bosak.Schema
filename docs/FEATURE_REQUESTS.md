@@ -1,3 +1,7 @@
+## Distinct named recursive targets - 14 December 2026
+
+The bounded `d4_3_15ii12` cycle control now assesses distinct named recursive targets through both compilation routes and facades. Recursive extension and the combined assertions on the unchanged original remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)
+
 ## Ordered recursive particles with a shared target - 14 December 2026
 
 The bounded ordered cycle control for `d4_3_15ii12` matches through both compilation routes and facades. The original fixture still awaits distinct recursive targets and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)

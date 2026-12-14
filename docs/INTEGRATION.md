@@ -1,3 +1,7 @@
+## Distinct named recursive targets - 14 December 2026
+
+The bounded entry sequence can use distinct named targets on its optional particles. Each target keeps its own governing type and optional return particle. All occurrences share the existing traversal limit. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)
+
 ## Ordered recursive particles with a shared target - 14 December 2026
 
 The entry type in the bounded cycle can declare up to three distinct optional local recursive particles targeting the same named type. Each particle keeps its original declaration, order and occurrence maximum. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)

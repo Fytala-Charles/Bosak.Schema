@@ -59,6 +59,7 @@
 //                      | Charles Korthout | 0.46  | 14-12-2026     | Verify finite repeated cycle edges and the shared traversal capacity.                   |
 //                      | Charles Korthout | 0.47  | 14-12-2026     | Verify unbounded recursive occurrence and the shared traversal capacity.                |
 //                      | Charles Korthout | 0.48  | 14-12-2026     | Verify ordered recursive particles, independent bounds and omitted members.             |
+//                      | Charles Korthout | 0.49  | 14-12-2026     | Verify distinct named recursive targets and their original return edges.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1564,6 +1565,41 @@ public sealed class NativeStrictSuffixConsumerTests
               </xs:sequence></xs:complexType>
               <xs:complexType name="B"><xs:sequence>
                 <xs:element name="a" type="A" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+              <xs:element name="root" type="A"/>
+            </xs:schema>
+            """;
+        var xml = $"<root>{children}</root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses an ordered recursive sequence with distinct named targets.</summary>
+    /// <param name="children">Children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<b><fromB><c><fromC/></c></fromB></b><c/><d><fromD/></d>", "Valid")]
+    [InlineData("<d/>", "Valid")]
+    [InlineData("<b><fromC/></b>", "Invalid")]
+    [InlineData("<c><fromC/><fromC/></c>", "Invalid")]
+    [InlineData("<d><fromD><c/><b/></fromD></d>", "Invalid")]
+    public void DistinctTargetsNamedTypeCycle(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="A"><xs:sequence>
+                <xs:element name="b" type="B" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="c" type="C" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="d" type="D" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="B"><xs:sequence>
+                <xs:element name="fromB" type="A" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="C"><xs:sequence>
+                <xs:element name="fromC" type="A" minOccurs="0"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="D"><xs:sequence>
+                <xs:element name="fromD" type="A" minOccurs="0" maxOccurs="2"/>
               </xs:sequence></xs:complexType>
               <xs:element name="root" type="A"/>
             </xs:schema>

@@ -220,6 +220,7 @@
 //                      | Charles Korthout | 0.204 | 14-12-2026     | Allow finite repeated cycle edges under one total traversal budget.                      |
 //                      | Charles Korthout | 0.205 | 14-12-2026     | Preserve unbounded cycle edges under the existing total traversal budget.               |
 //                      | Charles Korthout | 0.206 | 14-12-2026     | Admit distinct ordered recursive particles sharing the same named target.               |
+//                      | Charles Korthout | 0.207 | 14-12-2026     | Bind ordered recursive edges to distinct original named target types.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1304,38 +1305,52 @@ internal sealed partial class NativeDecimalSchema
         NativeDecimalSchema? TryCompileOptionalNamedCycle()
         {
             if (targetNamespace.Length != 0 || schema.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
-                definitions.Count != 2 || Elements(schema).Count != 3 ||
+                definitions.Count is < 2 or > 4 || Elements(schema).Count != definitions.Count + 1 ||
                 declarations is not [var entry] || entry.Attributes().Any(a =>
                     !a.IsNamespaceDeclaration && a.Name != "name" && a.Name != "type") ||
                 entry.Attribute("type") is null || Elements(entry).Count != 0 ||
                 !definitions.TryGetValue(ResolveTypeName(entry), out var firstTypeSource))
                 return null;
 
-            var secondTypeSource = definitions.Values.Single(source => source != firstTypeSource);
             var firstEdges = ReadCycleEdges(firstTypeSource);
-            var secondEdges = ReadCycleEdges(secondTypeSource);
-            var firstName = Name(firstTypeSource);
-            var secondName = Name(secondTypeSource);
-            if (firstEdges is null || secondEdges is not [var secondEdge] ||
-                firstEdges.Any(edge => ResolveTypeName(edge) != XName.Get(secondName)) ||
-                firstEdges.Select(edge => Name(edge)).Distinct(StringComparer.Ordinal).Count() != firstEdges.Count ||
-                ResolveTypeName(secondEdge) != XName.Get(firstName))
+            if (firstEdges is null ||
+                firstEdges.Select(edge => Name(edge)).Distinct(StringComparer.Ordinal).Count() != firstEdges.Count)
                 return null;
 
-            var firstType = MixedComplexType(firstTypeSource, firstName, "");
-            var secondType = MixedComplexType(secondTypeSource, secondName, "");
-            var backEdge = new NativeDeclaration(Name(secondEdge), firstType, 0, CycleMaximum(secondEdge));
-            var second = new NativeDecimalSchema(
-                new NativeDeclaration(secondName, secondType, 1, 1), [backEdge], [], limits)
-                { NestedProfile = true, namedCycleBackEdge = true };
-            var forwardEdges = firstEdges.Select(edge =>
-                new NativeDeclaration(Name(edge), secondType, 0, CycleMaximum(edge)) { Container = second }).ToImmutableArray();
+            var firstName = XName.Get(Name(firstTypeSource));
+            var firstType = MixedComplexType(firstTypeSource, firstName.LocalName, "");
+            var targets = new Dictionary<XName, NativeDecimalSchema>();
+            var forwardEdges = ImmutableArray.CreateBuilder<NativeDeclaration>(firstEdges.Count);
+            foreach (var edge in firstEdges)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var targetName = ResolveTypeName(edge);
+                if (!targets.TryGetValue(targetName, out var target))
+                {
+                    if (targetName == firstName || !definitions.TryGetValue(targetName, out var targetSource) ||
+                        ReadCycleEdges(targetSource) is not [var returnEdge] ||
+                        ResolveTypeName(returnEdge) != firstName)
+                        return null;
+
+                    var targetType = MixedComplexType(targetSource, targetName.LocalName, "");
+                    var backEdge = new NativeDeclaration(Name(returnEdge), firstType, 0, CycleMaximum(returnEdge));
+                    target = new NativeDecimalSchema(
+                        new NativeDeclaration(targetName.LocalName, targetType, 1, 1), [backEdge], [], limits)
+                        { NestedProfile = true, namedCycleBackEdge = true };
+                    targets.Add(targetName, target);
+                }
+
+                forwardEdges.Add(new NativeDeclaration(Name(edge), target.Root.Type, 0, CycleMaximum(edge))
+                    { Container = target });
+            }
+            if (targets.Count != definitions.Count - 1) return null;
+
             var global = new NativeDeclaration(Name(entry), firstType, 1, 1);
-            var first = new NativeDecimalSchema(global, forwardEdges, [], limits)
+            var first = new NativeDecimalSchema(global, forwardEdges.MoveToImmutable(), [], limits)
             {
                 NestedProfile = true,
                 namedCycleRoot = true,
-                NamedTypes = [.. simple.Values, firstType, secondType],
+                NamedTypes = [.. simple.Values, firstType, .. targets.Values.Select(target => target.Root.Type)],
                 DecimalType = decimalType,
                 StringType = stringType,
                 BooleanType = booleanType,

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The d4_3_15ii12 optional unbounded cycle was pushed as `c1bc3943e9d3cd2a2e1654a774d4b71d60386f40`. The local ordered cycle preserves distinct particle identities with a shared target. Next, isolate the original distinct recursive target types without assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)
+The d4_3_15ii12 ordered shared-target cycle was pushed as `792e35cb246468c1f031aa730b2039d5b9521038`. The local distinct-target control preserves each governing type and return declaration. Next, bind the original recursive extension targets and assertion routes. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 
