@@ -1,0 +1,518 @@
+[
+  {
+    "id": "VC/vc008/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc008/vc008.n1.xml",
+        "instance": "<!-- Should be invalid under 1.1 but valid under 1.0 -->\n<temp x=\"204\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc008/vc008.v1.xml",
+        "instance": "<temp x=\"304\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-baseline/direct",
+    "stage": "scalar-baseline",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-empty/direct",
+    "stage": "scalar-type-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-facet-available-empty/direct",
+    "stage": "scalar-facet-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-whitespace/direct",
+    "stage": "scalar-type-available-whitespace",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\" &#9; \"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-facet-unavailable-empty/direct",
+    "stage": "scalar-facet-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/scalar-type-unavailable-empty/direct",
+    "stage": "scalar-type-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc008/vc008.n1.xml",
+        "instance": "<!-- Should be invalid under 1.1 but valid under 1.0 -->\n<temp x=\"204\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc008/vc008.v1.xml",
+        "instance": "<temp x=\"304\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-baseline/catalog",
+    "stage": "scalar-baseline",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-empty/catalog",
+    "stage": "scalar-type-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-facet-available-empty/catalog",
+    "stage": "scalar-facet-available-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetAvailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-type-available-whitespace/catalog",
+    "stage": "scalar-type-available-whitespace",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\" &#9; \"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe",
+        "instance": "<probe>probe</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-facet-unavailable-empty/catalog",
+    "stage": "scalar-facet-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/scalar-type-unavailable-empty/catalog",
+    "stage": "scalar-type-unavailable-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeUnavailable=\"\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "kept",
+        "instance": "<keep>kept</keep>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "probe-excluded",
+        "instance": "<probe>probe</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/type-retained-at-current-version/direct",
+    "stage": "type-retained-at-current-version",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"\" vc:minVersion=\"1.1\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/version-excludes-empty-available/direct",
+    "stage": "version-excludes-empty-available",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetAvailable=\"\" vc:minVersion=\"1.2\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/empty-unavailable-excludes-at-current-version/direct",
+    "stage": "empty-unavailable-excludes-at-current-version",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetUnavailable=\"\" vc:minVersion=\"1.1\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/unavailable-excludes-before-unsupported-descendant/direct",
+    "stage": "unavailable-excludes-before-unsupported-descendant",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" vc:typeUnavailable=\"\"><xs:complexType vc:typeAvailable=\"xs:string\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/nonempty-available-refused/direct",
+    "stage": "nonempty-available-refused",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "unsupported",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/type-retained-at-current-version/catalog",
+    "stage": "type-retained-at-current-version",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"\" vc:minVersion=\"1.1\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/version-excludes-empty-available/catalog",
+    "stage": "version-excludes-empty-available",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetAvailable=\"\" vc:minVersion=\"1.2\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/empty-unavailable-excludes-at-current-version/catalog",
+    "stage": "empty-unavailable-excludes-at-current-version",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:facetUnavailable=\"\" vc:minVersion=\"1.1\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/unavailable-excludes-before-unsupported-descendant/catalog",
+    "stage": "unavailable-excludes-before-unsupported-descendant",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" vc:typeUnavailable=\"\"><xs:complexType vc:typeAvailable=\"xs:string\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "VC/vc008/nonempty-available-refused/catalog",
+    "stage": "nonempty-available-refused",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\"><xs:element name=\"keep\" type=\"xs:string\"/><xs:element name=\"probe\" type=\"xs:string\" vc:typeAvailable=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "probe",
+        "instance": "<probe>value</probe>",
+        "expected": "unsupported",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

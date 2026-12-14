@@ -2,7 +2,9 @@
 
 Last updated: 2026-12-14
 
-The original d4_3_15ii12 recursive assertions were pushed as `72a61c95d7e16d221d862936b79bb806c8581d18`. The local vc008 preflight isolates the empty availability predicates and retained attribute comparison. Next, qualify empty-list conditional inclusion. [Preflight](schema-rc-readiness/VC008-AVAILABILITY-PREFLIGHT.md)
+The vc008 availability preflight was pushed as `7d2a8c84e17a38efd7a75bcb459985119da32961`. On branch `feature/inline-lax-suffix`, both compilation routes now handle empty availability lists. All 33,534 source tests and 31,118 overlapping consumer tests passed against the source and unpublished package `0.56.0-beta.11.43`, respectively. Both original `vc008` instances still return Unsupported at assertion compilation. Next, qualify `@x > 300` on the required untyped attribute, including 300 and an unconvertible value. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
+## Earlier checkpoints
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 
@@ -58,7 +60,7 @@ The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-b
 
 The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
 
-The [current XSD 1.1 conformance status](SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records the signed beta.9 baseline, development replay and remaining gaps. Next preflight idL053 and idL055.
+The [current XSD 1.1 conformance status](SPECIFICATION_COVERAGE.md#current-conformance-status-14-december-2026) records the signed beta.9 baseline, development replay and remaining gaps. Next preflight idL053 and idL055.
 
 The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
 

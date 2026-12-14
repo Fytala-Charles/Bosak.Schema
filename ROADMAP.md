@@ -6,12 +6,12 @@
 
 ## 1. Current Direction
 
-Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.11 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-13-december-2026) records published and development replay results.
+Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.11 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-14-december-2026) records published and development replay results.
 
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Qualify empty availability and unavailability lists on the shared conditional preprocessing path for `vc008`. Then qualify the retained attribute assertion. [Preflight](docs/schema-rc-readiness/VC008-AVAILABILITY-PREFLIGHT.md)
+2. Qualify the retained untyped attribute comparison in the original `vc008` pair. [Empty availability](docs/schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

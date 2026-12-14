@@ -1,3 +1,7 @@
+## Empty version-availability lists - 14 December 2026
+
+Empty type and facet availability lists now filter correctly on both compilation routes. The original `vc008` pair reaches the retained attribute assertion compiler. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
 ## Recursive named extension assertions - 14 December 2026
 
 The original `d4_3_15ii12` fixture now returns Invalid on both compilation routes and assessment facades. The broader sample advances to 28 of 35 matches. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)

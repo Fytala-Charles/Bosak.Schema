@@ -10,6 +10,7 @@
 // ===========================================================================================================================================================
 // Change History:      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Adopt bounded conditional-inclusion version filtering                                                |
+//                      | Charles Korthout | 0.2   | 14-12-2026     | Evaluate empty type and facet availability lists before schema construction.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Globalization;
@@ -37,7 +38,9 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             var min=Bound(element,"minVersion");var max=Bound(element,"maxVersion");
-            if(min>0 || max<=0)
+            if (min > 0 || max <= 0 ||
+                IsEmptyList(element.Attribute(Versioning + "typeUnavailable")) ||
+                IsEmptyList(element.Attribute(Versioning + "facetUnavailable")))
             {
                 if(!ReferenceEquals(element,root)){element.Remove();return;}
                 element.RemoveNodes();
@@ -45,10 +48,17 @@ internal sealed partial class NativeDecimalSchema
                     if(!attribute.IsNamespaceDeclaration && attribute.Name!="targetNamespace" && attribute.Name!=Versioning+"minVersion" && attribute.Name!=Versioning+"maxVersion")attribute.Remove();
                 element.AddAnnotation(new NativeConditionalControl());return;
             }
+            var typeAvailable = element.Attribute(Versioning + "typeAvailable");
+            if (IsEmptyList(typeAvailable)) typeAvailable!.Remove();
+            var facetAvailable = element.Attribute(Versioning + "facetAvailable");
+            if (IsEmptyList(facetAvailable)) facetAvailable!.Remove();
             Require(element.Attributes().All(a=>a.Name.Namespace!=Versioning || a.Name.LocalName is "minVersion" or "maxVersion"),"Version availability or extension condition outside this bounded profile.",NativeDecimalUnsupportedReason.Attributes);
             if(min is not null || max is not null)element.AddAnnotation(new NativeConditionalControl());
             foreach(var child in element.Elements().ToArray())Visit(child);
         }
         Visit(root);
     }
+
+    private static bool IsEmptyList(XAttribute? attribute) =>
+        attribute is not null && attribute.Value.All(character => character is ' ' or '\t' or '\r' or '\n');
 }

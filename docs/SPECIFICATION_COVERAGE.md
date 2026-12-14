@@ -21,8 +21,10 @@ The original `open024` positive case matches through both compilation routes. [S
 
 The original `d4_3_15ii12` negative case returns Invalid through both compilation routes. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
 
+Both original `vc008` instances now pass [empty-list filtering](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md). Compilation still returns Unsupported for `@x > 300`.
+
 Both facades match 28 of 35 broader sample cases,
-79 of 79 gap-focused cases, and 747 of 748 earlier cases. The seven broader refusals cover two version-availability cases, three type-alternative cases and two wildcard cases. These frozen samples cover selected workflows. Overall XSD 1.1 conformance and full PSVI remain open.
+79 of 79 gap-focused cases, and 747 of 748 earlier cases. The seven broader refusals cover the two retained attribute assertions in vc008, three type-alternative cases and two wildcard cases. These frozen samples cover selected workflows. Overall XSD 1.1 conformance and full PSVI remain open.
 [Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md) · [Inner-owner assertions](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
 
 ## Conformance checkpoint (11 December 2026)

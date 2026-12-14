@@ -1,3 +1,7 @@
+## Conditional inclusion on both native compilation routes - 14 December 2026
+
+Before schema construction and catalog discovery, the native filter applies version bounds and empty availability conditions. Empty type or facet unavailability lists remove the entire subtree. The filter strips empty availability attributes from retained elements. Retained nonempty lists still return Unsupported. This extends the November version-filtering profile. [Scope and qualification](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.

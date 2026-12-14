@@ -491,3 +491,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/VC008-AVAILABILITY-PREFLIGHT-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/VC008-EMPTY-AVAILABILITY-*.json -text whitespace=cr-at-eol

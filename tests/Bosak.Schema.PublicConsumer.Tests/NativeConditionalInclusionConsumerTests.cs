@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 14-12-2026     | Verify empty availability lists through both compilation routes and facades.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -38,5 +39,45 @@ public sealed class NativeConditionalInclusionConsumerTests
         if(data){var c=(catalog is null?NativeSchemaNodeDataSession.Create(schema,options):NativeSchemaNodeDataSession.Create(schema,catalog,options));Assert.True(c.Outcome.ToString()==compile,id+":compile:"+c.Outcome);if(compile!="Valid"){Assert.Null(c.Value);return;}using var s=c.Value!;var a=s.Assess(xml,context);Assert.True(a.Outcome.ToString()==outcome,id+":assess:"+a.Outcome);if(outcome!="Valid"){Assert.Null(a.Value);return;}using var d=a.Value!;foreach(var expected in r.GetProperty("nilStates").EnumerateArray())Assert.Equal(expected.GetProperty("nilled").GetBoolean(),d.IsNilled(expected.GetProperty("path").EnumerateArray().Select(v=>v.GetInt32()).ToImmutableArray()));foreach(var read in r.GetProperty("reads").EnumerateArray()){var path=read.GetProperty("path").EnumerateArray().Select(v=>v.GetInt32()).ToImmutableArray();Check(read.GetProperty("target").GetString()=="attribute"?d.ReadAttributeItems(path,read.GetProperty("namespace").GetString()!,read.GetProperty("name").GetString()!):d.ReadElementItems(path),read);}exported=d.ExportXml();d.Dispose();Assert.Throws<ObjectDisposedException>(()=>d.ExportXml());}
         else{var c=(catalog is null?NativeSchemaSession.Create(schema,options):NativeSchemaSession.Create(schema,catalog,options));Assert.True(c.Outcome.ToString()==compile,id+":compile:"+c.Outcome);if(compile!="Valid"){Assert.Null(c.Value);return;}using var s=c.Value!;var a=s.Assess(xml,context);Assert.True(a.Outcome.ToString()==outcome,id+":assess:"+a.Outcome);if(outcome!="Valid"){Assert.Null(a.Value);return;}using var d=a.Value!;Assert.Equal(r.GetProperty("rootNilled").GetBoolean(),d.IsRootNilled);Assert.Equal(r.GetProperty("rootScalar").GetBoolean(),d.HasRootScalar);if(r.TryGetProperty("attributeCount",out var count))Assert.Equal(count.GetInt32(),d.AttributeCount+d.DescendantAttributeCount);foreach(var read in r.GetProperty("reads").EnumerateArray()){if(read.TryGetProperty("nodeDataOnly",out var only)&&only.GetBoolean())continue;var root=read.GetProperty("path").GetArrayLength()==0;var index=read.GetProperty("index").GetInt32();Check(read.GetProperty("target").GetString()=="attribute"?(root?d.ReadAttributeItems(index):d.ReadDescendantAttributeItems(index)):(root?d.ReadRootItems():d.ReadScalarItems(index)),read);}exported=d.ExportXml();d.Dispose();Assert.Throws<ObjectDisposedException>(()=>d.ExportXml());}
         Assert.True(XNode.DeepEquals(XElement.Parse(xml,LoadOptions.PreserveWhitespace),XElement.Parse(exported,LoadOptions.PreserveWhitespace)),id+":XML");
+    }
+
+    /// <summary>Assesses retention and exclusion for empty availability lists.</summary>
+    /// <param name="condition">Version conditions on the probe element.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("vc:typeAvailable=''", "Valid")]
+    [InlineData("vc:facetAvailable=' &#9; '", "Valid")]
+    [InlineData("vc:typeUnavailable=''", "Invalid")]
+    [InlineData("vc:facetUnavailable=' &#10; '", "Invalid")]
+    [InlineData("vc:typeAvailable='' vc:minVersion='1.2'", "Invalid")]
+    [InlineData("vc:facetUnavailable='' vc:minVersion='1.1'", "Invalid")]
+    public void EmptyAvailabilityList(string condition, string expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning">
+              <xs:element name="keep" type="xs:string"/>
+              <xs:element name="probe" type="xs:string" {condition}/>
+            </xs:schema>
+            """;
+        const string schemaUri = "https://example.test/availability.xsd";
+        const string xml = "<probe>text</probe>";
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [schemaUri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        foreach (var useCatalog in new[] { false, true })
+        {
+            var scalar = useCatalog ? NativeSchemaSession.Create(schemaUri, catalog, options) : NativeSchemaSession.Create(schema, options);
+            var node = useCatalog ? NativeSchemaNodeDataSession.Create(schemaUri, catalog, options) : NativeSchemaNodeDataSession.Create(schema, options);
+            Assert.Equal("Valid", scalar.Outcome.ToString());
+            Assert.Equal("Valid", node.Outcome.ToString());
+            using var scalarSession = scalar.Value!;
+            using var nodeSession = node.Value!;
+            var scalarResult = scalarSession.Assess(xml, context);
+            var nodeResult = nodeSession.Assess(xml, context);
+            using var scalarDocument = scalarResult.Value;
+            using var nodeDocument = nodeResult.Value;
+            Assert.Equal(expected, scalarResult.Outcome.ToString());
+            Assert.Equal(expected, nodeResult.Outcome.ToString());
+        }
     }
 }

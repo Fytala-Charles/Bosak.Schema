@@ -1,3 +1,7 @@
+## Empty version-availability lists - 14 December 2026
+
+Empty `vc:typeAvailable` and `vc:facetAvailable` lists retain their owner. Empty `vc:typeUnavailable` and `vc:facetUnavailable` lists exclude the owner and its descendants. XML whitespace-only lists count as empty. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
 ## Recursive named extension assertions - 14 December 2026
 
 The bounded recursive sequence supports assertion-only and empty named extensions. Each owner evaluates its inherited or local count over its own subtree. The derived type retains its original base and return particle. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
