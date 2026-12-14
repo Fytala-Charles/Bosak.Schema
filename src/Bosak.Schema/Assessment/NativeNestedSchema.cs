@@ -212,6 +212,7 @@
 //                      | Charles Korthout | 0.196 | 13-12-2026     | Allow skip processing on the finite named sequence suffix.                               |
 //                      | Charles Korthout | 0.197 | 14-12-2026     | Preserve unbounded leading anyType on the qualified skip suffix base.                     |
 //                      | Charles Korthout | 0.198 | 14-12-2026     | Bind the original narrowed sequence and strengthened suffix in a named restriction.     |
+//                      | Charles Korthout | 0.199 | 14-12-2026     | Bind the descendant assertion to a finite nested string particle.                       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2008,6 +2009,20 @@ internal sealed partial class NativeDecimalSchema
                 children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: null } child] &&
                 ReferenceEquals(child.Type, integerType) && child.ValueConstraint is null;
             var parity = tail.Assertions is [var assertion] && TryCompileIntegerParity(assertion, children, parityEligible);
+            var descendantLeaf = complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                members.Count == 2 && sequence.Name == Xs + "sequence" && tail.Assertions.Length == 1 && attributes.IsEmpty &&
+                tail.Wildcard is null && !root.Type.MixedContent &&
+                locals is [var branchSource] && branchSource.Parent == sequence &&
+                Elements(branchSource) is [var branchType] && branchType.Name == Xs + "complexType" &&
+                Elements(branchType) is [var branchSequence] && branchSequence.Name == Xs + "sequence" &&
+                children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Container: { } assertionBranch }] &&
+                assertionBranch.AttributeUses.IsEmpty && assertionBranch.AttributeWildcard is null &&
+                assertionBranch.StrictSuffix is null && assertionBranch.Interleave is null &&
+                assertionBranch.ChoiceMinimum is null && assertionBranch.AllMinimum is null &&
+                !assertionBranch.Root.Type.MixedContent &&
+                assertionBranch.Children is [{ Container: null, MaxOccurs: <= ScalarSequenceOccurrenceLimit } leaf] &&
+                ReferenceEquals(leaf.Type, stringType) && leaf.ExpandedName != root.ExpandedName
+                ? leaf.ExpandedName : null;
             var plan = new NativeDecimalSchema(root, children, [], limits)
             {
                 AttributeUses = attributes,
@@ -2020,7 +2035,7 @@ internal sealed partial class NativeDecimalSchema
                 boundedInnerSeries = boundedInnerSeries,
                 boundedInnerAssertions = innerAssertions,
                 structuralAssertions = parity || innerAssertions is not null ? []
-                    : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken),
+                    : CompileStructuralAssertions(tail.Assertions, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
                 assertEvenIntegerChild = parity,
                 canExtendIntegerSequence = parityEligible,
                 extendedComplexCapacity = complexCapacity,

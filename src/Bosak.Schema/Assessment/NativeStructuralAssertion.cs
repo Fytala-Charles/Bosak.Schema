@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 12-12-2026     | Cast the assertion owner's string value under the bounded date grammar.                  |
 //                      | Charles Korthout | 0.5   | 12-12-2026     | Assess the bounded descendant count and preceding order within each owner.               |
 //                      | Charles Korthout | 0.6   | 12-12-2026     | Evaluate inherited attribute presence and the finite derived sequence forms.              |
+//                      | Charles Korthout | 0.7   | 14-12-2026     | Count the bound descendant name within the finite assertion owner.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -29,7 +30,7 @@ namespace Bosak.Schema;
 internal sealed class NativeStructuralAssertion
 {
     private const string Functions="http://www.w3.org/2005/xpath-functions";
-    internal sealed record Context(XName Name);
+    internal sealed record Context(XElement Element);
     internal string Expression { get; }
     internal ImmutableDictionary<string,string> Namespaces { get; }
     internal string DefaultNamespace { get; }
@@ -42,9 +43,18 @@ internal sealed class NativeStructuralAssertion
         capacity?"Structural assertion capacity exceeded.":"Structural assertion grammar is outside the profile.",
         capacity?NativeDecimalUnsupportedReason.RepresentationCapacity:NativeDecimalUnsupportedReason.AssertionGrammar);
     private sealed record Token(string Text,bool Literal=false);
-    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri)
+    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null)
     {
-        Need(expression.Length<=512,true);var tokens=new List<Token>();
+        Need(expression.Length<=512,true);
+        if (descendantLeaf is not null && descendantLeaf.NamespaceName == defaultNamespace)
+        {
+            var form = expression.Trim();
+            if (form == $"count(//{descendantLeaf.LocalName}) eq 1" ||
+                form == $"count(.//{descendantLeaf.LocalName}) eq 1")
+                return new(expression, namespaces, defaultNamespace, baseUri,
+                    context => context.Element.Descendants(descendantLeaf).Take(2).Count() == 1);
+        }
+        var tokens=new List<Token>();
         for(var i=0;i<expression.Length;)
         {
             char c=expression[i];if(c is ' ' or '\t' or '\r' or '\n'){i++;continue;}int start=i++;
@@ -78,7 +88,7 @@ internal sealed class NativeStructuralAssertion
             Need(Take("("));if(!Take(")")){Need(Take("."));Need(Take(")"));}
             bool unequal=false;if(Take("=")||Take("eq")){}else if(Take("!=")||Take("ne"))unequal=true;else Need(false);
             Need(index<tokens.Count&&tokens[index].Literal);var expected=tokens[index++].Text;
-            return c=>unequal?!StringComparer.Ordinal.Equals(c.Name.NamespaceName,expected):StringComparer.Ordinal.Equals(c.Name.NamespaceName,expected);
+            return c=>unequal?!StringComparer.Ordinal.Equals(c.Element.Name.NamespaceName,expected):StringComparer.Ordinal.Equals(c.Element.Name.NamespaceName,expected);
         }
     }
 }
@@ -220,7 +230,7 @@ internal sealed partial class NativeDecimalSchema
         var unquoted=System.Text.RegularExpressions.Regex.Replace(text,"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"", " ",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
         return System.Text.RegularExpressions.Regex.IsMatch(unquoted,@"(?:^|[^\w.:-])(?:[A-Za-z_][\w.-]*:)?namespace-uri\s*\(",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
     }
-    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token)
+    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token, XName? descendantLeaf = null)
     {
         var result=ImmutableArray.CreateBuilder<NativeStructuralAssertion>();
         foreach(var element in elements)
@@ -230,14 +240,14 @@ internal sealed partial class NativeDecimalSchema
             var text=(string?)element.Attribute("test");Require(text is not null,"Assertion expression required.",NativeDecimalUnsupportedReason.AssertionGrammar);
             var ns=ImmutableDictionary.CreateBuilder<string,string>(StringComparer.Ordinal);ns["xml"]=XNamespace.Xml.NamespaceName;
             foreach(var scope in element.AncestorsAndSelf().Reverse())foreach(var a in scope.Attributes().Where(a=>a.IsNamespaceDeclaration))ns[a.Name.LocalName=="xmlns"?"":a.Name.LocalName]=a.Value;
-            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri));
+            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri,descendantLeaf));
             Require(result.Count<=8,"Structural assertion capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return result.ToImmutable();
     }
     private void AssessStructuralAssertions(XElement element,CancellationToken token)
     {
-        var context=new NativeStructuralAssertion.Context(element.Name);
+        var context=new NativeStructuralAssertion.Context(element);
         foreach(var assertion in structuralAssertions){token.ThrowIfCancellationRequested();Check(assertion.Evaluate(context),"Structural assertion evaluated false.");}
         if (boundedInnerAssertions is { } inner)
             AssessBoundedInnerAssertions(element, inner, token);

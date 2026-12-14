@@ -51,6 +51,7 @@
 //                      | Charles Korthout | 0.38  | 13-12-2026     | Verify finite named skip suffix and suppression of global lookup.                         |
 //                      | Charles Korthout | 0.39  | 14-12-2026     | Verify the unbounded leading skip suffix base and its shared child budget.              |
 //                      | Charles Korthout | 0.40  | 14-12-2026     | Verify named suffix restriction contracts through both routes and facades.             |
+//                      | Charles Korthout | 0.41  | 14-12-2026     | Verify finite nested descendant counts through both routes and facades.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1323,6 +1324,40 @@ public sealed class NativeStrictSuffixConsumerTests
             </xs:schema>
             """;
         var xml = $"<doc>{children}</doc>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses an owner-local descendant count on a finite nested sequence.</summary>
+    /// <param name="path">Absolute or relative descendant path within the assertion subtree.</param>
+    /// <param name="leaves">Leaves under the required branch.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("//n", "<n>one</n>", "Valid")]
+    [InlineData("//n", "", "Invalid")]
+    [InlineData("//n", "<n>one</n><n>two</n>", "Invalid")]
+    [InlineData(".//n", "<n>one</n>", "Valid")]
+    [InlineData(".//n", "", "Invalid")]
+    [InlineData(".//n", "<n>one</n><n>two</n>", "Invalid")]
+    public void FiniteNestedDescendantCount(string path, string leaves, string expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="branch">
+                      <xs:complexType>
+                        <xs:sequence><xs:element name="n" type="xs:string" minOccurs="0" maxOccurs="2"/></xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:assert test="count({path}) eq 1"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        var xml = $"<root><branch>{leaves}</branch></root>";
         AssertNestedSequence(schema, xml, expected, catalog: false);
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }

@@ -1,3 +1,7 @@
+## Owner-local descendant count on a finite nested sequence - 14 December 2026
+
+The bounded inline root supports `count(//n) eq 1` and `count(.//n) eq 1` for its declared nested string leaf. The assertion default namespace binds the leaf's expanded name. Zero or multiple matches are Invalid. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DESCENDANT-COUNT-ADOPTION.md)
+
 ## Named skip-to-lax suffix restriction - 14 December 2026
 
 The bounded named restriction keeps one required occurrence of the base's leading element, removes its optional tail, and strengthens the allowed suffix from skip to lax. The derived type retains its original named base. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)

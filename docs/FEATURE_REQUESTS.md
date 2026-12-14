@@ -1,3 +1,7 @@
+## Owner-local descendant count on a finite nested sequence - 14 December 2026
+
+Both absolute and relative descendant counts assess on the finite nested control of `d4_3_15ii12`. The original recursive assertion case remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DESCENDANT-COUNT-ADOPTION.md)
+
 ## Named skip-to-lax suffix restriction - 14 December 2026
 
 The original `open024` instance returns Valid on both compilation routes and assessment facades. The broader sample advances to 27 of 35 matches. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
