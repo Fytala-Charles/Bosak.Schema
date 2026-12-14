@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The open024 unbounded skip base checkpoint was pushed as `2fa5d0c66dde25354d88eeb5a1ad0402442b1367`. The local named suffix restriction matches the original open024 fixture, increasing the broader sample to 27 of 35. Next, isolate the occurrence and assertion checks in d4_3_15ii12. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
+The original open024 named suffix restriction was pushed as `59d3e2cb56192e279d49511d57a286c63aad2214`. The local d4_3_15ii12 preflight isolates occurrence, recursion and descendant assertion refusals. Next, qualify owner-local descendant counting on a supported finite nested sequence. [Preflight](schema-rc-readiness/D4-3-15II12-ASSERTION-PREFLIGHT.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

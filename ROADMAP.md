@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Preflight the occurrence and assertion checks in the original `d4_3_15ii12` fixture. [Current coverage](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-14-december-2026)
+2. Qualify an owner-local descendant count on a finite nested sequence for `d4_3_15ii12`. Then isolate derived-owner assertion scope and the original recursive model. [Preflight](docs/schema-rc-readiness/D4-3-15II12-ASSERTION-PREFLIGHT.md)
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 
