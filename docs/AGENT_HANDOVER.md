@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-The open024 preflight was pushed as `840409faa33cf299e87c8ce843af7458ff1a5cc6`. The local finite named sequence lax suffix assesses both routes and preserves the named owner and original local particles. Next, isolate explicit skip suffix on the same finite sequence. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
+The open024 finite lax suffix checkpoint was pushed as `f53c0bee4e5cc0212ee02ea7f39b90c049922af7`. The local finite skip suffix skips global lookup and retains the original named sequence. Next, qualify the unbounded required leading particle and finite optional tail. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

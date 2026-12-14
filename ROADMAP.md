@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Qualify explicit skip suffix on the finite named sequence for `open024`. Then qualify the unbounded leading particle and the derived restriction. [Finite lax control](docs/schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
+2. Qualify the unbounded required leading particle with a finite optional tail on the named skip suffix base in `open024`. Then qualify the derived restriction. [Finite skip control](docs/schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

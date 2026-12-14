@@ -33,6 +33,7 @@
 //                      | Charles Korthout | 0.18  | 12-12-2026     | Keep sole inline date simple content closed under a lax schema suffix.                   |
 //                      | Charles Korthout | 0.19 | 13-12-2026     | Bind one explicit QName exclusion on the qualified lax interleave owner.                 |
 //                      | Charles Korthout | 0.20  | 13-12-2026     | Project document interleave onto a singleton sequence with a closed named empty child.    |
+//                      | Charles Korthout | 0.21  | 13-12-2026     | Assess bounded skip suffix leaves before global declaration lookup.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -324,8 +325,13 @@ internal sealed partial class NativeDecimalSchema
     private NativeElementState AssessLocalSkipLeaf(XElement node)
     {
         Check(node.Name.Namespace == XNamespace.None, "Element does not match the local skip particle.");
+        return AssessSkippedLeaf(node, "Local skip particles admit text-only leaves.");
+    }
+
+    private NativeElementState AssessSkippedLeaf(XElement node, string shapeDiagnostic)
+    {
         Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
-            "Local skip particles admit text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+            shapeDiagnostic, NativeDecimalUnsupportedReason.DeclarationShape);
         var value = node.Value;
         Require(value.Length <= maxStringCharacters!.Value, "Skipped wildcard string capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -406,6 +412,12 @@ internal sealed partial class NativeDecimalSchema
     {
         token.ThrowIfCancellationRequested();
         Check(constraint.AllowsName(node.Name, false), "Element does not match the open content namespace.");
+        if (constraint.IsSkip)
+        {
+            states.Add(AssessSkippedLeaf(node, "Skip suffix admits text-only leaves."));
+            return;
+        }
+
         Require(node.Attribute(XName.Get("type", "http://www.w3.org/2001/XMLSchema-instance")) is null,
             "Wildcard instance-type selection is outside this bounded profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (!roots.TryGetValue(node.Name, out var global))

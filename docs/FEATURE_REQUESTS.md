@@ -1,3 +1,7 @@
+## Explicit skip suffix on a finite named sequence - 13 December 2026
+
+The finite named skip suffix control of `open024` assesses on both compilation routes and facades. The original fixture awaits unbounded leading particle support and the derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
 ## Explicit lax suffix on a finite named sequence - 13 December 2026
 
 The finite named lax suffix control of `open024` assesses on both compilation routes and facades. The original fixture awaits the skip base, unbounded leading particle and derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)

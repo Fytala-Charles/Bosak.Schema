@@ -1,3 +1,7 @@
+## Explicit skip suffix on a finite named sequence - 13 December 2026
+
+The bounded finite named owner accepts an explicit skip suffix. A matching text-only suffix leaf receives no governing declaration, even when its expanded name matches a global element. The suffix namespace constraint and required particle prefix still apply. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
 ## Explicit lax suffix on a finite named sequence - 13 December 2026
 
 A bounded named owner can declare a lax suffix after a finite sequence of disjoint local required or optional singleton anyType elements. The global element retains its named type, and its suffix uses the existing lax wildcard rules. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)

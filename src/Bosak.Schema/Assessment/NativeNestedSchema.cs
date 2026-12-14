@@ -209,6 +209,7 @@
 //                      | Charles Korthout | 0.193 | 13-12-2026     | Admit disjoint inline lax interleave around a required named empty child.                  |
 //                      | Charles Korthout | 0.194 | 13-12-2026     | Give the available required singleton precedence over overlapping open content.          |
 //                      | Charles Korthout | 0.195 | 13-12-2026     | Share bounded singleton lax suffix compilation with a finite named sequence owner.      |
+//                      | Charles Korthout | 0.196 | 13-12-2026     | Allow skip processing on the finite named sequence suffix.                               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1430,7 +1431,7 @@ internal sealed partial class NativeDecimalSchema
                         complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name"))
                     {
                         Attributes(openContent, "mode");
-                        return CompileSingletonLaxSuffix(root, openContent, namedSequence, "Named");
+                        return CompileSingletonSuffix(root, openContent, namedSequence, allowSkip: true);
                     }
 
                     Require(schema.Attribute("defaultAttributes") is null,
@@ -1491,7 +1492,7 @@ internal sealed partial class NativeDecimalSchema
                     Attributes(openContent, "mode", "id");
                     if (openContent.Attribute("id") is { } id)
                         _ = ReadSchemaMetadataId(id, "Invalid open-content ID.");
-                    return CompileSingletonLaxSuffix(root, openContent, openMembers[1], "Inline");
+                    return CompileSingletonSuffix(root, openContent, openMembers[1]);
                 }
 
                 Attributes(openContent, "mode");
@@ -2955,13 +2956,15 @@ internal sealed partial class NativeDecimalSchema
                 child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
                 child.SubstitutionMembers.IsEmpty);
 
-        NativeDecimalSchema CompileSingletonLaxSuffix(NativeDeclaration root, XElement openContent, XElement sequence, string ownerKind)
+        NativeDecimalSchema CompileSingletonSuffix(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false)
         {
             var wildcard = Single(openContent, "any");
             Attributes(wildcard, "namespace", "processContents");
             var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
-            Require(suffixConstraint.IsLax && Elements(wildcard).Count == 0,
-                $"{ownerKind} suffix requires a bare lax wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var ownerKind = allowSkip ? "Named" : "Inline";
+            Require(suffixConstraint.IsLax || allowSkip && suffixConstraint.IsSkip,
+                allowSkip ? "Named suffix requires a bare lax or skip wildcard." : "Inline suffix requires a bare lax wildcard.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
             Attributes(sequence);
             var suffixParticles = Elements(sequence);
             Require(suffixParticles.Count > 0 && suffixParticles.All(p =>

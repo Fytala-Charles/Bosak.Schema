@@ -48,6 +48,7 @@
 //                      | Charles Korthout | 0.35  | 13-12-2026     | Verify particle attribution before same-name lax wildcard fallback.                      |
 //                      | Charles Korthout | 0.36  | 13-12-2026     | Verify source default interleave with an independently closed named empty child.          |
 //                      | Charles Korthout | 0.37  | 13-12-2026     | Verify finite named sequence lax suffix through both compilation routes and facades.      |
+//                      | Charles Korthout | 0.38  | 13-12-2026     | Verify finite named skip suffix and suppression of global lookup.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1215,6 +1216,39 @@ public sealed class NativeStrictSuffixConsumerTests
             </xs:schema>
             """;
         var xml = $"<doc>{children}</doc>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses the finite named skip suffix control through both compilation routes.</summary>
+    /// <param name="children">Instance children of the named-type owner.</param>
+    /// <param name="expected">Expected assessment result on both facades.</param>
+    [Theory]
+    [InlineData("<a/><c/><o:doc>skipped</o:doc><o:extra/>", "Valid")]
+    [InlineData("<a/>", "Valid")]
+    [InlineData("<o:extra/>", "Invalid")]
+    [InlineData("<a/><foreign/>", "Invalid")]
+    [InlineData("<a/><o:extra/><c/>", "Invalid")]
+    [InlineData("<a/><o:extra><child/></o:extra>", "Unsupported")]
+    [InlineData("<a/><o:extra data='1'/>", "Unsupported")]
+    public void FiniteNamedSequenceSkipSuffix(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:o="urn:owner" targetNamespace="urn:owner">
+              <xs:complexType name="B">
+                <xs:openContent mode="suffix">
+                  <xs:any namespace="urn:owner" processContents="skip"/>
+                </xs:openContent>
+                <xs:sequence>
+                  <xs:element name="a"/>
+                  <xs:element name="b" minOccurs="0"/>
+                  <xs:element name="c" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+              <xs:element name="doc" type="o:B"/>
+            </xs:schema>
+            """;
+        var xml = $"<o:doc xmlns:o='urn:owner'>{children}</o:doc>";
         AssertNestedSequence(schema, xml, expected, catalog: false);
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }
