@@ -219,6 +219,7 @@
 //                      | Charles Korthout | 0.203 | 14-12-2026     | Bind optional named cycle edges without a cyclic compiled object graph.                 |
 //                      | Charles Korthout | 0.204 | 14-12-2026     | Allow finite repeated cycle edges under one total traversal budget.                      |
 //                      | Charles Korthout | 0.205 | 14-12-2026     | Preserve unbounded cycle edges under the existing total traversal budget.               |
+//                      | Charles Korthout | 0.206 | 14-12-2026     | Admit distinct ordered recursive particles sharing the same named target.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1311,12 +1312,13 @@ internal sealed partial class NativeDecimalSchema
                 return null;
 
             var secondTypeSource = definitions.Values.Single(source => source != firstTypeSource);
-            var firstEdge = ReadCycleEdge(firstTypeSource);
-            var secondEdge = ReadCycleEdge(secondTypeSource);
+            var firstEdges = ReadCycleEdges(firstTypeSource);
+            var secondEdges = ReadCycleEdges(secondTypeSource);
             var firstName = Name(firstTypeSource);
             var secondName = Name(secondTypeSource);
-            if (firstEdge is null || secondEdge is null ||
-                ResolveTypeName(firstEdge) != XName.Get(secondName) ||
+            if (firstEdges is null || secondEdges is not [var secondEdge] ||
+                firstEdges.Any(edge => ResolveTypeName(edge) != XName.Get(secondName)) ||
+                firstEdges.Select(edge => Name(edge)).Distinct(StringComparer.Ordinal).Count() != firstEdges.Count ||
                 ResolveTypeName(secondEdge) != XName.Get(firstName))
                 return null;
 
@@ -1326,10 +1328,10 @@ internal sealed partial class NativeDecimalSchema
             var second = new NativeDecimalSchema(
                 new NativeDeclaration(secondName, secondType, 1, 1), [backEdge], [], limits)
                 { NestedProfile = true, namedCycleBackEdge = true };
-            var forwardEdge = new NativeDeclaration(Name(firstEdge), secondType, 0, CycleMaximum(firstEdge))
-                { Container = second };
+            var forwardEdges = firstEdges.Select(edge =>
+                new NativeDeclaration(Name(edge), secondType, 0, CycleMaximum(edge)) { Container = second }).ToImmutableArray();
             var global = new NativeDeclaration(Name(entry), firstType, 1, 1);
-            var first = new NativeDecimalSchema(global, [forwardEdge], [], limits)
+            var first = new NativeDecimalSchema(global, forwardEdges, [], limits)
             {
                 NestedProfile = true,
                 namedCycleRoot = true,
@@ -1348,20 +1350,22 @@ internal sealed partial class NativeDecimalSchema
                 Collapse((string?)edge.Attribute("maxOccurs") ?? "1") == "unbounded"
                     ? int.MaxValue : Occurs(edge, "maxOccurs", 1);
 
-            static XElement? ReadCycleEdge(XElement definition)
+            static List<XElement>? ReadCycleEdges(XElement definition)
             {
                 return definition.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
                     Elements(definition) is [var sequence] && sequence.Name == Xs + "sequence" &&
                     sequence.Attributes().All(a => a.IsNamespaceDeclaration) &&
-                    Elements(sequence) is [var particle] && particle.Name == Xs + "element" &&
+                    Elements(sequence) is { Count: >= 1 and <= 3 } edges && edges.All(IsCycleEdge)
+                    ? edges : null;
+            }
+
+            static bool IsCycleEdge(XElement particle) => particle.Name == Xs + "element" &&
                     particle.Attribute("name") is not null && particle.Attribute("type") is not null &&
                     particle.Attributes().All(a => a.IsNamespaceDeclaration ||
                         a.Name == "name" || a.Name == "type" || a.Name == "minOccurs" || a.Name == "maxOccurs") &&
                     Elements(particle).Count == 0 &&
                     Collapse((string?)particle.Attribute("minOccurs") ?? "") == "0" &&
-                    Collapse((string?)particle.Attribute("maxOccurs") ?? "1") is "1" or "2" or "unbounded"
-                    ? particle : null;
-            }
+                    Collapse((string?)particle.Attribute("maxOccurs") ?? "1") is "1" or "2" or "unbounded";
         }
 
         NativeDecimalSchema Resolve(XName name)
@@ -3647,13 +3651,8 @@ internal sealed partial class NativeDecimalSchema
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (namedCycleRoot)
-        {
             Require(states.Count < ScalarSequenceOccurrenceLimit,
                 "Named cycle assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-            var maximum = plan.Children[0].MaxOccurs;
-            if (maximum != int.MaxValue)
-                Check(element.Elements().Take(maximum + 1).Count() <= maximum, "Maximum occurrence exceeded.");
-        }
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
             Require(ownerPath.Length < 3 && states.Count < 2 * ScalarSequenceOccurrenceLimit,
                 "Recursive element assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -3889,6 +3888,7 @@ internal sealed partial class NativeDecimalSchema
 
                 if (plan.namedStrictWildcard is not null && count == child.MaxOccurs) break;
                 if (actual is null) break;
+                if (namedCycleRoot) Check(count < child.MaxOccurs, "Maximum occurrence exceeded.");
                 cancellationToken.ThrowIfCancellationRequested();
                 Require(plan.extendedComplexCapacity is { } capacity
                     ? count < capacity

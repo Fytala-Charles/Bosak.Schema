@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The d4_3_15ii12 finite repeated cycle was pushed as `11bf6707e130bdf8b01178e2e44662ce35b76974`. The local isolated named cycle preserves unbounded edge maxima under the shared traversal cap. Next, isolate the multi-particle sequence without assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)
+The d4_3_15ii12 optional unbounded cycle was pushed as `c1bc3943e9d3cd2a2e1654a774d4b71d60386f40`. The local ordered cycle preserves distinct particle identities with a shared target. Next, isolate the original distinct recursive target types without assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

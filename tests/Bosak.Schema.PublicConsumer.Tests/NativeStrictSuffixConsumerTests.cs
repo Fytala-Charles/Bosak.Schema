@@ -58,6 +58,7 @@
 //                      | Charles Korthout | 0.45  | 14-12-2026     | Verify bounded optional named cycles and illegal instance edges.                        |
 //                      | Charles Korthout | 0.46  | 14-12-2026     | Verify finite repeated cycle edges and the shared traversal capacity.                   |
 //                      | Charles Korthout | 0.47  | 14-12-2026     | Verify unbounded recursive occurrence and the shared traversal capacity.                |
+//                      | Charles Korthout | 0.48  | 14-12-2026     | Verify ordered recursive particles, independent bounds and omitted members.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1542,6 +1543,35 @@ public sealed class NativeStrictSuffixConsumerTests
     public void UnboundedNamedTypeCycleCapacity(int children, string expected)
         => AssessNamedCycle($"<root>{string.Concat(Enumerable.Repeat("<b/>", children))}</root>",
             expected, maximum: "unbounded");
+
+    /// <summary>Assesses ordered recursive particles that use the same named target.</summary>
+    /// <param name="children">Children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<b><a><d/></a></b><b/><c/><d/>", "Valid")]
+    [InlineData("<d/>", "Valid")]
+    [InlineData("<b/><d/><c/>", "Invalid")]
+    [InlineData("<c/><c/>", "Invalid")]
+    [InlineData("<d><a><c/><b/></a></d>", "Invalid")]
+    public void OrderedNamedTypeCycle(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="A"><xs:sequence>
+                <xs:element name="b" type="B" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="c" type="B" minOccurs="0"/>
+                <xs:element name="d" type="B" minOccurs="0" maxOccurs="2"/>
+              </xs:sequence></xs:complexType>
+              <xs:complexType name="B"><xs:sequence>
+                <xs:element name="a" type="A" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence></xs:complexType>
+              <xs:element name="root" type="A"/>
+            </xs:schema>
+            """;
+        var xml = $"<root>{children}</root>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
 
     private static void AssessNamedCycle(string xml, string expected, string maximum = "1")
     {

@@ -1,3 +1,7 @@
+## Ordered recursive particles with a shared target - 14 December 2026
+
+The bounded ordered cycle control for `d4_3_15ii12` matches through both compilation routes and facades. The original fixture still awaits distinct recursive targets and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)
+
 ## Optional unbounded edges in a named cycle - 14 December 2026
 
 The isolated two-type cycle for `d4_3_15ii12` assesses optional unbounded edges on both compilation routes and facades. The original multi-particle fixture and its assertions remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)

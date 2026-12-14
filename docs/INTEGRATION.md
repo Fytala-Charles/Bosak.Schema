@@ -1,3 +1,7 @@
+## Ordered recursive particles with a shared target - 14 December 2026
+
+The entry type in the bounded cycle can declare up to three distinct optional local recursive particles targeting the same named type. Each particle keeps its original declaration, order and occurrence maximum. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)
+
 ## Optional unbounded edges in a named cycle - 14 December 2026
 
 The bounded two-type cycle accepts an unbounded maximum on either optional edge. A finite edge retains its per-owner maximum, and all edges continue to share the 16-element assessment limit. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)
