@@ -215,6 +215,7 @@
 //                      | Charles Korthout | 0.199 | 14-12-2026     | Bind the descendant assertion to a finite nested string particle.                       |
 //                      | Charles Korthout | 0.200 | 14-12-2026     | Bind finite descendant counts on an inline local sequence owner.                        |
 //                      | Charles Korthout | 0.201 | 14-12-2026     | Compile a bounded descendant count introduced by a named extension.                    |
+//                      | Charles Korthout | 0.202 | 14-12-2026     | Preserve original descendant assertions across an empty named extension.                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1683,7 +1684,11 @@ internal sealed partial class NativeDecimalSchema
                 ReadSingletonDateParticle(dateSequence) is { } dateParticle)
                 return CompileInlineDateRestriction(complex, dateContent, dateRestriction, dateSequence, dateParticle, root);
             if (members is [var content] && content.Name == Xs + "complexContent" &&
-                content.Element(Xs + "extension")?.Element(Xs + "assert") is not null)
+                content.Element(Xs + "extension") is { } assertionExtension &&
+                (assertionExtension.Element(Xs + "assert") is not null ||
+                    Elements(assertionExtension).Count == 0 && assertionExtension.Attribute("base") is not null &&
+                    definitions.TryGetValue(ResolveTypeName(assertionExtension, "base"), out var assertionBase) &&
+                    ReadNamedDescendantAssertion(assertionBase) is not null))
                 return CompileAssertionExtension(complex, content, root);
             if (complex.Parent == schema && NamedAllExtension(complex) is { } allExtension)
                 return CompileAllExtension(complex, allExtension, root);
@@ -2026,6 +2031,11 @@ internal sealed partial class NativeDecimalSchema
                 assertionBranch.Children is [{ Container: null, MaxOccurs: <= ScalarSequenceOccurrenceLimit } leaf] &&
                 ReferenceEquals(leaf.Type, stringType) && leaf.ExpandedName != root.ExpandedName
                 ? leaf.ExpandedName : null;
+            if (descendantLeaf is null && ReadNamedDescendantAssertion(complex) is not null &&
+                children is [{ Container: null, MaxOccurs: <= ScalarSequenceOccurrenceLimit } baseLeaf] &&
+                ReferenceEquals(baseLeaf.Type, stringType) && ReferenceEquals(baseLeaf, baseLeaf.CanonicalDeclaration) &&
+                baseLeaf.SubstitutionMembers.IsEmpty)
+                descendantLeaf = baseLeaf.ExpandedName;
             var plan = new NativeDecimalSchema(root, children, [], limits)
             {
                 AttributeUses = attributes,
@@ -2744,6 +2754,23 @@ internal sealed partial class NativeDecimalSchema
                 ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty;
         }
 
+        XElement? ReadNamedDescendantAssertion(XElement definition)
+        {
+            if (definition.Parent != schema || definition.Attribute("name") is null ||
+                schema.Attribute("defaultAttributes") is not null ||
+                definition.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
+                Elements(definition) is not [var sequence, var assertion] ||
+                sequence.Name != Xs + "sequence" || assertion.Name != Xs + "assert" ||
+                Elements(sequence) is not [var leaf] || leaf.Name != Xs + "element" ||
+                leaf.Attribute("name") is null || leaf.Attribute("type") is null ||
+                ResolveTypeName(leaf) != Xs + "string" ||
+                assertion.Attribute("test") is not { Value.Length: <= 512 } test ||
+                !NativeStructuralAssertion.MatchesDescendantCount(test.Value, XName.Get(Name(leaf))))
+                return null;
+
+            return assertion;
+        }
+
         NativeDecimalSchema CompileAssertionExtension(XElement complex, XElement content, NativeDeclaration root, bool inlineAlternative = false)
         {
             Require((inlineAlternative
@@ -2771,7 +2798,10 @@ internal sealed partial class NativeDecimalSchema
                 inheritedLeaf.SubstitutionMembers.IsEmpty &&
                 NativeStructuralAssertion.MatchesDescendantCount(test.Value, inheritedLeaf.ExpandedName)
                 ? inheritedLeaf.ExpandedName : null;
-            Require(descendantLeaf is not null ||
+            var inheritsDescendantCount = !inlineAlternative && extensionMembers.Count == 0 &&
+                definitions.TryGetValue(baseName, out var assertedBase) && ReadNamedDescendantAssertion(assertedBase) is not null &&
+                basePlan.structuralAssertions.Length == 1;
+            Require(descendantLeaf is not null || inheritsDescendantCount ||
                 extensionMembers is [var assertion] && assertion.Name == Xs + "assert" &&
                 basePlan.canExtendIntegerSequence && basePlan.AttributeUses.IsEmpty &&
                 TryCompileIntegerParity(assertion, basePlan.Children, eligible: true),
@@ -2787,7 +2817,7 @@ internal sealed partial class NativeDecimalSchema
                 NestedProfile = true,
                 structuralAssertions = descendantLeaf is null ? basePlan.structuralAssertions
                     : CompileStructuralAssertions(extensionMembers, targetNamespace, assertionNamespace, cancellationToken, descendantLeaf),
-                assertEvenIntegerChild = descendantLeaf is null
+                assertEvenIntegerChild = descendantLeaf is null && !inheritsDescendantCount
             };
         }
 

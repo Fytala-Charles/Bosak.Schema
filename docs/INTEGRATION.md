@@ -1,3 +1,7 @@
+## Descendant count inherited from a named base - 14 December 2026
+
+An empty named extension of the bounded finite base retains its original descendant assertion and namespace context. Each derived owner evaluates the assertion against its own subtree. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)
+
 ## Descendant count introduced by a named extension - 14 December 2026
 
 The bounded named extension can introduce one owner-local descendant-count assertion over its inherited finite string particle. Each derived owner evaluates its own subtree, with the original base type and inherited particle retained. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)

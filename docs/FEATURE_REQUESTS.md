@@ -1,3 +1,7 @@
+## Descendant count inherited from a named base - 14 December 2026
+
+The finite inherited-assertion control for `d4_3_15ii12` matches through both compilation routes and facades. The original recursive fixture remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)
+
 ## Descendant count introduced by a named extension - 14 December 2026
 
 The finite extension-local assertion control for `d4_3_15ii12` matches through both compilation routes and facades. Base assertion inheritance and the original recursive fixture remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)
