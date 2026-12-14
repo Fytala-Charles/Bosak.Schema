@@ -486,3 +486,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/D4-3-15II12-NAMED-CYCLE-PREFLIGHT-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-*.json -text whitespace=cr-at-eol

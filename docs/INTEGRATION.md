@@ -1,3 +1,7 @@
+## Optional unbounded edges in a named cycle - 14 December 2026
+
+The bounded two-type cycle accepts an unbounded maximum on either optional edge. A finite edge retains its per-owner maximum, and all edges continue to share the 16-element assessment limit. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)
+
 ## Finite repeated edges in a named cycle - 14 December 2026
 
 Each optional cycle edge can have a maximum of one or two. Its original maximum applies independently to each owner, and all branches share one 16-element assessment limit including the root. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)

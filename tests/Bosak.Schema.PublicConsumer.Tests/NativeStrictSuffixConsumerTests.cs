@@ -57,6 +57,7 @@
 //                      | Charles Korthout | 0.44  | 14-12-2026     | Verify named extension inheritance of a base descendant assertion.                     |
 //                      | Charles Korthout | 0.45  | 14-12-2026     | Verify bounded optional named cycles and illegal instance edges.                        |
 //                      | Charles Korthout | 0.46  | 14-12-2026     | Verify finite repeated cycle edges and the shared traversal capacity.                   |
+//                      | Charles Korthout | 0.47  | 14-12-2026     | Verify unbounded recursive occurrence and the shared traversal capacity.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1499,7 +1500,7 @@ public sealed class NativeStrictSuffixConsumerTests
     [InlineData("<b><a/><a/><a/></b>", "Invalid")]
     [InlineData("<b><a/><b/></b>", "Invalid")]
     public void FiniteRepeatedNamedTypeCycle(string children, string expected)
-        => AssessNamedCycle($"<root>{children}</root>", expected, maximum: 2);
+        => AssessNamedCycle($"<root>{children}</root>", expected, maximum: "2");
 
     /// <summary>Verifies that shallow branches share a single traversal capacity.</summary>
     /// <param name="secondBranchLength">Length of the second branch.</param>
@@ -1520,10 +1521,29 @@ public sealed class NativeStrictSuffixConsumerTests
             return xml;
         }
 
-        AssessNamedCycle($"<root>{Branch(8)}{Branch(secondBranchLength)}</root>", expected, maximum: 2);
+        AssessNamedCycle($"<root>{Branch(8)}{Branch(secondBranchLength)}</root>", expected, maximum: "2");
     }
 
-    private static void AssessNamedCycle(string xml, string expected, int maximum = 1)
+    /// <summary>Assesses optional unbounded edges on a bounded named-type cycle.</summary>
+    /// <param name="children">Children of the global owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<b><a/><a/><a/></b><b/><b/>", "Valid")]
+    [InlineData("<b><a/><b/></b>", "Invalid")]
+    public void UnboundedNamedTypeCycle(string children, string expected)
+        => AssessNamedCycle($"<root>{children}</root>", expected, maximum: "unbounded");
+
+    /// <summary>Checks the full traversal budget when one owner has many children.</summary>
+    /// <param name="children">Number of child elements below the global root.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData(15, "Valid")]
+    [InlineData(16, "Unsupported")]
+    public void UnboundedNamedTypeCycleCapacity(int children, string expected)
+        => AssessNamedCycle($"<root>{string.Concat(Enumerable.Repeat("<b/>", children))}</root>",
+            expected, maximum: "unbounded");
+
+    private static void AssessNamedCycle(string xml, string expected, string maximum = "1")
     {
         var schema = $"""
             <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">

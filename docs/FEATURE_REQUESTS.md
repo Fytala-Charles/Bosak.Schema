@@ -1,3 +1,7 @@
+## Optional unbounded edges in a named cycle - 14 December 2026
+
+The isolated two-type cycle for `d4_3_15ii12` assesses optional unbounded edges on both compilation routes and facades. The original multi-particle fixture and its assertions remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)
+
 ## Finite repeated edges in a named cycle - 14 December 2026
 
 The bounded two-type cycle for `d4_3_15ii12` now assesses finite repeated edges on both compilation routes and facades. The unchanged original still awaits unbounded recursive references and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)

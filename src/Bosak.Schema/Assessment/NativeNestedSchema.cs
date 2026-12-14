@@ -218,6 +218,7 @@
 //                      | Charles Korthout | 0.202 | 14-12-2026     | Preserve original descendant assertions across an empty named extension.                |
 //                      | Charles Korthout | 0.203 | 14-12-2026     | Bind optional named cycle edges without a cyclic compiled object graph.                 |
 //                      | Charles Korthout | 0.204 | 14-12-2026     | Allow finite repeated cycle edges under one total traversal budget.                      |
+//                      | Charles Korthout | 0.205 | 14-12-2026     | Preserve unbounded cycle edges under the existing total traversal budget.               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1321,11 +1322,11 @@ internal sealed partial class NativeDecimalSchema
 
             var firstType = MixedComplexType(firstTypeSource, firstName, "");
             var secondType = MixedComplexType(secondTypeSource, secondName, "");
-            var backEdge = new NativeDeclaration(Name(secondEdge), firstType, 0, Occurs(secondEdge, "maxOccurs", 1));
+            var backEdge = new NativeDeclaration(Name(secondEdge), firstType, 0, CycleMaximum(secondEdge));
             var second = new NativeDecimalSchema(
                 new NativeDeclaration(secondName, secondType, 1, 1), [backEdge], [], limits)
                 { NestedProfile = true, namedCycleBackEdge = true };
-            var forwardEdge = new NativeDeclaration(Name(firstEdge), secondType, 0, Occurs(firstEdge, "maxOccurs", 1))
+            var forwardEdge = new NativeDeclaration(Name(firstEdge), secondType, 0, CycleMaximum(firstEdge))
                 { Container = second };
             var global = new NativeDeclaration(Name(entry), firstType, 1, 1);
             var first = new NativeDecimalSchema(global, [forwardEdge], [], limits)
@@ -1343,6 +1344,10 @@ internal sealed partial class NativeDecimalSchema
             first.PrepareInstanceTypes();
             return first;
 
+            static int CycleMaximum(XElement edge) =>
+                Collapse((string?)edge.Attribute("maxOccurs") ?? "1") == "unbounded"
+                    ? int.MaxValue : Occurs(edge, "maxOccurs", 1);
+
             static XElement? ReadCycleEdge(XElement definition)
             {
                 return definition.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
@@ -1354,7 +1359,7 @@ internal sealed partial class NativeDecimalSchema
                         a.Name == "name" || a.Name == "type" || a.Name == "minOccurs" || a.Name == "maxOccurs") &&
                     Elements(particle).Count == 0 &&
                     Collapse((string?)particle.Attribute("minOccurs") ?? "") == "0" &&
-                    Collapse((string?)particle.Attribute("maxOccurs") ?? "1") is "1" or "2"
+                    Collapse((string?)particle.Attribute("maxOccurs") ?? "1") is "1" or "2" or "unbounded"
                     ? particle : null;
             }
         }
@@ -3645,8 +3650,9 @@ internal sealed partial class NativeDecimalSchema
         {
             Require(states.Count < ScalarSequenceOccurrenceLimit,
                 "Named cycle assessment capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-            Check(element.Elements().Take(plan.Children[0].MaxOccurs + 1).Count() <= plan.Children[0].MaxOccurs,
-                "Maximum occurrence exceeded.");
+            var maximum = plan.Children[0].MaxOccurs;
+            if (maximum != int.MaxValue)
+                Check(element.Elements().Take(maximum + 1).Count() <= maximum, "Maximum occurrence exceeded.");
         }
         if (plan.optionalGlobalSelfReference || plan.singletonGlobalSelfReference)
             Require(ownerPath.Length < 3 && states.Count < 2 * ScalarSequenceOccurrenceLimit,
