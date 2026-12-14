@@ -50,6 +50,7 @@
 //                      | Charles Korthout | 0.37  | 13-12-2026     | Verify finite named sequence lax suffix through both compilation routes and facades.      |
 //                      | Charles Korthout | 0.38  | 13-12-2026     | Verify finite named skip suffix and suppression of global lookup.                         |
 //                      | Charles Korthout | 0.39  | 14-12-2026     | Verify the unbounded leading skip suffix base and its shared child budget.              |
+//                      | Charles Korthout | 0.40  | 14-12-2026     | Verify named suffix restriction contracts through both routes and facades.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1284,6 +1285,44 @@ public sealed class NativeStrictSuffixConsumerTests
             </xs:schema>
             """;
         var xml = $"<doc>{string.Concat(Enumerable.Repeat("<a/>", leadingCount))}{tail}</doc>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses the named suffix restriction and verifies its narrower sequence.</summary>
+    /// <param name="children">Instance children of the derived owner.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData("<a/><extra xmlns='http://open.com/'>42</extra>", "Valid")]
+    [InlineData("<a/>", "Valid")]
+    [InlineData("<a/><a/>", "Invalid")]
+    [InlineData("<a/><b/>", "Invalid")]
+    [InlineData("<extra xmlns='http://open.com/'/>", "Invalid")]
+    [InlineData("<a/><extra xmlns='urn:outside'/>", "Invalid")]
+    public void Open024NamedSkipToLaxSuffixRestriction(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="B">
+                <xs:openContent mode="suffix"><xs:any namespace="http://open.com/" processContents="skip"/></xs:openContent>
+                <xs:sequence>
+                  <xs:element name="a" maxOccurs="unbounded"/>
+                  <xs:element name="b" minOccurs="0"/>
+                  <xs:element name="c" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+              <xs:complexType name="R">
+                <xs:complexContent>
+                  <xs:restriction base="B">
+                    <xs:openContent mode="suffix"><xs:any namespace="http://open.com/" processContents="lax"/></xs:openContent>
+                    <xs:sequence><xs:element name="a"/></xs:sequence>
+                  </xs:restriction>
+                </xs:complexContent>
+              </xs:complexType>
+              <xs:element name="doc" type="R"/>
+            </xs:schema>
+            """;
+        var xml = $"<doc>{children}</doc>";
         AssertNestedSequence(schema, xml, expected, catalog: false);
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }

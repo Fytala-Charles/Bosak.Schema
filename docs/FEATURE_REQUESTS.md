@@ -1,3 +1,7 @@
+## Named skip-to-lax suffix restriction - 14 December 2026
+
+The original `open024` instance returns Valid on both compilation routes and assessment facades. The broader sample advances to 27 of 35 matches. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
+
 ## Unbounded leading particle on a named skip suffix base - 14 December 2026
 
 The isolated original `open024` base sequence with a skip suffix assesses on both compilation routes and facades. The unchanged derived fixture awaits the restriction. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)

@@ -211,6 +211,7 @@
 //                      | Charles Korthout | 0.195 | 13-12-2026     | Share bounded singleton lax suffix compilation with a finite named sequence owner.      |
 //                      | Charles Korthout | 0.196 | 13-12-2026     | Allow skip processing on the finite named sequence suffix.                               |
 //                      | Charles Korthout | 0.197 | 14-12-2026     | Preserve unbounded leading anyType on the qualified skip suffix base.                     |
+//                      | Charles Korthout | 0.198 | 14-12-2026     | Bind the original narrowed sequence and strengthened suffix in a named restriction.     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -716,6 +717,19 @@ internal sealed partial class NativeDecimalSchema
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var named = new Dictionary<XName, NativeDecimalSchema>();
+        XElement? admittedSuffixRestrictionBase = null;
+        if (Elements(schema).Count == 3 && definitions.Count == 2 &&
+            declarations is [var entry] && entry.Attribute("type") is not null &&
+            definitions.TryGetValue(ResolveTypeName(entry), out var derivedDefinition) &&
+            NamedSequenceRestriction(derivedDefinition) is { } entryRestriction &&
+            entryRestriction.Attribute("base") is not null &&
+            Elements(entryRestriction) is [var entryOpen, var entrySequence] &&
+            entryOpen.Name == Xs + "openContent" && entrySequence.Name == Xs + "sequence" &&
+            Collapse((string?)entryOpen.Attribute("mode") ?? "") == "suffix" &&
+            Elements(entrySequence).Count == 1 &&
+            definitions.TryGetValue(ResolveTypeName(entryRestriction, "base"), out var entryBase) &&
+            entryBase != derivedDefinition && entryBase.Element(Xs + "openContent") is not null)
+            admittedSuffixRestrictionBase = entryBase;
         var visiting = new HashSet<XName>();
 
         var modelGroups = CompileModelGroups(schema, targetNamespace, cancellationToken);
@@ -1427,12 +1441,13 @@ internal sealed partial class NativeDecimalSchema
 
                     if (mode == "suffix" && openMembers is [var suffix, var namedSequence] &&
                         suffix == openContent && namedSequence.Name == Xs + "sequence" &&
-                        Elements(schema).Count == 2 && definitions.Count == 1 && declarations.Length == 1 &&
+                        (Elements(schema).Count == 2 && definitions.Count == 1 && declarations.Length == 1 ||
+                            complex == admittedSuffixRestrictionBase) &&
                         schema.Attribute("defaultAttributes") is null &&
                         complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name"))
                     {
                         Attributes(openContent, "mode");
-                        return CompileSingletonSuffix(root, openContent, namedSequence, allowSkip: true);
+                        return CompileSingletonSuffix(root, openContent, namedSequence, allowSkip: true, ownerKind: "Named");
                     }
 
                     Require(schema.Attribute("defaultAttributes") is null,
@@ -2284,6 +2299,37 @@ internal sealed partial class NativeDecimalSchema
                     NestedProfile = true, AttributeUses = restrictedAttributes, finiteSequenceAssertions = restrictedAssertions
                 };
             }
+            if (Elements(schema).Count == 3 && definitions.Count == 2 && declarations.Length == 1 &&
+                Elements(content).Count == 1 &&
+                Elements(restriction) is [var restrictedOpen, var restrictedSequence] &&
+                restrictedOpen.Name == Xs + "openContent" && restrictedSequence.Name == Xs + "sequence" &&
+                Collapse((string?)restrictedOpen.Attribute("mode") ?? "") == "suffix" &&
+                Elements(restrictedSequence).Count == 1 &&
+                definitions.TryGetValue(baseName, out var suffixBase) && suffixBase != complex &&
+                suffixBase == admittedSuffixRestrictionBase)
+            {
+                var basis = Resolve(baseName);
+                Require(basis.StrictSuffix?.NamespaceConstraint is { IsSkip: true, Mode: "enumeration" } &&
+                    basis.Children is [{ MinOccurs: 1, MaxOccurs: int.MaxValue }, ..],
+                    "Suffix restriction requires a named skip base with an unbounded leading particle.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(restrictedOpen, "mode");
+                var derivedType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                    derivationBase: basis.Root.Type, isComplexRestriction: true);
+                var restrictedPlan = CompileSingletonSuffix(
+                    new NativeDeclaration(root.Name, derivedType, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
+                    restrictedOpen, restrictedSequence, ownerKind: "Restricted");
+                var child = restrictedPlan.Children.Single();
+                var baseChild = basis.Children[0];
+                Check(child.MinOccurs == 1 && child.ExpandedName == baseChild.ExpandedName &&
+                    ReferenceEquals(child.Type, baseChild.Type),
+                    "Restricted suffix sequence must retain one required occurrence of the leading base particle.");
+                var constraint = restrictedPlan.StrictSuffix!.NamespaceConstraint;
+                Check(constraint.Mode == "enumeration" && constraint.Namespaces.All(basis.StrictSuffix!.NamespaceConstraint.Allows),
+                    "Restricted suffix namespaces must be allowed by the base wildcard.");
+                return restrictedPlan;
+            }
+
             if (ReadEmptyComplexContentRestriction(complex) is not null)
             {
                 if (redefinedBase is NativeRedefinedInterleaveBase interleave && interleave.Name == baseName && root.ExpandedName == baseName)
@@ -2957,14 +3003,13 @@ internal sealed partial class NativeDecimalSchema
                 child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
                 child.SubstitutionMembers.IsEmpty);
 
-        NativeDecimalSchema CompileSingletonSuffix(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false)
+        NativeDecimalSchema CompileSingletonSuffix(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false, string ownerKind = "Inline")
         {
             var wildcard = Single(openContent, "any");
             Attributes(wildcard, "namespace", "processContents");
             var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
-            var ownerKind = allowSkip ? "Named" : "Inline";
             Require(suffixConstraint.IsLax || allowSkip && suffixConstraint.IsSkip,
-                allowSkip ? "Named suffix requires a bare lax or skip wildcard." : "Inline suffix requires a bare lax wildcard.",
+                allowSkip ? "Named suffix requires a bare lax or skip wildcard." : $"{ownerKind} suffix requires a bare lax wildcard.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             Attributes(sequence);
             var suffixParticles = Elements(sequence);

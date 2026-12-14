@@ -1,3 +1,7 @@
+## Named skip-to-lax suffix restriction - 14 December 2026
+
+The bounded named restriction keeps one required occurrence of the base's leading element, removes its optional tail, and strengthens the allowed suffix from skip to lax. The derived type retains its original named base. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
+
 ## Unbounded leading particle on a named skip suffix base - 14 December 2026
 
 The bounded named skip suffix owner can have one required unbounded leading anyType particle followed by optional singleton particles. The 16-child assessment capacity applies across leading occurrences, the optional tail and the suffix. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The open024 finite skip suffix checkpoint was pushed as `9f642c8be98536eb22576696febc55e090736519`. The local unbounded skip base preserves the original leading bound and shares the existing 16-child cap with its tail and suffix. Next, isolate the derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)
+The open024 unbounded skip base checkpoint was pushed as `2fa5d0c66dde25354d88eeb5a1ad0402442b1367`. The local named suffix restriction matches the original open024 fixture, increasing the broader sample to 27 of 35. Next, isolate the occurrence and assertion checks in d4_3_15ii12. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 
