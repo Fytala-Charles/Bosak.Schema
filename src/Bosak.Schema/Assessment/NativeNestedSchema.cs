@@ -210,6 +210,7 @@
 //                      | Charles Korthout | 0.194 | 13-12-2026     | Give the available required singleton precedence over overlapping open content.          |
 //                      | Charles Korthout | 0.195 | 13-12-2026     | Share bounded singleton lax suffix compilation with a finite named sequence owner.      |
 //                      | Charles Korthout | 0.196 | 13-12-2026     | Allow skip processing on the finite named sequence suffix.                               |
+//                      | Charles Korthout | 0.197 | 14-12-2026     | Preserve unbounded leading anyType on the qualified skip suffix base.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1644,7 +1645,7 @@ internal sealed partial class NativeDecimalSchema
                 (namedBase.Assertion is not null || namedBase.Unbounded) &&
                 Occurs(namedBase.Particle, "minOccurs", 1) == 0)
             {
-                var baseChildren = CompileParticles([namedBase.Particle], unboundedRestrictionParticle: namedBase.Unbounded ? namedBase.Particle : null);
+                var baseChildren = CompileParticles([namedBase.Particle], unboundedAnyTypeParticle: namedBase.Unbounded ? namedBase.Particle : null);
                 var baseAttributes = CompileAttributes([namedBase.Attribute], targetNamespace, attributeForm,
                     decimalType, stringType, booleanType, integerType, simple, cancellationToken);
                 var assertions = namedBase.Assertion is { } baseAssertion
@@ -2256,7 +2257,7 @@ internal sealed partial class NativeDecimalSchema
                 ReadNamedAttributeSequence(restriction) is { } restrictedShape)
             {
                 var basis = Resolve(baseName);
-                var restrictedChildren = CompileParticles([restrictedShape.Particle], unboundedRestrictionParticle: restrictedShape.Unbounded ? restrictedShape.Particle : null);
+                var restrictedChildren = CompileParticles([restrictedShape.Particle], unboundedAnyTypeParticle: restrictedShape.Unbounded ? restrictedShape.Particle : null);
                 var restrictedAttributes = CompileAttributes([restrictedShape.Attribute], targetNamespace, attributeForm,
                     decimalType, stringType, booleanType, integerType, simple, cancellationToken);
                 var baseChild = basis.Children.Single();
@@ -2973,9 +2974,16 @@ internal sealed partial class NativeDecimalSchema
                 $"{ownerKind} suffix requires local anyType particles.", NativeDecimalUnsupportedReason.DeclarationShape);
             foreach (var particle in suffixParticles)
                 Attributes(particle, "name", "type", "form", "minOccurs", "maxOccurs");
-            var suffixChildren = CompileParticles(suffixParticles.ToArray());
-            Require(suffixChildren.All(child => child.MaxOccurs == 1 &&
-                !suffixConstraint.AllowsName(child.ExpandedName, false)) &&
+            var firstParticle = suffixParticles[0];
+            var unboundedLeading = suffixConstraint.IsSkip &&
+                Collapse((string?)firstParticle.Attribute("maxOccurs") ?? "") == "unbounded";
+            var suffixChildren = CompileParticles(suffixParticles.ToArray(),
+                unboundedAnyTypeParticle: unboundedLeading ? firstParticle : null);
+            Require((unboundedLeading
+                    ? suffixChildren[0].MinOccurs == 1 &&
+                        suffixChildren.Skip(1).All(child => child.MinOccurs == 0 && child.MaxOccurs == 1)
+                    : suffixChildren.All(child => child.MaxOccurs == 1)) &&
+                suffixChildren.All(child => !suffixConstraint.AllowsName(child.ExpandedName, false)) &&
                 suffixChildren.Select(child => child.ExpandedName).Distinct().Count() == suffixChildren.Length,
                 $"{ownerKind} suffix requires distinct singleton particles disjoint from the wildcard.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
@@ -2990,7 +2998,7 @@ internal sealed partial class NativeDecimalSchema
             bool allowExtendedComplex = false, XElement? integerAlternativeChild = null, bool directLexicalSequence = false,
             bool sharedBudget = false, bool allowBoundedOuterKey = false, XElement? unboundedChoiceBranch = null,
             bool pairedComplexReferences = false, bool tableAndKey = false, bool localStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool qualifiedTableUnique = false, bool schemaDefaultKey = false, bool localContentUnique = false,
-            (int Minimum, int Maximum)? singletonSequenceBounds = null, XElement? unboundedRestrictionParticle = null,
+            (int Minimum, int Maximum)? singletonSequenceBounds = null, XElement? unboundedAnyTypeParticle = null,
             bool allowUnboundedInheritedReference = false)
         {
             Require(locals.Length is >= 1 and <= 16, "Expected one to sixteen local declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -3032,10 +3040,10 @@ internal sealed partial class NativeDecimalSchema
                 var expandedName = XName.Get(name, ns);
                 var duplicate = !names.Add(expandedName);
                 var min = singletonSequenceBounds?.Minimum ?? Occurs(local, "minOccurs", 1);
-                var max = local == unboundedRestrictionParticle
+                var max = local == unboundedAnyTypeParticle
                     ? int.MaxValue : singletonSequenceBounds?.Maximum ?? SequenceMaximum(local, allowExtended);
                 Require(min <= ScalarSequenceOccurrenceLimit && max >= 1 && min <= max &&
-                    (allowExtended || max <= ScalarSequenceOccurrenceLimit),
+                    (allowExtended || local == unboundedAnyTypeParticle || max <= ScalarSequenceOccurrenceLimit),
                     "Occurrence outside the sequence profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var inline = Elements(local);
                 var lexicalTable = directLexicalSequence && inline.Count == 2 && inline.All(e => e.Name == Xs + "alternative") &&
@@ -3072,7 +3080,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(min <= 1 || container is null || type.IsAnyType,
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
-                    local == unboundedRestrictionParticle && type.IsAnyType ||
+                    local == unboundedAnyTypeParticle && type.IsAnyType ||
                     max == int.MaxValue && local == unboundedChoiceBranch ||
                     min == 0 && max == int.MaxValue && container is not null &&
                         IsUnboundedPurchaseItemSource(local) && AdmitsPurchaseItem(container) ||
@@ -3409,6 +3417,9 @@ internal sealed partial class NativeDecimalSchema
         if (plan.boundedStringTable)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
                 ScalarSequenceOccurrenceLimit * plan.Children[0].Container!.AttributeUses.Length);
+        if (plan.StrictSuffix?.NamespaceConstraint.IsSkip == true &&
+            plan.Children is [{ MaxOccurs: int.MaxValue }, ..])
+            return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
         var depthLimit = plan.boundedDeepSequence ? 5 : 4;
         foreach (var child in plan.Children)

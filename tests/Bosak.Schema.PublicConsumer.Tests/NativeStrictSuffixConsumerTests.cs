@@ -49,6 +49,7 @@
 //                      | Charles Korthout | 0.36  | 13-12-2026     | Verify source default interleave with an independently closed named empty child.          |
 //                      | Charles Korthout | 0.37  | 13-12-2026     | Verify finite named sequence lax suffix through both compilation routes and facades.      |
 //                      | Charles Korthout | 0.38  | 13-12-2026     | Verify finite named skip suffix and suppression of global lookup.                         |
+//                      | Charles Korthout | 0.39  | 14-12-2026     | Verify the unbounded leading skip suffix base and its shared child budget.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1249,6 +1250,40 @@ public sealed class NativeStrictSuffixConsumerTests
             </xs:schema>
             """;
         var xml = $"<o:doc xmlns:o='urn:owner'>{children}</o:doc>";
+        AssertNestedSequence(schema, xml, expected, catalog: false);
+        AssertNestedSequence(schema, xml, expected, catalog: true);
+    }
+
+    /// <summary>Assesses the unbounded leading particle of the original skip suffix base shape.</summary>
+    /// <param name="leadingCount">Number of required-particle occurrences to emit before the tail.</param>
+    /// <param name="tail">Optional local and suffix elements to append.</param>
+    /// <param name="expected">Expected assessment result on both compilation routes and facades.</param>
+    [Theory]
+    [InlineData(2, "<b/><c/><extra xmlns='http://open.com/'>42</extra>", "Valid")]
+    [InlineData(15, "<extra xmlns='http://open.com/'/>", "Valid")]
+    [InlineData(16, "", "Valid")]
+    [InlineData(16, "<extra xmlns='http://open.com/'/>", "Unsupported")]
+    [InlineData(0, "<b/>", "Invalid")]
+    [InlineData(1, "<b/><a/>", "Invalid")]
+    [InlineData(1, "<extra xmlns='http://open.com/'/><c/>", "Invalid")]
+    public void UnboundedNamedSequenceSkipSuffix(int leadingCount, string tail, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:complexType name="B">
+                <xs:openContent mode="suffix">
+                  <xs:any namespace="http://open.com/" processContents="skip"/>
+                </xs:openContent>
+                <xs:sequence>
+                  <xs:element name="a" maxOccurs="unbounded"/>
+                  <xs:element name="b" minOccurs="0"/>
+                  <xs:element name="c" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+              <xs:element name="doc" type="B"/>
+            </xs:schema>
+            """;
+        var xml = $"<doc>{string.Concat(Enumerable.Repeat("<a/>", leadingCount))}{tail}</doc>";
         AssertNestedSequence(schema, xml, expected, catalog: false);
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }

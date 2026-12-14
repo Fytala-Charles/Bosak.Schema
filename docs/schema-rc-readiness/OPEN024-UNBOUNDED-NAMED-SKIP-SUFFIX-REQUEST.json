@@ -1,0 +1,218 @@
+[
+  {
+    "id": "Open/open024/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a valid restriction: base has open content, derived has open content with stronger processContents -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"skip\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:restriction base=\"B\">\n        <xs:openContent mode=\"suffix\">\n          <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n        </xs:openContent>      \n        <xs:sequence>\n          <xs:element name=\"a\"/>\n        </xs:sequence>\n      </xs:restriction>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open024/open024.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>  \n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Open/open024/base-skip-original-sequence/direct",
+    "stage": "base-skip-original-sequence",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a valid restriction: base has open content, derived has open content with stronger processContents -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"skip\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n    \n\n<xs:element name=\"doc\" type=\"B\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "repeat-leading",
+        "instance": "<doc><a/><a/><b/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional-tail",
+        "instance": "<doc><a/><b/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-leading",
+        "instance": "<doc><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "suffix-valid",
+        "instance": "<doc><a/><extra xmlns=\"http://open.com/\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<doc><extra xmlns=\"http://open.com/\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-namespace",
+        "instance": "<doc><a/><extra xmlns=\"urn:outside\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "suffix-before-particle",
+        "instance": "<doc><extra xmlns=\"http://open.com/\"/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unbounded-skip-identity",
+        "instance": "<doc><a/><a/><b/><c/><extra xmlns='http://open.com/'>42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "shared-budget",
+        "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><extra xmlns='http://open.com/'/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "all-leading",
+        "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-budget",
+        "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><extra xmlns='http://open.com/'/></doc>",
+        "expected": "unsupported",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "leading-after-tail",
+        "instance": "<doc><a/><b/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "tail-after-suffix",
+        "instance": "<doc><a/><extra xmlns='http://open.com/'/><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Open/open024/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a valid restriction: base has open content, derived has open content with stronger processContents -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"skip\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:restriction base=\"B\">\n        <xs:openContent mode=\"suffix\">\n          <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n        </xs:openContent>      \n        <xs:sequence>\n          <xs:element name=\"a\"/>\n        </xs:sequence>\n      </xs:restriction>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open024/open024.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>  \n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Open/open024/base-skip-original-sequence/catalog",
+    "stage": "base-skip-original-sequence",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open024.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a valid restriction: base has open content, derived has open content with stronger processContents -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"skip\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n    \n\n<xs:element name=\"doc\" type=\"B\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "repeat-leading",
+        "instance": "<doc><a/><a/><b/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "optional-tail",
+        "instance": "<doc><a/><b/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-leading",
+        "instance": "<doc><b/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "suffix-valid",
+        "instance": "<doc><a/><extra xmlns=\"http://open.com/\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required",
+        "instance": "<doc><extra xmlns=\"http://open.com/\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-namespace",
+        "instance": "<doc><a/><extra xmlns=\"urn:outside\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "suffix-before-particle",
+        "instance": "<doc><extra xmlns=\"http://open.com/\"/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "unbounded-skip-identity",
+        "instance": "<doc><a/><a/><b/><c/><extra xmlns='http://open.com/'>42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "shared-budget",
+        "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><extra xmlns='http://open.com/'/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "all-leading",
+        "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "over-budget",
+        "instance": "<doc><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><a/><extra xmlns='http://open.com/'/></doc>",
+        "expected": "unsupported",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "leading-after-tail",
+        "instance": "<doc><a/><b/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "tail-after-suffix",
+        "instance": "<doc><a/><extra xmlns='http://open.com/'/><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

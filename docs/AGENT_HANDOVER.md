@@ -1,8 +1,8 @@
 ## Current handover
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
-The open024 finite lax suffix checkpoint was pushed as `f53c0bee4e5cc0212ee02ea7f39b90c049922af7`. The local finite skip suffix skips global lookup and retains the original named sequence. Next, qualify the unbounded required leading particle and finite optional tail. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
+The open024 finite skip suffix checkpoint was pushed as `9f642c8be98536eb22576696febc55e090736519`. The local unbounded skip base preserves the original leading bound and shares the existing 16-child cap with its tail and suffix. Next, isolate the derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

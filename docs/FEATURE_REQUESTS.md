@@ -1,3 +1,7 @@
+## Unbounded leading particle on a named skip suffix base - 14 December 2026
+
+The isolated original `open024` base sequence with a skip suffix assesses on both compilation routes and facades. The unchanged derived fixture awaits the restriction. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
 ## Explicit skip suffix on a finite named sequence - 13 December 2026
 
 The finite named skip suffix control of `open024` assesses on both compilation routes and facades. The original fixture awaits unbounded leading particle support and the derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)

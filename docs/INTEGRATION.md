@@ -1,3 +1,7 @@
+## Unbounded leading particle on a named skip suffix base - 14 December 2026
+
+The bounded named skip suffix owner can have one required unbounded leading anyType particle followed by optional singleton particles. The 16-child assessment capacity applies across leading occurrences, the optional tail and the suffix. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
 ## Explicit skip suffix on a finite named sequence - 13 December 2026
 
 The bounded finite named owner accepts an explicit skip suffix. A matching text-only suffix leaf receives no governing declaration, even when its expanded name matches a global element. The suffix namespace constraint and required particle prefix still apply. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
