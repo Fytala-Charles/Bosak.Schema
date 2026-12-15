@@ -1,3 +1,7 @@
+## Conditional assertions on repeated integer records - 15 December 2026
+
+A named extension retains three required positive integer particles from its concrete base and adds a fourth. The compiler binds conditional equality checks to field positions. Assessment selects the type for each record and compares typed integer values after checking sequence order. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
 ## Unconstrained simple content and floating alternatives - 15 December 2026
 
 Unconstrained anySimpleType retains its canonical component and projects preserved text as untypedAtomic. A simple content extension keeps its own governing type. Named floating restrictions share the inherited attribute and select the first matching lexical test separately for each occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)

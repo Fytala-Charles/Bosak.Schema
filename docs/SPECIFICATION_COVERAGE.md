@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions match all 35 and 43 cases in the regression suites. In the unchanged 37-case exploratory sample, .68 matches 28 cases, .67 matched 27 and signed beta.11 matched two. The other 9 cases on .68 return Unsupported. These targeted samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+Both sessions match all 35 and 43 cases in the regression suites. In the unchanged 37-case exploratory sample, .69 matches 29 cases, .68 matched 28 and signed beta.11 matched two. The other 8 cases on .69 return Unsupported. These targeted samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

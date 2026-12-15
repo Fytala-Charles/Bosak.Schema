@@ -239,6 +239,7 @@
 //                      | Charles Korthout | 0.223 | 15-12-2026     | Assess required nested integer groups with independent suffixes and a shared value limit. |
 //                      | Charles Korthout | 0.224 | 15-12-2026     | Select anonymous extensions on repeated records and bound their combined leaf count.     |
 //                      | Charles Korthout | 0.225 | 15-12-2026     | Select named floating restrictions from exact string attribute values.                   |
+//                      | Charles Korthout | 0.226 | 15-12-2026     | Compile concrete integer extensions with attribute alternatives and typed comparisons.   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -809,10 +810,28 @@ internal sealed partial class NativeDecimalSchema
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
+        var integerRecord = FindIntegerRecord();
         var recordUse = FindRecordUse();
         var floatingUse = FindFloatingUse();
         var alternativeUse = floatingUse ?? FindAlternativeUse();
         var alternativeBase = alternativeUse is null ? null : ResolveTypeName(alternativeUse);
+
+        (XElement Basis, XElement Use)? FindIntegerRecord()
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                definitions.Count is < 1 or > 2 || Elements(schema).Count != definitions.Count + 1 ||
+                declarations is not [var entry] || Elements(entry) is not [var owner] || owner.Name != Xs + "complexType" ||
+                Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var use] || use.Name != Xs + "element" || use.Attribute("type") is null ||
+                !definitions.TryGetValue(ResolveTypeName(use), out _) ||
+                definitions.Values.Where(IntegerRecordBase).ToArray() is not [var basis])
+                return null;
+            if (definitions.Count == 1 && Collapse((string?)use.Attribute("maxOccurs") ?? "") != "unbounded")
+                return null;
+            if (definitions.Count == 2 && definitions.Values.Single(t => t != basis).Element(Xs + "complexContent")?.Element(Xs + "extension") is null)
+                return null;
+            return (basis, use);
+        }
 
         XElement? FindRecordUse()
         {
@@ -1677,6 +1696,9 @@ internal sealed partial class NativeDecimalSchema
                 return mixedLax;
             }
 
+            if (integerRecord is { } integerModel)
+                return CompileIntegerRecord(complex, root, integerModel.Basis, integerModel.Use);
+
             if (recordUse is not null)
                 return CompileRecordSequence(complex, root, recordUse);
 
@@ -1698,6 +1720,73 @@ internal sealed partial class NativeDecimalSchema
             var plan = ApplyDefaultAttributeUses(complex, ComplexCore(complex, root), apply, cancellationToken);
             NestedBudget(plan, cancellationToken);
             return plan;
+        }
+
+        NativeDecimalSchema CompileIntegerRecord(XElement complex, NativeDeclaration root, XElement basis, XElement use)
+        {
+            if (complex == basis)
+            {
+                Attributes(basis, "name");
+                var sequence = basis.Element(Xs + "sequence")!;
+                Attributes(sequence);
+                var attribute = basis.Element(Xs + "attribute")!;
+                Attributes(attribute, "name", "type", "use");
+                Require(Elements(attribute).Count == 0, "Record selector must be a bare string attribute.",
+                    NativeDecimalUnsupportedReason.Attributes);
+                var uses = CompileAttributes([attribute], targetNamespace, attributeForm, decimalType, stringType,
+                    booleanType, integerType, simple, cancellationToken);
+                return new NativeDecimalSchema(root, CompileParticles(Elements(sequence).ToArray()), [], limits)
+                    { NestedProfile = true, AttributeUses = uses };
+            }
+            if (complex.Parent == schema)
+            {
+                Attributes(complex, "name");
+                var content = Single(complex, "complexContent");
+                Attributes(content);
+                var extension = Single(content, "extension");
+                Attributes(extension, "base");
+                var baseName = ResolveTypeName(extension, "base");
+                var members = Elements(extension);
+                Require(definitions.GetValueOrDefault(baseName) == basis && members.Count is >= 1 and <= 3 &&
+                    members[0].Name == Xs + "sequence" && Elements(members[0]) is [var field] && PositiveField(field),
+                    "Expected a direct extension adding one positive integer.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Attributes(members[0]);
+                var inherited = Resolve(baseName);
+                var fields = inherited.Children.AddRange(CompileParticles(Elements(members[0]).ToArray()));
+                Require(fields.Select(child => child.ExpandedName).Distinct().Count() == fields.Length,
+                    "Record fields must be distinct.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var attribute = inherited.AttributeUses.Single().ExpandedName;
+                var rules = members.Skip(1).Select(a => BindConditionalFields(a, attribute, fields, assertionNamespace)).ToImmutableArray();
+                var derived = new NativeType(root.Type.Name, false, "", baseName: baseName, derivationBase: inherited.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, derived, 1, 1), fields, [], limits)
+                    { NestedProfile = true, AttributeUses = inherited.AttributeUses, conditionalEqualities = rules };
+            }
+
+            Attributes(complex);
+            Attributes(use.Parent!);
+            Attributes(use, "name", "type", "maxOccurs");
+            var maximum = SequenceMaximum(use, true);
+            Require(maximum >= 1, "Expected a positive record maximum.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var fallback = Resolve(ResolveTypeName(use));
+            var selector = fallback.AttributeUses.Single().ExpandedName;
+            ImmutableArray<NativeLocalTypeAlternative> table = [];
+            if (Elements(use).Count != 0)
+            {
+                var alternative = Single(use, "alternative");
+                Attributes(alternative, "test", "type");
+                var test = (string?)alternative.Attribute("test") ?? "";
+                Require(test.Length <= 256 && Elements(alternative).Count == 0 && alternative.Attribute("type") is not null,
+                    "Expected one named record alternative.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                var branch = Resolve(ResolveTypeName(alternative));
+                Require(ReferenceEquals(branch.Root.Type.DerivationBase, fallback.Root.Type),
+                    "Alternative must directly extend the declared type.", NativeDecimalUnsupportedReason.ValueType);
+                var terms = test.Split(" or ", StringSplitOptions.None);
+                Require(terms.Length is 1 or 2, "Expected one or two record tests.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                table = terms.Select(term => new NativeLocalTypeAlternative(RecordLiteral(term, selector), branch)).ToImmutableArray();
+            }
+            var record = ElementDeclaration(use, Name(use), fallback.Root.Type, 1, maximum, "", fallback, table);
+            return new NativeDecimalSchema(root, [record], [], limits)
+                { NestedProfile = true, repeatedRecordOwner = true, lexicalSelector = selector };
         }
 
         NativeDecimalSchema CompileRecordSequence(XElement complex, NativeDeclaration root, XElement use)
@@ -4886,6 +4975,7 @@ internal sealed partial class NativeDecimalSchema
         plan.AssessRootStringTuple(nodes, cancellationToken);
         if (plan.assertEvenIntegerChild)
             Check(states[^1].IntegerValue is { IsEven: true }, "Integer parity assertion evaluated false.");
+        if (!plan.conditionalEqualities.IsEmpty) plan.CheckConditionalFields(element, containerIndex + 1, states);
         plan.AssessStructuralAssertions(element, cancellationToken);
     }
 }

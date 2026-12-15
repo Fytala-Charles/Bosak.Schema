@@ -1,3 +1,7 @@
+## Conditional assertions on repeated integer records - 15 December 2026
+
+Local .69 matches typeAlternatives_001. Seven of eight selected type alternative instances now match. The remaining eight unsupported instances cover s3_12ii02 and seven key references. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
 ## Unconstrained simple content and floating alternatives - 15 December 2026
 
 Local .68 matches s3_12v04. Six of eight selected type alternative instances now match. The remaining nine unsupported instances cover two type alternatives and seven key references. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)

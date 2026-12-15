@@ -1,3 +1,7 @@
+## Conditional assertions on repeated integer records - 15 December 2026
+
+Unpublished .69 accepts a no-namespace sequence of three-field positive integer records with a required string attribute. A single alternative may test one or two exact attribute values to select a named extension with a fourth field. Up to two conditional assertions can compare fields for equality. The shared document limit is 16 values. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
 ## Unconstrained simple content and floating alternatives - 15 December 2026
 
 Unpublished .68 accepts unconstrained anySimpleType text and simple content extensions with one optional unqualified string attribute. A bounded local sequence can select named restrictions to float or double by exact equality on that attribute. Missing selectors, trailing spaces and case differences retain the fallback when no test matches. Direct value constraints and instance overrides remain outside this profile. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
