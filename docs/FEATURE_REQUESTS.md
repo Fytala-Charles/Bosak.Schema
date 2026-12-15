@@ -1,3 +1,7 @@
+## String and integer assertions - 15 December 2026
+
+The local .78 candidate matches assert_011 and assert_004. Next isolate flag values and positive child counts in assert_010, then required skip wildcards and descendant exclusions in assert009. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
 ## Integer content and repeated type selection - 15 December 2026
 
 The local .77 candidate matches both assert_014 and typeAlternatives_002. The next assertion cases are string equality with a default XPath namespace in assert_011 and two simultaneous rules for customer IDs and plan prices in assert_004. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)

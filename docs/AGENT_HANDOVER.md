@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.78` on `feature/inline-lax-suffix` uses base `28b9a96aa7d924e78df9802e152b58f3decdd052`. String and integer assertions bring the 36-instance review to 21 matches, retaining all 115 frozen regression instances. All 34,408 source tests and 31,983 overlapping package tests passed. Next review CompileFiniteSequenceAssertion for assert_010, then required skip wildcards for assert009. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
+## Integer content and repeated type selection checkpoint
+
 Unpublished `0.56.0-beta.11.77` on `feature/inline-lax-suffix` uses base `c04c4f56377394c89977e50e16367c2290242b46`. Integer content and repeated type selection bring the 36-instance review to 19 matches, retaining all 115 frozen regression instances. All 34,374 source tests and 31,949 overlapping package tests passed. Next review the decimal operand fallback for assert_011 and assert_004. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
 
 ## Temporal and chapter defaults checkpoint

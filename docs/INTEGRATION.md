@@ -1,3 +1,7 @@
+## String and integer assertions - 15 December 2026
+
+Unpublished .78 accepts literal equality on string(child) for a single xs:string declaration with at most one occurrence. It also supports starts-with on an unqualified local xs:string attribute without a default or fixed value. Prefix comparisons are case sensitive. Missing attributes supply an empty string. For a required xs:string child followed by a required xs:integer child, assertions can combine string and integer equality with the `and` and `or` operators. The existing 512-character expression limit applies. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
 ## Integer content and repeated type selection - 15 December 2026
 
 Unpublished .77 supports a named xs:int extension with one optional local int attribute, including the supported inline assertion restriction, or a required global string attribute reference. A repeated local xs:anyType element can select three named int, decimal and string extensions with literal equality tests on a shared required string attribute and a final xs:error. Missing and unknown selectors are invalid. Declared maxima still apply. More than 16 occurrences of an unbounded particle return Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)

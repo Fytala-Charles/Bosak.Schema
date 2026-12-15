@@ -1,3 +1,7 @@
+## String and integer assertions - 15 December 2026
+
+The finite sequence compiler resolves the child in string(child) using the assertion namespace context. An empty selection produces an empty string. A prefix test reads the original unqualified attribute after normal attribute validation. The existing logical expression parser compares integer values exactly for a required string and integer pair. Each assertion must pass. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
 ## Integer content and repeated type selection - 15 December 2026
 
 A named xs:int extension retains separate validators for its text and attribute. For repeated alternatives the compiler checks that all three branches reference the same required global string attribute. Assessment uses its lexical value on each child to select the first matching branch. An unmatched selector reaches xs:error. A failed conversion in a selected branch invalidates the element. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)

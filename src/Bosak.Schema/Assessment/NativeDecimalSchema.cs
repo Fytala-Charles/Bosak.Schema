@@ -174,6 +174,7 @@
 //                      | Charles Korthout | 1.133 | 15-12-2026     | Compare exact integer children and assess Boolean-selected positive integer extensions.  |
 //                      | Charles Korthout | 1.134 | 15-12-2026     | Project unconstrained anySimpleType text and compile string selector extensions.         |
 //                      | Charles Korthout | 1.135 | 15-12-2026     | Compile a local int attribute or a required global string use on named int content.      |
+//                      | Charles Korthout | 1.136 | 15-12-2026     | Bind direct string operands and singleton integer comparisons for finite sequences.      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -630,6 +631,14 @@ internal sealed partial class NativeDecimalSchema
 
         var assertionNames = children.Where(c => !c.Type.IsBoolean && !c.Type.IsInteger && !c.Type.IsDate && c.Type.CalendarKind is null && c.Type.InterchangeKind is null && !c.Type.IsCompound && !c.Type.IsUri && c.Type.FloatingKind is null && c.Type.DurationKind is null && c.Type.GregorianKind is null).Select(c => c.ExpandedName.ToString()).ToHashSet(StringComparer.Ordinal);
         var stringNames = stringType is null ? null : children.Where(c => c.Type.IsString).Select(c => c.ExpandedName.ToString()).ToHashSet(StringComparer.Ordinal);
+        string? integerName = null;
+        if (stringType is not null && integerType is not null && children.Count == 2 &&
+            children.All(c => c.MinOccurs == 1 && c.MaxOccurs == 1 && c.ValueConstraint is null) &&
+            ReferenceEquals(children[0].Type, stringType) && ReferenceEquals(children[1].Type, integerType))
+        {
+            integerName = children[1].ExpandedName.ToString();
+            assertionNames.Add(integerName);
+        }
         var structuralPlans = CompileStructuralAssertions(assertionMembers.Where(IsStructuralAssertion), targetNamespace, assertionNamespace, cancellationToken);
         var plans = ImmutableArray.CreateBuilder<NativeDecimalAssertion>();
         foreach (var assertion in assertionMembers.Where(a => !IsStructuralAssertion(a)))
@@ -648,8 +657,38 @@ internal sealed partial class NativeDecimalSchema
                     "Expected a singleton integer child compared with an integer literal.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 assertionNames.Add(child.ExpandedName.ToString());
             }
+            if (stringType is not null && expression!.Length <= 512 && !hasStrictSuffix &&
+                StringCallPattern.Match(expression) is { Success: true } call)
+            {
+                var quoted = call.Groups["literal"].Value;
+                var delimiter = quoted[0].ToString();
+                var literal = quoted[1..^1].Replace(delimiter + delimiter, delimiter, StringComparison.Ordinal);
+                if (call.Groups["attribute"].Success)
+                {
+                    var name = call.Groups["attribute"].Value;
+                    Require(attributeUses.Any(use => use.Name == name && use.NamespaceUri == "" &&
+                        ReferenceEquals(use.Type, stringType) && use.ValueConstraint is null &&
+                        ReferenceEquals(use, use.CanonicalDeclaration)),
+                        "Expected an unconstrained local string attribute.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    plans.Add(NativeDecimalAssertion.AttributePrefix(name, literal));
+                }
+                else
+                {
+                    Require(children.Count == 1 && children[0].MaxOccurs == 1 && children[0].ValueConstraint is null &&
+                        ReferenceEquals(children[0].Type, stringType),
+                        "Expected one singleton string declaration.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    var token = call.Groups["child"].Value;
+                    var colon = token.IndexOf(':');
+                    Require(colon < 0 || assertion.GetNamespaceOfPrefix(token[..colon]) is not null,
+                        "Unbound assertion prefix.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    // A bound name in a different namespace selects nothing. string(()) is the empty string.
+                    plans.Add(NativeDecimalAssertion.ChildStringEquals(
+                        ResolveAssertionName(assertion, token, defaultNamespace, assertionNames), literal));
+                }
+                continue;
+            }
             plans.Add(NativeDecimalAssertion.Compile(expression!, assertionNames, limits,
-                name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames));
+                name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames, integerName));
         }
 
         return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
@@ -1148,6 +1187,8 @@ internal sealed partial class NativeDecimalSchema
             foreach (var assertion in selected.assertions)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                if (assertion.PrefixAttribute is { } name)
+                    strings["@" + name] = [(string?)root.Attribute(name) ?? ""];
                 Check(assertion.Evaluate(values, strings), "Assertion evaluated false.");
             }
 
@@ -1352,6 +1393,14 @@ internal sealed partial class NativeDecimalSchema
         Require(form is "qualified" or "unqualified", "Element form is outside the admitted profile.", NativeDecimalUnsupportedReason.Namespace);
         return form;
     }
+
+    private const string AssertionLiteral = """(?<literal>'(?:[^']|'')*'|"(?:[^"]|"")*")""";
+    private const string AssertionLocalName = @"[A-Za-z_][A-Za-z0-9._-]*";
+    private static readonly Regex StringCallPattern = new(
+        @"\A[ \t\r\n]*(?:string[ \t\r\n]*\([ \t\r\n]*(?<child>(?:" + AssertionLocalName + ":)?" + AssertionLocalName +
+        @")[ \t\r\n]*\)[ \t\r\n]*=[ \t\r\n]*" + AssertionLiteral +
+        @"|starts-with[ \t\r\n]*\([ \t\r\n]*@(?<attribute>" + AssertionLocalName + @")[ \t\r\n]*,[ \t\r\n]*" + AssertionLiteral + @"[ \t\r\n]*\))[ \t\r\n]*\z",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
 
     private static string AssertionNamespace(XElement element, string targetNamespace, string inherited)
     {
