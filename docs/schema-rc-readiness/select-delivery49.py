@@ -42,19 +42,23 @@ def main():
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--review87", action="store_true", help="Exclude all nine samples through Follow-up 73")
     mode.add_argument("--review", action="store_true", help="Exclude all eight samples through Follow-up 61")
     mode.add_argument("--follow-up", action="store_true", help="Select an independent sample after Delivery 49")
     args = parser.parse_args()
     strata_features, salt, prior_count = FEATURES, "delivery49", "six"
     extra = []
-    if args.follow_up or args.review:
+    if args.follow_up or args.review or args.review87:
         extra.append("docs/schema-rc-readiness/DELIVERY49-MANIFEST.json")
         strata_features = ("override", "assertion", "alternative", "openContent", "keyref")
         salt, prior_count = "followup61", "seven"
-    if args.review:
+    if args.review or args.review87:
         extra.append("docs/schema-rc-readiness/FOLLOWUP61-MANIFEST.json")
         strata_features = ("assert", "assertion", "alternative", "openContent", "keyref")
         salt, prior_count = "followup73", "eight"
+    if args.review87:
+        extra.append("docs/schema-rc-readiness/FOLLOWUP73-MANIFEST.json")
+        salt, prior_count = "followup87", "nine"
     up = args.upstream.resolve()
     repo = Path.cwd()
     git = ["git", "-c", f"safe.directory={up.as_posix()}", "-C", str(up)]

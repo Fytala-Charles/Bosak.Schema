@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions match all 115 frozen regression instances on unpublished .86. In the 36-instance review with the historical Unix epoch context, .86 matches 35, .85 matched 34 and signed beta.11 matched one. With a fixed assessment date of 1 January 2001 UTC, .86 matches all 36. Neither run returns Unsupported. Only d4_3_15ii11 differs because its assertion compares the assessment date with 12 December 2000. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+Both sessions pass the 151 frozen regression instances on unpublished .86. Follow-up 73 checks both recorded dates, including the documented epoch difference for d4_3_15ii11. The fresh 41-instance review yields four matches and 37 Unsupported on both .86 and signed beta.11. These samples do not estimate overall conformance. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Retain all 43 original Delivery 49 cases and pin both inputs.                            |
 //                      | Charles Korthout | 0.3   | 15-12-2026     | Pin both Follow-up 61 inputs and require all 37 original verdicts.                        |
+//                      | Charles Korthout | 0.4   | 15-12-2026     | Pin Follow-up 73 inputs and replay all 36 instances at both recorded dates.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Security.Cryptography;
@@ -119,7 +120,39 @@ public sealed class BroaderSampleTests
     [MemberData(nameof(FollowUpCases))]
     public void FollowUpBothSessions(string id, string expected) => Assess(FollowUpRequest, id, expected);
 
-    private static void Assess(JsonElement request, string id, string expected)
+    private static readonly JsonElement ReviewRequest =
+        JsonSerializer.Deserialize<JsonElement>(Read("FOLLOWUP73-REQUEST.json", "SequenceBudgets"));
+
+    /// <summary>Enumerates the original Follow-up 73 instances and expected outcomes.</summary>
+    public static IEnumerable<object[]> ReviewCases =>
+        ManifestCases(Read("FOLLOWUP73-MANIFEST.json", "SequenceBudgets"));
+
+    /// <summary>Checks the full Follow-up 73 selection and closed catalogs.</summary>
+    [Fact]
+    public void FrozenReviewInputs()
+    {
+        Assert.Equal("1B81A515D779F7F1D5DE10467DBA4D264C5D33E4F843251275288BC9B83EEE81",
+            Convert.ToHexString(SHA256.HashData(Read("FOLLOWUP73-REQUEST.json", "SequenceBudgets"))));
+        Assert.Equal("6116DD01E288B056EBBF65C574BEB99660672B0A1C362A0E6D84DFD528F96FDB",
+            Convert.ToHexString(SHA256.HashData(Read("FOLLOWUP73-MANIFEST.json", "SequenceBudgets"))));
+        CheckIds(ReviewRequest, ReviewCases, 30, 36);
+    }
+
+    /// <summary>Requires the W3C verdict at the fixed 2001 date and preserves the historical epoch replay.</summary>
+    /// <param name="id">Original case identifier.</param>
+    /// <param name="expected">Unmodified validity from the selection manifest.</param>
+    [Theory]
+    [MemberData(nameof(ReviewCases))]
+    public void ReviewBothSessions(string id, string expected)
+    {
+        Assess(ReviewRequest, id, expected, new DateTimeOffset(2001, 1, 1, 0, 0, 0, TimeSpan.Zero));
+        // current-date() le @date holds at the epoch for the supplied date of 12 December 2000.
+        var epochOutcome = id == "assertion/d4_3_15ii11/d4_3_15ii11i" ? NativeSchemaOutcome.Valid : (NativeSchemaOutcome?)null;
+        Assess(ReviewRequest, id, expected, DateTimeOffset.UnixEpoch, epochOutcome);
+    }
+
+    private static void Assess(JsonElement request, string id, string expected,
+        DateTimeOffset? instant = null, NativeSchemaOutcome? contextOutcome = null)
     {
         var (group, test) = request.EnumerateArray()
             .SelectMany(g => g.GetProperty("cases").EnumerateArray(), (g, c) => (g, c))
@@ -132,7 +165,7 @@ public sealed class BroaderSampleTests
             _ => throw new InvalidDataException(expected)
         };
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
-        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        var context = new NativeSchemaAssessmentContext(instant ?? DateTimeOffset.UnixEpoch, 0);
         var root = group.GetProperty("rootUri").GetString()!;
         var catalog = group.GetProperty("documents").Deserialize<Dictionary<string, string>>()!;
         var xml = test.GetProperty("instance").GetString()!;
@@ -146,7 +179,7 @@ public sealed class BroaderSampleTests
         using var scalarValue = scalarResult.Value;
         var nodeResult = nodeSession!.Assess(xml, context);
         using var nodeValue = nodeResult.Value;
-        Assert.Equal(outcome, scalarResult.Outcome);
-        Assert.Equal(outcome, nodeResult.Outcome);
+        Assert.Equal(contextOutcome ?? outcome, scalarResult.Outcome);
+        Assert.Equal(contextOutcome ?? outcome, nodeResult.Outcome);
     }
 }

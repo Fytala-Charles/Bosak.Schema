@@ -1,6 +1,10 @@
+## Independent XSD 1.1 review - 15 December 2026
+
+The regression suite now checks 151 instances. The fresh sample has 37 unsupported instances. Start with strict date comparisons against current-date(), then closed and empty open-content restrictions and temporal type alternatives. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
+
 ## Repeated string rows and catalog extension - 15 December 2026
 
-The local .86 candidate matches idH028 and all 36 reviewed instances at the fixed 2001 assessment date. The epoch replay retains one date-dependent difference. Next review the 36 cases for regression coverage and select a fresh pinned sample outside the current set. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+The local .86 candidate matches idH028 and all 36 reviewed instances at the fixed 2001 assessment date. The epoch replay retains one date-dependent difference. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
 
 ## Integer keys on qualified rows - 15 December 2026
 

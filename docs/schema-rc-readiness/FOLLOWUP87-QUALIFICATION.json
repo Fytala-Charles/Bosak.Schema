@@ -1,0 +1,69 @@
+{
+  "sourceBase": "2d6c0516ac215d06a14ea1f5a855d2a635dc07be",
+  "productionChanges": false,
+  "unpublished": true,
+  "package": "Bosak.Schema.0.56.0-beta.11.86.nupkg",
+  "packageSha256": "38cf6bc85a1ab917f888567dc2ed566275c338a7d8940c37665fe638d8af6f8e",
+  "schemaAssemblySha256": "77058e5b0016de737fc9efae0e9f0a084d7270818752591a159632fa76b99821",
+  "signedDllSha256": "d3f61c6911870400f1b9687d594e1c5fb71db846ee6f2f0e58b4276727fd8d33",
+  "publicCallerSha256": "7bae95af0451bd564290c50c1b1b0ae1078c8961465af290e86c7b928f555832",
+  "priorReceiptSha256": "98b8ba64fcf2ba027e2384805b08043c535a5a227d50ed5481ff3b2c736feb52",
+  "sourceTests": {
+    "internal": 2425,
+    "public": 32259,
+    "total": 34684
+  },
+  "packageConsumerTests": {
+    "total": 32259,
+    "priorNamesRetained": 32222,
+    "added": 37
+  },
+  "frozen": {
+    "previousInstances": 115,
+    "addedInstances": 36,
+    "instances": 151,
+    "followUp73": {
+      "requestSha256": "1b81a515d779f7f1d5de10467dba4d264c5d33e4f843251275288bc9b83eee81",
+      "manifestSha256": "6116dd01e288b056ebbf65c574beb99660672b0a1c362a0e6d84dfd528f96fdb",
+      "matched2001": 36,
+      "matchedEpoch": 35,
+      "epochDifference": "assertion/d4_3_15ii11/d4_3_15ii11i"
+    }
+  },
+  "review": {
+    "revision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+    "excludedSamples": 9,
+    "verifiedGitBlobs": 83,
+    "groups": 30,
+    "instances": 41,
+    "contexts": [
+      "1970-01-01T00:00:00Z",
+      "2001-01-01T00:00:00Z"
+    ],
+    "implicitTimezoneMinutes": 0,
+    "localAndSignedPublicResultsIdentical": true,
+    "dateDifferences": 0,
+    "matched": 4,
+    "unsupported": 37,
+    "localAssemblyUnsupported": 6,
+    "localCompileUnsupportedAfterAssembly": 31,
+    "mismatches": 0,
+    "errors": 0,
+    "probes": {
+      "context": "2001-01-01T00:00:00Z",
+      "cases": 98,
+      "matched": 34,
+      "unsupported": 64,
+      "mismatches": 0
+    }
+  },
+  "filesSha256": {
+    "FOLLOWUP87-MANIFEST.json": "aa284bf1b2a0754a070a37f32f4be6478afeea96a9ba198f54b773ad06e4f618",
+    "FOLLOWUP87-PROBE-RESULTS.json": "daca725e0bc3a9e758f415a76129a43b6ca1dee754f97bcb78ac4aec26bfa46f",
+    "FOLLOWUP87-PROBES.json": "09cb84055e50e437545c961e8eaf256eaec572016a7315f9697882f486ddeac3",
+    "FOLLOWUP87-REPLAY.json": "fa67addd2f57a1b52723021a1bb783a5b2439913ef8f6736a234efef931a52d8",
+    "FOLLOWUP87-REQUEST.json": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "FOLLOWUP87-SIGNED.json": "2314575418135bea2fce80a5d08b61e20531f071a6505fc8cc4069d59930ecb1"
+  },
+  "selectorLfSha256": "b6166c3e9f54819609a14745f68e17b72c20e261584d9298ae0f170312e89125"
+}

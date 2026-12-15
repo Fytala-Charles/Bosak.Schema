@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Follow-up 87 on `feature/inline-lax-suffix` uses unchanged unpublished package `0.56.0-beta.11.86` from `2d6c0516ac215d06a14ea1f5a855d2a635dc07be`. The 151 frozen instances now include the 36 Follow-up 73 cases at both dates. All 34,684 source tests and 32,259 overlapping package tests passed. Signed beta.11 and .86 each match four of 41 fresh instances. All other 37 are Unsupported. Start with strict date assertion facets, preserve both recorded contexts and record adoption evidence before semantic changes. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
+
+## Repeated named string row checkpoint
+
 Unpublished `0.56.0-beta.11.86` on `feature/inline-lax-suffix` uses base `839b64ab5e9758f38ef8b336ad791185db234b1a`. All 115 regression instances remain. The review matches 35 of 36 at the Unix epoch and all 36 at 1 January 2001 UTC. All 34,647 source tests and 32,222 overlapping package tests passed. Next review the 36 cases for regression coverage and select a fresh pinned sample. Retain both assessment dates and record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
 
 ## Integer keys on qualified rows checkpoint

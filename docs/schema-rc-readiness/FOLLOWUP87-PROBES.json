@@ -1,0 +1,953 @@
+[
+  {
+    "id": "authored/followup87/open004-no-annotation",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open004-no-annotation.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open004-no-annotation.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- mode=\"none\" takes precedence over defaultOpenContent -->\n\n<xs:defaultOpenContent mode=\"suffix\">\n  \n  <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"none\"/>\n    <xs:sequence>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open004-no-annotation/invalid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open004-no-annotation/valid",
+        "instance": "<doc>\n  <a/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open004-no-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open004-no-default.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open004-no-default.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- mode=\"none\" takes precedence over defaultOpenContent -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"none\"/>\n    <xs:sequence>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open004-no-default/invalid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open004-no-default/valid",
+        "instance": "<doc>\n  <a/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open004-closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open004-closed.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open004-closed.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- mode=\"none\" takes precedence over defaultOpenContent -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    \n    <xs:sequence>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open004-closed/invalid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open004-closed/valid",
+        "instance": "<doc>\n  <a/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open031-no-annotation",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open031-no-annotation.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open031-no-annotation.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: derived type takes openContent from the base type ignoring\n     the defaultOpenContent when the type is empty and default open content does not apply to empty -->\n\n  <xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n    \n    <xs:any namespace=\"http://nonempty.com/\" processContents=\"lax\"/>\n  </xs:defaultOpenContent>\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"interleave\">\n       <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n      <xs:element name=\"d\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:extension base=\"B\">\n        <xs:openContent mode=\"none\"/>\n        <xs:sequence/>\n      </xs:extension>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open031-no-annotation/invalid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://closed.com/\">42</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open031-no-annotation/valid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open031-no-default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open031-no-default.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open031-no-default.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: derived type takes openContent from the base type ignoring\n     the defaultOpenContent when the type is empty and default open content does not apply to empty -->\n\n  \n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"interleave\">\n       <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n      <xs:element name=\"d\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:extension base=\"B\">\n        <xs:openContent mode=\"none\"/>\n        <xs:sequence/>\n      </xs:extension>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open031-no-default/invalid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://closed.com/\">42</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open031-no-default/valid",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open014-closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open014-closed.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open014-closed.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a valid restriction: base has open content, derived does not -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:restriction base=\"B\">\n        <xs:sequence>\n          <xs:element name=\"a\"/>\n        </xs:sequence>\n      </xs:restriction>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open014-closed/one",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open014-closed/extra",
+        "instance": "<doc><a/><e xmlns=\"http://open.com/\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open014-closed/twice",
+        "instance": "<doc><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open014-closed/omitted",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open014-suffix",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open014-suffix.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open014-suffix.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a valid restriction: base has open content, derived does not -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:restriction base=\"B\"><xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n        <xs:sequence>\n          <xs:element name=\"a\"/>\n        </xs:sequence>\n      </xs:restriction>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open014-suffix/one",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open014-suffix/extra",
+        "instance": "<doc><a/><e xmlns=\"http://open.com/\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open014-suffix/twice",
+        "instance": "<doc><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open014-suffix/omitted",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open020-plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open020-plain.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open020-plain.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- valid restriction: derived allows interleaved open content, base only allows suffixed,\n     but it makes no difference when content model is empty -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>       \n    <xs:sequence>\n      <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:restriction base=\"B\">\n        <xs:openContent mode=\"interleave\">\n          <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n        </xs:openContent>      \n        <xs:sequence/>\n      </xs:restriction>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open020-plain/none",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open020-plain/extra",
+        "instance": "<doc><e xmlns=\"http://open.com/\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open020-plain/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open020-plain/text",
+        "instance": "<doc>t</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/open020-mixed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/open020-mixed.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/open020-mixed.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- valid restriction: derived allows interleaved open content, base only allows suffixed,\n     but it makes no difference when content model is empty -->\n\n  <xs:complexType name=\"B\" mixed=\"true\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>       \n    <xs:sequence>\n      <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\" mixed=\"true\">\n    <xs:complexContent>\n      <xs:restriction base=\"B\">\n        <xs:openContent mode=\"interleave\">\n          <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n        </xs:openContent>      \n        <xs:sequence/>\n      </xs:restriction>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/open020-mixed/none",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open020-mixed/extra",
+        "instance": "<doc><e xmlns=\"http://open.com/\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open020-mixed/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/open020-mixed/text",
+        "instance": "<doc>t</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-scalar-plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-scalar-plain.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-scalar-plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-scalar-plain/lt",
+        "instance": "<r>2000-12-31</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-scalar-plain/eq",
+        "instance": "<r>2001-01-01</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-scalar-plain/gt",
+        "instance": "<r>2001-01-02</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-repeated-plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-repeated-plain.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-repeated-plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"d\" type=\"D\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-repeated-plain/lt",
+        "instance": "<r><d>2000-12-31</d></r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-repeated-plain/eq",
+        "instance": "<r><d>2001-01-01</d></r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-repeated-plain/gt",
+        "instance": "<r><d>2001-01-02</d></r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-list-plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-list-plain.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-list-plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:attribute name=\"a\"><xs:simpleType><xs:list itemType=\"D\"/></xs:simpleType></xs:attribute></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-list-plain/lt",
+        "instance": "<r a=\"2000-12-31 2000-12-31\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-list-plain/eq",
+        "instance": "<r a=\"2001-01-01 2001-01-01\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-list-plain/gt",
+        "instance": "<r a=\"2001-01-02 2001-01-02\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-union-plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-union-plain.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-union-plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:simpleType><xs:union memberTypes=\"xs:int D\"/></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-union-plain/lt",
+        "instance": "<r>2000-12-31</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-union-plain/eq",
+        "instance": "<r>2001-01-01</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-union-plain/gt",
+        "instance": "<r>2001-01-02</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-scalar-lt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-scalar-lt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-scalar-lt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value lt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-scalar-lt/lt",
+        "instance": "<r>2000-12-31</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-scalar-lt/eq",
+        "instance": "<r>2001-01-01</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-scalar-lt/gt",
+        "instance": "<r>2001-01-02</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-repeated-lt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-repeated-lt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-repeated-lt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value lt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"d\" type=\"D\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-repeated-lt/lt",
+        "instance": "<r><d>2000-12-31</d></r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-repeated-lt/eq",
+        "instance": "<r><d>2001-01-01</d></r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-repeated-lt/gt",
+        "instance": "<r><d>2001-01-02</d></r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-list-lt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-list-lt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-list-lt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value lt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:attribute name=\"a\"><xs:simpleType><xs:list itemType=\"D\"/></xs:simpleType></xs:attribute></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-list-lt/lt",
+        "instance": "<r a=\"2000-12-31 2000-12-31\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-list-lt/eq",
+        "instance": "<r a=\"2001-01-01 2001-01-01\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-list-lt/gt",
+        "instance": "<r a=\"2001-01-02 2001-01-02\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-union-lt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-union-lt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-union-lt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value lt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:simpleType><xs:union memberTypes=\"xs:int D\"/></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-union-lt/lt",
+        "instance": "<r>2000-12-31</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-union-lt/eq",
+        "instance": "<r>2001-01-01</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-union-lt/gt",
+        "instance": "<r>2001-01-02</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-scalar-gt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-scalar-gt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-scalar-gt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value gt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-scalar-gt/lt",
+        "instance": "<r>2000-12-31</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-scalar-gt/eq",
+        "instance": "<r>2001-01-01</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-scalar-gt/gt",
+        "instance": "<r>2001-01-02</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-repeated-gt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-repeated-gt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-repeated-gt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value gt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:sequence><xs:element name=\"d\" type=\"D\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-repeated-gt/lt",
+        "instance": "<r><d>2000-12-31</d></r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-repeated-gt/eq",
+        "instance": "<r><d>2001-01-01</d></r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-repeated-gt/gt",
+        "instance": "<r><d>2001-01-02</d></r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-list-gt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-list-gt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-list-gt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value gt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:complexType><xs:attribute name=\"a\"><xs:simpleType><xs:list itemType=\"D\"/></xs:simpleType></xs:attribute></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-list-gt/lt",
+        "instance": "<r a=\"2000-12-31 2000-12-31\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-list-gt/eq",
+        "instance": "<r a=\"2001-01-01 2001-01-01\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-list-gt/gt",
+        "instance": "<r a=\"2001-01-02 2001-01-02\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/date-union-gt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/date-union-gt.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/date-union-gt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"D\"><xs:restriction base=\"xs:date\"><xs:assertion test=\"$value gt current-date()\"/></xs:restriction></xs:simpleType><xs:element name=\"r\"><xs:simpleType><xs:union memberTypes=\"xs:int D\"/></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/date-union-gt/lt",
+        "instance": "<r>2000-12-31</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-union-gt/eq",
+        "instance": "<r>2001-01-01</r>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/date-union-gt/gt",
+        "instance": "<r>2001-01-02</r>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTime-string-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTime-string-direct.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTime-string-direct.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTime-string-direct/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-string-direct/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-string-direct/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTime-string-alternative",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTime-string-alternative.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTime-string-alternative.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTime-string-alternative/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-string-alternative/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-string-alternative/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTime-string-repeated",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTime-string-repeated.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTime-string-repeated.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTime-string-repeated/zone",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-string-repeated/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-string-repeated/invalid",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTime-NCName-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTime-NCName-direct.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTime-NCName-direct.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-direct/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-direct/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-direct/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTime-NCName-alternative",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTime-NCName-alternative.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTime-NCName-alternative.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-alternative/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-alternative/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-alternative/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTime-NCName-repeated",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTime-NCName-repeated.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTime-NCName-repeated.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-repeated/zone",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-repeated/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTime-NCName-repeated/invalid",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTimeStamp-string-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTimeStamp-string-direct.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTimeStamp-string-direct.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-direct/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-direct/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-direct/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTimeStamp-string-alternative",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTimeStamp-string-alternative.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTimeStamp-string-alternative.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-alternative/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-alternative/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-alternative/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTimeStamp-string-repeated",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTimeStamp-string-repeated.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTimeStamp-string-repeated.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-repeated/zone",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-repeated/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-string-repeated/invalid",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTimeStamp-NCName-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTimeStamp-NCName-direct.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTimeStamp-NCName-direct.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-direct/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-direct/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-direct/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTimeStamp-NCName-alternative",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTimeStamp-NCName-alternative.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTimeStamp-NCName-alternative.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-alternative/zone",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-alternative/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-alternative/invalid",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup87/temporal-dateTimeStamp-NCName-repeated",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup87/temporal-dateTimeStamp-NCName-repeated.xsd",
+    "documents": {
+      "https://example.org/authored/followup87/temporal-dateTimeStamp-NCName-repeated.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='dateTime'\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-repeated/zone",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-repeated/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup87/temporal-dateTimeStamp-NCName-repeated/invalid",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
