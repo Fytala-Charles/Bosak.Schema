@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.6 | 27-11-2026     | Preserve original anonymous compound restriction bases and inherited facets.             |
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Report inherited facet presence for union membership checks                              |
 //                      | Charles Korthout | 0.8   | 15-12-2026     | Evaluate digit prefixes against the typed year of date and dateTime union members.       |
+//                      | Charles Korthout | 0.9   | 15-12-2026     | Check distinct typed integers per list and accept inert Saxon message metadata.          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -37,18 +38,23 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
     private static readonly Regex YearTest = new(
         """\A[ \t\r\n]*starts-with[ \t\r\n]*\([ \t\r\n]*string[ \t\r\n]*\([ \t\r\n]*\$value[ \t\r\n]*\)[ \t\r\n]*,[ \t\r\n]*(?:'(?<year>[0-9]{1,4})'|"(?<year>[0-9]{1,4})")[ \t\r\n]*\)[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private static readonly ImmutableArray<NativeAssertionLexer.Token> DistinctIntegerTest =
+        NativeAssertionLexer.Tokenize("count($value) eq count(distinct-values($value))").ToImmutableArray();
+    private static readonly XName SaxonMessage = XName.Get("message", "http://saxon.sf.net/");
+    private bool DistinctIntegers { get; init; }
     private string? YearPrefix { get; init; }
     private NativeCompoundFacets? Parent => parent;
     private readonly Dictionary<string,int> fixedLengths = new(StringComparer.Ordinal);
     private int Minimum => length ?? minimum ?? parent?.Minimum ?? 0;
     private int Maximum => length ?? maximum ?? parent?.Maximum ?? int.MaxValue;
     internal bool HasFacets => length is not null || minimum is not null || maximum is not null ||
-        YearPrefix is not null || !enumeration.IsEmpty || !patterns.IsEmpty || parent?.HasFacets == true;
+        DistinctIntegers || YearPrefix is not null || !enumeration.IsEmpty || !patterns.IsEmpty || parent?.HasFacets == true;
     private bool HasPatterns => !patterns.IsEmpty || parent?.HasPatterns == true;
     internal static NativeCompoundFacets Compile(XElement restriction, NativeType baseType, NativeNumericLimits limits,
         int maxCharacters, NativePatternCompilation compilation, XElement? inlineBase = null)
     {
         string? yearPrefix = null;
+        var distinctIntegers = false;
         int? length=null, minimum=null, maximum=null;
         var seen=new HashSet<string>(StringComparer.Ordinal);
         var fixedValues=new Dictionary<string,int>(StringComparer.Ordinal);
@@ -59,6 +65,18 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
             compilation.Check(); var name=facet.Name.LocalName;
             if (facet.Name == Xs + "assertion")
             {
+                if (baseType.ListItemType?.IsInteger == true)
+                {
+                    NativeDecimalSchema.Require(facet.Attributes().All(attribute => attribute.IsNamespaceDeclaration ||
+                        attribute.Name == "test" || attribute.Name == SaxonMessage),
+                        "Unsupported list assertion attribute.", NativeDecimalUnsupportedReason.Attributes);
+                    NativeDecimalSchema.Require(!distinctIntegers && NativeDecimalSchema.Elements(facet).Count == 0 &&
+                        NativeAssertionLexer.Tokenize((string?)facet.Attribute("test") ?? "").SequenceEqual(DistinctIntegerTest),
+                        "Expected one distinct-value count assertion on an integer list.",
+                        NativeDecimalUnsupportedReason.AssertionGrammar);
+                    distinctIntegers = true;
+                    continue;
+                }
                 NativeDecimalSchema.Attributes(facet, "test");
                 NativeDecimalSchema.Require(yearPrefix is null && baseType.IsUnion && baseType.UnionMembers.Length == 2 &&
                     baseType.UnionMembers.Any(t => t.IsDate && t.NamespaceUri == Xs.NamespaceName) &&
@@ -114,7 +132,7 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
         if(length is not null && (minimum is not null || maximum is not null) || minimum>maximum)Invalid("Inconsistent list length facets.");
         var parent=baseType.CompoundFacets;
         if(parent is not null && (length is { } exact && (exact<parent.Minimum||exact>parent.Maximum) || minimum is { } lo&&lo<parent.Minimum || maximum is { } hi&&hi>parent.Maximum))Invalid("List length widens base.");
-        var result=new NativeCompoundFacets(parent,length,minimum,maximum,entries.ToImmutable(),patterns.ToImmutable()) { YearPrefix = yearPrefix };
+        var result=new NativeCompoundFacets(parent,length,minimum,maximum,entries.ToImmutable(),patterns.ToImmutable()) { YearPrefix = yearPrefix, DistinctIntegers = distinctIntegers };
         if(result.Minimum>result.Maximum)Invalid("Empty list length interval.");
         foreach(var pair in fixedValues)result.fixedLengths.Add(pair.Key,pair.Value);
         return result;
@@ -123,6 +141,15 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
     internal bool Accepts(NativeElementState value,string text,NativePatternBudget budget)
     {
         budget.CompoundAttempt();
+        if (DistinctIntegers)
+        {
+            var seen = new HashSet<BigInteger>();
+            foreach (var item in value.Items)
+            {
+                budget.Tick();
+                if (item.IntegerValue is not { } number || !seen.Add(number)) return false;
+            }
+        }
         if (YearPrefix is not null)
         {
             // Midnight at 24:00:00 may advance into the next year.

@@ -1,3 +1,7 @@
+## Cast namespaces and integer list assertions - 15 December 2026
+
+String assertion binding uses the effective XPath default namespace for unprefixed casts. Explicit prefixes resolve at the facet. A restricted integer list can compare its count with the count of distinct values. The validator uses a fresh set of exact integer values for each list and charges each visited item to the existing evaluation budget. A Saxon message annotation on this assertion has no effect on evaluation. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
 ## Wildcard fields, string assertions and repeated interleave - 15 December 2026
 
 In a closed single-name table, the compiler resolves wildcard prefixes at the field and tests the resulting namespace against the row declaration. A foreign namespace yields no reference value. String assertion facets count Unicode code points and retain ancestor checks. For the bounded integer and date sequence, a reachable declared particle takes precedence over the local skip wildcard. After a declared date matches, later integer names are eligible for skip. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)

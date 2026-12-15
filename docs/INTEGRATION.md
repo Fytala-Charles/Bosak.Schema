@@ -1,3 +1,7 @@
+## Cast namespaces and integer list assertions - 15 December 2026
+
+Unpublished .75 accepts unprefixed `double` and `integer` targets in supported string cast assertions when the effective XPath default namespace is the XML Schema namespace. A facet can override the schema setting. Integer list restrictions can use `count($value) eq count(distinct-values($value))`. The list `2 02` fails because both spellings represent the same number. An empty list passes this assertion. The validator ignores the optional `saxon:message` attribute in `http://saxon.sf.net/` on this form. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
 ## Wildcard fields, string assertions and repeated interleave - 15 December 2026
 
 Unpublished .74 accepts child wildcards such as `child::*` and `p:*` in a closed string table with one possible child name. String assertions can require `string-length($value) gt N` or combine a negated suffix with an inclusive upper length bound. A named sequence of required integers followed by optional dates can interleave local skip leaves under a total limit of 16 children. A declared particle still validates its value when eligible. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)

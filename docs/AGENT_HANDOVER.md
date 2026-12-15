@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.75` on `feature/inline-lax-suffix` uses base `f3fd747a73b8c100e38b9d4b82357b2ee40a7169`. Cast namespaces and integer list uniqueness bring the 36-instance review to 13 matches, retaining all 115 regression instances. All 34,314 source tests and 31,889 overlapping package tests passed. Next investigate the explicit gYearMonth fallback in cta0014. For cta0009 isolate the single inherited selector owner, branch attributes and implicit fallback. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
+## Wildcard and string assertion checkpoint
+
 Unpublished `0.56.0-beta.11.74` on `feature/inline-lax-suffix` uses base `f61f43d5cbea5eee04b98ad057b0b0028165e17d`. Both sessions match all 115 frozen regressions and nine of 36 review instances after extending wildcard fields, inherited string assertions and repeated integer and date interleave. All 34,283 source tests and 31,858 overlapping package tests passed. Next isolate default namespace resolution for unprefixed cast targets in assert-simple003, then integer list uniqueness and extension metadata in assert-simple005. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
 
 ## Independent review checkpoint

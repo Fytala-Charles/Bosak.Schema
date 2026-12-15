@@ -16,6 +16,7 @@
 //                      | Charles Korthout | 0.3   | 04-12-2026     | Restrict complex assertion facets to castability                                         |
 //                      | Charles Korthout | 0.4   | 15-12-2026     | Check absent-context paths and prefix exclusions with codepoint length.                  |
 //                      | Charles Korthout | 0.5   | 15-12-2026     | Evaluate strict codepoint length bounds and suffix exclusions with an upper bound.       |
+//                      | Charles Korthout | 0.6   | 15-12-2026     | Resolve unprefixed cast targets in the effective XPath default namespace.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -33,7 +34,7 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
     private int? ExclusiveMinimum { get; init; }
     private int? MaxLength { get; init; }
     private static readonly Regex Castability = new(
-        """\A[ \t\r\n]*\$value[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):(?<target>integer|double)[ \t\r\n]*\z""",
+        """\A[ \t\r\n]*\$value[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?:(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):)?(?<target>integer|double)[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private enum CastTarget { None, Integer, Double }
     private readonly CastTarget castTarget;
@@ -48,14 +49,15 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
         maxCharacters = capacity;
     }
 
-    internal static NativeStringAssertion Compile(XElement facet, string expression, NativeNumericLimits limits, int capacity, bool castabilityOnly)
+    internal static NativeStringAssertion Compile(XElement facet, string expression, NativeNumericLimits limits, int capacity,
+        bool castabilityOnly, string defaultNamespace)
     {
         NativeDecimalSchema.Require(expression.Length <= 512, "Assertion expression capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);
         var cast = Castability.Match(expression);
         if (cast.Success)
         {
-            ValidateCastTarget(facet, cast);
+            ValidateCastTarget(facet, cast, defaultNamespace);
             return new NativeStringAssertion(cast.Groups["target"].Value == "integer" ? CastTarget.Integer : CastTarget.Double,
                 limits, capacity);
         }
@@ -163,11 +165,15 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
     {
         if ((string?)facet.Attribute("test") is not { Length: <= 512 } expression) return;
         var cast = Castability.Match(expression);
-        if (cast.Success) ValidateCastTarget(facet, cast);
+        if (cast.Success) ValidateCastTarget(facet, cast, NativeDecimalSchema.StringAssertionNamespace(facet));
     }
 
-    private static void ValidateCastTarget(XElement facet, Match cast) =>
-        Need(facet.GetNamespaceOfPrefix(cast.Groups["prefix"].Value)?.NamespaceName == "http://www.w3.org/2001/XMLSchema");
+    private static void ValidateCastTarget(XElement facet, Match cast, string defaultNamespace)
+    {
+        var prefix = cast.Groups["prefix"];
+        var ns = prefix.Success ? facet.GetNamespaceOfPrefix(prefix.Value)?.NamespaceName : defaultNamespace;
+        Need(ns == "http://www.w3.org/2001/XMLSchema");
+    }
 
     private static void Need(bool condition) => NativeDecimalSchema.Require(condition,
         "String assertion grammar is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);

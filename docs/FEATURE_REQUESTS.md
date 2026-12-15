@@ -1,3 +1,7 @@
+## Cast namespaces and integer list assertions - 15 December 2026
+
+The local .75 candidate matches both original instances each for assert-simple003 and assert-simple005. The next cases to investigate are the explicit temporal fallback in cta0014 and inherited chapter selection in cta0009. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
 ## Wildcard fields, string assertions and repeated interleave - 15 December 2026
 
 The local .74 candidate adds seven matches in the 36-instance review. These cover two wildcard key references, three string assertions and both open025 instances. Unprefixed cast targets and integer list uniqueness remain outside this extension. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)

@@ -1,0 +1,248 @@
+[
+  {
+    "id": "authored/temporal/implicit",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/temporal/implicit.xsd",
+    "documents": {
+      "https://example.org/authored/temporal/implicit.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an explicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n    \n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "authored/temporal/implicit/inherit",
+        "instance": "<doc type=\"date\"><event><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/implicit/shadow",
+        "instance": "<doc type=\"date\"><event type=\"time\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/implicit/wrong",
+        "instance": "<doc type=\"date\"><event><when>12:12:12</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/implicit/year-month",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/implicit/fallback-date",
+        "instance": "<doc><event type=\"other\"><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/temporal/explicit",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/temporal/explicit.xsd",
+    "documents": {
+      "https://example.org/authored/temporal/explicit.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with simple types and an explicit default -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"event\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"event\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"when\"/>\n        </xs:sequence>\n        <xs:attribute name=\"type\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"when\" type=\"unionType\">\n    <xs:alternative test=\"@type='date'\" type=\"xs:date\"/>\n    <xs:alternative test=\"@type='dateTime'\" type=\"xs:dateTime\"/>\n    <xs:alternative test=\"@type='time'\" type=\"xs:time\"/>\n    <xs:alternative type=\"xs:gYearMonth\"/>\n  </xs:element>\n  \n  <xs:simpleType name=\"unionType\">\n    <xs:union memberTypes=\"xs:date xs:time xs:dateTime xs:gYearMonth\"/>\n  </xs:simpleType>\n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "authored/temporal/explicit/inherit",
+        "instance": "<doc type=\"date\"><event><when>2010-10-16</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/explicit/shadow",
+        "instance": "<doc type=\"date\"><event type=\"time\"><when>12:12:12</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/explicit/wrong",
+        "instance": "<doc type=\"date\"><event><when>12:12:12</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/explicit/year-month",
+        "instance": "<doc><event><when>2010-10</when></event></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/temporal/explicit/fallback-date",
+        "instance": "<doc><event type=\"other\"><when>2010-10-16</when></event></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/chapter/bare-implicit",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/chapter/bare-implicit.xsd",
+    "documents": {
+      "https://example.org/authored/chapter/bare-implicit.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with inherited attributes -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:alternative>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "authored/chapter/bare-implicit/inherit",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-implicit/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-implicit/shadow",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-implicit/other",
+        "instance": "<doc lang=\"nl\"><chap><other/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-implicit/absent",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/chapter/bare-error",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/chapter/bare-error.xsd",
+    "documents": {
+      "https://example.org/authored/chapter/bare-error.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with inherited attributes -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:alternative><xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "authored/chapter/bare-error/inherit",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-error/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-error/shadow",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-error/other",
+        "instance": "<doc lang=\"nl\"><chap><other/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/bare-error/absent",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/chapter/attribute-implicit",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/chapter/attribute-implicit.xsd",
+    "documents": {
+      "https://example.org/authored/chapter/attribute-implicit.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with inherited attributes -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence><xs:attribute name=\"lang\"/></xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence><xs:attribute name=\"lang\"/></xs:complexType>\n    </xs:alternative>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "authored/chapter/attribute-implicit/inherit",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-implicit/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-implicit/shadow",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-implicit/other",
+        "instance": "<doc lang=\"nl\"><chap><other/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-implicit/absent",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/chapter/attribute-error",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/chapter/attribute-error.xsd",
+    "documents": {
+      "https://example.org/authored/chapter/attribute-error.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  elementFormDefault=\"qualified\"\n  attributeFormDefault=\"qualified\">\n  \n  <!-- A CTA test with inherited attributes -->\n  \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element ref=\"chap\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"lang\" inheritable=\"true\"/>\n    </xs:complexType>\n  </xs:element>\n  \n  <xs:element name=\"chap\">\n    <xs:alternative test=\"@lang='de'\">\n        <xs:complexType>\n            <xs:sequence>\n             <xs:element name=\"de\"/>\n            </xs:sequence><xs:attribute name=\"lang\"/></xs:complexType>\n    </xs:alternative>\n    <xs:alternative test=\"@lang='fr'\">\n        <xs:complexType>\n            <xs:sequence>\n            <xs:element name=\"fr\"/>\n            </xs:sequence><xs:attribute name=\"lang\"/></xs:complexType>\n    </xs:alternative><xs:alternative type=\"xs:error\"/>\n  </xs:element>   \n  \n\n</xs:schema>\n  "
+    },
+    "cases": [
+      {
+        "id": "authored/chapter/attribute-error/inherit",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-error/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-error/shadow",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-error/other",
+        "instance": "<doc lang=\"nl\"><chap><other/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/chapter/attribute-error/absent",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
