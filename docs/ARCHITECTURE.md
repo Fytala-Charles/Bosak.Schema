@@ -1,3 +1,7 @@
+## Integer content and repeated type selection - 15 December 2026
+
+A named xs:int extension retains separate validators for its text and attribute. For repeated alternatives the compiler checks that all three branches reference the same required global string attribute. Assessment uses its lexical value on each child to select the first matching branch. An unmatched selector reaches xs:error. A failed conversion in a selected branch invalidates the element. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
+
 ## Temporal and chapter defaults - 15 December 2026
 
 The temporal selector retains the original union declaration and reuses its gYearMonth member for an explicit default. Standalone and referenced elements share that default. The chapter selector checks a physical attribute before inherited context. If neither language branch matches, an explicit error default rejects the element and an omitted default retains its declared anyType under the bounded fallback profile. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)

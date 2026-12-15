@@ -173,6 +173,7 @@
 //                      | Charles Korthout | 1.132 | 15-12-2026     | Compile XML group catalogs and enforce assessment limits on recursive references.        |
 //                      | Charles Korthout | 1.133 | 15-12-2026     | Compare exact integer children and assess Boolean-selected positive integer extensions.  |
 //                      | Charles Korthout | 1.134 | 15-12-2026     | Project unconstrained anySimpleType text and compile string selector extensions.         |
+//                      | Charles Korthout | 1.135 | 15-12-2026     | Compile a local int attribute or a required global string use on named int content.      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -771,6 +772,27 @@ internal sealed partial class NativeDecimalSchema
         {
             var integerTypePlan = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
             var declaration = new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri);
+            if (baseName == Xs + "int" && root.Type.Name is not null && targetNamespace.Length == 0 &&
+                content.Parent?.Parent is { } source && source.Name == Xs + "schema" &&
+                source.Attribute("defaultAttributes") is null &&
+                extensionMembers is [var intUse] && intUse.Name == Xs + "attribute")
+            {
+                Attributes(intUse, "name", "ref", "type", "use", "form");
+                var reference = intUse.Attribute("ref") is not null;
+                var typeSource = intUse.Element(Xs + "simpleType")?.Element(Xs + "restriction");
+                Require(reference || (intUse.Attribute("type") is not null
+                    ? ResolveTypeName(intUse) == Xs + "int"
+                    : typeSource?.Attribute("base") is not null && ResolveTypeName(typeSource, "base") == Xs + "int"),
+                    "Expected a local int use or a global string reference.", NativeDecimalUnsupportedReason.Attributes);
+                var intUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                var use = intUses.Single();
+                Require(use.NamespaceUri == "" && use.ValueConstraint is null && (reference
+                    ? use.MinOccurs == 1 && ReferenceEquals(use.Type, stringType)
+                    : use.MinOccurs == 0 && use.Type.IsInteger),
+                    "Expected an optional int or required global string use.", NativeDecimalUnsupportedReason.Attributes);
+                return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = intUses };
+            }
             if (ReferenceEquals(baseType, integerType) && root.Type.Name is not null &&
                 content.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
                 extensionMembers.Count == 2 && extensionMembers.All(e => e.Name == Xs + "attribute" && e.Attribute("type") is not null))

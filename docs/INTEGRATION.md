@@ -1,3 +1,7 @@
+## Integer content and repeated type selection - 15 December 2026
+
+Unpublished .77 supports a named xs:int extension with one optional local int attribute, including the supported inline assertion restriction, or a required global string attribute reference. A repeated local xs:anyType element can select three named int, decimal and string extensions with literal equality tests on a shared required string attribute and a final xs:error. Missing and unknown selectors are invalid. Declared maxima still apply. More than 16 occurrences of an unbounded particle return Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
+
 ## Temporal and chapter defaults - 15 December 2026
 
 Unpublished .76 accepts a final untested `xs:gYearMonth` alternative after the date, dateTime and time tests in the supported temporal union. Without it, the full union remains available. A single chapter reference owner can supply an inherited language selector. Inherited values do not create attributes. A physical selector must be allowed by the selected branch. The implicit chapter fallback accepts at most one undeclared leaf. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)

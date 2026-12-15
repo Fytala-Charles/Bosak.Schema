@@ -1,0 +1,335 @@
+[
+  {
+    "id": "authored/assertions/local/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/local/plain.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/local/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"message\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/local/plain/match",
+        "instance": "<doc><message>hello</message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/local/plain/case",
+        "instance": "<doc><message>Hello</message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/local/plain/empty",
+        "instance": "<doc><message></message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/local/default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/local/default.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/local/default.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"message\" type=\"xs:string\"/></xs:sequence><xs:assert test=\"string(message) = 'hello'\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/local/default/match",
+        "instance": "<doc><message>hello</message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/local/default/case",
+        "instance": "<doc><message>Hello</message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/local/default/empty",
+        "instance": "<doc><message></message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/qualified/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/qualified/plain.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/qualified/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:message\" elementFormDefault=\"qualified\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"message\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/qualified/plain/match",
+        "instance": "<doc xmlns=\"urn:message\"><message>hello</message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/qualified/plain/case",
+        "instance": "<doc xmlns=\"urn:message\"><message>Hello</message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/qualified/plain/empty",
+        "instance": "<doc xmlns=\"urn:message\"><message></message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/qualified/default",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/qualified/default.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/qualified/default.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:message\" elementFormDefault=\"qualified\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"message\" type=\"xs:string\"/></xs:sequence><xs:assert test=\"string(message) = 'hello'\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/qualified/default/match",
+        "instance": "<doc xmlns=\"urn:message\"><message>hello</message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/qualified/default/case",
+        "instance": "<doc xmlns=\"urn:message\"><message>Hello</message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/qualified/default/empty",
+        "instance": "<doc xmlns=\"urn:message\"><message></message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/qualified/target",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/qualified/target.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/qualified/target.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:message\" elementFormDefault=\"qualified\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"message\" type=\"xs:string\"/></xs:sequence><xs:assert test=\"string(message) = 'hello'\" xpathDefaultNamespace=\"##targetNamespace\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/qualified/target/match",
+        "instance": "<doc xmlns=\"urn:message\"><message>hello</message></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/qualified/target/case",
+        "instance": "<doc xmlns=\"urn:message\"><message>Hello</message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/qualified/target/empty",
+        "instance": "<doc xmlns=\"urn:message\"><message></message></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/billing/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/billing/plain.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/billing/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"plan\" type=\"xs:string\"/><xs:element name=\"rent\" type=\"xs:integer\"/></xs:sequence><xs:attribute name=\"custId\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/billing/plain/first",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/plain/second",
+        "instance": "<doc custId=\"XYZTelecom\"><plan>B</plan><rent>650</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/plain/third",
+        "instance": "<doc custId=\"XYZTelecom4\"><plan>C</plan><rent>1000</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/plain/absent",
+        "instance": "<doc><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/plain/wrong",
+        "instance": "<doc custId=\"aXYZTelecom\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/plain/mismatch",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>C</plan><rent>650</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/billing/prefix",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/billing/prefix.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/billing/prefix.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"plan\" type=\"xs:string\"/><xs:element name=\"rent\" type=\"xs:integer\"/></xs:sequence><xs:attribute name=\"custId\" type=\"xs:string\"/><xs:assert test=\"starts-with(@custId, 'XYZTelecom')\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/billing/prefix/first",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/prefix/second",
+        "instance": "<doc custId=\"XYZTelecom\"><plan>B</plan><rent>650</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/prefix/third",
+        "instance": "<doc custId=\"XYZTelecom4\"><plan>C</plan><rent>1000</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/prefix/absent",
+        "instance": "<doc><plan>A</plan><rent>500</rent></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/prefix/wrong",
+        "instance": "<doc custId=\"aXYZTelecom\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/prefix/mismatch",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>C</plan><rent>650</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/billing/rent",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/billing/rent.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/billing/rent.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"plan\" type=\"xs:string\"/><xs:element name=\"rent\" type=\"xs:integer\"/></xs:sequence><xs:attribute name=\"custId\" type=\"xs:string\"/><xs:assert test=\"(plan = 'A' and rent = 500) or (plan = 'B' and rent = 650) or (plan = 'C' and rent = 1000)\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/billing/rent/first",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/rent/second",
+        "instance": "<doc custId=\"XYZTelecom\"><plan>B</plan><rent>650</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/rent/third",
+        "instance": "<doc custId=\"XYZTelecom4\"><plan>C</plan><rent>1000</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/rent/absent",
+        "instance": "<doc><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/rent/wrong",
+        "instance": "<doc custId=\"aXYZTelecom\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/rent/mismatch",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>C</plan><rent>650</rent></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/assertions/billing/both",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/assertions/billing/both.xsd",
+    "documents": {
+      "https://example.org/authored/assertions/billing/both.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"plan\" type=\"xs:string\"/><xs:element name=\"rent\" type=\"xs:integer\"/></xs:sequence><xs:attribute name=\"custId\" type=\"xs:string\"/><xs:assert test=\"starts-with(@custId, 'XYZTelecom')\"/><xs:assert test=\"(plan = 'A' and rent = 500) or (plan = 'B' and rent = 650) or (plan = 'C' and rent = 1000)\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assertions/billing/both/first",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/both/second",
+        "instance": "<doc custId=\"XYZTelecom\"><plan>B</plan><rent>650</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/both/third",
+        "instance": "<doc custId=\"XYZTelecom4\"><plan>C</plan><rent>1000</rent></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/both/absent",
+        "instance": "<doc><plan>A</plan><rent>500</rent></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/both/wrong",
+        "instance": "<doc custId=\"aXYZTelecom\"><plan>A</plan><rent>500</rent></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/assertions/billing/both/mismatch",
+        "instance": "<doc custId=\"XYZTelecom1\"><plan>C</plan><rent>650</rent></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

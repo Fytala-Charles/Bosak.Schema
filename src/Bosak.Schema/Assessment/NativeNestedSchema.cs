@@ -245,6 +245,7 @@
 //                      | Charles Korthout | 0.229 | 15-12-2026     | Compile closed attribute rows and scoped choice sequences.                               |
 //                      | Charles Korthout | 0.230 | 15-12-2026     | Share the integer and date sequence budget and prefer available particles to local skip. |
 //                      | Charles Korthout | 0.231 | 15-12-2026     | Select explicit temporal defaults and bounded one-owner chapter alternatives.            |
+//                      | Charles Korthout | 0.232 | 15-12-2026     | Bound repeated int content and select named simple-content types by a string use.        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -529,6 +530,11 @@ internal sealed partial class NativeDecimalSchema
     private sealed record InheritedIntegerAlternatives(XName Attribute, NativeType String, NativeType Integer);
     private InheritedIntegerAlternatives? inheritedIntegerAlternatives;
 
+    private static bool HasSimpleContentChoices(XElement item) =>
+        item.Attribute("type") is not null && ResolveTypeName(item) == Xs + "anyType" &&
+        Elements(item) is [_, _, _, var last] && last.Name == Xs + "alternative" &&
+        last.Attribute("type") is not null && ResolveTypeName(last) == Xs + "error";
+
     private static bool HasExtendedSequenceMaximum(XElement element)
     {
         var maximum = (string?)element.Attribute("maxOccurs");
@@ -716,6 +722,7 @@ internal sealed partial class NativeDecimalSchema
     private XName? mixedLaxSelector;
     private bool repeatedRecordOwner;
     private XName? lexicalSelector;
+    private bool simpleContentErrorDefault;
     private int mixedLaxSeriesDepth;
 
     private static bool IsNamedMixedLaxBase(XElement complex) =>
@@ -772,7 +779,7 @@ internal sealed partial class NativeDecimalSchema
                 names.Contains(ResolveTypeName(branch))))) return true;
         foreach (var local in schema.Descendants(Xs + "element").Where(e => e.Parent?.Name == Xs + "sequence"))
         {
-            if (HasExtendedSequenceMaximum(local) || local.Elements(Xs + "complexType").Any()) return true;
+            if (HasExtendedSequenceMaximum(local) || HasSimpleContentChoices(local) || local.Elements(Xs + "complexType").Any()) return true;
             if (local.Attribute("type") is not null && names.Contains(ResolveTypeName(local))) return true;
         }
         return false;
@@ -1787,6 +1794,16 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (complex.Parent?.Parent == schema && targetNamespace.Length == 0 &&
+                schema.Attribute("defaultAttributes") is null && declarations.Length == 1 && definitions.Count == 3 &&
+                Elements(complex) is [var choiceSeries] && choiceSeries.Name == Xs + "sequence" &&
+                Elements(choiceSeries) is [var choiceItem] && choiceItem.Name == Xs + "element" &&
+                HasSimpleContentChoices(choiceItem))
+            {
+                Attributes(complex);
+                Attributes(choiceSeries);
+                return CompileSimpleContentChoices(root, choiceItem);
+            }
             if (complex.Parent == schema && targetNamespace.Length == 0 && Elements(schema).Count == 2 &&
                 schema.Attribute("defaultAttributes") is null && complex.Attribute("name") is not null &&
                 Elements(complex) is [var closedSeries] && IsIntegerDateSeries(closedSeries) &&
@@ -1868,6 +1885,52 @@ internal sealed partial class NativeDecimalSchema
             var plan = ApplyDefaultAttributeUses(complex, ComplexCore(complex, root), apply, cancellationToken);
             NestedBudget(plan, cancellationToken);
             return plan;
+        }
+
+        NativeDecimalSchema CompileSimpleContentChoices(NativeDeclaration root, XElement item)
+        {
+            Attributes(item, "name", "type", "minOccurs", "maxOccurs");
+            var min = Occurs(item, "minOccurs", 1);
+            var max = SequenceMaximum(item, true);
+            Require(min is 0 or 1 && max >= 1, "Expected a positive simple-content maximum.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var choices = Elements(item);
+            Attributes(choices[3], "type");
+            Require(Elements(choices[3]).Count == 0, "Expected an empty error default.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            var table = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>(3);
+            var kinds = new HashSet<string>(StringComparer.Ordinal);
+            NativeDeclaration? selector = null;
+            foreach (var choice in choices.Take(3))
+            {
+                Attributes(choice, "test", "type");
+                var test = (string?)choice.Attribute("test") ?? "";
+                Require(choice.Name == Xs + "alternative" && Elements(choice).Count == 0 && test.Length <= 128,
+                    "Expected a named alternative with a bounded test.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var match = InheritedAttributeEquality.Match(test);
+                Require(match.Success, "Expected a literal attribute comparison.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                var branch = Resolve(ResolveTypeName(choice));
+                Require(branch.Root.Type is { IsComplexRestriction: false, ContentType: { } content } &&
+                    content.NamespaceUri == Xs.NamespaceName && content.Name is "int" or "decimal" or "string" &&
+                    kinds.Add(content.Name) && branch.AttributeWildcard is null &&
+                    branch.AttributeUses is [{ NamespaceUri: "", MinOccurs: 1, ValueConstraint: null } use] &&
+                    use.Name == match.Groups["name"].Value && ReferenceEquals(use.Type, stringType) &&
+                    !ReferenceEquals(use, use.CanonicalDeclaration) && use.CanonicalDeclaration.ValueConstraint is null,
+                    "Expected int, decimal and string extensions with a required global string selector.",
+                    NativeDecimalUnsupportedReason.ValueType);
+                var global = branch.AttributeUses[0].CanonicalDeclaration;
+                selector ??= global;
+                Require(ReferenceEquals(selector, global), "All alternatives must reference the same selector.",
+                    NativeDecimalUnsupportedReason.Attributes);
+                table.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, branch));
+            }
+            var fallback = CompileAnyTypeTerminal(item, Name(item), 1, 1, "", limits);
+            var child = ElementDeclaration(item, Name(item), fallback.Root.Type, min, max, "", fallback, table.MoveToImmutable());
+            return new NativeDecimalSchema(root, [child], [], limits)
+            {
+                NestedProfile = true, lexicalSelector = selector!.ExpandedName, simpleContentErrorDefault = true,
+                extendedComplexCapacity = ScalarSequenceOccurrenceLimit
+            };
         }
 
         NativeDecimalSchema CompileIntegerRecord(XElement complex, NativeDeclaration root, XElement basis, XElement use)
@@ -4073,6 +4136,13 @@ internal sealed partial class NativeDecimalSchema
             return branches.MoveToImmutable();
         }
 
+        bool AdmitsRepeatedIntContent(XElement local, NativeDecimalSchema plan) =>
+            targetNamespace.Length == 0 && schema.Attribute("defaultAttributes") is null &&
+            local.Attribute("type") is not null && local.Attribute("block") is null && !HasValueConstraint(local) &&
+            plan.Root.Type is { Name: not null, IsComplexRestriction: false, ContentType: { Name: "int" } content } &&
+            content.NamespaceUri == Xs.NamespaceName && plan.Children.IsEmpty && plan.AttributeUses.Length <= 1 &&
+            plan.integerAssertions.IsEmpty && plan.AttributeWildcard is null;
+
         bool AdmitsRepeatedNamedContent(XElement local, NativeDecimalSchema plan) =>
             local.Attribute("type") is not null && local.Attribute("block") is null && !HasValueConstraint(local) &&
             plan.Root.Type is { Name: not null, IsComplexRestriction: false } type &&
@@ -4307,6 +4377,7 @@ internal sealed partial class NativeDecimalSchema
                         container.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false } terminal] &&
                         ReferenceEquals(terminal.CanonicalDeclaration, terminal) && terminal.SubstitutionMembers.IsEmpty &&
                         (terminal.Container is null && !terminal.Type.IsComplex || terminal.Type.IsAnyType) ||
+                     AdmitsRepeatedIntContent(local, container) ||
                      AdmitsRepeatedNamedContent(local, container) || AdmitsRepeatedNamedSequence(local, container) ||
                      localContentUnique && AdmitsLocalIntegerContentUniqueOwner(container) ||
                      max == int.MaxValue && (AdmitsRepeatedIntegerTriple(local, container) ||
@@ -4612,6 +4683,8 @@ internal sealed partial class NativeDecimalSchema
             return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, branch.Attributes);
         }
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
+        if (plan.simpleContentErrorDefault)
+            return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, ScalarSequenceOccurrenceLimit);
         if (plan.numericRecords is not null)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, 0, 3, 3 * ScalarSequenceOccurrenceLimit);
         if (plan.repeatedRecordOwner)
@@ -5084,6 +5157,8 @@ internal sealed partial class NativeDecimalSchema
                         "Numeric record instance overrides are excluded.", NativeDecimalUnsupportedReason.ValueType);
                     var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
                         ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
+                    if (plan.simpleContentErrorDefault)
+                        Check(conditionalPlan is not null, "The simple-content alternative selects xs:error.");
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,
