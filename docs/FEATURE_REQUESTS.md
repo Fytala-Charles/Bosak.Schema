@@ -1,3 +1,7 @@
+## Wildcard fields, string assertions and repeated interleave - 15 December 2026
+
+The local .74 candidate adds seven matches in the 36-instance review. These cover two wildcard key references, three string assertions and both open025 instances. Unprefixed cast targets and integer list uniqueness remain outside this extension. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
 ## Composite keys and scoped references - 15 December 2026
 
 The local .72 candidate matches idH018 and both id044 instances. All eight key reference cases in the selected sample now match. Other selector paths, different reference tuples and general nested choices require separate review. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)

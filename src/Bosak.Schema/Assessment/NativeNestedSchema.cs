@@ -243,6 +243,7 @@
 //                      | Charles Korthout | 0.227 | 15-12-2026     | Assess numeric record restrictions with bounded repeated parents and children.           |
 //                      | Charles Korthout | 0.228 | 15-12-2026     | Assess a repeated string extension with a self key and local attribute references.       |
 //                      | Charles Korthout | 0.229 | 15-12-2026     | Compile closed attribute rows and scoped choice sequences.                               |
+//                      | Charles Korthout | 0.230 | 15-12-2026     | Share the integer and date sequence budget and prefer available particles to local skip. |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -476,6 +477,18 @@ internal sealed partial class NativeDecimalSchema
     private bool boundedStringTable;
     private bool allowsMultipleIdDefaults;
     private bool sharedSequenceBudget;
+    private bool integerDateSeries;
+
+    private static bool IsIntegerDateSeries(XElement sequence) =>
+        sequence.Name == Xs + "sequence" && Elements(sequence) is [var first, var second] &&
+        IsSeriesParticle(first, "integer", 1) && IsSeriesParticle(second, "date", 0);
+
+    private static bool IsSeriesParticle(XElement item, string type, int minimum) =>
+        item.Name == Xs + "element" && item.Attribute("name") is not null &&
+        item.Attribute("type") is not null && item.Attribute("maxOccurs") is not null &&
+        item.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" ||
+            a.Name == "minOccurs" || a.Name == "maxOccurs") && Elements(item).Count == 0 &&
+        ResolveTypeName(item) == Xs + type && Occurs(item, "minOccurs", 1) == minimum;
     private bool boundedDeepSequence;
     private (NativeDeclaration Selector, NativeDeclaration Field)? boundedOuterKey;
     private (NativeDeclaration Owner, NativeDeclaration Field)? boundedNestedKeyReference;
@@ -1088,6 +1101,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                        integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
                         mixedLaxSeriesDepth = shared.mixedLaxSeriesDepth,
                         extendedComplexCapacity = shared.mixedLaxSeriesDepth == 0 ? null : shared.extendedComplexCapacity };
@@ -1739,6 +1753,17 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (complex.Parent == schema && targetNamespace.Length == 0 && Elements(schema).Count == 2 &&
+                schema.Attribute("defaultAttributes") is null && complex.Attribute("name") is not null &&
+                Elements(complex) is [var closedSeries] && IsIntegerDateSeries(closedSeries) &&
+                Elements(closedSeries).Any(particle => (string?)particle.Attribute("maxOccurs") == "unbounded"))
+            {
+                Attributes(complex, "name");
+                Attributes(closedSeries);
+                var series = CompileParticles(Elements(closedSeries).ToArray(), sharedBudget: true);
+                return new NativeDecimalSchema(root, series, [], limits)
+                    { NestedProfile = true, integerDateSeries = true };
+            }
             if (scopedShape is { } shape)
             {
                 var ns = defaultForm == "qualified" ? targetNamespace : "";
@@ -2349,6 +2374,19 @@ internal sealed partial class NativeDecimalSchema
                         Require(schema.Attribute("defaultAttributes") is null &&
                             Elements(skipSequence).All(item => item.Name == Xs + "element" && Elements(item).Count == 0),
                             "Named skip interleave requires a flat sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        if (Elements(schema).Count == 2 && IsIntegerDateSeries(skipSequence) &&
+                            openContent.Element(Xs + "any") is { } any &&
+                            Collapse((string?)any.Attribute("namespace") ?? "") == "##local")
+                        {
+                            Attributes(openContent, "mode");
+                            Attributes(Single(openContent, "any"), "namespace", "processContents");
+                            var wildcard = CompileStrictAttributeWildcard(any, "", allowLax: true);
+                            Require(wildcard.IsSkip, "Expected local skip interleave.",
+                                NativeDecimalUnsupportedReason.DeclarationShape);
+                            var series = CompileParticles(Elements(skipSequence).ToArray(), sharedBudget: true);
+                            return new NativeDecimalSchema(root, series, [], limits)
+                                { NestedProfile = true, integerDateSeries = true, Interleave = wildcard };
+                        }
                         var skipChildren = CompileParticles(Elements(skipSequence).ToArray());
                         var skipConstraint = CompileSkipInterleave(openContent, skipChildren, stringType);
                         return new NativeDecimalSchema(root, skipChildren, [], limits)
@@ -4563,7 +4601,7 @@ internal sealed partial class NativeDecimalSchema
             return plan.strictCatalogChoiceScalarWidth == 1
                 ? (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0)
                 : (1 + 3 * (ScalarSequenceOccurrenceLimit / 2), ScalarSequenceOccurrenceLimit, 3, 0);
-        if (plan.scalarChoiceUnionKey)
+        if (plan.scalarChoiceUnionKey || plan.integerDateSeries)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         if (plan.scopedChoice)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, 2 * ScalarSequenceOccurrenceLimit);
@@ -4931,7 +4969,7 @@ internal sealed partial class NativeDecimalSchema
             : null;
         var typedUniqueValues = plan.typedSelfUnique ? new HashSet<(bool?, BigInteger, int)>() : null;
         var interleave = plan.Interleave;
-        Require((interleave is null && plan.StrictSuffix is null) || nodes.Length <= ScalarSequenceOccurrenceLimit,
+        Require((interleave is null && plan.StrictSuffix is null && !plan.integerDateSeries) || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open content child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         foreach (var child in plan.Children)
         {
@@ -4945,11 +4983,14 @@ internal sealed partial class NativeDecimalSchema
                 if (interleave?.AllowsName(nextName, false) == true &&
                     (actual is null || count == child.MaxOccurs))
                 {
+                    // A reachable date takes precedence over skip. Once dates start, earlier names can only be skipped.
+                    if (plan.integerDateSeries && child == plan.Children[0] && count >= child.MinOccurs &&
+                        nextName == plan.Children[1].ExpandedName) break;
                     AssessOpenContentChild(nodes[index++], interleave, states, patternBudget, cancellationToken);
                     continue;
                 }
 
-                if ((plan.namedStrictWildcard is not null || plan.nestedIntegerGroups) && count == child.MaxOccurs) break;
+                if ((plan.namedStrictWildcard is not null || plan.nestedIntegerGroups || plan.integerDateSeries) && count == child.MaxOccurs) break;
                 if (actual is null) break;
                 if (namedCycleRoot) Check(count < child.MaxOccurs, "Maximum occurrence exceeded.");
                 cancellationToken.ThrowIfCancellationRequested();

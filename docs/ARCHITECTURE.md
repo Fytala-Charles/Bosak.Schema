@@ -1,3 +1,7 @@
+## Wildcard fields, string assertions and repeated interleave - 15 December 2026
+
+In a closed single-name table, the compiler resolves wildcard prefixes at the field and tests the resulting namespace against the row declaration. A foreign namespace yields no reference value. String assertion facets count Unicode code points and retain ancestor checks. For the bounded integer and date sequence, a reachable declared particle takes precedence over the local skip wildcard. After a declared date matches, later integer names are eligible for skip. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
 ## Composite keys and scoped references - 15 December 2026
 
 The tuple validator compares two original string attribute values in field order. In a repeated choice, branches share one compiled sequence type. The validator checks the typed decimal attributes added for each branch occurrence in two passes, collecting keys before resolving references. Tables expire at the end of each occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)

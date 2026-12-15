@@ -1,0 +1,278 @@
+[
+  {
+    "id": "authored/cast-prefixed/single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/cast-prefixed/single.xsd",
+    "documents": {
+      "https://example.org/authored/cast-prefixed/single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/cast-prefixed/single/valid",
+        "instance": "<n>10e4</n>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/cast-prefixed/single/invalid",
+        "instance": "<n>10f4</n>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/cast-prefixed/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/cast-prefixed/3.xsd",
+    "documents": {
+      "https://example.org/authored/cast-prefixed/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/cast-prefixed/3/valid",
+        "instance": "<outer><n>10e4</n><n>10e4</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/cast-prefixed/3/invalid",
+        "instance": "<outer><n>10e4</n><n>10f4</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/cast-prefixed/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/cast-prefixed/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/cast-prefixed/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as xs:double\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/cast-prefixed/unbounded/valid",
+        "instance": "<outer><n>10e4</n><n>10e4</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/cast-prefixed/unbounded/invalid",
+        "instance": "<outer><n>10e4</n><n>10f4</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/cast-default/single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/cast-default/single.xsd",
+    "documents": {
+      "https://example.org/authored/cast-default/single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as double\" xpathDefaultNamespace=\"http://www.w3.org/2001/XMLSchema\"/></xs:restriction></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/cast-default/single/valid",
+        "instance": "<n>10e4</n>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/cast-default/single/invalid",
+        "instance": "<n>10f4</n>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/cast-default/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/cast-default/3.xsd",
+    "documents": {
+      "https://example.org/authored/cast-default/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as double\" xpathDefaultNamespace=\"http://www.w3.org/2001/XMLSchema\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/cast-default/3/valid",
+        "instance": "<outer><n>10e4</n><n>10e4</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/cast-default/3/invalid",
+        "instance": "<outer><n>10e4</n><n>10f4</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/cast-default/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/cast-default/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/cast-default/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"xs:string\"><xs:assertion test=\"$value castable as double\" xpathDefaultNamespace=\"http://www.w3.org/2001/XMLSchema\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/cast-default/unbounded/valid",
+        "instance": "<outer><n>10e4</n><n>10e4</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/cast-default/unbounded/invalid",
+        "instance": "<outer><n>10e4</n><n>10f4</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/distinct/single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/distinct/single.xsd",
+    "documents": {
+      "https://example.org/authored/distinct/single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"items\"><xs:list itemType=\"xs:integer\"/></xs:simpleType><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"items\"><xs:assertion test=\"count($value) eq count(distinct-values($value))\"/></xs:restriction></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/distinct/single/valid",
+        "instance": "<n>1 2 3</n>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/distinct/single/invalid",
+        "instance": "<n>1 2 02</n>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/distinct/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/distinct/3.xsd",
+    "documents": {
+      "https://example.org/authored/distinct/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"items\"><xs:list itemType=\"xs:integer\"/></xs:simpleType><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"items\"><xs:assertion test=\"count($value) eq count(distinct-values($value))\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/distinct/3/valid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 3</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/distinct/3/invalid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 02</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/distinct/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/distinct/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/distinct/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"items\"><xs:list itemType=\"xs:integer\"/></xs:simpleType><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"items\"><xs:assertion test=\"count($value) eq count(distinct-values($value))\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/distinct/unbounded/valid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 3</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/distinct/unbounded/invalid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 02</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/distinct-message/single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/distinct-message/single.xsd",
+    "documents": {
+      "https://example.org/authored/distinct-message/single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"items\"><xs:list itemType=\"xs:integer\"/></xs:simpleType><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"items\"><xs:assertion test=\"count($value) eq count(distinct-values($value))\" xmlns:saxon=\"http://saxon.sf.net/\" saxon:message=\"Duplicate\"/></xs:restriction></xs:simpleType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/distinct-message/single/valid",
+        "instance": "<n>1 2 3</n>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/distinct-message/single/invalid",
+        "instance": "<n>1 2 02</n>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/distinct-message/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/distinct-message/3.xsd",
+    "documents": {
+      "https://example.org/authored/distinct-message/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"items\"><xs:list itemType=\"xs:integer\"/></xs:simpleType><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"items\"><xs:assertion test=\"count($value) eq count(distinct-values($value))\" xmlns:saxon=\"http://saxon.sf.net/\" saxon:message=\"Duplicate\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/distinct-message/3/valid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 3</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/distinct-message/3/invalid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 02</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/distinct-message/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/distinct-message/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/distinct-message/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"items\"><xs:list itemType=\"xs:integer\"/></xs:simpleType><xs:element name=\"n\"><xs:simpleType><xs:restriction base=\"items\"><xs:assertion test=\"count($value) eq count(distinct-values($value))\" xmlns:saxon=\"http://saxon.sf.net/\" saxon:message=\"Duplicate\"/></xs:restriction></xs:simpleType></xs:element><xs:element name=\"outer\"><xs:complexType><xs:sequence><xs:element ref=\"n\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/distinct-message/unbounded/valid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 3</n></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/distinct-message/unbounded/invalid",
+        "instance": "<outer><n>1 2 3</n><n>1 2 02</n></outer>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

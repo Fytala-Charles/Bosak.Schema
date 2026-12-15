@@ -24,6 +24,7 @@
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Recognize the scoped integer simple-content unique shape.                                 |
 //                      | Charles Korthout | 0.12  | 15-12-2026     | Bind string content keys, optional attribute references and closed table wildcard fields. |
 //                      | Charles Korthout | 0.13  | 15-12-2026     | Bind ordered pairs of local string attributes on empty rows.                             |
+//                      | Charles Korthout | 0.14  | 15-12-2026     | Resolve child-axis and namespace wildcards against the single closed row declaration.    |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -258,9 +259,22 @@ internal sealed partial class NativeDecimalSchema
             new(owner.ExpandedName, attribute.ExpandedName, true), IsKey: true);
     }
 
-    private static bool IsWildcardStringField(XElement field)
+    private static bool IsWildcardStringField(XElement field, out XNamespace? requiredNamespace)
     {
-        if (Collapse((string?)field.Attribute("xpath") ?? "") != "*") return false;
+        requiredNamespace = null;
+        if (field.Attribute("xpath") is not { Value.Length: <= 256 } path) return false;
+        var step = Collapse(path.Value);
+        if (step.StartsWith("child::", StringComparison.Ordinal)) step = step[7..].TrimStart(' ');
+        if (step != "*")
+        {
+            if (!step.EndsWith(":*", StringComparison.Ordinal)) return false;
+            var prefix = step[..^2];
+            Require(prefix != "xmlns" && IsLocalIdentityName(prefix), "Expected a namespace prefix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            requiredNamespace = field.GetNamespaceOfPrefix(prefix);
+            Require(requiredNamespace is not null, "Unknown wildcard namespace prefix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         Attributes(field, "xpath");
         return Elements(field).Count == 0;
     }
@@ -282,7 +296,7 @@ internal sealed partial class NativeDecimalSchema
         var ownerSelector = ReadRootStringPath(referenceMembers[0], allowDescendant: true, out _);
         var owner = plan.Children[0];
         // AdmitsUnboundedStringTable guarantees a closed model with a single possible child name.
-        var rowName = IsWildcardStringField(referenceMembers[1])
+        var rowName = IsWildcardStringField(referenceMembers[1], out var requiredNamespace)
             ? owner.Container!.Children.Single().ExpandedName
             : ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
         var scalar = plan.Children[1];
@@ -292,7 +306,8 @@ internal sealed partial class NativeDecimalSchema
             "The scalar key must select itself and the reference must select only the table row.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(new(keySelector, keySelector, false, IsSelf: true),
-            new(ownerSelector, rowName, false), IsKey: true);
+            requiredNamespace is null || requiredNamespace == rowName.Namespace
+                ? new(ownerSelector, rowName, false) : null, IsKey: true);
     }
 
     private static bool IsRootSelfField(XElement field)

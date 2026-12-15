@@ -90,6 +90,7 @@
 //                      | Charles Korthout | 0.76  | 15-12-2026     | Replace a matching global attribute with a date declaration.                             |
 //                      | Charles Korthout | 0.77  | 15-12-2026     | Match a recursive model group replacement and omit the unreferenced sibling.             |
 //                      | Charles Korthout | 0.78  | 15-12-2026     | Check self and wildcard fields in the owning catalog context.                            |
+//                      | Charles Korthout | 0.79  | 15-12-2026     | Validate wildcard field prefixes before catalog assembly.                                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -960,7 +961,7 @@ internal sealed partial class NativeDecimalSchema
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
-        if (!(scalarSelfKey && isKeyReference && IsWildcardStringField(field)) &&
+        if (!(scalarSelfKey && isKeyReference && IsWildcardStringField(field, out _)) &&
             ((!scalarSelfKey && !contentSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field)))
          _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
        continue;

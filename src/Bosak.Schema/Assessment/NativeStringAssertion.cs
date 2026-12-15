@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 04-12-2026     | Evaluate bounded string castability predicates                                            |
 //                      | Charles Korthout | 0.3   | 04-12-2026     | Restrict complex assertion facets to castability                                         |
 //                      | Charles Korthout | 0.4   | 15-12-2026     | Check absent-context paths and prefix exclusions with codepoint length.                  |
+//                      | Charles Korthout | 0.5   | 15-12-2026     | Evaluate strict codepoint length bounds and suffix exclusions with an upper bound.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -29,6 +30,7 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
         """\A[ \t\r\n]*/[ \t\r\n]*[A-Za-z_][A-Za-z0-9._-]*[ \t\r\n]*=[ \t\r\n]*(?:'[^']*'|"[^"]*")[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private bool MissingContext { get; init; }
+    private int? ExclusiveMinimum { get; init; }
     private int? MaxLength { get; init; }
     private static readonly Regex Castability = new(
         """\A[ \t\r\n]*\$value[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):(?<target>integer|double)[ \t\r\n]*\z""",
@@ -72,18 +74,32 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
             return true;
         }
 
-        if (Take("not"))
+        int ReadLengthBound(string comparison)
         {
-            Need(Take("(") && Take("starts-with") && Take("(") && Take("$value") && Take(","));
-            Need(position < tokens.Count && tokens[position].Kind == "string");
-            var prefix = tokens[position++].Text;
-            Need(Take(")") && Take(")") && Take("and") && Take("(") &&
-                Take("string-length") && Take("(") && Take("$value") && Take(")") && Take("le"));
+            Need(Take("(") && Take("$value") && Take(")") && Take(comparison));
             Need(position < tokens.Count && tokens[position].Kind == "integer");
             Need(int.TryParse(tokens[position++].Text, System.Globalization.NumberStyles.None,
                 System.Globalization.CultureInfo.InvariantCulture, out var length));
+            return length;
+        }
+
+        if (Take("string-length"))
+        {
+            var minimum = ReadLengthBound("gt");
+            Need(position == tokens.Count);
+            return new("", false, false, false) { ExclusiveMinimum = minimum };
+        }
+        if (Take("not"))
+        {
+            Need(Take("("));
+            var excludeSuffix = Take("ends-with");
+            Need((excludeSuffix || Take("starts-with")) && Take("(") && Take("$value") && Take(","));
+            Need(position < tokens.Count && tokens[position].Kind == "string");
+            var excluded = tokens[position++].Text;
+            Need(Take(")") && Take(")") && Take("and") && Take("(") && Take("string-length"));
+            var maximum = ReadLengthBound("le");
             Need(Take(")") && position == tokens.Count);
-            return new(prefix, false, false, false) { MaxLength = length };
+            return new(excluded, false, excludeSuffix, false) { MaxLength = maximum };
         }
 
         bool suffix = Take("ends-with");
@@ -117,8 +133,10 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
             budget.Tick();
             length++;
         }
+        if (ExclusiveMinimum is { } minimum) return length > minimum;
         if (MaxLength is { } maximum)
-            return length <= maximum && !value.StartsWith(literal, StringComparison.Ordinal);
+            return length <= maximum && !(suffix ? value.EndsWith(literal, StringComparison.Ordinal)
+                : value.StartsWith(literal, StringComparison.Ordinal));
         if (castTarget != CastTarget.None) return EvaluateCast(value);
         if (normalize) value = NativeCalendarParser.Collapse(value);
         return suffix ? value.EndsWith(literal, StringComparison.Ordinal) :

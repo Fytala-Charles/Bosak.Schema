@@ -1,3 +1,7 @@
+## Wildcard fields, string assertions and repeated interleave - 15 December 2026
+
+Unpublished .74 accepts child wildcards such as `child::*` and `p:*` in a closed string table with one possible child name. String assertions can require `string-length($value) gt N` or combine a negated suffix with an inclusive upper length bound. A named sequence of required integers followed by optional dates can interleave local skip leaves under a total limit of 16 children. A declared particle still validates its value when eligible. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
 ## Composite keys and scoped references - 15 December 2026
 
 Unpublished .72 accepts closed empty rows with two local string attributes when a key and keyref select the same fields in the same order. Both attributes must be present. Two local choice branches sharing a sequence of string extensions can use a required decimal key and optional decimal reference per row. Each branch occurrence owns its keys. Forward references work within that occurrence. The assessment limit is 16 rows across all owners. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)

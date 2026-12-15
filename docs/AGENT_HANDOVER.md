@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.74` on `feature/inline-lax-suffix` uses base `f61f43d5cbea5eee04b98ad057b0b0028165e17d`. Both sessions match all 115 frozen regressions and nine of 36 review instances after extending wildcard fields, inherited string assertions and repeated integer and date interleave. All 34,283 source tests and 31,858 overlapping package tests passed. Next isolate default namespace resolution for unprefixed cast targets in assert-simple003, then integer list uniqueness and extension metadata in assert-simple005. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
+## Independent review checkpoint
+
 The review on base `2312ba937749d7fdd65cfdae3fad8c42cfc1f2e0` retains all 115 regression instances and adds 38 public checks. All 34,249 source tests and 31,824 overlapping exact-package tests passed. The unchanged .72 candidate matches two of 36 new instances and signed beta.11 matches one. Begin with idL060 and idL063 through both catalog and direct compilation. Preserve namespace distinctions and record immutable adoption evidence before changing semantics. [Independent review](schema-rc-readiness/FOLLOWUP73.md)
 
 ## Composite key checkpoint
