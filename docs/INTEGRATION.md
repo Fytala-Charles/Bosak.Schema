@@ -1,3 +1,7 @@
+## Derived assertions and required skip wildcards - 15 December 2026
+
+Unpublished .79 supports a derived rule that tests a flag and a zero or positive direct child count, with an alternate flag that accepts either count. An inline global owner may declare one required skip wildcard with a maximum of one or unbounded and an optional negated descendant name test. Namespace bindings apply to the test. The document may contain up to 64 elements across five levels. Application attributes on skipped descendants return Unsupported. Node-data reads retain the three-step path limit. XML export includes deeper leaves. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
+
 ## String and integer assertions - 15 December 2026
 
 Unpublished .78 accepts literal equality on string(child) for a single xs:string declaration with at most one occurrence. It also supports starts-with on an unqualified local xs:string attribute without a default or fixed value. Prefix comparisons are case sensitive. Missing attributes supply an empty string. For a required xs:string child followed by a required xs:integer child, assertions can combine string and integer equality with the `and` and `or` operators. The existing 512-character expression limit applies. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)

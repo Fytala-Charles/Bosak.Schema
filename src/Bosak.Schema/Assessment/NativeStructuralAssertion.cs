@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.8   | 14-12-2026     | Share bounded descendant-count recognition with named extensions.                       |
 //                      | Charles Korthout | 0.9   | 14-12-2026     | Allow an explicitly bound equality threshold for recursive assertion owners.            |
 //                      | Charles Korthout | 0.10  | 14-12-2026     | Compare an implicit required attribute to an integer using double conversion.            |
+//                      | Charles Korthout | 0.11  | 15-12-2026     | Bind literal flag values and zero or positive child counts in derived assertions.        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -109,8 +110,17 @@ internal sealed partial class NativeDecimalSchema
     private NumericAttributeAssertion? numericAttributeAssertion;
     private sealed record InnerAssertions(XName Container, XName Leaf, bool Count, bool Preceding);
     private InnerAssertions? boundedInnerAssertions { get; init; }
-    private enum FiniteAssertionKind { AttributePresent, EmptySequence, AttributeOrEmpty }
-    private sealed record FiniteSequenceAssertion(FiniteAssertionKind Kind, XName Attribute, XName Particle);
+    private enum FiniteAssertionKind { AttributePresent, EmptySequence, ConditionalCount }
+    private sealed record FiniteSequenceAssertion(FiniteAssertionKind Kind, XName Attribute, XName Particle,
+        string? Conditional = null, string? Alternate = null, bool RequireChild = false);
+
+    private const string FlagLiteral = """(?:'(?:[^']|'')*'|"(?:[^"]|"")*")""";
+    private static readonly Regex ConditionalCountPattern = new(
+        @"\A[ \t\r\n]*\([ \t\r\n]*@(?<first>" + AssertionLocalName + @")[ \t\r\n]*=[ \t\r\n]*(?<conditional>" + FlagLiteral +
+        @")[ \t\r\n]+and[ \t\r\n]+count[ \t\r\n]*\([ \t\r\n]*\./(?<child>" + AssertionLocalName + @")[ \t\r\n]*\)[ \t\r\n]+(?<op>eq|gt)[ \t\r\n]+0[ \t\r\n]*\)" +
+        @"[ \t\r\n]+or[ \t\r\n]+\([ \t\r\n]*@(?<second>" + AssertionLocalName + @")[ \t\r\n]*=[ \t\r\n]*(?<alternate>" + FlagLiteral + @")[ \t\r\n]*\)[ \t\r\n]*\z",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+
     private ImmutableArray<FiniteSequenceAssertion> finiteSequenceAssertions = [];
 
     private static FiniteSequenceAssertion CompileFiniteSequenceAssertion(XElement assertion, NativeDeclaration attribute,
@@ -124,15 +134,22 @@ internal sealed partial class NativeDecimalSchema
             AssertionNamespace(assertion, targetNamespace, defaultNamespace).Length == 0,
             "Finite sequence assertion requires an empty default namespace and no children.",
             NativeDecimalUnsupportedReason.AssertionGrammar);
+        if (!isBase && ConditionalCountPattern.Match(expression) is { Success: true } match)
+        {
+            Require(match.Groups["first"].Value == attribute.Name && match.Groups["second"].Value == attribute.Name &&
+                match.Groups["child"].Value == particle.Name,
+                "Conditional assertion must reference the declared attribute and particle.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            static string Literal(string text) => text[1..^1].Replace(new string(text[0], 2), text[0].ToString(), StringComparison.Ordinal);
+            return new FiniteSequenceAssertion(FiniteAssertionKind.ConditionalCount, attribute.ExpandedName, particle.ExpandedName,
+                Literal(match.Groups["conditional"].Value), Literal(match.Groups["alternate"].Value), match.Groups["op"].Value == "gt");
+        }
         expression = Collapse(expression);
         var attributeRef = $"@{attribute.Name}";
         var empty = $"count(./{particle.Name}) eq 0";
-        var combined = $"({attributeRef} = 'present' and {empty}) or ({attributeRef} = 'absent')";
         var kind = (isBase, expression) switch
         {
             (true, _) when expression == attributeRef => FiniteAssertionKind.AttributePresent,
             (false, _) when expression == empty => FiniteAssertionKind.EmptySequence,
-            (false, _) when expression == combined => FiniteAssertionKind.AttributeOrEmpty,
             _ => throw new NativeProfileException(NativeOutcome.Unsupported,
                 "Finite sequence assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar)
         };
@@ -275,8 +292,9 @@ internal sealed partial class NativeDecimalSchema
             {
                 FiniteAssertionKind.AttributePresent => attribute is not null,
                 FiniteAssertionKind.EmptySequence => element.Element(assertion.Particle) is null,
-                FiniteAssertionKind.AttributeOrEmpty => attribute?.Value == "absent" ||
-                    attribute?.Value == "present" && element.Element(assertion.Particle) is null,
+                FiniteAssertionKind.ConditionalCount => attribute is not null &&
+                    (attribute.Value == assertion.Alternate || attribute.Value == assertion.Conditional &&
+                        (element.Element(assertion.Particle) is not null) == assertion.RequireChild),
                 _ => false
             };
             Check(passed, "Finite sequence assertion evaluated false.");

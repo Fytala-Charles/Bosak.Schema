@@ -37,8 +37,10 @@
 //                      | Charles Korthout | 0.22  | 14-12-2026     | Project named skip interleave and bind sibling exclusions to eligible particle names.    |
 //                      | Charles Korthout | 0.23  | 15-12-2026     | Project interleave onto the enclosing type while preserving a strict integer suffix.     |
 //                      | Charles Korthout | 0.24  | 15-12-2026     | Project default suffixes independently on enclosing and unordered integer groups.        |
+//                      | Charles Korthout | 0.25  | 15-12-2026     | Retain skipped descendants and check expanded name exclusions on required wildcards.     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
@@ -430,6 +432,63 @@ internal sealed partial class NativeDecimalSchema
     }
     private NativeStrictAttributeWildcard? Interleave { get; set; }
     private NativeStrictAttributeWildcard? OptionalElementWildcard { get; set; }
+    private sealed record RequiredSkipSequence(int Maximum, XName? Excluded);
+    private RequiredSkipSequence? requiredSkip { get; init; }
+
+    private static RequiredSkipSequence? ReadRequiredSkipSequence(XElement complex, string targetNamespace, string inherited)
+    {
+        if (complex.Parent?.Name != Xs + "element" || complex.Parent.Parent?.Name != Xs + "schema" ||
+            complex.Parent.Parent.Attribute("defaultAttributes") is not null ||
+            Elements(complex) is not { Count: 1 or 2 } members || members[0].Name != Xs + "sequence" ||
+            Elements(members[0]) is not [var any] || any.Name != Xs + "any" ||
+            (string?)any.Attribute("processContents") != "skip" || (string?)any.Attribute("minOccurs") is not (null or "1"))
+            return null;
+
+        Attributes(complex);
+        Attributes(members[0]);
+        Attributes(any, "processContents", "minOccurs", "maxOccurs", "namespace");
+        Require(Elements(any).Count == 0 && (string?)any.Attribute("namespace") is null or "##any" &&
+            (string?)any.Attribute("maxOccurs") is null or "1" or "unbounded",
+            "Expected one required singleton or unbounded skip wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+        XName? excluded = null;
+        if (members.Count == 2)
+        {
+            var assertion = members[1];
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            var test = (string?)assertion.Attribute("test") ?? "";
+            Require(test.Length <= 512, "Descendant exclusion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var match = Regex.Match(test, @"\A[ \t\r\n]*not[ \t\r\n]*\([ \t\r\n]*\.//(?:(?<prefix>" +
+                AssertionLocalName + @"):)?(?<local>" + AssertionLocalName + @")[ \t\r\n]*\)[ \t\r\n]*\z",
+                RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+            Require(assertion.Name == Xs + "assert" && Elements(assertion).Count == 0 && match.Success,
+                "Expected a negated descendant name test.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            var ns = AssertionNamespace(assertion, targetNamespace, inherited);
+            if (match.Groups["prefix"].Success)
+            {
+                var bound = assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value);
+                Require(bound is not null, "Unbound descendant prefix.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                ns = bound!.NamespaceName;
+            }
+            excluded = XName.Get(match.Groups["local"].Value, ns);
+        }
+        AnyTypeCompilation(complex).Use();
+        return new RequiredSkipSequence(SequenceMaximum(any, true), excluded);
+    }
+
+    private void AssessRequiredSkip(XElement root, RequiredSkipSequence skip,
+        ImmutableArray<NativeElementState>.Builder states, CancellationToken token)
+    {
+        // CheckKnownLaxInput has already bounded the entire tree. Keep the provider's document order.
+        foreach (var node in root.Descendants())
+        {
+            token.ThrowIfCancellationRequested();
+            Require(node.Attributes().All(IsNamespaceOrLocationHint), "Skipped subtree attributes are outside the profile.",
+                NativeDecimalUnsupportedReason.Attributes);
+            Check(node.Name != skip.Excluded, "Excluded descendant found in skipped content.");
+            states.Add(SkippedElementState(node));
+        }
+    }
+
     private bool RequiredLocalSkipParticle { get; init; }
 
     private static XElement? ReadDateAndLocalSkipParticle(XElement complex)
@@ -465,6 +524,11 @@ internal sealed partial class NativeDecimalSchema
     {
         Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
             shapeDiagnostic, NativeDecimalUnsupportedReason.DeclarationShape);
+        return SkippedElementState(node);
+    }
+
+    private NativeElementState SkippedElementState(XElement node)
+    {
         var value = node.Value;
         Require(value.Length <= maxStringCharacters!.Value, "Skipped wildcard string capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);

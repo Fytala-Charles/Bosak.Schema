@@ -1,3 +1,7 @@
+## Derived assertions and required skip wildcards - 15 December 2026
+
+Derived sequence assertions retain the base attribute check. The compiler binds both literal values and a direct child count comparison to the declared names. Required skip sequences retain descendant states in document order with untyped values. Only this owner can carry 63 skipped descendant values across five levels including the root. The existing 16-value lax limit remains. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
+
 ## String and integer assertions - 15 December 2026
 
 The finite sequence compiler resolves the child in string(child) using the assertion namespace context. An empty selection produces an empty string. A prefix test reads the original unqualified attribute after normal attribute validation. The existing logical expression parser compares integer values exactly for a required string and integer pair. Each assertion must pass. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)

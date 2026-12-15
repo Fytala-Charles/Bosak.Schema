@@ -1,0 +1,409 @@
+{
+  "localReleaseControls": {
+    "pythonPassed": 33,
+    "nodePassed": 22
+  },
+  "priorReceiptSha256": "ec63e652441eec4071004747ed56e76676fdfbeb4a4c776038016623380ae597",
+  "sourceBase": "5ca0fde47329aadc6549ead8e54fda2ac4406e40",
+  "unpublished": true,
+  "modifiedSourceAndTestLfSha256": {
+    "src/Bosak.Schema/Assessment/NativeDecimalSchema.cs": "f7d54bc9ef9cc2645ea39304b441d6893e817bd4bdc18e8ec8621876c2f6fe63",
+    "src/Bosak.Schema/Assessment/NativeKnownLax.cs": "784088d36dfedc1fff151f674e45f4b3cb88bf47ba216f6c6012169886d7b84d",
+    "src/Bosak.Schema/Assessment/NativeStrictSuffix.cs": "a40e8a2218e31996c2430816095826551245a5591ffcf0cee7b7ec0bc97a7282",
+    "src/Bosak.Schema/Assessment/NativeStructuralAssertion.cs": "501d231158bcb099871669c65e107f3bb7e13585c4532b640f8d6d73b111d0d0",
+    "tests/Bosak.Schema.PublicConsumer.Tests/RequiredSkipAndCountTests.cs": "07f8fd1c3294741e2d927b381199dd8de53965a45507e9f0ed6eb878f41acb0b"
+  },
+  "gateRequestSha256": "c3c3c745900d6a33e83de9411bbd6960d84c87a653194da8d9ffa5db7df6eef1",
+  "sourceTests": {
+    "internal": 2425,
+    "public": 32019,
+    "total": 34444
+  },
+  "packageConsumerTests": {
+    "total": 32019,
+    "priorNamesRetained": 31983,
+    "added": 36
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.79.nupkg",
+  "packageSha256": "0e79fc8608f133fcbd424af12107e8eb91caec87b836cd89c3f52b411b9850ad",
+  "schemaAssemblySha256": "72366def149a15de164fab1bb26aac55001665620cae56785e4c096f2653ca85",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11.78+28b9a96aa7d924e78df9802e152b58f3decdd052",
+    "newInformationalVersion": "0.56.0-beta.11.79+5ca0fde47329aadc6549ead8e54fda2ac4406e40"
+  },
+  "replay": {
+    "BASE": {
+      "rows": 54,
+      "unchanged": true,
+      "sha256": "2b8c0d1ac1906412228868ce5cce94f1583456d26606bf3ca57c37043c1c0a72"
+    },
+    "BINDING": {
+      "rows": 28,
+      "unchanged": true,
+      "sha256": "35f656b576bd0ea20a3dce632fca609234d1de0d256d797586744f33b498bdcf"
+    },
+    "BROADER": {
+      "rows": 35,
+      "unchanged": true,
+      "sha256": "636d5dcd7a12263000929373b726cce21584ddfcf4975ed745ad611b4b7ca72f"
+    },
+    "COMPARISON": {
+      "rows": 16,
+      "unchanged": true,
+      "sha256": "f12a3b4a41ac7d946e190bc09fecf7209daf69b28883cb53df59e5de183030cc"
+    },
+    "CONSTRUCTORS": {
+      "rows": 28,
+      "unchanged": true,
+      "sha256": "468aa36aef9dd691b31e3b73bd317cff58ccaad54401e20fd39789189bc5ba07"
+    },
+    "DEFAULT": {
+      "rows": 46,
+      "unchanged": true,
+      "sha256": "c25a5c90588fc22651313385b72520565d11b35d9fb6e23e8d2d943aefed5948"
+    },
+    "DISTINCT": {
+      "rows": 30,
+      "unchanged": true,
+      "sha256": "d3bcf2547c0ccb6ded78e542aa83a33d569756e13c5033d6a4194b52affff134"
+    },
+    "EARLIER": {
+      "rows": 748,
+      "unchanged": true,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "EMPTY": {
+      "rows": 38,
+      "unchanged": true,
+      "sha256": "4eb32274a673755c830992571de1fbe05869e8cca345eae2bdee6774459d84c9"
+    },
+    "FOLLOWUP": {
+      "rows": 30,
+      "unchanged": true,
+      "sha256": "2ce494ee42663f5752de089637f36d4ed1d344377bcfdd17832af8f55a03936f"
+    },
+    "GAP": {
+      "rows": 79,
+      "unchanged": true,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "INVOICE": {
+      "rows": 26,
+      "unchanged": true,
+      "sha256": "72ee1d3abadc0b620ca2bfb9e2c4e35c9284394cc78b121dddeac33127e6b630"
+    },
+    "OPEN024": {
+      "rows": 16,
+      "unchanged": true,
+      "sha256": "e50c1f534a9238c50632224d75c93f34921e1e8da585a227f16c263613ca99dc"
+    },
+    "PREFLIGHT": {
+      "rows": 78,
+      "unchanged": true,
+      "sha256": "5e4d9722a215ea973b4aaf071359219f305ec4eab310e1cb85e0695bfffb11ac"
+    },
+    "QNAME": {
+      "rows": 40,
+      "unchanged": true,
+      "sha256": "684f058f1d63110c0a01e3c61df4ac09c2f7239d5ac0a659e2f5b3c6f7b9e434"
+    },
+    "RECURSIVE": {
+      "rows": 18,
+      "unchanged": true,
+      "sha256": "15dd93be3152a38decb692c02accf772d68a7c1ba360e5bc0122acadd8fd780b"
+    },
+    "REVIEW": {
+      "rows": 18,
+      "unchanged": true,
+      "sha256": "bcfa6807d24c8952545cdef280896aa45b594055205399bd00e6e1c5821c4aa1"
+    },
+    "SIBLING": {
+      "rows": 28,
+      "unchanged": true,
+      "sha256": "a3b79747338801ff7b4a34c5e1fa93f093c8c40931882f205f7b45a5ff47ad59"
+    },
+    "TITLES": {
+      "rows": 38,
+      "unchanged": true,
+      "sha256": "da2a51fe40e055f1ce9253c40ed1276c9e114a0401dc88794334983b366250c5"
+    },
+    "DATE-OVERRIDE-NEXT-RESULTS": {
+      "rows": 12,
+      "unchanged": true,
+      "sha256": "229f38ccd9e237d6b8365cf3e1bbcb9f4e0ddd45753b4fcfefe352ffc5dfbfd9"
+    },
+    "LOCAL-DEFAULT-OPEN": {
+      "rows": 6,
+      "unchanged": true,
+      "sha256": "a79fc5ccfe022f77935889ce0dd30137a5fba2e7690922d0075c5fc494bba88d"
+    },
+    "LOCAL-DEFAULT-BOUNDED-RESULTS": {
+      "rows": 10,
+      "unchanged": true,
+      "sha256": "05be5a0915b7b94de343502cc49dab2bc87630692ecec43685b4be9472f0eb3f"
+    },
+    "SEQUENCE-BUDGET-PRIOR-CONTROLS": {
+      "rows": 14,
+      "unchanged": true,
+      "sha256": "83cc08f4742581ee19f9aa28af7443814ce7c06d0431426ef7bfbaea203069e3"
+    },
+    "SEQUENCE-BUDGET-RESULTS": {
+      "rows": 34,
+      "unchanged": true,
+      "sha256": "262f8fad7826c08b0396ffb3cf0f0535ef33ae2539850d585fdeb079958a436a"
+    },
+    "SEQUENCE-BUDGET-OVERRIDE-RESULTS": {
+      "rows": 12,
+      "unchanged": true,
+      "sha256": "4e41195326b991fdc143a8809af7e6a5285416e53dcc1862027daf8885317bbf"
+    },
+    "SELF-REFERENCE-COMPOSITION-RESULTS": {
+      "rows": 20,
+      "unchanged": true,
+      "sha256": "cbc4658e3ffe7dc4faec5563271e8b19295bfc6492eb95d484d9f3b96170afc7"
+    },
+    "REPEATED-IDENTITY-PRIOR": {
+      "rows": 13,
+      "unchanged": true,
+      "sha256": "45a6ce06aaeaa616f7a2247e273f8bf9401e8f9384cfad3c8487c9e2fb9bfe11"
+    },
+    "IMPORTED-OVERRIDE-NEXT-RESULTS": {
+      "rows": 14,
+      "unchanged": true,
+      "sha256": "d917cf5394213651d40afa3cf42eb345bf94797c808caa762852411bd59701fe"
+    },
+    "REPEATED-IDENTITY-NEXT": {
+      "rows": 22,
+      "changed": [
+        "authored/local-group/Override/over008/over008.n01.xml",
+        "authored/local-group/Override/over008/over008.v01.xml"
+      ],
+      "sha256": "1285aa84805eb98d98e4435f0dcc2e715d9776d2ea9c05381e437709590018e9"
+    },
+    "SIGNED_COMPARISON": {
+      "groups": 24,
+      "verifiedFixturePaths": 58,
+      "signedReplaySha256": "c8431193d246393edf0b5584b9ae5519c58278b2cc1fb056e323814e2c0f8cb2",
+      "new": 31,
+      "retained": 4
+    }
+  },
+  "sample": {
+    "override": {
+      "match": 11
+    },
+    "assertion": {
+      "match": 8
+    },
+    "explicitTimezone": {
+      "match": 7
+    },
+    "defaultAttributes": {
+      "match": 10
+    },
+    "keyref": {
+      "match": 7
+    },
+    "versionControlsSha256": "8cfe41fe136bc5611417e8925317059b58cfcd4b3ffbced2a2d27a654cdd3b1c",
+    "xmlRequestSha256": "990eb67ef85007ce3cea60ce961229757ca87aea249f6bbd0596bdb67c1abf48",
+    "xmlResultsSha256": "f0942ebb5fe52f868fa5919fb2ae3e5c45793788cbf992bd2568b7db25684e78",
+    "nextRequestSha256": "efbe66f26e5b9cd6470ebe8a461ecf66ea19906172b577ffff7e0f78443cc4f2",
+    "nextResultsSha256": "eb3e6d3a206a7afe8c325d65908085d4b10193fde7c405fcfd11c2538148f557",
+    "controlsRequestSha256": "76697e15c03dd284d993e5222097c5f528debb56aeda47236ad79c000ae24136",
+    "controlsResultsSha256": "4957de9db860d0a7cf26d9d64e538c6ddfa8bde2fb4b485a49bda0ff04285d70",
+    "overrideRequestSha256": "9665b0051227a6db54962414d39164d28cb3640ceb83530147d2e9106b4758bf",
+    "overrideResultsSha256": "f525a8f774f3c610ace0b166900809024ad2cbbabdcd28792855f8427479a7d5",
+    "localVariantsSha256": "2257f32dbf4f6a2f841a12a80ef750d2a7ecbd403eb5dc20b7c10fb143839057",
+    "remainingRequestSha256": "b5dc4d19ff827d97ca7005c2d77c6f5b65cd47dfe06663c10d9aa54c2bec9a07",
+    "remainingResultsSha256": "d917cf5394213651d40afa3cf42eb345bf94797c808caa762852411bd59701fe",
+    "remainingChoiceRequestSha256": "e527cb83e3f078a201660b5928c2648650540f7e64a248c81fb83aba3b9da7bd",
+    "remainingChoiceResultsSha256": "2fe12abfb7ccdcae9c8441905d2c693c7a48c801f3115722bfc581821043a565",
+    "verifiedOriginalPaths": 82,
+    "verifiedOriginalGroups": 30,
+    "mixedControlsSha256": "9933fa945447eac2fbc787fd6c9161247fc94473cef705da82227165a3820663",
+    "mixedResultsSha256": "ba045e06b2a033ceb101df3d65c0366c6213edc59b22fdbec795247e6d9579e2",
+    "replaySha256": "947aac6472aaf0578e7a74ad277ec41c76eaa6898544ba1796dac0d89f80a4a3",
+    "manifestSha256": "300556f35f787d4313dcea7bd64d7a3143a510e7c42ef9fcbc4eca4ead36cd6b",
+    "requestSha256": "2a3839e33d1bf0b66d145505432de8f37caba488c65b237b225b900b03d4c986"
+  },
+  "signedApi": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.79+5ca0fde47329aadc6549ead8e54fda2ac4406e40"
+  },
+  "review": {
+    "signedDllSha256": "d3f61c6911870400f1b9687d594e1c5fb71db846ee6f2f0e58b4276727fd8d33",
+    "selectorLfSha256": "d6dabbac7e6cf07b4524c52a4e9a2daf0c9b149b5e03f691336e01acc9df98d9",
+    "verifiedFollowUpPaths": 69,
+    "priorSamplesExcluded": 7,
+    "DELIVERY49": {
+      "signedUnsupported": 33,
+      "localMatched": 43,
+      "signedMatched": 10,
+      "manifestSha256": "300556f35f787d4313dcea7bd64d7a3143a510e7c42ef9fcbc4eca4ead36cd6b",
+      "requestSha256": "2a3839e33d1bf0b66d145505432de8f37caba488c65b237b225b900b03d4c986",
+      "signedReplaySha256": "0a9f52fde84cd7526978e68d41f16d32d2cc75db9bd72bf6684dde4221aa4db2",
+      "localReplaySha256": "947aac6472aaf0578e7a74ad277ec41c76eaa6898544ba1796dac0d89f80a4a3"
+    },
+    "FOLLOWUP61": {
+      "signedUnsupported": 35,
+      "localMatched": 37,
+      "signedMatched": 2,
+      "manifestSha256": "570afdf57f0947bfbc844859b032fe16f97898c799e900b39c03df63fc2d0464",
+      "requestSha256": "605f33ee591f3e11c47f13a4dc372135fe6537849584b55b2ac0375b74b4c561",
+      "signedReplaySha256": "67b16a50fba0add3e73e10eb0717ded9598e2a4177164078b4bc1b7a83f81c07",
+      "localReplaySha256": "548f092607aa8a91aa2c7b39cc22295394a2a6bd18d9390698264ad47a7a5196"
+    },
+    "newMatches": [
+      "Assert/assert_010/assert_010_2",
+      "Assert/assert009/assert009.n1.xml",
+      "Assert/assert009/assert009.v1.xml"
+    ],
+    "FOLLOWUP73": {
+      "localMatched": 24,
+      "localUnsupported": 12,
+      "signedMatched": 1,
+      "signedUnsupported": 35,
+      "manifestSha256": "6116dd01e288b056ebbf65c574beb99660672b0a1c362a0e6d84dfd528f96fdb",
+      "requestSha256": "1b81a515d779f7f1d5de10467dba4d264c5d33e4f843251275288bc9b83eee81",
+      "localReplaySha256": "5af12dbcd5a09c0deeed7c3e9391ee1b912a84e7d4111add92d092441094cbc6",
+      "signedReplaySha256": "56a0f542076af88b3447a86520c25b475a228d6fa7b87c1eb4975ae0d8fefc57",
+      "probes": 51,
+      "probeInputs": "4725378f5211a63dc0fb1b7321ead6de7719ecd07990bfdb5e0cc6d810fa5255",
+      "probeResults": "befafea51b8108bcb30c6b4acfda715f6939fbdb1c7cc1efa76e65bad68e6b31"
+    },
+    "over010Probes": {
+      "rows": 15,
+      "inputs": "1a0a83833a80e0ef12791342dbda8456a8072f4b4cffe996de7bb5fee99acbb8",
+      "results": "5d9dedee599f49f9d6af8718d2ca21481356f63e407d1b952f1f79da6b3fc1f8"
+    },
+    "priorProbes": {
+      "rows": 28,
+      "inputs": "0b9e23f8a61823e9ff0e65ee5640fe61bc431e6bd9ad563d8d65123341ff08f0",
+      "results": "7ff3c45fd7346c4c4804dcc18060dff301f355b693c3c6e8317667c78cc631c4"
+    },
+    "nextProbes": {
+      "rows": 30,
+      "inputs": "7d7c4a17ae670dfdc14eb9b27ad1014292a097cb6e83948348d45e1d8de0cbef",
+      "results": "ef0ce60f31989fd7941a1956bfd91e409eaf54d1b0690100b2e18c3d0f33ecc2"
+    },
+    "publicTypedReadback": [
+      {
+        "id": "Assert/assert_010",
+        "caseId": "Assert/assert_010/assert_010_2",
+        "verified": true
+      },
+      {
+        "id": "Assert/assert009",
+        "caseId": "Assert/assert009/assert009.v1.xml",
+        "verified": true
+      }
+    ],
+    "openContentProbes": {
+      "rows": 60,
+      "inputs": "a63864ec4c407c8ac757cb2b99447b58b7cb959c0fa4e9ed7a8a34c27f9a9c7f",
+      "results": "155dae6e452fc41054b84e37fda9149871a0c9d348bce63343f1ecf4ee4facb9"
+    },
+    "ii01Probes": {
+      "rows": 60,
+      "inputs": "13ebdf302a7df2e34c961b62afe8069a5aac7adb17c6ae37821ac7890a24b57d",
+      "results": "462fb5da6912da0cc86c83c80343d65a054034b1301733b4fa108f25f06bd73b"
+    },
+    "alternativeProbes": {
+      "rows": 60,
+      "inputs": "624b3d306940af650dd410f092f987c2ecb48b9d451ff9a094f6b73b1033a38a",
+      "results": "f450fa78ff5a4731b15c3dc7a7202726c53bf0f9fd76d63d6f33accebf750373"
+    },
+    "simpleContentProbes": {
+      "rows": 60,
+      "inputs": "f2dac340ef2d81b9db343ece16d932bfcba95d924e98858a5e96d3699206b6b5",
+      "results": "c9fc3a71cb8ff10d1116afc38b08d07e8871fac63a4ac803c0519fb619e3eed9"
+    },
+    "polygonProbes": {
+      "rows": 60,
+      "inputs": "7f65baebda3f019b522b3fa0e5b536ff6484cd79eaebb2c72c9845a9e4014f52",
+      "results": "6177ebdc13ca23b2a994e93f551aeb2731274da04290f4f00898accc3ab1ab3e"
+    },
+    "personProbes": {
+      "rows": 60,
+      "inputs": "3fb87be92c5f71d2ab2cb3e5784e6c6afbe597f2585d8a90a1f9b168146a9f78",
+      "results": "0c4533e318e52354df2730a804facc86ced3479233b91a0941bfc3833b0775be"
+    },
+    "keyrefProbes": {
+      "rows": 60,
+      "inputs": "a0cc98b772ccff946bc896da1005668b2a22816a9c29671c5eae095a39f27b11",
+      "results": "3cae310d3b6e9cb99189dd19a2a6e7a35753b4d153c8fd67c67be50d41dd434d"
+    },
+    "scopeProbes": {
+      "rows": 60,
+      "inputs": "49bb1b5c59e8f255aca4b4b2313d452af7d2201920631104b63b702ee4261839",
+      "results": "a151cd58099edca529da214f2632ce656b34f23344f66183b539051a7a0fa2f1"
+    },
+    "castAndListProbes": {
+      "rows": 24,
+      "matched": 24,
+      "unsupported": 0,
+      "inputs": "41342a7d6f39cfea89c7e13a79f8cb168aea0783a9099ffc043594d3a43ddb23",
+      "results": "ab2f1b76cec4eb122604a7d4f0cc1ba55c59772e85414e8d36c41e23a5a676db"
+    },
+    "alternativeDefaultProbes": {
+      "rows": 30,
+      "matched": 30,
+      "unsupported": 0,
+      "inputs": "0337446c51c3ef75f2f82b6f3c89e6c5ae5af82ab46d0bcacf8e5879443bbe37",
+      "results": "9c388bf4fd0c7f8c18ad64c702be3db0bc6924d14cf1ce3be0a2279ab94097f2"
+    },
+    "integerContentProbes": {
+      "rows": 48,
+      "matched": 48,
+      "unsupported": 0,
+      "inputs": "a468a22807e463534fb0870b7ad720fa6c0567e8a66869f65300bfc1067f7613",
+      "results": "eec64c9df2b80a94071175d0c837b06749075d88bec3c3e957cff05df5b204ad"
+    },
+    "stringAssertionProbes": {
+      "rows": 39,
+      "matched": 39,
+      "unsupported": 0,
+      "inputs": "023c152dee508d5b906d3597c020075950313921726bcf03fbdb266d3f9b19f1",
+      "results": "285e96a5e97e7012e0a96f780df7d7231d8fa024d6e878eaf503cf99b2afa796"
+    },
+    "structuralAssertionProbes": {
+      "rows": 56,
+      "matched": 56,
+      "unsupported": 0,
+      "inputs": "533d9a5006e606fd07660395ce53659f01f18411433aa89bd6f610386bd676cf",
+      "results": "ad97972ab779265afb64849d162ebca5d639b146d5334a22af0549691f22dc07"
+    },
+    "attributeAssertionProbes": {
+      "rows": 30,
+      "matched": 15,
+      "unsupported": 15,
+      "inputs": "4f8ea3c91a0529a60ea0901fdbf01405158a205a62a4619c25ed42e60df08cf8",
+      "results": "14f4b3ca6b614ac71df0becedf54b510b3f253dae2c58f46a169edd02db2c04c"
+    }
+  }
+}

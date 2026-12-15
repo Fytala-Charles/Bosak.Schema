@@ -175,6 +175,7 @@
 //                      | Charles Korthout | 1.134 | 15-12-2026     | Project unconstrained anySimpleType text and compile string selector extensions.         |
 //                      | Charles Korthout | 1.135 | 15-12-2026     | Compile a local int attribute or a required global string use on named int content.      |
 //                      | Charles Korthout | 1.136 | 15-12-2026     | Bind direct string operands and singleton integer comparisons for finite sequences.      |
+//                      | Charles Korthout | 1.137 | 15-12-2026     | Route required skip sequences through bounded subtree assessment.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -566,6 +567,8 @@ internal sealed partial class NativeDecimalSchema
             return new NativeDecimalSchema(root, [ElementDeclaration(date, Name(date), type, 1, 1, ns)], [], limits)
                 { RequiredLocalSkipParticle = true };
         }
+        if (!hasStrictSuffix && stringType is not null && ReadRequiredSkipSequence(complex, targetNamespace, assertionNamespace) is { } skip)
+            return new NativeDecimalSchema(root, [], [], limits) { requiredSkip = skip };
         if (stringType is not null && ReadOptionalElementWildcard(complex, targetNamespace) is { } optionalWildcard)
             return new NativeDecimalSchema(root, [], [], limits) { OptionalElementWildcard = optionalWildcard };
         if (!hasStrictSuffix && stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
@@ -978,7 +981,7 @@ internal sealed partial class NativeDecimalSchema
             else if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
                 CheckKnownLaxInput(document,
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
-                    selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
+                    selected?.boundedDeepSequence == true || selected?.requiredSkip is not null ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
             if (selected is not null && (!selected.chapterAlternatives.IsEmpty || !selected.Root.LocalTypeAlternatives.IsEmpty))
             {
@@ -1145,6 +1148,12 @@ internal sealed partial class NativeDecimalSchema
             var index = 0;
             if (selected.RequiredLocalSkipParticle)
                 Check(nodes.Length == 2, "The date and required local skip particle require exactly two children.");
+            if (selected.requiredSkip is { } skip)
+            {
+                Check(nodes.Length >= 1 && nodes.Length <= skip.Maximum, "Required skip wildcard occurrence mismatch.");
+                AssessRequiredSkip(root, skip, elements, cancellationToken);
+                index = nodes.Length;
+            }
             if (selected.OptionalElementWildcard is { } elementWildcard)
             {
                 Check(nodes.Length <= 1, "Optional element wildcard allows at most one child.");

@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions match all 115 frozen regression instances on unpublished .78. In the independent 36-instance review, .78 matches 21, .77 matched 19 and signed beta.11 matched one. The remaining 15 instances on .78 return Unsupported. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+Both sessions match all 115 frozen regression instances on unpublished .79. In the independent 36-instance review, .79 matches 24, .78 matched 21 and signed beta.11 matched one. The remaining 12 instances on .79 return Unsupported. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original
