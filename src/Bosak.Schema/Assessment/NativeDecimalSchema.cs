@@ -178,6 +178,7 @@
 //                      | Charles Korthout | 1.137 | 15-12-2026     | Route required skip sequences through bounded subtree assessment.                        |
 //                      | Charles Korthout | 1.138 | 15-12-2026     | Bind optional attribute assertions and compare dates using the assessment episode.       |
 //                      | Charles Korthout | 1.139 | 15-12-2026     | Admit paired anySimpleType selectors on a standalone named string extension.             |
+//                      | Charles Korthout | 1.140 | 15-12-2026     | Share the episode date across attribute assertions and date facets.                     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1000,7 +1001,11 @@ internal sealed partial class NativeDecimalSchema
         cancellationToken.ThrowIfCancellationRequested();
         try
         {
-            var patternBudget = new NativePatternBudget(cancellationToken) { ImplicitTimezoneMinutes = implicitTimezoneMinutes };
+            var patternBudget = new NativePatternBudget(cancellationToken)
+            {
+                ImplicitTimezoneMinutes = implicitTimezoneMinutes,
+                CurrentDateTime = currentDateTime
+            };
             var document = Parse(instance, 65536, cancellationToken);
             var root = document.Root!;
             if (primaryRoot is null)
@@ -1236,12 +1241,9 @@ internal sealed partial class NativeDecimalSchema
             Check(index == nodes.Length, "Unexpected child or sequence order.");
             if (selected.currentDateAttribute is { } dateName)
             {
-                Require(currentDateTime.HasValue, "Current date requires an assessment episode.", NativeDecimalUnsupportedReason.ValueType);
                 var value = attributeStates.FirstOrDefault(state => state.ExpandedName == dateName)?.DateValue;
                 Check(value.HasValue, "Current date comparison has no attribute value.");
-                var now = currentDateTime.GetValueOrDefault();
-                var today = NativeDateFacets.Key(new XPathDateTime(now.Year, now.Month, now.Day, 0, 0, 0, 0,
-                    (int)now.Offset.TotalMinutes, true));
+                var today = NativeDateFacets.Key(NativeDateAssertion.CurrentDate(patternBudget));
                 var deadline = NativeDateFacets.Key(value.GetValueOrDefault());
                 Check(today.Minutes <= deadline.Minutes - (deadline.Zoned ? 0 : implicitTimezoneMinutes),
                     "Current date exceeds the attribute date.");

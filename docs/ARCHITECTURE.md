@@ -1,3 +1,7 @@
+## Strict date comparisons and open-content restrictions - 15 December 2026
+
+Each assessment passes the fixed instant and implicit timezone through its validation budget. The date facet and attribute assertion paths share the same local calendar date and offset. A repeated sequence restriction may remove its suffix or narrow a fully optional open base to an empty element-only sequence with a contained wildcard. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
 ## Repeated string rows and catalog extension - 15 December 2026
 
 A direct no-namespace catalog redefinition can retain one optional string particle from the private original type. Extension appends a distinct required string terminal. Named local rows can precede repeated global key owners. The field binder checks the required terminal and excludes the optional prefix. Empty key owners consume attribute capacity while the two string leaves use the scalar budget. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)

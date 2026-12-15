@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions pass the 151 frozen regression instances on unpublished .86. Follow-up 73 checks both recorded dates, including the documented epoch difference for d4_3_15ii11. The fresh 41-instance review yields four matches and 37 Unsupported on both .86 and signed beta.11. These samples do not estimate overall conformance. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
+Both sessions pass the 151 frozen regression instances on unpublished .88. In the 41-instance review, .88 matches eight at the Unix epoch and 1 January 2001 UTC, and nine at 1 January 2026 UTC. Only assert_034 differs by date. All three runs retain 32 Unsupported. Signed beta.11 matches four. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Preserve typed dates when the comparison explicitly constructs a date.                   |
+//                      | Charles Korthout | 0.3   | 15-12-2026     | Compare typed dates strictly against the assessment date.                               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Text.RegularExpressions;
@@ -21,7 +22,7 @@ using Bosak.XPath.Core.Xdm;
 
 namespace Bosak.Schema;
 
-internal sealed class NativeDateAssertion(string operation, XPathDateTime literal = default)
+internal sealed class NativeDateAssertion(string operation, XPathDateTime literal = default, bool useCurrentDate = false)
 {
     private const string Prefix = @"[A-Za-z_][A-Za-z0-9._-]*";
     private const string Space = @"[ \r\n\t]*";
@@ -29,6 +30,8 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
     private const RegexOptions Options = RegexOptions.NonBacktracking | RegexOptions.CultureInvariant;
     private static readonly Regex Castability = new(
         @"\A(?<operand>\$value|\.)" + Gap + "castable" + Gap + "as" + Gap + "(?<prefix>" + Prefix + @"):date\z", Options);
+    private static readonly Regex CurrentComparison = new(
+        @"\A\$value" + Gap + "(?<op>lt|gt)" + Gap + "current-date" + Space + @"\(" + Space + @"\)\z", Options);
     private static readonly Regex Comparison = new(
         @"\A(?<left>\$value|(?<constructor>" + Prefix + "):date" + Space + @"\(" + Space +
         @"(?:\$value|(?<invalid>concat" + Space + @"\(" + Space + "string" + Space + @"\(" + Space + @"\$value" + Space +
@@ -65,6 +68,8 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
             throw new NativeProfileException(NativeOutcome.Invalid, "Date assertion test required.");
         NativeDecimalSchema.Require(test.Length <= 512, "Date assertion expression capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var current = CurrentComparison.Match(test.Trim(' ', '\t', '\r', '\n'));
+        if (current.Success) return new(current.Groups["op"].Value, useCurrentDate: true);
         var match = Parse(test);
         NativeDecimalSchema.Require(match.Success, "Unsupported date assertion expression.",
             NativeDecimalUnsupportedReason.AssertionGrammar);
@@ -86,12 +91,20 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
         }
     }
 
+    internal static XPathDateTime CurrentDate(NativePatternBudget budget)
+    {
+        NativeDecimalSchema.Require(budget.CurrentDateTime.HasValue, "Current date requires an assessment episode.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var now = budget.CurrentDateTime.GetValueOrDefault();
+        return new XPathDateTime(now.Year, now.Month, now.Day, 0, 0, 0, 0, (int)now.Offset.TotalMinutes, true);
+    }
+
     internal bool Accepts(XPathDateTime value, NativePatternBudget budget)
     {
         budget.Tick();
         if (operation is "true" or "false") return operation == "true";
         var left = NativeDateFacets.Key(value);
-        var right = NativeDateFacets.Key(literal);
+        var right = NativeDateFacets.Key(useCurrentDate ? CurrentDate(budget) : literal);
         NativeDecimalSchema.Require(left.Zoned == right.Zoned || budget.ImplicitTimezoneMinutes.HasValue,
             "Mixed timezone comparison needs an assessment episode.", NativeDecimalUnsupportedReason.ValueType);
         var offset = budget.ImplicitTimezoneMinutes.GetValueOrDefault();

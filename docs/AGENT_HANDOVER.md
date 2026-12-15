@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.88` on `feature/inline-lax-suffix` uses base `b9c4cfdfda39fb6fd8fcbe23cf35e096cb5528bc`. All 151 frozen instances remain. The 41-instance review matches eight in 1970 and 2001, and nine in 2026. All 34,716 source tests and 32,291 overlapping package tests passed. Next isolate standalone temporal type alternatives before repeated references and substitution groups. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
+## Independent review checkpoint
+
 Follow-up 87 on `feature/inline-lax-suffix` uses unchanged unpublished package `0.56.0-beta.11.86` from `2d6c0516ac215d06a14ea1f5a855d2a635dc07be`. The 151 frozen instances now include the 36 Follow-up 73 cases at both dates. All 34,684 source tests and 32,259 overlapping package tests passed. Signed beta.11 and .86 each match four of 41 fresh instances. All other 37 are Unsupported. Start with strict date assertion facets, preserve both recorded contexts and record adoption evidence before semantic changes. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
 
 ## Repeated named string row checkpoint

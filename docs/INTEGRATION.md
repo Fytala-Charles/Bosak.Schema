@@ -1,3 +1,7 @@
+## Strict date comparisons and open-content restrictions - 15 December 2026
+
+Unpublished .88 accepts xs:date facets with `$value lt current-date()` or `$value gt current-date()`. Equality fails both tests. The supplied assessment instant determines the day and offset. Unzoned inputs use the implicit timezone. Reusing the session with another date can change validity. A supported closed restriction rejects former suffix elements. An empty element-only restriction accepts up to 16 wildcard children in the admitted namespaces and rejects non-whitespace text. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
 ## Repeated string rows and catalog extension - 15 December 2026
 
 Unpublished .86 accepts a repeated named row with an optional leading string element and a required string terminal. For a paired sequence, up to eight reference rows may precede up to eight global key rows. A ninth row in either group returns Unsupported. The closed catalog supports a single direct extension of a matching no-namespace original with one optional string child. General redefinition chains remain outside this profile. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)

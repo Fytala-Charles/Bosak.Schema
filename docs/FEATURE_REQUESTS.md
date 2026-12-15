@@ -1,3 +1,7 @@
+## Strict date comparisons and open-content restrictions - 15 December 2026
+
+The local .88 candidate supports strict date assertion facets against current-date() and the open014 and open020 restrictions. Next isolate temporal type alternatives in cta0040 and cta0041. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
 ## Independent XSD 1.1 review - 15 December 2026
 
 The regression suite now checks 151 instances. The fresh sample has 37 unsupported instances. Start with strict date comparisons against current-date(), then closed and empty open-content restrictions and temporal type alternatives. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)

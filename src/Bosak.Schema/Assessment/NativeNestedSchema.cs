@@ -251,6 +251,7 @@
 //                      | Charles Korthout | 0.235 | 15-12-2026     | Validate empty mixed restrictions and derived integer all groups with a lax suffix.      |
 //                      | Charles Korthout | 0.236 | 15-12-2026     | Bind local integer keys to qualified rows and bound unbounded row assessment.            |
 //                      | Charles Korthout | 0.237 | 15-12-2026     | Assess repeated named string rows and retain private extension bases.                   |
+//                      | Charles Korthout | 0.238 | 15-12-2026     | Allow closed restrictions and empty element-only restrictions of optional suffix bases. |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1958,13 +1959,13 @@ internal sealed partial class NativeDecimalSchema
                 "Expected a sequence with an optional leading suffix declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
             Attributes(sequence);
             var locals = Elements(sequence);
-            var emptyMixed = mixed && restriction;
-            Require((!mixed || complex == basis || emptyMixed) && locals.Count == (complex == basis ? 3 : emptyMixed ? 0 : 1) && locals.All(p => p.Name == Xs + "element" &&
+            var emptyRestriction = restriction && locals.Count == 0;
+            Require((!mixed || complex == basis || emptyRestriction) && locals.Count == (complex == basis ? 3 : emptyRestriction ? 0 : 1) && locals.All(p => p.Name == Xs + "element" &&
                 p.Attribute("ref") is null && IsAnyTypeElement(p) && Elements(p).Count == 0),
                 "Expected local anyType sequence particles.", NativeDecimalUnsupportedReason.DeclarationShape);
             foreach (var local in locals) Attributes(local, "name", "type", "form", "minOccurs", "maxOccurs");
             var unbounded = complex == basis && (string?)locals[0].Attribute("maxOccurs") == "unbounded";
-            var children = emptyMixed ? ImmutableArray<NativeDeclaration>.Empty :
+            var children = emptyRestriction ? ImmutableArray<NativeDeclaration>.Empty :
                 CompileParticles(locals.ToArray(), unboundedAnyTypeParticle: unbounded ? locals[0] : null);
             NativeSuffixOpenContent? suffix = null;
             if (members.Count == 2)
@@ -1975,13 +1976,16 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(any, "namespace", "processContents");
                 var constraint = CompileStrictAttributeWildcard(any, targetNamespace, allowLax: true);
                 Require(((string?)open.Attribute("mode") == "suffix" ||
-                    emptyMixed && Collapse((string?)open.Attribute("mode") ?? "interleave") == "interleave") && constraint is { IsLax: true, Mode: "enumeration" } &&
+                    emptyRestriction && Collapse((string?)open.Attribute("mode") ?? "interleave") == "interleave") && constraint is { IsLax: true, Mode: "enumeration" } &&
                     !constraint.Allows(""), "Expected a disjoint lax suffix namespace list.", NativeDecimalUnsupportedReason.DeclarationShape);
                 suffix = new NativeSuffixOpenContent(constraint);
             }
             if (complex == basis)
             {
-                Require(children[0].MinOccurs == (mixed ? 0 : 1) && (!mixed || suffix is not null) && children[0].MaxOccurs > 1 &&
+                var optionalBase = mixed || suffix is not null && definitions.Values.Any(definition =>
+                    definition.Element(Xs + "complexContent")?.Element(Xs + "restriction")?.Element(Xs + "sequence") is { } group &&
+                    Elements(group).Count == 0);
+                Require(children[0].MinOccurs == (optionalBase ? 0 : 1) && (!mixed || suffix is not null) && children[0].MaxOccurs > 1 &&
                     children.Skip(1).All(p => p.MinOccurs == 0 && p.MaxOccurs == 1),
                     "Expected a required repeated particle and optional singletons.", NativeDecimalUnsupportedReason.DeclarationShape);
             }
@@ -1989,16 +1993,16 @@ internal sealed partial class NativeDecimalSchema
             {
                 var baseName = ResolveTypeName(source, "base");
                 var inherited = Resolve(baseName);
-                if (emptyMixed)
+                if (emptyRestriction)
                 {
                     Require(suffix is not null && inherited.StrictSuffix is not null && inherited.Children.All(c => c.MinOccurs == 0),
-                        "An empty mixed restriction requires an emptiable open base.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        "An empty restriction requires an emptiable open base.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Check(suffix!.NamespaceConstraint.Namespaces.All(inherited.StrictSuffix!.NamespaceConstraint.Allows),
                         "Restricted wildcard exceeds the base namespace set.");
-                    var mixedType = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, baseName: baseName,
-                        derivationBase: inherited.Root.Type, isComplexRestriction: true, isMixed: true);
+                    var restrictedType = new NativeType(root.Type.Name, !mixed, root.Type.NamespaceUri, baseName: baseName,
+                        derivationBase: inherited.Root.Type, isComplexRestriction: true, isMixed: mixed);
                     var interleaved = Collapse((string?)members[0].Attribute("mode") ?? "interleave") == "interleave";
-                    return new NativeDecimalSchema(new NativeDeclaration(root.Name, mixedType, 1, 1, root.NamespaceUri), [], [], limits)
+                    return new NativeDecimalSchema(new NativeDeclaration(root.Name, restrictedType, 1, 1, root.NamespaceUri), [], [], limits)
                     {
                         NestedProfile = true,
                         Interleave = interleaved ? suffix.NamespaceConstraint : null,
@@ -2008,8 +2012,8 @@ internal sealed partial class NativeDecimalSchema
                 var child = children[0];
                 if (restriction)
                 {
-                    Require((suffix is null) == (inherited.StrictSuffix is null),
-                        "The restriction must preserve the base suffix mode.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Require(suffix is null || inherited.StrictSuffix is not null,
+                        "A restriction cannot introduce a suffix on a closed base.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Check(child.MinOccurs == 1 && child.MaxOccurs == 1 && child.ExpandedName == inherited.Children[0].ExpandedName &&
                         ReferenceEquals(child.Type, inherited.Children[0].Type),
                         "Restriction must preserve the required leading particle.");
