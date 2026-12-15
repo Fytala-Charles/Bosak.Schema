@@ -250,6 +250,7 @@
 //                      | Charles Korthout | 0.234 | 15-12-2026     | Assess repeated anyType base sequences with restricted or extended lax suffixes.         |
 //                      | Charles Korthout | 0.235 | 15-12-2026     | Validate empty mixed restrictions and derived integer all groups with a lax suffix.      |
 //                      | Charles Korthout | 0.236 | 15-12-2026     | Bind local integer keys to qualified rows and bound unbounded row assessment.            |
+//                      | Charles Korthout | 0.237 | 15-12-2026     | Assess repeated named string rows and retain private extension bases.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -619,6 +620,43 @@ internal sealed partial class NativeDecimalSchema
         element.Attribute("type") is null && Elements(element) is [var constraint] &&
         (constraint.Name == Xs + "key" || constraint.Name == Xs + "unique") ? constraint : null;
 
+    private static bool IsRepeatedNamedRow(XElement particle) =>
+        particle.Name == Xs + "element" && particle.Attribute("name") is not null &&
+        particle.Attribute("type") is not null && Collapse((string?)particle.Attribute("maxOccurs") ?? "") == "unbounded" &&
+        Elements(particle).Count == 0 && particle.Attributes().All(a =>
+            a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "maxOccurs");
+
+    private static bool IsBareStringLeaf(XElement leaf, bool optional) =>
+        leaf.Name == Xs + "element" && leaf.Attribute("name") is not null && leaf.Attribute("type") is not null &&
+        Elements(leaf).Count == 0 && leaf.Attributes().All(a => a.IsNamespaceDeclaration ||
+            a.Name == "name" || a.Name == "type" || optional && a.Name == "minOccurs") &&
+        (!optional || Collapse((string?)leaf.Attribute("minOccurs") ?? "") == "0") &&
+        ResolveTypeName(leaf) == Xs + "string";
+
+    private static XElement? OptionalStringBase(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+        Elements(type) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        sequence.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(sequence) is [var leaf] &&
+        IsBareStringLeaf(leaf, true) ? leaf : null;
+
+    private static XElement? StringRowExtension(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+        Elements(type) is [var content] && content.Name == Xs + "complexContent" &&
+        content.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(content) is [var extension] &&
+        extension.Name == Xs + "extension" && extension.Attribute("base") is not null &&
+        Elements(extension) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var leaf] && IsBareStringLeaf(leaf, false) ? extension : null;
+
+    private static bool AdmitsStringRow(NativeDecimalSchema row) =>
+        row.Root.Type is { Name: not null, NamespaceUri: "", MixedContent: false, IsComplexRestriction: false } &&
+        row.AttributeUses.IsEmpty && row.AttributeWildcard is null && row.Interleave is null && row.StrictSuffix is null &&
+        row.OptionalElementWildcard is null && row.AllMinimum is null && row.ChoiceMinimum is null &&
+        row.structuralAssertions.IsEmpty && !row.assertEvenIntegerChild &&
+        row.Children is [{ MinOccurs: 1 }] or [{ MinOccurs: 0 }, { MinOccurs: 1 }] &&
+        row.Children.All(c => c is { NamespaceUri: "", MaxOccurs: 1, Container: null, IsNillable: false,
+            ValueConstraint: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+            ReferenceEquals(c, c.CanonicalDeclaration) && c.SubstitutionMembers.IsEmpty && c.LocalTypeAlternatives.IsEmpty);
+
     private static bool IsUnboundedGlobalReference(XElement particle) =>
         particle.Name == Xs + "element" && particle.Attribute("ref") is not null &&
         Collapse((string?)particle.Attribute("maxOccurs") ?? "") == "unbounded";
@@ -661,7 +699,8 @@ internal sealed partial class NativeDecimalSchema
                 (first.Name == Xs + "key" || first.Name == Xs + "unique") && reference.Name == Xs + "keyref" &&
                 Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
                 Elements(sequence) is [var firstParticle, var secondParticle] &&
-                IsUnboundedGlobalReference(firstParticle) && IsUnboundedGlobalReference(secondParticle) =>
+                (IsUnboundedGlobalReference(firstParticle) || IsRepeatedNamedRow(firstParticle)) &&
+                IsUnboundedGlobalReference(secondParticle) =>
                     [first, reference],
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 first.Name == Xs + "key" && second.Name == Xs + "key" => [first, second],
@@ -780,6 +819,7 @@ internal sealed partial class NativeDecimalSchema
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
         if (HasBoundedStrictCatalogChoice(schema)) return true;
+        if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
             element.Element(Xs + "complexType")?.Element(Xs + "complexContent")?
                 .Element(Xs + "restriction")?.Element(Xs + "sequence") is { } sequence &&
@@ -3194,7 +3234,9 @@ internal sealed partial class NativeDecimalSchema
             var allowLocalAttributeKey = allowExtendedComplex && targetNamespace.Length == 0 &&
                 RootIdentityConstraints(complex.Parent!) is [var attributeKey] &&
                 FindLocalAttributeKeyParticle(complex, attributeKey) is not null;
-            var pairedComplexReferences = directRootSequence && locals.Length == 2 &&
+            var namedRowPair = directRootSequence && targetNamespace.Length == 0 && locals.Length == 2 &&
+                IsRepeatedNamedRow(locals[0]) && IsUnboundedGlobalReference(locals[1]);
+            var pairedComplexReferences = namedRowPair || directRootSequence && locals.Length == 2 &&
                 locals.All(IsUnboundedGlobalReference);
             var qualifiedTableUnique = allowExtendedComplex && schema.Attribute("xpathDefaultNamespace") is null &&
                 RootIdentityConstraints(complex.Parent!) is [var tableConstraint] &&
@@ -3287,7 +3329,11 @@ internal sealed partial class NativeDecimalSchema
                     NativeDecimalUnsupportedReason.DeclarationShape);
             if (pairedComplexReferences)
             {
-                Require(children.All(child => child.Container is { } container && AdmitsPairedComplexReference(container)),
+                Require(namedRowPair
+                    ? children[0].Container is { } row && AdmitsStringRow(row) &&
+                        children[1].Container is { } keyOwner && AdmitsLocalAttributeKeyOwner(keyOwner) &&
+                        AdmitsPairedComplexReference(keyOwner)
+                    : children.All(child => child.Container is { } container && AdmitsPairedComplexReference(container)),
                     "Paired unbounded references require two admitted complex containers.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
                 complexCapacity = ScalarSequenceOccurrenceLimit / 2;
@@ -4097,6 +4143,30 @@ internal sealed partial class NativeDecimalSchema
             var sequence = extension.Element(Xs + "sequence")!;
             Attributes(sequence);
             var baseName = ResolveTypeName(extension, "base");
+            if (targetNamespace.Length == 0 && StringRowExtension(content.Parent!) is not null &&
+                (redefinedBase is NativeRedefinedStringBase privateBase && privateBase.Name == baseName && root.ExpandedName == baseName ||
+                 definitions.TryGetValue(baseName, out var ordinary) && OptionalStringBase(ordinary) is not null))
+            {
+                NativeType basisType;
+                NativeDeclaration prefix;
+                if (redefinedBase is NativeRedefinedStringBase original && original.Name == baseName && root.ExpandedName == baseName)
+                {
+                    basisType = new NativeType(null, true, "");
+                    prefix = CompileParticles([original.Particle]).Single();
+                }
+                else
+                {
+                    var basis = Resolve(baseName);
+                    basisType = basis.Root.Type;
+                    prefix = basis.Children.Single();
+                }
+                var terminal = CompileParticles([Single(sequence, "element")]).Single();
+                Require(prefix.ExpandedName != terminal.ExpandedName, "The optional and required string particles must be distinct.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var type = new NativeType(root.Type.Name, true, "", baseName: baseName, derivationBase: basisType);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, 1, 1, ""), [prefix, terminal], [], limits)
+                    { NestedProfile = true };
+            }
             if (suffixExtensionBase is not null && definitions.TryGetValue(baseName, out var source) && source == suffixExtensionBase)
             {
                 Attributes(content.Parent!, "name");
@@ -4621,6 +4691,8 @@ internal sealed partial class NativeDecimalSchema
                 Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
                     local == unboundedAnyTypeParticle && type.IsAnyType ||
                     max == int.MaxValue && (local == unboundedChoiceBranch || local == integerTable?.Row) ||
+                    (allowExtendedComplex || pairedComplexReferences) && IsRepeatedNamedRow(local) &&
+                        container is not null && AdmitsStringRow(container) ||
                     min == 0 && max == int.MaxValue && container is not null &&
                         IsUnboundedPurchaseItemSource(local) && AdmitsPurchaseItem(container) ||
                     allowExtendedComplex && container is not null &&
@@ -5015,7 +5087,11 @@ internal sealed partial class NativeDecimalSchema
             var assessedMaximum = plan.extendedComplexCapacity ??
                 (child.MaxOccurs <= ScalarSequenceOccurrenceLimit ? child.MaxOccurs : ExtendedSequenceCapacity(plan.Root.Type));
             nodes += assessedMaximum * budget.Nodes;
-            scalars += assessedMaximum * (plan.extendedComplexCapacity is null ? budget.Scalars : Math.Max(1, budget.Scalars));
+            // The empty key owner contributes attributes only, leaving both scalar slots for the named row.
+            var emptyKeyOwner = plan.extendedComplexCapacity is not null && plan.Children is [{ Container: { } row }, var second] && child == second &&
+                child.Container is { Root.Type.EmptyContent: true } && AdmitsStringRow(row);
+            scalars += assessedMaximum * (plan.extendedComplexCapacity is null || emptyKeyOwner
+                ? budget.Scalars : Math.Max(1, budget.Scalars));
             if (plan.boundedInnerSeries) scalars = Math.Min(scalars, ScalarSequenceOccurrenceLimit);
             depth = Math.Max(depth, 1 + budget.Depth);
             attributes += assessedMaximum * budget.Attributes;

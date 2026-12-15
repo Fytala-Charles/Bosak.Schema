@@ -1,3 +1,7 @@
+## Repeated string rows and catalog extension - 15 December 2026
+
+Unpublished .86 accepts a repeated named row with an optional leading string element and a required string terminal. For a paired sequence, up to eight reference rows may precede up to eight global key rows. A ninth row in either group returns Unsupported. The closed catalog supports a single direct extension of a matching no-namespace original with one optional string child. General redefinition chains remain outside this profile. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
 ## Integer keys on qualified rows - 15 December 2026
 
 Unpublished .85 accepts qualified rows with two unqualified integer attributes under a single qualified local owner. Each selected row must provide the key when declared. Integer keys 01 and 1 compare equal. A reference can be absent, but every supplied reference must match a key. An additional unique constraint may repeat the key field. A fourth row violates a declared maximum of three. With an unbounded maximum, a seventeenth row returns Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)

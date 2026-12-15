@@ -91,6 +91,7 @@
 //                      | Charles Korthout | 0.77  | 15-12-2026     | Match a recursive model group replacement and omit the unreferenced sibling.             |
 //                      | Charles Korthout | 0.78  | 15-12-2026     | Check self and wildcard fields in the owning catalog context.                            |
 //                      | Charles Korthout | 0.79  | 15-12-2026     | Validate wildcard field prefixes before catalog assembly.                                |
+//                      | Charles Korthout | 0.80  | 15-12-2026     | Retain the optional string particle of a directly redefined complex type.               |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -114,6 +115,8 @@ internal sealed record NativeChameleonOrigin(string SourceUri, int OriginalOrdin
 internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
 internal abstract record NativeRedefinedComplexBase(XName Name);
 internal sealed record NativeRedefinedInterleaveBase(XName Name, NativeStrictAttributeWildcard Wildcard)
+    : NativeRedefinedComplexBase(Name);
+internal sealed record NativeRedefinedStringBase(XName Name, XElement Particle)
     : NativeRedefinedComplexBase(Name);
 internal sealed record NativeRedefinedAttributeBase(XName Name, XElement Attribute)
     : NativeRedefinedComplexBase(Name);
@@ -772,6 +775,14 @@ internal sealed partial class NativeDecimalSchema
      else if (redefinedBase is NativeXmlAttributeDefaults xml)
       Require(xml is { Redefine: true, Basis: not null } && xml.Name == XName.Get(name, ns),
           "XML restriction requires its original foreign wildcard.");
+     else if (ns.Length == 0 && StringRowExtension(redefinition) is not null)
+     {
+      var prefix = OptionalStringBase(basis);
+      Require(members.Count == 1 && source.Attribute("finalDefault") is null &&
+          source.Attribute("defaultAttributes") is null && prefix is not null,
+          "The original string type must contain one optional local string.", NativeDecimalUnsupportedReason.DeclarationShape);
+      redefinedBase = new NativeRedefinedStringBase(XName.Get(name), CopyRedefineComponent(prefix!));
+     }
      else if (NamedProhibitedAttributeRestriction(redefinition) is not null)
      {
       Attributes(basis, "name");
@@ -871,7 +882,8 @@ internal sealed partial class NativeDecimalSchema
        }
        else
        {
-        var restriction = ReadEmptyComplexContentRestriction(declaration) ??
+        var restriction = (ns.Length == 0 && sourceDefault is null ? StringRowExtension(declaration) : null) ??
+            ReadEmptyComplexContentRestriction(declaration) ??
             (ns.Length == 0 ? NamedProhibitedAttributeRestriction(declaration)?.Parent : null);
         Require(declaration.Name == Xs + "complexType" && restriction is not null &&
             ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),

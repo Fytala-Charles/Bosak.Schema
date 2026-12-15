@@ -1,3 +1,7 @@
+## Repeated string rows and catalog extension - 15 December 2026
+
+A direct no-namespace catalog redefinition can retain one optional string particle from the private original type. Extension appends a distinct required string terminal. Named local rows can precede repeated global key owners. The field binder checks the required terminal and excludes the optional prefix. Empty key owners consume attribute capacity while the two string leaves use the scalar budget. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
 ## Integer keys on qualified rows - 15 December 2026
 
 A single qualified owner can use a named table whose rows extend string with two optional integer attributes. The compiler binds each constraint to its row and attribute declarations. After structural assessment, the engine checks typed integer keys for duplicates and completeness before resolving references. This permits cycles and forward references within the owner. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)

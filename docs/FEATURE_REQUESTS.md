@@ -1,3 +1,7 @@
+## Repeated string rows and catalog extension - 15 December 2026
+
+The local .86 candidate matches idH028 and all 36 reviewed instances at the fixed 2001 assessment date. The epoch replay retains one date-dependent difference. Next review the 36 cases for regression coverage and select a fresh pinned sample outside the current set. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
 ## Integer keys on qualified rows - 15 December 2026
 
 The local .85 candidate matches addB047 with integer keys and references scoped to a qualified local owner. The remaining unsupported review case is idH028. Start with repeated named rows, then bind references and investigate the catalog extension. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)

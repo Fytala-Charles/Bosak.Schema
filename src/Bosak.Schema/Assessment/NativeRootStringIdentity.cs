@@ -26,6 +26,7 @@
 //                      | Charles Korthout | 0.13  | 15-12-2026     | Bind ordered pairs of local string attributes on empty rows.                             |
 //                      | Charles Korthout | 0.14  | 15-12-2026     | Resolve child-axis and namespace wildcards against the single closed row declaration.    |
 //                      | Charles Korthout | 0.15  | 15-12-2026     | Bind paired string fields by selector in either particle order.                          |
+//                      | Charles Korthout | 0.16  | 15-12-2026     | Bind a required terminal on repeated named rows without attributes.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -476,8 +477,8 @@ internal sealed partial class NativeDecimalSchema
             "The selector must select only its direct owner particle or an empty node set.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isAttribute
-                ? container.AttributeUses[0].ExpandedName == fieldName
-                : container.Children is [var terminal] && terminal.ExpandedName == fieldName,
+                ? container.AttributeUses is [var use] && use.ExpandedName == fieldName
+                : container.Children is [.., var terminal] && terminal.ExpandedName == fieldName,
             "The field must name the admitted string attribute or child.", NativeDecimalUnsupportedReason.DeclarationShape);
         return new(selectorName, fieldName, isAttribute);
     }
