@@ -1,3 +1,7 @@
+## Repeated sequences and derived suffix content - 15 December 2026
+
+The nested compiler retains the leading particle maximum in the named base. A restriction replaces the sequence with one required occurrence of the first declaration and checks wildcard namespace containment. An extension of a closed base appends a distinct optional child before processing the suffix. Declared and wildcard children share one 16-child assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
 ## Attribute presence and integer casts - 15 December 2026
 
 The mixed type table binds the two attribute names and verifies that the conjunction selects the declared type. Single-attribute branches reuse the original attribute declarations while validating boolean or int content. The numeric table binds constructors and integer casts to the same ordered pair of attributes. It evaluates the pair once per child. A failed conversion makes both tests false. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)

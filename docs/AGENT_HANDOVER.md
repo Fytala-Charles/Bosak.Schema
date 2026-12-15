@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.82` on `feature/inline-lax-suffix` uses base `91b47c186741d8b34bed2d6036fd106033059b58`. All 115 regression instances remain. The 36-instance review matches 29 at the Unix epoch and 30 at 1 January 2001 UTC. Both open015 and open028 match in each context. All 34,545 source tests and 32,120 overlapping package tests passed. Next isolate mixed empty restrictions and default suffixes on derived xs:all groups. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
+## Attribute presence and integer casts checkpoint
+
 Unpublished `0.56.0-beta.11.81` on `feature/inline-lax-suffix` uses base `a2690d0b00b82670ecbb248f795bafbb6447ad71`. All 115 regression instances remain. The 36-instance review matches 27 at the Unix epoch and 28 at 1 January 2001 UTC. Both type alternative cases now match in each context. All 34,513 source tests and 32,088 overlapping package tests passed. Next review the repeated first base particle and derived suffix behavior in open015 and open028. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
 
 ## Assessment dates and attribute presence checkpoint

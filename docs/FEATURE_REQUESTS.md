@@ -1,3 +1,7 @@
+## Repeated sequences and derived suffix content - 15 December 2026
+
+The local .82 candidate matches open015 and open028. Next isolate mixed content in the empty restriction in open021 and default suffix handling on derived xs:all groups in s3_4_1v05 and s3_4_1v06. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
 ## Attribute presence and integer casts - 15 December 2026
 
 The local .81 candidate handles the mixed presence table in s3_12v08 and integer casts in s3_12v10. Next isolate repeated base particles in open015 and open028 before checking suffix restrictions and extensions. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)

@@ -247,6 +247,7 @@
 //                      | Charles Korthout | 0.231 | 15-12-2026     | Select explicit temporal defaults and bounded one-owner chapter alternatives.            |
 //                      | Charles Korthout | 0.232 | 15-12-2026     | Bound repeated int content and select named simple-content types by a string use.        |
 //                      | Charles Korthout | 0.233 | 15-12-2026     | Select mixed restrictions by attribute presence and bind ordered integer cast tests.     |
+//                      | Charles Korthout | 0.234 | 15-12-2026     | Assess repeated anyType base sequences with restricted or extended lax suffixes.         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -288,6 +289,7 @@ internal sealed partial class NativeDecimalSchema
         NumericOperandPattern("right") + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
 
     private bool presenceAlternatives;
+    private bool repeatedAnySequence;
 
     private static NativeDecimalSchema? SelectPresenceAlternative(XElement element, NativeDeclaration declaration)
     {
@@ -1007,6 +1009,7 @@ internal sealed partial class NativeDecimalSchema
             definitions.TryGetValue(ResolveTypeName(entryRestriction, "base"), out var entryBase) &&
             entryBase != derivedDefinition && entryBase.Element(Xs + "openContent") is not null)
             admittedSuffixRestrictionBase = entryBase;
+        var repeatedBase = FindRepeatedBase();
         var visiting = new HashSet<XName>();
 
         var modelGroups = CompileModelGroups(schema, targetNamespace, cancellationToken);
@@ -1161,6 +1164,7 @@ internal sealed partial class NativeDecimalSchema
                 plan = new NativeDecimalSchema(new NativeDeclaration(name, shared.Root.Type, 1, 1, key.NamespaceName)
                     { ValueConstraint = fixedValue, LocalTypeAlternatives = table }, shared.Children, shared.assertions, limits)
                     { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, finiteSequenceAssertions = shared.finiteSequenceAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, RepeatedChoiceMaximum = shared.RepeatedChoiceMaximum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, Interleave = shared.Interleave, StrictSuffix = shared.StrictSuffix, namedStrictWildcard = shared.namedStrictWildcard, importedLaxLeafChoice = shared.importedLaxLeafChoice, assertEvenIntegerChild = shared.assertEvenIntegerChild, globalBooleanAlternative = selector, singletonGlobalSelfReference = shared.singletonGlobalSelfReference,
+                        repeatedAnySequence = shared.repeatedAnySequence,
                         integerDateSeries = shared.integerDateSeries,
                         nestedLaxSequence = shared.nestedLaxSequence, mixedLaxSelector = shared.mixedLaxSelector,
                         mixedLaxSeriesDepth = shared.mixedLaxSeriesDepth,
@@ -1836,8 +1840,112 @@ internal sealed partial class NativeDecimalSchema
             return plan;
         }
 
+        XElement? FindRepeatedBase()
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                definitions.Count is < 1 or > 2 || Elements(schema).Count != definitions.Count + 1 ||
+                declarations is not [var entry] || entry.Attribute("type") is null ||
+                !definitions.TryGetValue(ResolveTypeName(entry), out var owner)) return null;
+
+            var basis = owner;
+            if (definitions.Count == 2)
+            {
+                if (Elements(owner) is not [var content] || content.Name != Xs + "complexContent" ||
+                    Elements(content) is not [var step] || step.Attribute("base") is null ||
+                    step.Name != Xs + "restriction" && step.Name != Xs + "extension" ||
+                    !definitions.TryGetValue(ResolveTypeName(step, "base"), out basis) || basis == owner ||
+                    step.Element(Xs + "sequence") is null) return null;
+                // The existing extension path handles suffixes inherited from an open base.
+                if (step.Name == Xs + "extension" && basis.Element(Xs + "openContent") is not null) return null;
+            }
+            if (basis.Element(Xs + "openContent") is { } open &&
+                (string?)open.Element(Xs + "any")?.Attribute("processContents") != "lax") return null;
+            if (basis.Element(Xs + "sequence") is not { } group || Elements(group) is not { Count: 3 } members ||
+                !members.All(p => p.Name == Xs + "element" && IsAnyTypeElement(p) && p.Attribute("ref") is null) ||
+                members[0].Attribute("maxOccurs") is null || (string?)members[0].Attribute("maxOccurs") == "1" ||
+                members.Skip(1).Any(p => (string?)p.Attribute("minOccurs") != "0")) return null;
+            return basis;
+        }
+
+        NativeDecimalSchema CompileRepeatedSequence(XElement complex, NativeDeclaration root, XElement basis)
+        {
+            Attributes(complex, "name");
+            var source = complex;
+            var restriction = false;
+            if (complex != basis)
+            {
+                var content = Single(complex, "complexContent");
+                Attributes(content);
+                source = Elements(content).Single();
+                Attributes(source, "base");
+                restriction = source.Name == Xs + "restriction";
+            }
+
+            var members = Elements(source);
+            var sequence = members.Last();
+            Require(sequence.Name == Xs + "sequence" && (members.Count == 1 ||
+                members.Count == 2 && members[0].Name == Xs + "openContent"),
+                "Expected a sequence with an optional leading suffix declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Attributes(sequence);
+            var locals = Elements(sequence);
+            Require(locals.Count == (complex == basis ? 3 : 1) && locals.All(p => p.Name == Xs + "element" &&
+                p.Attribute("ref") is null && IsAnyTypeElement(p) && Elements(p).Count == 0),
+                "Expected local anyType sequence particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+            foreach (var local in locals) Attributes(local, "name", "type", "form", "minOccurs", "maxOccurs");
+            var unbounded = complex == basis && (string?)locals[0].Attribute("maxOccurs") == "unbounded";
+            var children = CompileParticles(locals.ToArray(), unboundedAnyTypeParticle: unbounded ? locals[0] : null);
+            NativeSuffixOpenContent? suffix = null;
+            if (members.Count == 2)
+            {
+                var open = members[0];
+                Attributes(open, "mode");
+                var any = Single(open, "any");
+                Attributes(any, "namespace", "processContents");
+                var constraint = CompileStrictAttributeWildcard(any, targetNamespace, allowLax: true);
+                Require((string?)open.Attribute("mode") == "suffix" && constraint is { IsLax: true, Mode: "enumeration" } &&
+                    !constraint.Allows(""), "Expected a disjoint lax suffix namespace list.", NativeDecimalUnsupportedReason.DeclarationShape);
+                suffix = new NativeSuffixOpenContent(constraint);
+            }
+            if (complex == basis)
+            {
+                Require(children[0].MinOccurs == 1 && children[0].MaxOccurs > 1 &&
+                    children.Skip(1).All(p => p.MinOccurs == 0 && p.MaxOccurs == 1),
+                    "Expected a required repeated particle and optional singletons.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+            else
+            {
+                var baseName = ResolveTypeName(source, "base");
+                var inherited = Resolve(baseName);
+                var child = children[0];
+                if (restriction)
+                {
+                    Require((suffix is null) == (inherited.StrictSuffix is null),
+                        "The restriction must preserve the base suffix mode.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Check(child.MinOccurs == 1 && child.MaxOccurs == 1 && child.ExpandedName == inherited.Children[0].ExpandedName &&
+                        ReferenceEquals(child.Type, inherited.Children[0].Type),
+                        "Restriction must preserve the required leading particle.");
+                    Check(suffix is null || suffix.NamespaceConstraint.Namespaces.All(inherited.StrictSuffix!.NamespaceConstraint.Allows),
+                        "Restricted wildcard exceeds the base namespace set.");
+                }
+                else
+                {
+                    Require(child.MinOccurs == 0 && child.MaxOccurs == 1 &&
+                        inherited.Children.All(p => p.ExpandedName != child.ExpandedName),
+                        "Extension requires a distinct optional singleton.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    children = inherited.Children.Add(child);
+                }
+                var derived = new NativeType(root.Type.Name, true, root.Type.NamespaceUri, baseName: baseName,
+                    derivationBase: inherited.Root.Type, isComplexRestriction: restriction);
+                root = new NativeDeclaration(root.Name, derived, root.MinOccurs, root.MaxOccurs, root.NamespaceUri);
+            }
+            return new NativeDecimalSchema(root, children, [], limits)
+                { NestedProfile = true, repeatedAnySequence = true, StrictSuffix = suffix };
+        }
+
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (repeatedBase is not null && complex.Parent == schema)
+                return CompileRepeatedSequence(complex, root, repeatedBase);
             if (complex.Parent?.Parent == schema && targetNamespace.Length == 0 &&
                 schema.Attribute("defaultAttributes") is null && declarations.Length == 1 && definitions.Count == 3 &&
                 Elements(complex) is [var choiceSeries] && choiceSeries.Name == Xs + "sequence" &&
@@ -4834,7 +4942,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.boundedStringTable)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
                 ScalarSequenceOccurrenceLimit * plan.Children[0].Container!.AttributeUses.Length);
-        if (plan.StrictSuffix is not null &&
+        if (plan.repeatedAnySequence || plan.StrictSuffix is not null &&
             plan.Children is [{ MaxOccurs: int.MaxValue }, ..])
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
@@ -5173,7 +5281,7 @@ internal sealed partial class NativeDecimalSchema
             : null;
         var typedUniqueValues = plan.typedSelfUnique ? new HashSet<(bool?, BigInteger, int)>() : null;
         var interleave = plan.Interleave;
-        Require((interleave is null && plan.StrictSuffix is null && !plan.integerDateSeries) || nodes.Length <= ScalarSequenceOccurrenceLimit,
+        Require((interleave is null && plan.StrictSuffix is null && !plan.integerDateSeries && !plan.repeatedAnySequence) || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open content child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         foreach (var child in plan.Children)
         {

@@ -1,3 +1,7 @@
+## Repeated sequences and derived suffix content - 15 December 2026
+
+Unpublished .82 accepts an unqualified named base with a required repeating local anyType element and two optional singleton siblings. A restriction may keep just one occurrence of the first element. An extension of a closed base may add a distinct optional element. A lax suffix can accept elements from an explicit list of other namespaces after the declared sequence. Finite maxima still apply. More than 16 total children return Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
 ## Attribute presence and integer casts - 15 December 2026
 
 Unpublished .81 supports two optional unqualified boolean attributes on a named mixed type with no element particles. When both or neither are present the declared mixed type applies. A single attribute selects the corresponding restriction, even when its value is false. Ordered numeric alternatives can use `cast as xs:int` or `xs:int()` on paired anySimpleType attributes. Missing or uncastable operands leave the declared string type in effect. Invalid content in a selected branch fails validation. The repeated local tables retain a 16-entry assessment limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
