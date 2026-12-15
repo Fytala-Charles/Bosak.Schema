@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Keep the 35-case gate green. Review [the remaining over030 case](docs/schema-rc-readiness/RECURSIVE-ID-ADOPTION.md#remaining-override), isolating mixed choice assessment, implicit attribute types and the XML namespace import.
+2. Retain the 35-case gate and [completed 43-case sample](docs/schema-rc-readiness/MIXED-GROUP-ADOPTION.md#local-qualification). Select a disjoint sample for the next assessment and review prerelease readiness against signed beta.11.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

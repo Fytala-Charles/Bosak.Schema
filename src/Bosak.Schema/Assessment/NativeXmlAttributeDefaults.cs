@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Admit xml:space only on the bounded recursive ID group route.                            |
+//                      | Charles Korthout | 0.3   | 15-12-2026     | Allow XML attributes through closed group use validation.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Xml.Linq;
@@ -103,6 +104,7 @@ internal sealed partial class NativeDecimalSchema
     private bool CanAssessAttribute(XAttribute attribute) =>
         IsAdmittedInstanceAttribute(attribute) || xmlLanguageSequence && attribute.Name == XmlLanguage ||
         recursiveIdGroup && attribute.Name == XNamespace.Xml + "space" ||
+        xmlContent is not null && attribute.Name.Namespace == XNamespace.Xml ||
         attribute.Name.Namespace != Xsi && attribute.Name.Namespace != XNamespace.Xml;
 
     private static NativeDecimalSchema CompileXmlRestriction(NativeDeclaration root,

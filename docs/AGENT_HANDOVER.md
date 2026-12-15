@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.60` on `feature/inline-lax-suffix` uses base `2abdacdf0f61cddf5706c722dbf1cd36424b5ec7` plus the mixed group changes. Both sessions match all 43 original cases. All 33,867 source tests and 31,444 overlapping package tests passed. Local release workflow checks passed. Preserve the independent sample as a regression set and select new cases before drawing wider conclusions. Signed beta.11 remains the publication baseline. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
+## Recursive ID checkpoint
+
 Local unpublished `0.56.0-beta.11.59` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .58 changes. All 33,833 source and 31,411 overlapping package tests passed. Both over008 inputs match. Review the mixed choice and implicit role type in the reduced over030 schemas separately from the XML import and model groups. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
 
 ## Imported field checkpoint

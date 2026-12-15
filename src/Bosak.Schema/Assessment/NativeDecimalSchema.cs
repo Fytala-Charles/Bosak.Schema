@@ -170,6 +170,7 @@
 //                      | Charles Korthout | 1.129 | 15-12-2026     | Compile bounded repeated identity owners and check typed fields before publication.      |
 //                      | Charles Korthout | 1.130 | 15-12-2026     | Preserve imported namespaces on global attribute declarations.                           |
 //                      | Charles Korthout | 1.131 | 15-12-2026     | Separate a recursive group wildcard before ordinary ID use compilation.                  |
+//                      | Charles Korthout | 1.132 | 15-12-2026     | Compile XML group catalogs and enforce assessment limits on recursive references.        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -343,6 +344,9 @@ internal sealed partial class NativeDecimalSchema
             var globalAttributes = CompileGlobalAttributeDeclarations(root, targetNamespace, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
             if (mixedProfile) PrepareRecursiveIdGroup(root, targetNamespace);
             CompileAttributeGroups(root, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+            if (mixedProfile && globals.Any(e => e.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri == XNamespace.Xml.NamespaceName))
+                return NativeResult<NativeDecimalSchema>.Valid(CompileXmlContent(root, targetNamespace, declarations,
+                    simple, limits, maxStringCharacters!.Value, globalAttributes, cancellationToken));
             if (mixedProfile) PrepareDefaultAttributeGroup(root, cancellationToken);
             if (mixedProfile && RepeatedIdentityShape(root) is { } repeated)
                 return NativeResult<NativeDecimalSchema>.Valid(CompileRepeatedIdentity(root, declarations.Single(),
@@ -877,7 +881,13 @@ internal sealed partial class NativeDecimalSchema
 
             var found = roots.TryGetValue(root.Name, out var selected);
             if (!found) RequireProjectedForeignDeclaration(root.Name);
-            if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
+            if (xmlContent is not null)
+            {
+                CheckKnownLaxInput(document, 6, cancellationToken);
+                Require(!root.DescendantsAndSelf().Any(e => e.Attribute(Xsi + "type") is not null),
+                    "Instance type overrides are outside the XML group profile.", NativeDecimalUnsupportedReason.ValueType);
+            }
+            else if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
                 CheckKnownLaxInput(document,
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
                     selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
@@ -926,7 +936,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var attributeStates = ImmutableArray.CreateBuilder<NativeElementState>();
             if (found && rootType!.IsAnyType) { /* Actual global wildcard attributes are assessed with the anyType owner below. */ }
-            else if (found && (selected!.xmlLanguageSequence || selected.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
+            else if (found && (selected!.xmlContent is not null || selected.xmlLanguageSequence || selected.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
             {
                 Require(root.Attributes().All(CanAssessAttribute),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);

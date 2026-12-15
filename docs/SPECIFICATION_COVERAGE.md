@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions pass the 35-case gate. Of 43 exploratory cases, 42 match. Ten of eleven override cases match, including both over008 cases. Only over030 stops during assembly. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+Both sessions pass the 35-case gate and match all 43 original exploratory instances across 30 groups. All eleven override cases match, including over030. These samples cover selected behaviors only. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

@@ -85,6 +85,7 @@
 //                      | Charles Korthout | 0.71  | 15-12-2026     | Keep repeated identity bindings local to standalone catalog entries.                     |
 //                      | Charles Korthout | 0.72  | 15-12-2026     | Admit scalar sequence replacements with one closed foreign declaration library.          |
 //                      | Charles Korthout | 0.73  | 15-12-2026     | Validate direct ID group overrides against a matching empty original group.              |
+//                      | Charles Korthout | 0.74  | 15-12-2026     | Compose a shared XML declaration library with a direct group replacement.                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -559,6 +560,11 @@ internal sealed partial class NativeDecimalSchema
            "Catalog entry default must refer to a directly imported group.", NativeDecimalUnsupportedReason.DeclarationShape);
      }
      Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
+    }
+    if (allowImports && id == rootId && ComposeXmlGroup(source, id, catalog, namespaces, token) is { } composed)
+    {
+     aggregate = composed;
+     return;
     }
     var sourceNamespace = TargetNamespace(source, true);
     var chameleon = allowImports && !importReference && sourceNamespace.Length == 0 && expectedNamespace is { Length: > 0 };

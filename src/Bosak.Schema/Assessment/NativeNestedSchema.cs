@@ -231,6 +231,7 @@
 //                      | Charles Korthout | 0.215 | 15-12-2026     | Apply scoped XML defaults to mixed owners and redefining restrictions.                   |
 //                      | Charles Korthout | 0.216 | 15-12-2026     | Assess bounded repeated choices on original child paths and limit total row values.      |
 //                      | Charles Korthout | 0.217 | 15-12-2026     | Bind required ID groups and project partial recursive owners at subtree exit.            |
+//                      | Charles Korthout | 0.218 | 15-12-2026     | Dispatch closed group choices on original child paths after content checks.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -4246,7 +4247,7 @@ internal sealed partial class NativeDecimalSchema
         BigInteger? inheritedInteger = null;
         if (!isRoot)
         {
-            if (!xmlLanguageSequence && !plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
+            if (plan.xmlContent is null && !xmlLanguageSequence && !plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
                 plan.AttributeUses.IsEmpty && plan.Root.Type.ContentType?.IsDate != true && plan.AttributeWildcard is null)
                 InstanceAttributes(element);
             else
@@ -4313,6 +4314,11 @@ internal sealed partial class NativeDecimalSchema
             AdmitsNamedMixedFixedValue(plan));
         var containerIndex = states.Count;
         states.Add(ContainerValueState(element, declaration, effectiveType, applyMixedValueConstraint));
+        if (plan.xmlContent is { } content)
+        {
+            AssessXmlParticles(element, content, states, attributes, ownerPath, cancellationToken, patternBudget);
+            return;
+        }
         if (!isRoot && AdmitsNestedDerivedAll(plan))
         {
             Require(ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "type") is null,

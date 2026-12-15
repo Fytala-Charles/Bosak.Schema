@@ -1,3 +1,7 @@
+## Mixed content and XML group overrides - 15 December 2026
+
+The closed catalog resolves a shared XML attribute library from the entry and override target. It replaces the attribute group in the target context and retains XML declaration namespaces. The compiler expands acyclic model groups into disjoint sets of global names. Content assessment follows the original child order and owner paths. Recursive element references reuse their global declarations. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
 ## Recursive ID group overrides - 15 December 2026
 
 A bounded recursive group replacement binds the required ID through the attribute group and the lax foreign wildcard on the owner. After content validation, each partially assessed owner and ancestor projects to anyType with its original string value. Unaffected siblings keep their declared types. Document-wide ID checks still run before publication. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)

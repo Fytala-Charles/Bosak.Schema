@@ -1,3 +1,7 @@
+## Mixed content and XML group overrides - 15 December 2026
+
+Local .60 supports bounded mixed choices and element sequences in a catalog with a shared XML attribute library and a direct group override. Supply all three documents and resolve both import locations to the same catalog key. The replacement controls the XML attributes allowed on each owner. Mixed text and implicit anySimpleType attributes expose untypedAtomic values. This route admits up to six element levels, 64 elements, 16 attributes per owner, 64 total attributes and 16 value-bearing elements, subject to the configured session limits. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
 ## Recursive ID group overrides - 15 December 2026
 
 Local .59 accepts a no-namespace recursive sequence with a required string head, a required decimal attribute and an ID group with a lax foreign wildcard. The group may replace an empty original group. Read xml:space at its original owner path. IDs remain unique across the document. At most three recursive owner levels are supported. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)

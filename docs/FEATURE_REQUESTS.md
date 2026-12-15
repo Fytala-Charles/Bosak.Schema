@@ -1,3 +1,7 @@
+## Mixed content and XML group overrides - 15 December 2026
+
+The original over030 document now matches on both sessions. This completes the independent 43-case sample, including all eleven override instances. Broader XSD 1.1 support and publication remain separate work. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
 ## Recursive ID group overrides - 15 December 2026
 
 The two original over008 instances now match on both sessions. The independent sample reaches 42 of 43 matches. The remaining over030 case combines XML imports, group replacement and recursive mixed choices. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
