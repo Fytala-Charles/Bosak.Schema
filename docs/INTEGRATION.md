@@ -1,3 +1,7 @@
+## Mixed restrictions and derived all groups - 15 December 2026
+
+Unpublished .83 accepts mixed text and wildcard children after an empty sequence restriction of a mixed named base. The aggregate string occupies one of 16 assessed values, leaving room for 15 wildcard children. For derived integer xs:all groups with a default lax suffix, required members must precede suffix elements. Inner and outer values share the 16-value limit. Exceeding either limit returns Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
 ## Repeated sequences and derived suffix content - 15 December 2026
 
 Unpublished .82 accepts an unqualified named base with a required repeating local anyType element and two optional singleton siblings. A restriction may keep just one occurrence of the first element. An extension of a closed base may add a distinct optional element. A lax suffix can accept elements from an explicit list of other namespaces after the declared sequence. Finite maxima still apply. More than 16 total children return Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)

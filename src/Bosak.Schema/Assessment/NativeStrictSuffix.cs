@@ -38,6 +38,7 @@
 //                      | Charles Korthout | 0.23  | 15-12-2026     | Project interleave onto the enclosing type while preserving a strict integer suffix.     |
 //                      | Charles Korthout | 0.24  | 15-12-2026     | Project default suffixes independently on enclosing and unordered integer groups.        |
 //                      | Charles Korthout | 0.25  | 15-12-2026     | Retain skipped descendants and check expanded name exclusions on required wildcards.     |
+//                      | Charles Korthout | 0.26  | 15-12-2026     | Apply the default suffix inside all derivations and on their enclosing sequence.         |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
@@ -61,6 +62,17 @@ internal sealed partial class NativeDecimalSchema
         ResolveTypeName(member) == Xs + "integer" && Elements(member).Count == 0 &&
         member.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form");
 
+    private static XElement? IntegerAllDerivation(XElement type)
+    {
+        if (type.Name != Xs + "complexType" || type.Attribute("name") is null ||
+            Elements(type) is not [var content] || content.Name != Xs + "complexContent" ||
+            Elements(content) is not [var step] || step.Name != Xs + "restriction" && step.Name != Xs + "extension" ||
+            step.Attribute("base") is null || StrictSuffixContentMembers(step) is not [var group] ||
+            group.Name != Xs + "all" || group.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            Elements(group).Count == 0 || !Elements(group).All(IsRequiredIntegerMember)) return null;
+        return step;
+    }
+
     private static XElement? FindIntegerGroupOwner(List<XElement> members)
     {
         var components = members.Where(m => m.Name != Xs + "defaultOpenContent").ToArray();
@@ -75,6 +87,17 @@ internal sealed partial class NativeDecimalSchema
                 child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form")))
             return null;
 
+        if (components.Length == 3 && Elements(sequence) is [var use] &&
+            (members[0].Name == Xs + "defaultOpenContent" || owner.Element(Xs + "openContent") is not null) &&
+            components.FirstOrDefault(IsIntegerAllGroup) is { } basis &&
+            components.FirstOrDefault(type => IntegerAllDerivation(type) is not null) is { } derived &&
+            basis.Element(Xs + "openContent") is not null && derived.Parent is { } schema)
+        {
+            var ns = (string?)schema.Attribute("targetNamespace") ?? "";
+            return ResolveTypeName(IntegerAllDerivation(derived)!, "base") == XName.Get(Name(basis), ns) &&
+                ResolveTypeName(use) == XName.Get(Name(derived), ns) ? owner : null;
+        }
+
         return components.All(type => type == root || IsIntegerAllGroup(type) ||
             IsStrictIntegerSuffix(type) && Elements(type.Element(Xs + "sequence")!).All(IsRequiredIntegerMember))
             ? owner : null;
@@ -82,7 +105,8 @@ internal sealed partial class NativeDecimalSchema
 
     private static void ProjectIntegerGroupSuffix(XElement component, XElement declaration)
     {
-        var owner = component.Name == Xs + "element" ? component.Element(Xs + "complexType")! : component;
+        var owner = component.Name == Xs + "element" ? component.Element(Xs + "complexType")! :
+            IntegerAllDerivation(component) ?? component;
         if (owner.Element(Xs + "openContent") is null) ProjectSuffix(owner, declaration);
     }
 

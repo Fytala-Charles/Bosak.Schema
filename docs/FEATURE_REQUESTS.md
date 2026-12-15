@@ -1,3 +1,7 @@
+## Mixed restrictions and derived all groups - 15 December 2026
+
+The local .83 candidate matches open021, s3_4_1v05 and s3_4_1v06. Next investigate string keys and references in idK005, then qualified numeric fields in addB047 and schema redefinition in idH028. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
 ## Repeated sequences and derived suffix content - 15 December 2026
 
 The local .82 candidate matches open015 and open028. Next isolate mixed content in the empty restriction in open021 and default suffix handling on derived xs:all groups in s3_4_1v05 and s3_4_1v06. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)

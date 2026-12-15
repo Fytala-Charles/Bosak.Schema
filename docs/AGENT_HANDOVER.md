@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.83` on `feature/inline-lax-suffix` uses base `8e8030149efcb7ca78e57213f59af1e484bdd350`. All 115 regression instances remain. The review matches 32 of 36 at the Unix epoch and 33 at 1 January 2001 UTC. All 34,579 source tests and 32,154 overlapping package tests passed. Next isolate string keys and references in idK005. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
+## Repeated sequences and derived suffix checkpoint
+
 Unpublished `0.56.0-beta.11.82` on `feature/inline-lax-suffix` uses base `91b47c186741d8b34bed2d6036fd106033059b58`. All 115 regression instances remain. The 36-instance review matches 29 at the Unix epoch and 30 at 1 January 2001 UTC. Both open015 and open028 match in each context. All 34,545 source tests and 32,120 overlapping package tests passed. Next isolate mixed empty restrictions and default suffixes on derived xs:all groups. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
 
 ## Attribute presence and integer casts checkpoint

@@ -1,3 +1,7 @@
+## Mixed restrictions and derived all groups - 15 December 2026
+
+A mixed restriction can remove an entirely optional sequence while retaining a subset of the base wildcard namespaces. The assessment stores the aggregate string value and preserves text and element order. Direct and closed-catalog loading apply the default lax suffix independently to the enclosing sequence and derived integer xs:all group. Explicit open content on the base remains intact. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
 ## Repeated sequences and derived suffix content - 15 December 2026
 
 The nested compiler retains the leading particle maximum in the named base. A restriction replaces the sequence with one required occurrence of the first declaration and checks wildcard namespace containment. An extension of a closed base appends a distinct optional child before processing the suffix. Declared and wildcard children share one 16-child assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
