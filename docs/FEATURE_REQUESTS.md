@@ -1,3 +1,7 @@
+## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
+
+Local .63 matches the five original instances from assert_013, over005 and vc_007. Parent comparisons are limited to a single required child with an anonymous integer restriction. The direct built-in integer exclusion remains in force. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
 ## Date overrides, string assertions and float alternatives - 15 December 2026
 
 Local .62 adds date simple type overrides, explicit date constructors on typed dates, two bounded string assertion forms and paired float constructors for type alternatives. Six more cases match in the independent 37-case selection. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)

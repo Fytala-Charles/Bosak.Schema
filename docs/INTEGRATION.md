@@ -1,3 +1,7 @@
+## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
+
+Unpublished .63 admits a direct global date attribute replacement in a closed catalog. The matching required reference still rejects missing attributes. A Boolean attribute cast may select a positiveInteger extension with an integer assertion. Missing, malformed or false operands select the error fallback. Versioning controls remain case-sensitive. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
 ## Date overrides, string assertions and float alternatives - 15 December 2026
 
 Unpublished .62 supports a single asserted date restriction in a direct same-namespace override. Supply both documents in the closed catalog. A fixed date comparison may use an explicit date constructor around `$value`. Active `current-date()` expressions remain unsupported. Paired float alternatives use the declared fallback for missing operands, invalid conversions or NaN. Capacity failures still report Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)

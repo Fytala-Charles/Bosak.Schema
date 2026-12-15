@@ -1,0 +1,222 @@
+[
+  {
+    "id": "authored/over007/group",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:group name=\"g\">\n        <xs:sequence>\n            <xs:element name=\"head\" type=\"xs:string\"/>\n            <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n      </xs:group><xs:element name=\"section\">\n        <xs:complexType>\n           <xs:group ref=\"g\"/>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n  </xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over007/group/minimal",
+        "instance": "<section nr=\"1\"><head>Intro</head></section>"
+      },
+      {
+        "id": "authored/over007/group/nested",
+        "instance": "<section nr=\"1\"><head>Intro</head><section nr=\"1.1\"><head>Part</head></section></section>"
+      },
+      {
+        "id": "authored/over007/group/foot",
+        "instance": "<section nr=\"1\"><head>Intro</head><foot/></section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over007/inline",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence>\n            <xs:element name=\"head\" type=\"xs:string\"/>\n            <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n  </xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over007/inline/minimal",
+        "instance": "<section nr=\"1\"><head>Intro</head></section>"
+      },
+      {
+        "id": "authored/over007/inline/nested",
+        "instance": "<section nr=\"1\"><head>Intro</head><section nr=\"1.1\"><head>Part</head></section></section>"
+      },
+      {
+        "id": "authored/over007/inline/foot",
+        "instance": "<section nr=\"1\"><head>Intro</head><foot/></section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over007/head-only",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"section\">\n        <xs:complexType>\n           <xs:sequence><xs:element name=\"head\" type=\"xs:string\"/></xs:sequence>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n  </xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over007/head-only/minimal",
+        "instance": "<section nr=\"1\"><head>Intro</head></section>"
+      },
+      {
+        "id": "authored/over007/head-only/nested",
+        "instance": "<section nr=\"1\"><head>Intro</head><section nr=\"1.1\"><head>Part</head></section></section>"
+      },
+      {
+        "id": "authored/over007/head-only/foot",
+        "instance": "<section nr=\"1\"><head>Intro</head><foot/></section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple006/no-assertion",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n   <!-- xs:assert on a union of two built-in types -->\n\n  <xs:element name=\"value\">\n    <xs:simpleType>\n       <xs:restriction base=\"union-of-date-and-dateTime\">\n         \n       </xs:restriction>\n    </xs:simpleType>\n  </xs:element>\n  \n  <xs:simpleType name=\"union-of-date-and-dateTime\">\n     <xs:union memberTypes=\"xs:date xs:dateTime\"/>\n  </xs:simpleType>\n  \n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"value\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>  \n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/simple006/no-assertion/date",
+        "instance": "<outer><value>2008-05-01</value></outer>"
+      },
+      {
+        "id": "authored/simple006/no-assertion/dateTime",
+        "instance": "<outer><value>2008-05-01T10:00:00Z</value></outer>"
+      },
+      {
+        "id": "authored/simple006/no-assertion/later",
+        "instance": "<outer><value>2009-01-01</value></outer>"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple006/date-only",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n   <!-- xs:assert on a union of two built-in types -->\n\n  <xs:element name=\"value\">\n    <xs:simpleType>\n       <xs:restriction base=\"xs:date\">\n         <xs:assertion test=\"starts-with(string($value), '2008')\"/>\n       </xs:restriction>\n    </xs:simpleType>\n  </xs:element>\n  \n  <xs:simpleType name=\"union-of-date-and-dateTime\">\n     <xs:union memberTypes=\"xs:date xs:dateTime\"/>\n  </xs:simpleType>\n  \n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"value\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>  \n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/simple006/date-only/date",
+        "instance": "<outer><value>2008-05-01</value></outer>"
+      },
+      {
+        "id": "authored/simple006/date-only/dateTime",
+        "instance": "<outer><value>2008-05-01T10:00:00Z</value></outer>"
+      },
+      {
+        "id": "authored/simple006/date-only/later",
+        "instance": "<outer><value>2009-01-01</value></outer>"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple006/union-only",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n   <!-- xs:assert on a union of two built-in types -->\n\n  <xs:element name=\"value\" type=\"union-of-date-and-dateTime\">\n    \n  </xs:element>\n  \n  <xs:simpleType name=\"union-of-date-and-dateTime\">\n     <xs:union memberTypes=\"xs:date xs:dateTime\"/>\n  </xs:simpleType>\n  \n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"value\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>  \n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/simple006/union-only/date",
+        "instance": "<outer><value>2008-05-01</value></outer>"
+      },
+      {
+        "id": "authored/simple006/union-only/dateTime",
+        "instance": "<outer><value>2008-05-01T10:00:00Z</value></outer>"
+      },
+      {
+        "id": "authored/simple006/union-only/later",
+        "instance": "<outer><value>2009-01-01</value></outer>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open008/closed",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"interleave\" within an xs:all content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    \n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open008/closed/minimal",
+        "instance": "<doc><a/></doc>"
+      },
+      {
+        "id": "authored/open008/closed/repeat",
+        "instance": "<doc><c/><a/><a/></doc>"
+      },
+      {
+        "id": "authored/open008/closed/extra",
+        "instance": "<doc><a/><extra xmlns=\"http://open.com/\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open008/closed-single",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"interleave\" within an xs:all content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    \n    <xs:all>\n      <xs:element name=\"a\" />\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open008/closed-single/minimal",
+        "instance": "<doc><a/></doc>"
+      },
+      {
+        "id": "authored/open008/closed-single/repeat",
+        "instance": "<doc><c/><a/><a/></doc>"
+      },
+      {
+        "id": "authored/open008/closed-single/extra",
+        "instance": "<doc><a/><extra xmlns=\"http://open.com/\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open008/sequence",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"interleave\" within an xs:sequence content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"interleave\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open008/sequence/minimal",
+        "instance": "<doc><a/></doc>"
+      },
+      {
+        "id": "authored/open008/sequence/repeat",
+        "instance": "<doc><c/><a/><a/></doc>"
+      },
+      {
+        "id": "authored/open008/sequence/extra",
+        "instance": "<doc><a/><extra xmlns=\"http://open.com/\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open008/typed",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"interleave\" within an xs:all content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"interleave\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:all>\n      <xs:element name=\"a\" type=\"xs:string\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open008/typed/minimal",
+        "instance": "<doc><a/></doc>"
+      },
+      {
+        "id": "authored/open008/typed/repeat",
+        "instance": "<doc><c/><a/><a/></doc>"
+      },
+      {
+        "id": "authored/open008/typed/extra",
+        "instance": "<doc><a/><extra xmlns=\"http://open.com/\"/></doc>"
+      }
+    ]
+  }
+]

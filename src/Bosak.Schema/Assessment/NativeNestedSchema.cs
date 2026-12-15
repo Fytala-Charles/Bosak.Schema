@@ -233,6 +233,7 @@
 //                      | Charles Korthout | 0.217 | 15-12-2026     | Bind required ID groups and project partial recursive owners at subtree exit.            |
 //                      | Charles Korthout | 0.218 | 15-12-2026     | Dispatch closed group choices on original child paths after content checks.              |
 //                      | Charles Korthout | 0.219 | 15-12-2026     | Select local enumerations with paired float attribute constructors.                      |
+//                      | Charles Korthout | 0.220 | 15-12-2026     | Retain repeated anyType children on a required global date attribute owner.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -2497,12 +2498,23 @@ internal sealed partial class NativeDecimalSchema
                 Elements(temporalUse).Count == 0 &&
                 Collapse((string?)temporalUse.Attribute("use") ?? "optional") == "optional";
             var allowUnboundedInheritedReference = inheritableReferenceOwnerShape && IsUnboundedGlobalReference(locals[0]);
+            var repeatedAnyType = complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
+                !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null && alternative is null &&
+                sequence.Name == Xs + "sequence" && locals is [var itemUse] && itemUse.Parent == sequence &&
+                IsAnyTypeElement(itemUse) &&
+                (string?)itemUse.Attribute("maxOccurs") == "unbounded" && tail.Wildcard is null &&
+                tail.Assertions.Length == 0 && tail.Uses is [var requiredDate] && requiredDate.Name == Xs + "attribute" &&
+                requiredDate.Attribute("ref") is not null && (string?)requiredDate.Attribute("use") == "required" &&
+                schema.Elements(Xs + "attribute").Any(global => global.Attribute("type") is not null &&
+                    ResolveTypeName(global) == Xs + "date" &&
+                    AttributeReferenceName(requiredDate) == XName.Get(Name(global), targetNamespace));
             var children = CompileParticles(locals, alternative, allowExtendedComplex || repeatedDefaultRecord, integerSelectors is null ? null : locals[0],
                 directLexicalSequence, sharedBudget || unionSeries, allowBoundedOuterKey: allowOuterKey,
                 pairedComplexReferences: pairedComplexReferences, tableAndKey: tableAndKey, localStringField: localStringField, allowTypedSelfUnique: allowTypedSelfUnique,
                 allowLocalAttributeKey: allowLocalAttributeKey, qualifiedTableUnique: qualifiedTableUnique, schemaDefaultKey: schemaDefaultKey,
                 localContentUnique: localContentUnique, unboundedChoiceBranch: laxSeries ? locals[1] : null,
-                singletonSequenceBounds: singletonSequenceBounds, allowUnboundedInheritedReference: allowUnboundedInheritedReference);
+                singletonSequenceBounds: singletonSequenceBounds, allowUnboundedInheritedReference: allowUnboundedInheritedReference,
+                unboundedAnyTypeParticle: repeatedAnyType ? locals[0] : null);
             Require(!laxSeries || children[0].Container?.nestedLaxSequence is not null,
                 "Unbounded string references require the admitted nested lax owner.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (unionSeries)

@@ -1,3 +1,7 @@
+## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
+
+The parent assertion reads an already validated integer as an exact decimal with scale zero. A date attribute replacement binds through the original global reference and the repeated child keeps its anyType declaration. The Boolean selector retains the declared positiveInteger type and supplies the selected extension as the effective type. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
 ## Date overrides, string assertions and float alternatives - 15 December 2026
 
 The catalog replaces a single matching named simple type before assertion compilation. A date cast on a typed date preserves its offset. The simple string evaluator counts Unicode codepoints and treats absolute paths as failures in the absent context. Nested selection binds both numeric comparisons to the same constructor type and attribute pair. The existing float parser supplies binary32 values. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)

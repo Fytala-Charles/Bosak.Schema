@@ -87,6 +87,7 @@
 //                      | Charles Korthout | 0.73  | 15-12-2026     | Validate direct ID group overrides against a matching empty original group.              |
 //                      | Charles Korthout | 0.74  | 15-12-2026     | Compose a shared XML declaration library with a direct group replacement.                |
 //                      | Charles Korthout | 0.75  | 15-12-2026     | Admit a single asserted date restriction replacing one matching simple type.             |
+//                      | Charles Korthout | 0.76  | 15-12-2026     | Replace a matching global attribute with a date declaration.                             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -175,6 +176,14 @@ internal sealed partial class NativeDecimalSchema
 
  private static void ValidateSingleOverrideReplacement(XElement replacement, string targetNamespace)
  {
+  if (replacement.Name == Xs + "attribute")
+  {
+   Attributes(replacement, "name", "type");
+   Require(replacement.Attribute("type") is not null && ResolveTypeName(replacement) == Xs + "date" &&
+       Elements(replacement).Count == 0, "A global attribute replacement requires the built-in date type.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   return;
+  }
   Require(replacement.Name == Xs + "complexType" || replacement.Name == Xs + "simpleType" || replacement.Name == Xs + "element",
       "Override requires one named type or global element replacement.", NativeDecimalUnsupportedReason.DeclarationShape);
   _ = Name(replacement);
@@ -629,6 +638,10 @@ internal sealed partial class NativeDecimalSchema
       Attributes(members[0], "name");
       Check(replacements.ContainsKey((members[0].Name, Name(members[0]))), "Missing original group.");
      }
+     if (replacements.Count == 1 && replacements.Values.Single().Name == Xs + "attribute")
+      Require(members.Count(member => member.Name == Xs + "attribute" &&
+          replacements.ContainsKey((member.Name, Name(member)))) == 1,
+          "Date override requires one matching global attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
      if (replacements.Count == 1 && replacements.Values.Single() is { } typeReplacement &&
          typeReplacement.Name == Xs + "simpleType" && typeReplacement.Element(Xs + "restriction") is { } dateRestriction &&
          ResolveTypeName(dateRestriction, "base") == Xs + "date")

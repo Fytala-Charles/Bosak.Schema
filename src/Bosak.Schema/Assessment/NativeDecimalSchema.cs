@@ -171,6 +171,7 @@
 //                      | Charles Korthout | 1.130 | 15-12-2026     | Preserve imported namespaces on global attribute declarations.                           |
 //                      | Charles Korthout | 1.131 | 15-12-2026     | Separate a recursive group wildcard before ordinary ID use compilation.                  |
 //                      | Charles Korthout | 1.132 | 15-12-2026     | Compile XML group catalogs and enforce assessment limits on recursive references.        |
+//                      | Charles Korthout | 1.133 | 15-12-2026     | Compare exact integer children and assess Boolean-selected positive integer extensions.  |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -383,6 +384,11 @@ internal sealed partial class NativeDecimalSchema
                 named.Add(key, plan);
                 return plan;
             }
+            var integerAlternative = mixedProfile && targetNamespace.Length == 0 && globals.Count == 2 &&
+                declarations is [var owner] && complexDefinitions.Count == 1 && root.Attribute("defaultAttributes") is null
+                ? CompileBooleanIntegerAlternative(owner, complexDefinitions.Single().Value, named, simple,
+                    decimalType, stringType!, booleanType!, integerType!, attributeForm, assertionNamespace, limits, cancellationToken)
+                : null;
             foreach (var key in complexDefinitions.Keys) ResolveComplex(key);
             var compiled = ImmutableDictionary.CreateBuilder<XName, NativeDecimalSchema>();
             NativeDecimalSchema? first = null;
@@ -394,7 +400,7 @@ internal sealed partial class NativeDecimalSchema
                 var key = XName.Get(name, targetNamespace);
                 Require(!compiled.ContainsKey(key), "Duplicate root declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
                 NativeDecimalSchema plan;
-                var scalarRoot = TryCompileSimpleRoot(declaration, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+                var scalarRoot = integerAlternative ?? TryCompileSimpleRoot(declaration, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
                 Require(scalarRoot is not null || !ReadNillable(declaration), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(scalarRoot is not null || !HasValueConstraint(declaration), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (scalarRoot is not null) plan = scalarRoot;
@@ -632,6 +638,14 @@ internal sealed partial class NativeDecimalSchema
             Require(Elements(assertion).Count == 0, "Assertion children are unsupported.", NativeDecimalUnsupportedReason.AssertionGrammar);
             var expression = (string?)assertion.Attribute("test");
             Require(expression is not null, "Assertion test is required.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            if (children.Count == 1 && children[0] is { MinOccurs: 1, MaxOccurs: 1, Type.IsInteger: true, Type.Name: null } child)
+            {
+                Require(expression!.Length <= 512, "Integer child assertion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Require(Regex.IsMatch(expression, @"\A[ \t\r\n]*[A-Za-z_][A-Za-z0-9._:-]*[ \t\r\n]+(?:eq|ne|lt|le|gt|ge)[ \t\r\n]+[+-]?[0-9]+[ \t\r\n]*\z",
+                    RegexOptions.CultureInvariant | RegexOptions.NonBacktracking),
+                    "Expected a singleton integer child compared with an integer literal.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                assertionNames.Add(child.ExpandedName.ToString());
+            }
             plans.Add(NativeDecimalAssertion.Compile(expression!, assertionNames, limits,
                 name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames));
         }
@@ -903,6 +917,8 @@ internal sealed partial class NativeDecimalSchema
                     alternativeStates.ToImmutable(), alternativeAttributes.ToImmutable()));
             }
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
+            if (selected?.globalBooleanAlternative is not null && !selected.Root.Type.IsComplex)
+                Check(conditionalRoot is not null, "The default type alternative selects xs:error.");
             var rootType = conditionalRoot?.Root.Type ??
                 (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootOverride: true,
                     selectedByAlternative: selected.DefaultGlobalAtomicAlternative) : null);
@@ -964,7 +980,7 @@ internal sealed partial class NativeDecimalSchema
                 if (rootType!.IsAnyType) AssessKnownLaxAttributes(root, attributeStates, [], 0, cancellationToken, patternBudget, true);
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [nilled], attributeStates.ToImmutable()));
             }
-            if (!selected!.Root.Type.IsComplex)
+            if (!selected!.Root.Type.IsComplex && conditionalRoot is null)
             {
                 Check(!root.HasElements, "Simple root cannot contain child elements.");
                 Require(root.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Simple-root comments or processing instructions are unsupported.");
@@ -982,14 +998,14 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [scalar], []));
             }
-            if (selected.Root.Type.ContentType is { } contentType)
+            if ((conditionalRoot ?? selected).Root.Type.ContentType is { } contentType)
             {
                 Check(!root.HasElements, "Simple-content root cannot contain child elements.");
                 Require(root.Nodes().All(n => n is XText || maxStringCharacters is not null && (n is XComment or XProcessingInstruction)), "Simple-content XML node is outside the profile.");
                 var scalarDeclaration = new NativeDeclaration(selected.Root.Name, contentType, 1, 1, selected.Root.NamespaceUri);
                 var state = AssessScalar(root.Value, scalarDeclaration, patternBudget, root) with { Declaration = selected.Root, EffectiveType = rootType };
                 state = state with { NormalizedStringValue = NormalizedScalarText(state, root.Value) };
-                selected.AssessSimpleContentAssertions(root, state, cancellationToken);
+                (conditionalRoot ?? selected).AssessSimpleContentAssertions(root, state, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [state], attributeStates.ToImmutable()));
             }
@@ -1077,6 +1093,8 @@ internal sealed partial class NativeDecimalSchema
                     Require(leaf.Nodes().All(n => n is XText || maxStringCharacters is not null && (n is XComment or XProcessingInstruction)), "Scalar XML node is outside the profile.");
                     var state = AssessElementScalar(leaf, declaration, patternBudget);
                     if (state.TypedValue is { } numeric) present.Add(numeric);
+                    else if (!selected.assertions.IsEmpty && state.IntegerValue is { } integer)
+                        present.Add(new XdmExactDecimal(integer, 0, limits.MaxDigits, limits.MaxScale));
                     if (state.StringValue is { } textValue) textValues.Add(textValue);
                     elements.Add(state);
                     Check(++occurrences <= declaration.MaxOccurs, "Maximum occurrence exceeded.");

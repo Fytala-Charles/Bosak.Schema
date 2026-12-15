@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.63` on `feature/inline-lax-suffix` uses base `baa11164e55ad636d734e64de71210f367a00263` with integer, attribute and Boolean selection changes. All 33,974 source and 31,551 overlapping package tests passed. The original 37 cases now have 15 matches and 22 unsupported outcomes. Preserve the direct integer exclusion in M2C3-58. Investigate recursive group replacement in over007, then union assertions in assert-simple006 and interleave on all in open008. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
+## Date and float checkpoint
+
 Unpublished `0.56.0-beta.11.62` on `feature/inline-lax-suffix` uses base `0d14c1d15d95ecc3797d1971156a35ef735b55ff` with local date, string and alternative changes. All 33,942 source and 31,519 overlapping package tests passed. The independent selection now has ten matches and 27 unsupported cases. Preserve the 37 original inputs. Investigate the parent comparison in assert_013 before addressing over005 and vc_007. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
 
 ## Independent sample checkpoint
