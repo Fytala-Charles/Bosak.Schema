@@ -1,3 +1,7 @@
+## Numeric alternatives on nested attribute records - 15 December 2026
+
+Unpublished .70 supports bounded numeric selection for nested attribute records. A zero value can require empty content. A positive value below a fixed bound can require one or more children and restrict an optional attribute to a date. An absent or unmatched selector keeps the base type. The selector does not enforce the exact child count. The profile admits at most 16 parents and 16 children in total. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
 ## Conditional assertions on repeated integer records - 15 December 2026
 
 Unpublished .69 accepts a no-namespace sequence of three-field positive integer records with a required string attribute. A single alternative may test one or two exact attribute values to select a named extension with a fourth field. Up to two conditional assertions can compare fields for equality. The shared document limit is 16 values. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)

@@ -1,3 +1,7 @@
+## Numeric alternatives on nested attribute records - 15 December 2026
+
+The compiler binds a numeric selector to named restrictions for an empty parent or a required child sequence. The provider registers both branches before issuing facts. Each parent selects its own governing type, and its children retain the selected attribute declarations and original node paths. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
 ## Conditional assertions on repeated integer records - 15 December 2026
 
 A named extension retains three required positive integer particles from its concrete base and adds a fourth. The compiler binds conditional equality checks to field positions. Assessment selects the type for each record and compares typed integer values after checking sequence order. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)

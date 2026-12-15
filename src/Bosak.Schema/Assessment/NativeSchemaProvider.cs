@@ -59,6 +59,7 @@
 //                      | Charles Korthout | 1.32  | 15-12-2026     | Register original child declarations of local alternative types before assessment.       |
 //                      | Charles Korthout | 1.33  | 15-12-2026     | Use the supplied episode timezone for native date assertions.                            |
 //                      | Charles Korthout | 1.34  | 15-12-2026     | Align projected element text with its actual untypedAtomic type evidence.                |
+//                      | Charles Korthout | 1.35  | 15-12-2026     | Register restricted child declarations and attributes before issuing typed facts.        |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -101,6 +102,8 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
 
     private void RegisterChildren(NativeDecimalSchema plan)
     {
+        if (plan.PositiveRecordPlan is { } positive) RegisterChildren(positive);
+        if (plan.ZeroRecordPlan is { } zero) RegisterChildren(zero);
         foreach (var branch in plan.ChapterAlternativePlans)
         {
             Add(branch.Root.Type);

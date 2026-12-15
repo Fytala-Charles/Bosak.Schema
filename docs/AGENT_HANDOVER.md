@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.70` on `feature/inline-lax-suffix` uses base `5193e07fd00f0ed1352091558590016430d53d8c` with numeric alternatives and nested attribute records. All 34,152 source and 31,727 overlapping package tests passed. The 37 original cases have 30 matches and seven unsupported key references. Start with repeated simple content and parent references in idconstrdefs00204m. Investigate descendant selectors and wildcard field cardinality in idL059 and idL062 separately. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
+## Integer record checkpoint
+
 Unpublished `0.56.0-beta.11.69` on `feature/inline-lax-suffix` uses base `e5476934a8f1e225ee6d81a802105bcaca7530d6` with integer record extensions and conditional equality assertions. All 34,122 source and 31,697 overlapping package tests passed. The 37 original cases have 29 matches and eight unsupported outcomes. Investigate explicit anySimpleType on local attributes and nested repetition separately before range selection in s3_12ii02. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
 
 ## Floating alternative checkpoint

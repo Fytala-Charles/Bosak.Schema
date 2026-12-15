@@ -240,6 +240,7 @@
 //                      | Charles Korthout | 0.224 | 15-12-2026     | Select anonymous extensions on repeated records and bound their combined leaf count.     |
 //                      | Charles Korthout | 0.225 | 15-12-2026     | Select named floating restrictions from exact string attribute values.                   |
 //                      | Charles Korthout | 0.226 | 15-12-2026     | Compile concrete integer extensions with attribute alternatives and typed comparisons.   |
+//                      | Charles Korthout | 0.227 | 15-12-2026     | Assess numeric record restrictions with bounded repeated parents and children.           |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -810,6 +811,7 @@ internal sealed partial class NativeDecimalSchema
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
+        var numericRecord = FindNumericRecords(schema, declarations, definitions, defaultForm, attributeForm);
         var integerRecord = FindIntegerRecord();
         var recordUse = FindRecordUse();
         var floatingUse = FindFloatingUse();
@@ -1695,6 +1697,11 @@ internal sealed partial class NativeDecimalSchema
                 NestedBudget(mixedLax, cancellationToken);
                 return mixedLax;
             }
+
+            if (numericRecord is not null)
+                return CompileNumericRecord(numericRecord, complex, root, limits, Resolve,
+                    uses => CompileAttributes(uses, targetNamespace, attributeForm, decimalType, stringType,
+                        booleanType, integerType, simple, cancellationToken, allowExplicitAnySimpleType: true));
 
             if (integerRecord is { } integerModel)
                 return CompileIntegerRecord(complex, root, integerModel.Basis, integerModel.Use);
@@ -4448,6 +4455,8 @@ internal sealed partial class NativeDecimalSchema
             return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, branch.Attributes);
         }
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
+        if (plan.numericRecords is not null)
+            return (1 + 2 * ScalarSequenceOccurrenceLimit, 0, 3, 3 * ScalarSequenceOccurrenceLimit);
         if (plan.repeatedRecordOwner)
         {
             var records = Math.Min(plan.Children[0].MaxOccurs, ScalarSequenceOccurrenceLimit / 2);
@@ -4756,8 +4765,10 @@ internal sealed partial class NativeDecimalSchema
             return;
         }
 
-        if (plan.repeatedRecordOwner)
+        if (plan.repeatedRecordOwner || plan.numericRecords is not null)
         {
+            Require(plan.numericRecords is null || nodes.Length <= ScalarSequenceOccurrenceLimit, "Record count capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
             var values = 0;
             foreach (var record in nodes)
             {
@@ -4896,8 +4907,10 @@ internal sealed partial class NativeDecimalSchema
                         Require(leaf is null || !leaf.HasElements && leaf.Attributes().All(IsAdmittedInstanceAttribute),
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }
+                    Require(numericRecords is null || node.Attribute(Xsi + "type") is null,
+                        "Numeric record instance overrides are excluded.", NativeDecimalUnsupportedReason.ValueType);
                     var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
-                        ? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
+                        ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,

@@ -1,0 +1,527 @@
+[
+  {
+    "id": "authored/keyref/parent-direct-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/parent-direct-none.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/parent-direct-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"kid\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"parent\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/parent-direct-none/forward",
+        "instance": "<root><kid parent=\"b\">a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-none/missing",
+        "instance": "<root><kid parent=\"b\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-none/duplicate",
+        "instance": "<root><kid>a</kid><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-none/self",
+        "instance": "<root><kid parent=\"a\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/parent-direct-particle",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/parent-direct-particle.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/parent-direct-particle.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"kid\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"parent\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@parent\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/parent-direct-particle/forward",
+        "instance": "<root><kid parent=\"b\">a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-particle/missing",
+        "instance": "<root><kid parent=\"b\">a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-particle/duplicate",
+        "instance": "<root><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-particle/self",
+        "instance": "<root><kid parent=\"a\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/parent-direct-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/parent-direct-sequence.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/parent-direct-sequence.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence maxOccurs=\"unbounded\"><xs:element name=\"kid\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"parent\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@parent\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/parent-direct-sequence/forward",
+        "instance": "<root><kid parent=\"b\">a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-sequence/missing",
+        "instance": "<root><kid parent=\"b\">a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-sequence/duplicate",
+        "instance": "<root><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-direct-sequence/self",
+        "instance": "<root><kid parent=\"a\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/parent-dot-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/parent-dot-none.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/parent-dot-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"kid\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"parent\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/parent-dot-none/forward",
+        "instance": "<root><kid parent=\"b\">a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-none/missing",
+        "instance": "<root><kid parent=\"b\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-none/duplicate",
+        "instance": "<root><kid>a</kid><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-none/self",
+        "instance": "<root><kid parent=\"a\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/parent-dot-particle",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/parent-dot-particle.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/parent-dot-particle.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"kid\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"parent\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"./kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\"./kid\"/><xs:field xpath=\"@parent\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/parent-dot-particle/forward",
+        "instance": "<root><kid parent=\"b\">a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-particle/missing",
+        "instance": "<root><kid parent=\"b\">a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-particle/duplicate",
+        "instance": "<root><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-particle/self",
+        "instance": "<root><kid parent=\"a\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/parent-dot-sequence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/parent-dot-sequence.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/parent-dot-sequence.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence maxOccurs=\"unbounded\"><xs:element name=\"kid\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"parent\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"./kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\"./kid\"/><xs:field xpath=\"@parent\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/parent-dot-sequence/forward",
+        "instance": "<root><kid parent=\"b\">a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-sequence/missing",
+        "instance": "<root><kid parent=\"b\">a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-sequence/duplicate",
+        "instance": "<root><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/parent-dot-sequence/self",
+        "instance": "<root><kid parent=\"a\">a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-direct-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-direct-none.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-direct-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"1\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-direct-none/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-none/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-none/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-none/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-direct-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-direct-finite.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-direct-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\"t\"/><xs:field xpath=\"row\"/></xs:keyref></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-direct-finite/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-finite/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-finite/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-finite/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-direct-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-direct-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-direct-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\"t\"/><xs:field xpath=\"row\"/></xs:keyref></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-direct-unbounded/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-unbounded/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-unbounded/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-direct-unbounded/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-desc-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-desc-none.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-desc-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-desc-none/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-none/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-none/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-none/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-desc-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-desc-finite.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-desc-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"row\"/></xs:keyref></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-desc-finite/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-finite/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-finite/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-finite/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-desc-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-desc-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-desc-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"row\"/></xs:keyref></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-desc-unbounded/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-unbounded/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-unbounded/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-desc-unbounded/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-wild-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-wild-none.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-wild-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-wild-none/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-none/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-none/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-none/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-wild-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-wild-finite.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-wild-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"*\"/></xs:keyref></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"3\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-wild-finite/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-finite/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-finite/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-finite/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/table-wild-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/table-wild-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/table-wild-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/><xs:element name=\"kid\" type=\"xs:string\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\".\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"*\"/></xs:keyref></xs:element><xs:element name=\"t\" type=\"Row\"/><xs:complexType name=\"Row\"><xs:sequence><xs:element name=\"row\" type=\"xs:string\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/table-wild-unbounded/match",
+        "instance": "<root><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-unbounded/missing",
+        "instance": "<root><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-unbounded/duplicate",
+        "instance": "<root><t><row>a</row></t><kid>a</kid><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/table-wild-unbounded/multiple",
+        "instance": "<root><t><row>a</row><row>b</row></t><kid>a</kid><kid>b</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

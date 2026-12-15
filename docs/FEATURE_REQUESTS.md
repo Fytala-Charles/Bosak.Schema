@@ -1,3 +1,7 @@
+## Numeric alternatives on nested attribute records - 15 December 2026
+
+Local .70 matches s3_12ii02 and all eight selected type alternative instances. The remaining seven unsupported instances in the sample all involve key references. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
 ## Conditional assertions on repeated integer records - 15 December 2026
 
 Local .69 matches typeAlternatives_001. Seven of eight selected type alternative instances now match. The remaining eight unsupported instances cover s3_12ii02 and seven key references. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
