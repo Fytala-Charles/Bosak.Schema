@@ -57,6 +57,7 @@
 //                      | Charles Korthout | 1.30  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 1.31  | 13-12-2026     | Register original components from the selected inline chapter types.                    |
 //                      | Charles Korthout | 1.32  | 15-12-2026     | Register original child declarations of local alternative types before assessment.       |
+//                      | Charles Korthout | 1.33  | 15-12-2026     | Use the supplied episode timezone for native date assertions.                            |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -279,7 +280,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
                 return Assessment.Failure(SchemaAssessmentStatus.Unsupported, "BSK-NATIVE-MODE", "Only strict root assessment is supported.", request.Limits);
             if (input.IsAssessed)
                 return Assessment.Failure(SchemaAssessmentStatus.Unsupported, "BSK-NATIVE-REASSESSMENT", "Original assessment cannot be replaced.", request.Limits);
-            var result = provider.schema.Assess(input.Xml, cancellationToken);
+            var result = provider.schema.Assess(input.Xml, cancellationToken, timezone);
             if (result.Outcome != NativeOutcome.Valid)
                 return Assessment.Failure(result.Outcome == NativeOutcome.Invalid ? SchemaAssessmentStatus.Invalid : SchemaAssessmentStatus.Unsupported,
                     "BSK-NATIVE-" + result.Outcome.ToString().ToUpperInvariant(), result.Diagnostic!, request.Limits, result.UnsupportedReason);

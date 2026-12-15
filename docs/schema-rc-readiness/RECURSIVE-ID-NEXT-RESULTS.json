@@ -1,0 +1,98 @@
+[
+  {
+    "id": "authored/over030/single-inline-sequence",
+    "caseId": "authored/over030/single-inline-sequence/original-input",
+    "expected": null,
+    "diagnostic": "An optional mixed sequence requires a direct inline root.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "authored/over030/nonrecursive-inline-sequence",
+    "caseId": "authored/over030/nonrecursive-inline-sequence/original-input",
+    "expected": null,
+    "diagnostic": "An optional mixed sequence requires a direct inline root.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "authored/over030/no-restriction-sequence",
+    "caseId": "authored/over030/no-restriction-sequence/original-input",
+    "expected": null,
+    "diagnostic": "An optional mixed sequence requires a direct inline root.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "authored/over030/local-sequence",
+    "caseId": "authored/over030/local-sequence/original-input",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "authored/over030/local-choice",
+    "caseId": "authored/over030/local-choice/original-input",
+    "expected": null,
+    "diagnostic": "Mixed content requires a supported sequence.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "authored/over030/role-only",
+    "caseId": "authored/over030/role-only/original-input",
+    "expected": null,
+    "diagnostic": "Malformed type QName.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "authored/over030/xml-id",
+    "caseId": "authored/over030/xml-id/original-input",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": "Target namespace is outside the admitted profile.",
+    "assembly": "Unsupported",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "authored/over030/xml-group",
+    "caseId": "authored/over030/xml-group/original-input",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": "Target namespace is outside the admitted profile.",
+    "assembly": "Unsupported",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  }
+]

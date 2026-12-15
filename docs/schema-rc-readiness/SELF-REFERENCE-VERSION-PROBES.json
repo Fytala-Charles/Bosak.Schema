@@ -1,0 +1,78 @@
+[
+  {
+    "id": "VC/vc_001/lower",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\" vc:minversion=\"2.0\" />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/lower/VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>"
+      },
+      {
+        "id": "authored/lower/VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>"
+      }
+    ]
+  },
+  {
+    "id": "VC/vc_001/exact",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\" vc:minVersion=\"2.0\" />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/exact/VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>"
+      },
+      {
+        "id": "authored/exact/VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>"
+      }
+    ]
+  },
+  {
+    "id": "VC/vc_001/foreign",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\" vc:futureMarker=\"2.0\" />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/foreign/VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>"
+      },
+      {
+        "id": "authored/foreign/VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>"
+      }
+    ]
+  },
+  {
+    "id": "VC/vc_001/none",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\"  />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/none/VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>"
+      },
+      {
+        "id": "authored/none/VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>"
+      }
+    ]
+  }
+]

@@ -1,3 +1,31 @@
+## Recursive ID group overrides - 15 December 2026
+
+The two original over008 instances now match on both sessions. The independent sample reaches 42 of 43 matches. The remaining over030 case combines XML imports, group replacement and recursive mixed choices. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported fields on scalar overrides - 15 December 2026
+
+The two original over029 instances now match on both sessions. The independent sample reaches 40 of 43 matches. The over008 pair and over030 remain unsupported during assembly. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Identity constraints on repeated rows - 15 December 2026
+
+All seven key reference cases now match across both sessions. The independent sample reaches 38 of 43 matches. The five remaining cases use override with imported components, recursive declarations or model groups. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML attribute defaults in composed schemas - 15 December 2026
+
+All ten defaultAttributes cases now match across both sessions. The independent sample reaches 36 of 43 matches. Five override cases and two identity constraint cases remain unsupported at assembly. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Versioning metadata on assertion facets - 15 December 2026
+
+The two original vc_001 cases now match on both public sessions. The independent sample reaches 32 of 43 matches. Nine composition cases and two identity constraint cases still stop during assembly. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar keys and duration references - 15 December 2026
+
+The independent sample matches 30 of 43 originals. Five of seven key reference cases match. Nested references in addB050 and idZ007 remain unsupported. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion facets - 15 December 2026
+
+The independent sample now matches 27 of 43 originals. Three date assertion cases pass. The two versioning cases in the assertion sample remain unsupported. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
 ## Built-in date overrides - 15 December 2026
 
 The independent sample now matches 24 of 43 originals. Six of eleven override cases match. Multiple imports, attribute group replacements and general override graphs remain outside this change. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)

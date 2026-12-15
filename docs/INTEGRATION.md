@@ -1,3 +1,31 @@
+## Recursive ID group overrides - 15 December 2026
+
+Local .59 accepts a no-namespace recursive sequence with a required string head, a required decimal attribute and an ID group with a lax foreign wildcard. The group may replace an empty original group. Read xml:space at its original owner path. IDs remain unique across the document. At most three recursive owner levels are supported. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported fields on scalar overrides - 15 December 2026
+
+Local .58 accepts a named scalar sequence replacement with one optional terminal element reference and an attribute reference to the same closed import. Supply all three documents. Use the foreign namespace when reading the imported attribute. Its nonNegativeInteger constraint and the original element order still apply. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Identity constraints on repeated rows - 15 December 2026
+
+Local .57 supports a repeated two-branch choice with optional string fields and a qualified two-row sequence with integer attribute keys and a nested keyref. Each profile allows up to sixteen rows and sixteen leaf elements in total. Absent reference fields do not participate. An empty string is a present value. A populated nested reference cannot resolve a key on an ancestor. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML attribute defaults in composed schemas - 15 December 2026
+
+Local .56 admits xml:lang on a mixed root with a scoped lax XML default group and on an empty type redefined under that group. A replacement under override retains the target defaults. Undeclared xml:lang values are untypedAtomic and accessible on their original owners. The profile does not expand support for xml:space, xml:id or xml:base. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Versioning metadata on assertion facets - 15 December 2026
+
+Local .55 ignores unknown versioning attributes on xs:assertion facets. A misspelled vc:minversion leaves the facet active. Use vc:minVersion to set a lower bound. Nonempty type and facet availability lists on retained facets remain unsupported. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar keys and duration references - 15 December 2026
+
+Local .54 supports self keys on isolated global string elements and a single yearMonthDuration target followed by repeated references. Reference scope is the assessed subtree. The duration sequence admits sixteen actual values including the target. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion facets - 15 December 2026
+
+Local .53 evaluates bounded date comparisons against literal dates using the implicit timezone supplied to each assessment. A failing assertion rejects the current union member and permits later members to match. The supported grammar includes date castability and a limited constructor error case. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
 ## Built-in date overrides - 15 December 2026
 
 Local .52 accepts a single global element replacement typed as xs:date in a closed catalog. The supported targets include an element-only chameleon schema with bare string siblings and a same-namespace target with an empty override returning to the sole entry directive. Other cycles remain unsupported. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "authored/addB050/direct",
+    "stage": "authored",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     <xs:keyref name=\"dummy\" refer=\"r:pNumKey\">\r\n      <xs:selector xpath=\"r:part\"/>\r\n      <xs:field xpath=\"@ref-number\"/>\r\n     </xs:keyref>\r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  <xs:key name=\"pNumKey\">\r\n   <xs:selector xpath=\"r:B/r:part\"/>\r\n   <xs:field xpath=\"@key-number\"/>\r\n  </xs:key>\r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/addB050/direct/bare",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/direct/matching-number",
+        "instance": "<root xmlns=\"foo\"><A><part ref-number=\"1\"/></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/direct/absent-ref",
+        "instance": "<root xmlns=\"foo\"><A><part>plain</part></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/direct/duplicate",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"1\"/></B><B><part key-number=\"+01\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/direct/missing",
+        "instance": "<root xmlns=\"foo\"><A/><B><part/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/direct/bad",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"0.2\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/direct/order",
+        "instance": "<root xmlns=\"foo\"><B><part key-number=\"1\"/></B><A/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/direct/row-max",
+        "instance": "<root xmlns=\"foo\"><A/><A/><A/><A/><A/><A/><A/><A/><A/><A/><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/direct/row-over",
+        "instance": "<root xmlns=\"foo\"><A/><A/><A/><A/><A/><A/><A/><A/><A/><A/><A/><B><part key-number=\"1\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/direct/cap",
+        "instance": "<root xmlns=\"foo\"><A><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/direct/above",
+        "instance": "<root xmlns=\"foo\"><A><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/addB050/direct/two",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"1\"/></B><B><part key-number=\"2\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/direct/key-min",
+        "instance": "<root xmlns=\"foo\"><A/><B/></root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "authored/addB050/catalog",
+    "stage": "authored",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     <xs:keyref name=\"dummy\" refer=\"r:pNumKey\">\r\n      <xs:selector xpath=\"r:part\"/>\r\n      <xs:field xpath=\"@ref-number\"/>\r\n     </xs:keyref>\r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  <xs:key name=\"pNumKey\">\r\n   <xs:selector xpath=\"r:B/r:part\"/>\r\n   <xs:field xpath=\"@key-number\"/>\r\n  </xs:key>\r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/addB050/catalog/bare",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/catalog/matching-number",
+        "instance": "<root xmlns=\"foo\"><A><part ref-number=\"1\"/></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/catalog/absent-ref",
+        "instance": "<root xmlns=\"foo\"><A><part>plain</part></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/catalog/duplicate",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"1\"/></B><B><part key-number=\"+01\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/catalog/missing",
+        "instance": "<root xmlns=\"foo\"><A/><B><part/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/catalog/bad",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"0.2\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/catalog/order",
+        "instance": "<root xmlns=\"foo\"><B><part key-number=\"1\"/></B><A/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/catalog/row-max",
+        "instance": "<root xmlns=\"foo\"><A/><A/><A/><A/><A/><A/><A/><A/><A/><A/><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/catalog/row-over",
+        "instance": "<root xmlns=\"foo\"><A/><A/><A/><A/><A/><A/><A/><A/><A/><A/><A/><B><part key-number=\"1\"/></B></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/addB050/catalog/cap",
+        "instance": "<root xmlns=\"foo\"><A><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/catalog/above",
+        "instance": "<root xmlns=\"foo\"><A><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/><part/></A><B><part key-number=\"1\"/></B></root>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/addB050/catalog/two",
+        "instance": "<root xmlns=\"foo\"><A/><B><part key-number=\"1\"/></B><B><part key-number=\"2\"/></B></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/addB050/catalog/key-min",
+        "instance": "<root xmlns=\"foo\"><A/><B/></root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "authored/idZ007/direct",
+    "stage": "authored",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema id=\"NewDataSet\" xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\" msdata:IsDataSet=\"true\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/idZ007/direct/forward",
+        "instance": "<NewDataSet><t2><Id>foo</Id></t2><t1><Id>foo</Id></t1></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/direct/unknown",
+        "instance": "<NewDataSet><t2><Id>foo</Id></t2></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/direct/duplicate",
+        "instance": "<NewDataSet><t1><Id>foo</Id></t1><t2><Id>foo</Id></t2><t1><Id>foo</Id></t1></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/direct/missing",
+        "instance": "<NewDataSet><t1/><t1/><t2/></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/direct/empty",
+        "instance": "<NewDataSet><t1><Id/></t1><t2><Id/></t2></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/direct/absent",
+        "instance": "<NewDataSet><t1/><t2><Id/></t2></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/direct/space",
+        "instance": "<NewDataSet><t1><Id>foo</Id></t1><t2><Id> foo</Id></t2></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/direct/length",
+        "instance": "<NewDataSet><t1><Id>123456</Id></t1></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/direct/zero",
+        "instance": "<NewDataSet></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/direct/cap",
+        "instance": "<NewDataSet><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/direct/above",
+        "instance": "<NewDataSet><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/></NewDataSet>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/idZ007/direct/references",
+        "instance": "<NewDataSet><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t1><Id>foo</Id></t1></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/direct/wrong",
+        "instance": "<NewDataSet><t3/></NewDataSet>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "authored/idZ007/catalog",
+    "stage": "authored",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema id=\"NewDataSet\" xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\" msdata:IsDataSet=\"true\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/idZ007/catalog/forward",
+        "instance": "<NewDataSet><t2><Id>foo</Id></t2><t1><Id>foo</Id></t1></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/catalog/unknown",
+        "instance": "<NewDataSet><t2><Id>foo</Id></t2></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/catalog/duplicate",
+        "instance": "<NewDataSet><t1><Id>foo</Id></t1><t2><Id>foo</Id></t2><t1><Id>foo</Id></t1></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/catalog/missing",
+        "instance": "<NewDataSet><t1/><t1/><t2/></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/catalog/empty",
+        "instance": "<NewDataSet><t1><Id/></t1><t2><Id/></t2></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/catalog/absent",
+        "instance": "<NewDataSet><t1/><t2><Id/></t2></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/catalog/space",
+        "instance": "<NewDataSet><t1><Id>foo</Id></t1><t2><Id> foo</Id></t2></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/catalog/length",
+        "instance": "<NewDataSet><t1><Id>123456</Id></t1></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/catalog/zero",
+        "instance": "<NewDataSet></NewDataSet>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/idZ007/catalog/cap",
+        "instance": "<NewDataSet><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/catalog/above",
+        "instance": "<NewDataSet><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/><t1/></NewDataSet>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/idZ007/catalog/references",
+        "instance": "<NewDataSet><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t2><Id>foo</Id></t2><t1><Id>foo</Id></t1></NewDataSet>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/idZ007/catalog/wrong",
+        "instance": "<NewDataSet><t3/></NewDataSet>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

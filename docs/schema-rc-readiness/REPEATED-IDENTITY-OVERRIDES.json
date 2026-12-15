@@ -1,0 +1,166 @@
+[
+  {
+    "id": "authored/over029/override-local-fields",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  \n  <xs:override schemaLocation=\"over029b.xsd\">\n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element name=\"giftWrap\" type=\"xs:string\" minOccurs=\"0\"/>\n      </xs:sequence>\n      <xs:attribute name=\"points\" type=\"xs:nonNegativeInteger\"/>\n    </xs:complexType>\n  </xs:override>\n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029b.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n<xs:complexType name=\"ProductType\">\n  <xs:sequence>\n    <xs:element name=\"number\" type=\"xs:integer\"/>\n    <xs:element name=\"name\" type=\"xs:string\"/>\n    <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n  </xs:sequence>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over029/override-local-fields/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product points=\"100\">\n    <giftWrap>ADULT BDAY</giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/over029/override-local-fields/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <giftWrap>ADULT BDAY</giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over029/direct-local-fields",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  \n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element name=\"giftWrap\" type=\"xs:string\" minOccurs=\"0\"/>\n      </xs:sequence>\n      <xs:attribute name=\"points\" type=\"xs:nonNegativeInteger\"/>\n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over029/direct-local-fields/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product points=\"100\">\n    <giftWrap>ADULT BDAY</giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/over029/direct-local-fields/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <giftWrap>ADULT BDAY</giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over029/direct-local-integer",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  \n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element name=\"giftWrap\" type=\"xs:string\" minOccurs=\"0\"/>\n      </xs:sequence>\n      <xs:attribute name=\"points\" type=\"xs:integer\"/>\n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over029/direct-local-integer/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product points=\"100\">\n    <giftWrap>ADULT BDAY</giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/over029/direct-local-integer/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <giftWrap>ADULT BDAY</giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over029/order-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  \n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element name=\"giftWrap\" type=\"xs:string\" minOccurs=\"0\"/>\n      </xs:sequence>\n      \n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over029/order-only/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product >\n    <giftWrap>ADULT BDAY</giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/over029/order-only/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product >\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <giftWrap>ADULT BDAY</giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/finite-local-id",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element name=\"section\" minOccurs=\"0\" maxOccurs=\"2\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         \n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n\n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/finite-local-id/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\"  >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/finite-local-id/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\"  >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/finite-xml-space",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element name=\"section\" minOccurs=\"0\" maxOccurs=\"2\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         \n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n\n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/finite-xml-space/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/finite-xml-space/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/finite-local-string",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element name=\"section\" minOccurs=\"0\" maxOccurs=\"2\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         \n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n\n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:string\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/finite-local-string/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\"  >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/finite-local-string/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\"  >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over030/no-xml-group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  \n\n  \n\n  <xs:group name=\"all.inlines\">\n    <xs:choice>\n      <xs:group ref=\"ex:ubiq.inlines\"/>\n      <xs:group ref=\"ex:general.inlines\"/>\n      <xs:group ref=\"ex:domain.inlines\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"ubiq.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:phrase\"/>\n      <xs:element ref=\"ex:superscript\"/>\n      <xs:element ref=\"ex:subscript\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"general.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:abbrev\"/>\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"domain.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:property\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"all.blocks\">\n    <xs:choice>\n      <xs:group ref=\"ex:para.blocks\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:p\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"non-para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:blockquote\"/>\n    </xs:choice>\n  </xs:group>\n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    \n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:group ref=\"ex:all.blocks\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over030/no-xml-group/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  },
+  {
+    "id": "authored/over030/no-attributes",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  \n\n  \n\n  <xs:group name=\"all.inlines\">\n    <xs:choice>\n      <xs:group ref=\"ex:ubiq.inlines\"/>\n      <xs:group ref=\"ex:general.inlines\"/>\n      <xs:group ref=\"ex:domain.inlines\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"ubiq.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:phrase\"/>\n      <xs:element ref=\"ex:superscript\"/>\n      <xs:element ref=\"ex:subscript\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"general.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:abbrev\"/>\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"domain.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:property\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"all.blocks\">\n    <xs:choice>\n      <xs:group ref=\"ex:para.blocks\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:p\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"non-para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:blockquote\"/>\n    </xs:choice>\n  </xs:group>\n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:group ref=\"ex:all.blocks\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over030/no-attributes/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  }
+]

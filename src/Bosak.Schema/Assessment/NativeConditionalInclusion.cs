@@ -11,6 +11,7 @@
 // Change History:      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Adopt bounded conditional-inclusion version filtering                                                |
 //                      | Charles Korthout | 0.2   | 14-12-2026     | Evaluate empty type and facet availability lists before schema construction.             |
+//                      | Charles Korthout | 0.3   | 15-12-2026     | Ignore unknown versioning metadata on assertion facets.                                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Globalization;
@@ -52,6 +53,14 @@ internal sealed partial class NativeDecimalSchema
             if (IsEmptyList(typeAvailable)) typeAvailable!.Remove();
             var facetAvailable = element.Attribute(Versioning + "facetAvailable");
             if (IsEmptyList(facetAvailable)) facetAvailable!.Remove();
+            if (element.Name == Xs + "assertion")
+            {
+                // Section 4.2.2 permits extension metadata. Keep all six controls case-sensitive.
+                foreach (var attribute in element.Attributes().Where(a => a.Name.Namespace == Versioning &&
+                    a.Name.LocalName is not ("minVersion" or "maxVersion" or "typeAvailable" or
+                        "typeUnavailable" or "facetAvailable" or "facetUnavailable")).ToArray())
+                    attribute.Remove();
+            }
             Require(element.Attributes().All(a=>a.Name.Namespace!=Versioning || a.Name.LocalName is "minVersion" or "maxVersion"),"Version availability or extension condition outside this bounded profile.",NativeDecimalUnsupportedReason.Attributes);
             if(min is not null || max is not null)element.AddAnnotation(new NativeConditionalControl());
             foreach(var child in element.Elements().ToArray())Visit(child);

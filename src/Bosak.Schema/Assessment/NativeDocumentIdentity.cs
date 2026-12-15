@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 26-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2 | 26-11-2026     | Enforce dynamic lax value-state limits before original facts and ID bindings are published |
 //                      | Charles Korthout | 0.3    | 10-12-2026     | Verify compiled string key and reference bindings before fact publication. |
+//                      | Charles Korthout | 0.4   | 15-12-2026     | Pass the episode timezone to date assertion evaluation.                                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -31,9 +32,9 @@ internal sealed partial class NativeDecimalSchema
         return Visit(type);
     }
 
-    internal NativeResult<NativeAssessedDocument> Assess(string instance, CancellationToken cancellationToken = default)
+    internal NativeResult<NativeAssessedDocument> Assess(string instance, CancellationToken cancellationToken = default, int implicitTimezoneMinutes = 0)
     {
-        var result=AssessCore(instance,cancellationToken);
+        var result=AssessCore(instance, cancellationToken, implicitTimezoneMinutes);
         if(result.Outcome!=NativeOutcome.Valid || result.Value is null)return result;
         try
         {

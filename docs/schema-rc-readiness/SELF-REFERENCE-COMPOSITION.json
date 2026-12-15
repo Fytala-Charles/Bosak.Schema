@@ -1,0 +1,197 @@
+[
+  {
+    "id": "Override/over029/local-type-with-import",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  <xs:import namespace=\"http://datypic.com/spc\" schemaLocation=\"over029a.xsd\"/>\n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element ref=\"spc:giftWrap\" minOccurs=\"0\"/>\n      </xs:sequence>\n      <xs:attribute ref=\"spc:points\"/>\n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns=\"http://datypic.com/spc\"\n           targetNamespace=\"http://datypic.com/spc\">\n  <xs:element name=\"giftWrap\" type=\"xs:string\"/>\n  <xs:attribute name=\"points\" type=\"xs:nonNegativeInteger\"/>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/local-type-with-import/Override/over029/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/local-type-with-import/Override/over029/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over029/local-types-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  \n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        \n      </xs:sequence>\n      \n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/local-types-only/Override/over029/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/local-types-only/Override/over029/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open044/no-default",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, applies to types declared within xs:redefine -->\n\n<xs:redefine schemaLocation=\"open044x.xsd\">\n    \n    <xs:complexType name=\"beta\">\n        <xs:complexContent>\n            <xs:restriction base=\"beta\">\n                <xs:sequence/>\n            </xs:restriction>\n        </xs:complexContent>\n    </xs:complexType>    \n    \n</xs:redefine>\n\n<xs:attributeGroup name=\"dag\">\n    <xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/>\n</xs:attributeGroup>\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n    <xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-default/Open/open044/open044.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/no-default/Open/open044/open044.v1.xml",
+        "instance": "<doc>\n  <a></a>\n  <b xml:lang=\"jp\"/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open044/no-default-or-group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, applies to types declared within xs:redefine -->\n\n<xs:redefine schemaLocation=\"open044x.xsd\">\n    \n    <xs:complexType name=\"beta\">\n        <xs:complexContent>\n            <xs:restriction base=\"beta\">\n                <xs:sequence/>\n            </xs:restriction>\n        </xs:complexContent>\n    </xs:complexType>    \n    \n</xs:redefine>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n    <xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-default-or-group/Open/open044/open044.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/no-default-or-group/Open/open044/open044.v1.xml",
+        "instance": "<doc>\n  <a></a>\n  <b xml:lang=\"jp\"/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open044/flat-empty-types",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, applies to types declared within xs:redefine -->\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/flat-empty-types/Open/open044/open044.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/flat-empty-types/Open/open044/open044.v1.xml",
+        "instance": "<doc>\n  <a></a>\n  <b xml:lang=\"jp\"/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open044/flat-element-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, applies to types declared within xs:redefine -->\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/flat-element-only/Open/open044/open044.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/flat-element-only/Open/open044/open044.v1.xml",
+        "instance": "<doc>\n  <a></a>\n  <b xml:lang=\"jp\"/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open045/no-default",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, does not apply to types declared within xs:override -->\n\n<xs:override schemaLocation=\"open045x.xsd\">\n    \n    <xs:complexType name=\"beta\">\n        <xs:sequence/>\n    </xs:complexType>    \n    \n</xs:override>\n\n<xs:attributeGroup name=\"dag\">\n    <xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/>\n</xs:attributeGroup>\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default attribute group, does not apply to types in a different schema document -->\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-default/Open/open045/open045.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/no-default/Open/open045/open045.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open045/no-default-or-group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, does not apply to types declared within xs:override -->\n\n<xs:override schemaLocation=\"open045x.xsd\">\n    \n    <xs:complexType name=\"beta\">\n        <xs:sequence/>\n    </xs:complexType>    \n    \n</xs:override>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default attribute group, does not apply to types in a different schema document -->\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-default-or-group/Open/open045/open045.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/no-default-or-group/Open/open045/open045.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open045/flat-empty-types",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, does not apply to types declared within xs:override -->\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/flat-empty-types/Open/open045/open045.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/flat-empty-types/Open/open045/open045.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n</doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/open045/flat-element-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n<!-- default attribute group, does not apply to types declared within xs:override -->\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/flat-element-only/Open/open045/open045.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>"
+      },
+      {
+        "id": "authored/flat-element-only/Open/open045/open045.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n</doc>"
+      }
+    ]
+  }
+]

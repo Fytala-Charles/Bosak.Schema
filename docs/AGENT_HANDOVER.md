@@ -2,6 +2,34 @@
 
 Last updated: 2026-12-15
 
+Local unpublished `0.56.0-beta.11.59` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .58 changes. All 33,833 source and 31,411 overlapping package tests passed. Both over008 inputs match. Review the mixed choice and implicit role type in the reduced over030 schemas separately from the XML import and model groups. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported field checkpoint
+
+Local unpublished `0.56.0-beta.11.58` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .57 changes. All 33,812 source and 31,391 overlapping package tests passed. Both over029 inputs match. Next review the required ID, XML space attribute and partial owner types on the existing recursive sequence route for over008. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Repeated identity checkpoint
+
+Local unpublished `0.56.0-beta.11.57` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .56 changes. All 33,790 source and 31,370 overlapping package tests passed. Both addB050 and idZ007 match on the two sessions. Next isolate replacement type validation and imported element and attribute bindings in over029. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML defaults checkpoint
+
+Local unpublished `0.56.0-beta.11.56` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .55 changes. All 33,763 source and 31,343 overlapping package tests passed. Both open044 and open045 pairs now match. Review the repeated A and B particle limits and nested key scope in addB050 next. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Assertion metadata checkpoint
+
+Local unpublished `0.56.0-beta.11.55` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus the local .53 and .54 changes. All 33,746 source and 31,327 overlapping package tests passed. The vc_001 pair now matches. Next isolate xml:lang assessment under explicit child wildcards before carrying default groups across override and redefine. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar reference checkpoint
+
+Local unpublished `0.56.0-beta.11.54` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus the local .53 date assertion changes. All 33,737 source and 31,318 overlapping package tests passed. Both facades match name00505m1 and zone302. Review versioning namespace rules for vc_001 and XML attribute handling in open045. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion checkpoint
+
+Local unpublished `0.56.0-beta.11.53` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac`. All 33,721 source and 31,302 overlapping package tests passed. Both facades match assert-simple007, assert-simple008 and assert_033. Review scalar self keys in name00505m1 next. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
+## Date override checkpoint
+
 Local unpublished `0.56.0-beta.11.52` on `feature/inline-lax-suffix` uses base `969478bbc6da9e72a95d8e02ee61517fe4454711`. All 33,700 source and 31,284 overlapping package tests passed. Both facades match over018, over019 and over023. Review the date assertion controls and union member selection next. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
 
 ## Sequence budget checkpoint

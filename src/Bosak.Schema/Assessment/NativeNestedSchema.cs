@@ -227,6 +227,10 @@
 //                      | Charles Korthout | 0.211 | 14-12-2026     | Bind two integer constructor tests to repeated string-content uses and select per child. |
 //                      | Charles Korthout | 0.212 | 15-12-2026     | Assess named mixed lax prefixes and repeated local alternatives over direct extensions.  |
 //                      | Charles Korthout | 0.213 | 15-12-2026     | Budget unbounded inline records and optional temporal union sequences.                  |
+//                      | Charles Korthout | 0.214 | 15-12-2026     | Bind isolated string self keys and compare repeated duration references by month count.  |
+//                      | Charles Korthout | 0.215 | 15-12-2026     | Apply scoped XML defaults to mixed owners and redefining restrictions.                   |
+//                      | Charles Korthout | 0.216 | 15-12-2026     | Assess bounded repeated choices on original child paths and limit total row values.      |
+//                      | Charles Korthout | 0.217 | 15-12-2026     | Bind required ID groups and project partial recursive owners at subtree exit.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -311,7 +315,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -559,7 +563,7 @@ internal sealed partial class NativeDecimalSchema
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
                 key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
-                (HasScalarSelfKeySequence(complex) || IsNestedLaxIdentityOwner(complex)) =>
+                (HasScalarSelfKeySequence(complex) || IsNestedLaxIdentityOwner(complex) || IsDurationPair(complex)) =>
                     [key, reference],
             [var complex, var first, var reference] when complex.Name == Xs + "complexType" &&
                 (first.Name == Xs + "key" || first.Name == Xs + "unique") && reference.Name == Xs + "keyref" &&
@@ -693,7 +697,7 @@ internal sealed partial class NativeDecimalSchema
         if (types.Any(t => NamedSequenceRestriction(t) is not null || NamedProhibitedAttributeRestriction(t) is not null ||
                 NamedAllExtension(t) is not null || NamedClosedAllRestriction(t) is not null) ||
             schema.Elements(Xs + "element").Any(e => RootIdentityConstraints(e).Length != 0 ||
-                FindSelfIdentityConstraint(e) is not null)) return true;
+                FindSelfIdentityConstraint(e) is not null || HasTypedSelfConstraint(e))) return true;
         if (schema.Elements(Xs + "group").Any() || types.Any(t => t.Name == Xs + "complexType" &&
             (t.Element(Xs + "openContent") is not null || t.Annotation<NativeImportedTypeNamespace>() is not null))) return true;
         if (schema.Descendants(Xs + "element").Any(e => e.Attribute("ref") is not null &&
@@ -726,7 +730,8 @@ internal sealed partial class NativeDecimalSchema
         if (element.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
             Elements(element) is not [var owner] || owner.Name != Xs + "complexType" ||
             owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
-            Elements(owner) is not [var sequence, var attribute] ||
+            Elements(owner).Where(e => e != element.Annotation<RecursiveIdGroup>()?.Reference).ToArray()
+                is not [var sequence, var attribute] ||
             sequence.Name != Xs + "sequence" || attribute.Name != Xs + "attribute" ||
             Elements(sequence) is not [var head, var reference] ||
             head.Name != Xs + "element" || reference.Name != Xs + "element" ||
@@ -897,7 +902,13 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(element!);
             NativeDecimalSchema plan;
             NativeDecimalSchema? scalarRoot;
-            if (FindSelfIdentityConstraint(element!) is { } selfConstraint)
+            if (HasTypedSelfConstraint(element!))
+            {
+                Require(Elements(schema).All(HasTypedSelfConstraint),
+                    "Typed self keys require isolated scalar declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
+                scalarRoot = CompileStringSelfConstraint(element!, targetNamespace, stringType, limits, identityNames);
+            }
+            else if (FindSelfIdentityConstraint(element!) is { } selfConstraint)
             {
                 scalarRoot = CompileSelfIdentityConstraint(element!, selfConstraint);
             }
@@ -967,16 +978,43 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(complex, "mixed", "defaultAttributesApply");
                 var root = new NativeDeclaration(name, MixedComplexType(complex, null, key.NamespaceName), 1, 1, key.NamespaceName)
                     { IsNillable = nillableEmptyOwner };
-                if (Elements(schema).Count == 1 && schema.Attribute("defaultAttributes") is null &&
+                if (constraints is [_, var referenceConstraint] && referenceConstraint.Name == Xs + "keyref" &&
+                    IsDurationPair(complex))
+                {
+                    Require(targetNamespace.Length == 0 && Elements(schema).Count == 1 &&
+                        schema.Attribute("xpathDefaultNamespace") is null,
+                        "Duration keys require one unqualified root.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    Attributes(element, "name");
+                    Attributes(complex);
+                    var sequence = Single(complex, "sequence");
+                    Attributes(sequence);
+                    var particles = Elements(sequence).ToArray();
+                    foreach (var particle in particles) Attributes(particle, "name", "type", "minOccurs", "maxOccurs");
+                    var uses = CompileParticles(particles, sharedBudget: true);
+                    Require(uses[0].MinOccurs == 1 && uses[0].MaxOccurs == 1 && uses[1].MinOccurs <= 1 &&
+                        uses[1].MaxOccurs == int.MaxValue && uses.All(use => use.Container is null &&
+                            use.Type.DurationKind == NativeDurationKind.YearMonthDuration),
+                        "Expected one duration target and repeated references.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    plan = new NativeDecimalSchema(root, uses, [], limits)
+                    {
+                        NestedProfile = true, sharedSequenceBudget = true, durationReferences = true
+                    };
+                }
+                else if ((Elements(schema).Count == 1 || element.Annotation<RecursiveIdGroup>() is not null) &&
+                    schema.Attribute("defaultAttributes") is null &&
                     ReadOptionalGlobalSelfReference(element, targetNamespace) is { } recursive)
                 {
                     Require(XName.Get(Name(recursive.Head), defaultForm == "qualified" ? targetNamespace : "") != root.ExpandedName,
                         "The required child must be distinct from the self-reference.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var group = element.Annotation<RecursiveIdGroup>();
                     plan = new NativeDecimalSchema(root, CompileParticles([recursive.Head]), [], limits)
                     {
                         NestedProfile = true,
                         optionalGlobalSelfReference = true,
-                        AttributeUses = CompileAttributes([recursive.Attribute], targetNamespace, attributeForm,
+                        recursiveIdGroup = group is not null,
+                        CompiledAttributeWildcard = group?.Wildcard,
+                        AttributeUses = CompileAttributes(group is null ? [recursive.Attribute] : [group.Reference, recursive.Attribute],
+                            targetNamespace, attributeForm,
                             decimalType, stringType, booleanType, integerType, simple, cancellationToken)
                     };
                 }
@@ -1012,7 +1050,9 @@ internal sealed partial class NativeDecimalSchema
                 }
                 else if (constraints is [var keyConstraint, var reference] && reference.Name == Xs + "keyref")
                 {
-                    if (IsNestedLaxIdentityOwner(complex))
+                    if (plan.durationReferences)
+                        plan.BindDurationKeys(keyConstraint, reference, identityNames);
+                    else if (IsNestedLaxIdentityOwner(complex))
                         plan.CompileNestedLaxIdentity(element!, keyConstraint, reference, ResolveElement, identityNames);
                     else if (plan.boundedStringTable && plan.Children.Length == 2)
                         CompileScalarSelfKey(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
@@ -2903,6 +2943,9 @@ internal sealed partial class NativeDecimalSchema
 
             if (ReadEmptyComplexContentRestriction(complex) is not null)
             {
+                if (redefinedBase is NativeXmlAttributeDefaults { Redefine: true, Basis: not null } xml &&
+                    xml.Name == baseName && root.ExpandedName == baseName)
+                    return CompileXmlRestriction(root, xml, limits);
                 if (redefinedBase is NativeRedefinedInterleaveBase interleave && interleave.Name == baseName && root.ExpandedName == baseName)
                     return CompileEmptyOpenContentRestriction(root, restriction, null,
                         new NativeType(null, true, baseName.NamespaceName), interleave.Wildcard);
@@ -3800,6 +3843,10 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), DefinitionNamespace(element, targetNamespace)));
             first ??= plan;
         }
+        foreach (var owner in roots.Values)
+            if (owner.scalarReferenceTarget is { } target)
+                Check(roots.Values.Any(plan => plan.scalarReferenceTarget is null &&
+                    plan.selfIdentityConstraint == target), "Unresolved scalar key reference.");
         var overlappingGlobalTables = new HashSet<NativeDeclaration>();
         foreach (var owner in named.Values.Concat(roots.Values))
         {
@@ -3858,7 +3905,24 @@ internal sealed partial class NativeDecimalSchema
         first.DecimalType = decimalType; first.StringType = stringType; first.BooleanType = booleanType; first.IntegerType = integerType;
         first.maxStringCharacters = maxStringCharacters;
         if (schema.Descendants(Xs + "complexType").Any(ReadMixedContent)) first.UntypedAtomicType = new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
-        first.CompleteAnyTypeMetadata(schema, named.Values.Any(plan => plan.Interleave is not null ||
+        if (redefinedBase is NativeXmlAttributeDefaults xmlDefaults)
+        {
+            Require(roots.Count == 1 && first.Root.Type.MixedContent && !first.Children.IsEmpty &&
+                first.Children.All(c => c.Container is not null && c.Type.EmptyContent),
+                "XML defaults require a mixed sequence of empty children.");
+            first.xmlRootDefault = xmlDefaults.Wildcard;
+            first.xmlLanguageSequence = true;
+        }
+        else if (roots.Count == 1 && first.Root.Type.MixedContent && first.AttributeUses.IsEmpty &&
+            first.ChoiceMinimum is null && first.AllMinimum is null && first.StrictSuffix is null &&
+            first.Interleave is null && first.OptionalElementWildcard is null && !first.HasRootIdentityConstraint &&
+            first.AttributeWildcard is null && first.Children.Length is >= 1 and <= 8 &&
+            first.Children.All(c => c is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, Type.EmptyContent: true,
+                Container.AttributeUses.IsEmpty: true } && (c.Container.AttributeWildcard is null ||
+                IsXmlWildcard(c.Container.AttributeWildcard))) &&
+            first.Children.Any(c => IsXmlWildcard(c.Container?.AttributeWildcard)))
+            first.xmlLanguageSequence = true;
+        first.CompleteAnyTypeMetadata(schema, first.xmlLanguageSequence || first.recursiveIdGroup || named.Values.Any(plan => plan.Interleave is not null ||
             plan.StrictSuffix?.NamespaceConstraint.IsLax == true || plan.importedLaxLeafChoice is not null));
         first.PrepareInstanceTypes();
         return first;
@@ -4182,12 +4246,12 @@ internal sealed partial class NativeDecimalSchema
         BigInteger? inheritedInteger = null;
         if (!isRoot)
         {
-            if (!plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
+            if (!xmlLanguageSequence && !plan.Root.Type.HasProhibitedLocalAttribute && !plan.ClosedDefaultAttributeOptOut &&
                 plan.AttributeUses.IsEmpty && plan.Root.Type.ContentType?.IsDate != true && plan.AttributeWildcard is null)
                 InstanceAttributes(element);
             else
             {
-                Require(element.Attributes().All(a => IsAdmittedInstanceAttribute(a) || a.Name.NamespaceName is not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
+                Require(element.Attributes().All(CanAssessAttribute),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);
                 foreach (var use in plan.AttributeUses)
                 {
@@ -4234,7 +4298,8 @@ internal sealed partial class NativeDecimalSchema
             Require(element.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "Empty-content comments or processing instructions are unsupported.");
             Check(!element.Nodes().Any(n => n is XText or XElement), "Empty content cannot contain character or element children.");
             plan.AssessStructuralAssertions(element, cancellationToken);
-            var partial = isRoot && plan.AttributeWildcard is { } wildcard && (wildcard.IsLax || wildcard.IsSkip) && attributes.Any(a => a.Declaration is null && a.OwnerElementPath.IsEmpty);
+            var partial = (isRoot || xmlLanguageSequence) && plan.AttributeWildcard is { } wildcard &&
+                (wildcard.IsLax || wildcard.IsSkip) && attributes.Any(a => a.Declaration is null && a.OwnerElementIndex == states.Count);
             states.Add(partial
                 ? new NativeElementState(declaration, null, StringValue: "") { EffectiveType = NamedTypes.Single(t => t.IsAnyType), ActualAtomicType = UntypedAtomicType! }
                 : new NativeElementState(declaration, null) { EffectiveType = effectiveType });
@@ -4246,6 +4311,7 @@ internal sealed partial class NativeDecimalSchema
         var applyMixedValueConstraint = isRoot && (plan.optionalMixedSequence ||
             declaration.ValueConstraint is { IsFixed: true } && ReferenceEquals(effectiveType, declaration.Type) &&
             AdmitsNamedMixedFixedValue(plan));
+        var containerIndex = states.Count;
         states.Add(ContainerValueState(element, declaration, effectiveType, applyMixedValueConstraint));
         if (!isRoot && AdmitsNestedDerivedAll(plan))
         {
@@ -4264,6 +4330,25 @@ internal sealed partial class NativeDecimalSchema
         }
         var nodes = element.Elements().ToArray();
         var index = 0;
+        if (plan.repeatedIdentity is { } repeated)
+        {
+            Require(nodes.Length <= ScalarSequenceOccurrenceLimit &&
+                nodes.Sum(row => row.Elements().Count()) <= ScalarSequenceOccurrenceLimit,
+                "Repeated identity table exceeds row or field capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            if (repeated == RepeatedIdentityKind.StringChoice)
+            {
+                Check(nodes.Length != 0, "A repeated choice requires at least one row.");
+                foreach (var node in nodes)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    var row = plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name);
+                    Check(row is not null, "Unexpected choice row.");
+                    AssessContainer(node, row!, row!.Container!, states, attributes, ownerPath.Add(index++),
+                        cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                }
+                return;
+            }
+        }
         if (plan.nestedLaxSequence is { } laxSequence)
         {
             // An eligible declared particle wins immediately. The wildcard cannot resume afterwards.
@@ -4491,6 +4576,9 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Check(index == nodes.Length, "Unexpected child or sequence order.");
+        if (plan.recursiveIdGroup) ProjectRecursiveOwner(element, containerIndex, states, attributes);
+        if (plan.durationReferences)
+            CheckDurationReferences(states, nodes.Length);
         plan.AssessRootStringIdentity(nodes, cancellationToken);
         plan.AssessRootStringTuple(nodes, cancellationToken);
         if (plan.assertEvenIntegerChild)

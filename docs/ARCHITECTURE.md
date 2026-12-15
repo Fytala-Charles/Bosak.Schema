@@ -1,3 +1,31 @@
+## Recursive ID group overrides - 15 December 2026
+
+A bounded recursive group replacement binds the required ID through the attribute group and the lax foreign wildcard on the owner. After content validation, each partially assessed owner and ancestor projects to anyType with its original string value. Unaffected siblings keep their declared types. Document-wide ID checks still run before publication. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported fields on scalar overrides - 15 December 2026
+
+The catalog checks the replacement sequence against its original namespace bindings and resolves a single foreign declaration library. Imported global attributes now carry their source namespace through the aggregate document. Element and attribute uses both resolve to their original global declarations. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Identity constraints on repeated rows - 15 December 2026
+
+The repeated row compiler binds selector steps to row and field declarations. The assessor checks the original content model before comparing typed fields. A root unique table permits forward references across a repeated choice. A keyref on a nested row can see only tables in its own subtree. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML attribute defaults in composed schemas - 15 December 2026
+
+The catalog reader validates an XML-only lax default group before building the aggregate. It retains the group on the entry root and a redefining restriction. An override uses the target context. Partial assessment projects the affected empty owner and mixed root to anyType after content checks, retaining the original declarations and attribute owner index. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Versioning metadata on assertion facets - 15 December 2026
+
+During conditional inclusion, the native schema reader compares expanded names case-sensitively. On assertion facets it removes unrecognized versioning metadata before checking for unsupported availability conditions. Known bounds and availability predicates retain their existing handling. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar keys and duration references - 15 December 2026
+
+The nested compiler resolves scalar key names after registering the global declarations. A scalar reference root cannot see sibling roots. The duration pair uses the existing shared sequence budget and compares typed month counts after element validation. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion facets - 15 December 2026
+
+The provider passes the episode timezone into each assessment. Compiled date predicates share the per-assessment work budget. The compiler checks original constructor bindings during catalog assembly. Date assertion errors reject only the candidate under evaluation. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
 ## Built-in date overrides - 15 December 2026
 
 Catalog assembly resolves the date replacement QName in its declaring context and matches the target by kind and name. For chameleon targets it records the original positions of retained string elements. It skips an empty return directive only after resolving it to the entry and checking that the entry contains only the forward override. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)

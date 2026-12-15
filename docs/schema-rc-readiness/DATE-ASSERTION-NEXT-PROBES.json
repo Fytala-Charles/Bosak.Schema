@@ -1,0 +1,175 @@
+[
+  {
+    "id": "VC/vc_001/no-version",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\" />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-version/VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>"
+      },
+      {
+        "id": "authored/no-version/VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>"
+      }
+    ]
+  },
+  {
+    "id": "VC/vc_001/correct-case",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\" vc:minVersion=\"1.0\" />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/correct-case/VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>"
+      },
+      {
+        "id": "authored/correct-case/VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050/no-constraints",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     \r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  \r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-constraints/MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050/no-constraints-bounded",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"2\">\r\n     \r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"2\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  \r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"2\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"2\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-constraints-bounded/MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n"
+      }
+    ]
+  },
+  {
+    "id": "ElemDecl/name00505m1/key-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00505m/name00505m1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00505m/name00505m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00505m1.xsd\n   generated from: @(#)name00505m.jmpp\t1.4 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\" type=\"xsd:string\">\n      <xsd:key name=\"key\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  </xsd:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/key-only/ElemDecl/name00505m1/Positive",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00505m1_p.xml\n   generated from: @(#)name00505m.jmpp\t1.4 03/10/10\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00505m1.xsd\">123</test:root>\n"
+      }
+    ]
+  },
+  {
+    "id": "ElemDecl/name00505m1/no-constraints",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00505m/name00505m1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00505m/name00505m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00505m1.xsd\n   generated from: @(#)name00505m.jmpp\t1.4 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\" type=\"xsd:string\">\n      \n  </xsd:element>\n\n  <xsd:element name=\"Global1\" type=\"xsd:string\">\n      \n  </xsd:element>\n\n  <xsd:element name=\"Global2\" type=\"xsd:string\">\n      \n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-constraints/ElemDecl/name00505m1/Positive",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00505m1_p.xml\n   generated from: @(#)name00505m.jmpp\t1.4 03/10/10\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00505m1.xsd\">123</test:root>\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-dataset-marker",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema id=\"NewDataSet\" xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-dataset-marker/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-marker-or-constraints",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema id=\"NewDataSet\" xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    \r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-marker-or-constraints/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-schema-id",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\" msdata:IsDataSet=\"true\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/MS-IdentityConstraint2006-07-15/idZ007/no-schema-id",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-dataset-marker/no-schema-id",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/MS-IdentityConstraint2006-07-15/idZ007/no-dataset-marker/no-schema-id",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-marker-or-constraints/no-schema-id",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    \r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/MS-IdentityConstraint2006-07-15/idZ007/no-marker-or-constraints/no-schema-id",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  }
+]

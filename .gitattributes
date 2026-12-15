@@ -506,3 +506,10 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/LOCAL-DEFAULT-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/SEQUENCE-BUDGET-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/DATE-OVERRIDE-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/DATE-ASSERTION-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/SELF-REFERENCE-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/ASSERTION-METADATA-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/XML-DEFAULT-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/REPEATED-IDENTITY-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/IMPORTED-OVERRIDE-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/RECURSIVE-ID-*.json -text whitespace=cr-at-eol

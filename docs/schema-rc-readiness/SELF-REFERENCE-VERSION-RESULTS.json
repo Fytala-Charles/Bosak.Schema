@@ -1,0 +1,98 @@
+[
+  {
+    "id": "VC/vc_001/lower",
+    "caseId": "authored/lower/VC/vc_001/vc_001_3",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": "Version availability or extension condition outside this bounded profile.",
+    "assembly": "Unsupported",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "VC/vc_001/lower",
+    "caseId": "authored/lower/VC/vc_001/vc_001_2",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": "Version availability or extension condition outside this bounded profile.",
+    "assembly": "Unsupported",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "VC/vc_001/exact",
+    "caseId": "authored/exact/VC/vc_001/vc_001_3",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "VC/vc_001/exact",
+    "caseId": "authored/exact/VC/vc_001/vc_001_2",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "VC/vc_001/foreign",
+    "caseId": "authored/foreign/VC/vc_001/vc_001_3",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": "Version availability or extension condition outside this bounded profile.",
+    "assembly": "Unsupported",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "VC/vc_001/foreign",
+    "caseId": "authored/foreign/VC/vc_001/vc_001_2",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": "Version availability or extension condition outside this bounded profile.",
+    "assembly": "Unsupported",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "VC/vc_001/none",
+    "caseId": "authored/none/VC/vc_001/vc_001_3",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "VC/vc_001/none",
+    "caseId": "authored/none/VC/vc_001/vc_001_2",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  }
+]

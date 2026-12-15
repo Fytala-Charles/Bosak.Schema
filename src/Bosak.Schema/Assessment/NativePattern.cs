@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 01-12-2026     | Support Unicode general categories and complements                                       |
 //                      | Charles Korthout | 0.11  | 01-12-2026     | Support bounded nested character-class subtraction                                      |
 //                      | Charles Korthout | 0.12  | 01-12-2026     | Support Unicode block names and their complements                                         |
+//                      | Charles Korthout | 0.13  | 15-12-2026     | Carry the episode timezone through bounded scalar validation.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -33,6 +34,7 @@ namespace Bosak.Schema;
 
 internal sealed class NativePatternBudget(CancellationToken token, int limit = 4_194_304)
 {
+    internal int? ImplicitTimezoneMinutes { get; init; }
     private int consumed;
     internal int Consumed => Volatile.Read(ref consumed);
     private int compoundAttempts;
