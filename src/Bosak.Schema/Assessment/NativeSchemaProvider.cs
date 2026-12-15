@@ -58,6 +58,7 @@
 //                      | Charles Korthout | 1.31  | 13-12-2026     | Register original components from the selected inline chapter types.                    |
 //                      | Charles Korthout | 1.32  | 15-12-2026     | Register original child declarations of local alternative types before assessment.       |
 //                      | Charles Korthout | 1.33  | 15-12-2026     | Use the supplied episode timezone for native date assertions.                            |
+//                      | Charles Korthout | 1.34  | 15-12-2026     | Align projected element text with its actual untypedAtomic type evidence.                |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -341,7 +342,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.UriValue is { } uri) value = new IssuedValue(input, origin, type, XdmValue.FromString(uri, "anyURI"), actualType);
             else if (state.TypedValue is { } scalar) value = new IssuedValue(input, origin, type, XdmValue.FromDecimal(scalar), actualType);
             else if (state.StringValue is { } text) value = new IssuedValue(input, origin, type, state.GoverningType.MixedContent ||
-                IsAnySimpleAttribute(state) ||
+                state.ActualAtomicType is { Name: "untypedAtomic", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } ||
                 state.Declaration is null && (state.GoverningType.IsAnyType || state.ActualAtomicType is not null)
                 ? XdmValue.FromString(text, "untypedAtomic") : XdmValue.FromString(text), actualType);
             else if (state.BooleanValue is { } logical) value = new IssuedValue(input, origin, type, XdmValue.FromBoolean(logical), actualType);
@@ -351,9 +352,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.DateValue is { } date) value = new IssuedValue(input, origin, type, XdmValue.FromDate(date, date.HasTimezone), actualType);
             else if (state.IntegerValue is { } integer) value = new IssuedValue(input, origin, type, XdmValue.FromInteger(integer), actualType);
         }
-        private static bool IsAnySimpleAttribute(NativeElementState state) =>
-            state.Declaration is { IsAttribute: true } && state.GoverningType is
-                { Name: "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" };
+
 
         internal bool IsListValue { get { Input.Check(); return value?.IsList ?? false; } }
         internal NativeSchemaInput Input { get; }

@@ -1,3 +1,7 @@
+## Unconstrained simple content and floating alternatives - 15 December 2026
+
+Local .68 matches s3_12v04. Six of eight selected type alternative instances now match. The remaining nine unsupported instances cover two type alternatives and seven key references. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
 ## Inline alternatives on repeated records - 15 December 2026
 
 Local .67 matches both cta0008 publication cases. Five of eight selected type alternative instances now match. The remaining ten unsupported instances cover type alternatives and key references. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)

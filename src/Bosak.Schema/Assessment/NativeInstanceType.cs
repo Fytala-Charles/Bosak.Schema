@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.32  | 07-12-2026     | Apply compatible floating-point fixed values under instance overrides.                   |
 //                      | Charles Korthout | 0.33  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 0.34  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
+//                      | Charles Korthout | 0.35  | 15-12-2026     | Admit unconstrained anySimpleType without instance overrides.                            |
 // ===========================================================================================================================================================
 
 using System.Collections.Immutable;
@@ -110,9 +111,10 @@ internal sealed partial class NativeDecimalSchema
         NativeType? selectedByAlternative)
     {
         var declared = selectedByAlternative ?? declaration.Type;
-        Require(!IsAnySimpleType(declared),
-            "Direct anySimpleType assessment awaits typed value mapping.", NativeDecimalUnsupportedReason.ValueType);
         var request = element.Attribute(Xsi + "type");
+        if (IsAnySimpleType(declared.ContentType ?? declared))
+            Require(request is null && declaration.CanonicalDeclaration.ValueConstraint is null,
+                "Value constraints and instance overrides on anySimpleType are excluded.", NativeDecimalUnsupportedReason.ValueType);
         if (request is null) return declared;
         Require(maxStringCharacters is not null, "Instance type selection is outside the decimal-only profile.", NativeDecimalUnsupportedReason.Attributes);
         var requested = ReadInstanceTypeName(element, request);

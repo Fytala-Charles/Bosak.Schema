@@ -238,6 +238,7 @@
 //                      | Charles Korthout | 0.222 | 15-12-2026     | Preserve suffix placement through sequence and all extensions and nested defaults.       |
 //                      | Charles Korthout | 0.223 | 15-12-2026     | Assess required nested integer groups with independent suffixes and a shared value limit. |
 //                      | Charles Korthout | 0.224 | 15-12-2026     | Select anonymous extensions on repeated records and bound their combined leaf count.     |
+//                      | Charles Korthout | 0.225 | 15-12-2026     | Select named floating restrictions from exact string attribute values.                   |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -682,7 +683,7 @@ internal sealed partial class NativeDecimalSchema
     private (int Minimum, int Maximum)? nestedLaxSequence;
     private XName? mixedLaxSelector;
     private bool repeatedRecordOwner;
-    private XName? recordSelector;
+    private XName? lexicalSelector;
     private int mixedLaxSeriesDepth;
 
     private static bool IsNamedMixedLaxBase(XElement complex) =>
@@ -809,7 +810,8 @@ internal sealed partial class NativeDecimalSchema
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
         var recordUse = FindRecordUse();
-        var alternativeUse = FindAlternativeUse();
+        var floatingUse = FindFloatingUse();
+        var alternativeUse = floatingUse ?? FindAlternativeUse();
         var alternativeBase = alternativeUse is null ? null : ResolveTypeName(alternativeUse);
 
         XElement? FindRecordUse()
@@ -829,6 +831,22 @@ internal sealed partial class NativeDecimalSchema
                 ResolveTypeName(first) != Xs + "string" || ResolveTypeName(repeated) != Xs + "string" ||
                 Collapse((string?)repeated.Attribute("minOccurs") ?? "") != "0" ||
                 ResolveTypeName(last) != Xs + "gYear")
+                return null;
+            return use;
+        }
+
+        XElement? FindFloatingUse()
+        {
+            if (declarations is not [var entry] || schema.Attribute("defaultAttributes") is not null ||
+                definitions.Count is < 2 or > 5 || Elements(schema).Count != definitions.Count + 1 ||
+                Elements(entry) is not [var owner] || owner.Name != Xs + "complexType" ||
+                Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var use] || use.Name != Xs + "element" ||
+                use.Attribute("type") is null || Elements(use).Count == 0 ||
+                !definitions.TryGetValue(ResolveTypeName(use), out var basis) ||
+                Elements(basis) is not [var content] || content.Name != Xs + "simpleContent" ||
+                Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+                extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "anySimpleType")
                 return null;
             return use;
         }
@@ -1664,9 +1682,9 @@ internal sealed partial class NativeDecimalSchema
 
             if (alternativeUse is not null)
             {
-                var alternativePlan = definitions[alternativeBase!].Element(Xs + "simpleContent") is not null
+                var alternativePlan = floatingUse is null && definitions[alternativeBase!].Element(Xs + "simpleContent") is not null
                     ? CompileConstructorOwner(complex, root, alternativeUse, alternativeBase!)
-                    : CompileMixedAlternativeOwner(complex, root, alternativeUse, alternativeBase!);
+                    : CompileLexicalAlternativeOwner(complex, root, alternativeUse, alternativeBase!);
                 NestedBudget(alternativePlan, cancellationToken);
                 return alternativePlan;
             }
@@ -1748,7 +1766,7 @@ internal sealed partial class NativeDecimalSchema
             }
             var record = ElementDeclaration(use, Name(use), fallback.Root.Type, 1, maximum, "", fallback, table);
             return new NativeDecimalSchema(root, [record], [], limits)
-                { NestedProfile = true, repeatedRecordOwner = true, recordSelector = selector };
+                { NestedProfile = true, repeatedRecordOwner = true, lexicalSelector = selector };
         }
 
         NativeDecimalSchema? TryCompileMixedLax(XElement complex, NativeDeclaration root)
@@ -1932,11 +1950,19 @@ internal sealed partial class NativeDecimalSchema
             return owner;
         }
 
-        NativeDecimalSchema CompileMixedAlternativeOwner(XElement complex, NativeDeclaration root,
+        NativeDecimalSchema CompileLexicalAlternativeOwner(XElement complex, NativeDeclaration root,
             XElement use, XName baseName)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var basis = definitions[baseName];
+            var floating = floatingUse is not null;
+            if (floating && complex == basis)
+            {
+                Attributes(basis, "name");
+                return CompileSimpleContent(Single(basis, "simpleContent"), root, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, limits, cancellationToken, Resolve,
+                    assertionNamespace, true, maxStringCharacters, patternCompilation);
+            }
             if (complex == basis)
             {
                 Attributes(basis, "name", "mixed");
@@ -1960,13 +1986,15 @@ internal sealed partial class NativeDecimalSchema
                 var restriction = Single(content, "restriction");
                 Attributes(restriction, "base");
                 Require(ResolveTypeName(restriction, "base") == baseName,
-                    "Alternative must restrict the declared mixed base.", NativeDecimalUnsupportedReason.ValueType);
+                    "Alternative must restrict the declared base.", NativeDecimalUnsupportedReason.ValueType);
                 var definition = Single(restriction, "simpleType");
                 var variety = Elements(definition);
                 Require(variety is [var item] && Elements(item).Count == 0 &&
-                    (item.Name == Xs + "union" || item.Name == Xs + "restriction" &&
+                    (floating ? item.Name == Xs + "restriction" && item.Attribute("base") is not null &&
+                        (ResolveTypeName(item, "base") == Xs + "float" || ResolveTypeName(item, "base") == Xs + "double")
+                        : item.Name == Xs + "union" || item.Name == Xs + "restriction" &&
                         (ResolveTypeName(item, "base") == Xs + "integer" || ResolveTypeName(item, "base") == Xs + "string")),
-                    "Expected a bare integer, string or union restriction.", NativeDecimalUnsupportedReason.ValueType);
+                    "Expected a bare restriction compatible with the alternative base.", NativeDecimalUnsupportedReason.ValueType);
                 var atomic = CompileRestriction(definition, null, "", limits, maxStringCharacters, patternCompilation, simple);
                 Require(!atomic.IsUnion || atomic.UnionMembers is [var firstMember, var secondMember] &&
                     ReferenceEquals(firstMember, integerType) && ReferenceEquals(secondMember, stringType),
@@ -1988,13 +2016,14 @@ internal sealed partial class NativeDecimalSchema
                 (alternatives.Count == 0 || alternatives.Count is >= 2 and <= 5) &&
                 alternatives.All(item => item.Name == Xs + "alternative" && Elements(item).Count == 0),
                 "Expected a finite local mixed alternative table.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var selector = floating ? fallback.AttributeUses.Single().ExpandedName : XName.Get("type");
             var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>();
             for (var index = 0; index < alternatives.Count; index++)
             {
                 var alternative = alternatives[index];
                 Attributes(alternative, "test", "type");
                 var target = ResolveTypeName(alternative);
-                if (index == alternatives.Count - 1)
+                if (!floating && index == alternatives.Count - 1)
                 {
                     Require(alternative.Attribute("test") is null && target == baseName,
                         "Expected the declared mixed type as default.", NativeDecimalUnsupportedReason.ValueType);
@@ -2003,7 +2032,7 @@ internal sealed partial class NativeDecimalSchema
                 var test = (string?)alternative.Attribute("test") ?? "";
                 Require(test.Length <= 128, "Alternative test capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 var match = InheritedAttributeEquality.Match(test);
-                Require(match.Success && match.Groups["name"].Value == "type" && definitions.ContainsKey(target),
+                Require(match.Success && match.Groups["name"].Value == selector.LocalName && definitions.ContainsKey(target),
                     "Expected lexical type equality and a named target.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 var branch = Resolve(target);
                 Require(ReferenceEquals(branch.Root.Type.DerivationBase, fallback.Root.Type),
@@ -2011,7 +2040,7 @@ internal sealed partial class NativeDecimalSchema
                 branches.Add(new NativeLocalTypeAlternative(match.Groups["value"].Value, branch));
             }
             var particle = ElementDeclaration(use, Name(use), fallback.Root.Type, min, max, "", fallback, branches.ToImmutable());
-            return new NativeDecimalSchema(root, [particle], [], limits) { NestedProfile = true };
+            return new NativeDecimalSchema(root, [particle], [], limits) { NestedProfile = true, lexicalSelector = selector };
         }
 
         NativeDecimalSchema ComplexCore(XElement complex, NativeDeclaration root)
@@ -4779,7 +4808,7 @@ internal sealed partial class NativeDecimalSchema
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }
                     var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
-                        ? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.recordSelector ?? plan.mixedLaxSelector);
+                        ? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,

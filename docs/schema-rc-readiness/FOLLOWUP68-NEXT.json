@@ -1,0 +1,527 @@
+[
+  {
+    "id": "authored/polygon/base-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/base-1.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/base-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/base-1/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-1/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-1/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-1/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/base-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/base-3.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/base-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"3\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/base-3/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-3/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-3/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-3/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/base-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/base-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/base-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/base-unbounded/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-unbounded/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-unbounded/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/base-unbounded/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/derived-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/derived-1.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/derived-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Quad\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/derived-1/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-1/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-1/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-1/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/derived-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/derived-3.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/derived-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Quad\" maxOccurs=\"3\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/derived-3/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-3/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-3/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-3/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/derived-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/derived-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/derived-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Quad\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/derived-unbounded/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-unbounded/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-unbounded/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/derived-unbounded/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/single-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/single-1.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/single-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"1\"><xs:alternative test=\"@kind = 'square'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/single-1/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-1/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-1/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-1/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/single-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/single-3.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/single-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"3\"><xs:alternative test=\"@kind = 'square'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/single-3/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-3/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-3/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-3/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/single-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/single-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/single-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'square'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/single-unbounded/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-unbounded/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-unbounded/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/single-unbounded/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/either-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/either-1.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/either-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"1\"><xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/either-1/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-1/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-1/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-1/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/either-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/either-3.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/either-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"3\"><xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/either-3/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-3/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-3/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-3/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/either-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/either-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/either-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/either-unbounded/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-unbounded/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-unbounded/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/either-unbounded/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/assertions-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/assertions-1.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/assertions-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence><xs:assert test=\"if (@kind = 'square') then (a = b and b = c and c = d) else true()\"/><xs:assert test=\"if (@kind = 'rectangle') then (a = c and b = d) else true()\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"1\"><xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/assertions-1/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-1/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-1/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-1/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/assertions-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/assertions-3.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/assertions-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence><xs:assert test=\"if (@kind = 'square') then (a = b and b = c and c = d) else true()\"/><xs:assert test=\"if (@kind = 'rectangle') then (a = c and b = d) else true()\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"3\"><xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/assertions-3/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-3/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-3/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-3/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/polygon/assertions-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/polygon/assertions-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/polygon/assertions-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Triangle\"><xs:sequence><xs:element name=\"a\" type=\"xs:positiveInteger\"/><xs:element name=\"b\" type=\"xs:positiveInteger\"/><xs:element name=\"c\" type=\"xs:positiveInteger\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\"/></xs:complexType><xs:complexType name=\"Quad\"><xs:complexContent><xs:extension base=\"Triangle\"><xs:sequence><xs:element name=\"d\" type=\"xs:positiveInteger\"/></xs:sequence><xs:assert test=\"if (@kind = 'square') then (a = b and b = c and c = d) else true()\"/><xs:assert test=\"if (@kind = 'rectangle') then (a = c and b = d) else true()\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"polygon\" type=\"Triangle\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quad\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/polygon/assertions-unbounded/triangle",
+        "instance": "<root><polygon kind=\"triangle\"><a>1</a><b>2</b><c>3</c></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-unbounded/square",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>2</b><c>2</c><d>2</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-unbounded/rectangle",
+        "instance": "<root><polygon kind=\"rectangle\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/polygon/assertions-unbounded/unequal",
+        "instance": "<root><polygon kind=\"square\"><a>2</a><b>3</b><c>2</c><d>3</d></polygon></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

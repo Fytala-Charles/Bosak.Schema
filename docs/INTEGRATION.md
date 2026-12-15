@@ -1,3 +1,7 @@
+## Unconstrained simple content and floating alternatives - 15 December 2026
+
+Unpublished .68 accepts unconstrained anySimpleType text and simple content extensions with one optional unqualified string attribute. A bounded local sequence can select named restrictions to float or double by exact equality on that attribute. Missing selectors, trailing spaces and case differences retain the fallback when no test matches. Direct value constraints and instance overrides remain outside this profile. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
 ## Inline alternatives on repeated records - 15 December 2026
 
 Unpublished .67 accepts a no-namespace record sequence with a required string, optional repeated strings and a required gYear. One exact string attribute comparison can select an inline extension adding one to three required strings. Case and trailing spaces matter. A missing selector keeps the declared type. Unbounded declarations retain a 16-value document limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)

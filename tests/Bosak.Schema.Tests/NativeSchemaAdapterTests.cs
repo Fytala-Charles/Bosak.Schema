@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.22  | 08-12-2026     | Verify the bounded purchase-order maximum and validity checks.                          |
 //                      | Charles Korthout | 0.23  | 08-12-2026     | Verify preserved unbounded occurrence and two-item assessment capacity.                  |
 //                      | Charles Korthout | 0.24  | 08-12-2026     | Verify omitted country values on both original address owners.                          |
+//                      | Charles Korthout | 0.25  | 15-12-2026     | Verify direct and extended anySimpleType text and untypedAtomic type identity.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -927,6 +928,30 @@ public sealed class NativeSchemaAdapterTests
             Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(nativeExport)));
             Assert.True(XNode.DeepEquals(XElement.Parse(instance), XElement.Parse(dataExport)));
         }
+    }
+
+    /// <summary>Verifies preserved text and distinct declared and actual type components.</summary>
+    /// <param name="extended">Whether a complex extension supplies the declared type.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AnySimpleProjection(bool extended)
+    {
+        const string xs = "http://www.w3.org/2001/XMLSchema";
+        var definition = extended
+            ? "<xs:complexType name='Value'><xs:simpleContent><xs:extension base='xs:anySimpleType'>" +
+              "<xs:attribute name='kind' type='xs:string'/></xs:extension></xs:simpleContent></xs:complexType>"
+            : "";
+        var type = extended ? "Value" : "xs:anySimpleType";
+        var schema = $"<xs:schema xmlns:xs='{xs}'>{definition}<xs:element name='root' type='{type}'/></xs:schema>";
+        using var fixture = new NodeData.Fixture(schema, "<root>  001.0  </root>");
+        var fact = Assert.Single(fixture.Assessment.ElementFacts);
+        var atom = Assert.Single(fact.ReadTypedValue(default).Value.AtomicItems);
+        Assert.Same(fixture.Provider.ResolveType(extended ? new("", "Value") : new(xs, "anySimpleType"), default).Value, fact.Type);
+        Assert.Same(fact.Type, atom.TypeEvidence.DeclaredType);
+        Assert.Same(fixture.Provider.ResolveType(new(xs, "untypedAtomic"), default).Value, atom.TypeEvidence.ActualType);
+        Assert.Equal("untypedAtomic", atom.Value.SchemaTypeName);
+        Assert.Equal("  001.0  ", atom.Value.StringValue);
     }
 
     /// <summary>Checks direct anySimpleType declaration identity and the assessment boundary.</summary>

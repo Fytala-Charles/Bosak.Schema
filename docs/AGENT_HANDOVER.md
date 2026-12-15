@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.68` on `feature/inline-lax-suffix` uses base `131c3457349480cc34582b928deadbaacf88aabc` with unconstrained anySimpleType and named floating restrictions. All 34,097 source and 31,672 overlapping package tests passed. The 37 original cases have 28 matches and nine unsupported outcomes. Investigate direct named extension of the polygon base before alternatives and assertions. Test unbounded occurrences separately. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
+## Repeated record checkpoint
+
 Unpublished `0.56.0-beta.11.67` on `feature/inline-lax-suffix` uses base `c91ad62bee22318cd0bd8a0502a8291cb495a808` with repeated records and inline extension selection. All 34,076 source and 31,653 overlapping package tests passed. The 37 original cases have 27 matches and 10 unsupported outcomes. Investigate anySimpleType assessment and simple content extension separately before adding s3_12v04 selection. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
 
 ## Nested integer group checkpoint

@@ -1,3 +1,7 @@
+## Unconstrained simple content and floating alternatives - 15 December 2026
+
+Unconstrained anySimpleType retains its canonical component and projects preserved text as untypedAtomic. A simple content extension keeps its own governing type. Named floating restrictions share the inherited attribute and select the first matching lexical test separately for each occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
 ## Inline alternatives on repeated records - 15 December 2026
 
 A lexical equality test on a local record attribute selects an anonymous extension for that occurrence. The branch retains the declared base type, inherited particle identities and attribute use. Assessment counts both inherited and appended leaves across all records against the shared value limit. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)

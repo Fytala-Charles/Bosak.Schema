@@ -172,6 +172,7 @@
 //                      | Charles Korthout | 1.131 | 15-12-2026     | Separate a recursive group wildcard before ordinary ID use compilation.                  |
 //                      | Charles Korthout | 1.132 | 15-12-2026     | Compile XML group catalogs and enforce assessment limits on recursive references.        |
 //                      | Charles Korthout | 1.133 | 15-12-2026     | Compare exact integer children and assess Boolean-selected positive integer extensions.  |
+//                      | Charles Korthout | 1.134 | 15-12-2026     | Project unconstrained anySimpleType text and compile string selector extensions.         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -749,6 +750,18 @@ internal sealed partial class NativeDecimalSchema
         var baseName = ResolveTypeName(extension, "base");
         NativeType? baseType = baseName == Xs + "decimal" ? decimalType : baseName == Xs + "integer" ? integerType : simple.GetValueOrDefault(baseName);
         var extensionMembers = Elements(extension);
+        if (baseName == Xs + "anySimpleType")
+        {
+            Require(maxStringCharacters is not null && extensionMembers is [var selector] &&
+                selector.Name == Xs + "attribute" && selector.Attribute("type") is not null &&
+                ResolveTypeName(selector) == Xs + "string" && Elements(selector).Count == 0 &&
+                Form(selector, "form", attributeForm) == "unqualified" &&
+                Collapse((string?)selector.Attribute("use") ?? "optional") == "optional",
+                "anySimpleType extensions require one optional unqualified string attribute.",
+                NativeDecimalUnsupportedReason.Attributes);
+            Attributes(extensionMembers[0], "name", "type", "use", "form");
+            baseType = AnyTypeCompilation(content).UseSimpleType();
+        }
         bool hasListAssertions = baseType?.ListItemType?.IsInteger == true && extensionMembers.Any(e => e.Name == Xs + "assert");
         if (nestedContext && baseType?.IsInteger != true && !hasListAssertions && extensionMembers.Any(e => e.Name == Xs + "assert"))
             Require(false, "Noninteger nested assertions are outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
@@ -1132,6 +1145,13 @@ internal sealed partial class NativeDecimalSchema
 
     private NativeElementState AssessScalar(string text, NativeDeclaration declaration, NativePatternBudget patternBudget, XElement? scope = null)
     {
+        if (IsAnySimpleType(declaration.Type))
+        {
+            Require(UntypedAtomicType is not null && maxStringCharacters is not null && text.Length <= maxStringCharacters,
+                "Untyped text capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            return new NativeElementState(declaration, null, StringValue: text, NormalizedStringValue: text)
+                { ActualAtomicType = UntypedAtomicType };
+        }
         if (declaration.Type.IsCompound) return AssessCompound(text, declaration, patternBudget, scope);
         if (declaration.Type.GregorianKind is { } gregorianKind)
         {
