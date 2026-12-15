@@ -246,6 +246,7 @@
 //                      | Charles Korthout | 0.230 | 15-12-2026     | Share the integer and date sequence budget and prefer available particles to local skip. |
 //                      | Charles Korthout | 0.231 | 15-12-2026     | Select explicit temporal defaults and bounded one-owner chapter alternatives.            |
 //                      | Charles Korthout | 0.232 | 15-12-2026     | Bound repeated int content and select named simple-content types by a string use.        |
+//                      | Charles Korthout | 0.233 | 15-12-2026     | Select mixed restrictions by attribute presence and bind ordered integer cast tests.     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -272,11 +273,32 @@ internal sealed partial class NativeDecimalSchema
     private bool implicitChapterDefault;
     internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans => chapterAlternatives.Select(branch => branch.Plan);
 
+    private static string NumericOperandPattern(string side)
+    {
+        const string space = @"[ \t\r\n]";
+        var attribute = $"@(?<{side}>{AssertionLocalName})";
+        var type = $"(?<{side}Type>{AssertionLocalName}:";
+        var constructor = type + @"(?:int|float))" + space + @"*\(" + space + "*" + attribute + space + @"*\)";
+        var cast = attribute + space + "+cast" + space + "+as" + space + "+" + type + "int)";
+        return "(?:" + constructor + "|" + cast + ")";
+    }
+
     private static readonly Regex NumericConstructorTest = new(
-        """\A[ \t\r\n]*(?<leftType>[A-Za-z_][A-Za-z0-9._-]*:(?:int|float))[ \t\r\n]*\([ \t\r\n]*@(?<left>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\)[ \t\r\n]*""" +
-        """(?<operator>[>=])[ \t\r\n]*""" +
-        """(?<rightType>[A-Za-z_][A-Za-z0-9._-]*:(?:int|float))[ \t\r\n]*\([ \t\r\n]*@(?<right>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\)[ \t\r\n]*\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        @"\A[ \t\r\n]*" + NumericOperandPattern("left") + @"[ \t\r\n]*(?<operator>[>=])[ \t\r\n]*" +
+        NumericOperandPattern("right") + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+
+    private bool presenceAlternatives;
+
+    private static NativeDecimalSchema? SelectPresenceAlternative(XElement element, NativeDeclaration declaration)
+    {
+        Require(element.Attribute(Xsi + "type") is null, "Instance type overrides on presence alternatives are excluded.",
+            NativeDecimalUnsupportedReason.ValueType);
+        var branches = declaration.LocalTypeAlternatives;
+        var first = element.Attribute(branches[0].Value) is not null;
+        var second = element.Attribute(branches[1].Value) is not null;
+        // The conjunction and the implicit default both select the declared mixed type.
+        return first == second ? null : branches[first ? 0 : 1].Plan;
+    }
 
     private NumericConstructorTable? numericConstructorTable;
     private sealed record NumericConstructorTable(XName Left, XName Right, NativeDecimalSchema Greater,
@@ -909,6 +931,27 @@ internal sealed partial class NativeDecimalSchema
             return use;
         }
 
+        bool IsPresenceBase(XElement basis) =>
+            ReadMixedContent(basis) && Elements(basis) is { Count: 2 } members && members.All(member =>
+                member.Name == Xs + "attribute" && member.Attribute("type") is not null &&
+                ResolveTypeName(member) == Xs + "boolean");
+
+        NativeDecimalSchema CompilePresenceBase(XElement basis, NativeDeclaration root)
+        {
+            Attributes(basis, "name", "mixed");
+            var attributes = Elements(basis);
+            foreach (var attribute in attributes)
+            {
+                Attributes(attribute, "name", "type", "use", "form");
+                Require(Elements(attribute).Count == 0 && Form(attribute, "form", attributeForm) == "unqualified" &&
+                    Collapse((string?)attribute.Attribute("use") ?? "optional") == "optional",
+                    "Expected optional unqualified boolean attributes.", NativeDecimalUnsupportedReason.Attributes);
+            }
+            var uses = CompileAttributes(attributes, targetNamespace, attributeForm, decimalType, stringType,
+                booleanType, integerType, simple, cancellationToken);
+            return new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true, AttributeUses = uses };
+        }
+
         XElement? FindAlternativeUse()
         {
             if (targetNamespace.Length == 0 || declarations is not [var entryElement] ||
@@ -927,6 +970,7 @@ internal sealed partial class NativeDecimalSchema
                     a.Name == Xs + "attribute" && a.Attribute("type") is not null &&
                     ResolveTypeName(a) == Xs + "anySimpleType"))
                 return use;
+            if (IsPresenceBase(basis)) return use;
             if (!ReadMixedContent(basis) ||
                 Elements(basis) is not [var attribute] || attribute.Name != Xs + "attribute" ||
                 (string?)attribute.Attribute("name") != "type" || attribute.Attribute("type") is null ||
@@ -2256,6 +2300,8 @@ internal sealed partial class NativeDecimalSchema
             cancellationToken.ThrowIfCancellationRequested();
             var basis = definitions[baseName];
             var floating = floatingUse is not null;
+            var presence = !floating && IsPresenceBase(basis);
+            if (presence && complex == basis) return CompilePresenceBase(basis, root);
             if (floating && complex == basis)
             {
                 Attributes(basis, "name");
@@ -2290,7 +2336,9 @@ internal sealed partial class NativeDecimalSchema
                 var definition = Single(restriction, "simpleType");
                 var variety = Elements(definition);
                 Require(variety is [var item] && Elements(item).Count == 0 &&
-                    (floating ? item.Name == Xs + "restriction" && item.Attribute("base") is not null &&
+                    (presence ? item.Name == Xs + "restriction" && item.Attribute("base") is not null &&
+                        (ResolveTypeName(item, "base") == Xs + "boolean" || ResolveTypeName(item, "base") == Xs + "int")
+                        : floating ? item.Name == Xs + "restriction" && item.Attribute("base") is not null &&
                         (ResolveTypeName(item, "base") == Xs + "float" || ResolveTypeName(item, "base") == Xs + "double")
                         : item.Name == Xs + "union" || item.Name == Xs + "restriction" &&
                         (ResolveTypeName(item, "base") == Xs + "integer" || ResolveTypeName(item, "base") == Xs + "string")),
@@ -2309,8 +2357,41 @@ internal sealed partial class NativeDecimalSchema
             Attributes(use.Parent!);
             Attributes(use, "name", "type", "minOccurs", "maxOccurs", "form");
             var min = Occurs(use, "minOccurs", 1);
-            var max = Occurs(use, "maxOccurs", 1);
+            var max = SequenceMaximum(use, presence);
             var alternatives = Elements(use);
+            if (presence)
+            {
+                Require(min is 0 or 1 && (max is >= 1 and <= ScalarSequenceOccurrenceLimit || max == int.MaxValue) &&
+                    Form(use, "form", defaultForm) == "unqualified" && alternatives.Count is 0 or 3 &&
+                    alternatives.All(item => item.Name == Xs + "alternative" && Elements(item).Count == 0),
+                    "Expected a local presence table or its declared type.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var tests = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>();
+                if (alternatives.Count == 3)
+                {
+                    foreach (var branch in alternatives)
+                    {
+                        Attributes(branch, "test", "type");
+                        Require(((string?)branch.Attribute("test"))?.Length <= 128,
+                            "Expected a bounded presence test.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    }
+                    foreach (var branch in alternatives.Skip(1))
+                    {
+                        var test = Collapse(branch.Attribute("test")!.Value);
+                        Require(fallback.AttributeUses.Any(a => test == "@" + a.Name),
+                            "Expected a declared boolean selector.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                        var target = Resolve(ResolveTypeName(branch));
+                        Require(ReferenceEquals(target.Root.Type.DerivationBase, fallback.Root.Type),
+                            "Presence branch must restrict the mixed base.", NativeDecimalUnsupportedReason.ValueType);
+                        tests.Add(new NativeLocalTypeAlternative(test[1..], target));
+                    }
+                    var both = Collapse(alternatives[0].Attribute("test")!.Value);
+                    Require(tests[0].Value != tests[1].Value && ResolveTypeName(alternatives[0]) == baseName &&
+                        (both == $"@{tests[0].Value} and @{tests[1].Value}" || both == $"@{tests[1].Value} and @{tests[0].Value}"),
+                        "The conjunction must select the declared type.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                }
+                var item = ElementDeclaration(use, Name(use), fallback.Root.Type, min, max, "", fallback, tests.ToImmutable());
+                return new NativeDecimalSchema(root, [item], [], limits) { NestedProfile = true, presenceAlternatives = tests.Count != 0 };
+            }
             Require(min is 0 or 1 && max is >= 1 and <= ScalarSequenceOccurrenceLimit &&
                 Form(use, "form", defaultForm) == "unqualified" &&
                 (alternatives.Count == 0 || alternatives.Count is >= 2 and <= 5) &&
@@ -2673,6 +2754,10 @@ internal sealed partial class NativeDecimalSchema
                         optionalMixedSequence = true
                     };
                 }
+
+                if (complex.Parent == schema && definitions.Count == 1 && declarations.Length == 1 &&
+                    schema.Attribute("defaultAttributes") is null && IsPresenceBase(complex))
+                    return CompilePresenceBase(complex, root);
 
                 if (mixedMembers.Count == 0 && complex.Parent == schema && root.Type.Name is not null)
                 {
@@ -5155,7 +5240,8 @@ internal sealed partial class NativeDecimalSchema
                     }
                     Require(numericRecords is null || node.Attribute(Xsi + "type") is null,
                         "Numeric record instance overrides are excluded.", NativeDecimalUnsupportedReason.ValueType);
-                    var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
+                    var conditionalPlan = plan.presenceAlternatives ? SelectPresenceAlternative(node, actual)
+                        : actual.LocalTypeAlternatives.IsEmpty
                         ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
                     if (plan.simpleContentErrorDefault)
                         Check(conditionalPlan is not null, "The simple-content alternative selects xs:error.");

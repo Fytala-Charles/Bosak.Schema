@@ -177,6 +177,7 @@
 //                      | Charles Korthout | 1.136 | 15-12-2026     | Bind direct string operands and singleton integer comparisons for finite sequences.      |
 //                      | Charles Korthout | 1.137 | 15-12-2026     | Route required skip sequences through bounded subtree assessment.                        |
 //                      | Charles Korthout | 1.138 | 15-12-2026     | Bind optional attribute assertions and compare dates using the assessment episode.       |
+//                      | Charles Korthout | 1.139 | 15-12-2026     | Admit paired anySimpleType selectors on a standalone named string extension.             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -932,7 +933,12 @@ internal sealed partial class NativeDecimalSchema
                 ? dateAttribute : null;
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
             booleanType, integerType, simple, cancellationToken, localIdDefault: localIdDefault,
-            implicitAttribute: implicitDateAttribute);
+            implicitAttribute: implicitDateAttribute,
+            allowExplicitAnySimpleType: !nestedContext && baseName == Xs + "string" && root.Type.Name is not null &&
+                targetNamespace.Length != 0 && wildcardSource is null && attributeMembers.Length == 2 &&
+                attributeMembers.All(member => member.Name == Xs + "attribute" && member.Attribute("type") is not null &&
+                    ResolveTypeName(member) == Xs + "anySimpleType" && Form(member, "form", attributeForm) == "unqualified" &&
+                    Collapse((string?)member.Attribute("use") ?? "optional") == "optional" && !HasValueConstraint(member)));
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType)
         {

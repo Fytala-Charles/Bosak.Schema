@@ -1,0 +1,474 @@
+[
+  {
+    "id": "authored/derived-suffix/restriction/2/closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/restriction/2/closed.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/restriction/2/closed.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"a\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:restriction base=\"B\"><xs:sequence><xs:element name=\"a\"/></xs:sequence></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/closed/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/restriction/2/open",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/restriction/2/open.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/restriction/2/open.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:restriction base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\"/></xs:sequence></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/restriction/2/open/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/2/open/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/restriction/unbounded/closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/restriction/unbounded/closed.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/restriction/unbounded/closed.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:restriction base=\"B\"><xs:sequence><xs:element name=\"a\"/></xs:sequence></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/closed/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/restriction/unbounded/open",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/restriction/unbounded/open.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/restriction/unbounded/open.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:restriction base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\"/></xs:sequence></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/restriction/unbounded/open/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/extension/2/closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/extension/2/closed.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/extension/2/closed.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"a\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:extension base=\"B\"><xs:sequence><xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/extension/2/closed/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/closed/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/extension/2/open",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/extension/2/open.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/extension/2/open.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"a\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/extension/2/open/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/2/open/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/extension/unbounded/closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/extension/unbounded/closed.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/extension/unbounded/closed.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:extension base=\"B\"><xs:sequence><xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/closed/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/derived-suffix/extension/unbounded/open",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/derived-suffix/extension/unbounded/open.xsd",
+    "documents": {
+      "https://example.org/authored/derived-suffix/extension/unbounded/open.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/minimal",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/missing",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/optional",
+        "instance": "<doc><a/><b/><c/><d/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/repeat",
+        "instance": "<doc><a/><a/><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/suffix",
+        "instance": "<doc><a/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/removed",
+        "instance": "<doc><a/><b/><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/wrong-namespace",
+        "instance": "<doc><a/><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/derived-suffix/extension/unbounded/open/interleave",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

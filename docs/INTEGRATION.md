@@ -1,3 +1,7 @@
+## Attribute presence and integer casts - 15 December 2026
+
+Unpublished .81 supports two optional unqualified boolean attributes on a named mixed type with no element particles. When both or neither are present the declared mixed type applies. A single attribute selects the corresponding restriction, even when its value is false. Ordered numeric alternatives can use `cast as xs:int` or `xs:int()` on paired anySimpleType attributes. Missing or uncastable operands leave the declared string type in effect. Invalid content in a selected branch fails validation. The repeated local tables retain a 16-entry assessment limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
 ## Assessment dates and attribute presence - 15 December 2026
 
 Unpublished .80 supports `current-date() le @date` on a sequence with one required string child and an optional date attribute. The date comes from NativeSchemaAssessmentContext.CurrentDateTime with its supplied offset. ImplicitTimezoneOffsetMinutes applies to dates without a zone. Missing dates fail the comparison. A simple-content extension of xs:string or xs:anyAtomicType with one optional local string attribute can test `@attr`. An empty attribute counts as present. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)

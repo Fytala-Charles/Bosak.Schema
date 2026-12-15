@@ -1,3 +1,7 @@
+## Attribute presence and integer casts - 15 December 2026
+
+The local .81 candidate handles the mixed presence table in s3_12v08 and integer casts in s3_12v10. Next isolate repeated base particles in open015 and open028 before checking suffix restrictions and extensions. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
 ## Assessment dates and attribute presence - 15 December 2026
 
 The local .80 candidate handles d4_3_15ii11 with an explicit assessment date and d4_3_15ii19 with attribute presence on atomic content. Next isolate mixed content in s3_12v08 and integer cast comparisons in s3_12v10. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)

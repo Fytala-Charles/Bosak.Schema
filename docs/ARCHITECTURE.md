@@ -1,3 +1,7 @@
+## Attribute presence and integer casts - 15 December 2026
+
+The mixed type table binds the two attribute names and verifies that the conjunction selects the declared type. Single-attribute branches reuse the original attribute declarations while validating boolean or int content. The numeric table binds constructors and integer casts to the same ordered pair of attributes. It evaluates the pair once per child. A failed conversion makes both tests false. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
 ## Assessment dates and attribute presence - 15 December 2026
 
 The provider passes the fixed episode timestamp and implicit timezone separately into assessment. The date assertion compares the supplied local midnight against the validated attribute date using the existing Gregorian day calculation. The implicit timezone applies only to unzoned attribute values. Simple-content presence checks test the original attribute node. The anyAtomicType extension keeps its declared base and exposes its text as untypedAtomic. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
