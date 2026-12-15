@@ -77,6 +77,7 @@
 //                      | Charles Korthout | 0.63  | 09-12-2026     | Preserve projected components in a bounded reciprocal import.                            |
 //                      | Charles Korthout | 0.64   | 10-12-2026     | Validate bounded selector unions in the original catalog namespace context. |
 //                      | Charles Korthout | 0.65   | 12-12-2026     | Route validated source-default open content before catalog flattening.                    |
+//                      | Charles Korthout | 0.66  | 15-12-2026     | Keep local default attribute groups in standalone catalog entries.                       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -518,17 +519,24 @@ internal sealed partial class NativeDecimalSchema
       PrepareConditionalInclusion(source, token);
      }
      PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);
-     var allowEntryDefault = allowImports && id == rootId && !source.Elements(Xs + "include").Any() &&
-         source.Elements(Xs + "import").Any();
+     // Without composition the aggregate retains the entry's own namespace and component scope.
+     var standalone = allowImports && id == rootId && source.Attribute("defaultAttributes") is not null &&
+         !source.Elements().Any(IsCatalogComposition);
+     var allowEntryDefault = standalone || (allowImports && id == rootId && !source.Elements(Xs + "include").Any() &&
+         source.Elements(Xs + "import").Any());
      Attributes(source, allowEntryDefault
          ? ["version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "blockDefault", "defaultAttributes"]
          : ["version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "blockDefault"]);
      if (source.Attribute("defaultAttributes") is { } defaultGroup)
      {
       var name = ReadDefaultAttributeGroupName(source, defaultGroup);
-      Require(name.NamespaceName.Length != 0 && source.Elements(Xs + "import").Any(e =>
-          Collapse((string?)e.Attribute("namespace") ?? "") == name.NamespaceName),
-          "Catalog entry default must refer to a directly imported group.", NativeDecimalUnsupportedReason.DeclarationShape);
+      if (standalone)
+       Require(name.NamespaceName == TargetNamespace(source, true),
+           "Standalone entry default must refer to a local group.", NativeDecimalUnsupportedReason.DeclarationShape);
+      else
+       Require(name.NamespaceName.Length != 0 && source.Elements(Xs + "import").Any(e =>
+           Collapse((string?)e.Attribute("namespace") ?? "") == name.NamespaceName),
+           "Catalog entry default must refer to a directly imported group.", NativeDecimalUnsupportedReason.DeclarationShape);
      }
      Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
     }

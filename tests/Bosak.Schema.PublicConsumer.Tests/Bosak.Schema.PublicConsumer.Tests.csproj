@@ -138,4 +138,8 @@
     <None Include="../../docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json;../../docs/schema-rc-readiness/BROADER-GATE-REQUEST.json"
           Link="TestData/BroaderGate/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="../../docs/schema-rc-readiness/DELIVERY49-OPEN-REQUEST.json"
+          Link="TestData/LocalDefault/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

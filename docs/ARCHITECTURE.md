@@ -1,3 +1,7 @@
+## Standalone catalog defaults - 15 December 2026
+
+After conditional inclusion, catalog assembly preserves the entry default group when there are no active composition directives and the QName resolves in the entry namespace. The normal compiler resolves attribute uses and type opt-out. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
 ## Schema delivery review - 15 December 2026
 
 The public consumer suite loads the frozen W3C manifest and closed catalogs from its test output. Both session types must compile each catalog and reproduce the manifest validity. No engine layer changed during qualification. [Delivery review](schema-rc-readiness/DELIVERY49.md)

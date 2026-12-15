@@ -1,3 +1,7 @@
+## Standalone catalog defaults - 15 December 2026
+
+The standalone catalog now resolves local default groups. The independent sample matches 14 of 43 originals, with 29 unsupported. Full coverage remains open. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
 ## Schema delivery review - 15 December 2026
 
 The 35-case broader sample now runs as a regression gate. The independent 43-case sample has 10 matches and 33 unsupported cases. XSD 1.1 coverage remains open. [Delivery review](schema-rc-readiness/DELIVERY49.md)

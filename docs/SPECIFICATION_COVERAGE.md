@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-The 35-case broader gate passes on both facades. Of 43 independent exploratory cases, 10 match, 25 stop during assembly and eight stop at compilation. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+The 35-case gate passes on both facades. Of 43 exploratory cases, 14 match, 19 stop during assembly and ten stop at compilation. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

@@ -1,3 +1,7 @@
+## Standalone catalog defaults - 15 December 2026
+
+With local .50, a standalone catalog entry may reference a default attribute group in its own target namespace, including a schema with no target namespace. Both sessions respect defaultAttributesApply on each type. Existing composition limits remain. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
 ## Schema delivery review - 15 December 2026
 
 Local package `0.56.0-beta.11.49` retains the signed beta.11 API. For open201 and open202, direct schema input matches all three cases. Closed catalogs currently return Unsupported during assembly. [Delivery review](schema-rc-readiness/DELIVERY49.md)
