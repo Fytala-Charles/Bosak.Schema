@@ -1,3 +1,7 @@
+## Temporal and chapter defaults - 15 December 2026
+
+The local .76 candidate matches both original instances each for cta0014 and cta0009. The next cases to investigate are integer simple content with an asserted attribute in assert_014 and a required global attribute reference in typeAlternatives_002. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
 ## Cast namespaces and integer list assertions - 15 December 2026
 
 The local .75 candidate matches both original instances each for assert-simple003 and assert-simple005. The next cases to investigate are the explicit temporal fallback in cta0014 and inherited chapter selection in cta0009. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)

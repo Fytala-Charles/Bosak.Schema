@@ -1,3 +1,7 @@
+## Temporal and chapter defaults - 15 December 2026
+
+The temporal selector retains the original union declaration and reuses its gYearMonth member for an explicit default. Standalone and referenced elements share that default. The chapter selector checks a physical attribute before inherited context. If neither language branch matches, an explicit error default rejects the element and an omitted default retains its declared anyType under the bounded fallback profile. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
 ## Cast namespaces and integer list assertions - 15 December 2026
 
 String assertion binding uses the effective XPath default namespace for unprefixed casts. Explicit prefixes resolve at the facet. A restricted integer list can compare its count with the count of distinct values. The validator uses a fresh set of exact integer values for each list and charges each visited item to the existing evaluation budget. A Saxon message annotation on this assertion has no effect on evaluation. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)

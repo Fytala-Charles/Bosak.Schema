@@ -1,3 +1,7 @@
+## Temporal and chapter defaults - 15 December 2026
+
+Unpublished .76 accepts a final untested `xs:gYearMonth` alternative after the date, dateTime and time tests in the supported temporal union. Without it, the full union remains available. A single chapter reference owner can supply an inherited language selector. Inherited values do not create attributes. A physical selector must be allowed by the selected branch. The implicit chapter fallback accepts at most one undeclared leaf. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
 ## Cast namespaces and integer list assertions - 15 December 2026
 
 Unpublished .75 accepts unprefixed `double` and `integer` targets in supported string cast assertions when the effective XPath default namespace is the XML Schema namespace. A facet can override the schema setting. Integer list restrictions can use `count($value) eq count(distinct-values($value))`. The list `2 02` fails because both spellings represent the same number. An empty list passes this assertion. The validator ignores the optional `saxon:message` attribute in `http://saxon.sf.net/` on this form. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
