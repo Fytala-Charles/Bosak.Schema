@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.64` on `feature/inline-lax-suffix` uses base `ac407b8c301ee99f35f76e85baac0e16ba014aa2` with recursive group, temporal assertion and interleave changes. All 34,011 source and 31,588 overlapping package tests passed. The 37 original cases now have 20 matches and 17 unsupported outcomes. Investigate inherited suffix placement in open027, nested all extension in s3_4_1v07 and explicit suffix precedence in s3_4_1ii03. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
+## Integer and attribute checkpoint
+
 Unpublished `0.56.0-beta.11.63` on `feature/inline-lax-suffix` uses base `baa11164e55ad636d734e64de71210f367a00263` with integer, attribute and Boolean selection changes. All 33,974 source and 31,551 overlapping package tests passed. The original 37 cases now have 15 matches and 22 unsupported outcomes. Preserve the direct integer exclusion in M2C3-58. Investigate recursive group replacement in over007, then union assertions in assert-simple006 and interleave on all in open008. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
 
 ## Date and float checkpoint

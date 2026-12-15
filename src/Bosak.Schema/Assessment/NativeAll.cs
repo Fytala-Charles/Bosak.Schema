@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 10-12-2026     | Attribute children after the required all group to the lax suffix.                      |
 //                      | Charles Korthout | 0.13  | 10-12-2026     | Match named all members before lax interleave at each position.                          |
 //                      | Charles Korthout | 0.14  | 12-12-2026     | Count bounded inline all members before a lax suffix.                                    |
+//                      | Charles Korthout | 0.15  | 15-12-2026     | Count named occurrences before considering the interleaved lax wildcard.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -38,7 +39,7 @@ internal sealed partial class NativeDecimalSchema
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
         NativeNumericLimits limits, CancellationToken token, NativeSuffixOpenContent? suffix = null,
-        NativeStrictAttributeWildcard? interleave = null, bool inlineLaxSuffix = false)
+        NativeStrictAttributeWildcard? interleave = null, bool inlineLaxOpen = false)
     {
         var members = Elements(complex);
         var index = suffix is null && interleave is null ? 0 : 1;
@@ -53,7 +54,7 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             Require(declaration.Name == Xs + "element", "All requires direct scalar element members.", NativeDecimalUnsupportedReason.DeclarationShape);
-            if (inlineLaxSuffix)
+            if (inlineLaxOpen)
                 Require(declaration.Attribute("ref") is null && IsAnyTypeElement(declaration) &&
                     Elements(declaration).Count == 0,
                     "Inline open all requires local anyType members.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -67,7 +68,7 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct all element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
-            Require(min is 0 or 1 && (max == 1 || inlineLaxSuffix && max == 2),
+            Require(min is 0 or 1 && (max == 1 || inlineLaxOpen && max == 2),
                 "All member occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (IsAnyTypeElement(declaration))
             {
@@ -85,12 +86,12 @@ internal sealed partial class NativeDecimalSchema
             }
             children.Add(ElementDeclaration(declaration, name, type, min, max, ns));
         }
-        if (inlineLaxSuffix)
+        if (inlineLaxOpen)
         {
-            Require(minimum == 1 && children.All(child => !suffix!.NamespaceConstraint.AllowsName(child.ExpandedName, false)),
-                "Inline open all requires a required group disjoint from the suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(minimum == 1 && children.All(child => !(interleave ?? suffix!.NamespaceConstraint).AllowsName(child.ExpandedName, false)),
+                "Inline open all requires a required group disjoint from the wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
             return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
-                { AllMinimum = minimum, StrictSuffix = suffix, NestedProfile = true };
+                { AllMinimum = minimum, StrictSuffix = suffix, Interleave = interleave, NestedProfile = true };
         }
         if (suffix is not null || interleave is not null)
         {
@@ -134,7 +135,7 @@ internal sealed partial class NativeDecimalSchema
             token.ThrowIfCancellationRequested();
             var node = nodes[position];
             var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(node.Name) is not null);
-            if (plan.Interleave is { } interleave && (selected is null || counts.ContainsKey(selected.ExpandedName)))
+            if (plan.Interleave is { } interleave && (selected is null || counts.GetValueOrDefault(selected.ExpandedName) >= selected.MaxOccurs))
             {
                 AssessOpenContentChild(node, interleave, states, budget, token);
                 continue;

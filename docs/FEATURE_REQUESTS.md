@@ -1,3 +1,7 @@
+## Recursive groups, temporal assertions and interleave - 15 December 2026
+
+Local .64 matches all five original instances from over007, assert-simple006 and open008. The frozen selection now has six of six override matches and seven of seven assertion matches. Seventeen cases remain unsupported in other categories. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
 ## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
 
 Local .63 matches the five original instances from assert_013, over005 and vc_007. Parent comparisons are limited to a single required child with an anonymous integer restriction. The direct built-in integer exclusion remains in force. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)

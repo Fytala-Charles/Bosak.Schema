@@ -1,3 +1,7 @@
+## Recursive groups, temporal assertions and interleave - 15 December 2026
+
+Unpublished .64 accepts a direct recursive model group with a required string head and decimal attribute, digit prefixes on the typed year of a date or dateTime union, and disjoint lax interleave on an inline all group. Named anyType members can occur up to twice according to their declarations. The open group retains its 16-child assessment limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
 ## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
 
 Unpublished .63 admits a direct global date attribute replacement in a closed catalog. The matching required reference still rejects missing attributes. A Boolean attribute cast may select a positiveInteger extension with an integer assertion. Missing, malformed or false operands select the error fallback. Versioning controls remain case-sensitive. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)

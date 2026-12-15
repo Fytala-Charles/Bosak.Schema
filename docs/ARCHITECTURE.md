@@ -1,3 +1,7 @@
+## Recursive groups, temporal assertions and interleave - 15 December 2026
+
+The recursive group binds the original head declaration and reuses the global owner for recursive occurrences. A date or dateTime union assertion checks the selected member's typed year after normalization. Inline all groups keep one occurrence count per declared name while processing disjoint lax elements in document order. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
 ## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
 
 The parent assertion reads an already validated integer as an exact decimal with scale zero. A date attribute replacement binds through the original global reference and the repeated child keeps its anyType declaration. The Boolean selector retains the declared positiveInteger type and supplies the selected extension as the effective type. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)

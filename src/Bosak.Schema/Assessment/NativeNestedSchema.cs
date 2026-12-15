@@ -234,6 +234,7 @@
 //                      | Charles Korthout | 0.218 | 15-12-2026     | Dispatch closed group choices on original child paths after content checks.              |
 //                      | Charles Korthout | 0.219 | 15-12-2026     | Select local enumerations with paired float attribute constructors.                      |
 //                      | Charles Korthout | 0.220 | 15-12-2026     | Retain repeated anyType children on a required global date attribute owner.              |
+//                      | Charles Korthout | 0.221 | 15-12-2026     | Bind a recursive group to its owner and admit disjoint inline all interleave.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -744,15 +745,24 @@ internal sealed partial class NativeDecimalSchema
     private bool recursiveEmptinessAssertion;
     private NativeDecimalSchema? recursiveAssertionChild;
 
-    private static (XElement Head, XElement Attribute)? ReadOptionalGlobalSelfReference(XElement element, string targetNamespace)
+    private static (XElement Head, XElement Attribute)? ReadOptionalGlobalSelfReference(XElement element, string targetNamespace, XElement? modelGroup = null)
     {
         if (element.Attributes().Any(a => !a.IsNamespaceDeclaration && a.Name != "name") ||
             Elements(element) is not [var owner] || owner.Name != Xs + "complexType" ||
             owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
             Elements(owner).Where(e => e != element.Annotation<RecursiveIdGroup>()?.Reference).ToArray()
                 is not [var sequence, var attribute] ||
-            sequence.Name != Xs + "sequence" || attribute.Name != Xs + "attribute" ||
-            Elements(sequence) is not [var head, var reference] ||
+            attribute.Name != Xs + "attribute") return null;
+        if (modelGroup is not null)
+        {
+            if (sequence.Name != Xs + "group" || sequence.Attribute("ref") is null ||
+                AttributeReferenceName(sequence) != XName.Get(Name(modelGroup), targetNamespace) ||
+                Elements(sequence).Count != 0 || Elements(modelGroup) is not [var body]) return null;
+            Attributes(sequence, "ref");
+            Attributes(modelGroup, "name");
+            sequence = body;
+        }
+        if (sequence.Name != Xs + "sequence" || Elements(sequence) is not [var head, var reference] ||
             head.Name != Xs + "element" || reference.Name != Xs + "element" ||
             head.Attribute("type") is null || reference.Attribute("ref") is null || attribute.Attribute("type") is null ||
             Elements(head).Count != 0 || Elements(reference).Count != 0 || Elements(attribute).Count != 0 ||
@@ -842,6 +852,12 @@ internal sealed partial class NativeDecimalSchema
         var visiting = new HashSet<XName>();
 
         var modelGroups = CompileModelGroups(schema, targetNamespace, cancellationToken);
+        // Bind the head from its original group. The recursive reference returns to the global owner.
+        var selfGroup = targetNamespace.Length == 0 && Elements(schema).Count == 2 &&
+            schema.Element(Xs + "group") is { } groupDefinition && declarations is [var selfOwner] &&
+            schema.Attribute("defaultAttributes") is null &&
+            ReadOptionalGlobalSelfReference(selfOwner, targetNamespace, groupDefinition) is not null
+            ? groupDefinition : null;
         var particles = new Dictionary<XElement, NativeDeclaration>();
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
@@ -1019,9 +1035,9 @@ internal sealed partial class NativeDecimalSchema
                         NestedProfile = true, sharedSequenceBudget = true, durationReferences = true
                     };
                 }
-                else if ((Elements(schema).Count == 1 || element.Annotation<RecursiveIdGroup>() is not null) &&
+                else if ((Elements(schema).Count == 1 || selfGroup is not null || element.Annotation<RecursiveIdGroup>() is not null) &&
                     schema.Attribute("defaultAttributes") is null &&
-                    ReadOptionalGlobalSelfReference(element, targetNamespace) is { } recursive)
+                    ReadOptionalGlobalSelfReference(element, targetNamespace, selfGroup) is { } recursive)
                 {
                     Require(XName.Get(Name(recursive.Head), defaultForm == "qualified" ? targetNamespace : "") != root.ExpandedName,
                         "The required child must be distinct from the self-reference.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -1963,7 +1979,7 @@ internal sealed partial class NativeDecimalSchema
                     inlineAll.Name == Xs + "all" && complex.Parent?.Name == Xs + "element" &&
                     complex.Parent.Parent == schema &&
                     Elements(schema).Count(member => member.Name != Xs + "defaultOpenContent") == 1 &&
-                    Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                    Collapse((string?)openContent.Attribute("mode") ?? "interleave") is "suffix" or "interleave")
                 {
                     Attributes(complex);
                     Attributes(openContent, "mode");
@@ -1972,9 +1988,11 @@ internal sealed partial class NativeDecimalSchema
                     var wildcard = CompileLaxInterleaveWildcard(openContent, targetNamespace);
                     Require(Elements(Single(openContent, "any")).Count == 0,
                         "Inline open all requires a bare lax wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var suffixMode = Collapse((string?)openContent.Attribute("mode") ?? "interleave") == "suffix";
                     return TryCompileAll(complex, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                         decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
-                        suffix: new NativeSuffixOpenContent(wildcard), inlineLaxSuffix: true)!;
+                        suffix: suffixMode ? new NativeSuffixOpenContent(wildcard) : null,
+                        interleave: suffixMode ? null : wildcard, inlineLaxOpen: true)!;
                 }
                 if (complex.Parent == schema && complex.Attribute("name") is not null)
                 {
@@ -3865,7 +3883,7 @@ internal sealed partial class NativeDecimalSchema
 
         // Eager resolution includes unused definitions and catches optional cycles.
         foreach (var name in definitions.Keys) Resolve(name);
-        var recursiveGroup = targetNamespace.Length != 0 ? ReadChameleonRecursiveGroup(schema, targetNamespace)?.Group : null;
+        var recursiveGroup = targetNamespace.Length != 0 ? ReadChameleonRecursiveGroup(schema, targetNamespace)?.Group : selfGroup;
         foreach (var name in modelGroups.Names)
             if (recursiveGroup is null || name != XName.Get(Name(recursiveGroup), targetNamespace))
                 CompileParticles(modelGroups.Resolve(name).ToArray());

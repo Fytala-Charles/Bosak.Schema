@@ -88,6 +88,7 @@
 //                      | Charles Korthout | 0.74  | 15-12-2026     | Compose a shared XML declaration library with a direct group replacement.                |
 //                      | Charles Korthout | 0.75  | 15-12-2026     | Admit a single asserted date restriction replacing one matching simple type.             |
 //                      | Charles Korthout | 0.76  | 15-12-2026     | Replace a matching global attribute with a date declaration.                             |
+//                      | Charles Korthout | 0.77  | 15-12-2026     | Match a recursive model group replacement and omit the unreferenced sibling.             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -128,6 +129,29 @@ internal sealed partial class NativeDecimalSchema
      XElement directive, string targetNamespace, CancellationToken cancellationToken)
  {
   var declarations = Elements(directive);
+  if (declarations.Count is 1 or 2 && declarations.All(d => d.Name == Xs + "group"))
+  {
+   var entry = directive.Parent!;
+   var owner = entry.Element(Xs + "element");
+   Require(targetNamespace.Length == 0 && Elements(entry).Count == 2 && owner is not null &&
+       declarations.Select(group => Name(group)).Distinct().Count() == declarations.Count,
+       "Expected a single recursive owner and distinct model groups.", NativeDecimalUnsupportedReason.DeclarationShape);
+   var used = declarations.Where(group => ReadOptionalGlobalSelfReference(owner!, targetNamespace, group) is not null).ToArray();
+   Require(used.Length == 1, "Expected one matching recursive group replacement.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   foreach (var unused in declarations.Where(group => group != used[0]))
+   {
+    Attributes(unused, "name");
+    var sequence = Single(unused, "sequence");
+    Attributes(sequence);
+    var leaf = Single(sequence, "element");
+    Attributes(leaf, "name", "type");
+    _ = Name(leaf);
+    Require(leaf.Attribute("type") is not null && ResolveTypeName(leaf) == Xs + "string" && Elements(leaf).Count == 0,
+        "An unused group requires a single string leaf.", NativeDecimalUnsupportedReason.DeclarationShape);
+   }
+   return new() { [(Xs + "group", Name(used[0]))] = used[0] };
+  }
   if (declarations.Count == 1 && declarations[0].Name == Xs + "attributeGroup")
   {
    Require(targetNamespace.Length == 0 && directive.Parent is { } entry && Elements(entry).Count == 2 &&
@@ -631,6 +655,10 @@ internal sealed partial class NativeDecimalSchema
     }
     if (replacements is not null)
     {
+     if (replacements.Count == 1 && replacements.Values.Single().Name == Xs + "group")
+      Require(members is [var model] && model.Name == Xs + "group" &&
+          replacements.ContainsKey((model.Name, Name(model))),
+          "Expected a sole matching model group in the target.", NativeDecimalUnsupportedReason.DeclarationShape);
      if (replacements.Count == 1 && replacements.Values.Single().Name == Xs + "attributeGroup")
      {
       Require(members is [var group] && group.Name == Xs + "attributeGroup" && Elements(group).Count == 0,
