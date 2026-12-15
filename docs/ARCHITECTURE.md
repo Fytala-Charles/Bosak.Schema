@@ -1,3 +1,7 @@
+## Unbounded sequence assessment - 15 December 2026
+
+The nested compiler retains unbounded maxima. For an opted-out record owner it derives a capacity from the repeated record?s node, attribute and scalar costs. Optional dateTime union particles share a single ordered scan that counts each actual scalar once. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
 ## Standalone catalog defaults - 15 December 2026
 
 After conditional inclusion, catalog assembly preserves the entry default group when there are no active composition directives and the QName resolves in the entry namespace. The normal compiler resolves attribute uses and type opt-out. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)

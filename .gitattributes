@@ -504,3 +504,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/DELIVERY49-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/LOCAL-DEFAULT-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/SEQUENCE-BUDGET-*.json -text whitespace=cr-at-eol

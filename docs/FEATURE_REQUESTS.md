@@ -1,3 +1,7 @@
+## Unbounded sequence assessment - 15 December 2026
+
+Both facades match all four unbounded sequence cases from the independent sample. The sample now has 18 matches and 25 unsupported cases. General unbounded content models remain open. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
 ## Standalone catalog defaults - 15 December 2026
 
 The standalone catalog now resolves local default groups. The independent sample matches 14 of 43 originals, with 29 unsupported. Full coverage remains open. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)

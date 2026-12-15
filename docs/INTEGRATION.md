@@ -1,3 +1,7 @@
+## Unbounded sequence assessment - 15 December 2026
+
+Local .51 accepts the repeated flat records and optional temporal union sequences described in the linked review. Capacity applies to actual occurrences. For open035 up to three five-field records fit. The temporal union particles share sixteen values. Exceeding capacity returns Unsupported. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
 ## Standalone catalog defaults - 15 December 2026
 
 With local .50, a standalone catalog entry may reference a default attribute group in its own target namespace, including a schema with no target namespace. Both sessions respect defaultAttributesApply on each type. Existing composition limits remain. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)

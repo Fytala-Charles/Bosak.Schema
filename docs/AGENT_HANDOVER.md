@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Local unpublished `0.56.0-beta.11.51` on `feature/inline-lax-suffix` uses base `980fcb37d19596108d1b0175a6f88eef97afbc20`. All 33,689 source and 31,273 overlapping package tests passed. Both facades now match open035 and the two timezone union originals. Review built-in element type references in over018 next. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
+## Standalone catalog checkpoint
+
 Local unpublished `0.56.0-beta.11.50` on `feature/inline-lax-suffix` uses base `fdae422c30020be2e50ba79669d2cb303bb1c7cf`. All 33,677 source and 31,261 overlapping package tests passed. Both facades now match open201, open202 and s3_4_2_4ii11 through closed catalogs. Review unbounded repetitions in open035 and the timezone unions next. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
 
 ## Delivery review baseline

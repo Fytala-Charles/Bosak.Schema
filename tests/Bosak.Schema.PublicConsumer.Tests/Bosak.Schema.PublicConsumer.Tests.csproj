@@ -142,4 +142,8 @@
     <None Include="../../docs/schema-rc-readiness/DELIVERY49-OPEN-REQUEST.json"
           Link="TestData/LocalDefault/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="../../docs/schema-rc-readiness/DELIVERY49-REQUEST.json"
+          Link="TestData/SequenceBudgets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
