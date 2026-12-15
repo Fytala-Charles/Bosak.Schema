@@ -41,7 +41,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--follow-up", action="store_true", help="Select an independent sample after Delivery 49")
     args = parser.parse_args()
+    strata_features = ("override", "assertion", "alternative", "openContent", "keyref") if args.follow_up else FEATURES
+    salt = "followup61" if args.follow_up else "delivery49"
+    extra = ("docs/schema-rc-readiness/DELIVERY49-MANIFEST.json",) if args.follow_up else ()
     up = args.upstream.resolve()
     repo = Path.cwd()
     git = ["git", "-c", f"safe.directory={up.as_posix()}", "-C", str(up)]
@@ -57,7 +61,7 @@ def main():
     excluded = set()
     prior = set()
     for manifest in (*FROZEN, "docs/schema-rc-readiness/MANIFEST.json",
-                     "docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json"):
+                     "docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json", *extra):
         for case in read(repo / manifest)["cases"]:
             group = case.get("group") or case["id"].split("/", 2)[1]
             excluded.add((case["metadata"], group))
@@ -111,7 +115,7 @@ def main():
             if "defaultAttributes" in root.attrib:
                 found.add("defaultAttributes")
             for node in root.iter():
-                if node.tag in {XSD + feature for feature in FEATURES}:
+                if node.tag in {XSD + feature for feature in strata_features}:
                     found.add(node.tag.removeprefix(XSD))
         return found
 
@@ -178,10 +182,10 @@ def main():
     selected_schema = set()
     selected = []
     strata = []
-    for feature in FEATURES:
+    for feature in strata_features:
         eligible = [row for row in candidates if feature in row["features"]]
         eligible.sort(key=lambda row: (len(row["features"]), sha(
-            f'delivery49-v1/{feature}/{row["metadata"]}/{row["group"]}'.encode())))
+            f'{salt}-v1/{feature}/{row["metadata"]}/{row["group"]}'.encode())))
         chosen = []
         for row in eligible:
             key = row["metadata"],row["group"]
@@ -229,12 +233,12 @@ def main():
                               expected=expected,schemaExpected="valid"))
             inputs.append(dict(**record,metadata=row["metadata"],schema=rel_schema,
                 documents=sorted(map(relative,row["documents"])),features=row["features"]))
-        request.append(dict(id=key,stage="delivery49-closed-catalog",original=True,rootUri=URI+quote(rel_schema),
+        request.append(dict(id=key,stage=f"{salt}-closed-catalog",original=True,rootUri=URI+quote(rel_schema),
             documents={URI+quote(relative(doc)):blobs[relative(doc)][1].decode("utf-8-sig") for doc in row["documents"]},
             cases=cases))
     args.output.mkdir(parents=True,exist_ok=True)
     dump(args.output/"MANIFEST.json",dict(revision=REVISION,configurationTokens=sorted(TOKENS),
-        selection="At most six distinct groups per stratum, ordered by tracked feature count and salted stable hash, with one accepted instance per validity per group. Exclude prior groups and schema or instance Git blobs across six samples.",
+        selection=f"At most six distinct groups per stratum, ordered by tracked feature count and salted stable hash, with one accepted instance per validity per group. Exclude prior groups and schema or instance Git blobs across {'seven' if args.follow_up else 'six'} samples.",
         strata=strata,cases=inputs,skippedSchemaCandidates=dict(skipped),
         files={name:dict(gitBlobSha1=oid,sha256=sha(data)) for name,(oid,data) in blobs.items()}))
     dump(args.output/"REQUEST.json",request)

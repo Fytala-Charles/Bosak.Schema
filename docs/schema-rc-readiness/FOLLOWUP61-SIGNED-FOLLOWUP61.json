@@ -1,0 +1,335 @@
+[
+  {
+    "id": "Override/over007",
+    "caseId": "Override/over007/over007.n01.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Override/over005",
+    "caseId": "Override/over005/over005.n01.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Override/over005",
+    "caseId": "Override/over005/over005.v01.xml",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Override/over001",
+    "caseId": "Override/over001/over001.n02.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Override/over010",
+    "caseId": "Override/over010/over010.n01.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Override/over010",
+    "caseId": "Override/over010/over010.v01.xml",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "assertion/d4_3_15ii24",
+    "caseId": "assertion/d4_3_15ii24/d4_3_15ii24i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "assertion/d4_3_15ii22",
+    "caseId": "assertion/d4_3_15ii22/d4_3_15ii22i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Assert/assert_005",
+    "caseId": "Assert/assert_005/assert_005_2",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Assert/assert_013",
+    "caseId": "Assert/assert_013/assert_013_2",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "assertion/d4_3_15v26",
+    "caseId": "assertion/d4_3_15v26/d4_3_15v26i",
+    "expected": "valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Assert/assert-simple006",
+    "caseId": "Assert/assert-simple006/assert-simple006.n1.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Assert/assert-simple006",
+    "caseId": "Assert/assert-simple006/assert-simple006.v1.xml",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v04",
+    "caseId": "TypeAlternativeTests/s3_12v04/s3_12v04i",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "VC/vc_007",
+    "caseId": "VC/vc_007/vc_007_2",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "VC/vc_007",
+    "caseId": "VC/vc_007/vc_007_3",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "CTA/cta0008",
+    "caseId": "CTA/cta0008/cta0008.n01",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "CTA/cta0008",
+    "caseId": "CTA/cta0008/cta0008.v01",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii02",
+    "caseId": "TypeAlternativeTests/s3_12ii02/s3_12ii02i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "CTA/typeAlternatives_001",
+    "caseId": "CTA/typeAlternatives_001/typeAlternatives_001_2",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii03",
+    "caseId": "TypeAlternativeTests/s3_12ii03/s3_12ii03i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "PopenContent/s3_4_1v09",
+    "caseId": "PopenContent/s3_4_1v09/s3_4_1v09i",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "PopenContent/s3_4_1v07",
+    "caseId": "PopenContent/s3_4_1v07/s3_4_1v07i",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Open/open008",
+    "caseId": "Open/open008/open008.n1.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Open/open008",
+    "caseId": "Open/open008/open008.v2.xml",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "PopenContent/s3_4_1ii01",
+    "caseId": "PopenContent/s3_4_1ii01/s3_4_1ii01i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "PopenContent/s3_4_1ii03",
+    "caseId": "PopenContent/s3_4_1ii03/s3_4_1ii03i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Open/open027",
+    "caseId": "Open/open027/open027.n1.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Open/open027",
+    "caseId": "Open/open027/open027.v1.xml",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idL059",
+    "caseId": "MS-IdentityConstraint2006-07-15/idL059/idL059.v",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Id/id044",
+    "caseId": "Id/id044/id044.n01.xml",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Id/id044",
+    "caseId": "Id/id044/id044.v01.xml",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v05",
+    "caseId": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v05/s3_11_2v05i",
+    "expected": "valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idL062",
+    "caseId": "MS-IdentityConstraint2006-07-15/idL062/idL062.i",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "ElemDecl/idconstrdefs00204m",
+    "caseId": "ElemDecl/idconstrdefs00204m/idConstrDefs00204m1_n",
+    "expected": "invalid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "ElemDecl/idconstrdefs00204m",
+    "caseId": "ElemDecl/idconstrdefs00204m/idConstrDefs00204m1_p",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH018",
+    "caseId": "MS-IdentityConstraint2006-07-15/idH018/idH018.v",
+    "expected": "valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  }
+]

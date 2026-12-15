@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions pass the 35-case gate and match all 43 original exploratory instances across 30 groups. All eleven override cases match, including over030. These samples cover selected behaviors only. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+Both sessions match all 35 and 43 cases in the two regression suites. In a separate selection of 37 cases across 28 groups, local .61 matches four and signed beta.11 matches two. All remaining cases return Unsupported. These targeted samples do not estimate overall XSD 1.1 conformance. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

@@ -1,3 +1,7 @@
+## Regression coverage and prerelease review - 15 December 2026
+
+Public consumer tests exercise the same manifest expectations through both session types against source and package builds. Separate SHA-256 checks pin the requests and manifests for the 35-case and 43-case suites. The new exploratory sample stays outside these suites. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
 ## Mixed content and XML group overrides - 15 December 2026
 
 The closed catalog resolves a shared XML attribute library from the entry and override target. It replaces the attribute group in the target context and retains XML declaration namespaces. The compiler expands acyclic model groups into disjoint sets of global names. Content assessment follows the original child order and owner paths. Recursive element references reuse their global declarations. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)

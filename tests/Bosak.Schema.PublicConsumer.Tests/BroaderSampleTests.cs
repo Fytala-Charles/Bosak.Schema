@@ -1,7 +1,7 @@
 // ===========================================================================================================================================================
 // AUTHOR               : Charles Korthout
 // CREATE DATE          : 15 December 2026
-// PURPOSE              : Checks the frozen broader XSD 1.1 sample through both public assessment sessions.
+// PURPOSE              : Checks frozen XSD 1.1 samples through both public assessment sessions.
 // SPECIAL NOTES        : Unit tests verifying correctness of the underlying implementation.
 //
 // COPYRIGHT            : Fytala
@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 15-12-2026     | Retain all 43 original Delivery 49 cases and pin both inputs.                            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Security.Cryptography;
@@ -20,18 +21,20 @@ using Xunit;
 
 namespace Bosak.Schema.PublicConsumer.Tests;
 
-/// <summary>Protects the original broader sample against regressions in either facade.</summary>
+/// <summary>Protects both original samples against regressions in either facade.</summary>
 public sealed class BroaderSampleTests
 {
-    private static byte[] Read(string name) =>
-        File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestData", "BroaderGate", name));
+    private static byte[] Read(string name, string folder = "BroaderGate") =>
+        File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestData", folder, name));
 
     private static readonly JsonElement Request =
         JsonSerializer.Deserialize<JsonElement>(Read("BROADER-GATE-REQUEST.json"));
 
     /// <summary>Enumerates the case IDs from the independently pinned selection.</summary>
-    public static IEnumerable<object[]> Cases =>
-        JsonSerializer.Deserialize<JsonElement>(Read("BETA11-BROADER-SAMPLE-MANIFEST.json"))
+    public static IEnumerable<object[]> Cases => ManifestCases(Read("BETA11-BROADER-SAMPLE-MANIFEST.json"));
+
+    private static IEnumerable<object[]> ManifestCases(byte[] manifest) =>
+        JsonSerializer.Deserialize<JsonElement>(manifest)
             .GetProperty("cases").EnumerateArray().Select(c => new object[]
             {
                 c.GetProperty("id").GetString()!, c.GetProperty("expected").GetString()!
@@ -45,11 +48,35 @@ public sealed class BroaderSampleTests
             Convert.ToHexString(SHA256.HashData(Read("BROADER-GATE-REQUEST.json"))));
         Assert.Equal("EEDCE06B7FB05E999D13917A5F41687964CD0B3954AC6FAD97FAB6F6845339D1",
             Convert.ToHexString(SHA256.HashData(Read("BETA11-BROADER-SAMPLE-MANIFEST.json"))));
-        Assert.Equal(24, Request.GetArrayLength());
-        var ids = Cases.Select(row => (string)row[0]).Order(StringComparer.Ordinal).ToArray();
-        Assert.Equal(35, ids.Distinct().Count());
-        Assert.Equal(ids, Request.EnumerateArray().SelectMany(group => group.GetProperty("cases").EnumerateArray())
+        CheckIds(Request, Cases, 24, 35);
+    }
+
+    private static void CheckIds(JsonElement request, IEnumerable<object[]> cases, int groups, int count)
+    {
+        Assert.Equal(groups, request.GetArrayLength());
+        var ids = cases.Select(row => (string)row[0]).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(count, ids.Distinct().Count());
+        Assert.Equal(ids, request.EnumerateArray().SelectMany(group => group.GetProperty("cases").EnumerateArray())
             .Select(c => c.GetProperty("id").GetString()!).Order(StringComparer.Ordinal));
+    }
+
+
+    private static readonly JsonElement DeliveryRequest =
+        JsonSerializer.Deserialize<JsonElement>(Read("DELIVERY49-REQUEST.json", "SequenceBudgets"));
+
+    /// <summary>Enumerates the original Delivery 49 cases and expected outcomes.</summary>
+    public static IEnumerable<object[]> DeliveryCases =>
+        ManifestCases(Read("DELIVERY49-MANIFEST.json", "SequenceBudgets"));
+
+    /// <summary>Checks the full original Delivery 49 selection and catalog bytes.</summary>
+    [Fact]
+    public void FrozenDeliveryInputs()
+    {
+        Assert.Equal("2A3839E33D1BF0B66D145505432DE8F37CABA488C65B237B225B900B03D4C986",
+            Convert.ToHexString(SHA256.HashData(Read("DELIVERY49-REQUEST.json", "SequenceBudgets"))));
+        Assert.Equal("300556F35F787D4313DCEA7BD64D7A3143A510E7C42EF9FCBC4ECA4EAD36CD6B",
+            Convert.ToHexString(SHA256.HashData(Read("DELIVERY49-MANIFEST.json", "SequenceBudgets"))));
+        CheckIds(DeliveryRequest, DeliveryCases, 30, 43);
     }
 
     /// <summary>Requires successful compilation and the original W3C validity in both sessions.</summary>
@@ -57,9 +84,18 @@ public sealed class BroaderSampleTests
     /// <param name="expected">Validity from the selection manifest.</param>
     [Theory]
     [MemberData(nameof(Cases))]
-    public void BothSessions(string id, string expected)
+    public void BothSessions(string id, string expected) => Assess(Request, id, expected);
+
+    /// <summary>Requires successful compilation and the original W3C validity in both sessions.</summary>
+    /// <param name="id">Original case identifier.</param>
+    /// <param name="expected">Validity from the selection manifest.</param>
+    [Theory]
+    [MemberData(nameof(DeliveryCases))]
+    public void DeliveryBothSessions(string id, string expected) => Assess(DeliveryRequest, id, expected);
+
+    private static void Assess(JsonElement request, string id, string expected)
     {
-        var (group, test) = Request.EnumerateArray()
+        var (group, test) = request.EnumerateArray()
             .SelectMany(g => g.GetProperty("cases").EnumerateArray(), (g, c) => (g, c))
             .Single(pair => pair.c.GetProperty("id").GetString() == id);
         Assert.Equal(expected, test.GetProperty("expected").GetString());

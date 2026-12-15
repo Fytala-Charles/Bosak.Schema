@@ -1,0 +1,536 @@
+[
+  {
+    "id": "Override/over007",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over007.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over007a.xsd\">\n      <xs:group name=\"g\">\n        <xs:sequence>\n            <xs:element name=\"head\" type=\"xs:string\"/>\n            <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n      </xs:group>\n      <!-- the following declaration overrides nothing, so it is ignored; but as it is not referenced, this does no harm -->\n      <xs:group name=\"h\">\n        <xs:sequence>\n          <xs:element name=\"hhh\" type=\"xs:string\"/>\n        </xs:sequence>\n      </xs:group>\n  </xs:override>\n  <xs:element name=\"section\">\n        <xs:complexType>\n           <xs:group ref=\"g\"/>\n           <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n         </xs:complexType>\n  </xs:element>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over007a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n      <xs:group name=\"g\">\n        <xs:sequence>\n            <xs:element name=\"head\" type=\"xs:string\"/>\n            <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n            <xs:element name=\"foot\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n      </xs:group> \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over007/over007.n01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\">\n   <head>More Bumph</head>\n </section>\n <foot/>\n</section>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over005",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over005a.xsd\">\n    <xs:attribute name=\"code\" type=\"xs:date\"/>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over005a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n       <xs:attribute ref=\"code\" use=\"required\"/>\n    </xs:complexType>\n  </xs:element>\n  <xs:attribute name=\"code\" type=\"xs:string\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over005/over005.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc code=\"banana\"><para/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over005/over005.v01.xml",
+        "instance": "<!-- valid document -->\n<doc code=\"2001-01-01\"><para/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over001",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over001.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over001a.xsd\">\n    <xs:element name=\"doc\" type=\"xs:date\"/>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over001a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over001/over001.n02.xml",
+        "instance": "<!-- invalid document -->\n<docx>1951-11-10</docx>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over010",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over010.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over010.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over010a.xsd\">\n    <xs:simpleType name=\"futureDate\">\n      <xs:restriction base=\"xs:date\">\n        <xs:assertion test=\"xs:date($value) gt xs:date('2010-01-01')\"/>\n      </xs:restriction>\n    </xs:simpleType>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over010a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\" type=\"futureDate\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:simpleType name=\"futureDate\">\n     <xs:restriction base=\"xs:date\">\n        <xs:assertion test=\"xs:date($value) gt current-date()\"/>\n     </xs:restriction>\n  </xs:simpleType>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over010/over010.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc>\n    <para>2009-01-01</para>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over010/over010.v01.xml",
+        "instance": "<!-- valid document -->\n<doc>\n    <para>2012-01-01</para>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "assertion/d4_3_15ii24",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\t\t\txmlns:tns=\"http://xstest-tns/schema11_D4_3_15\"\n\t\t\ttargetNamespace=\"http://xstest-tns/schema11_D4_3_15\"\n\t\t\telementFormDefault=\"qualified\">\n\t<xs:element name=\"root\">\n\t\t<xs:simpleType>\n\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t<xs:assertion test=\"/root = 'present'\" xpathDefaultNamespace=\"http://xstest-tns/schema11_D4_3_15\" />\n\t\t\t</xs:restriction>               \n\t\t</xs:simpleType>\n\t</xs:element>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Datatypes section 4.3.15) \n\tBase Type     : Assertion\n\tDescription   : naive xpathDefaultNamespace(exact uri of targetNamespace) test case in simpleType\n-->\n"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii24/d4_3_15ii24i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root\txmlns=\"http://xstest-tns/schema11_D4_3_15\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_D4_3_15 d4_3_15ii24.xsd\"/>\n\t<!-- \n\tTest Case Type: instance invalid test (Datatypes section 4.3.15) \n\tBase Type     : Assertion\n\tDescription   : naive xpathDefaultNamespace(exact uri of targetNamespace) test case in simpleType\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "assertion/d4_3_15ii22",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\t\t\txmlns:tns=\"http://xstest-tns/schema11_D4_3_15\"\n\t\t\ttargetNamespace=\"http://xstest-tns/schema11_D4_3_15\"\n\t\t\telementFormDefault=\"qualified\">\n\t<xs:element name=\"root\">\n\t\t<xs:simpleType>\n\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t<xs:assertion test=\"/root = 'present'\" xpathDefaultNamespace=\"##targetNamespace\" />\n\t\t\t</xs:restriction>               \n\t\t</xs:simpleType>\n\t</xs:element>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Datatypes section 4.3.15) \n\tBase Type     : Assertion\n\tDescription   : naive xpathDefaultNamespace(with value ##targetNamespace) test case in simpleType\n-->\n"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii22/d4_3_15ii22i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root\txmlns=\"http://xstest-tns/schema11_D4_3_15\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_D4_3_15 d4_3_15ii22.xsd\"/>\n\t<!-- \n\tTest Case Type: instance invalid test (Datatypes section 4.3.15) \n\tBase Type     : Assertion\n\tDescription   : naive xpathDefaultNamespace(with value ##targetNamespace) test case in simpleType\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_005",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/test5.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/test5.xsd": "<!-- demonstrates assertions on a simple type definition -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:element name=\"value\" type=\"myNumericType\" />\n  \n  <xs:simpleType name=\"myNumericType\">\n    <xs:restriction base=\"xs:string\">\n\t  <!-- the number should not start with '0' and length of number should be maximum 10 digits -->\n\t  <xs:assertion test=\"not(starts-with($value, '0')) and (string-length($value) le 10)\" />\n\t</xs:restriction>\n  </xs:simpleType>\n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_005/assert_005_2",
+        "instance": "<value>100100000</value>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_013",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/test13.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/test13.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  <xs:assertion test=\"$value mod 2 = 0\" />\n\t\t\t  <xs:assertion test=\"$value lt 500\" />\n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  <xs:assert test=\"even-number lt 500\" />\n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_013/assert_013_2",
+        "instance": "<Example>\n  <even-number>400</even-number>\n</Example>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "assertion/d4_3_15v26",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v26.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v26.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\">\n\t\t<xs:simpleType>\n\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t<xs:assertion test=\"$value = 'present'\" xpathDefaultNamespace=\"##defaultNamespace\" />\n\t\t\t</xs:restriction>               \n\t\t</xs:simpleType>\n\t</xs:element>\n</xs:schema>\n\n\n<!-- \n\tTest Case Type: valid test (Datatypes section 4.3.15) \n\tBase Type     : Assertion\n\tDescription   : naive xpathDefaultNamespace(with value ##defaultNamespace) test case in simpleType\n-->\n"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v26/d4_3_15v26i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v26.xsd\">present</root>\n\t\n\t<!-- \n\tTest Case Type: valid test (Datatypes section 4.3.15) \n\tBase Type     : Assertion\n\tDescription   : naive xpathDefaultNamespace(with value ##defaultNamespace) test case in simpleType\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert-simple006",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert-simple006.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert-simple006.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n   <!-- xs:assert on a union of two built-in types -->\n\n  <xs:element name=\"value\">\n    <xs:simpleType>\n       <xs:restriction base=\"union-of-date-and-dateTime\">\n         <xs:assertion test=\"starts-with(string($value), '2008')\"/>\n       </xs:restriction>\n    </xs:simpleType>\n  </xs:element>\n  \n  <xs:simpleType name=\"union-of-date-and-dateTime\">\n     <xs:union memberTypes=\"xs:date xs:dateTime\"/>\n  </xs:simpleType>\n  \n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"value\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>  \n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert-simple006/assert-simple006.n1.xml",
+        "instance": "<outer>\n  <value>2008-06-11</value>\n  <value>2008-06-12T12:00:00</value>\n  <value>2009-06-13Z</value>\n  <value>2010-06-14T13:13:13.13+01:00</value>\n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert-simple006/assert-simple006.v1.xml",
+        "instance": "<outer>\n  <value>2008-06-11</value>\n  <value>2008-06-12T12:00:00</value>\n  <value>2008-06-13Z</value>\n  <value>2008-06-14T13:13:13.13+01:00</value>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v04",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v04.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" xmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          For the first alternative type, the attribute whose value is to be \nselected by the alternative type's {test} expression is of type string.\n          The attribute value in the XML document contains a trailing space and \nwill not normalized and selected by the alternate type. \n          For the second alternative type, the case of the attribute whose \nvalue is to be selected by the {test} expression is in a different case in the \nXML document.\n          In both cases, the alternative type should not be selected.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"elem1\" type=\"tns:anySimpleType\"\n\t\t\t\t\tmaxOccurs=\"5\">\n\t\t\t\t\t<xs:alternative test=\"@type='float'\" type=\"tns:floatType\" />\n\t\t\t\t\t<xs:alternative test=\"@type='double'\" type=\"tns:doubleType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"anySimpleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:anySimpleType\">\n\t\t\t\t<xs:attribute name=\"type\" type=\"xs:string\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"floatType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:anySimpleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:float\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"doubleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:anySimpleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:double\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v04/s3_12v04i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v04.xsd\">\n\n\t<!-- 1st type alternative selected: xs:float -->\n\t<elem1 type=\"float\">1E104</elem1>\n\n\t<!-- 2nd type alternative selected: xs:double -->\n\t<elem1 type=\"double\">1E971</elem1>\n\n</tns:root>\n\n<!-- \n\t\nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          For the first alternative type, the attribute whose value is to be \nselected by the alternative type's {test} expression is of type string.\n          The attribute value in the XML document contains a trailing space and \nwill not normalized and selected by the alternate type. \n          For the second alternative type, the case of the attribute whose \nvalue is to be selected by the {test} expression is in a different case in the \nXML document.\n          In both cases, the alternative type should not be selected.\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "VC/vc_007",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test4.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test4.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n\t\n\t<xs:element name=\"test\" type=\"xs:positiveInteger\">\n       <xs:alternative test=\"@v2 cast as xs:boolean\" type=\"TEST_V2\" vc:minversion=\"1.0\" />\n\t   <xs:alternative type=\"xs:error\" vc:minversion=\"1.0\" />\n    </xs:element>\n\t\n\t<xs:complexType name=\"TEST_V2\" vc:minversion=\"1.0\">\n\t  <xs:simpleContent>\n\t    <xs:extension base=\"xs:positiveInteger\">\t\t  \n\t\t  <xs:attribute name=\"v2\" type=\"xs:boolean\" />\n\t\t  <xs:assert test=\"$value mod 2 = 0\" />\n\t\t</xs:extension>\n\t  </xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc_007/vc_007_2",
+        "instance": "<test v2=\"true\">301</test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc_007/vc_007_3",
+        "instance": "<test v2=\"true\">300</test>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CTA/cta0008",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/CTA/cta0008.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n        elementFormDefault=\"qualified\">\n        \n    <!-- Test case from Roger Costello. Inline type alternative. Bug 2787444 in Saxon 9.1 -->    \n\n    <xs:element name=\"Example\">\n        <xs:complexType>\n            <xs:sequence>\n                <xs:element name=\"Publication\" type=\"PublicationType\" maxOccurs=\"unbounded\">\n                    <xs:alternative test=\"@kind = 'book'\">\n                        <xs:complexType>\n                            <xs:complexContent>\n                                <xs:extension base=\"PublicationType\">\n                                    <xs:sequence>\n                                        <xs:element name=\"ISBN\" type=\"xs:string\"/>\n                                        <xs:element name=\"Publisher\" type=\"xs:string\"/>\n                                    </xs:sequence>\n                                </xs:extension>\n                            </xs:complexContent>\n                        </xs:complexType>\n                    </xs:alternative>\n                </xs:element>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:element>\n\n    <xs:complexType name=\"PublicationType\">\n        <xs:sequence>\n            <xs:element name=\"Title\" type=\"xs:string\"/>\n            <xs:element name=\"Author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n            <xs:element name=\"Date\" type=\"xs:gYear\"/>\n        </xs:sequence>\n        <xs:attribute name=\"kind\" type=\"xs:string\" />\n    </xs:complexType>\n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "CTA/cta0008/cta0008.n01",
+        "instance": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Example>\n\n        <Publication kind=\"book\">\n            <Title>Illusions The Adventures of a Reluctant Messiah</Title>\n            <Author>Richard Bach</Author>\n            <Date>1977</Date>\n            <ISBN>0-440-34319-4</ISBN>\n            <Publisher>Dell Publishing Co.</Publisher>\n        </Publication>\n\n        <Publication kind=\"magazine\">\n            <Title>Natural Health</Title>\n            <Date>1999</Date>\n        </Publication>\n\n        <Publication kind=\"CD\">\n            <Title>Time to Say Goodbye</Title>\n            <Author>Sarah Brightman</Author>\n            <Date>1997</Date>\n            <ISBN>0-440-34319-4</ISBN>\n            <Publisher>Dell Publishing Co.</Publisher>\n        </Publication>\n        \n</Example>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "CTA/cta0008/cta0008.v01",
+        "instance": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Example>\n\n        <Publication kind=\"book\">\n            <Title>Illusions The Adventures of a Reluctant Messiah</Title>\n            <Author>Richard Bach</Author>\n            <Date>1977</Date>\n            <ISBN>0-440-34319-4</ISBN>\n            <Publisher>Dell Publishing Co.</Publisher>\n        </Publication>\n\n        <Publication kind=\"magazine\">\n            <Title>Natural Health</Title>\n            <Date>1999</Date>\n        </Publication>\n\n        <Publication kind=\"CD\">\n            <Title>Time to Say Goodbye</Title>\n            <Author>Sarah Brightman</Author>\n            <Date>1997</Date>\n        </Publication>\n        \n</Example>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii02",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_12/s3_12ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_12/s3_12ii02.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" xmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n<!-- \nTest Case Type: Instance invalid test\nDescription   : The type alternative is selects an invalid element using comparator operators.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"person\" type=\"tns:ctBase\" maxOccurs=\"unbounded\">\n\t\t\t\t\t<xs:alternative test=\"@numberOfChildren &lt; 5 and @numberOfChildren &gt; 0\" type=\"tns:ctAlt1\" />\n\t\t\t\t\t<xs:alternative test=\"@numberOfChildren = 0\" type=\"tns:ctAlt2\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"ctBase\">\n\t    <xs:sequence>\n           <xs:element name=\"child\" minOccurs=\"0\" maxOccurs=\"unbounded\" type=\"tns:childTypeBase\"/>\n\t    </xs:sequence>\n\t    <xs:attribute name=\"numberOfChildren\" type=\"xs:int\" />\n\t</xs:complexType>\n\t\n\n\t<xs:complexType name=\"ctAlt1\">\n\t    <xs:complexContent>\n\t      <xs:restriction base=\"tns:ctBase\">\n\t      \t    <xs:sequence>\n                    <xs:element name=\"child\" maxOccurs=\"unbounded\" type=\"tns:childTypeDerived\"/>\t    \n\t            </xs:sequence>\n\t            <xs:attribute name=\"numberOfChildren\" type=\"xs:int\" />\n\t      </xs:restriction>\n\t    </xs:complexContent>\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"ctAlt2\">\n\t    <xs:complexContent>\n\t      <xs:restriction base=\"tns:ctBase\">\n\t            <xs:attribute name=\"numberOfChildren\" type=\"xs:int\" />\n\t      </xs:restriction>\n\t    </xs:complexContent>\n\t</xs:complexType>\n\n   <xs:complexType name=\"childTypeBase\">\n       <xs:attribute name=\"name\" type=\"xs:string\" />\n\t   <xs:attribute name=\"DOB\" type=\"xs:anySimpleType\" />\n   </xs:complexType>\n   \n   <xs:complexType name=\"childTypeDerived\">\n       <xs:complexContent>\n       <xs:restriction base=\"tns:childTypeBase\">\n          <xs:attribute name=\"name\" type=\"xs:string\" />\n\t      <xs:attribute name=\"DOB\" type=\"xs:date\" />\n       </xs:restriction>\n       </xs:complexContent>\n   </xs:complexType>\n                    \t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12ii02/s3_12ii02i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12ii02.xsd\">\n\n\t<person numberOfChildren=\"2\">\n\t   <child name=\"C1\" DOB=\"2007-10-10\"/>\n\t   <child name=\"C2\" DOB=\"2003-01-02\"/>\n\t</person>\n\n\t<person numberOfChildren=\"6\">\n\t   <child name=\"C1\" DOB=\"01/01/2000\"/>\n\t</person>\n\n\t<person numberOfChildren=\"0\">\n\t   <!--  INVALID: content must be empty -->\n\t   <child name=\"C1\" DOB=\"01/01/2000\"/>\n\t</person>\n\t\n</tns:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : The type alternative is selects an invalid element using comparator operators.\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "CTA/typeAlternatives_001",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/type-alternatives/test1.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n    <xs:element name=\"shapes\">\n\t   <xs:complexType>\n         <xs:sequence>\n\t\t   <xs:element name=\"polygon\" type=\"Triangular\" maxOccurs=\"unbounded\">\n\t\t     <xs:alternative test=\"@kind = 'square' or @kind = 'rectangle'\" type=\"Quadrilateral\" />\n\t\t   </xs:element>\n\t\t </xs:sequence>\t\t \n       </xs:complexType>\t   \n    </xs:element>\n\n    <xs:complexType name=\"Triangular\">\n       <xs:sequence>\n\t\t <xs:element name=\"a\" type=\"xs:positiveInteger\" />\n\t\t <xs:element name=\"b\" type=\"xs:positiveInteger\" />\n\t\t <xs:element name=\"c\" type=\"xs:positiveInteger\" />\n\t   </xs:sequence>\n       <xs:attribute name=\"kind\" type=\"xs:string\" use=\"required\" />\t   \n    </xs:complexType>\n\n    <xs:complexType name=\"Quadrilateral\">\n       <xs:complexContent>\n         <xs:extension base=\"Triangular\">\n           <xs:sequence>\n\t\t     <xs:element name=\"d\" type=\"xs:positiveInteger\" />\n\t       </xs:sequence>\n\t\t   <xs:assert test=\"if (@kind = 'square') then (a = b and b = c and c = d) else true()\" />\n\t\t   <xs:assert test=\"if (@kind = 'rectangle') then (a = c and b = d) else true()\" />\n         </xs:extension>\n       </xs:complexContent>\n    </xs:complexType>\n\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "CTA/typeAlternatives_001/typeAlternatives_001_2",
+        "instance": "<shapes>\n  <polygon kind=\"square\">\n    <a>10</a>  \n    <b>10</b>\n    <c>10</c>\n    <d>10</d>\n  </polygon>\n  <polygon kind=\"rectangle\">\n    <a>10</a>  \n    <b>8</b>\n    <c>10</c>\n    <d>8</d>\n  </polygon>\n  <polygon kind=\"triangle\">\n    <a>5</a>  \n    <b>10</b>\n    <c>15</c>\n  </polygon>\n</shapes>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12ii03",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_12/s3_12ii03.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_12/s3_12ii03.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Instance invalid test\nDescription   : the type alternative is selects an invalid element using constructor functions and comparator operators.\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t<xs:alternative test=\"xs:float(@length) > xs:float(@width)\" type=\"ns:rectType\" />\n\t\t\t\t\t<xs:alternative test=\"xs:float(@length) = xs:float(@width)\" type=\"ns:squareType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12ii03/s3_12ii03i",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12ii03.xsd\">\n   <dimension length=\"1.0\" width=\"1\">lrectangle</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">square</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : the type alternative is selects an invalid element using constructor functions and comparator operators.\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "PopenContent/s3_4_1v09",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_4_1/s3_4_1v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_4_1/s3_4_1v09.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   : Tests derivation by restriction with openContent mode interleave in base type\n-->\n\n<complexType name=\"c\">\n <openContent mode=\"interleave\">\n  <any processContents=\"lax\"/>\n </openContent>\n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n </all>\n</complexType>\n\n<complexType name=\"d\">\n <complexContent>\n  <restriction base=\"a:c\">\n   <all>\n    <element name=\"x\" type=\"integer\"/> \n    <element name=\"y\" type=\"integer\"/>\n   </all>\n  </restriction>\n </complexContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:d\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n "
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1v09/s3_4_1v09i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1v09.xsd\">\n <p>\n  <x>1</x>\n  <y>2</y>\n </p>\n</a:root>\n<!-- \nTest Case Type: Valid test\nDescription   : Tests derivation by restriction with openContent mode interleave in base type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "PopenContent/s3_4_1v07",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_4_1/s3_4_1v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_4_1/s3_4_1v07.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\"/>\n </openContent>\n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n </all>\n</complexType>\n\n<complexType name=\"d\">\n <complexContent>\n  <extension base=\"a:c\">\n   <openContent mode=\"suffix\">\n    <any processContents=\"lax\"/>\n   </openContent>\n   <all>\n    <element name=\"z\" type=\"integer\"/> \n   </all>\n  </extension>\n </complexContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:d\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n "
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1v07/s3_4_1v07i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1v07.xsd\">\n <p>\n  <x>1</x>\n  <y>2</y>\n  <z>0</z>\n  <asd>asd</asd>\n </p>\n</a:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open008",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open008.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"interleave\" within an xs:all content model -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:openContent mode=\"interleave\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open008/open008.n1.xml",
+        "instance": "<doc>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <c/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://closed.com/\">42</extra>\n  <a/>  \n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open008/open008.v2.xml",
+        "instance": "<doc>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <c/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "PopenContent/s3_4_1ii01",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : 3.4.4.3 Element Sequence Locally valid (Complex Content) Validation rule\n     2. <openContent>.mode = suffix BUT wildcard inserted in front of and in between CT group particles \n-->\n\n\n<defaultOpenContent mode=\"suffix\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any/>\n </openContent>\n <sequence>\n  <element name=\"a\" type=\"integer\"/>\n  <element name=\"b\" type=\"integer\"/>\n </sequence>\n</complexType>\n\n<complexType name=\"d\">\n <all>\n  <element name=\"m\" type=\"integer\"/>\n  <element name=\"n\" type=\"integer\"/>\n </all>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n   <element name=\"o\" type=\"a:c\"/>\n   <element name=\"i\" type=\"a:d\"/>\t<!-- tests defaultOpenContent -->\n   <element name=\"u\" type=\"a:d\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii01/s3_4_1ii01i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii01.xsd\">\n <p>\n  <a>1</a>\n  <c>h</c>\t<!-- wildcard inserted in between -->\n  <b>1</b>\n </p>\n <o>\n  <c>h</c>\t<!-- wildcard inserted in front -->\n  <a>1</a>\n  <b>1</b>\n </o>\n <i>\n  <n>1</n>\n  <a>h</a>\t<!-- wildcard inserted in between -->\n  <m>1</m>\n </i>\n <u>\n  <a>h</a>\t<!-- wildcard inserted in front -->\n  <m>1</m>  \n </u>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : 3.4.4.3 Element Sequence Locally valid (Complex Content) Validation rule\n     2. <openContent>.mode = suffix BUT wildcard inserted in front of and in between CT group particles \n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "PopenContent/s3_4_1ii03",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n<defaultOpenContent mode=\"interleave\" appliesToEmpty=\"false\">\n <any processContents=\"lax\" namespace=\"b\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any/>\n </openContent>\n <sequence>\n  <element name=\"a\" type=\"integer\"/>\n  <element name=\"b\" type=\"integer\"/>\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii03/s3_4_1ii03i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii03.xsd\">\n <p>\n  <a>1</a>\n  <c>asd</c>\t<!-- wildcard elem c would be valid is located after <b> -->\n  <b>1</b>\n </p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open027",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open027.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open027.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:extension base=\"B\">\n        <xs:sequence>\n          <xs:element name=\"d\" minOccurs=\"0\"/>\n        </xs:sequence>\n      </xs:extension>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open027/open027.n1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <d/> \n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open027/open027.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n  <c/>\n  <d/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idL059",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idL059.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idL059.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idL059/idL059.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"myNS.tempuri.org idL059.xsd\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:t>\r\n\t\t<myNS:row> 1 </myNS:row>\r\n\t</myNS:t>\r\n\t<myNS:t>\r\n\t\t<myNS:row> 2 </myNS:row>\r\n\t</myNS:t>\r\n\t<myNS:t>\r\n\t\t<myNS:row> 11 </myNS:row>\r\n\t</myNS:t>\r\n\t<myNS:kid> 1 </myNS:kid>\r\n\t<myNS:kid> 2 </myNS:kid>\r\n\t<myNS:kid> 11 </myNS:kid>\r\n</myNS:root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Id/id044",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id044.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Id/id044.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nUse @ref on a keyref constraint\n\n-->\n\n<xs:schema\n  xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"http://id044.ly/\"\n  elementFormDefault=\"qualified\"\n  xmlns:s=\"http://id044.ly/\">\n\n  <xs:element name=\"doc\">\n      <xs:complexType>\n          <xs:choice maxOccurs=\"unbounded\">\n              <xs:element name=\"chap\" type=\"s:chap\">\n                <xs:key name=\"unique-clause\">\n                    <xs:selector xpath=\"s:section\"/>\n                    <xs:field xpath=\"@nr\"/>\n                </xs:key>\n                <xs:keyref refer=\"s:unique-clause\" name=\"unique-clause-ref\">\n                    <xs:selector xpath=\"s:section\"/>\n                    <xs:field xpath=\"@ref\"/>\n                </xs:keyref>\n              </xs:element>  \n              <xs:element name=\"appx\" type=\"s:chap\">\n                <xs:key ref=\"s:unique-clause\"/>\n                <xs:keyref ref=\"s:unique-clause-ref\"/>\n              </xs:element>\n          </xs:choice>\n      </xs:complexType>\n  </xs:element>\n  \n  <xs:complexType name=\"chap\">\n        <xs:sequence maxOccurs=\"unbounded\">\n            <xs:element name=\"section\">\n                <xs:complexType>\n                    <xs:simpleContent>\n                        <xs:extension base=\"xs:string\">\n                            <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n                            <xs:attribute name=\"ref\" type=\"xs:decimal\" use=\"optional\"/>\n                        </xs:extension>\n                    </xs:simpleContent>\n                </xs:complexType>\n            </xs:element>\n        </xs:sequence>\n  </xs:complexType>\n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Id/id044/id044.n01.xml",
+        "instance": "<doc xmlns=\"http://id044.ly/\">\n  <chap>\n    <section nr=\"1\" ref=\"4\"/>\n    <section nr=\"2\" ref=\"3\"/>\n    <section nr=\"3\" ref=\"2\"/>\n    <section nr=\"4\" ref=\"92\"/>\n  </chap>\n  <appx>\n    <section nr=\"1\" ref=\"1\"/>\n    <section nr=\"2\" ref=\"2\"/>\n    <section nr=\"3\" ref=\"3\"/>\n    <section nr=\"4\" ref=\"4\"/>\n  </appx>\n</doc>\n  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Id/id044/id044.v01.xml",
+        "instance": "<doc xmlns=\"http://id044.ly/\">\n  <chap>\n    <section nr=\"1\" ref=\"4\"/>\n    <section nr=\"2\" ref=\"3\"/>\n    <section nr=\"3\" ref=\"2\"/>\n    <section nr=\"4\" ref=\"1\"/>\n  </chap>\n  <appx>\n    <section nr=\"1\" ref=\"1\"/>\n    <section nr=\"2\" ref=\"2\"/>\n    <section nr=\"3\" ref=\"3\"/>\n    <section nr=\"4\" ref=\"4\"/>\n  </appx>\n</doc>\n  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v05",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v05.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_11_2/s3_11_2v05.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Valid test\nDescription   : key/keyref selection expressions_1\n-->\n\t\n   <complexType name=\"DeptType\">\n            <sequence>\n                  <element name=\"Deptno\" type=\"int\"/>\n                  <element name=\"Dname\" type=\"string\"/>\n                  <element name=\"Loc\" type=\"string\"/>\n            </sequence>\n    </complexType>\n\t\n\t<complexType name=\"EmployeeType\">\n            <sequence>\n                  <element name=\"Empno\" type=\"int\"/>\n                  <element name=\"Ename\" type=\"string\"/>\n                  <element name=\"Sal\" type=\"float\"/>\n                  <element name=\"Deptno\" type=\"int\"/>\n            </sequence>\n    </complexType>\n      \n\t<element name=\"root\">\n            <complexType>\n                  <sequence>\n                        <element name=\"dept\" type=\"a:DeptType\" maxOccurs=\"unbounded\"/>\n                        <element name=\"Employee\" type=\"a:EmployeeType\" maxOccurs=\"unbounded\"/>\n                  </sequence>\n            </complexType>\n            <key name=\"PK_Dept_Deptno\">\n                  <selector xpath=\".//a:dept\"/>\n                  <field xpath=\"a:Deptno\"/>\n            </key>\n            <key name=\"PK_Employee_Empno\">\n                  <selector xpath=\".//a:Employee\"/>\n                  <field xpath=\"a:Empno\"/>\n            </key>\n            <keyref name=\"FK_deptEmployee\" refer=\"a:PK_Dept_Deptno\">\n                  <selector xpath=\".//a:Employee\"/>\n                  <field xpath=\"a:Deptno\"/>\n            </keyref>\n      </element>\n\n\n\n\n</schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v05/s3_11_2v05i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2v05.xsd\">\n\t  <dept>\n            <Deptno>10</Deptno>\n            <Dname>Accounting</Dname>\n            <Loc>Dallas</Loc>\n      </dept>\n      <dept>\n            <Deptno>20</Deptno>\n            <Dname>Production</Dname>\n            <Loc>New York</Loc>\n      </dept>\n      <Employee>\n            <Empno>1001</Empno>\n            <Ename>Jag</Ename>\n            <Sal>2500</Sal>\n            <Deptno>10</Deptno>\n      </Employee>\n      <Employee>\n            <Empno>1002</Empno>\n            <Ename>Win</Ename>\n            <Sal>2600</Sal>\n            <Deptno>20</Deptno>\n      </Employee>\n</root>\n\n<!--\nTest Case Type: Valid test\nDescription   : key/keyref selection expressions_1\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idL062",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idL062.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idL062.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idL062/idL062.i",
+        "instance": "<?xml version=\"1.0\"?>\r\n<myNS:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"myNS.tempuri.org idL062.xsd\" xmlns:myNS=\"myNS.tempuri.org\">\r\n\t<myNS:t>\r\n\t\t<myNS:row> 1 </myNS:row>\r\n\t</myNS:t>\r\n\t<myNS:t>\r\n\t\t<myNS:row> 2 </myNS:row>\r\n\t</myNS:t>\r\n\t<myNS:t>\r\n\t\t<myNS:row> 1a </myNS:row>\r\n\t</myNS:t>\r\n\t<myNS:kid> 1 </myNS:kid>\r\n\t<myNS:kid> 2 </myNS:kid>\r\n\t<myNS:kid> 11 </myNS:kid>\r\n</myNS:root>\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "ElemDecl/idconstrdefs00204m",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)idConstrDefs00204m.xsd\n   generated from: @(#)idConstrDefs00204m.jmpp\t1.3 02/11/15\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/identityConstraintDefs\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/identityConstraintDefs\">\n\n  <xsd:element name=\"root\">\n      <xsd:complexType>\n          <xsd:sequence maxOccurs=\"unbounded\">\n              <xsd:element name=\"person\">\n                  <xsd:complexType>\n                       <xsd:simpleContent>\n                            <xsd:extension base=\"xsd:string\">\n                                 <xsd:attribute name=\"parent\" type=\"xsd:string\" use=\"optional\"/>\n                            </xsd:extension>\n                       </xsd:simpleContent>\n                  </xsd:complexType>\n              </xsd:element>\n          </xsd:sequence>\n      </xsd:complexType>\n      <xsd:key name=\"KEY\">\n          <xsd:selector xpath=\"./person\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n      <xsd:keyref name=\"KEYREF\" refer=\"KEY\">\n          <xsd:selector xpath=\"./person\"/>\n          <xsd:field xpath=\"@parent\"/>\n      </xsd:keyref>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "ElemDecl/idconstrdefs00204m/idConstrDefs00204m1_n",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)idConstrDefs00204m1_n.xml\n   generated from: @(#)idConstrDefs00204m.jmpp\t1.3 02/11/15\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/identityConstraintDefs\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/identityConstraintDefs idConstrDefs00204m.xsd\">\n\n  <person>William Smith</person>\n\n<!-- Positive variant begin - -\n  <person parent=\"William Smith\">John Smith</person>\n - - Positive variant end   -->\n<!-- Negative variant begin -->\n  <person parent=\"Will Smith\">John Smith</person>\n<!-- Negative variant end   -->\n\n</test:root>\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "ElemDecl/idconstrdefs00204m/idConstrDefs00204m1_p",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)idConstrDefs00204m1_p.xml\n   generated from: @(#)idConstrDefs00204m.jmpp\t1.3 02/11/15\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/identityConstraintDefs\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/identityConstraintDefs idConstrDefs00204m.xsd\">\n\n  <person>William Smith</person>\n\n<!-- Positive variant begin -->\n  <person parent=\"William Smith\">John Smith</person>\n<!-- Positive variant end   -->\n<!-- Negative variant begin - -\n  <person parent=\"Will Smith\">John Smith</person>\n - - Negative variant end   -->\n\n</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idH018",
+    "stage": "followup61-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH018.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idH018.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:keyref id=\"foo123a\" name=\"krt\" refer=\"kt\">\r\n\t\t\t<xsd:selector xpath=\".//t\"/>\r\n\t\t\t<xsd:field xpath=\"@row\"/>\r\n\t\t\t<xsd:field xpath=\"@col\"/>\r\n\t\t</xsd:keyref>\r\n\t\t<xsd:key id=\"foo123\" name=\"kt\">\r\n\t\t\t<xsd:selector xpath=\".//t\"/>\r\n\t\t\t<xsd:field xpath=\"@row\"/>\r\n\t\t\t<xsd:field xpath=\"@col\"/>\r\n\t\t</xsd:key>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"row\" type=\"xsd:string\"/>\r\n\t\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idH018/idH018.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idH018.xsd\">\r\n\t<t col=\"1\" row=\"1\"/>\r\n\t<t col=\"1\" row=\"2\"/>\r\n\t<t col=\"2\" row=\"1\"/>\r\n\t<t col=\"2\" row=\"2\"/>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

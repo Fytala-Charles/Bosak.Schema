@@ -1,3 +1,7 @@
+## Regression coverage and prerelease review - 15 December 2026
+
+The 43 original Delivery 49 cases now run alongside the 35 earlier regression cases. A separate 37-case sample has four matches and 33 unsupported cases. No implementation status changed. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
 ## Mixed content and XML group overrides - 15 December 2026
 
 The original over030 document now matches on both sessions. This completes the independent 43-case sample, including all eleven override instances. Broader XSD 1.1 support and publication remain separate work. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)

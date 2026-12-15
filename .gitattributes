@@ -514,3 +514,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/IMPORTED-OVERRIDE-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/RECURSIVE-ID-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/MIXED-GROUP-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/FOLLOWUP61-*.json -text whitespace=cr-at-eol

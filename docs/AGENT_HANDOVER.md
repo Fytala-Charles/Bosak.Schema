@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.61` on `feature/inline-lax-suffix` uses base `f1c38792f11624bd0542031209214ba47e1b46b5` with test and evidence changes only. All 33,911 source tests and 31,488 overlapping package tests passed. Both regression suites are green. Keep all 37 new cases frozen. Investigate the over010 date assertion pair first and record specification pins before implementation. Signed beta.11 remains the baseline. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
+## Mixed group checkpoint
+
 Unpublished `0.56.0-beta.11.60` on `feature/inline-lax-suffix` uses base `2abdacdf0f61cddf5706c722dbf1cd36424b5ec7` plus the mixed group changes. Both sessions match all 43 original cases. All 33,867 source tests and 31,444 overlapping package tests passed. Local release workflow checks passed. Preserve the independent sample as a regression set and select new cases before drawing wider conclusions. Signed beta.11 remains the publication baseline. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
 
 ## Recursive ID checkpoint

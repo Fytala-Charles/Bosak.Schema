@@ -1,0 +1,905 @@
+{
+  "revision": "7bc3365c652a322f3d762021b3879eb92dae7e30",
+  "configurationTokens": [
+    "1.1",
+    "xml-1.0",
+    "xml-1.0-5e"
+  ],
+  "selection": "At most six distinct groups per stratum, ordered by tracked feature count and salted stable hash, with one accepted instance per validity per group. Exclude prior groups and schema or instance Git blobs across seven samples.",
+  "strata": [
+    {
+      "feature": "override",
+      "eligibleGroups": 4,
+      "chosenGroups": 4
+    },
+    {
+      "feature": "assertion",
+      "eligibleGroups": 28,
+      "chosenGroups": 6
+    },
+    {
+      "feature": "alternative",
+      "eligibleGroups": 28,
+      "chosenGroups": 6
+    },
+    {
+      "feature": "openContent",
+      "eligibleGroups": 20,
+      "chosenGroups": 6
+    },
+    {
+      "feature": "keyref",
+      "eligibleGroups": 80,
+      "chosenGroups": 6
+    }
+  ],
+  "cases": [
+    {
+      "id": "Override/over007/over007.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "instance": "saxonData/Override/over007.n01.xml",
+      "metadata": "saxonMeta/Override.testSet",
+      "schema": "saxonData/Override/over007.xsd",
+      "documents": [
+        "saxonData/Override/over007.xsd",
+        "saxonData/Override/over007a.xsd"
+      ],
+      "features": [
+        "override"
+      ]
+    },
+    {
+      "id": "Override/over005/over005.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "instance": "saxonData/Override/over005.n01.xml",
+      "metadata": "saxonMeta/Override.testSet",
+      "schema": "saxonData/Override/over005.xsd",
+      "documents": [
+        "saxonData/Override/over005.xsd",
+        "saxonData/Override/over005a.xsd"
+      ],
+      "features": [
+        "override"
+      ]
+    },
+    {
+      "id": "Override/over005/over005.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "instance": "saxonData/Override/over005.v01.xml",
+      "metadata": "saxonMeta/Override.testSet",
+      "schema": "saxonData/Override/over005.xsd",
+      "documents": [
+        "saxonData/Override/over005.xsd",
+        "saxonData/Override/over005a.xsd"
+      ],
+      "features": [
+        "override"
+      ]
+    },
+    {
+      "id": "Override/over001/over001.n02.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "instance": "saxonData/Override/over001.n02.xml",
+      "metadata": "saxonMeta/Override.testSet",
+      "schema": "saxonData/Override/over001.xsd",
+      "documents": [
+        "saxonData/Override/over001.xsd",
+        "saxonData/Override/over001a.xsd"
+      ],
+      "features": [
+        "override"
+      ]
+    },
+    {
+      "id": "Override/over010/over010.n01.xml",
+      "feature": "override",
+      "expected": "invalid",
+      "instance": "saxonData/Override/over010.n01.xml",
+      "metadata": "saxonMeta/Override.testSet",
+      "schema": "saxonData/Override/over010.xsd",
+      "documents": [
+        "saxonData/Override/over010.xsd",
+        "saxonData/Override/over010a.xsd"
+      ],
+      "features": [
+        "assertion",
+        "override"
+      ]
+    },
+    {
+      "id": "Override/over010/over010.v01.xml",
+      "feature": "override",
+      "expected": "valid",
+      "instance": "saxonData/Override/over010.v01.xml",
+      "metadata": "saxonMeta/Override.testSet",
+      "schema": "saxonData/Override/over010.xsd",
+      "documents": [
+        "saxonData/Override/over010.xsd",
+        "saxonData/Override/over010a.xsd"
+      ],
+      "features": [
+        "assertion",
+        "override"
+      ]
+    },
+    {
+      "id": "assertion/d4_3_15ii24/d4_3_15ii24i",
+      "feature": "assertion",
+      "expected": "invalid",
+      "instance": "ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xml",
+      "metadata": "ibmMeta/assertion.testSet",
+      "schema": "ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xsd",
+      "documents": [
+        "ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "assertion/d4_3_15ii22/d4_3_15ii22i",
+      "feature": "assertion",
+      "expected": "invalid",
+      "instance": "ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xml",
+      "metadata": "ibmMeta/assertion.testSet",
+      "schema": "ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xsd",
+      "documents": [
+        "ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "Assert/assert_005/assert_005_2",
+      "feature": "assertion",
+      "expected": "valid",
+      "instance": "ibmData/mixed/assertions/test5.xml",
+      "metadata": "ibmMeta/assert.testSet",
+      "schema": "ibmData/mixed/assertions/test5.xsd",
+      "documents": [
+        "ibmData/mixed/assertions/test5.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "Assert/assert_013/assert_013_2",
+      "feature": "assertion",
+      "expected": "valid",
+      "instance": "ibmData/mixed/assertions/test13.xml",
+      "metadata": "ibmMeta/assert.testSet",
+      "schema": "ibmData/mixed/assertions/test13.xsd",
+      "documents": [
+        "ibmData/mixed/assertions/test13.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "assertion/d4_3_15v26/d4_3_15v26i",
+      "feature": "assertion",
+      "expected": "valid",
+      "instance": "ibmData/valid/D4_3_15/d4_3_15v26.xml",
+      "metadata": "ibmMeta/assertion.testSet",
+      "schema": "ibmData/valid/D4_3_15/d4_3_15v26.xsd",
+      "documents": [
+        "ibmData/valid/D4_3_15/d4_3_15v26.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "Assert/assert-simple006/assert-simple006.n1.xml",
+      "feature": "assertion",
+      "expected": "invalid",
+      "instance": "saxonData/Assert/assert-simple006.n1.xml",
+      "metadata": "saxonMeta/Assert.testSet",
+      "schema": "saxonData/Assert/assert-simple006.xsd",
+      "documents": [
+        "saxonData/Assert/assert-simple006.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "Assert/assert-simple006/assert-simple006.v1.xml",
+      "feature": "assertion",
+      "expected": "valid",
+      "instance": "saxonData/Assert/assert-simple006.v1.xml",
+      "metadata": "saxonMeta/Assert.testSet",
+      "schema": "saxonData/Assert/assert-simple006.xsd",
+      "documents": [
+        "saxonData/Assert/assert-simple006.xsd"
+      ],
+      "features": [
+        "assertion"
+      ]
+    },
+    {
+      "id": "TypeAlternativeTests/s3_12v04/s3_12v04i",
+      "feature": "alternative",
+      "expected": "valid",
+      "instance": "ibmData/valid/S3_12/s3_12v04.xml",
+      "metadata": "ibmMeta/typeAlternatives.testSet",
+      "schema": "ibmData/valid/S3_12/s3_12v04.xsd",
+      "documents": [
+        "ibmData/valid/S3_12/s3_12v04.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "VC/vc_007/vc_007_2",
+      "feature": "alternative",
+      "expected": "invalid",
+      "instance": "ibmData/mixed/VC/test4_1.xml",
+      "metadata": "ibmMeta/vc.testSet",
+      "schema": "ibmData/mixed/VC/test4.xsd",
+      "documents": [
+        "ibmData/mixed/VC/test4.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "VC/vc_007/vc_007_3",
+      "feature": "alternative",
+      "expected": "valid",
+      "instance": "ibmData/mixed/VC/test4_2.xml",
+      "metadata": "ibmMeta/vc.testSet",
+      "schema": "ibmData/mixed/VC/test4.xsd",
+      "documents": [
+        "ibmData/mixed/VC/test4.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "CTA/cta0008/cta0008.n01",
+      "feature": "alternative",
+      "expected": "invalid",
+      "instance": "saxonData/CTA/cta0008.n01.xml",
+      "metadata": "saxonMeta/CTA.testSet",
+      "schema": "saxonData/CTA/cta0008.xsd",
+      "documents": [
+        "saxonData/CTA/cta0008.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "CTA/cta0008/cta0008.v01",
+      "feature": "alternative",
+      "expected": "valid",
+      "instance": "saxonData/CTA/cta0008.v01.xml",
+      "metadata": "saxonMeta/CTA.testSet",
+      "schema": "saxonData/CTA/cta0008.xsd",
+      "documents": [
+        "saxonData/CTA/cta0008.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "TypeAlternativeTests/s3_12ii02/s3_12ii02i",
+      "feature": "alternative",
+      "expected": "invalid",
+      "instance": "ibmData/instance_invalid/S3_12/s3_12ii02.xml",
+      "metadata": "ibmMeta/typeAlternatives.testSet",
+      "schema": "ibmData/instance_invalid/S3_12/s3_12ii02.xsd",
+      "documents": [
+        "ibmData/instance_invalid/S3_12/s3_12ii02.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "CTA/typeAlternatives_001/typeAlternatives_001_2",
+      "feature": "alternative",
+      "expected": "valid",
+      "instance": "ibmData/mixed/type-alternatives/test1.xml",
+      "metadata": "ibmMeta/typeAlternativesMixed.testSet",
+      "schema": "ibmData/mixed/type-alternatives/test1.xsd",
+      "documents": [
+        "ibmData/mixed/type-alternatives/test1.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "TypeAlternativeTests/s3_12ii03/s3_12ii03i",
+      "feature": "alternative",
+      "expected": "invalid",
+      "instance": "ibmData/instance_invalid/S3_12/s3_12ii03.xml",
+      "metadata": "ibmMeta/typeAlternatives.testSet",
+      "schema": "ibmData/instance_invalid/S3_12/s3_12ii03.xsd",
+      "documents": [
+        "ibmData/instance_invalid/S3_12/s3_12ii03.xsd"
+      ],
+      "features": [
+        "alternative"
+      ]
+    },
+    {
+      "id": "PopenContent/s3_4_1v09/s3_4_1v09i",
+      "feature": "openContent",
+      "expected": "valid",
+      "instance": "ibmData/valid/S3_4_1/s3_4_1v09.xml",
+      "metadata": "ibmMeta/openContent.testSet",
+      "schema": "ibmData/valid/S3_4_1/s3_4_1v09.xsd",
+      "documents": [
+        "ibmData/valid/S3_4_1/s3_4_1v09.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "PopenContent/s3_4_1v07/s3_4_1v07i",
+      "feature": "openContent",
+      "expected": "valid",
+      "instance": "ibmData/valid/S3_4_1/s3_4_1v07.xml",
+      "metadata": "ibmMeta/openContent.testSet",
+      "schema": "ibmData/valid/S3_4_1/s3_4_1v07.xsd",
+      "documents": [
+        "ibmData/valid/S3_4_1/s3_4_1v07.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "Open/open008/open008.n1.xml",
+      "feature": "openContent",
+      "expected": "invalid",
+      "instance": "saxonData/Open/open008.n1.xml",
+      "metadata": "saxonMeta/Open.testSet",
+      "schema": "saxonData/Open/open008.xsd",
+      "documents": [
+        "saxonData/Open/open008.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "Open/open008/open008.v2.xml",
+      "feature": "openContent",
+      "expected": "valid",
+      "instance": "saxonData/Open/open008.v2.xml",
+      "metadata": "saxonMeta/Open.testSet",
+      "schema": "saxonData/Open/open008.xsd",
+      "documents": [
+        "saxonData/Open/open008.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "PopenContent/s3_4_1ii01/s3_4_1ii01i",
+      "feature": "openContent",
+      "expected": "invalid",
+      "instance": "ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xml",
+      "metadata": "ibmMeta/openContent.testSet",
+      "schema": "ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xsd",
+      "documents": [
+        "ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "PopenContent/s3_4_1ii03/s3_4_1ii03i",
+      "feature": "openContent",
+      "expected": "invalid",
+      "instance": "ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xml",
+      "metadata": "ibmMeta/openContent.testSet",
+      "schema": "ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xsd",
+      "documents": [
+        "ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "Open/open027/open027.n1.xml",
+      "feature": "openContent",
+      "expected": "invalid",
+      "instance": "saxonData/Open/open027.n1.xml",
+      "metadata": "saxonMeta/Open.testSet",
+      "schema": "saxonData/Open/open027.xsd",
+      "documents": [
+        "saxonData/Open/open027.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "Open/open027/open027.v1.xml",
+      "feature": "openContent",
+      "expected": "valid",
+      "instance": "saxonData/Open/open027.v1.xml",
+      "metadata": "saxonMeta/Open.testSet",
+      "schema": "saxonData/Open/open027.xsd",
+      "documents": [
+        "saxonData/Open/open027.xsd"
+      ],
+      "features": [
+        "openContent"
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL059/idL059.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "instance": "msData/identityConstraint/idL059.xml",
+      "metadata": "msMeta/IdentityConstraint_w3c.xml",
+      "schema": "msData/identityConstraint/idL059.xsd",
+      "documents": [
+        "msData/identityConstraint/idL059.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "Id/id044/id044.n01.xml",
+      "feature": "keyref",
+      "expected": "invalid",
+      "instance": "saxonData/Id/id044.n01.xml",
+      "metadata": "saxonMeta/Id.testSet",
+      "schema": "saxonData/Id/id044.xsd",
+      "documents": [
+        "saxonData/Id/id044.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "Id/id044/id044.v01.xml",
+      "feature": "keyref",
+      "expected": "valid",
+      "instance": "saxonData/Id/id044.v01.xml",
+      "metadata": "saxonMeta/Id.testSet",
+      "schema": "saxonData/Id/id044.xsd",
+      "documents": [
+        "saxonData/Id/id044.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2v05/s3_11_2v05i",
+      "feature": "keyref",
+      "expected": "valid",
+      "instance": "ibmData/valid/S3_11_2/s3_11_2v05.xml",
+      "metadata": "ibmMeta/xpathDefaultNSonKeyKeyRefUnique.testSet",
+      "schema": "ibmData/valid/S3_11_2/s3_11_2v05.xsd",
+      "documents": [
+        "ibmData/valid/S3_11_2/s3_11_2v05.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idL062/idL062.i",
+      "feature": "keyref",
+      "expected": "invalid",
+      "instance": "msData/identityConstraint/idL062.xml",
+      "metadata": "msMeta/IdentityConstraint_w3c.xml",
+      "schema": "msData/identityConstraint/idL062.xsd",
+      "documents": [
+        "msData/identityConstraint/idL062.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "ElemDecl/idconstrdefs00204m/idConstrDefs00204m1_n",
+      "feature": "keyref",
+      "expected": "invalid",
+      "instance": "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m1_n.xml",
+      "metadata": "sunMeta/ElemDecl.testSet",
+      "schema": "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd",
+      "documents": [
+        "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "ElemDecl/idconstrdefs00204m/idConstrDefs00204m1_p",
+      "feature": "keyref",
+      "expected": "valid",
+      "instance": "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m1_p.xml",
+      "metadata": "sunMeta/ElemDecl.testSet",
+      "schema": "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd",
+      "documents": [
+        "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    },
+    {
+      "id": "MS-IdentityConstraint2006-07-15/idH018/idH018.v",
+      "feature": "keyref",
+      "expected": "valid",
+      "instance": "msData/identityConstraint/idH018.xml",
+      "metadata": "msMeta/IdentityConstraint_w3c.xml",
+      "schema": "msData/identityConstraint/idH018.xsd",
+      "documents": [
+        "msData/identityConstraint/idH018.xsd"
+      ],
+      "features": [
+        "keyref"
+      ]
+    }
+  ],
+  "skippedSchemaCandidates": {
+    "invalid schema XML or encoding": 24,
+    "non-local location": 21,
+    "missing local dependency": 10,
+    "catalog capacity": 2,
+    "non-canonical dependency URI": 2
+  },
+  "files": {
+    "ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xml": {
+      "gitBlobSha1": "e3067c6dbafa73bf38f3d209d747e2e3bdcacaa1",
+      "sha256": "e43b6e9450cc7b4ca1887e0d4cdf3fdafc97bd7cb929f73dcb3d4a3a5a269514"
+    },
+    "ibmData/instance_invalid/D4_3_15/d4_3_15ii22.xsd": {
+      "gitBlobSha1": "a897bd95ffa7e5f5328cbc32b6dbec5ab1ec2684",
+      "sha256": "3fcfbc093d0669dad7bc0c78b94cb32db105466288fcc18e7b4ab165a4359c52"
+    },
+    "ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xml": {
+      "gitBlobSha1": "22bbc55451a7e6e75ec67de11238e7324e524d6d",
+      "sha256": "a65b062529ceb9a11c7f4b0af89f6387ce0f4592f6a6dc5fa482a846526ac439"
+    },
+    "ibmData/instance_invalid/D4_3_15/d4_3_15ii24.xsd": {
+      "gitBlobSha1": "69f2387c4751b40b40a6cfbf9d192e2e6d665105",
+      "sha256": "8c5f87a57a1b46af033bcfe306feb51da18b33b61ec8d05824480a29b8cbd90f"
+    },
+    "ibmData/instance_invalid/S3_12/s3_12ii02.xml": {
+      "gitBlobSha1": "13c525ec62446016eb62c41773bc24d7f8b1e0b4",
+      "sha256": "6790525882ce29dfcfc2ff9356fa6842b9b4b6f9d701d45a27c678f51890edb3"
+    },
+    "ibmData/instance_invalid/S3_12/s3_12ii02.xsd": {
+      "gitBlobSha1": "fd472893f220727b462969daa4684600d72c4202",
+      "sha256": "276a33a5a1334e6688d8e08d5fdd899329c746a0119d6f6b564dcd6709bf581e"
+    },
+    "ibmData/instance_invalid/S3_12/s3_12ii03.xml": {
+      "gitBlobSha1": "be407b578b2ad94ebdd61883e7e29d6fc6db5703",
+      "sha256": "589fa1429bc1ae8bcb14e97fad113e6a0fc5d193c70a7aac1da46035a510ece6"
+    },
+    "ibmData/instance_invalid/S3_12/s3_12ii03.xsd": {
+      "gitBlobSha1": "1062b7215dfe941181b047a1e5f559261432613d",
+      "sha256": "d4fcf86ec1fda9ddcc426258bd7aabb5959088a50f306746a3db557297b87ae0"
+    },
+    "ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xml": {
+      "gitBlobSha1": "22191808b6efbe7f56212ba9cfe632060adccbe4",
+      "sha256": "a5669ef844a5d15752f9144648a09bf9d81dc884fbb1168cae3e16b346d193fd"
+    },
+    "ibmData/instance_invalid/S3_4_1/s3_4_1ii01.xsd": {
+      "gitBlobSha1": "abb7868f24bd69f6b22b59d1f66066f258ef1a3f",
+      "sha256": "e294eb4fc1ac4d29ff399f3c5501c8e58f05519919aa4c4d53c5bfe2479bd50d"
+    },
+    "ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xml": {
+      "gitBlobSha1": "847b6c6d77c90e177c4d4c65665cbf0c17bc1014",
+      "sha256": "ce37833b08e7b9faff867fb2e75fe7cd8046272ebe35f3591f335ba9491bf3a6"
+    },
+    "ibmData/instance_invalid/S3_4_1/s3_4_1ii03.xsd": {
+      "gitBlobSha1": "e9097a427cc216fcabed5d6582e4ae0db22bd0be",
+      "sha256": "4dd01e2fef2e9524ecf8eeb497966b67dd871be4adc4a966b1a03f772aee8384"
+    },
+    "ibmData/mixed/VC/test4.xsd": {
+      "gitBlobSha1": "729adbfc7b6e54bdb7f9c467972d3ff4d12863fc",
+      "sha256": "dea0a1b3acfb12d43bc7e90730e3be4a10424cb2b64322adb5344589aa26ddec"
+    },
+    "ibmData/mixed/VC/test4_1.xml": {
+      "gitBlobSha1": "f11aff7b4bbb31c7ab15507bacb8476d0ab897da",
+      "sha256": "6f49974540b62625e14ce3d0f610683c9169a6e735e03c12cdab705a23160f46"
+    },
+    "ibmData/mixed/VC/test4_2.xml": {
+      "gitBlobSha1": "ae233d1e2c2ea92d26525896fc3e225b682ba545",
+      "sha256": "2a13c95e3678458a06909f74fab7c0e44b3119f144c0a33f921e3e554efe254b"
+    },
+    "ibmData/mixed/assertions/test13.xml": {
+      "gitBlobSha1": "c236fe5cf38d6640f53394fb52876db24255d4f8",
+      "sha256": "d6142c75513e90f3f0ed26f912e69c3e1fede5d0915a303bc8de3750f10518ab"
+    },
+    "ibmData/mixed/assertions/test13.xsd": {
+      "gitBlobSha1": "e9fb7b617a128b93196ba8ca7a39748619acd5e6",
+      "sha256": "5aa74313eaaeb0abbcc5dccaa9abb4ee3c5d520d69ed7c7d01d4a02195740485"
+    },
+    "ibmData/mixed/assertions/test5.xml": {
+      "gitBlobSha1": "a0efab7b88ab360872990e2f19cb0dc0c33f8c25",
+      "sha256": "a3c639d5ae89a98819356cc7f0219b0aceb9dc756e200357557f89078a81a288"
+    },
+    "ibmData/mixed/assertions/test5.xsd": {
+      "gitBlobSha1": "547abfcdd70f03b8b64d331259420357addc3b51",
+      "sha256": "387370323bc53924c070c1d1ebd2e43e7c0b3dd829525bb07e2ff9d76900f2a2"
+    },
+    "ibmData/mixed/type-alternatives/test1.xml": {
+      "gitBlobSha1": "85fbd8f4902ba718af613985674038acd968ff57",
+      "sha256": "4cd77327485f66cafe904717f7d0e970ecf903ef9d13e7dc50b4a4792785d3cd"
+    },
+    "ibmData/mixed/type-alternatives/test1.xsd": {
+      "gitBlobSha1": "d480a8c4f3da6e1ead388dca28bd527362aefe99",
+      "sha256": "b2498d2c8268d7ca7351d5e8f387d4729765a4a25851125a245f3be58564f0b6"
+    },
+    "ibmData/valid/D4_3_15/d4_3_15v26.xml": {
+      "gitBlobSha1": "1fe0b6f7162367955a355eb3320e0244954c72e3",
+      "sha256": "ac0aec3e0a1d1caaeb61a80e2a3dea212d13d25f352a802ad107855215d34de8"
+    },
+    "ibmData/valid/D4_3_15/d4_3_15v26.xsd": {
+      "gitBlobSha1": "61a1bf281b114f760081a46fd32b888cd95c14bd",
+      "sha256": "7a023e9021d0f9a3455231e897c3090f89012f58c3f713f67ef69f1996f7e343"
+    },
+    "ibmData/valid/S3_11_2/s3_11_2v05.xml": {
+      "gitBlobSha1": "302e461fab22db8a4e571a3a21fd65b8005de52c",
+      "sha256": "05aefb169ff2f52694e37dfb89fa0df9adc96facf781e11aa9143a60c979a6d1"
+    },
+    "ibmData/valid/S3_11_2/s3_11_2v05.xsd": {
+      "gitBlobSha1": "714f95b7a8e05fdcb7e136f29da89af1da84e4b5",
+      "sha256": "be693daea7a42e224d54c799871ee863226c8826d6d97719cb62de3111b755d2"
+    },
+    "ibmData/valid/S3_12/s3_12v04.xml": {
+      "gitBlobSha1": "48ec6f711461863b957f16fd2e54e8a13e545582",
+      "sha256": "af0532ba7dfb25874857e67e128816cf97bac064043e3768eeef5dbafaa2ee65"
+    },
+    "ibmData/valid/S3_12/s3_12v04.xsd": {
+      "gitBlobSha1": "e1e393359ee1de2186896ef0b93cf160afc6aa3a",
+      "sha256": "c78fe094225da465ccfcd2b75f5610ba30aa73e4080cacf079240ff8f91df0a5"
+    },
+    "ibmData/valid/S3_4_1/s3_4_1v07.xml": {
+      "gitBlobSha1": "57d8265cb944b290371631129e994424d8d43877",
+      "sha256": "2ff9b0fd5874827ac9bd4cbf23e4dd26a5d46ec8f3dffd6f03fc74f8aef0cf24"
+    },
+    "ibmData/valid/S3_4_1/s3_4_1v07.xsd": {
+      "gitBlobSha1": "23b45f4ba6b265b4a6b7b5dd273b72d5296234b9",
+      "sha256": "e8cd66a89f2f6d8fe7d0ca33f1b1ba9af2ee6d896f86c4d1f200fe9b42d15178"
+    },
+    "ibmData/valid/S3_4_1/s3_4_1v09.xml": {
+      "gitBlobSha1": "26983325e9db9719707ecfdb9300dc1d5ba31302",
+      "sha256": "9a75a49ec9a240db3afdb475c6161cb311f5d1411abac8c915841195173bcef7"
+    },
+    "ibmData/valid/S3_4_1/s3_4_1v09.xsd": {
+      "gitBlobSha1": "f89792c5e59fb6b728fd94944452e1ed686da7be",
+      "sha256": "7ed81429186cc6a757341695d089fd31daa5537bc560365b54ded35ae2039368"
+    },
+    "ibmMeta/assert.testSet": {
+      "gitBlobSha1": "9f5ee2718dd905f1bb0abdd26a65831d34e95b52",
+      "sha256": "8f459e9ce7c5deec6f1d20e0bbbd0205d32fb8321133f7b4d8ca3f511ffd8e44"
+    },
+    "ibmMeta/assertion.testSet": {
+      "gitBlobSha1": "9a0a6ad992404046d570f5a2b31fdf65a2e6f1f2",
+      "sha256": "04522fa64e96c67acf3b7fb7c8297d9d904940b72ded0be945610e1e42a332d5"
+    },
+    "ibmMeta/openContent.testSet": {
+      "gitBlobSha1": "07744a056d066c7be42a56dd77562e35db5e27e0",
+      "sha256": "41654c48da43742a64b274c00010c5376e73e72b576f3097d77663ff98c79fad"
+    },
+    "ibmMeta/typeAlternatives.testSet": {
+      "gitBlobSha1": "df3c66ca234f76bd12a33ee698378090141b4378",
+      "sha256": "371686e1075063124f8d74fbb15e989a8998fdba1ee2535fae2eb32c43c46050"
+    },
+    "ibmMeta/typeAlternativesMixed.testSet": {
+      "gitBlobSha1": "829f73feb5359a3cdbc07d2ad26067d65ccfcc03",
+      "sha256": "91b589284e6bfdba4bb973d6d6f1596dc189409141178a2407ff5071bf4d46f1"
+    },
+    "ibmMeta/vc.testSet": {
+      "gitBlobSha1": "1e829cf06ce52b4a495b1ecb5cccad2343f678b6",
+      "sha256": "5975e14e73401dd4571f8b950034afb93fd22dc39f4d9d0779820b73d158313c"
+    },
+    "ibmMeta/xpathDefaultNSonKeyKeyRefUnique.testSet": {
+      "gitBlobSha1": "d6fc5bba360f95922d9f3a430ae2f364b4d838e0",
+      "sha256": "9bb00d4822f58f3373dd4a98aae4db3acf385fdc12457df97a4085e53fc425be"
+    },
+    "msData/identityConstraint/idH018.xml": {
+      "gitBlobSha1": "892357fcd578eaf762c2e26998f2734ec8fdbbb2",
+      "sha256": "08dfb18fe5d7c7c63eda445da9c598c47ddeeb88581d4feb5fc5f3cd162a2a1d"
+    },
+    "msData/identityConstraint/idH018.xsd": {
+      "gitBlobSha1": "6a71ad0ebe150c6fb3c0f5f01f8736ec535e65dc",
+      "sha256": "d7c237d908659a0cd62b88543ff6ba15f295eef1e1bf11c1c83709e3d502259a"
+    },
+    "msData/identityConstraint/idL059.xml": {
+      "gitBlobSha1": "a09a35d800826ef963bc86b662fc0c902529a7e4",
+      "sha256": "2287817af0ef0a05196ba2a19b552bf1d4a7a8ea0c82be20a336682cfb073034"
+    },
+    "msData/identityConstraint/idL059.xsd": {
+      "gitBlobSha1": "d8d732d4de6b77f1aaedc5332de4987bba92809b",
+      "sha256": "efb84781514f5719824f69e2bc4f0f8636cac4e4bad6b5a5c6290922fd2d344d"
+    },
+    "msData/identityConstraint/idL062.xml": {
+      "gitBlobSha1": "adf5aa58e239a963074251c780e4a85878ea7159",
+      "sha256": "c09289d0fd9467ff21d021569d44b284286e0759b989376c3bce52d88cf746f4"
+    },
+    "msData/identityConstraint/idL062.xsd": {
+      "gitBlobSha1": "d8d732d4de6b77f1aaedc5332de4987bba92809b",
+      "sha256": "efb84781514f5719824f69e2bc4f0f8636cac4e4bad6b5a5c6290922fd2d344d"
+    },
+    "msMeta/IdentityConstraint_w3c.xml": {
+      "gitBlobSha1": "6ead1d4b4c57ab23d1437475aa7b0838a48dbc8b",
+      "sha256": "8cf0f3cf70eb4464ca8f80216032b5ddb4f8467f2ea032971bc6414c55be7874"
+    },
+    "saxonData/Assert/assert-simple006.n1.xml": {
+      "gitBlobSha1": "c8690f31bb496187be92c5a88478274b12d7654c",
+      "sha256": "a541fa1e4a8f64f34557f2c432fe879d30ee8f50bf662aae27488fc460f99f81"
+    },
+    "saxonData/Assert/assert-simple006.v1.xml": {
+      "gitBlobSha1": "ade6e90235f2ea7ffd16405ae5699fda590bf1dd",
+      "sha256": "5a7dc5fe48a8bb3809a159ba0fcefd533aa21000088d8c14eb1a9a2f76930958"
+    },
+    "saxonData/Assert/assert-simple006.xsd": {
+      "gitBlobSha1": "b8c674ab78221a748e21d5944b55f40aec969d21",
+      "sha256": "9c1526494576817156c97721a6210833bfeaf09c5e048aa0dcd45bf253b29cd5"
+    },
+    "saxonData/CTA/cta0008.n01.xml": {
+      "gitBlobSha1": "dbded05b8dd6f0f07ae3d2206a4fca15231993f9",
+      "sha256": "4eaf79c05dc06634e9518174162585ca7dd6cae64ea2a2d9f3f15a3135052c6e"
+    },
+    "saxonData/CTA/cta0008.v01.xml": {
+      "gitBlobSha1": "6b26548766c42db71f06f0af30fd35ac7b210c29",
+      "sha256": "ef38009f36fe7aba5c1597096f9458427b9d1dfd19feb54b913a4f9b785751ab"
+    },
+    "saxonData/CTA/cta0008.xsd": {
+      "gitBlobSha1": "ac6f47eaefccdf6abeee0c4cbcef7fa267559d86",
+      "sha256": "1445e3231eca75ff68bca0cc058fa93f121d465c7191ca890b666cd0db4fea9b"
+    },
+    "saxonData/Id/id044.n01.xml": {
+      "gitBlobSha1": "aa9f7da630a8cb9f52a1c13c0118c76776337be7",
+      "sha256": "51ffc4e9abc0fdceb64aa5babeca45c0d184a2836ca86a2a253ec395d8867d4d"
+    },
+    "saxonData/Id/id044.v01.xml": {
+      "gitBlobSha1": "2e202f27ef2974f8a20fc11897a211ee56494834",
+      "sha256": "ad9db61399ef4c52109528b2f95ca328a988651084d95c2d54893b8baf64be1b"
+    },
+    "saxonData/Id/id044.xsd": {
+      "gitBlobSha1": "65c191663edaa32e60a661dd2c54ccec11be5da7",
+      "sha256": "37b9013fe3a215c37d4c3345b40a7be2103487031adae93414db3046662b06d6"
+    },
+    "saxonData/Open/open008.n1.xml": {
+      "gitBlobSha1": "fbba470f759639b5b11130dd3e8820434a8040a0",
+      "sha256": "d83fc9304a40fcfd71042ece901afd295dacc618758ad1ac300ae7fcf0abe892"
+    },
+    "saxonData/Open/open008.v2.xml": {
+      "gitBlobSha1": "13895fcc2792dfbfff2c1a0cfbd83d27951bbbe7",
+      "sha256": "9737db7e6ce73bdf04ae7987ddbffb90cb30b7e7fec095d7c4cef71850df6ed7"
+    },
+    "saxonData/Open/open008.xsd": {
+      "gitBlobSha1": "d039bd9527318b97d3371dfbceb55c75141cb0ee",
+      "sha256": "a697586341d32ef051ae28a1db8c7879d1216c987740d1cd025284aa43dd849e"
+    },
+    "saxonData/Open/open027.n1.xml": {
+      "gitBlobSha1": "f5febb42d7cb797ae443f60cafe5bae8f577c983",
+      "sha256": "272820432c7c44c87520a5b038edd4725bf51ed36f4814d3eafe87c9db33ccd9"
+    },
+    "saxonData/Open/open027.v1.xml": {
+      "gitBlobSha1": "c39f494cafafe1b5b71bcf2f50f98fc0fea101eb",
+      "sha256": "13b4334cdd76abb6e62146c9935c7f337e6e10b31f1cec3ded5899e49c52e8c7"
+    },
+    "saxonData/Open/open027.xsd": {
+      "gitBlobSha1": "dbe16a888b8a0cbcf876b8bedfbcbcb82abbea5b",
+      "sha256": "a8d36168ffd4e9a995ec1f92f5a946ef6d9298ef8950e039799f5c37f2de0aa0"
+    },
+    "saxonData/Override/over001.n02.xml": {
+      "gitBlobSha1": "4f542863d8d3270f247c5b205c1f5988459eb4ad",
+      "sha256": "540892204a58ec8f367e879cb91bf47c152d441b13356d6a2b2ffd38b7a60995"
+    },
+    "saxonData/Override/over001.xsd": {
+      "gitBlobSha1": "dbef9f18545024f3e3a041c2f9095097869bac58",
+      "sha256": "750bad4ff36b099be8d57d4dbeca23a2976ee67cf9423fc683bbea8083b8b59f"
+    },
+    "saxonData/Override/over001a.xsd": {
+      "gitBlobSha1": "9f3bb88b39d52e7f3c5e64db08ab985f05222eee",
+      "sha256": "7c0b90d937500e30ae842bcce29e8310151049ada03c9f397bddfd50803e349a"
+    },
+    "saxonData/Override/over005.n01.xml": {
+      "gitBlobSha1": "0072c8a306584156afedcfa563f7400cf53cacd5",
+      "sha256": "5809e4c266023c1cf1e149ff9163e3fde5c1c4f161e1be1c3f6a7c8c44680d25"
+    },
+    "saxonData/Override/over005.v01.xml": {
+      "gitBlobSha1": "aaf12cd6b2d8b900afa81e2ca6094c219acb6223",
+      "sha256": "f5908104ad6a440f2cb868fa4ae07c1c36d1871803a5b452b2c15e103a6f87c9"
+    },
+    "saxonData/Override/over005.xsd": {
+      "gitBlobSha1": "edc0f3050c3b251d77b93569783a059f8fe43d8a",
+      "sha256": "abbaedfd4e1dfb214fc56629cb42eb0d66a77eda4c705df6d00a07505be8d98b"
+    },
+    "saxonData/Override/over005a.xsd": {
+      "gitBlobSha1": "8b7899ca570f070b15b81b83fa3c1c6b3dfb36af",
+      "sha256": "8a9db3aac72f2e09a0a699056ef73a9c1d8db0f1975cf333187bf2343bae39c3"
+    },
+    "saxonData/Override/over007.n01.xml": {
+      "gitBlobSha1": "660e06d14bc6d7aab0756880071cac5bbb6224fa",
+      "sha256": "cf605e7b3029d73538b81373d98760b934d22b7d433b0589552b1de463a62134"
+    },
+    "saxonData/Override/over007.xsd": {
+      "gitBlobSha1": "9732b1df518f28708db1d1dc57d0a9d1f7430633",
+      "sha256": "f1fa0fa6e421a87f6bb98dfe87706cca4f62312660aa23b19af1b8697180fc9f"
+    },
+    "saxonData/Override/over007a.xsd": {
+      "gitBlobSha1": "566ad28b7037453abb26692fb525fd6207c873c6",
+      "sha256": "2a0868c4d039377aae44959414eff1a6143085ede5e56392b3328511135f3871"
+    },
+    "saxonData/Override/over010.n01.xml": {
+      "gitBlobSha1": "9b7c7118550f72020a18169eee917c68e0d87589",
+      "sha256": "bc20ee681e6fed10ad46eda19d83e87496f18938a2b7d97957e7cc0a65c47967"
+    },
+    "saxonData/Override/over010.v01.xml": {
+      "gitBlobSha1": "d84c44d31597d1ea3a09b522eb6041560563a2e3",
+      "sha256": "750fabd2be28f317f68101dc945697b44e6e2e7c55c14a0c6ef7338a2f0413b8"
+    },
+    "saxonData/Override/over010.xsd": {
+      "gitBlobSha1": "c7d30371d0d94f0662846339ec03e82e64bad411",
+      "sha256": "3c1eb7cb03e1be9d416c776bf9c4add1bc8ec0aa3004bdb7ce1cfe9eaffa1269"
+    },
+    "saxonData/Override/over010a.xsd": {
+      "gitBlobSha1": "e8b537474bc1525da189d438a824ab85d7cb3424",
+      "sha256": "2f4f741598dda090797dbbff31fc269d816404712ad5d25ec1a134670b518553"
+    },
+    "saxonMeta/Assert.testSet": {
+      "gitBlobSha1": "6283db07940e4a08bfeb1eb46f7c37e6de9a4d9d",
+      "sha256": "4c1946ed84958098979843ec584be0cd9e6cd4bd5a03a62fda9bc2cf97107ec2"
+    },
+    "saxonMeta/CTA.testSet": {
+      "gitBlobSha1": "b9b975b4be4c48d6bb41e080473e1551ea7c6028",
+      "sha256": "fc6cd3403d1e3977bd5c8b3ccfa49810007de44db1470faaf7f9b9680b9bda0d"
+    },
+    "saxonMeta/Id.testSet": {
+      "gitBlobSha1": "db694df514ce39e85fb9d053cbe6b04514152d48",
+      "sha256": "097e36824fb7ce38d7384f952f4ef9e211160906af676a1db5e177d56e5081c2"
+    },
+    "saxonMeta/Open.testSet": {
+      "gitBlobSha1": "4bf1acd0bca06d639ac1bbf6a8831039f79d6171",
+      "sha256": "9c6936198d090324b42cf52959dde0a31d469051b148a20502f64e24a5ee91b8"
+    },
+    "saxonMeta/Override.testSet": {
+      "gitBlobSha1": "50f6323439d073effb04ecf80859a7f39c0485fe",
+      "sha256": "5cbe4648f637fa4d25f8bd6a069a3f44e86074d48bc97be8daa74afedd8eb5a9"
+    },
+    "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m.xsd": {
+      "gitBlobSha1": "9d8b87aadaab6c36ba1a2bfb4eec47bbfc49f65e",
+      "sha256": "b02011b5ac84eda1a63f582a5ab1748dc8ece2450f4612aaded226241ac4562b"
+    },
+    "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m1_n.xml": {
+      "gitBlobSha1": "d6f4ee697906acdd18cf37a760f4f93f2425e1c9",
+      "sha256": "a5643c9a5e6041498856061a5ec016347cf1f01f4d5b7880f77a0f95c57b6fe7"
+    },
+    "sunData/ElemDecl/identityConstraintDefs/idConstrDefs00204m/idConstrDefs00204m1_p.xml": {
+      "gitBlobSha1": "bb21b1233b53ecccf6433a736f2c2412007b7a98",
+      "sha256": "6fe8832aee09ca3a29dcbc033a119e89ddb02ca625507d29e45301b0b4af602d"
+    },
+    "sunMeta/ElemDecl.testSet": {
+      "gitBlobSha1": "ef826f4ff88d7ce990add8f4ebca1c17f1577e0c",
+      "sha256": "8dd39a8a0c40af89625afeac3d479edf78b0e906b6cd8fa3c99f991f0cf76a86"
+    }
+  }
+}

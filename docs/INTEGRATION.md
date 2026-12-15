@@ -1,3 +1,7 @@
+## Regression coverage and prerelease review - 15 December 2026
+
+Signed beta.11 remains the published baseline. Local .61 has the same public signatures and matches 43 of 43 retained cases, compared with ten on signed beta.11. Both local sessions return Unsupported for 33 of 37 new cases. Consumers should handle this outcome separately from an invalid instance. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
 ## Mixed content and XML group overrides - 15 December 2026
 
 Local .60 supports bounded mixed choices and element sequences in a catalog with a shared XML attribute library and a direct group override. Supply all three documents and resolve both import locations to the same catalog key. The replacement controls the XML attributes allowed on each owner. Mixed text and implicit anySimpleType attributes expose untypedAtomic values. This route admits up to six element levels, 64 elements, 16 attributes per owner, 64 total attributes and 16 value-bearing elements, subject to the configured session limits. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
