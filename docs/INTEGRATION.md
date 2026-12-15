@@ -1,3 +1,7 @@
+## String keys and wildcard reference fields - 15 December 2026
+
+Unpublished .71 accepts a repeating singleton sequence or a repeating local element with plain string content and one optional unqualified string attribute. A self key supports forward and backward references. String comparisons preserve whitespace and case. A wildcard reference field in a closed string table must select at most one child per owner. The 16-value assessment limit remains. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
 ## Numeric alternatives on nested attribute records - 15 December 2026
 
 Unpublished .70 supports bounded numeric selection for nested attribute records. A zero value can require empty content. A positive value below a fixed bound can require one or more children and restrict an optional attribute to a date. An absent or unmatched selector keeps the base type. The selector does not enforce the exact child count. The profile admits at most 16 parents and 16 children in total. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)

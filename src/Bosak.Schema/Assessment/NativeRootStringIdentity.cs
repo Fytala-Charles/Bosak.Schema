@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Bind standalone table uniqueness to ordered child and attribute tuples.                   |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Bind unqualified rows in the bounded empty foreign-selector route.                        |
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Recognize the scoped integer simple-content unique shape.                                 |
+//                      | Charles Korthout | 0.12  | 15-12-2026     | Bind string content keys, optional attribute references and closed table wildcard fields. |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -216,6 +217,53 @@ internal sealed partial class NativeDecimalSchema
         plan.rootStringIdentity = new(keyField, referenceField, key.Name == Xs + "key");
     }
 
+    private static XElement? RepeatedStringContent(XElement complex)
+    {
+        if (Elements(complex) is not [var group] || group.Name != Xs + "sequence" ||
+            Elements(group) is not [var item] || item.Name != Xs + "element" ||
+            Elements(item) is not [var type] || type.Name != Xs + "complexType" ||
+            Elements(type) is not [var content] || content.Name != Xs + "simpleContent" ||
+            Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+            extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "string" ||
+            Elements(extension) is not [var attribute] || attribute.Name != Xs + "attribute" ||
+            attribute.Attribute("type") is null || ResolveTypeName(attribute) != Xs + "string" ||
+            Elements(attribute).Count != 0 || Collapse((string?)attribute.Attribute("use") ?? "optional") != "optional")
+            return null;
+
+        var groupMax = Collapse((string?)group.Attribute("maxOccurs") ?? "1");
+        var itemMax = Collapse((string?)item.Attribute("maxOccurs") ?? "1");
+        return (groupMax, itemMax) is ("unbounded", "1") or ("1", "unbounded") ? item : null;
+    }
+
+    private static void CompileStringContentReference(XElement element, XElement complex, XElement key,
+        XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
+    {
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "Simple content keys require local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+        ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        var owner = plan.Children.Single();
+        var attribute = owner.Container!.AttributeUses.Single();
+        foreach (var constraint in new[] { key, reference })
+        {
+            var members = Elements(constraint);
+            Require(members is [var selector, var field] && selector.Name == Xs + "selector" &&
+                field.Name == Xs + "field" && ReadRootStringPath(selector, true, out _) == owner.ExpandedName &&
+                (constraint == key ? IsRootSelfField(field) :
+                    ReadRootStringPath(field, false, out var isAttribute) == attribute.ExpandedName && isAttribute),
+                "Expected a self key and optional attribute reference on the same records.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        plan.rootStringIdentity = new(new(owner.ExpandedName, owner.ExpandedName, false, IsSelf: true),
+            new(owner.ExpandedName, attribute.ExpandedName, true), IsKey: true);
+    }
+
+    private static bool IsWildcardStringField(XElement field)
+    {
+        if (Collapse((string?)field.Attribute("xpath") ?? "") != "*") return false;
+        Attributes(field, "xpath");
+        return Elements(field).Count == 0;
+    }
+
     private static void CompileScalarSelfKey(XElement element, XElement complex, XElement key, XElement reference,
         NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
     {
@@ -231,8 +279,11 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalUnsupportedReason.DeclarationShape);
         var keySelector = ReadRootStringPath(keyMembers[0], allowDescendant: true, out _);
         var ownerSelector = ReadRootStringPath(referenceMembers[0], allowDescendant: true, out _);
-        var rowName = ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
         var owner = plan.Children[0];
+        // AdmitsUnboundedStringTable guarantees a closed model with a single possible child name.
+        var rowName = IsWildcardStringField(referenceMembers[1])
+            ? owner.Container!.Children.Single().ExpandedName
+            : ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
         var scalar = plan.Children[1];
         Require(IsRootSelfField(keyMembers[1]) && keySelector == scalar.ExpandedName &&
             ownerSelector == owner.ExpandedName && rowName == owner.Container!.Children[0].ExpandedName &&

@@ -1,3 +1,7 @@
+## String keys and wildcard reference fields - 15 December 2026
+
+Repeated simple content binds each string value as a key and its optional attribute as a reference. The validator collects keys before checking references. A closed table with one possible child name can bind a wildcard field to that declaration and still checks that each row supplies at most one value. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
 ## Numeric alternatives on nested attribute records - 15 December 2026
 
 The compiler binds a numeric selector to named restrictions for an empty parent or a required child sequence. The provider registers both branches before issuing facts. Each parent selects its own governing type, and its children retain the selected attribute declarations and original node paths. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)

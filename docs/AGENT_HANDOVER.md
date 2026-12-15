@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.71` on `feature/inline-lax-suffix` uses base `63fde16f440d81b94f6cf116d5a8c38a564123be` with repeated simple content keys and wildcard reference fields. All 34,184 source and 31,759 overlapping package tests passed. The 37 original cases have 34 matches and three unsupported key references. Start with repeated attribute-only rows and composite keys in idH018. For id044, isolate the repeated choice and inner sequence before sharing declarations across independent scopes. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
+## Numeric record checkpoint
+
 Unpublished `0.56.0-beta.11.70` on `feature/inline-lax-suffix` uses base `5193e07fd00f0ed1352091558590016430d53d8c` with numeric alternatives and nested attribute records. All 34,152 source and 31,727 overlapping package tests passed. The 37 original cases have 30 matches and seven unsupported key references. Start with repeated simple content and parent references in idconstrdefs00204m. Investigate descendant selectors and wildcard field cardinality in idL059 and idL062 separately. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
 
 ## Integer record checkpoint

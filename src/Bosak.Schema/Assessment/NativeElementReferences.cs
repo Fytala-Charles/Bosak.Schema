@@ -44,6 +44,7 @@
 //                      | Charles Korthout | 0.31  | 12-12-2026     | Bind group or particle repetition for the bounded inner owner.                           |
 //                      | Charles Korthout | 0.32 | 13-12-2026     | Permit an unbounded required event reference in the qualified temporal graph.            |
 //                      | Charles Korthout | 0.33 | 13-12-2026     | Admit the original unbounded global chapter and part references.                         |
+//                      | Charles Korthout | 0.34  | 15-12-2026     | Permit finite and unqualified named rows for closed string key tables.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -179,7 +180,7 @@ internal sealed partial class NativeDecimalSchema
         plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
         !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
     allowPairedComplex && AdmitsPairedComplexReference(plan) ||
-    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
+    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true, keyTable: true) ||
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
@@ -195,13 +196,14 @@ internal sealed partial class NativeDecimalSchema
   AdmitsUnboundedStringTable(plan, named: true) || AdmitsUnboundedStringTable(plan, qualifiedAnonymous: true);
 
  private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false,
-     bool qualifiedAnonymous = false) =>
+     bool qualifiedAnonymous = false, bool keyTable = false) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
-  (named ? plan.Root is { NamespaceUri.Length: > 0, Type.Name: not null } :
+  (named ? plan.Root.Type.Name is not null && (keyTable || plan.Root.NamespaceUri.Length > 0) :
       plan.Root.Type.Name is null && (qualifiedAnonymous ? plan.Root.NamespaceUri.Length != 0 : plan.Root.NamespaceUri.Length == 0)) &&
-  plan.Children is [{ MinOccurs: 0 or 1, MaxOccurs: int.MaxValue, IsNillable: false,
+  plan.Children is [{ MinOccurs: 0 or 1, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
+  (child.MaxOccurs == int.MaxValue || keyTable && child.MaxOccurs is >= 1 and <= ScalarSequenceOccurrenceLimit) &&
   (localField || child.MinOccurs == 1) && child.NamespaceUri == (qualifiedAnonymous ? "" : plan.Root.NamespaceUri) && ReferenceEquals(child, child.CanonicalDeclaration) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&

@@ -241,6 +241,7 @@
 //                      | Charles Korthout | 0.225 | 15-12-2026     | Select named floating restrictions from exact string attribute values.                   |
 //                      | Charles Korthout | 0.226 | 15-12-2026     | Compile concrete integer extensions with attribute alternatives and typed comparisons.   |
 //                      | Charles Korthout | 0.227 | 15-12-2026     | Assess numeric record restrictions with bounded repeated parents and children.           |
+//                      | Charles Korthout | 0.228 | 15-12-2026     | Assess a repeated string extension with a self key and local attribute references.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -570,7 +571,11 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool HasScalarSelfKeySequence(XElement complex) =>
         Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
-        IsUnboundedTableAndKey(sequence.Elements().ToArray());
+        (IsUnboundedTableAndKey(sequence.Elements().ToArray()) ||
+         Elements(sequence) is [var table, var key] && table.Name == Xs + "element" && table.Attribute("ref") is not null &&
+         key.Name == Xs + "element" && key.Attribute("ref") is null && key.Attribute("type") is not null &&
+         ResolveTypeName(key) == Xs + "string" && complex.Parent?.Element(Xs + "key") is { } constraint &&
+         Elements(constraint) is [_, var field] && IsRootSelfField(field));
 
     private static XElement[] RootIdentityConstraints(XElement element)
     {
@@ -589,7 +594,7 @@ internal sealed partial class NativeDecimalSchema
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
                 key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
-                (HasScalarSelfKeySequence(complex) || IsNestedLaxIdentityOwner(complex) || IsDurationPair(complex)) =>
+                (HasScalarSelfKeySequence(complex) || RepeatedStringContent(complex) is not null || IsNestedLaxIdentityOwner(complex) || IsDurationPair(complex)) =>
                     [key, reference],
             [var complex, var first, var reference] when complex.Name == Xs + "complexType" &&
                 (first.Name == Xs + "key" || first.Name == Xs + "unique") && reference.Name == Xs + "keyref" &&
@@ -1090,7 +1095,27 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(complex, "mixed", "defaultAttributesApply");
                 var root = new NativeDeclaration(name, MixedComplexType(complex, null, key.NamespaceName), 1, 1, key.NamespaceName)
                     { IsNillable = nillableEmptyOwner };
-                if (constraints is [_, var referenceConstraint] && referenceConstraint.Name == Xs + "keyref" &&
+                if (Elements(schema).Count == 1 && schema.Attribute("defaultAttributes") is null &&
+                    RepeatedStringContent(complex) is { } item && (constraints.Length == 0 ||
+                        constraints is [_, var contentReference] && contentReference.Name == Xs + "keyref"))
+                {
+                    Attributes(element, "name");
+                    Attributes(complex);
+                    Attributes(item.Parent!, "maxOccurs");
+                    Attributes(item, "name", "maxOccurs", "form");
+                    var inline = Single(item, "complexType");
+                    Attributes(inline);
+                    var attribute = inline.Element(Xs + "simpleContent")!.Element(Xs + "extension")!.Element(Xs + "attribute")!;
+                    Attributes(attribute, "name", "type", "use", "form");
+                    Require(Form(attribute, "form", attributeForm) == "unqualified",
+                        "String references require an unqualified attribute.", NativeDecimalUnsupportedReason.Attributes);
+                    var ns = Form(item, "form", defaultForm) == "qualified" ? targetNamespace : "";
+                    var child = Complex(inline, new NativeDeclaration(Name(item), MixedComplexType(inline, null, ns), 1, 1, ns));
+                    var particle = ElementDeclaration(item, Name(item), child.Root.Type, 1, int.MaxValue, ns, child);
+                    plan = new NativeDecimalSchema(root, [particle], [], limits)
+                        { NestedProfile = true, extendedComplexCapacity = ScalarSequenceOccurrenceLimit };
+                }
+                else if (constraints is [_, var referenceConstraint] && referenceConstraint.Name == Xs + "keyref" &&
                     IsDurationPair(complex))
                 {
                     Require(targetNamespace.Length == 0 && Elements(schema).Count == 1 &&
@@ -1166,6 +1191,8 @@ internal sealed partial class NativeDecimalSchema
                         plan.BindDurationKeys(keyConstraint, reference, identityNames);
                     else if (IsNestedLaxIdentityOwner(complex))
                         plan.CompileNestedLaxIdentity(element!, keyConstraint, reference, ResolveElement, identityNames);
+                    else if (RepeatedStringContent(complex) is not null)
+                        CompileStringContentReference(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
                     else if (plan.boundedStringTable && plan.Children.Length == 2)
                         CompileScalarSelfKey(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
                     else if (plan.boundedStringTable)
@@ -2746,7 +2773,9 @@ internal sealed partial class NativeDecimalSchema
             var schemaDefaultKey = allowExtendedComplex &&
                 RootIdentityConstraints(complex.Parent!) is [var defaultKey] &&
                 IsSchemaDefaultIntegerKey(schema, complex, defaultKey, targetNamespace);
-            var tableAndKey = directRootSequence && targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals);
+            var tableAndKey = directRootSequence && (targetNamespace.Length != 0 && IsUnboundedTableAndKey(locals) ||
+                HasScalarSelfKeySequence(complex) && RootIdentityConstraints(complex.Parent!) is [_, var tableReference] &&
+                tableReference.Name == Xs + "keyref");
             var laxSeries = directRootSequence && locals is [var laxOwner, var referenceSeries] &&
                 laxOwner.Element(Xs + "complexType")?.Element(Xs + "sequence")?.Element(Xs + "any") is { } elementWildcard &&
                 Collapse((string?)elementWildcard.Attribute("processContents") ?? "") == "lax" &&
@@ -2832,9 +2861,9 @@ internal sealed partial class NativeDecimalSchema
             if (tableAndKey)
                 Require(children is [{ Container: { } namedTable }, { Container: null, IsNillable: false,
                     ValueConstraint: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } scalarKey] &&
-                    AdmitsUnboundedStringTable(namedTable, named: true) && scalarKey.NamespaceUri == targetNamespace &&
+                    AdmitsUnboundedStringTable(namedTable, named: true, keyTable: true) && scalarKey.NamespaceUri == targetNamespace &&
                     scalarKey.LocalTypeAlternatives.IsEmpty && ReferenceEquals(scalarKey, scalarKey.CanonicalDeclaration),
-                    "The string table requires a qualified local string key particle.",
+                    "The string table requires a local string key particle in the table namespace.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
             var boundedQualifiedTable = qualifiedTableUnique && children is [{ Container: { } qualifiedTable }] &&
                 AdmitsQualifiedTableUnique(qualifiedTable);

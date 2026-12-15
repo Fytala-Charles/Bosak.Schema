@@ -1,3 +1,7 @@
+## String keys and wildcard reference fields - 15 December 2026
+
+Local .71 matches both idconstrdefs00204m instances, idL059 and idL062. Five of eight selected key reference instances now match. The remaining three instances cover composite attribute keys and constraints reused in separate scopes. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
 ## Numeric alternatives on nested attribute records - 15 December 2026
 
 Local .70 matches s3_12ii02 and all eight selected type alternative instances. The remaining seven unsupported instances in the sample all involve key references. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
