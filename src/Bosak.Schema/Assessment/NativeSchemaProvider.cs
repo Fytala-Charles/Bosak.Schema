@@ -61,6 +61,7 @@
 //                      | Charles Korthout | 1.34  | 15-12-2026     | Align projected element text with its actual untypedAtomic type evidence.                |
 //                      | Charles Korthout | 1.35  | 15-12-2026     | Register restricted child declarations and attributes before issuing typed facts.        |
 //                      | Charles Korthout | 1.36  | 15-12-2026     | Pass the fixed episode instant alongside the implicit timezone.                          |
+//                      | Charles Korthout | 1.37  | 15-12-2026     | Register temporal alternative types and their simple content.                           |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -105,6 +106,12 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
     {
         if (plan.PositiveRecordPlan is { } positive) RegisterChildren(positive);
         if (plan.ZeroRecordPlan is { } zero) RegisterChildren(zero);
+        foreach (var branch in plan.TemporalContentPlans)
+        {
+            Add(branch.Root.Type);
+            if (branch.Root.Type.ContentType is { } content) Add(content);
+            RegisterChildren(branch);
+        }
         foreach (var branch in plan.ChapterAlternativePlans)
         {
             Add(branch.Root.Type);

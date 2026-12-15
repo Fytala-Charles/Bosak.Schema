@@ -1,3 +1,7 @@
+## Temporal simple-content alternatives - 15 December 2026
+
+The local .89 candidate supports temporal simple-content alternatives on standalone and repeated global elements, including one substitution member. Next investigate inherited language selectors. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+
 ## Strict date comparisons and open-content restrictions - 15 December 2026
 
 The local .88 candidate supports strict date assertion facets against current-date() and the open014 and open020 restrictions. Next isolate temporal type alternatives in cta0040 and cta0041. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)

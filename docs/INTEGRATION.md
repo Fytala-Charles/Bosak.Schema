@@ -1,3 +1,7 @@
+## Temporal simple-content alternatives - 15 December 2026
+
+Unpublished .89 supports literal @type comparisons for date, time and dateTime in the admitted unqualified schemas. The dateTime branch can require a zone by selecting xs:dateTimeStamp. An unmatched or absent selector allows text through the implicit anyType default. Nested fallback elements and xsi:type overrides remain unsupported. The repeated reference accepts a maximum of one, two or unbounded with a 16-element assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+
 ## Strict date comparisons and open-content restrictions - 15 December 2026
 
 Unpublished .88 accepts xs:date facets with `$value lt current-date()` or `$value gt current-date()`. Equality fails both tests. The supplied assessment instant determines the day and offset. Unzoned inputs use the implicit timezone. Reusing the session with another date can change validity. A supported closed restriction rejects former suffix elements. An empty element-only restriction accepts up to 16 wildcard children in the admitted namespaces and rejects non-whitespace text. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)

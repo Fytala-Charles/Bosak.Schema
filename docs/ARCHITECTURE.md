@@ -1,3 +1,7 @@
+## Temporal simple-content alternatives - 15 December 2026
+
+The compiler resolves inline or named simple-content branches for each global declaration. A reference matches the actual declaration before testing the type attribute. This keeps the head and member timezone requirements independent and budgets one scalar and one attribute per occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+
 ## Strict date comparisons and open-content restrictions - 15 December 2026
 
 Each assessment passes the fixed instant and implicit timezone through its validation budget. The date facet and attribute assertion paths share the same local calendar date and offset. A repeated sequence restriction may remove its suffix or narrow a fully optional open base to an empty element-only sequence with a contained wildcard. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)

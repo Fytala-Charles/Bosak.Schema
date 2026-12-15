@@ -252,6 +252,7 @@
 //                      | Charles Korthout | 0.236 | 15-12-2026     | Bind local integer keys to qualified rows and bound unbounded row assessment.            |
 //                      | Charles Korthout | 0.237 | 15-12-2026     | Assess repeated named string rows and retain private extension bases.                   |
 //                      | Charles Korthout | 0.238 | 15-12-2026     | Allow closed restrictions and empty element-only restrictions of optional suffix bases. |
+//                      | Charles Korthout | 0.239 | 15-12-2026     | Select temporal simple content on the actual global declaration.                        |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -272,6 +273,16 @@ internal sealed partial class NativeDecimalSchema
     private InheritedScalarAlternative? inheritedScalarAlternative;
     private ImmutableArray<InheritedScalarAlternative> temporalAlternatives = [];
     private bool temporalReferenceOwner;
+    private ImmutableArray<NativeLocalTypeAlternative> temporalContent = [];
+    internal IEnumerable<NativeDecimalSchema> TemporalContentPlans => temporalContent.Select(branch => branch.Plan);
+
+    private static bool HasTemporalContentTable(XElement element) =>
+        element.Attribute("type") is null && element.Elements(Xs + "alternative").Any(choice =>
+            choice.Attribute("test") is { Value.Length: <= 1024 } test &&
+            InheritedAttributeEquality.Match(test.Value) is { Success: true } match &&
+            match.Groups["name"].Value == "type" && match.Groups["value"].Value is "date" or "dateTime" or "time" &&
+            (choice.Attribute("type") is not null ||
+             choice.Element(Xs + "complexType")?.Element(Xs + "simpleContent") is not null));
     private ImmutableArray<(string Value, NativeDecimalSchema Plan)> chapterAlternatives = [];
     private XName? chapterSelector;
     private bool chapterReferenceOwner;
@@ -819,6 +830,7 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool HasNestedDeclarations(XElement schema, XElement[] types, string targetNamespace)
     {
+        if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(HasTemporalContentTable)) return true;
         if (HasBoundedStrictCatalogChoice(schema)) return true;
         if (targetNamespace.Length == 0 && types.Any(type => StringRowExtension(type) is not null)) return true;
         if (targetNamespace.Length == 0 && schema.Elements(Xs + "element").Any(element =>
@@ -1072,6 +1084,81 @@ internal sealed partial class NativeDecimalSchema
         var integerTable = FindIntegerTable(schema, targetNamespace, defaultForm, attributeForm);
         var scopedShape = ScopedChoiceShape(schema);
         var identityNames = new HashSet<string>(StringComparer.Ordinal);
+        var temporalProfile = FindTemporalContent();
+
+        (XElement Head, XElement? Member, XElement? Owner, XElement? Use)? FindTemporalContent()
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                declarations.Length is < 1 or > 3 || definitions.Count > 3 ||
+                Elements(schema).Count != declarations.Length + definitions.Count) return null;
+            var tables = declarations.Where(HasTemporalContentTable).ToArray();
+            var direct = tables.Length == 0;
+            var candidates = direct ? declarations.Where(e =>
+                e.Element(Xs + "complexType")?.Element(Xs + "simpleContent")?.Element(Xs + "extension")?
+                    .Element(Xs + "attribute")?.Attribute("name")?.Value == "type").ToArray() : tables;
+            if (candidates.Where(e => e.Attribute("substitutionGroup") is null).ToArray() is not [var head] ||
+                candidates.Length > 2 || direct && candidates.Length != 1) return null;
+            var member = candidates.FirstOrDefault(e => e != head);
+            if (member is not null && ResolveTypeName(member, "substitutionGroup") != XName.Get(Name(head))) return null;
+            var others = declarations.Except(candidates).ToArray();
+            if (others.Length == 0 && !direct && member is null) return (head, null, null, null);
+            if (others is not [var owner] || Elements(owner) is not [var body] || body.Name != Xs + "complexType" ||
+                Elements(body) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var use] || use.Name != Xs + "element" || use.Attribute("ref") is null ||
+                ResolveTypeName(use, "ref") != XName.Get(Name(head)) || Elements(use).Count != 0 ||
+                direct && ((string?)use.Attribute("maxOccurs") != "unbounded" ||
+                    !TemporalExtension(head.Element(Xs + "complexType")!, "dateTime"))) return null;
+            Attributes(owner, "name");
+            Attributes(body);
+            Attributes(sequence);
+            Attributes(use, "ref", "maxOccurs");
+            return (head, member, owner, use);
+        }
+
+        static bool TemporalExtension(XElement body, string label)
+        {
+            if (Elements(body) is not [var content] || content.Name != Xs + "simpleContent" ||
+                Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+                extension.Attribute("base") is null || Elements(extension) is not [var selector] ||
+                selector.Name != Xs + "attribute" || (string?)selector.Attribute("name") != "type" ||
+                selector.Attribute("type") is null || Elements(selector).Count != 0) return false;
+            var basis = ResolveTypeName(extension, "base");
+            var type = ResolveTypeName(selector);
+            return (type == Xs + "NCName" || type == Xs + "string") &&
+                (basis == Xs + label || label == "dateTime" && basis == Xs + "dateTimeStamp");
+        }
+
+        NativeDecimalSchema CompileTemporalContent(XElement entry)
+        {
+            Attributes(entry, "name", "substitutionGroup");
+            var table = Elements(entry);
+            Require(table.Count is 1 or 3 && table.All(item => item.Name == Xs + "alternative"),
+                "Expected a temporal alternative table.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var branches = ImmutableArray.CreateBuilder<NativeLocalTypeAlternative>();
+            foreach (var item in table)
+            {
+                Attributes(item, "test", "type");
+                var test = (string?)item.Attribute("test") ?? "";
+                Require(test.Length <= 1024, "Temporal selector capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedAttributeEquality.Match(test);
+                var label = match.Groups["value"].Value;
+                Require(match.Groups["name"].Value == "type" && label is "date" or "dateTime" or "time" &&
+                    !branches.Any(branch => branch.Value == label),
+                    "Expected distinct temporal selectors.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var key = item.Attribute("type") is null ? null : ResolveTypeName(item);
+                var body = key is null ? Single(item, "complexType") : definitions.GetValueOrDefault(key);
+                Require(body is not null && (key is null || Elements(item).Count == 0) && TemporalExtension(body, label),
+                    "Expected a temporal simple-content extension.", NativeDecimalUnsupportedReason.DeclarationShape);
+                if (key is null) Attributes(body!);
+                var branch = key is null ? Complex(body!, new NativeDeclaration(Name(entry),
+                    MixedComplexType(body!, null, ""), 1, 1)) : Resolve(key);
+                branches.Add(new NativeLocalTypeAlternative(label, branch));
+            }
+            var result = CompileAnyTypeTerminal(entry, Name(entry), 1, 1, "", limits);
+            result.temporalContent = branches.ToImmutable();
+            return result;
+        }
+
         var attributeKeyOwners = new HashSet<XName>();
         if (targetNamespace.Length == 0)
             foreach (var declaration in declarations)
@@ -1147,7 +1234,27 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(element!);
             NativeDecimalSchema plan;
             NativeDecimalSchema? scalarRoot;
-            if (HasTypedSelfConstraint(element!))
+            if (temporalProfile is { } profile && element == profile.Owner)
+            {
+                var head = ResolveElement(XName.Get(Name(profile.Head)));
+                var members = ImmutableDictionary<XName, NativeDeclaration>.Empty;
+                if (profile.Member is { } member)
+                {
+                    var actual = ResolveElement(XName.Get(Name(member))).Root;
+                    members = members.Add(actual.ExpandedName, actual);
+                }
+                var maximum = SequenceMaximum(profile.Use!, true);
+                Require(maximum is 1 or 2 or int.MaxValue, "Expected a bounded temporal reference or unbounded repetition.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var particle = new NativeDeclaration(head.Root.Name, head.Root.Type, 1, maximum, referencedDeclaration: head.Root)
+                    { Container = head, SubstitutionMembers = members };
+                var root = new NativeDeclaration(name, MixedComplexType(Single(element!, "complexType"), null, ""), 1, 1);
+                scalarRoot = new NativeDecimalSchema(root, [particle], [], limits)
+                    { NestedProfile = true, extendedComplexCapacity = maximum == int.MaxValue ? ScalarSequenceOccurrenceLimit : null };
+            }
+            else if (temporalProfile is not null && HasTemporalContentTable(element!))
+                scalarRoot = CompileTemporalContent(element!);
+            else if (HasTypedSelfConstraint(element!))
             {
                 Require(Elements(schema).All(HasTypedSelfConstraint),
                     "Typed self keys require isolated scalar declarations.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -4987,6 +5094,7 @@ internal sealed partial class NativeDecimalSchema
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (!plan.temporalContent.IsEmpty) return (1, 1, 1, 1);
         if (!plan.chapterAlternatives.IsEmpty) return (2, 1, 2, 1);
         if (plan.SharedChapterReferences() is not null)
             return (1 + 3 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 4,
@@ -5162,6 +5270,21 @@ internal sealed partial class NativeDecimalSchema
             "The global default alternative is outside the nested profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isRoot || !plan.HasRootIdentityConstraint,
             "Identity constraints below the document root are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (!plan.temporalContent.IsEmpty)
+        {
+            Require(element.Attribute(Xsi + "type") is null, "Temporal type overrides are outside the profile.",
+                NativeDecimalUnsupportedReason.ValueType);
+            var temporalSelector = (string?)element.Attribute("type");
+            if (plan.temporalContent.FirstOrDefault(branch => branch.Value == temporalSelector) is { } selected)
+                plan = selected.Plan;
+            else
+            {
+                Require(!element.HasElements && element.Attributes().All(a => a.Name == "type" || IsAdmittedInstanceAttribute(a)),
+                    "Implicit temporal defaults require text content.", NativeDecimalUnsupportedReason.DeclarationShape);
+                allowDeclarationAbsent = true;
+            }
+            conditionalType = plan.Root.Type;
+        }
         if (!plan.chapterAlternatives.IsEmpty)
         {
             plan = plan.SelectChapterAlternative(element, inheritedAttributes);
@@ -5472,6 +5595,11 @@ internal sealed partial class NativeDecimalSchema
                 else if (plan.namedCycleBackEdge)
                 {
                     AssessContainer(node, actual, this, states, attributes, childPath,
+                        cancellationToken, patternBudget, allowDeclarationAbsent: false);
+                }
+                else if (child.Container is { temporalContent.IsEmpty: false })
+                {
+                    AssessContainer(node, actual, roots[actual.ExpandedName], states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false);
                 }
                 else if (actual.Container is { } nested)

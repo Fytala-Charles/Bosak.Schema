@@ -179,6 +179,7 @@
 //                      | Charles Korthout | 1.138 | 15-12-2026     | Bind optional attribute assertions and compare dates using the assessment episode.       |
 //                      | Charles Korthout | 1.139 | 15-12-2026     | Admit paired anySimpleType selectors on a standalone named string extension.             |
 //                      | Charles Korthout | 1.140 | 15-12-2026     | Share the episode date across attribute assertions and date facets.                     |
+//                      | Charles Korthout | 1.141 | 15-12-2026     | Assess temporal alternatives at document roots.                                         |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1028,7 +1029,7 @@ internal sealed partial class NativeDecimalSchema
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
                     selected?.boundedDeepSequence == true || selected?.requiredSkip is not null ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
-            if (selected is not null && (!selected.chapterAlternatives.IsEmpty || !selected.Root.LocalTypeAlternatives.IsEmpty))
+            if (selected is not null && (!selected.temporalContent.IsEmpty || !selected.chapterAlternatives.IsEmpty || !selected.Root.LocalTypeAlternatives.IsEmpty))
             {
                 var alternativeStates = ImmutableArray.CreateBuilder<NativeElementState>();
                 var alternativeAttributes = ImmutableArray.CreateBuilder<NativeElementState>();
