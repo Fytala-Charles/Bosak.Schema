@@ -4,7 +4,7 @@
 
 ## Current conformance status (15 December 2026)
 
-Both sessions match all 115 frozen regression instances on unpublished .84. In the 36-instance review with the historical Unix epoch context, .84 matches 33, .83 matched 32 and signed beta.11 matched one. With a fixed assessment date of 1 January 2001 UTC, .84 matches 34. Only d4_3_15ii11 differs. Two instances return Unsupported in both runs. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+Both sessions match all 115 frozen regression instances on unpublished .85. In the 36-instance review with the historical Unix epoch context, .85 matches 34, .84 matched 33 and signed beta.11 matched one. With a fixed assessment date of 1 January 2001 UTC, .85 matches 35. Only d4_3_15ii11 differs. Only idH028 returns Unsupported in both runs. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

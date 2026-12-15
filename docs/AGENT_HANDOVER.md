@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.85` on `feature/inline-lax-suffix` uses base `cdd6c531c83258b45e01f395cb6c78075851602b`. All 115 regression instances remain. The review matches 34 of 36 at the Unix epoch and 35 at 1 January 2001 UTC. All 34,618 source tests and 32,193 overlapping package tests passed. Next isolate repeated named rows before handling the mixed local and global sequence and catalog extension in idH028. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
+## String keys in either particle order checkpoint
+
 Unpublished `0.56.0-beta.11.84` on `feature/inline-lax-suffix` uses base `d1d185ca120e00c97772d49eac148ccc06975975`. All 115 regression instances remain. The review matches 33 of 36 at the Unix epoch and 34 at 1 January 2001 UTC. All 34,593 source tests and 32,168 overlapping package tests passed. Next isolate finite numeric row keys before extending occurrence handling in addB047. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
 
 ## Mixed restrictions and derived all groups checkpoint

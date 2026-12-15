@@ -1,3 +1,7 @@
+## Integer keys on qualified rows - 15 December 2026
+
+A single qualified owner can use a named table whose rows extend string with two optional integer attributes. The compiler binds each constraint to its row and attribute declarations. After structural assessment, the engine checks typed integer keys for duplicates and completeness before resolving references. This permits cycles and forward references within the owner. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
 ## String keys in either particle order - 15 December 2026
 
 For two unbounded global element references, the compiler uses the local name of each selector to identify the particle whose field shape it must check. The selectors must address distinct particles. Assessment still compares expanded names and collects string keys before checking references, regardless of document order. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)

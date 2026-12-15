@@ -1,0 +1,662 @@
+[
+  {
+    "id": "authored/identity/base-terminal-standalone",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-terminal-standalone.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-terminal-standalone.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"ref\" type=\"T\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-terminal-standalone/plain",
+        "instance": "<ref><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-standalone/prefix",
+        "instance": "<ref><optional>other</optional><value>1</value></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-standalone/missing",
+        "instance": "<ref></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-standalone/after",
+        "instance": "<ref><value>1</value><optional>other</optional></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-standalone/lexical",
+        "instance": "<ref><value>01</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-terminal-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-terminal-single.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-terminal-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-terminal-single/plain",
+        "instance": "<root><ref><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-single/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-single/missing",
+        "instance": "<root><ref></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-single/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-single/lexical",
+        "instance": "<root><ref><value>01</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-terminal-pair",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-terminal-pair.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-terminal-pair.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-terminal-pair/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-pair/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-pair/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-pair/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-pair/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-terminal-constraints",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-terminal-constraints.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-terminal-constraints.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-terminal-constraints/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-constraints/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-constraints/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-constraints/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-terminal-constraints/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-expanded-standalone",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-expanded-standalone.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-expanded-standalone.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"ref\" type=\"T\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-expanded-standalone/plain",
+        "instance": "<ref><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-standalone/prefix",
+        "instance": "<ref><optional>other</optional><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-standalone/missing",
+        "instance": "<ref></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-standalone/after",
+        "instance": "<ref><value>1</value><optional>other</optional></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-standalone/lexical",
+        "instance": "<ref><value>01</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-expanded-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-expanded-single.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-expanded-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-expanded-single/plain",
+        "instance": "<root><ref><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-single/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-single/missing",
+        "instance": "<root><ref></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-single/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-single/lexical",
+        "instance": "<root><ref><value>01</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-expanded-pair",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-expanded-pair.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-expanded-pair.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-expanded-pair/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-pair/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-pair/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-pair/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-pair/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-expanded-constraints",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-expanded-constraints.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-expanded-constraints.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-expanded-constraints/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-constraints/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-constraints/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-constraints/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-expanded-constraints/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-extension-standalone",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-extension-standalone.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-extension-standalone.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"B\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"ref\" type=\"T\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-extension-standalone/plain",
+        "instance": "<ref><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-standalone/prefix",
+        "instance": "<ref><optional>other</optional><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-standalone/missing",
+        "instance": "<ref></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-standalone/after",
+        "instance": "<ref><value>1</value><optional>other</optional></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-standalone/lexical",
+        "instance": "<ref><value>01</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-extension-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-extension-single.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-extension-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"B\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-extension-single/plain",
+        "instance": "<root><ref><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-single/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-single/missing",
+        "instance": "<root><ref></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-single/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-single/lexical",
+        "instance": "<root><ref><value>01</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-extension-pair",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-extension-pair.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-extension-pair.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"B\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-extension-pair/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-pair/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-pair/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-pair/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-pair/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-extension-constraints",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-extension-constraints.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-extension-constraints.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"B\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-extension-constraints/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-constraints/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-constraints/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-constraints/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-extension-constraints/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-redefine-standalone",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-redefine-standalone.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-redefine-standalone.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:redefine schemaLocation=\"base.xsd\"><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:redefine><xs:element name=\"ref\" type=\"T\"/></xs:schema>",
+      "https://example.org/authored/identity/base.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-redefine-standalone/plain",
+        "instance": "<ref><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-standalone/prefix",
+        "instance": "<ref><optional>other</optional><value>1</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-standalone/missing",
+        "instance": "<ref></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-standalone/after",
+        "instance": "<ref><value>1</value><optional>other</optional></ref>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-standalone/lexical",
+        "instance": "<ref><value>01</value></ref>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-redefine-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-redefine-single.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-redefine-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:redefine schemaLocation=\"base.xsd\"><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:redefine><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "https://example.org/authored/identity/base.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-redefine-single/plain",
+        "instance": "<root><ref><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-single/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-single/missing",
+        "instance": "<root><ref></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-single/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-single/lexical",
+        "instance": "<root><ref><value>01</value></ref></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-redefine-pair",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-redefine-pair.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-redefine-pair.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:redefine schemaLocation=\"base.xsd\"><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:redefine><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>",
+      "https://example.org/authored/identity/base.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-redefine-pair/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-pair/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-pair/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-pair/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-pair/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/base-redefine-constraints",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/base-redefine-constraints.xsd",
+    "documents": {
+      "https://example.org/authored/identity/base-redefine-constraints.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:redefine schemaLocation=\"base.xsd\"><xs:complexType name=\"T\"><xs:complexContent><xs:extension base=\"T\"><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:redefine><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"ref\" type=\"T\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>",
+      "https://example.org/authored/identity/base.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"T\"><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/base-redefine-constraints/plain",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-constraints/prefix",
+        "instance": "<root><ref><optional>other</optional><value>1</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-constraints/missing",
+        "instance": "<root><ref></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-constraints/after",
+        "instance": "<root><ref><value>1</value><optional>other</optional></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/base-redefine-constraints/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -1,3 +1,7 @@
+## Integer keys on qualified rows - 15 December 2026
+
+Unpublished .85 accepts qualified rows with two unqualified integer attributes under a single qualified local owner. Each selected row must provide the key when declared. Integer keys 01 and 1 compare equal. A reference can be absent, but every supplied reference must match a key. An additional unique constraint may repeat the key field. A fourth row violates a declared maximum of three. With an unbounded maximum, a seventeenth row returns Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
 ## String keys in either particle order - 15 December 2026
 
 Unpublished .84 accepts either order of the key and reference particles in the schema. Documents must follow the declared sequence. String keys preserve whitespace and distinguish 1, 01 and 1.0. Missing or duplicate keys and unmatched references invalidate the document. The paired profile still requires an optional string attribute on each owner and permits a single required string child. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)

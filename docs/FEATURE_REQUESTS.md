@@ -1,3 +1,7 @@
+## Integer keys on qualified rows - 15 December 2026
+
+The local .85 candidate matches addB047 with integer keys and references scoped to a qualified local owner. The remaining unsupported review case is idH028. Start with repeated named rows, then bind references and investigate the catalog extension. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
 ## String keys in either particle order - 15 December 2026
 
 The local .84 candidate matches idK005 with key elements preceding their references. Next investigate numeric keys on qualified simple-content rows in addB047 and the optional child introduced by the base type in idH028. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)

@@ -249,6 +249,7 @@
 //                      | Charles Korthout | 0.233 | 15-12-2026     | Select mixed restrictions by attribute presence and bind ordered integer cast tests.     |
 //                      | Charles Korthout | 0.234 | 15-12-2026     | Assess repeated anyType base sequences with restricted or extended lax suffixes.         |
 //                      | Charles Korthout | 0.235 | 15-12-2026     | Validate empty mixed restrictions and derived integer all groups with a lax suffix.      |
+//                      | Charles Korthout | 0.236 | 15-12-2026     | Bind local integer keys to qualified rows and bound unbounded row assessment.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -379,7 +380,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -428,6 +429,7 @@ internal sealed partial class NativeDecimalSchema
     private void AssessRootKey(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken cancellationToken)
     {
+        if (integerTableKey is { } table) table.Assess(elements, attributes, cancellationToken);
         if ((schemaDefaultIntegerKey ?? localIntegerContentUnique) is { } keyDeclaration)
         {
             var integers = new HashSet<BigInteger>();
@@ -1026,6 +1028,7 @@ internal sealed partial class NativeDecimalSchema
         var particles = new Dictionary<XElement, NativeDeclaration>();
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
+        var integerTable = FindIntegerTable(schema, targetNamespace, defaultForm, attributeForm);
         var scopedShape = ScopedChoiceShape(schema);
         var identityNames = new HashSet<string>(StringComparer.Ordinal);
         var attributeKeyOwners = new HashSet<XName>();
@@ -1257,6 +1260,20 @@ internal sealed partial class NativeDecimalSchema
                         referencedDeclaration: row.Root) { Container = row };
                     plan = new NativeDecimalSchema(root, [use], [], limits)
                         { NestedProfile = true, extendedComplexCapacity = ScalarSequenceOccurrenceLimit };
+                }
+                else if (integerTable is { } source && source.Owner.Parent?.Parent == complex && Elements(source.Owner).Count != 0)
+                {
+                    Attributes(element, "name");
+                    Attributes(complex);
+                    Attributes(source.Owner.Parent!);
+                    Attributes(source.Owner, "name", "type");
+                    var table = Resolve(ResolveTypeName(source.Owner));
+                    var use = ElementDeclaration(source.Owner, Name(source.Owner), table.Root.Type, 1, 1, targetNamespace, table);
+                    plan = new NativeDecimalSchema(root, [use], [], limits)
+                    {
+                        NestedProfile = true,
+                        integerTableKey = BindIntegerTableKey(source.Owner, table.Children[0], targetNamespace, identityNames)
+                    };
                 }
                 else plan = Complex(complex, root);
                 Require(!nillableEmptyOwner || AdmitsLocalAttributeKeyOwner(plan),
@@ -3262,6 +3279,8 @@ internal sealed partial class NativeDecimalSchema
             int? complexCapacity = children is [{ MinOccurs: 0, MaxOccurs: int.MaxValue, Container: { } purchaseItem }] &&
                 IsUnboundedPurchaseItemSource(locals[0]) && AdmitsPurchaseItem(purchaseItem)
                 ? PurchaseItemAssessmentCapacity : null;
+            if (integerTable is { } source && source.Row.Parent?.Parent == complex && children[0].MaxOccurs == int.MaxValue)
+                complexCapacity = ScalarSequenceOccurrenceLimit;
             if (repeatedDefaultRecord)
                 Require(children is [{ MinOccurs: 0 or 1, MaxOccurs: int.MaxValue, IsNillable: false, Container: { } recordPlan }] &&
                     AdmitsDefaultRecord(recordPlan), "Expected a flat record with default attributes.",
@@ -4601,7 +4620,7 @@ internal sealed partial class NativeDecimalSchema
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
                     local == unboundedAnyTypeParticle && type.IsAnyType ||
-                    max == int.MaxValue && local == unboundedChoiceBranch ||
+                    max == int.MaxValue && (local == unboundedChoiceBranch || local == integerTable?.Row) ||
                     min == 0 && max == int.MaxValue && container is not null &&
                         IsUnboundedPurchaseItemSource(local) && AdmitsPurchaseItem(container) ||
                     allowExtendedComplex && container is not null &&
