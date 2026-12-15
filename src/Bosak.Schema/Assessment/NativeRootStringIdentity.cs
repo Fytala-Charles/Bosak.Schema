@@ -23,6 +23,7 @@
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Bind unqualified rows in the bounded empty foreign-selector route.                        |
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Recognize the scoped integer simple-content unique shape.                                 |
 //                      | Charles Korthout | 0.12  | 15-12-2026     | Bind string content keys, optional attribute references and closed table wildcard fields. |
+//                      | Charles Korthout | 0.13  | 15-12-2026     | Bind ordered pairs of local string attributes on empty rows.                             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -332,7 +333,23 @@ internal sealed partial class NativeDecimalSchema
         Elements(constraint) is [var selector, var child, var attribute] &&
         selector.Name == Xs + "selector" && child.Name == Xs + "field" && attribute.Name == Xs + "field";
 
-    private sealed record RootStringTuple(XName Child, XName Attribute, bool IsKey = true);
+    private static bool IsAttributeRowSequence(XElement complex) =>
+        complex.Parent?.Parent is { } schema && schema.Name == Xs + "schema" &&
+        schema.Attribute("targetNamespace") is null && schema.Attribute("defaultAttributes") is null &&
+        Elements(schema).Count == 2 && Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var particle] && particle.Name == Xs + "element" && particle.Attribute("ref") is not null &&
+        particle.Attribute("maxOccurs") is not null && Elements(particle).Count == 0 &&
+        schema.Elements(Xs + "element").Any(row => row != complex.Parent &&
+            Collapse(particle.Attribute("ref")!.Value) == (string?)row.Attribute("name") &&
+            row.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+            Elements(row) is [var type] && type.Name == Xs + "complexType" &&
+            type.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(type).Count == 2 &&
+            Elements(type).All(a => a.Name == Xs + "attribute" && a.Attribute("name") is not null &&
+                a.Attribute("type") is not null && ResolveTypeName(a) == Xs + "string" &&
+                a.Attributes().All(x => x.IsNamespaceDeclaration || x.Name == "name" || x.Name == "type" ||
+                    x.Name == "use" && x.Value == "optional")));
+
+    private sealed record RootStringTuple(XName First, XName Attribute, bool IsKey = true, bool FirstIsAttribute = false);
     private RootStringTuple? rootStringTuple;
 
     private static void CompileRootStringTuple(XElement element, XElement complex, XElement key, XElement reference,
@@ -375,6 +392,14 @@ internal sealed partial class NativeDecimalSchema
         var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
         var child = ReadRootStringPath(members[1], allowDescendant: false, out var firstAttribute);
         var attribute = ReadRootStringPath(members[2], allowDescendant: false, out var secondAttribute);
+        if (container.Children.IsEmpty)
+        {
+            Require(selector == owner.ExpandedName && firstAttribute && secondAttribute && child != attribute &&
+                container.AttributeUses.Any(a => a.ExpandedName == child) &&
+                container.AttributeUses.Any(a => a.ExpandedName == attribute),
+                "Expected both declared attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new(child, attribute, FirstIsAttribute: true);
+        }
         Require(selector == owner.ExpandedName && selector != child && !firstAttribute && secondAttribute &&
             child == container.Children[0].ExpandedName && attribute == container.AttributeUses[0].ExpandedName,
             "The root string tuple requires the direct owner's string child and attribute in order.",
@@ -385,11 +410,21 @@ internal sealed partial class NativeDecimalSchema
     private void AssessRootStringTuple(XElement[] nodes, CancellationToken token)
     {
         if (rootStringTuple is not { } tuple) return;
-        var keys = new HashSet<(string Child, string Attribute)>();
+        var keys = new HashSet<(string First, string Attribute)>();
         foreach (var owner in nodes)
         {
             token.ThrowIfCancellationRequested();
-            var children = owner.Elements(tuple.Child).Take(2).ToArray();
+            if (tuple.FirstIsAttribute)
+            {
+                Require(owner.Attribute(Xsi + "type") is null, "Row type overrides are outside the profile.",
+                    NativeDecimalUnsupportedReason.ValueType);
+                var first = owner.Attribute(tuple.First);
+                var second = owner.Attribute(tuple.Attribute);
+                Check(first is not null && second is not null, "A selected key requires both attributes.");
+                Check(keys.Add((first!.Value, second!.Value)), "Duplicate identity-constraint tuple.");
+                continue;
+            }
+            var children = owner.Elements(tuple.First).Take(2).ToArray();
             var attribute = owner.Attribute(tuple.Attribute);
             if (tuple.IsKey)
                 Check(children.Length == 1 && attribute is not null, "A selected key node requires exactly one value for each field.");

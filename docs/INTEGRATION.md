@@ -1,3 +1,7 @@
+## Composite keys and scoped references - 15 December 2026
+
+Unpublished .72 accepts closed empty rows with two local string attributes when a key and keyref select the same fields in the same order. Both attributes must be present. Two local choice branches sharing a sequence of string extensions can use a required decimal key and optional decimal reference per row. Each branch occurrence owns its keys. Forward references work within that occurrence. The assessment limit is 16 rows across all owners. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
 ## String keys and wildcard reference fields - 15 December 2026
 
 Unpublished .71 accepts a repeating singleton sequence or a repeating local element with plain string content and one optional unqualified string attribute. A self key supports forward and backward references. String comparisons preserve whitespace and case. A wildcard reference field in a closed string table must select at most one child per owner. The 16-value assessment limit remains. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)

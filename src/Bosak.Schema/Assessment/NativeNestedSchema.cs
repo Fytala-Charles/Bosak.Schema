@@ -242,6 +242,7 @@
 //                      | Charles Korthout | 0.226 | 15-12-2026     | Compile concrete integer extensions with attribute alternatives and typed comparisons.   |
 //                      | Charles Korthout | 0.227 | 15-12-2026     | Assess numeric record restrictions with bounded repeated parents and children.           |
 //                      | Charles Korthout | 0.228 | 15-12-2026     | Assess a repeated string extension with a self key and local attribute references.       |
+//                      | Charles Korthout | 0.229 | 15-12-2026     | Compile closed attribute rows and scoped choice sequences.                               |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -586,11 +587,13 @@ internal sealed partial class NativeDecimalSchema
                 (constraint.Name == Xs + "unique" || constraint.Name == Xs + "key") => [constraint],
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 Elements(complex) is [var tableSequence] && tableSequence.Name == Xs + "sequence" &&
-                Elements(tableSequence) is [var table] && IsUnboundedGlobalReference(table) &&
+                Elements(tableSequence) is [var table] && (IsUnboundedGlobalReference(table) ||
+                    IsAttributeRowSequence(complex)) &&
                 first.Name == Xs + "keyref" && second.Name == Xs + "key" => [second, first],
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 Elements(complex) is [var tableSequence] && tableSequence.Name == Xs + "sequence" &&
-                Elements(tableSequence) is [var table] && IsUnboundedGlobalReference(table) &&
+                Elements(tableSequence) is [var table] && (IsUnboundedGlobalReference(table) ||
+                    IsAttributeRowSequence(complex)) &&
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
                 key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
@@ -943,6 +946,7 @@ internal sealed partial class NativeDecimalSchema
         var particles = new Dictionary<XElement, NativeDeclaration>();
         var compilingParticles = new HashSet<XElement>();
         var elementDefinitions = new Dictionary<XName, XElement>();
+        var scopedShape = ScopedChoiceShape(schema);
         var identityNames = new HashSet<string>(StringComparer.Ordinal);
         var attributeKeyOwners = new HashSet<XName>();
         if (targetNamespace.Length == 0)
@@ -1155,6 +1159,23 @@ internal sealed partial class NativeDecimalSchema
                             decimalType, stringType, booleanType, integerType, simple, cancellationToken)
                     };
                 }
+                else if (IsAttributeRowSequence(complex) && (constraints.Length == 0 || constraints.Length == 2))
+                {
+                    var particle = complex.Element(Xs + "sequence")!.Element(Xs + "element")!;
+                    Attributes(complex);
+                    Attributes(particle.Parent!);
+                    Attributes(particle, "ref", "maxOccurs");
+                    var row = ResolveElement(ResolveTypeName(particle, "ref"));
+                    var maximum = ScopedMaximum(particle);
+                    Require(row.Children.IsEmpty && row.AttributeUses.Length == 2 &&
+                        row.AttributeUses.All(use => use.NamespaceUri == "" && use.MinOccurs == 0 &&
+                            use.Type.Name == "string" && use.Type.NamespaceUri == Xs.NamespaceName),
+                        "Expected two optional local string attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var use = new NativeDeclaration(row.Root.Name, row.Root.Type, 1, maximum, "",
+                        referencedDeclaration: row.Root) { Container = row };
+                    plan = new NativeDecimalSchema(root, [use], [], limits)
+                        { NestedProfile = true, extendedComplexCapacity = ScalarSequenceOccurrenceLimit };
+                }
                 else plan = Complex(complex, root);
                 Require(!nillableEmptyOwner || AdmitsLocalAttributeKeyOwner(plan),
                     "The nillable attribute-key owner must be an empty type with one optional string attribute.",
@@ -1195,7 +1216,7 @@ internal sealed partial class NativeDecimalSchema
                         CompileStringContentReference(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
                     else if (plan.boundedStringTable && plan.Children.Length == 2)
                         CompileScalarSelfKey(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
-                    else if (plan.boundedStringTable)
+                    else if (plan.boundedStringTable || IsAttributeRowSequence(complex))
                         CompileRootStringTuple(element!, complex, keyConstraint, reference, plan, identityNames);
                     else
                         CompileRootStringIdentityPair(element!, complex, keyConstraint, reference, plan, targetNamespace, identityNames);
@@ -1718,6 +1739,40 @@ internal sealed partial class NativeDecimalSchema
 
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (scopedShape is { } shape)
+            {
+                var ns = defaultForm == "qualified" ? targetNamespace : "";
+                if (complex == shape.Type)
+                {
+                    Attributes(complex, "name");
+                    var item = shape.Item;
+                    Attributes(item.Parent!, "maxOccurs");
+                    Attributes(item, "name");
+                    var inline = Single(item, "complexType");
+                    Attributes(inline);
+                    var container = Complex(inline, new NativeDeclaration(Name(item), MixedComplexType(inline, null, ns), 1, 1, ns));
+                    var particle = ElementDeclaration(item, Name(item), container.Root.Type, 1,
+                        ScopedMaximum(item.Parent!), ns, container);
+                    return new NativeDecimalSchema(root, [particle], [], limits)
+                        { NestedProfile = true, extendedComplexCapacity = ScalarSequenceOccurrenceLimit };
+                }
+                if (complex == shape.Choice.Parent)
+                {
+                    Attributes(complex);
+                    Attributes(shape.Choice, "maxOccurs");
+                    var shared = Resolve(ResolveTypeName(shape.First));
+                    var branches = new[] { shape.First, shape.Second };
+                    foreach (var branch in branches) Attributes(branch, "name", "type");
+                    Check(Name(shape.First) != Name(shape.Second), "Choice names must be distinct.");
+                    var particles = branches.Select(branch => ElementDeclaration(branch, Name(branch),
+                        shared.Root.Type, 1, 1, ns, shared)).ToImmutableArray();
+                    return new NativeDecimalSchema(root, particles, [], limits)
+                    {
+                        NestedProfile = true, ChoiceMinimum = 1, RepeatedChoiceMaximum = ScopedMaximum(shape.Choice),
+                        scopedChoice = true, scopedKey = BindScopedKeys(shape, shared.Children[0], targetNamespace, identityNames)
+                    };
+                }
+            }
             if (hasMixedLaxBase && schema.Attribute("defaultAttributes") is null &&
                 TryCompileMixedLax(complex, root) is { } mixedLax)
             {
@@ -4510,6 +4565,8 @@ internal sealed partial class NativeDecimalSchema
                 : (1 + 3 * (ScalarSequenceOccurrenceLimit / 2), ScalarSequenceOccurrenceLimit, 3, 0);
         if (plan.scalarChoiceUnionKey)
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
+        if (plan.scopedChoice)
+            return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, 2 * ScalarSequenceOccurrenceLimit);
         if (plan.RepeatedChoiceMaximum is not null)
         {
             var owners = RepeatedChoiceScalarLimit / 4;

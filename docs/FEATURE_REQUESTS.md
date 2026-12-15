@@ -1,3 +1,7 @@
+## Composite keys and scoped references - 15 December 2026
+
+The local .72 candidate matches idH018 and both id044 instances. All eight key reference cases in the selected sample now match. Other selector paths, different reference tuples and general nested choices require separate review. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
 ## String keys and wildcard reference fields - 15 December 2026
 
 Local .71 matches both idconstrdefs00204m instances, idL059 and idL062. Five of eight selected key reference instances now match. The remaining three instances cover composite attribute keys and constraints reused in separate scopes. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)

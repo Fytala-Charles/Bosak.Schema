@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Retain both regression suites and the [37-case selection](docs/schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification). Following .71, investigate repeated attribute-only rows and composite keys in idH018, then independent chapter and appendix key scopes in id044. Three key reference instances remain unsupported in this selection.
+2. Retain the 35, 43 and [37 matching cases](docs/schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification) as regression checks. Select a fresh sample from the pinned W3C corpus, excluding earlier groups and fixture blobs. Compare signed beta.11 with the local candidate before prioritizing the next gaps.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

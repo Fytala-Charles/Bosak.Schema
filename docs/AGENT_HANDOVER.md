@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.72` on `feature/inline-lax-suffix` uses base `51cfe7be0453bcaf2c9becced2712a791909ddd8`. Composite attribute keys and scoped decimal references complete the 37-case selection. All 34,211 source and 31,786 overlapping package tests passed. Retain the three samples for regression checks. Select a fresh, disjoint sample from the pinned W3C corpus and record the baseline against signed beta.11 and .72 before extending the profile. Record immutable adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
+## String reference checkpoint
+
 Unpublished `0.56.0-beta.11.71` on `feature/inline-lax-suffix` uses base `63fde16f440d81b94f6cf116d5a8c38a564123be` with repeated simple content keys and wildcard reference fields. All 34,184 source and 31,759 overlapping package tests passed. The 37 original cases have 34 matches and three unsupported key references. Start with repeated attribute-only rows and composite keys in idH018. For id044, isolate the repeated choice and inner sequence before sharing declarations across independent scopes. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
 
 ## Numeric record checkpoint

@@ -1,3 +1,7 @@
+## Composite keys and scoped references - 15 December 2026
+
+The tuple validator compares two original string attribute values in field order. In a repeated choice, branches share one compiled sequence type. The validator checks the typed decimal attributes added for each branch occurrence in two passes, collecting keys before resolving references. Tables expire at the end of each occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
 ## String keys and wildcard reference fields - 15 December 2026
 
 Repeated simple content binds each string value as a key and its optional attribute as a reference. The validator collects keys before checking references. A closed table with one possible child name can bind a wildcard field to that declaration and still checks that each row supplies at most one value. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)

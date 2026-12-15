@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.18  | 09-12-2026     | Prototype repeating scalar choice with a typed union self key.                            |
 //                      | Charles Korthout | 0.19  | 09-12-2026     | Assess strict catalog choices using original complex declarations.                        |
 //                      | Charles Korthout | 0.20  | 09-12-2026     | Assess shared bounded string declarations under a strict catalog choice.                  |
+//                      | Charles Korthout | 0.21  | 15-12-2026     | Count nested sections and validate each choice occurrence independently.                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -197,10 +198,13 @@ internal sealed partial class NativeDecimalSchema
             var node = nodes[index];
             var branch = plan.Children.FirstOrDefault(child => child.ExpandedName == node.Name);
             Check(branch is not null, "No choice alternative matches the original expanded name.");
-            scalars += branch!.Container!.Children.Length;
-            Require(scalars <= RepeatedChoiceScalarLimit, "Repeated choice scalar capacity exceeded.",
+            var start = attributes.Count;
+            scalars += plan.scopedChoice ? node.Elements().Take(ScalarSequenceOccurrenceLimit + 1).Count()
+                : branch!.Container!.Children.Length;
+            Require(scalars <= (plan.scopedChoice ? ScalarSequenceOccurrenceLimit : RepeatedChoiceScalarLimit), "Repeated choice scalar capacity exceeded.",
                 NativeDecimalUnsupportedReason.RepresentationCapacity);
-            AssessContainer(node, branch, branch.Container, states, attributes, [index], token, budget);
+            AssessContainer(node, branch!, branch!.Container!, states, attributes, [index], token, budget);
+            if (plan.scopedKey is { } key) CheckScopedReferences(attributes, start, key);
         }
     }
     private static NativeDecimalSchema? TryCompileChoice(XElement complex, NativeDeclaration root,
