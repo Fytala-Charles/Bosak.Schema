@@ -1,3 +1,7 @@
+## Default suffixes on nested integer groups - 15 December 2026
+
+Local .66 matches all eight open content cases in the selected sample. The 12 unsupported instances cover type alternatives and key references. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
 ## Suffix inheritance and nested open content - 15 December 2026
 
 Local .65 matches seven of eight open content cases. The remaining case, s3_4_1ii01, combines an explicit strict suffix with a default lax suffix on nested unordered content. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)

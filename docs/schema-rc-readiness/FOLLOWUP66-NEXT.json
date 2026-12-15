@@ -1,0 +1,560 @@
+[
+  {
+    "id": "authored/publication/base-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/base-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/publication/base-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"1\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/base-1-1/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-1-1/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-1-1/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/base-2-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/base-2-2.xsd",
+    "documents": {
+      "https://example.org/authored/publication/base-2-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"2\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/base-2-2/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-2-2/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-2-2/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/base-unbounded-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/base-unbounded-2.xsd",
+    "documents": {
+      "https://example.org/authored/publication/base-unbounded-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/base-unbounded-2/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-unbounded-2/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-unbounded-2/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/base-2-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/base-2-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/publication/base-2-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"2\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/base-2-unbounded/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-2-unbounded/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/base-2-unbounded/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/inline-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/inline-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/publication/inline-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"1\"><xs:alternative test=\"@kind = 'book'\" ><xs:complexType><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"1\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/inline-1-1/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-1-1/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-1-1/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/inline-2-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/inline-2-2.xsd",
+    "documents": {
+      "https://example.org/authored/publication/inline-2-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"2\"><xs:alternative test=\"@kind = 'book'\" ><xs:complexType><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/inline-2-2/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-2-2/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-2-2/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/inline-unbounded-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/inline-unbounded-2.xsd",
+    "documents": {
+      "https://example.org/authored/publication/inline-unbounded-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'book'\" ><xs:complexType><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/inline-unbounded-2/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-unbounded-2/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-unbounded-2/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/inline-2-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/inline-2-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/publication/inline-2-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"2\"><xs:alternative test=\"@kind = 'book'\" ><xs:complexType><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:alternative></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/inline-2-unbounded/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-2-unbounded/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/inline-2-unbounded/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/named-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/named-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/publication/named-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"1\"><xs:alternative test=\"@kind = 'book'\" type=\"Book\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"1\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Book\"><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/named-1-1/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-1-1/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-1-1/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/named-2-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/named-2-2.xsd",
+    "documents": {
+      "https://example.org/authored/publication/named-2-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"2\"><xs:alternative test=\"@kind = 'book'\" type=\"Book\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Book\"><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/named-2-2/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-2-2/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-2-2/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/named-unbounded-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/named-unbounded-2.xsd",
+    "documents": {
+      "https://example.org/authored/publication/named-unbounded-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"unbounded\"><xs:alternative test=\"@kind = 'book'\" type=\"Book\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Book\"><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/named-unbounded-2/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-unbounded-2/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-unbounded-2/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/publication/named-2-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/publication/named-2-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/publication/named-2-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Record\" maxOccurs=\"2\"><xs:alternative test=\"@kind = 'book'\" type=\"Book\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Record\"><xs:sequence><xs:element name=\"title\" type=\"xs:string\"/><xs:element name=\"author\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"date\" type=\"xs:gYear\"/></xs:sequence><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Book\"><xs:complexContent><xs:extension base=\"Record\"><xs:sequence><xs:element name=\"isbn\" type=\"xs:string\"/><xs:element name=\"publisher\" type=\"xs:string\"/></xs:sequence></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/publication/named-2-unbounded/base",
+        "instance": "<root><item><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-2-unbounded/extended",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date><isbn>X</isbn><publisher>Y</publisher></item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/publication/named-2-unbounded/short",
+        "instance": "<root><item kind=\"book\"><title>T</title><author>A</author><date>2020</date></item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/lexical/base-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/lexical/base-1.xsd",
+    "documents": {
+      "https://example.org/authored/lexical/base-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/lexical/base-1/space",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/base-1/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/base-1/number",
+        "instance": "<root><item kind=\"float\">1.2</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/base-1/bad",
+        "instance": "<root><item kind=\"double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/lexical/base-5",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/lexical/base-5.xsd",
+    "documents": {
+      "https://example.org/authored/lexical/base-5.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/lexical/base-5/space",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/base-5/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/base-5/number",
+        "instance": "<root><item kind=\"float\">1.2</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/base-5/bad",
+        "instance": "<root><item kind=\"double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/lexical/inline-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/lexical/inline-1.xsd",
+    "documents": {
+      "https://example.org/authored/lexical/inline-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"><xs:alternative test=\"@kind='float'\" ><xs:complexType><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:float\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@kind='double'\" ><xs:complexType><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:double\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/lexical/inline-1/space",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/inline-1/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/inline-1/number",
+        "instance": "<root><item kind=\"float\">1.2</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/inline-1/bad",
+        "instance": "<root><item kind=\"double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/lexical/inline-5",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/lexical/inline-5.xsd",
+    "documents": {
+      "https://example.org/authored/lexical/inline-5.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"><xs:alternative test=\"@kind='float'\" ><xs:complexType><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:float\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@kind='double'\" ><xs:complexType><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:double\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/lexical/inline-5/space",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/inline-5/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/inline-5/number",
+        "instance": "<root><item kind=\"float\">1.2</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/inline-5/bad",
+        "instance": "<root><item kind=\"double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/lexical/named-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/lexical/named-1.xsd",
+    "documents": {
+      "https://example.org/authored/lexical/named-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"><xs:alternative test=\"@kind='float'\" type=\"floatValue\"/><xs:alternative test=\"@kind='double'\" type=\"doubleValue\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"floatValue\"><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:float\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType><xs:complexType name=\"doubleValue\"><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:double\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/lexical/named-1/space",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/named-1/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/named-1/number",
+        "instance": "<root><item kind=\"float\">1.2</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/named-1/bad",
+        "instance": "<root><item kind=\"double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/lexical/named-5",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/lexical/named-5.xsd",
+    "documents": {
+      "https://example.org/authored/lexical/named-5.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"><xs:alternative test=\"@kind='float'\" type=\"floatValue\"/><xs:alternative test=\"@kind='double'\" type=\"doubleValue\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"floatValue\"><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:float\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType><xs:complexType name=\"doubleValue\"><xs:simpleContent><xs:restriction base=\"Value\"><xs:simpleType><xs:restriction base=\"xs:double\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/lexical/named-5/space",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/named-5/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/named-5/number",
+        "instance": "<root><item kind=\"float\">1.2</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/lexical/named-5/bad",
+        "instance": "<root><item kind=\"double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

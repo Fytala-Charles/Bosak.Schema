@@ -1,3 +1,7 @@
+## Default suffixes on nested integer groups - 15 December 2026
+
+The compiler applies a default suffix separately to the enclosing sequence and its named unordered groups. An explicit strict suffix on an ordered group takes precedence. Assessment counts required integers and wildcard leaves across the sibling groups and enclosing suffix against one shared limit. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
 ## Suffix inheritance and nested open content - 15 December 2026
 
 Sequence extension places the inherited lax suffix after the appended particle. Nested all extension counts inherited and added members together before accepting suffix content. The enclosing interleave default leaves an explicit strict suffix on a named integer sequence intact. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)

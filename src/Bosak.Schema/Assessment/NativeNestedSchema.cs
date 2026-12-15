@@ -236,6 +236,7 @@
 //                      | Charles Korthout | 0.220 | 15-12-2026     | Retain repeated anyType children on a required global date attribute owner.              |
 //                      | Charles Korthout | 0.221 | 15-12-2026     | Bind a recursive group to its owner and admit disjoint inline all interleave.            |
 //                      | Charles Korthout | 0.222 | 15-12-2026     | Preserve suffix placement through sequence and all extensions and nested defaults.       |
+//                      | Charles Korthout | 0.223 | 15-12-2026     | Assess required nested integer groups with independent suffixes and a shared value limit. |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -837,6 +838,8 @@ internal sealed partial class NativeDecimalSchema
             return cycle;
 
         var named = new Dictionary<XName, NativeDecimalSchema>();
+        var integerGroupOwner = schema.Attribute("defaultAttributes") is null
+            ? FindIntegerGroupOwner(Elements(schema)) : null;
         XElement? suffixExtensionBase = null;
         if (Elements(schema).Count == 3 && definitions.Count == 2 && declarations is [var extensionOwner] &&
             extensionOwner.Attribute("type") is not null &&
@@ -1982,6 +1985,31 @@ internal sealed partial class NativeDecimalSchema
                 };
             }
 
+            if (complex == integerGroupOwner)
+            {
+                var groupSequence = complex.Element(Xs + "sequence")!;
+                Attributes(groupSequence);
+                NativeSuffixOpenContent? outerSuffix = null;
+                if (complex.Element(Xs + "openContent") is { } outer)
+                {
+                    Attributes(outer, "mode");
+                    Require(Elements(complex) is [var firstMember, _] && firstMember == outer &&
+                        Collapse((string?)outer.Attribute("mode") ?? "") == "suffix",
+                        "Nested integer groups require a leading suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var wildcard = CompileLaxInterleaveWildcard(outer, targetNamespace);
+                    Require(wildcard.Mode == "##any", "Nested integer groups require an unrestricted suffix.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                    outerSuffix = new NativeSuffixOpenContent(wildcard);
+                }
+                var groups = CompileParticles(Elements(groupSequence).ToArray());
+                Require(groups.All(child => child.Container is { Interleave: null } group &&
+                    (group.AllMinimum == 1 && (group.StrictSuffix is null ||
+                        group.StrictSuffix.NamespaceConstraint is { Mode: "##any", IsLax: true }) ||
+                     group.AllMinimum is null && group.StrictSuffix is not null)),
+                    "Nested groups require named integer models.", NativeDecimalUnsupportedReason.DeclarationShape);
+                return new NativeDecimalSchema(root, groups, [], limits)
+                    { NestedProfile = true, StrictSuffix = outerSuffix, nestedIntegerGroups = true };
+            }
             if (complex.Element(Xs + "openContent") is { } openContent)
             {
                 var openMembers = Elements(complex);
@@ -2059,7 +2087,7 @@ internal sealed partial class NativeDecimalSchema
                     if (mode == "suffix" && openMembers is [var suffix, var namedSequence] &&
                         suffix == openContent && namedSequence.Name == Xs + "sequence" &&
                         (Elements(schema).Count == 2 && definitions.Count == 1 && declarations.Length == 1 ||
-                            complex == admittedSuffixRestrictionBase || complex == suffixExtensionBase) &&
+                            complex == admittedSuffixRestrictionBase || complex == suffixExtensionBase || integerGroupOwner is not null) &&
                         schema.Attribute("defaultAttributes") is null &&
                         complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name"))
                     {
@@ -3908,8 +3936,9 @@ internal sealed partial class NativeDecimalSchema
                          schemaDefaultKey && AdmitsSchemaDefaultKeySequence(local, container))),
                     "Extended occurrence requires a sole supported sequence particle.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(container?.AllMinimum is null ||
-                    AdmitsNestedDerivedAll(container) && min == 1 && max == 1 &&
-                    locals.Length == 1 && local.Attribute("type") is not null &&
+                    (AdmitsNestedDerivedAll(container) && locals.Length == 1 ||
+                        integerGroupOwner is not null && local.Parent?.Parent == integerGroupOwner) &&
+                    min == 1 && max == 1 && local.Attribute("type") is not null &&
                     local.Parent is { } sequence && sequence.Name == Xs + "sequence" &&
                     sequence.Parent is { } owner && owner.Name == Xs + "complexType" &&
                     owner.Parent is { } global && global.Name == Xs + "element" && global.Parent == schema &&
@@ -4030,7 +4059,8 @@ internal sealed partial class NativeDecimalSchema
                 IsXmlWildcard(c.Container.AttributeWildcard))) &&
             first.Children.Any(c => IsXmlWildcard(c.Container?.AttributeWildcard)))
             first.xmlLanguageSequence = true;
-        first.CompleteAnyTypeMetadata(schema, first.xmlLanguageSequence || first.recursiveIdGroup || named.Values.Any(plan => plan.Interleave is not null ||
+        first.CompleteAnyTypeMetadata(schema, first.xmlLanguageSequence || first.recursiveIdGroup ||
+            first.nestedIntegerGroups && first.StrictSuffix is not null || named.Values.Any(plan => plan.Interleave is not null ||
             plan.StrictSuffix?.NamespaceConstraint.IsLax == true || plan.importedLaxLeafChoice is not null));
         first.PrepareInstanceTypes();
         return first;
@@ -4203,6 +4233,12 @@ internal sealed partial class NativeDecimalSchema
             return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, branch.Attributes);
         }
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
+        if (plan.nestedIntegerGroups)
+        {
+            Require(plan.Children.Sum(child => child.Container!.Children.Length) <= ScalarSequenceOccurrenceLimit,
+                "Required integer group members exceed capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            return (1 + plan.Children.Length + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, 0);
+        }
         if (plan.AllMinimum is not null)
         {
             var maximum = (plan.Interleave is not null || plan.StrictSuffix is not null) && AdmitsNestedDerivedAll(plan)
@@ -4427,10 +4463,10 @@ internal sealed partial class NativeDecimalSchema
             AssessXmlParticles(element, content, states, attributes, ownerPath, cancellationToken, patternBudget);
             return;
         }
-        if (!isRoot && AdmitsNestedDerivedAll(plan))
+        if (!isRoot && (AdmitsNestedDerivedAll(plan) || nestedIntegerGroups && plan.AllMinimum is not null))
         {
             Require(ReferenceEquals(effectiveType, plan.Root.Type) && element.Attribute(Xsi + "type") is null,
-                "Instance type overrides on nested derived all are outside the profile.",
+                "Instance type overrides on nested all are outside the profile.",
                 NativeDecimalUnsupportedReason.ValueType);
             AssessAll(element, plan, states, patternBudget, cancellationToken);
             return;
@@ -4500,6 +4536,17 @@ internal sealed partial class NativeDecimalSchema
             return;
         }
 
+        if (plan.nestedIntegerGroups)
+        {
+            var leaves = Math.Max(0, nodes.Length - plan.Children.Length);
+            foreach (var child in nodes.Take(plan.Children.Length))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                leaves += child.Elements().Take(ScalarSequenceOccurrenceLimit + 1).Count();
+            }
+            Require(leaves <= ScalarSequenceOccurrenceLimit, "Nested integer group capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+        }
         if (plan.sharedSequenceBudget) plan.CheckSharedSequenceBudget(nodes, cancellationToken);
         if (plan.SharedChapterReferences() is { } chapterReferences)
         {
@@ -4574,7 +4621,7 @@ internal sealed partial class NativeDecimalSchema
                     continue;
                 }
 
-                if (plan.namedStrictWildcard is not null && count == child.MaxOccurs) break;
+                if ((plan.namedStrictWildcard is not null || plan.nestedIntegerGroups) && count == child.MaxOccurs) break;
                 if (actual is null) break;
                 if (namedCycleRoot) Check(count < child.MaxOccurs, "Maximum occurrence exceeded.");
                 cancellationToken.ThrowIfCancellationRequested();

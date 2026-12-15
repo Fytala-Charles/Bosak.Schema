@@ -1,3 +1,7 @@
+## Default suffixes on nested integer groups - 15 December 2026
+
+Unpublished .66 admits required nested integer groups with a closed parent or an unrestricted lax suffix. A named sequence keeps its explicit strict suffix. A named all group accepts members in either order and can admit trailing text-only wildcard elements after all required members. The shared limit is 16 values. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
 ## Suffix inheritance and nested open content - 15 December 2026
 
 Unpublished .65 accepts a disjoint lax suffix after a bounded extension of a sequence with a required repeating first child. A nested all extension can use unrestricted lax suffixes on both types. An enclosing default interleave can use one simple relative namespace name when its sole child has an explicit strict integer sequence suffix. Existing assessment limits apply. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)

@@ -36,6 +36,7 @@
 //                      | Charles Korthout | 0.21  | 13-12-2026     | Assess bounded skip suffix leaves before global declaration lookup.                       |
 //                      | Charles Korthout | 0.22  | 14-12-2026     | Project named skip interleave and bind sibling exclusions to eligible particle names.    |
 //                      | Charles Korthout | 0.23  | 15-12-2026     | Project interleave onto the enclosing type while preserving a strict integer suffix.     |
+//                      | Charles Korthout | 0.24  | 15-12-2026     | Project default suffixes independently on enclosing and unordered integer groups.        |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -45,6 +46,44 @@ internal sealed partial class NativeDecimalSchema
     private sealed record NativeSuffixOpenContent(NativeStrictAttributeWildcard NamespaceConstraint);
     private NativeSuffixOpenContent? StrictSuffix { get; set; }
     private static List<XElement> StrictSuffixContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
+    private bool nestedIntegerGroups;
+
+    private static bool IsIntegerAllGroup(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        StrictSuffixContentMembers(type) is [var all] && all.Name == Xs + "all" &&
+        all.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(all).Count > 0 &&
+        Elements(all).All(IsRequiredIntegerMember);
+
+    private static bool IsRequiredIntegerMember(XElement member) =>
+        member.Name == Xs + "element" && member.Attribute("type") is not null &&
+        ResolveTypeName(member) == Xs + "integer" && Elements(member).Count == 0 &&
+        member.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form");
+
+    private static XElement? FindIntegerGroupOwner(List<XElement> members)
+    {
+        var components = members.Where(m => m.Name != Xs + "defaultOpenContent").ToArray();
+        if (components.Length is < 2 or > 3 ||
+            components.Where(m => m.Name == Xs + "element").ToArray() is not [var root] ||
+            Elements(root) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            owner.Element(Xs + "openContent") is { } outer && Collapse((string?)outer.Attribute("mode") ?? "") != "suffix" ||
+            Elements(owner).Count > 2 || StrictSuffixContentMembers(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence).Count == 0 || !Elements(sequence).All(child =>
+                child.Name == Xs + "element" && child.Attribute("type") is not null && Elements(child).Count == 0 &&
+                child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form")))
+            return null;
+
+        return components.All(type => type == root || IsIntegerAllGroup(type) ||
+            IsStrictIntegerSuffix(type) && Elements(type.Element(Xs + "sequence")!).All(IsRequiredIntegerMember))
+            ? owner : null;
+    }
+
+    private static void ProjectIntegerGroupSuffix(XElement component, XElement declaration)
+    {
+        var owner = component.Name == Xs + "element" ? component.Element(Xs + "complexType")! : component;
+        if (owner.Element(Xs + "openContent") is null) ProjectSuffix(owner, declaration);
+    }
+
     private static void PrepareDefaultOpenContent(List<XElement> globals, string targetNamespace)
     {
         if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
@@ -65,7 +104,8 @@ internal sealed partial class NativeDecimalSchema
         var interleaveOwner = mode == "interleave"
             ? FindInterleaveDefaultOwner(globals, targetNamespace) : null;
         var closedDateOwner = mode == "suffix" && globals.Count == 2 && FindInlineDateAttribute(globals[1]) is not null;
-        if (emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
+        var integerGroups = mode == "suffix" && FindIntegerGroupOwner(globals) is not null;
+        if (!integerGroups && emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
             globals.Skip(1).Any(e => e.Name != Xs + "element" ||
             e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
             return;
@@ -80,6 +120,13 @@ internal sealed partial class NativeDecimalSchema
         Attributes(wildcard, "namespace", "processContents");
         var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true,
             allowRelativeName: interleaveOwner is not null && globals.Any(IsStrictIntegerSuffix));
+        if (integerGroups)
+        {
+            Require(constraint.IsLax && constraint.Mode == "##any",
+                "Nested integer groups require an unrestricted lax default suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
+            foreach (var component in globals.Skip(1)) ProjectIntegerGroupSuffix(component, schemaDefault);
+            schemaDefault.Remove();
+        }
         if (emptyOwner is not null)
         {
             Require(mode == "suffix" && !constraint.IsSkip, "Empty owner requires a strict or lax schema suffix.",
@@ -298,6 +345,12 @@ internal sealed partial class NativeDecimalSchema
             Require(owner is not null, "Catalog default interleave requires an inline sequence.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             ProjectSequenceInterleaveDefault(owner!, declaration);
+            return;
+        }
+
+        if (declaration.Parent is { } document && FindIntegerGroupOwner(Elements(document)) is not null)
+        {
+            ProjectIntegerGroupSuffix(component, declaration);
             return;
         }
 
