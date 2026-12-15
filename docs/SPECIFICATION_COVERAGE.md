@@ -1,6 +1,10 @@
 # XSD 1.1 implementation coverage
 
-## Current conformance status (14 December 2026)
+<a id="current-conformance-status-14-december-2026"></a>
+
+## Current conformance status (15 December 2026)
+
+The 35-case broader gate passes on both facades. Of 43 independent exploratory cases, 10 match, 25 stop during assembly and eight stop at compilation. [Delivery review](schema-rc-readiness/DELIVERY49.md)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original
@@ -21,10 +25,18 @@ The original `open024` positive case matches through both compilation routes. [S
 
 The original `d4_3_15ii12` negative case returns Invalid through both compilation routes. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
 
-Both original `vc008` instances now pass [empty-list filtering](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md). Compilation still returns Unsupported for `@x > 300`.
+Both original `vc008` instances match through both compilation routes after [empty-list filtering](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md) and [numeric comparison](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md).
 
-Both facades match 28 of 35 broader sample cases,
-79 of 79 gap-focused cases, and 747 of 748 earlier cases. The seven broader refusals cover the two retained attribute assertions in vc008, three type-alternative cases and two wildcard cases. These frozen samples cover selected workflows. Overall XSD 1.1 conformance and full PSVI remain open.
+Both original `wild074` instances match through both compilation routes. [Skip interleave and sibling exclusions](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+The original `s3_12v01` instance matches through both compilation routes. [Finite mixed alternatives](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+The original `s3_12v07` instance matches through both compilation routes. [Integer constructor alternatives](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+The original `s3_12v09` invoice matches through both compilation routes. [Mixed lax sequences and nested alternatives](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+Both facades match 35 of 35 broader sample cases,
+79 of 79 gap-focused cases, and 747 of 748 earlier cases. The earlier sample retains the [notation discrepancy](unused-notation/EARLIER-SAMPLE-DISPOSITION.md). These frozen samples cover selected workflows. Overall XSD 1.1 conformance and full PSVI remain open.
 [Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md) · [Inner-owner assertions](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
 
 ## Conformance checkpoint (11 December 2026)

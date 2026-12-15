@@ -1,0 +1,110 @@
+[
+  {
+    "id": "VC/vc008/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc008/vc008.n1.xml",
+        "instance": "<!-- Should be invalid under 1.1 but valid under 1.0 -->\n<temp x=\"204\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc008/vc008.v1.xml",
+        "instance": "<temp x=\"304\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/300",
+        "instance": "<temp x=\"300\" y=\"ignored\"/>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad",
+        "instance": "<temp x=\"bad\" y=\"ignored\"/>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/300.1",
+        "instance": "<temp x=\"300.1\" y=\"ignored\"/>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/3E2",
+        "instance": "<temp x=\"3E2\" y=\"ignored\"/>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/INF",
+        "instance": "<temp x=\"INF\" y=\"ignored\"/>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/NaN",
+        "instance": "<temp x=\"NaN\" y=\"ignored\"/>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "VC/vc008/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/VC/vc008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- empty vc:xxavailable attributes have no effect; empty facetUnavailable is an unconditional exclude -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\nxmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n  <xs:element name=\"temp\" vc:typeAvailable=\"\">\n    <xs:complexType>\n       <xs:sequence vc:facetAvailable=\"\"/>     \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"@x > 300\" vc:minVersion=\"1.1\" vc:facetAvailable=\"\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc008/vc008.n1.xml",
+        "instance": "<!-- Should be invalid under 1.1 but valid under 1.0 -->\n<temp x=\"204\"/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc008/vc008.v1.xml",
+        "instance": "<temp x=\"304\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/300",
+        "instance": "<temp x=\"300\" y=\"ignored\"/>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad",
+        "instance": "<temp x=\"bad\" y=\"ignored\"/>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/300.1",
+        "instance": "<temp x=\"300.1\" y=\"ignored\"/>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/3E2",
+        "instance": "<temp x=\"3E2\" y=\"ignored\"/>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/INF",
+        "instance": "<temp x=\"INF\" y=\"ignored\"/>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/NaN",
+        "instance": "<temp x=\"NaN\" y=\"ignored\"/>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

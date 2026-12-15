@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v09/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"invoice\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"item\" maxOccurs=\"unbounded\" type=\"ns:itemType\">\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"itemType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"address\" type=\"ns:addressType\" maxOccurs=\"unbounded\">\n\t\t\t   <xs:alternative test=\"@country = 'us'\" type=\"ns:usaddressType\"/>\n\t\t\t   <xs:alternative test=\"@country = 'can'\" type=\"ns:canaddressType\"/>\n\t\t\t</xs:element>\n\t\t</xs:sequence>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"usaddressType\" mixed=\"true\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"ns:addressType\">\n\t\t\t\t<xs:sequence>\n\t\t\t\t\t<xs:element name=\"state\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"currency\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"zip\" type=\"xs:int\" />\n\t\t\t\t</xs:sequence>\n\t\t\t</xs:extension>\n\t\t</xs:complexContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"canaddressType\" mixed=\"true\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"ns:addressType\">\n\t\t\t\t<xs:sequence>\n\t\t\t\t\t<xs:element name=\"province\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"currency\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"postal\">\n\t\t\t\t\t  <xs:simpleType>\n\t\t\t\t\t    <xs:restriction base=\"xs:string\">\n\t\t\t\t\t      <xs:pattern value=\"([A-Z]\\d){3}\"/>\n\t\t\t\t\t    </xs:restriction>\n\t\t\t\t\t  </xs:simpleType>\n\t\t\t\t\t</xs:element>\n\t\t\t\t</xs:sequence>\n\t\t\t</xs:extension>\n\t\t</xs:complexContent>\n\t</xs:complexType>\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v09/s3_12v09i",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:invoice xmlns:ns=\"tns\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"tns s3_12v09.xsd\">\n\t\n\t<item>\n\t\t<address type=\"shipping\" country=\"us\">\n\t\t    <state>Texas</state>\n\t\t    <currency>USD</currency>\n\t\t\t<zip>75244</zip>\n\t\t</address>\n\t\t<address type=\"billing\" country=\"can\">\n            <province>ON</province>  \n\t\t    <currency>CDN</currency>\n\t\t\t<postal>M1V4K9</postal>\n\t\t</address>\n\t</item>\n\n\t<item>\n\t\t<address type=\"shipping\" country=\"can\">\n\t\t    <province>ON</province>\n\t\t    <currency>CDN</currency>\n\t\t\t<postal>L3S3H6</postal>\n\t\t</address>\n\t\t<address type=\"billing\" country=\"can\">\n\t\t    <province>ON</province>\n\t\t    <currency>CDN</currency>\n\t\t\t<postal>M3F2W5</postal>\n\t\t</address>\n\t</item>\n\n</ns:invoice>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/repeated",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>75244</zip></address><address country=\"can\" type=\"billing\"><province>ON</province><currency>CDN</currency><postal>M1V4K9</postal></address></item></ns:invoice>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown-prefix",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\">before<extra/>after<state>Texas</state><currency>USD</currency><zip>75244</zip></address></item></ns:invoice>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/bad-zip",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>2147483648</zip></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-postal",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"can\" type=\"billing\"><province>ON</province><currency>CDN</currency><postal>123</postal></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/duplicate-start",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state/><state>Texas</state><currency>USD</currency><zip>75244</zip></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/trailing",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>75244</zip><extra/></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/wrong-country",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"billing\"><province>ON</province><currency>CDN</currency><postal>M1V4K9</postal></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-country",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"other\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>75244</zip></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-type",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"can\" type=\"x\"><province>ON</province><currency>CDN</currency><postal>M1V4K9</postal></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/fallback",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address>text<unknown/></address></item></ns:invoice>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/empty",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\"/></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/missing-address",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item></item></ns:invoice>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"invoice\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"item\" maxOccurs=\"unbounded\" type=\"ns:itemType\">\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"itemType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"address\" type=\"ns:addressType\" maxOccurs=\"unbounded\">\n\t\t\t   <xs:alternative test=\"@country = 'us'\" type=\"ns:usaddressType\"/>\n\t\t\t   <xs:alternative test=\"@country = 'can'\" type=\"ns:canaddressType\"/>\n\t\t\t</xs:element>\n\t\t</xs:sequence>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"usaddressType\" mixed=\"true\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"ns:addressType\">\n\t\t\t\t<xs:sequence>\n\t\t\t\t\t<xs:element name=\"state\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"currency\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"zip\" type=\"xs:int\" />\n\t\t\t\t</xs:sequence>\n\t\t\t</xs:extension>\n\t\t</xs:complexContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"canaddressType\" mixed=\"true\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"ns:addressType\">\n\t\t\t\t<xs:sequence>\n\t\t\t\t\t<xs:element name=\"province\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"currency\" type=\"xs:string\" />\n\t\t\t\t\t<xs:element name=\"postal\">\n\t\t\t\t\t  <xs:simpleType>\n\t\t\t\t\t    <xs:restriction base=\"xs:string\">\n\t\t\t\t\t      <xs:pattern value=\"([A-Z]\\d){3}\"/>\n\t\t\t\t\t    </xs:restriction>\n\t\t\t\t\t  </xs:simpleType>\n\t\t\t\t\t</xs:element>\n\t\t\t\t</xs:sequence>\n\t\t\t</xs:extension>\n\t\t</xs:complexContent>\n\t</xs:complexType>\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v09/s3_12v09i",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:invoice xmlns:ns=\"tns\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"tns s3_12v09.xsd\">\n\t\n\t<item>\n\t\t<address type=\"shipping\" country=\"us\">\n\t\t    <state>Texas</state>\n\t\t    <currency>USD</currency>\n\t\t\t<zip>75244</zip>\n\t\t</address>\n\t\t<address type=\"billing\" country=\"can\">\n            <province>ON</province>  \n\t\t    <currency>CDN</currency>\n\t\t\t<postal>M1V4K9</postal>\n\t\t</address>\n\t</item>\n\n\t<item>\n\t\t<address type=\"shipping\" country=\"can\">\n\t\t    <province>ON</province>\n\t\t    <currency>CDN</currency>\n\t\t\t<postal>L3S3H6</postal>\n\t\t</address>\n\t\t<address type=\"billing\" country=\"can\">\n\t\t    <province>ON</province>\n\t\t    <currency>CDN</currency>\n\t\t\t<postal>M3F2W5</postal>\n\t\t</address>\n\t</item>\n\n</ns:invoice>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/repeated",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>75244</zip></address><address country=\"can\" type=\"billing\"><province>ON</province><currency>CDN</currency><postal>M1V4K9</postal></address></item></ns:invoice>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown-prefix",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\">before<extra/>after<state>Texas</state><currency>USD</currency><zip>75244</zip></address></item></ns:invoice>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/bad-zip",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>2147483648</zip></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-postal",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"can\" type=\"billing\"><province>ON</province><currency>CDN</currency><postal>123</postal></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/duplicate-start",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state/><state>Texas</state><currency>USD</currency><zip>75244</zip></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/trailing",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>75244</zip><extra/></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/wrong-country",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\" type=\"billing\"><province>ON</province><currency>CDN</currency><postal>M1V4K9</postal></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-country",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"other\" type=\"shipping\"><state>Texas</state><currency>USD</currency><zip>75244</zip></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-type",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"can\" type=\"x\"><province>ON</province><currency>CDN</currency><postal>M1V4K9</postal></address></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/fallback",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address>text<unknown/></address></item></ns:invoice>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/empty",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item><address country=\"us\"/></item></ns:invoice>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/missing-address",
+        "instance": "<ns:invoice xmlns:ns=\"tns\"><item></item></ns:invoice>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

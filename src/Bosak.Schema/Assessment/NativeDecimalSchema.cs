@@ -162,6 +162,8 @@
 //                      | Charles Korthout | 1.121 | 12-12-2026     | Preserve inheritable flags on the admitted local attribute uses.                         |
 //                      | Charles Korthout | 1.122 | 13-12-2026     | Assess a directly validated chapter with its selected inline type.                       |
 //                      | Charles Korthout | 1.123 | 13-12-2026     | Assess a directly validated lexical table with its selected named restriction.           |
+//                      | Charles Korthout | 1.124 | 14-12-2026     | Route the implicit attribute pair to the numeric assertion compiler.                     |
+//                      | Charles Korthout | 1.125 | 14-12-2026     | Bind explicit anySimpleType uses on guarded local alternative owners.                    |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -474,8 +476,8 @@ internal sealed partial class NativeDecimalSchema
                 a.Attribute("type") is null && !HasValueConstraint(a) && Elements(a).Count == 0 &&
                 Form(a, "form", attributeForm) == "unqualified") &&
             attributeMembers.Count(a => Collapse((string?)a.Attribute("use") ?? "optional") == "required") == 1;
-        var hasAttributeDivision = emptyImplicitPair && assertions.Length == 1;
-        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasAttributeDivision,
+        var hasNumericAttributeAssertion = emptyImplicitPair && assertions.Length == 1;
+        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasNumericAttributeAssertion,
             "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
         var allowsIdentityDefaults = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
             complex.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
@@ -521,9 +523,9 @@ internal sealed partial class NativeDecimalSchema
         {
             AttributeUses = uses,
             NestedProfile = true,
-            attributeDivisionAssertion = hasAttributeDivision
-                ? CompileAttributeDivision(assertions[0], uses.Single(use => use.MinOccurs == 1)) : null,
-            structuralAssertions = hasAttributeDivision ? []
+            numericAttributeAssertion = hasNumericAttributeAssertion
+                ? CompileNumericAttributeAssertion(assertions[0], uses.Single(use => use.MinOccurs == 1)) : null,
+            structuralAssertions = hasNumericAttributeAssertion ? []
                 : CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken)
         };
     }
@@ -627,7 +629,7 @@ internal sealed partial class NativeDecimalSchema
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
         XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false,
         XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false, XElement? implicitAttribute = null,
-        bool allowImplicitTypes = false)
+        bool allowImplicitTypes = false, bool allowExplicitAnySimpleType = false)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -684,10 +686,12 @@ internal sealed partial class NativeDecimalSchema
                 "Reserved attribute declaration.", NativeDecimalUnsupportedReason.Attributes);
             var use = Collapse((string?)attribute.Attribute("use") ?? "optional");
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var implicitType = ReferenceEquals(attribute, implicitAttribute) ||
+            var useAnySimpleType = ReferenceEquals(attribute, implicitAttribute) ||
+                allowExplicitAnySimpleType && attribute.Attribute("type") is not null &&
+                    ResolveTypeName(attribute) == Xs + "anySimpleType" ||
                 allowImplicitTypes && attribute.Attribute("type") is null && Elements(attribute).Count == 0 &&
                 attribute.Attribute("default") is null;
-            var type = implicitType
+            var type = useAnySimpleType
                 ? AnyTypeCompilation(attribute).UseSimpleType()
                 : ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,

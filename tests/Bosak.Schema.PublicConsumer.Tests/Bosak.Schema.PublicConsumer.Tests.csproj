@@ -134,4 +134,8 @@
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-PROBE-REQUEST.json" Link="TestData/RedefineAttributeGroup/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-PROBE-REQUEST.json" Link="TestData/RedefineIntegerEnumeration/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-INTEGER-CHAIN-PROBE-REQUEST.json" Link="TestData/RedefineIntegerChain/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <None Include="../../docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json;../../docs/schema-rc-readiness/BROADER-GATE-REQUEST.json"
+          Link="TestData/BroaderGate/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

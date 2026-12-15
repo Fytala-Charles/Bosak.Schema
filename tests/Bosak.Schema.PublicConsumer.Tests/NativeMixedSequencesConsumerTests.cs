@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 07-12-2026     | Verify exact supplied text on fixed optional mixed sequence roots.                       |
 //                      | Charles Korthout | 0.7   | 07-12-2026     | Verify fixed value reads, detached export and reassessment in both facades.              |
 //                      | Charles Korthout | 0.8   | 08-12-2026     | Qualify default application on empty optional mixed validation roots.                    |
+//                      | Charles Korthout | 0.9   | 14-12-2026     | Check finite mixed type alternatives, typed reads, fallback and refusal boundaries.      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -31,6 +32,120 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Verifies mixed sequence content through both owned public facades.</summary>
 public sealed class NativeMixedSequencesConsumerTests
 {
+ private const string AlternativeSchema = """
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:titles" targetNamespace="urn:titles">
+       <xs:element name="root"><xs:complexType><xs:sequence>
+         <xs:element name="title" type="t:base" maxOccurs="5">
+           <xs:alternative test="@type='text'" type="t:text"/>
+           <xs:alternative test="@type='number'" type="t:number"/>
+           <xs:alternative test="@type='mixed'" type="t:both"/>
+           <xs:alternative type="t:base"/>
+         </xs:element>
+       </xs:sequence></xs:complexType></xs:element>
+       <xs:complexType name="base" mixed="true"><xs:attribute name="type" type="xs:anySimpleType"/></xs:complexType>
+       <xs:complexType name="text"><xs:simpleContent><xs:restriction base="t:base">
+         <xs:simpleType><xs:restriction base="xs:string"/></xs:simpleType>
+       </xs:restriction></xs:simpleContent></xs:complexType>
+       <xs:complexType name="number"><xs:simpleContent><xs:restriction base="t:base">
+         <xs:simpleType><xs:restriction base="xs:integer"/></xs:simpleType>
+       </xs:restriction></xs:simpleContent></xs:complexType>
+       <xs:complexType name="both"><xs:simpleContent><xs:restriction base="t:base">
+         <xs:simpleType><xs:union memberTypes="xs:integer xs:string"/></xs:simpleType>
+       </xs:restriction></xs:simpleContent></xs:complexType>
+     </xs:schema>
+     """;
+
+ /// <summary>Checks per-occurrence selection and inherited selector attributes through both public facades.</summary>
+ /// <param name="children">Input title elements in document order.</param>
+ /// <param name="expected">Expected assessment outcome.</param>
+ /// <param name="kinds">Expected string or integer values in document order.</param>
+ [Theory]
+ [InlineData("<title type='text'>007</title><title type='number'>007</title><title type='mixed'>42</title><title type='mixed'>D413</title><title>news</title>", NativeSchemaOutcome.Valid, "SIISS")]
+ [InlineData("<title type='other'>007</title><title type=' number '>7</title>", NativeSchemaOutcome.Valid, "SS")]
+ [InlineData("<title type='number'>1.2</title>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title type='number'/>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title type='text'>ok</title><title type='number'>bad</title>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title><x/></title>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title type='mixed'><x/></title>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title extra='no'/>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title/><title/><title/><title/><title/><title/>", NativeSchemaOutcome.Invalid, "")]
+ [InlineData("<title xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='t:base'/>", NativeSchemaOutcome.Unsupported, "")]
+ public void MixedAlternativeValues(string children, NativeSchemaOutcome expected, string kinds)
+ {
+  CheckMixedAlternatives(AlternativeSchema, children, expected, kinds);
+ }
+
+ /// <summary>Verifies first-match ordering when two branches have identical tests.</summary>
+ [Fact]
+ public void MixedAlternativeFirstMatch()
+ {
+  CheckMixedAlternatives(AlternativeSchema.Replace("@type='number'", "@type='text'", StringComparison.Ordinal),
+      "<title type='text'>noninteger</title>", NativeSchemaOutcome.Valid, "S");
+ }
+
+ /// <summary>Checks that unsupported tables refuse compilation.</summary>
+ /// <param name="source">Original input fragment.</param>
+ /// <param name="replacement">Out-of-profile replacement.</param>
+ [Theory]
+ [InlineData("maxOccurs=\"5\"", "maxOccurs=\"unbounded\"")]
+ [InlineData("@type='text'", "@other='text'")]
+ [InlineData("xs:integer xs:string", "xs:string xs:integer")]
+ [InlineData("alternative type=\"t:base\"", "alternative type=\"t:text\"")]
+ [InlineData("restriction base=\"t:base\"", "restriction base=\"t:number\"")]
+ public void MixedAlternativeRefusal(string source, string replacement)
+ {
+  CheckMixedAlternatives(AlternativeSchema.Replace(source, replacement, StringComparison.Ordinal), "", null, "");
+ }
+
+ private static void CheckMixedAlternatives(string schema, string children, NativeSchemaOutcome? expected, string kinds)
+ {
+  const string uri = "https://example.test/titles.xsd";
+  var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+  var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+  var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+  var xml = $"<t:root xmlns:t='urn:titles'>{children}</t:root>";
+  foreach (var catalog in new[] { false, true })
+  {
+   var scalar = catalog ? NativeSchemaSession.Create(uri, sources, options) : NativeSchemaSession.Create(schema, options);
+   var data = catalog ? NativeSchemaNodeDataSession.Create(uri, sources, options) : NativeSchemaNodeDataSession.Create(schema, options);
+   using var session = scalar.Value;
+   using var dataSession = data.Value;
+   var compile = expected is null ? NativeSchemaOutcome.Unsupported : NativeSchemaOutcome.Valid;
+   Assert.Equal(compile, scalar.Outcome);
+   Assert.Equal(compile, data.Outcome);
+   if (expected is null) continue;
+   var assessed = session!.Assess(xml, context);
+   var node = dataSession!.Assess(xml, context);
+   using var document = assessed.Value;
+   using var tree = node.Value;
+   Assert.Equal(expected, assessed.Outcome);
+   Assert.Equal(expected, node.Outcome);
+   if (expected != NativeSchemaOutcome.Valid) continue;
+   var original = XElement.Parse(xml);
+   Assert.True(XNode.DeepEquals(original, XElement.Parse(document!.ExportXml())));
+   Assert.True(XNode.DeepEquals(original, XElement.Parse(tree!.ExportXml())));
+   var attributeIndex = 0;
+   foreach (var (element, index) in original.Elements().Select((element, index) => (element, index)))
+   {
+    foreach (var value in new[] { Assert.Single(document.ReadScalarItems(index)), Assert.Single(tree.ReadElementItems([index])) })
+    {
+     if (kinds[index] == 'I')
+     {
+      Assert.Equal(NativeScalarKind.Integer, value.Kind);
+      Assert.Equal(System.Numerics.BigInteger.Parse(element.Value, CultureInfo.InvariantCulture), value.IntegerValue);
+     }
+     else Assert.Equal(element.Value, value.StringValue);
+    }
+    if (element.Attribute("type") is { } selector)
+    {
+     Assert.Equal(selector.Value, Assert.Single(document.ReadDescendantAttributeItems(attributeIndex++)).StringValue);
+     Assert.Equal(selector.Value, Assert.Single(tree.ReadAttributeItems([index], "", "type")).StringValue);
+    }
+   }
+  }
+ }
+
  /// <summary>Validates text and empty content against a named mixed type with no particles.</summary>
  /// <param name="xml">The instance XML.</param>
  /// <param name="expected">The expected assessment outcome.</param>

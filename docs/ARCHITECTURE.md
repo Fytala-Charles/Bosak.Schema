@@ -1,3 +1,27 @@
+## Schema delivery review - 15 December 2026
+
+The public consumer suite loads the frozen W3C manifest and closed catalogs from its test output. Both session types must compile each catalog and reproduce the manifest validity. No engine layer changed during qualification. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Mixed lax sequences and nested alternatives - 15 December 2026
+
+The named mixed base shares its optional attribute declarations with direct extensions. A local selector chooses an extension for each repeated child. The first matching declared element ends the lax prefix. The provider registers declarations from the alternative plans before exposing typed values and original owner paths. [Scope and evidence](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Integer constructor alternatives - 14 December 2026
+
+The nested compiler resolves the two optional xs:anySimpleType attributes once. Each enumerated restriction retains those attribute declarations. The alternative table binds both xs:int constructor names to the schema namespace and compares the same two ordered operands for each occurrence. [Scope and evidence](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+## Finite local type alternatives - 14 December 2026
+
+The nested compiler resolves the named mixed base and the anonymous content types of its direct restrictions. Each branch shares the original optional attribute use. Repeated local elements select a governing type independently and preserve the original element declaration. [Scope and evidence](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+## Named sequence skip interleave - 14 December 2026
+
+Both compilation routes project the document default onto one named nonempty sequence. Explicit and projected interleave use the same particle compiler. The wildcard excludes resolved particle names and eligible substitution members before assessment, so later siblings cannot bypass sequence ordering. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+## Required attribute comparison - 14 December 2026
+
+The empty-sequence compiler binds one numeric assertion to the required implicit attribute of the existing two-attribute profile. A direct greater-than comparison uses bounded double conversion. The division form retains integer parsing and exact cross multiplication. [Scope and evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md)
+
 ## Conditional inclusion on both native compilation routes - 14 December 2026
 
 Before schema construction and catalog discovery, the native filter applies version bounds and empty availability conditions. Empty type or facet unavailability lists remove the entire subtree. The filter strips empty availability attributes from retained elements. Retained nonempty lists still return Unsupported. This extends the November version-filtering profile. [Scope and qualification](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)

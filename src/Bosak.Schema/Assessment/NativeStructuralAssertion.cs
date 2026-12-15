@@ -20,6 +20,7 @@
 //                      | Charles Korthout | 0.7   | 14-12-2026     | Count the bound descendant name within the finite assertion owner.                      |
 //                      | Charles Korthout | 0.8   | 14-12-2026     | Share bounded descendant-count recognition with named extensions.                       |
 //                      | Charles Korthout | 0.9   | 14-12-2026     | Allow an explicitly bound equality threshold for recursive assertion owners.            |
+//                      | Charles Korthout | 0.10  | 14-12-2026     | Compare an implicit required attribute to an integer using double conversion.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -98,11 +99,14 @@ internal sealed class NativeStructuralAssertion
 }
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record AttributeDivisionAssertion(XName Attribute, int Numerator, int Threshold);
+    private sealed record NumericAttributeAssertion(XName Attribute, int Threshold, int? Numerator = null);
+    private static readonly Regex AttributeComparisonPattern = new(
+        """\A[ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
     private static readonly Regex AttributeDivisionPattern = new(
         """\A[ \t\r\n]*(?<numerator>[0-9]{1,6})[ \t\r\n]+div[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):integer[ \t\r\n]*\([ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*\)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
-    private AttributeDivisionAssertion? attributeDivisionAssertion;
+    private NumericAttributeAssertion? numericAttributeAssertion;
     private sealed record InnerAssertions(XName Container, XName Leaf, bool Count, bool Preceding);
     private InnerAssertions? boundedInnerAssertions { get; init; }
     private enum FiniteAssertionKind { AttributePresent, EmptySequence, AttributeOrEmpty }
@@ -208,11 +212,19 @@ internal sealed partial class NativeDecimalSchema
             "Root date castability assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
     }
 
-    private static AttributeDivisionAssertion CompileAttributeDivision(XElement assertion, NativeDeclaration requiredUse)
+    private static NumericAttributeAssertion CompileNumericAttributeAssertion(XElement assertion, NativeDeclaration requiredUse)
     {
         Attributes(assertion, "test");
         var expression = (string?)assertion.Attribute("test") ?? "";
         Require(expression.Length <= 512, "Attribute assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var comparison = AttributeComparisonPattern.Match(expression);
+        if (comparison.Success)
+        {
+            Require(Elements(assertion).Count == 0 && comparison.Groups["attribute"].Value == requiredUse.Name,
+                "Comparison requires the required attribute.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            return new NumericAttributeAssertion(requiredUse.ExpandedName,
+                int.Parse(comparison.Groups["threshold"].Value, NumberStyles.None, CultureInfo.InvariantCulture));
+        }
         var match = AttributeDivisionPattern.Match(expression);
         Require(Elements(assertion).Count == 0 && match.Success &&
             assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs &&
@@ -222,7 +234,7 @@ internal sealed partial class NativeDecimalSchema
         var threshold = int.Parse(match.Groups["threshold"].Value, NumberStyles.None, CultureInfo.InvariantCulture);
         Require(numerator > 0 && threshold > 0, "Attribute division requires positive literals.",
             NativeDecimalUnsupportedReason.AssertionGrammar);
-        return new AttributeDivisionAssertion(requiredUse.ExpandedName, numerator, threshold);
+        return new NumericAttributeAssertion(requiredUse.ExpandedName, threshold, numerator);
     }
 
     private ImmutableArray<NativeStructuralAssertion> structuralAssertions=[];
@@ -274,14 +286,21 @@ internal sealed partial class NativeDecimalSchema
             token.ThrowIfCancellationRequested();
             _ = NativeDateParser.Parse(element.Value);
         }
-        if (attributeDivisionAssertion is { } division)
+        if (numericAttributeAssertion is { } numeric)
         {
             token.ThrowIfCancellationRequested();
-            var value = element.Attribute(division.Attribute);
+            var value = element.Attribute(numeric.Attribute);
             Check(value is not null, "Assertion attribute is missing.");
+            if (numeric.Numerator is not int numerator)
+            {
+                // General comparison atomizes the implicit attribute and converts it to xs:double.
+                var number = NativeFloatingValue.Parse(value!.Value, NativeFloatingKind.Double, 256);
+                Check(number.Number > numeric.Threshold, "Attribute comparison evaluated false.");
+                return;
+            }
             var divisor = NativeIntegerFacets.ParseValue(value!.Value, limits, NativeOutcome.Invalid);
             Check(!divisor.IsZero, "Attribute division assertion divides by zero.");
-            Check(divisor.Sign > 0 && division.Numerator > divisor * division.Threshold,
+            Check(divisor.Sign > 0 && numerator > divisor * numeric.Threshold,
                 "Attribute division assertion evaluated false.");
         }
     }

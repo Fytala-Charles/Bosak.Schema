@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 28-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 14-12-2026     | Verify empty availability lists through both compilation routes and facades.            |
+//                      | Charles Korthout | 0.3   | 14-12-2026     | Exercise required attribute comparisons after conditional inclusion.                     |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -68,6 +69,64 @@ public sealed class NativeConditionalInclusionConsumerTests
         {
             var scalar = useCatalog ? NativeSchemaSession.Create(schemaUri, catalog, options) : NativeSchemaSession.Create(schema, options);
             var node = useCatalog ? NativeSchemaNodeDataSession.Create(schemaUri, catalog, options) : NativeSchemaNodeDataSession.Create(schema, options);
+            Assert.Equal("Valid", scalar.Outcome.ToString());
+            Assert.Equal("Valid", node.Outcome.ToString());
+            using var scalarSession = scalar.Value!;
+            using var nodeSession = node.Value!;
+            var scalarResult = scalarSession.Assess(xml, context);
+            var nodeResult = nodeSession.Assess(xml, context);
+            using var scalarDocument = scalarResult.Value;
+            using var nodeDocument = nodeResult.Value;
+            Assert.Equal(expected, scalarResult.Outcome.ToString());
+            Assert.Equal(expected, nodeResult.Outcome.ToString());
+        }
+    }
+
+    /// <summary>Checks required attribute comparisons after version filtering on both facades.</summary>
+    /// <param name="test">Assertion expression.</param>
+    /// <param name="attributes">Instance attributes.</param>
+    /// <param name="expected">Expected assessment or compilation refusal.</param>
+    [Theory]
+    [InlineData("@x > 300", "x='304'", "Valid")]
+    [InlineData("@x > 300", "x='204'", "Invalid")]
+    [InlineData("@x > 300", "x='300' y='301'", "Invalid")]
+    [InlineData("@x > 300", "x=' 3.01e2 ' y='bad'", "Valid")]
+    [InlineData("@x > 300", "x='bad'", "Invalid")]
+    [InlineData("@x > 300", "x='NaN'", "Invalid")]
+    [InlineData("@x > 300", "y='304'", "Invalid")]
+    [InlineData("@x>0", "x='.01'", "Valid")]
+    [InlineData("@y > 300", "x='304' y='304'", "Unsupported")]
+    [InlineData("@x >= 300", "x='300'", "Unsupported")]
+    [InlineData("@x > 1000000", "x='304'", "Unsupported")]
+    public void RequiredAttributeComparison(string test, string attributes, string expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning">
+              <xs:element name="temp" vc:typeAvailable="">
+                <xs:complexType>
+                  <xs:sequence vc:facetAvailable=""/>
+                  <xs:attribute name="x" use="required"/>
+                  <xs:attribute name="y" use="optional"/>
+                  <xs:assert test="{test}" vc:minVersion="1.1" vc:facetAvailable=""/>
+                </xs:complexType>
+              </xs:element>
+            </xs:schema>
+            """;
+        const string schemaUri = "https://example.test/comparison.xsd";
+        var xml = $"<temp {attributes}/>";
+        var catalog = new Dictionary<string, string>(StringComparer.Ordinal) { [schemaUri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var context = new NativeSchemaAssessmentContext(DateTimeOffset.UnixEpoch, 0);
+        foreach (var useCatalog in new[] { false, true })
+        {
+            var scalar = useCatalog ? NativeSchemaSession.Create(schemaUri, catalog, options) : NativeSchemaSession.Create(schema, options);
+            var node = useCatalog ? NativeSchemaNodeDataSession.Create(schemaUri, catalog, options) : NativeSchemaNodeDataSession.Create(schema, options);
+            if (expected == "Unsupported")
+            {
+                Assert.Equal(expected, scalar.Outcome.ToString());
+                Assert.Equal(expected, node.Outcome.ToString());
+                continue;
+            }
             Assert.Equal("Valid", scalar.Outcome.ToString());
             Assert.Equal("Valid", node.Outcome.ToString());
             using var scalarSession = scalar.Value!;

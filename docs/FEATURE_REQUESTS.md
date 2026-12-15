@@ -1,3 +1,27 @@
+## Schema delivery review - 15 December 2026
+
+The 35-case broader sample now runs as a regression gate. The independent 43-case sample has 10 matches and 33 unsupported cases. XSD 1.1 coverage remains open. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Mixed lax sequences and nested alternatives - 15 December 2026
+
+The original s3_12v09 invoice now matches on both compilation routes and facades. All 35 selected broader cases match. Full XSD 1.1 conformance and PSVI coverage remain open. [Scope and evidence](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Integer constructor alternatives - 14 December 2026
+
+The original s3_12v07 case now matches through both compilation routes and facades. The remaining broader case is s3_12v09, where a named mixed type contains a lax wildcard. [Scope and evidence](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+## Finite local type alternatives - 14 December 2026
+
+The original s3_12v01 case matches through both compilation routes and facades. The two remaining broader cases require separate work on simple-content attributes and nested mixed wildcards. [Scope and evidence](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+## Named sequence skip interleave - 14 December 2026
+
+Both original wild074 instances now match on both facades and compilation routes. The named sequence supports skip interleave with a disjoint namespace or the sole exclusion token `##definedSibling`. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+## Required attribute comparison - 14 December 2026
+
+Both original vc008 instances now match their expected validity through direct and closed-catalog compilation. The comparison grammar remains limited to the required attribute and a one-to-six-digit unsigned integer threshold. [Scope and evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md)
+
 ## Empty version-availability lists - 14 December 2026
 
 Empty type and facet availability lists now filter correctly on both compilation routes. The original `vc008` pair reaches the retained attribute assertion compiler. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
@@ -578,7 +602,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-12*
+*Last updated: 2026-12-15*
 
 REQ-009 remains In Progress. The bounded catalog self-restriction admits the original attZ001 case through both native facades. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 

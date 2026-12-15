@@ -61,6 +61,7 @@
 //                      | Charles Korthout | 0.48  | 14-12-2026     | Verify ordered recursive particles, independent bounds and omitted members.             |
 //                      | Charles Korthout | 0.49  | 14-12-2026     | Verify distinct named recursive targets and their original return edges.                 |
 //                      | Charles Korthout | 0.50  | 14-12-2026     | Verify recursive extension-local and inherited descendant assertions.                   |
+//                      | Charles Korthout | 0.51  | 14-12-2026     | Verify disjoint skip interleave and sibling exclusions on named string sequences.        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -1683,6 +1684,71 @@ public sealed class NativeStrictSuffixConsumerTests
         AssertNestedSequence(schema, xml, expected, catalog: true);
     }
 
+    /// <summary>Checks ordered sibling attribution and disjoint skip interleave on both compilation routes.</summary>
+    /// <param name="children">Instance content in document order.</param>
+    /// <param name="expected">Expected assessment result or compilation refusal.</param>
+    /// <param name="constraint">Wildcard namespace or exclusion.</param>
+    [Theory]
+    [InlineData("<A/><zizz/><b/><c/><d/><e/>", "Valid")]
+    [InlineData("<A/><c/><b/><c/><d/>", "Invalid")]
+    [InlineData("<a/><A/>", "Invalid")]
+    [InlineData("<A/><a/>", "Invalid")]
+    [InlineData("<c/><A/>", "Invalid")]
+    [InlineData("<b/><b/>", "Invalid")]
+    [InlineData("<c/><b/>", "Invalid")]
+    [InlineData("<a>head</a><z>skip</z><b>local</b>", "Valid")]
+    [InlineData("<b xmlns='urn:other'/><b/>", "Valid")]
+    [InlineData("<x><y/></x>", "Unsupported")]
+    [InlineData("<A/><b xmlns='urn:other'/><c/>", "Valid", "namespace='##other'")]
+    [InlineData("<z/>", "Invalid", "namespace='##other'")]
+    [InlineData("<b/>", "Refused", "")]
+    [InlineData("<b/>", "Refused", "notQName='##defined'")]
+    [InlineData("<b/>", "Refused", "notQName='##definedSibling b'")]
+    public void NamedSequenceSkipInterleave(string children, string expected, string constraint = "notQName='##definedSibling'")
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:defaultOpenContent mode="interleave">
+                <xs:any processContents="skip" {constraint}/>
+              </xs:defaultOpenContent>
+              <xs:element name="root" type="content"/>
+              <xs:complexType name="content">
+                <xs:sequence>
+                  <xs:element ref="a" minOccurs="0"/>
+                  <xs:element name="b" type="xs:string" minOccurs="0"/>
+                  <xs:element name="c" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+              </xs:complexType>
+              <xs:element name="a" type="xs:string"/>
+              <xs:element name="A" substitutionGroup="a"/>
+            </xs:schema>
+            """;
+        foreach (var catalog in new[] { false, true })
+            AssertInlineLaxSuffix(schema, $"<root>{children}</root>", expected, catalog);
+    }
+
+    /// <summary>Checks that explicit skip interleave cannot replace a required particle.</summary>
+    /// <param name="children">Instance children surrounding the required particle.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<z/><item>required</item><z/>", "Valid")]
+    [InlineData("<z/>", "Invalid")]
+    [InlineData("<item/><z/><item/>", "Invalid")]
+    public void RequiredSiblingSkipInterleave(string children, string expected)
+    {
+        const string schema = """
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root" type="content"/>
+              <xs:complexType name="content">
+                <xs:openContent><xs:any processContents="skip" notQName="##definedSibling"/></xs:openContent>
+                <xs:sequence><xs:element name="item" type="xs:string"/></xs:sequence>
+              </xs:complexType>
+            </xs:schema>
+            """;
+        foreach (var catalog in new[] { false, true })
+            AssertInlineLaxSuffix(schema, $"<root>{children}</root>", expected, catalog);
+    }
+
     private static void AssertInlineLaxSuffix(string schema, string xml, string expected, bool catalog = false)
     {
         var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
@@ -1693,6 +1759,12 @@ public sealed class NativeStrictSuffixConsumerTests
             : NativeSchemaSession.Create(schema, options);
         var dataCompiled = catalog ? NativeSchemaNodeDataSession.Create(schemaUri, sources, options)
             : NativeSchemaNodeDataSession.Create(schema, options);
+        if (expected == "Refused")
+        {
+            Assert.Equal("Unsupported", compiled.Outcome.ToString());
+            Assert.Equal("Unsupported", dataCompiled.Outcome.ToString());
+            return;
+        }
         Assert.Equal("Valid", compiled.Outcome.ToString());
         Assert.Equal("Valid", dataCompiled.Outcome.ToString());
         using var session = Assert.IsType<NativeSchemaSession>(compiled.Value);

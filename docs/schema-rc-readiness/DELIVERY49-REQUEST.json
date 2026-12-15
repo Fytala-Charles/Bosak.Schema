@@ -1,0 +1,600 @@
+[
+  {
+    "id": "Override/over018",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over018.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over018.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\n    targetNamespace=\"http://example.com/over018\" xmlns:o18=\"http://example.com/over018\"\n    >\n  <xs:override schemaLocation=\"over018a.xsd\">\n    <xs:element name=\"doc\" type=\"xs:date\"/>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over018a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\n    targetNamespace=\"http://example.com/over018\"\n    xmlns:o18=\"http://example.com/over018\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"o18:para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"xs:string\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over018/over018.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc xmlns=\"http://example.com/over018\">\n  <a/>\n  <b/>\n  <d/>\n  <c/>\n  <a/>\n  <c/>\n  <c/>\n  <a/>\n  <a/>\n  <b/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over018/over018.v01.xml",
+        "instance": "<!-- valid document -->\n<o18:doc xmlns:o18=\"http://example.com/over018\">2001-01-01</o18:doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over029",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  <xs:import namespace=\"http://datypic.com/spc\" schemaLocation=\"over029a.xsd\"/>\n  <xs:override schemaLocation=\"over029b.xsd\">\n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element ref=\"spc:giftWrap\" minOccurs=\"0\"/>\n      </xs:sequence>\n      <xs:attribute ref=\"spc:points\"/>\n    </xs:complexType>\n  </xs:override>\n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns=\"http://datypic.com/spc\"\n           targetNamespace=\"http://datypic.com/spc\">\n  <xs:element name=\"giftWrap\" type=\"xs:string\"/>\n  <xs:attribute name=\"points\" type=\"xs:nonNegativeInteger\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029b.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n<xs:complexType name=\"ProductType\">\n  <xs:sequence>\n    <xs:element name=\"number\" type=\"xs:integer\"/>\n    <xs:element name=\"name\" type=\"xs:string\"/>\n    <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n  </xs:sequence>\n</xs:complexType>\n\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "Override/over029/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over029/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n  </product>\n</order>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over008",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over008a.xsd\">\n      <xs:attributeGroup name=\"g\">\n        <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n        <xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/>\n      </xs:attributeGroup> \n  </xs:override>\n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       <xs:attributeGroup ref=\"g\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n      <xs:attributeGroup name=\"g\"/>\n\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "Override/over008/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over008/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over023",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over023.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over023.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over023a.xsd\">\n    <xs:element name=\"doc\" type=\"xs:date\"/>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over023a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:override schemaLocation=\"over023.xsd\"/>\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over023/over023.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc>\n  <a/>\n  <b/>\n  <d/>\n  <c/>\n  <a/>\n  <c/>\n  <c/>\n  <a/>\n  <a/>\n  <b/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over023/over023.v01.xml",
+        "instance": "<!-- valid document -->\n<doc>2001-01-01</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over030",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n  \n  <xs:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"over030b.xsd\"/>\n\n  <xs:override schemaLocation=\"over030a.xsd\">\n    <xs:attributeGroup name=\"common.attributes\">\n      <xs:attribute ref=\"xml:id\"/>\n      <xs:attribute ref=\"xml:base\"/>\n    </xs:attributeGroup>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030b.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"http://www.w3.org/XML/1998/namespace\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:docbook=\"http://docbook.org/ns/docbook\">\n  <xs:attribute name=\"id\" type=\"xs:ID\"/>\n  <xs:attribute name=\"lang\"/>\n  <xs:attribute name=\"base\"/>\n  <xs:attribute name=\"space\">\n    <xs:simpleType>\n      <xs:restriction base=\"xs:token\">\n        <xs:enumeration value=\"preserve\"/>\n      </xs:restriction>\n    </xs:simpleType>\n  </xs:attribute>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  <xs:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"over030b.xsd\"/>\n\n  <xs:attributeGroup name=\"common.attributes\">\n    <xs:attribute ref=\"xml:id\"/>\n    <xs:attribute ref=\"xml:lang\"/>\n    <xs:attribute ref=\"xml:base\"/>\n  </xs:attributeGroup>\n\n  <xs:group name=\"all.inlines\">\n    <xs:choice>\n      <xs:group ref=\"ex:ubiq.inlines\"/>\n      <xs:group ref=\"ex:general.inlines\"/>\n      <xs:group ref=\"ex:domain.inlines\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"ubiq.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:phrase\"/>\n      <xs:element ref=\"ex:superscript\"/>\n      <xs:element ref=\"ex:subscript\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"general.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:abbrev\"/>\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"domain.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:property\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"all.blocks\">\n    <xs:choice>\n      <xs:group ref=\"ex:para.blocks\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:p\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"non-para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:blockquote\"/>\n    </xs:choice>\n  </xs:group>\n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:group ref=\"ex:all.blocks\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over030/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Override/over019",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over019.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over019.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\"\n    targetNamespace=\"http://example.com/over019\" xmlns:o19=\"http://example.com/over019\"\n    >\n  <xs:override schemaLocation=\"over019a.xsd\">\n    <xs:element name=\"doc\" type=\"xs:date\"/>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over019a.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element ref=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n  <xs:element name=\"para\" type=\"xs:string\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Override/over019/over019.n01.xml",
+        "instance": "<!-- invalid document -->\n<doc xmlns=\"http://example.com/over019\">\n  <a/>\n  <b/>\n  <d/>\n  <c/>\n  <a/>\n  <c/>\n  <c/>\n  <a/>\n  <a/>\n  <b/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Override/over019/over019.v01.xml",
+        "instance": "<!-- valid document -->\n<o19:doc xmlns:o19=\"http://example.com/over019\">2001-01-01</o19:doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "assertion/d4_3_15v09",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:simpleType name=\"mySimpleType\">\n    <xs:restriction base=\"xs:string\">\n      <xs:maxLength value=\"25\"/>\n      <xs:assertion test=\"ends-with($value, 'xyz')\"/>\n    </xs:restriction>\n  </xs:simpleType>\n\n  <xs:element name=\"root\" type=\"mySimpleType\" />\n \n</xs:schema> \n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on simple type, using variable $value\n-->\n"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v09/d4_3_15v09i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v09.xsd\">abc xyz</root>\n\t\n\t\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on simple type, using variable $value\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "VC/vc_001",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/VC/test1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">    \n\t\n\t<xs:element name=\"test\">\n        <xs:simpleType>\n           <xs:restriction base=\"xs:positiveInteger\">\n              <xs:assertion test=\"$value mod 2 = 0\" vc:minversion=\"1.0\" />\n           </xs:restriction>\n        </xs:simpleType>\n    </xs:element>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "VC/vc_001/vc_001_3",
+        "instance": "<test>3</test>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "VC/vc_001/vc_001_2",
+        "instance": "<test>10</test>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert-simple008",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert-simple008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert-simple008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n   <!-- xs:assert on a simple type restriction; assertion fails due to run-time error (context item is undefined) -->\n\n  <xs:element name=\"date\">\n    <xs:simpleType>\n       <xs:restriction base=\"xs:date\">\n         <xs:assertion test=\". castable as xs:date\"/>\n       </xs:restriction>   \n    </xs:simpleType>\n  </xs:element>\n  \n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"date\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>  \n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert-simple008/assert-simple007.n1.xml",
+        "instance": "<outer>\n  <date>2001-01-01</date>\n  <date>1999-11-16+01:00</date>\n  <date>1066-03-03</date> \n</outer>   ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_033",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/list_union/listunion4.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/list_union/listunion4.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n   \n   <xs:element name=\"Example\">\n      <xs:simpleType>\n\t     <xs:union memberTypes=\"MYINT MYDATE xs:date\"/>\n\t  </xs:simpleType>\n   </xs:element>\n   \n   <xs:simpleType name=\"MYINT\">\n     <xs:restriction base=\"xs:int\">\n\t    <xs:assertion test=\"$value mod 2 = 0\"/>\n\t </xs:restriction>\n   </xs:simpleType>\n   \n   <xs:simpleType name=\"MYDATE\">\n     <xs:restriction base=\"xs:date\">\n\t    <xs:assertion test=\"$value lt xs:date('2010-01-01')\"/>\n\t </xs:restriction>\n   </xs:simpleType>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_033/assert_033_2",
+        "instance": "<Example>2010-10-10</Example>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert_030",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/list_union/listunion1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/mixed/assertions/list_union/listunion1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n    \n   <xs:element name=\"Example\">\n      <xs:simpleType>\n\t     <xs:list itemType=\"MYINT\"/>\n\t  </xs:simpleType>\n   </xs:element>\n   \n   <xs:simpleType name=\"MYINT\">\n      <xs:restriction base=\"xs:int\">\n\t     <xs:assertion test=\"$value mod 2 = 0\"/>\n\t  </xs:restriction>\n   </xs:simpleType>\n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert_030/assert_030_3",
+        "instance": "<Example>1 2</Example>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert_030/assert_030_2",
+        "instance": "<Example>2 4</Example>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Assert/assert-simple007",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert-simple007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert-simple007.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n   <!-- xs:assert on a simple type restriction; assertion fails due to run-time error -->\n   <!-- 2018-07-23 MHK - assertion updated to prevent it being optimized away under the XPath \n     \"errors and optimization\" rules. (exists(xs:date(x)) can be optimized to true without checking\n     the value of x, because xs:date always returns a singleton).-->\n\n  <xs:element name=\"date\">\n    <xs:simpleType>\n       <xs:restriction base=\"xs:date\">\n         <xs:assertion test=\"xs:date(concat(string($value), '!!!')) gt xs:date('1900-01-01')\"/>\n       </xs:restriction>   \n    </xs:simpleType>\n  </xs:element>\n  \n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"date\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n    </xs:complexType>  \n  </xs:element>\n  \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert-simple007/assert-simple007.n1.xml",
+        "instance": "<outer>\n  <date>2001-01-01</date>\n  <date>1999-11-16+01:00</date>\n  <date>1066-03-03</date> \n</outer>   ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Zone/zone001",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Zone/zone001.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Zone/zone001.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- test timezone facet, value=\"required\" -->\n<!-- requires XSD 1.1 -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:simpleType>\n       <xs:restriction base=\"xs:time\">     \n         <xs:explicitTimezone value=\"required\"/>\n       </xs:restriction>\n    </xs:simpleType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Zone/zone001/zone001.n01.xml",
+        "instance": "<doc>12:20:00</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Zone/zone001/zone001.v01.xml",
+        "instance": "<doc>12:20:00-05:00</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Zone/zone204",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Zone/zone204.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Zone/zone204.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- leap seconds are not allowed -->\n<!-- requires XSD 1.1 -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:simpleType>\n       <xs:restriction base=\"xs:dateTime\">\n         <xs:explicitTimezone value=\"required\"/>     \n       </xs:restriction>\n    </xs:simpleType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Zone/zone204/zone204.n01.xml",
+        "instance": "<doc>2008-12-31T23:59:60</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "explicitTimezone/d4_3_16v04",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_v04\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet,explicitTimezone \n\t\t\tused with unions\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeUnionA\">\n\t<union memberTypes=\"sv:dTimeETRequired string\"/>\n</simpleType>\n\n\n<simpleType name=\"dTimeUnionB\">\n\t<union>\n\t\t<simpleType>\n\t\t\t<restriction base=\"sv:dTimeETProhibited\"/>\n\t\t</simpleType>\t\n\t\t<simpleType>\n\t\t\t<restriction base=\"integer\"/>\n\t\t</simpleType>\t\t\t\n\t</union>\n</simpleType>\n\n<simpleType name=\"dTimeUnionC\">\n\t<union memberTypes=\"string integer sv:dTimeETOptional\">\n\t\t<annotation>\n\t\t\t<documentation>\n\t\t\t\tTests the simpleType dateTime, explicitTimezone used in a unions\n\t\t\t</documentation>\n\t\t</annotation>\n\t</union>\n</simpleType>\n\n<element name=\"root\">\n\t<complexType>\n\t\t<sequence>\t\t\t\t\t\t\n\t\t\t<element name=\"eldTimeUnionA\" type=\"sv:dTimeUnionA\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<element name=\"eldTimeUnionB\" type=\"sv:dTimeUnionB\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t\t<element name=\"eldTimeUnionC\" type=\"sv:dTimeUnionC\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</sequence>\n\t</complexType>\n</element>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16v04/d4_3_16v04i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>1999-10-12T12:00:00Z</eldTimeUnionA>\n\t<eldTimeUnionA>2000-10-12T12:00:00-05:00</eldTimeUnionA>\n\t<eldTimeUnionA>2001-10-12T12:00:00+05:00</eldTimeUnionA>\n\t<eldTimeUnionA>2002-10-12T12:00:00-5:00</eldTimeUnionA>\n\t<eldTimeUnionB>2003-10-12T12:00:00</eldTimeUnionB>\n\t<eldTimeUnionB>2004</eldTimeUnionB>\n\t<eldTimeUnionC>2005-10-12T12:00:00Z</eldTimeUnionC>\n\t<eldTimeUnionC>2006-10-12T12:00:00+5:00</eldTimeUnionC>\n\t<eldTimeUnionC>2007-10-12T12:00:00+05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2008-10-12T12:00:00-05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2009-10-12T12:00:00</eldTimeUnionC>\n\t<eldTimeUnionC>12345</eldTimeUnionC>\n\t\n</dv:root>\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet, explicitTimezone\n\t\t\tused with unions\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "explicitTimezone/d4_3_16ii04",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_ii04\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_ii04\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets, explictionTimezone\n\t\t\tused with unions\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeUnionA\">\n\t<union memberTypes=\"sv:dTimeETRequired string\"/>\n</simpleType>\n\n\n<simpleType name=\"dTimeUnionB\">\n\t<union>\n\t\t<simpleType>\n\t\t\t<restriction base=\"sv:dTimeETProhibited\"/>\n\t\t</simpleType>\t\n\t\t<simpleType>\n\t\t\t<restriction base=\"integer\"/>\n\t\t</simpleType>\t\t\t\n\t</union>\n</simpleType>\n\n<simpleType name=\"dTimeUnionC\">\n\t<union memberTypes=\"string integer sv:dTimeETOptional\">\n\t\t<annotation>\n\t\t\t<documentation>\n\t\t\t\tTests the simpleType dateTime, explicitTimezone used in a unions\n\t\t\t</documentation>\n\t\t</annotation>\n\t</union>\n</simpleType>\n\n<element name=\"root\">\n\t<complexType>\n\t\t<sequence>\t\t\t\t\t\t\n\t\t\t<element name=\"eldTimeUnionA\" type=\"sv:dTimeUnionA\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<element name=\"eldTimeUnionB\" type=\"sv:dTimeUnionB\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t\t<element name=\"eldTimeUnionC\" type=\"sv:dTimeUnionC\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</sequence>\n\t</complexType>\n</element>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16ii04/d4_3_16ii04i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_ii04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_ii04\n\td4_3_16ii04.xsd\">\n\t<eldTimeUnionA>1999-10-12T12:00:00</eldTimeUnionA>\n\t<eldTimeUnionB>2003-10-12T12:00:00Z</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00-5:00</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00+05:00</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00-05:00</eldTimeUnionB>\n\t<eldTimeUnionB>2004</eldTimeUnionB>\n\t<eldTimeUnionC>2005-10-12T12:00:00Z</eldTimeUnionC>\n\t<eldTimeUnionC>2006-10-12T12:00:00+5:00</eldTimeUnionC>\n\t<eldTimeUnionC>2007-10-12T12:00:00+05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2008-10-12T12:00:00-05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2009-10-12T12:00:00</eldTimeUnionC>\n\t<eldTimeUnionC>12345</eldTimeUnionC>\n\t\n</dv:root>\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets explicitionTimezone,\n\t\t\tused with unions, the 2nd, 3rd, 4th and 5th element are invalid.\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "explicitTimezone/d4_3_16ii03",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii03.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii03.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_ii03\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_ii03\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets explicitTimezone,\n\t\t\t    used in lists, the 2nd and 3rd elements are invalid\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<element name=\"elDTimeListRequired\">\n\t<simpleType>\n\t\t<list itemType=\"sv:dTimeETRequired\">\n\t\t\t<annotation>\n\t\t\t\t<documentation>\n\t\t\t\t\tRequired - Tests the dateTime with explicitTimezone used in a lists\n\t\t\t\t</documentation>\n\t\t\t</annotation>\n\t\t</list>\n\t</simpleType>\n</element>\n\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<element name=\"elDTimeListProhibited\">\n\t<simpleType>\n\t\t<list itemType=\"sv:dTimeETProhibited\">\n\t\t\t<annotation>\n\t\t\t\t<documentation>\n\t\t\t\t\tProhibited - Tests the dateTime with explicitTimezone used in a lists\n\t\t\t\t</documentation>\n\t\t\t</annotation>\n\t\t</list>\n\t</simpleType>\n</element>\n\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<element name=\"elDTimeListOptional\">\n\t<simpleType>\n\t\t<list itemType=\"sv:dTimeETOptional\">\n\t\t\t<annotation>\n\t\t\t\t<documentation>\n\t\t\t\t\tOptional - Tests the dateTime with explicitTimezone used in a lists\n\t\t\t\t</documentation>\n\t\t\t</annotation>\n\t\t</list>\n\t</simpleType>\n</element>\n\n\n<complexType name=\"dTimeRoot\">\n\t<sequence>\n\t\t<element name=\"elDTimeET\" type=\"sv:dTimeETRequired\"/>\n\t\t<element ref=\"sv:elDTimeListRequired\"/>\n\t\t<element ref=\"sv:elDTimeListProhibited\"/>\n\t\t<element ref=\"sv:elDTimeListOptional\"/>\n\t</sequence>\n</complexType>\n\n<element name=\"root\" type=\"sv:dTimeRoot\"/>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16ii03/d4_3_16ii03i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_ii03\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_ii03\n\td4_3_16ii03.xsd\">\n\t\n\t<elDTimeET>1999-10-20T10:00:00-05:00</elDTimeET>\n\t\n\t<dv:elDTimeListRequired>2002-10-20T10:00:00 2003-10-20T10:00:00Z 2004-10-20T10:00:00</dv:elDTimeListRequired>\t\t\n\t<dv:elDTimeListProhibited>1999-10-20T10:00:00Z 2000-10-20T10:00:00-05:00 2001-10-20T10:00:00+05:00</dv:elDTimeListProhibited>\t\t\n\t\n\t<dv:elDTimeListOptional>2005-10-20T10:00:00Z 2006-10-20T10:00:00-05:00 2007-10-20T10:00:00+05:00 2008-10-20T10:00:00</dv:elDTimeListOptional>\t\t\n\n</dv:root>\n\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets explicitTimezone,\n\t\t\t    used in lists, the 2nd and 3rd elements are invalid\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "explicitTimezone/d4_3_16v03",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v03.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v03.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_v03\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_v03\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : precisionDecimal\n\tDescription   : Tests the simpleType precisionDecimal and its facet, explicitTimezone,\n\t\t\tused in lists\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<element name=\"elDTimeListRequired\">\n\t<simpleType>\n\t\t<list itemType=\"sv:dTimeETRequired\">\n\t\t\t<annotation>\n\t\t\t\t<documentation>\n\t\t\t\t\tRequired - Tests the dateTime with explicitTimezone used in a lists\n\t\t\t\t</documentation>\n\t\t\t</annotation>\n\t\t</list>\n\t</simpleType>\n</element>\n\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<element name=\"elDTimeListProhibited\">\n\t<simpleType>\n\t\t<list itemType=\"sv:dTimeETProhibited\">\n\t\t\t<annotation>\n\t\t\t\t<documentation>\n\t\t\t\t\tProhibited - Tests the dateTime with explicitTimezone used in a lists\n\t\t\t\t</documentation>\n\t\t\t</annotation>\n\t\t</list>\n\t</simpleType>\n</element>\n\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<element name=\"elDTimeListOptional\">\n\t<simpleType>\n\t\t<list itemType=\"sv:dTimeETOptional\">\n\t\t\t<annotation>\n\t\t\t\t<documentation>\n\t\t\t\t\tOptional - Tests the dateTime with explicitTimezone used in a lists\n\t\t\t\t</documentation>\n\t\t\t</annotation>\n\t\t</list>\n\t</simpleType>\n</element>\n\n\n<complexType name=\"dTimeRoot\">\n\t<sequence>\n\t\t<element name=\"elDTimeET\" type=\"sv:dTimeETRequired\"/>\n\t\t<element ref=\"sv:elDTimeListRequired\"/>\n\t\t<element ref=\"sv:elDTimeListProhibited\"/>\n\t\t<element ref=\"sv:elDTimeListOptional\"/>\n\t</sequence>\n</complexType>\n\n<element name=\"root\" type=\"sv:dTimeRoot\"/>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16v03/d4_3_16v03i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v03\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v03\n\td4_3_16v03.xsd\">\n\t\n\t<elDTimeET>1999-10-20T10:00:00-05:00</elDTimeET>\n\t\n\t<dv:elDTimeListRequired>1999-10-20T10:00:00Z 2000-10-20T10:00:00-05:00 2001-10-20T10:00:00+05:00</dv:elDTimeListRequired>\t\t\n\t<dv:elDTimeListProhibited>2002-10-20T10:00:00 2003-10-20T10:00:00 2004-10-20T10:00:00</dv:elDTimeListProhibited>\t\t\n\t<dv:elDTimeListOptional>2005-10-20T10:00:00Z 2006-10-20T10:00:00-05:00 2007-10-20T10:00:00+05:00 2008-10-20T10:00:00</dv:elDTimeListOptional>\t\t\n\n</dv:root>\n\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet, explicitTimezone,\n\t\t\t    used in lists\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open202",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open202.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open202.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"da\"\n  >\n<!-- basic test of default attributes with defaultAttributesApply = false -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\" defaultAttributesApply=\"false\"/>\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open202/open202.n1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a extra-number=\"1.456\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open202/open202.v1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open044",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    defaultAttributes=\"dag\">\n<!-- default attribute group, applies to types declared within xs:redefine -->\n\n<xs:redefine schemaLocation=\"open044x.xsd\">\n    \n    <xs:complexType name=\"beta\">\n        <xs:complexContent>\n            <xs:restriction base=\"beta\">\n                <xs:sequence/>\n            </xs:restriction>\n        </xs:complexContent>\n    </xs:complexType>    \n    \n</xs:redefine>\n\n<xs:attributeGroup name=\"dag\">\n    <xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/>\n</xs:attributeGroup>\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open044x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default open content, does not apply to types in a different schema document -->\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n    <xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open044/open044.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open044/open044.v1.xml",
+        "instance": "<doc>\n  <a></a>\n  <b xml:lang=\"jp\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open201",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open201.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open201.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"da\"\n  >\n<!-- basic test of default attributes -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\"/>\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open201/open201.v1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a extra-number=\"1.456\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "defaultAttributesApply/s3_4_2_4ii11",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_2_4/s3_4_2_4ii11.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_2_4/s3_4_2_4ii11.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"http://xstest-tns/schema11_S3_4_2_4\"\n        elementFormDefault=\"qualified\"\n        attributeFormDefault=\"qualified\"\n        xmlns:tns=\"http://xstest-tns/schema11_S3_4_2_4\"\n        defaultAttributes=\"tns:defaultAttrGroup1\">\n\n\t<attributeGroup name=\"defaultAttrGroup1\">\n\t\t<attribute name=\"defaultAttr1\" type=\"boolean\" use=\"required\"/>\n\t</attributeGroup>\n\t\n\t<attributeGroup name=\"defaultAttrGroup2\">\n\t\t<attribute name=\"defaultAttr2\" type=\"boolean\" use=\"required\"/>\n\t</attributeGroup>\n\n\t<element name=\"root\" type=\"tns:attrGoupType\"/>    \n \n    <complexType name=\"attrGoupType\">\n\t\t<attributeGroup ref=\"tns:defaultAttrGroup2\"/>\n\t</complexType>\n   \n \n \n</schema>\n\n\n<!-- \n\tTest Case Type: instance invalid test (Structures 3.4.2.4) \n\tBase Type     : attributeGroup\n\tDescription   : test defaultAttributesApply is absent, and ref attribute in attributeGroup\n-->"
+    },
+    "cases": [
+      {
+        "id": "defaultAttributesApply/s3_4_2_4ii11/s3_4_2_4ii11i",
+        "instance": "<?xml version=\"1.0\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"http://xstest-tns/schema11_S3_4_2_4\"\n        xmlns:dv=\"http://xstest-tns/schema11_S3_4_2_4\"\n        xsi:schemaLocation=\"http://xstest-tns/schema11_S3_4_2_4 s3_4_2_4ii11.xsd\"\t\t\n\t\tdv:defaultAttr1=\"true\"/> \n\t\t<!-- \n\tTest Case Type: instance invalid test (Structures 3.4.2.4) \n\tBase Type     : attributeGroup\n\tDescription   : test defaultAttributesApply is absent, and ref attribute in attributeGroup\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open035",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open035.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open035.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           targetNamespace=\"http://www.books.org\"\n           xmlns=\"http://www.books.org\"\n           defaultAttributes=\"myDefaultAttributes\"\n           elementFormDefault=\"qualified\">\n\n    <xs:element name=\"BookStore\">\n        <xs:complexType defaultAttributesApply=\"false\">\n            <xs:sequence>\n                <xs:element name=\"Book\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"Title\" type=\"xs:string\"/>\n                            <xs:element name=\"Author\" type=\"xs:string\"/>\n                            <xs:element name=\"Date\" type=\"xs:string\"/>\n                            <xs:element name=\"ISBN\" type=\"xs:string\"/>\n                            <xs:element name=\"Publisher\" type=\"xs:string\"/>\n                        </xs:sequence>\n                    </xs:complexType>\n                </xs:element>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:element>\n\n    <xs:attributeGroup name=\"myDefaultAttributes\">\n        <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\" />\n    </xs:attributeGroup>\n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open035/open035.n1.xml",
+        "instance": "<BookStore id=\"bbb\" xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open035/open035.v1.xml",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open045",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    defaultAttributes=\"dag\">\n<!-- default attribute group, does not apply to types declared within xs:override -->\n\n<xs:override schemaLocation=\"open045x.xsd\">\n    \n    <xs:complexType name=\"beta\">\n        <xs:sequence/>\n    </xs:complexType>    \n    \n</xs:override>\n\n<xs:attributeGroup name=\"dag\">\n    <xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/>\n</xs:attributeGroup>\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045x.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- default attribute group, does not apply to types in a different schema document -->\n\n<xs:complexType name=\"alpha\">\n    <xs:sequence/>\n</xs:complexType>\n\n\n\n<xs:complexType name=\"beta\">\n    <xs:sequence/>\n</xs:complexType>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open045/open045.n1.xml",
+        "instance": "<doc>\n  <a xml:lang=\"de\"/>\n  <b></b>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open045/open045.v1.xml",
+        "instance": "<doc>\n  <a/>\n  <b/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     <xs:keyref name=\"dummy\" refer=\"r:pNumKey\">\r\n      <xs:selector xpath=\"r:part\"/>\r\n      <xs:field xpath=\"@ref-number\"/>\r\n     </xs:keyref>\r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  <xs:key name=\"pNumKey\">\r\n   <xs:selector xpath=\"r:B/r:part\"/>\r\n   <xs:field xpath=\"@key-number\"/>\r\n  </xs:key>\r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Zone/zone302",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Zone/zone302.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Zone/zone302.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- equality testing for xs:yearMonthDuration values used in referential integrity constraints -->\n<!-- requires XSD 1.1 -->\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n    \n  <xs:element name=\"doc\">\n    <xs:complexType>\n        <xs:sequence>\n            <xs:element name=\"target\" type=\"xs:yearMonthDuration\"/>\n            <xs:element name=\"equiv\" type=\"xs:yearMonthDuration\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n    </xs:complexType>\n    <xs:key name=\"t\">\n        <xs:selector xpath=\"target\"/>\n        <xs:field xpath=\".\"/>\n    </xs:key>\n    <xs:keyref name=\"r\" refer=\"t\">\n        <xs:selector xpath=\"equiv\"/>\n        <xs:field xpath=\".\"/>\n    </xs:keyref>        \n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Zone/zone302/zone302.n01.xml",
+        "instance": "<doc>\n  <target>P2Y4M</target>\n  <equiv>P298M</equiv>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Zone/zone302/zone302.v01.xml",
+        "instance": "<doc>\n  <target>P2Y4M</target>\n  <equiv>P28M</equiv>\n  <equiv>P01Y016M</equiv>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii07",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_11_2/s3_11_2ii07.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\ttargetNamespace=\"a\"\n\txmlns:a=\"a\"\n\telementFormDefault=\"qualified\">\n\t\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key/keyref selection expressions_2\n-->\n\t\n   <complexType name=\"DeptType\">\n            <sequence>\n                  <element name=\"Deptno\" type=\"int\"/>\n                  <element name=\"Dname\" type=\"string\"/>\n                  <element name=\"Loc\" type=\"string\"/>\n            </sequence>\n\t\t\t<attribute name=\"id\" type=\"int\"> </attribute>\n    </complexType>\n\t\n\t<complexType name=\"EmployeeType\">\n            <sequence>\n                  <element name=\"Empno\" type=\"int\"/>\n                  <element name=\"Ename\" type=\"string\"/>\n                  <element name=\"Sal\" type=\"float\"/>\n                  <element name=\"Deptno\" type=\"int\"/>\n\t\t\t\t  <element name=\"ID\" type=\"int\"/>\n            </sequence>\n    </complexType>\n      \n\t<element name=\"root\">\n            <complexType>\n                  <sequence>\n                        <element name=\"dept\" type=\"a:DeptType\" maxOccurs=\"unbounded\"/>\n                        <element name=\"Employee\" type=\"a:EmployeeType\" maxOccurs=\"unbounded\"/>\n                  </sequence>\n            </complexType>\n            <key name=\"PK_Dept_Deptno\">\n                  <selector xpath=\".//a:dept\"/>\n                  <field xpath=\"a:Deptno\"/>\n            </key>\n            <key name=\"PK_Employee_Empno\">\n                  <selector xpath=\".//a:Employee\"/>\n                  <field xpath=\"a:Empno\"/>\n            </key>\n\t\t\t<key name=\"PK_Dept_ID\">\n                  <selector xpath=\".//a:dept\"/>\n                  <field xpath=\"@id\"/>\n            </key>\n            <keyref name=\"FK_deptEmployee\" refer=\"a:PK_Dept_Deptno\">\n                  <selector xpath=\".//a:Employee\"/>\n                  <field xpath=\"a:Deptno\"/>\n            </keyref>\n\t\t\t<keyref name=\"FK_deptEmployee_ID\" refer=\"a:PK_Dept_ID\">\n                  <selector xpath=\".//a:Employee\"/>\n                  <field xpath=\"a:ID\"/>\n            </keyref>\n      </element>\n\n\n\n\n</schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "XPathDefaultNSonKeyKeyRefUnique/s3_11_2ii07/s3_11_2ii07i",
+        "instance": "<?xml version=\"1.0\"?>\n<root   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns=\"a\"\n\t\txmlns:b=\"a\"\n        xsi:schemaLocation=\"a s3_11_2ii07.xsd\">\n\t  <dept id=\"1\">\n            <Deptno>10</Deptno>\n            <Dname>Accounting</Dname>\n            <Loc>Dallas</Loc>\n      </dept>\n      <dept id=\"2\">\n            <Deptno>20</Deptno>\n            <Dname>Production</Dname>\n            <Loc>New York</Loc>\n      </dept>\n      <Employee>\n            <Empno>1001</Empno>\n            <Ename>Jag</Ename>\n            <Sal>2500</Sal>\n            <Deptno>10</Deptno>\n\t\t\t<ID>1</ID>\n      </Employee>\n      <Employee>\n            <Empno>1002</Empno>\n            <Ename>Win</Ename>\n            <Sal>2600</Sal>\n            <Deptno>20</Deptno>\n\t\t\t<ID>22</ID> <!--invalid-->\n      </Employee>\n</root>\n\n<!--\nTest Case Type: Instance invalid test\nDescription   : invalid instance key/keyref selection expressions_2\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "ElemDecl/name00505m1",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00505m/name00505m1.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/sunData/ElemDecl/name/name00505m/name00505m1.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00505m1.xsd\n   generated from: @(#)name00505m.jmpp\t1.4 03/10/10\n\n-->\n\n<xsd:schema\n  xmlns=\"ElemDecl/name\"\n  xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n  targetNamespace=\"ElemDecl/name\">\n\n  <xsd:element name=\"root\" type=\"xsd:string\">\n      <xsd:key name=\"key\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:key>\n  </xsd:element>\n\n  <xsd:element name=\"Global1\" type=\"xsd:string\">\n      <xsd:keyref name=\"UNIQ1\" refer=\"key\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:keyref>\n  </xsd:element>\n\n  <xsd:element name=\"Global2\" type=\"xsd:string\">\n      <xsd:keyref name=\"UNIQ2\" refer=\"key\">\n          <xsd:selector xpath=\".\"/>\n          <xsd:field xpath=\".\"/>\n      </xsd:keyref>\n  </xsd:element>\n\n</xsd:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "ElemDecl/name00505m1/Positive",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<!--\nIdent: @(#)name00505m1_p.xml\n   generated from: @(#)name00505m.jmpp\t1.4 03/10/10\n\n-->\n\n<test:root\n  xmlns:test=\"ElemDecl/name\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"ElemDecl/name name00505m1.xsd\">123</test:root>\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idK002",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK002.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idK002.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"uid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element ref=\"kid\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:unique id=\"foo1233\" name=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//kid\"/>\r\n\t\t\t<xsd:field xpath=\"elem\"/>\r\n\t\t</xsd:unique>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"kruuid\" refer=\"kuuid\">\r\n\t\t\t<xsd:selector xpath=\".//uid\"/>\r\n\t\t\t<xsd:field xpath=\"@val\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"uid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"kid\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element name=\"elem\" type=\"xsd:string\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t\t<xsd:attribute name=\"val\" type=\"xsd:string\"/>\r\n\t\t</xsd:complexType>\r\n\t</xsd:element>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idK002/idK002.v",
+        "instance": "<?xml version=\"1.0\"?>\r\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idK002.xsd\">\r\n\t<uid val=\"1\"/>\r\n\t<uid val=\"11\"/>\r\n\t<uid val=\"111\"/>\r\n\t<uid val=\"1.0\"/>\r\n\t<kid><elem>1</elem></kid>\r\n\t<kid><elem>11</elem></kid>\r\n\t<kid><elem>111</elem></kid>\r\n\t<kid><elem>1.0</elem></kid>\r\n</root>\r\n",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema id=\"NewDataSet\" xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\" msdata:IsDataSet=\"true\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

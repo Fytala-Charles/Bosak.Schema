@@ -1,0 +1,84 @@
+[
+  {
+    "id": "Open/open202/direct",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open202.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open202.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"da\"\n  >\n<!-- basic test of default attributes with defaultAttributesApply = false -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\" defaultAttributesApply=\"false\"/>\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open202/open202.n1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a extra-number=\"1.456\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open202/open202.v1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Open/open202/catalog",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open202.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open202.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"da\"\n  >\n<!-- basic test of default attributes with defaultAttributesApply = false -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\" defaultAttributesApply=\"false\"/>\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open202/open202.n1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a extra-number=\"1.456\"/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open202/open202.v1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Open/open201/direct",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open201.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open201.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"da\"\n  >\n<!-- basic test of default attributes -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\"/>\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open201/open201.v1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a extra-number=\"1.456\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Open/open201/catalog",
+    "stage": "delivery49-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open201.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open201.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n  defaultAttributes=\"da\"\n  >\n<!-- basic test of default attributes -->\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:sequence>\n      <xs:element name=\"a\" type=\"aType\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n<xs:complexType name=\"aType\"/>\n\n<xs:attributeGroup name=\"da\">\n  <xs:attribute name=\"extra-number\" type=\"xs:decimal\" use=\"optional\"/>\n  <xs:attribute name=\"extra-date\" type=\"xs:date\" use=\"optional\"/>\n</xs:attributeGroup>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open201/open201.v1.xml",
+        "instance": "<doc extra-number=\"1.234\" extra-date=\"2008-03-12\">\n  <a extra-number=\"1.456\"/>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

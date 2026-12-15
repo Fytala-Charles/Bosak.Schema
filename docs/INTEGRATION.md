@@ -1,3 +1,27 @@
+## Schema delivery review - 15 December 2026
+
+Local package `0.56.0-beta.11.49` retains the signed beta.11 API. For open201 and open202, direct schema input matches all three cases. Closed catalogs currently return Unsupported during assembly. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Mixed lax sequences and nested alternatives - 15 December 2026
+
+A named mixed type with an optional lax wildcard can supply the base for direct extensions with one to three required scalar children. Attribute equality can select the extension independently for each repeated local element. Up to four wildcard children can precede the required sequence. Once that sequence starts, extra children fail assessment. Repeated owners share the document budget of 16 typed values. [Scope and evidence](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Integer constructor alternatives - 14 December 2026
+
+For a repeated unqualified local element with a named string-content base, two optional unqualified `xs:anySimpleType` attributes can drive `xs:int` comparisons. Greater-than followed by equality selects direct enumeration restrictions. Missing, malformed, decimal-looking or out-of-range operands leave the declared base in effect. The native limit is sixteen occurrences even for an unbounded declaration. A seventeenth occurrence on that route returns Unsupported. [Scope and evidence](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+## Finite local type alternatives - 14 December 2026
+
+A single unqualified local element in an inline root sequence can repeat up to sixteen times with a named mixed base and optional unqualified `type` attribute of `xs:anySimpleType`. One to four lexical equality tests select direct string, integer or integer-first union restrictions. The first matching test wins for each occurrence. The explicit final default uses the mixed base. Unbounded repetition and instance type overrides on this table remain Unsupported. [Scope and evidence](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+## Named sequence skip interleave - 14 December 2026
+
+A named sequence without a target namespace can use explicit or default skip interleave with one to sixteen distinct string particles, each required or optional with maximum one. Use a disjoint wildcard namespace or `notQName="##definedSibling"`. A head and its eligible substitution members share one position. Unrelated text leaves can appear between particles. Nested skipped elements remain Unsupported. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+## Required attribute comparison - 14 December 2026
+
+For an inline empty sequence with one required and one optional unqualified implicit attribute, a single assertion such as `@x > 300` can test the required attribute. A value of 300, NaN or an unconvertible value fails assessment. The optional attribute cannot be the comparison operand. Thresholds accept one to six ASCII digits. The 256-character conversion limit remains in force. [Scope and evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md)
+
 ## Empty version-availability lists - 14 December 2026
 
 Empty `vc:typeAvailable` and `vc:facetAvailable` lists retain their owner. Empty `vc:typeUnavailable` and `vc:facetUnavailable` lists exclude the owner and its descendants. XML whitespace-only lists count as empty. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)

@@ -56,6 +56,7 @@
 //                      | Charles Korthout | 1.29  | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 1.30  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
 //                      | Charles Korthout | 1.31  | 13-12-2026     | Register original components from the selected inline chapter types.                    |
+//                      | Charles Korthout | 1.32  | 15-12-2026     | Register original child declarations of local alternative types before assessment.       |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -111,7 +112,13 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             var known = components.ContainsKey(canonical);
             components[declaration] = Add(canonical); Add(declaration.Type);
             if (declaration.Type.ContentType is { } contentType) Add(contentType);
-            if (!known && declaration.Container is { } child) RegisterChildren(child);
+            if (known) continue;
+            if (declaration.Container is { } child) RegisterChildren(child);
+            foreach (var alternative in declaration.LocalTypeAlternatives)
+            {
+                Add(alternative.Plan.Root.Type);
+                RegisterChildren(alternative.Plan);
+            }
         }
     }
 

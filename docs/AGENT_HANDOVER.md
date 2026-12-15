@@ -1,10 +1,24 @@
 ## Current handover
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
-The vc008 availability preflight was pushed as `7d2a8c84e17a38efd7a75bcb459985119da32961`. On branch `feature/inline-lax-suffix`, both compilation routes now handle empty availability lists. All 33,534 source tests and 31,118 overlapping consumer tests passed against the source and unpublished package `0.56.0-beta.11.43`, respectively. Both original `vc008` instances still return Unsupported at assertion compilation. Next, qualify `@x > 300` on the required untyped attribute, including 300 and an unconvertible value. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+Local unpublished `0.56.0-beta.11.49` on `feature/inline-lax-suffix` uses base `1ce448f2b1cee9f87d4a376d944edef2f665bb55` plus the uncommitted changes. All 33,670 source and 31,254 overlapping package tests passed, including the 35-case gate and input check. The new sample matches 10 of 43. Investigate catalog assembly for open201 and open202 next. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Previous delivery candidate
+
+The local s3_12v09 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008, wild074, s3_12v01 and s3_12v07 changes. Both facades match all 35 broader cases. All 33,634 source and 31,218 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.48`. All 58 input paths match the frozen manifest. The earlier sample remains at 747 of 748 with the documented notation discrepancy. Preserve the completed cohort and review the cumulative changes before delivery. [Scope and qualification](schema-rc-readiness/S3-12V09-ADOPTION.md)
 
 ## Earlier checkpoints
+
+The local s3_12v07 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008, wild074 and s3_12v01 changes. Both facades now match 34 of 35 broader cases. All 33,605 source and 31,189 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.47`. Next, qualify the named mixed address base and its optional lax wildcard in s3_12v09. [Qualification and address probes](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+The local s3_12v01 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008 and wild074 changes. The original instance now matches through both compilation routes and facades. All 33,580 source and 31,164 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.46`. The broader sample matches 33 of 35. Next, isolate explicit xs:anySimpleType attributes and their inheritance in s3_12v07. [Qualification and remaining cases](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+The local wild074 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008 changes. Both original wild074 instances match through both compilation routes and facades. The broader sample now matches 32 of 35. All 33,563 source tests and 31,147 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.45`. Next, isolate the mixed title base in s3_12v01. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+On `feature/inline-lax-suffix` at base `1ce448f2b1cee9f87d4a376d944edef2f665bb55`, the local candidate assesses both original vc008 instances through direct and closed-catalog compilation. All 33,545 source and 31,129 overlapping package tests passed. The local package is unpublished. The broader sample now matches 30 of 35. Next, isolate default interleave with skip for the named wild074 sequence before implementing sibling exclusions. [Comparison evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md) and [remaining cases](schema-rc-readiness/WILD074-GAP-REVIEW.md).
+
+The vc008 availability preflight was pushed as `7d2a8c84e17a38efd7a75bcb459985119da32961`. On branch `feature/inline-lax-suffix`, both compilation routes now handle empty availability lists. All 33,534 source tests and 31,118 overlapping consumer tests passed against the source and unpublished package `0.56.0-beta.11.43`, respectively. Both original `vc008` instances still return Unsupported at assertion compilation. Next, qualify `@x > 300` on the required untyped attribute, including 300 and an unconvertible value. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
 
 The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
 

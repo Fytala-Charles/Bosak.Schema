@@ -34,6 +34,7 @@
 //                      | Charles Korthout | 0.19 | 13-12-2026     | Bind one explicit QName exclusion on the qualified lax interleave owner.                 |
 //                      | Charles Korthout | 0.20  | 13-12-2026     | Project document interleave onto a singleton sequence with a closed named empty child.    |
 //                      | Charles Korthout | 0.21  | 13-12-2026     | Assess bounded skip suffix leaves before global declaration lookup.                       |
+//                      | Charles Korthout | 0.22  | 14-12-2026     | Project named skip interleave and bind sibling exclusions to eligible particle names.    |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -46,6 +47,15 @@ internal sealed partial class NativeDecimalSchema
     private static void PrepareDefaultOpenContent(List<XElement> globals, string targetNamespace)
     {
         if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
+
+        if (FindSkipSequenceOwner(globals, targetNamespace) is { } sequenceOwner)
+        {
+            var declaration = globals[0];
+            ProjectSequenceInterleaveDefault(sequenceOwner, declaration);
+            declaration.Remove();
+            globals.RemoveAt(0);
+            return;
+        }
 
         var emptyOwner = FindDefaultOpenContentEmptyOwner(globals);
         var allOwner = globals.Count == 2 ? FindInlineDefaultAllOwner(globals[1]) : null;
@@ -87,7 +97,7 @@ internal sealed partial class NativeDecimalSchema
                 "Inline sequence requires a lax interleave default.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (constraint.IsLax)
             {
-                ProjectInlineInterleaveDefault(interleaveOwner, schemaDefault);
+                ProjectSequenceInterleaveDefault(interleaveOwner, schemaDefault);
                 schemaDefault.Remove();
             }
         }
@@ -99,6 +109,57 @@ internal sealed partial class NativeDecimalSchema
             schemaDefault.Remove();
         }
         globals.RemoveAt(0);
+    }
+
+    private static XElement? FindSkipSequenceOwner(List<XElement> members, string targetNamespace)
+    {
+        if (targetNamespace.Length != 0 || members.Count < 3 ||
+            members[0].Name != Xs + "defaultOpenContent" ||
+            members.Skip(1).Count(item => item.Name == Xs + "complexType") != 1 ||
+            members.Skip(1).Any(item => item.Name != Xs + "complexType" &&
+                (item.Name != Xs + "element" || Elements(item).Count != 0)))
+            return null;
+
+        var owner = members.Single(item => item.Name == Xs + "complexType");
+        var declaration = members[0];
+        if (Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence).Count == 0 ||
+            Collapse((string?)declaration.Attribute("mode") ?? "interleave") != "interleave" ||
+            Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is not ("false" or "0") ||
+            Elements(declaration) is not [var wildcard] || wildcard.Name != Xs + "any" ||
+            Collapse((string?)wildcard.Attribute("processContents") ?? "") != "skip")
+            return null;
+
+        Attributes(declaration, "mode", "appliesToEmpty");
+        return owner;
+    }
+
+    private static NativeStrictAttributeWildcard CompileSkipInterleave(XElement openContent,
+        ImmutableArray<NativeDeclaration> children, NativeType stringType)
+    {
+        Attributes(openContent, "mode");
+        var source = Single(openContent, "any");
+        Attributes(source, "namespace", "processContents", "notQName");
+        var wildcard = new XElement(source);
+        var exclusion = wildcard.Attribute("notQName");
+        Require(exclusion is null || Collapse(exclusion.Value) == "##definedSibling",
+            "Skip interleave allows only the sibling exclusion.", NativeDecimalUnsupportedReason.DeclarationShape);
+        exclusion?.Remove();
+        var constraint = CompileStrictAttributeWildcard(wildcard, "", allowLax: true);
+        var names = new HashSet<XName>();
+        foreach (var child in children)
+        {
+            Require(child.MaxOccurs == 1 && child.Container is null && child.LocalTypeAlternatives.IsEmpty &&
+                ReferenceEquals(child.Type, stringType) &&
+                child.SubstitutionMembers.Values.All(member => ReferenceEquals(member.Type, stringType)),
+                "Skip interleave requires singleton string particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+            // CompileParticles has already checked that these expanded names are unique.
+            names.Add(child.ExpandedName);
+            names.UnionWith(child.SubstitutionMembers.Keys);
+        }
+        Require(constraint.IsSkip && (exclusion is not null || names.All(name => !constraint.Allows(name.NamespaceName))),
+            "Skip interleave must exclude all particle names.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return exclusion is null ? constraint : constraint with { DisallowedNames = names.ToImmutableHashSet() };
     }
 
     private static XElement? FindInlineInterleaveDefaultOwner(XElement component)
@@ -143,11 +204,11 @@ internal sealed partial class NativeDecimalSchema
         Elements(component).Count == 0 &&
         component.Attributes().All(attribute => attribute.IsNamespaceDeclaration || attribute.Name == "name");
 
-    private static void ProjectInlineInterleaveDefault(XElement owner, XElement declaration)
+    private static void ProjectSequenceInterleaveDefault(XElement owner, XElement declaration)
     {
         if (owner.Element(Xs + "openContent") is not null) return;
         var wildcard = Single(declaration, "any");
-        Require(Elements(wildcard).Count == 0, "Default interleave requires a bare lax wildcard.",
+        Require(Elements(wildcard).Count == 0, "Default interleave requires a bare wildcard.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         owner.AddFirst(new XElement(Xs + "openContent",
             new XAttribute("mode", "interleave"), new XElement(wildcard)));
@@ -183,6 +244,7 @@ internal sealed partial class NativeDecimalSchema
         Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
         var appliesToEmpty = Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false");
         Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
+        if (FindSkipSequenceOwner(members, targetNamespace) is not null) return declaration;
         var wildcard = Single(declaration, "any");
         Attributes(wildcard, "namespace", "processContents");
         var inlineInterleave = mode == "interleave" && members[0] == declaration &&
@@ -211,13 +273,18 @@ internal sealed partial class NativeDecimalSchema
     {
         if (Collapse((string?)declaration.Attribute("mode") ?? "interleave") == "interleave")
         {
+            if (Collapse((string?)Single(declaration, "any").Attribute("processContents") ?? "") == "skip")
+            {
+                if (component.Name == Xs + "complexType") ProjectSequenceInterleaveDefault(component, declaration);
+                return;
+            }
             // Admission already checked that the source default does not apply to this empty type.
             if (IsBareNamedEmptyInterleaveType(component)) return;
 
             var owner = FindInlineInterleaveDefaultOwner(component);
             Require(owner is not null, "Catalog default interleave requires an inline sequence.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
-            ProjectInlineInterleaveDefault(owner!, declaration);
+            ProjectSequenceInterleaveDefault(owner!, declaration);
             return;
         }
 

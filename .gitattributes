@@ -492,3 +492,14 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/VC008-AVAILABILITY-PREFLIGHT-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/VC008-EMPTY-AVAILABILITY-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/VC008-COMPARISON-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/WILD074-GAP-REVIEW-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/WILD074-SIBLING-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/S3-12V01-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/S3-12V07-V09-PREFLIGHT-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/S3-12V07-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/S3-12V09-BASE-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/S3-12V09-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/BROADER-GATE-REQUEST.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/DELIVERY49-*.json -text whitespace=cr-at-eol

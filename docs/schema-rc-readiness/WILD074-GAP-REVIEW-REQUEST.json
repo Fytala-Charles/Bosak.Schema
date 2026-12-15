@@ -1,0 +1,256 @@
+[
+  {
+    "id": "Wild/wild074/sibling/member/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"##definedSibling\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild074/wild074.n1.xml",
+        "instance": "<root><A/><c/><b/><c/><d/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Wild/wild074/wild074.v1.xml",
+        "instance": "<root><A/><zizz/><b/><c/><d/><e/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/sibling/member/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"##definedSibling\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild074/wild074.n1.xml",
+        "instance": "<root><A/><c/><b/><c/><d/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Wild/wild074/wild074.v1.xml",
+        "instance": "<root><A/><zizz/><b/><c/><d/><e/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/explicit/member/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"a A b c\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/explicit/member/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"a A b c\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/closed/member/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/closed/member/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/sibling/head/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"##definedSibling\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/sibling/head/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"##definedSibling\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/explicit/head/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"a A b c\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/explicit/head/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"a A b c\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/closed/head/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/closed/head/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/unrestricted/member/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/unrestricted/member/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/unrestricted/head/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/unrestricted/head/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- a A b c in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "control",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      }
+    ]
+  }
+]

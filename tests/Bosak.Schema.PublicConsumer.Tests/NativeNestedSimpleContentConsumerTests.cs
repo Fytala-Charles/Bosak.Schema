@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 26-11-2026     | Check measured text admissions against unmodified original fixtures |
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
+//                      | Charles Korthout | 0.4   | 14-12-2026     | Verify integer constructor alternatives and inherited attribute values on both facades.  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -27,6 +28,113 @@ namespace Bosak.Schema.PublicConsumer.Tests;
 /// <summary>Checks adopted nested attributes using only public consumer APIs.</summary>
 public sealed class NativeNestedSimpleContentConsumerTests
 {
+    private const string ConstructorSchema = """
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:shape" targetNamespace="urn:shape">
+          <xs:element name="shape"><xs:complexType><xs:sequence>
+            <xs:element name="dimension" type="t:base" maxOccurs="unbounded">
+              <xs:alternative test="xs:int(@x) > xs:int(@y)" type="t:longer"/>
+              <xs:alternative test="xs:int(@x) = xs:int(@y)" type="t:same"/>
+            </xs:element>
+          </xs:sequence></xs:complexType></xs:element>
+          <xs:complexType name="base"><xs:simpleContent><xs:extension base="xs:string">
+            <xs:attribute name="x" type="xs:anySimpleType"/>
+            <xs:attribute name="y" type="xs:anySimpleType"/>
+          </xs:extension></xs:simpleContent></xs:complexType>
+          <xs:complexType name="longer"><xs:simpleContent><xs:restriction base="t:base">
+            <xs:enumeration value="long"/>
+          </xs:restriction></xs:simpleContent></xs:complexType>
+          <xs:complexType name="same"><xs:simpleContent><xs:restriction base="t:base">
+            <xs:enumeration value="equal"/>
+          </xs:restriction></xs:simpleContent></xs:complexType>
+        </xs:schema>
+        """;
+
+    /// <summary>Checks per-child integer selection, dynamic errors and inherited attribute values.</summary>
+    /// <param name="children">Instance children in document order.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<dimension x='10' y='2'>long</dimension><dimension x=' +01 ' y='1'>equal</dimension><dimension x='-2' y='-1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='2' y='1'>equal</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='-0' y='+0'>long</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='1.0' y='1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='2' y='1.1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='bad' y='1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='2'>other</dimension><dimension>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='2147483648' y='1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='0' y='-2147483649'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='2147483647' y='-2147483648'>other</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='1' y='1' z='extra'>equal</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='1' y='1'> equal </dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='1' y='1'>equal</dimension><dimension x='2' y='1'>other</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='t:base'/>", NativeSchemaOutcome.Unsupported)]
+    [InlineData("", NativeSchemaOutcome.Invalid)]
+    public void IntConstructorSelection(string children, NativeSchemaOutcome expected) =>
+        CheckIntConstructors(ConstructorSchema, children, expected);
+
+    /// <summary>Distinguishes the native capacity from a schema occurrence violation.</summary>
+    /// <param name="count">Number of repeated children.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData(16, NativeSchemaOutcome.Valid)]
+    [InlineData(17, NativeSchemaOutcome.Unsupported)]
+    public void IntConstructorCapacity(int count, NativeSchemaOutcome expected) =>
+        CheckIntConstructors(ConstructorSchema, string.Concat(Enumerable.Repeat("<dimension x='2' y='1'>long</dimension>", count)), expected);
+
+    /// <summary>Rejects unsupported comparisons, bindings and restriction shapes.</summary>
+    /// <param name="original">Original schema fragment.</param>
+    /// <param name="replacement">Out-of-profile replacement.</param>
+    [Theory]
+    [InlineData("unbounded", "17")]
+    [InlineData("xs:int(", "t:int(")]
+    [InlineData("@y", "@missing")]
+    [InlineData(" > ", " >= ")]
+    [InlineData("xs:int(@x) = xs:int(@y)", "xs:int(@y) = xs:int(@x)")]
+    [InlineData("type=\"t:same\"", "type=\"t:base\"")]
+    [InlineData("name=\"x\"", "name=\"x\" use=\"required\"")]
+    [InlineData("xs:enumeration", "xs:pattern")]
+    public void IntConstructorRefusal(string original, string replacement) =>
+        CheckIntConstructors(ConstructorSchema.Replace(original, replacement, StringComparison.Ordinal), "", null);
+
+    private static void CheckIntConstructors(string schema, string children, NativeSchemaOutcome? expected)
+    {
+        const string uri = "https://example.test/shape.xsd";
+        var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };
+        var options = new NativeSchemaSessionOptions(256, 256, 1024, 65536, 2, 256, 16, 256, 1024);
+        var xml = $"<t:shape xmlns:t='urn:shape'>{children}</t:shape>";
+        foreach (var catalog in new[] { false, true })
+        {
+            var scalar = catalog ? NativeSchemaSession.Create(uri, sources, options) : NativeSchemaSession.Create(schema, options);
+            var data = catalog ? NativeSchemaNodeDataSession.Create(uri, sources, options) : NativeSchemaNodeDataSession.Create(schema, options);
+            using var session = scalar.Value;
+            using var nodeSession = data.Value;
+            var compile = expected is null ? NativeSchemaOutcome.Unsupported : NativeSchemaOutcome.Valid;
+            Assert.Equal(compile, scalar.Outcome);
+            Assert.Equal(compile, data.Outcome);
+            if (expected is null) continue;
+            var assessed = session!.Assess(xml, Context());
+            var node = nodeSession!.Assess(xml, Context());
+            using var document = assessed.Value;
+            using var tree = node.Value;
+            Assert.Equal(expected, assessed.Outcome);
+            Assert.Equal(expected, node.Outcome);
+            if (expected != NativeSchemaOutcome.Valid) continue;
+            var original = XElement.Parse(xml);
+            Assert.True(XNode.DeepEquals(original, XElement.Parse(document!.ExportXml())));
+            Assert.True(XNode.DeepEquals(original, XElement.Parse(tree!.ExportXml())));
+            var attributeIndex = 0;
+            foreach (var (element, index) in original.Elements().Select((element, index) => (element, index)))
+            {
+                Assert.Equal(element.Value, Assert.Single(document.ReadScalarItems(index)).StringValue);
+                Assert.Equal(element.Value, Assert.Single(tree.ReadElementItems([index])).StringValue);
+                foreach (var attribute in element.Attributes())
+                {
+                    Assert.Equal(attribute.Value, Assert.Single(document.ReadDescendantAttributeItems(attributeIndex++)).StringValue);
+                    Assert.Equal(attribute.Value, Assert.Single(tree.ReadAttributeItems([index], "", attribute.Name.LocalName)).StringValue);
+                }
+            }
+        }
+    }
+
     private static string Fixture(string name)=>File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"TestData","NestedSimpleContent",name));
     private static NativeSchemaSessionOptions Options(int cache=128,int export=65536,int digits=256)=>new(256,256,1024,export,1,cache,1,digits,256);
     private static NativeSchemaAssessmentContext Context()=>new(DateTimeOffset.UnixEpoch,0);
