@@ -1,3 +1,7 @@
+## String keys in either particle order - 15 December 2026
+
+For two unbounded global element references, the compiler uses the local name of each selector to identify the particle whose field shape it must check. The selectors must address distinct particles. Assessment still compares expanded names and collects string keys before checking references, regardless of document order. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+
 ## Mixed restrictions and derived all groups - 15 December 2026
 
 A mixed restriction can remove an entirely optional sequence while retaining a subset of the base wildcard namespaces. The assessment stores the aggregate string value and preserves text and element order. Direct and closed-catalog loading apply the default lax suffix independently to the enclosing sequence and derived integer xs:all group. Explicit open content on the base remains intact. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)

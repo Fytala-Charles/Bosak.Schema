@@ -1,3 +1,7 @@
+## String keys in either particle order - 15 December 2026
+
+Unpublished .84 accepts either order of the key and reference particles in the schema. Documents must follow the declared sequence. String keys preserve whitespace and distinguish 1, 01 and 1.0. Missing or duplicate keys and unmatched references invalidate the document. The paired profile still requires an optional string attribute on each owner and permits a single required string child. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+
 ## Mixed restrictions and derived all groups - 15 December 2026
 
 Unpublished .83 accepts mixed text and wildcard children after an empty sequence restriction of a mixed named base. The aggregate string occupies one of 16 assessed values, leaving room for 15 wildcard children. For derived integer xs:all groups with a default lax suffix, required members must precede suffix elements. Inner and outer values share the 16-value limit. Exceeding either limit returns Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)

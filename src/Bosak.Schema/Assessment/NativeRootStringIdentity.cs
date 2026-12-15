@@ -25,6 +25,7 @@
 //                      | Charles Korthout | 0.12  | 15-12-2026     | Bind string content keys, optional attribute references and closed table wildcard fields. |
 //                      | Charles Korthout | 0.13  | 15-12-2026     | Bind ordered pairs of local string attributes on empty rows.                             |
 //                      | Charles Korthout | 0.14  | 15-12-2026     | Resolve child-axis and namespace wildcards against the single closed row declaration.    |
+//                      | Charles Korthout | 0.15  | 15-12-2026     | Bind paired string fields by selector in either particle order.                          |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -214,8 +215,10 @@ internal sealed partial class NativeDecimalSchema
         ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
         // An unprefixed local XPath step can select no rows in a qualified sequence.
         // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
-        var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
-        var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
+        var keyField = BindRootStringField(key, plan.Children);
+        var referenceField = BindRootStringField(reference, plan.Children);
+        Require(keyField.Selector.LocalName != referenceField.Selector.LocalName,
+            "The paired selectors must address distinct particles.", NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(keyField, referenceField, key.Name == Xs + "key");
     }
 
@@ -454,7 +457,7 @@ internal sealed partial class NativeDecimalSchema
         // The keyref binds the identical selector and ordered fields, so every key row is a matching reference row.
     }
 
-    private static RootStringField BindRootStringField(XElement constraint, NativeDeclaration owner,
+    private static RootStringField BindRootStringField(XElement constraint,
         ImmutableArray<NativeDeclaration> owners)
     {
         var members = Elements(constraint);
@@ -465,6 +468,7 @@ internal sealed partial class NativeDecimalSchema
         var field = members[1];
         var selectorName = ReadRootStringPath(selector, allowDescendant: true, out _);
         var fieldName = ReadRootStringPath(field, allowDescendant: false, out var isAttribute);
+        var owner = owners[0].Name == selectorName.LocalName ? owners[0] : owners[1];
         var container = owner.Container!;
         Require(selectorName.LocalName == owner.Name &&
             owners.All(candidate => ReferenceEquals(candidate, owner) || candidate.ExpandedName != selectorName) &&
