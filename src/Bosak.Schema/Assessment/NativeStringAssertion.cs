@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 01-12-2026     | Creation                                                                                |
 //                      | Charles Korthout | 0.2   | 04-12-2026     | Evaluate bounded string castability predicates                                            |
 //                      | Charles Korthout | 0.3   | 04-12-2026     | Restrict complex assertion facets to castability                                         |
+//                      | Charles Korthout | 0.4   | 15-12-2026     | Check absent-context paths and prefix exclusions with codepoint length.                  |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -24,6 +25,11 @@ namespace Bosak.Schema;
 
 internal sealed class NativeStringAssertion(string literal, bool normalize, bool suffix, bool negate)
 {
+    private static readonly Regex AbsoluteComparison = new(
+        """\A[ \t\r\n]*/[ \t\r\n]*[A-Za-z_][A-Za-z0-9._-]*[ \t\r\n]*=[ \t\r\n]*(?:'[^']*'|"[^"]*")[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+    private bool MissingContext { get; init; }
+    private int? MaxLength { get; init; }
     private static readonly Regex Castability = new(
         """\A[ \t\r\n]*\$value[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9._-]*):(?<target>integer|double)[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
@@ -53,6 +59,9 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
         }
 
         Need(!castabilityOnly);
+        // A simple assertion has no context item, even if the instance has a matching root.
+        if (AbsoluteComparison.IsMatch(expression))
+            return new("", false, false, false) { MissingContext = true };
         var tokens = NativeAssertionLexer.Tokenize(expression);
         int position = 0;
         bool Take(string token)
@@ -61,6 +70,20 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
                 return false;
             position++;
             return true;
+        }
+
+        if (Take("not"))
+        {
+            Need(Take("(") && Take("starts-with") && Take("(") && Take("$value") && Take(","));
+            Need(position < tokens.Count && tokens[position].Kind == "string");
+            var prefix = tokens[position++].Text;
+            Need(Take(")") && Take(")") && Take("and") && Take("(") &&
+                Take("string-length") && Take("(") && Take("$value") && Take(")") && Take("le"));
+            Need(position < tokens.Count && tokens[position].Kind == "integer");
+            Need(int.TryParse(tokens[position++].Text, System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out var length));
+            Need(Take(")") && position == tokens.Count);
+            return new(prefix, false, false, false) { MaxLength = length };
         }
 
         bool suffix = Take("ends-with");
@@ -87,7 +110,15 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
 
     internal bool Evaluate(string value, NativePatternBudget budget)
     {
-        foreach (var _ in value.EnumerateRunes()) budget.Tick();
+        if (MissingContext) return false;
+        var length = 0;
+        foreach (var _ in value.EnumerateRunes())
+        {
+            budget.Tick();
+            length++;
+        }
+        if (MaxLength is { } maximum)
+            return length <= maximum && !value.StartsWith(literal, StringComparison.Ordinal);
         if (castTarget != CastTarget.None) return EvaluateCast(value);
         if (normalize) value = NativeCalendarParser.Collapse(value);
         return suffix ? value.EndsWith(literal, StringComparison.Ordinal) :

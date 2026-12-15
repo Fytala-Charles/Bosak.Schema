@@ -232,6 +232,7 @@
 //                      | Charles Korthout | 0.216 | 15-12-2026     | Assess bounded repeated choices on original child paths and limit total row values.      |
 //                      | Charles Korthout | 0.217 | 15-12-2026     | Bind required ID groups and project partial recursive owners at subtree exit.            |
 //                      | Charles Korthout | 0.218 | 15-12-2026     | Dispatch closed group choices on original child paths after content checks.              |
+//                      | Charles Korthout | 0.219 | 15-12-2026     | Select local enumerations with paired float attribute constructors.                      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -257,20 +258,36 @@ internal sealed partial class NativeDecimalSchema
     private bool chapterReferenceOwner;
     internal IEnumerable<NativeDecimalSchema> ChapterAlternativePlans => chapterAlternatives.Select(branch => branch.Plan);
 
-    private static readonly Regex IntConstructorTest = new(
-        """\A[ \t\r\n]*(?<leftType>[A-Za-z_][A-Za-z0-9._-]*:int)[ \t\r\n]*\([ \t\r\n]*@(?<left>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\)[ \t\r\n]*""" +
+    private static readonly Regex NumericConstructorTest = new(
+        """\A[ \t\r\n]*(?<leftType>[A-Za-z_][A-Za-z0-9._-]*:(?:int|float))[ \t\r\n]*\([ \t\r\n]*@(?<left>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\)[ \t\r\n]*""" +
         """(?<operator>[>=])[ \t\r\n]*""" +
-        """(?<rightType>[A-Za-z_][A-Za-z0-9._-]*:int)[ \t\r\n]*\([ \t\r\n]*@(?<right>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\)[ \t\r\n]*\z""",
+        """(?<rightType>[A-Za-z_][A-Za-z0-9._-]*:(?:int|float))[ \t\r\n]*\([ \t\r\n]*@(?<right>[A-Za-z_][A-Za-z0-9._-]*)[ \t\r\n]*\)[ \t\r\n]*\z""",
         RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
 
-    private IntConstructorTable? intConstructorTable;
-    private sealed record IntConstructorTable(XName Left, XName Right, NativeDecimalSchema Greater, NativeDecimalSchema Equal)
+    private NumericConstructorTable? numericConstructorTable;
+    private sealed record NumericConstructorTable(XName Left, XName Right, NativeDecimalSchema Greater,
+        NativeDecimalSchema Equal, bool UseFloat, int MaxCharacters)
     {
         internal NativeDecimalSchema? Select(XElement element)
         {
             Require(element.Attribute(Xsi + "type") is null, "Instance type overrides on constructor alternatives are excluded.",
                 NativeDecimalUnsupportedReason.ValueType);
             // Both tests use the same operands. Missing values and dynamic cast errors make both false.
+            if (UseFloat)
+            {
+                if (element.Attribute(Left) is not { } x || element.Attribute(Right) is not { } y) return null;
+                try
+                {
+                    var a = NativeFloatingValue.Parse(x.Value, NativeFloatingKind.Float, MaxCharacters).Number;
+                    var b = NativeFloatingValue.Parse(y.Value, NativeFloatingKind.Float, MaxCharacters).Number;
+                    // XPath equality is false for NaN, including when both operands are NaN.
+                    return a > b ? Greater : a == b ? Equal : null;
+                }
+                catch (NativeProfileException error) when (error.Outcome == NativeOutcome.Invalid)
+                {
+                    return null;
+                }
+            }
             if (!TryInt(element.Attribute(Left), out var left) || !TryInt(element.Attribute(Right), out var right))
                 return null;
             return left > right ? Greater : left == right ? Equal : null;
@@ -1758,16 +1775,18 @@ internal sealed partial class NativeDecimalSchema
             var owner = new NativeDecimalSchema(root, [particle], [], limits) { NestedProfile = true };
             if (alternatives.Count == 0) return owner;
 
-            (XName Left, XName Right, NativeDecimalSchema Target) Bind(XElement branch, string op)
+            (XName Left, XName Right, NativeDecimalSchema Target, bool UseFloat) Bind(XElement branch, string op)
             {
                 Attributes(branch, "test", "type");
                 var test = (string?)branch.Attribute("test") ?? "";
                 Require(test.Length <= 256, "Constructor test capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-                var match = IntConstructorTest.Match(test);
-                Require(match.Success && match.Groups["operator"].Value == op &&
-                    ResolveTypeQName(branch, match.Groups["leftType"].Value) == Xs + "int" &&
-                    ResolveTypeQName(branch, match.Groups["rightType"].Value) == Xs + "int",
-                    "Expected a comparison between two xs:int attribute constructors.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                var match = NumericConstructorTest.Match(test);
+                Require(match.Success && match.Groups["operator"].Value == op,
+                    "Expected ordered numeric attribute comparisons.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                var kind = ResolveTypeQName(branch, match.Groups["leftType"].Value);
+                Require((kind == Xs + "int" || kind == Xs + "float") &&
+                    ResolveTypeQName(branch, match.Groups["rightType"].Value) == kind,
+                    "Both constructors must bind to the same supported numeric type.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 var left = XName.Get(match.Groups["left"].Value);
                 var right = XName.Get(match.Groups["right"].Value);
                 Require(left != right && fallback.AttributeUses.All(a => a.ExpandedName == left || a.ExpandedName == right),
@@ -1775,14 +1794,14 @@ internal sealed partial class NativeDecimalSchema
                 var target = Resolve(ResolveTypeName(branch));
                 Require(ReferenceEquals(target.Root.Type.DerivationBase, fallback.Root.Type),
                     "Constructor target must derive from the declared type.", NativeDecimalUnsupportedReason.ValueType);
-                return (left, right, target);
+                return (left, right, target, kind == Xs + "float");
             }
 
             var greater = Bind(alternatives[0], ">");
             var equal = Bind(alternatives[1], "=");
-            Require(greater.Left == equal.Left && greater.Right == equal.Right,
+            Require(greater.Left == equal.Left && greater.Right == equal.Right && greater.UseFloat == equal.UseFloat,
                 "Constructor comparisons require the same ordered operands.", NativeDecimalUnsupportedReason.AssertionGrammar);
-            owner.intConstructorTable = new(greater.Left, greater.Right, greater.Target, equal.Target);
+            owner.numericConstructorTable = new(greater.Left, greater.Right, greater.Target, equal.Target, greater.UseFloat, maxStringCharacters);
             return owner;
         }
 
@@ -4511,7 +4530,7 @@ internal sealed partial class NativeDecimalSchema
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }
                     var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
-                        ? plan.intConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.mixedLaxSelector);
+                        ? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.mixedLaxSelector);
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,

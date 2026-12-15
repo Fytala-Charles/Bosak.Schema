@@ -1,0 +1,224 @@
+[
+  {
+    "id": "authored/assert013/no-owner",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  <xs:assertion test=\"$value mod 2 = 0\" />\n\t\t\t  <xs:assertion test=\"$value lt 500\" />\n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  \n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assert013/no-owner/400",
+        "instance": "<Example><even-number>400</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/no-owner/401",
+        "instance": "<Example><even-number>401</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/no-owner/500",
+        "instance": "<Example><even-number>500</even-number></Example>"
+      }
+    ]
+  },
+  {
+    "id": "authored/assert013/no-parity",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  \n\t\t\t  <xs:assertion test=\"$value lt 500\" />\n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  <xs:assert test=\"even-number lt 500\" />\n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assert013/no-parity/400",
+        "instance": "<Example><even-number>400</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/no-parity/401",
+        "instance": "<Example><even-number>401</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/no-parity/500",
+        "instance": "<Example><even-number>500</even-number></Example>"
+      }
+    ]
+  },
+  {
+    "id": "authored/assert013/no-local",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  \n\t\t\t  \n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  <xs:assert test=\"even-number lt 500\" />\n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assert013/no-local/400",
+        "instance": "<Example><even-number>400</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/no-local/401",
+        "instance": "<Example><even-number>401</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/no-local/500",
+        "instance": "<Example><even-number>500</even-number></Example>"
+      }
+    ]
+  },
+  {
+    "id": "authored/assert013/parity",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  <xs:assertion test=\"$value mod 2 = 0\" />\n\t\t\t  \n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  \n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assert013/parity/400",
+        "instance": "<Example><even-number>400</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/parity/401",
+        "instance": "<Example><even-number>401</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/parity/500",
+        "instance": "<Example><even-number>500</even-number></Example>"
+      }
+    ]
+  },
+  {
+    "id": "authored/assert013/bound",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  \n\t\t\t  <xs:assertion test=\"$value lt 500\" />\n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  \n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assert013/bound/400",
+        "instance": "<Example><even-number>400</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/bound/401",
+        "instance": "<Example><even-number>401</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/bound/500",
+        "instance": "<Example><even-number>500</even-number></Example>"
+      }
+    ]
+  },
+  {
+    "id": "authored/assert013/plain",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  \n  <xs:element name=\"Example\">\n    <xs:complexType>\n\t  <xs:sequence>\n\t    <xs:element name=\"even-number\">\n\t\t  <xs:simpleType>\n\t\t    <xs:restriction base=\"xs:int\">\n\t\t\t  \n\t\t\t  \n\t\t\t</xs:restriction>\n\t\t  </xs:simpleType>\n\t\t</xs:element>\n\t  </xs:sequence>\n\t  \n\t</xs:complexType>\n  </xs:element>\n \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/assert013/plain/400",
+        "instance": "<Example><even-number>400</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/plain/401",
+        "instance": "<Example><even-number>401</even-number></Example>"
+      },
+      {
+        "id": "authored/assert013/plain/500",
+        "instance": "<Example><even-number>500</even-number></Example>"
+      }
+    ]
+  },
+  {
+    "id": "authored/vc007/correct-case",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n\t\n\t<xs:element name=\"test\" type=\"xs:positiveInteger\">\n       <xs:alternative test=\"@v2 cast as xs:boolean\" type=\"TEST_V2\" vc:minVersion=\"1.0\" />\n\t   <xs:alternative type=\"xs:error\" vc:minVersion=\"1.0\" />\n    </xs:element>\n\t\n\t<xs:complexType name=\"TEST_V2\" vc:minVersion=\"1.0\">\n\t  <xs:simpleContent>\n\t    <xs:extension base=\"xs:positiveInteger\">\t\t  \n\t\t  <xs:attribute name=\"v2\" type=\"xs:boolean\" />\n\t\t  <xs:assert test=\"$value mod 2 = 0\" />\n\t\t</xs:extension>\n\t  </xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/vc007/correct-case/300",
+        "instance": "<test v2=\"true\">300</test>"
+      },
+      {
+        "id": "authored/vc007/correct-case/301",
+        "instance": "<test v2=\"true\">301</test>"
+      }
+    ]
+  },
+  {
+    "id": "authored/vc007/no-condition",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:vc=\"http://www.w3.org/2007/XMLSchema-versioning\">\n\t\n\t<xs:element name=\"test\" type=\"xs:positiveInteger\">\n       <xs:alternative test=\"@v2 cast as xs:boolean\" type=\"TEST_V2\" />\n\t   <xs:alternative type=\"xs:error\" />\n    </xs:element>\n\t\n\t<xs:complexType name=\"TEST_V2\">\n\t  <xs:simpleContent>\n\t    <xs:extension base=\"xs:positiveInteger\">\t\t  \n\t\t  <xs:attribute name=\"v2\" type=\"xs:boolean\" />\n\t\t  <xs:assert test=\"$value mod 2 = 0\" />\n\t\t</xs:extension>\n\t  </xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/vc007/no-condition/300",
+        "instance": "<test v2=\"true\">300</test>"
+      },
+      {
+        "id": "authored/vc007/no-condition/301",
+        "instance": "<test v2=\"true\">301</test>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over005/flat",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n       <xs:attribute ref=\"code\" use=\"required\"/>\n    </xs:complexType>\n  </xs:element>\n  <xs:attribute name=\"code\" type=\"xs:date\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over005/flat/2001-01-01",
+        "instance": "<doc code=\"2001-01-01\"><para/></doc>"
+      },
+      {
+        "id": "authored/over005/flat/banana",
+        "instance": "<doc code=\"banana\"><para/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over005/typed",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" type=\"xs:string\" maxOccurs=\"unbounded\"/>\n       </xs:sequence>\n       <xs:attribute ref=\"code\" use=\"required\"/>\n    </xs:complexType>\n  </xs:element>\n  <xs:attribute name=\"code\" type=\"xs:date\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over005/typed/2001-01-01",
+        "instance": "<doc code=\"2001-01-01\"><para/></doc>"
+      },
+      {
+        "id": "authored/over005/typed/banana",
+        "instance": "<doc code=\"banana\"><para/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over005/typed-single",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  <xs:element name=\"doc\">\n    <xs:complexType>\n       <xs:sequence>\n          <xs:element name=\"para\" type=\"xs:string\"/>\n       </xs:sequence>\n       <xs:attribute ref=\"code\" use=\"required\"/>\n    </xs:complexType>\n  </xs:element>\n  <xs:attribute name=\"code\" type=\"xs:date\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over005/typed-single/2001-01-01",
+        "instance": "<doc code=\"2001-01-01\"><para/></doc>"
+      },
+      {
+        "id": "authored/over005/typed-single/banana",
+        "instance": "<doc code=\"banana\"><para/></doc>"
+      }
+    ]
+  }
+]

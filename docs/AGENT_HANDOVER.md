@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.62` on `feature/inline-lax-suffix` uses base `0d14c1d15d95ecc3797d1971156a35ef735b55ff` with local date, string and alternative changes. All 33,942 source and 31,519 overlapping package tests passed. The independent selection now has ten matches and 27 unsupported cases. Preserve the 37 original inputs. Investigate the parent comparison in assert_013 before addressing over005 and vc_007. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Independent sample checkpoint
+
 Unpublished `0.56.0-beta.11.61` on `feature/inline-lax-suffix` uses base `f1c38792f11624bd0542031209214ba47e1b46b5` with test and evidence changes only. All 33,911 source tests and 31,488 overlapping package tests passed. Both regression suites are green. Keep all 37 new cases frozen. Investigate the over010 date assertion pair first and record specification pins before implementation. Signed beta.11 remains the baseline. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
 
 ## Mixed group checkpoint

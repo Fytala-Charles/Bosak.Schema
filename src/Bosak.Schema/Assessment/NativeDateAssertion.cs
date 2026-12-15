@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 15-12-2026     | Preserve typed dates when the comparison explicitly constructs a date.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Text.RegularExpressions;
@@ -30,8 +31,8 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
         @"\A(?<operand>\$value|\.)" + Gap + "castable" + Gap + "as" + Gap + "(?<prefix>" + Prefix + @"):date\z", Options);
     private static readonly Regex Comparison = new(
         @"\A(?<left>\$value|(?<constructor>" + Prefix + "):date" + Space + @"\(" + Space +
-        "concat" + Space + @"\(" + Space + "string" + Space + @"\(" + Space + @"\$value" + Space +
-        @"\)" + Space + "," + Space + """(?:'[!?#]+'|"[!?#]+")""" + Space + @"\)" + Space + @"\))" +
+        @"(?:\$value|(?<invalid>concat" + Space + @"\(" + Space + "string" + Space + @"\(" + Space + @"\$value" + Space +
+        @"\)" + Space + "," + Space + """(?:'[!?#]+'|"[!?#]+")""" + Space + @"\)))" + Space + @"\))" +
         Gap + "(?<op>lt|le|gt|ge|eq|ne)" + Gap + "(?<prefix>" + Prefix + "):date" + Space +
         @"\(" + Space + """(?:'(?<date>[^']*)'|"(?<date>[^"]*)")""" + Space + @"\)\z", Options);
 
@@ -77,7 +78,7 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
         try
         {
             var date = NativeDateParser.Parse(text);
-            return match.Groups["constructor"].Success ? new("false") : new(match.Groups["op"].Value, date);
+            return match.Groups["invalid"].Success ? new("false") : new(match.Groups["op"].Value, date);
         }
         catch (NativeProfileException error) when (error.Outcome == NativeOutcome.Invalid)
         {

@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 15-12-2026     | Cover date type overrides, constructor bindings and timezone preservation.               |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Text.Json;
@@ -43,6 +44,42 @@ public sealed class DateAssertionTests
         foreach (var direct in new[] { true, false }) Assess(root, catalog, xml, expected, direct);
     }
 
+    private static (string Root, Dictionary<string, string> Catalog, JsonElement Cases) DateOverride()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "TestData", "SequenceBudgets", "FOLLOWUP61-REQUEST.json");
+        using var request = JsonDocument.Parse(File.ReadAllBytes(path));
+        var group = request.RootElement.EnumerateArray().Single(t => t.GetProperty("id").GetString() == "Override/over010");
+        return (group.GetProperty("rootUri").GetString()!,
+            group.GetProperty("documents").Deserialize<Dictionary<string, string>>()!, group.GetProperty("cases").Clone());
+    }
+
+    /// <summary>Applies only the replacement assertion to every occurrence in the original sequence.</summary>
+    [Fact]
+    public void OriginalDateOverride()
+    {
+        var (root, catalog, cases) = DateOverride();
+        Assert.Equal(2, cases.GetArrayLength());
+        foreach (var item in cases.EnumerateArray())
+            Assess(root, catalog, item.GetProperty("instance").GetString()!,
+                item.GetProperty("expected").GetString() == "valid" ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid, false);
+        Assess(root, catalog, "<doc><para>2011-01-01</para><para>2010-01-01</para></doc>", NativeSchemaOutcome.Invalid, false);
+        Assess(root, catalog, "<doc><para>2010-01-02</para><para>2011-01-01</para></doc>", NativeSchemaOutcome.Valid, false);
+    }
+
+    /// <summary>Rejects missing targets and constructors without a valid source binding.</summary>
+    /// <param name="before">Original text in the replacement.</param>
+    /// <param name="after">Unsupported replacement text.</param>
+    [Theory]
+    [InlineData("futureDate", "missing")]
+    [InlineData("xs:date($value)", "missing:date($value)")]
+    [InlineData("xs:date($value)", "xs:dateTime($value)")]
+    public void UnsupportedDateOverride(string before, string after)
+    {
+        var (root, catalog, _) = DateOverride();
+        catalog[root] = catalog[root].Replace(before, after, StringComparison.Ordinal);
+        AssertUnsupported(root, catalog);
+    }
+
     private static string Schema(string tests) => $"""
         <x:schema xmlns:x="http://www.w3.org/2001/XMLSchema">
           <x:element name="d"><x:simpleType><x:restriction base="x:date">{tests}</x:restriction></x:simpleType></x:element>
@@ -67,6 +104,10 @@ public sealed class DateAssertionTests
     [InlineData("$value castable as x:date", "2000-02-29", 0, true)]
     [InlineData(". castable as x:date", "2000-02-29", 0, false)]
     [InlineData("$value eq x:date('2001-02-29')", "2000-02-29", 0, false)]
+    [InlineData("x:date($value) gt x:date('2010-01-01')", "2010-01-01", 0, false)]
+    [InlineData("x:date ( $value ) gt x:date('2010-01-01')", "2010-01-01Z", 60, true)]
+    [InlineData("x:date($value) eq x:date('2010-01-01Z')", "2010-01-01", 0, true)]
+    [InlineData("x:date($value) lt x:date('2010-01-01Z')", "2010-01-01+01:00", -60, true)]
     public void Comparison(string test, string value, int offset, bool valid)
     {
         var catalog = new Dictionary<string, string> { [Root] = Schema($"<x:assertion test=\"{test}\"/>") };
@@ -80,13 +121,20 @@ public sealed class DateAssertionTests
     [InlineData("$value lt missing:date('2000-01-01')", 1)]
     [InlineData("$value lt x:dateTime('2000-01-01')", 1)]
     [InlineData("$value castable as x:date", 9)]
+    [InlineData("missing:date($value) gt x:date('2010-01-01')", 1)]
+    [InlineData("x:date($value) gt current-date()", 1)]
     public void Unsupported(string expression, int count)
     {
         var schema = Schema(string.Concat(Enumerable.Repeat($"<x:assertion test=\"{expression}\"/>", count)));
         var catalog = new Dictionary<string, string> { [Root] = schema };
-        var scalar = NativeSchemaSession.Create(Root, catalog, Options);
+        AssertUnsupported(Root, catalog);
+    }
+
+    private static void AssertUnsupported(string root, Dictionary<string, string> catalog)
+    {
+        var scalar = NativeSchemaSession.Create(root, catalog, Options);
         using var session = scalar.Value;
-        var node = NativeSchemaNodeDataSession.Create(Root, catalog, Options);
+        var node = NativeSchemaNodeDataSession.Create(root, catalog, Options);
         using var nodes = node.Value;
         Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Outcome);
         Assert.Equal(NativeSchemaOutcome.Unsupported, node.Outcome);

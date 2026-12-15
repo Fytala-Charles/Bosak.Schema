@@ -86,6 +86,7 @@
 //                      | Charles Korthout | 0.72  | 15-12-2026     | Admit scalar sequence replacements with one closed foreign declaration library.          |
 //                      | Charles Korthout | 0.73  | 15-12-2026     | Validate direct ID group overrides against a matching empty original group.              |
 //                      | Charles Korthout | 0.74  | 15-12-2026     | Compose a shared XML declaration library with a direct group replacement.                |
+//                      | Charles Korthout | 0.75  | 15-12-2026     | Admit a single asserted date restriction replacing one matching simple type.             |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -192,6 +193,15 @@ internal sealed partial class NativeDecimalSchema
   {
    var restriction = Single(replacement, "restriction");
    Attributes(restriction, "base");
+   if (restriction.Attribute("base") is not null && ResolveTypeName(restriction, "base") == Xs + "date")
+   {
+    var assertion = Single(restriction, "assertion");
+    Attributes(assertion, "test");
+    Require(Elements(assertion).Count == 0, "A date override assertion must be empty.",
+        NativeDecimalUnsupportedReason.DeclarationShape);
+    NativeDateAssertion.ValidateOriginalBindings(assertion);
+    return;
+   }
    Require(restriction.Attribute("base") is not null && ResolveTypeName(restriction, "base") == Xs + "integer",
        "An override simple type requires an integer restriction.", NativeDecimalUnsupportedReason.DeclarationShape);
    var bound = Single(restriction, "maxInclusive");
@@ -619,6 +629,12 @@ internal sealed partial class NativeDecimalSchema
       Attributes(members[0], "name");
       Check(replacements.ContainsKey((members[0].Name, Name(members[0]))), "Missing original group.");
      }
+     if (replacements.Count == 1 && replacements.Values.Single() is { } typeReplacement &&
+         typeReplacement.Name == Xs + "simpleType" && typeReplacement.Element(Xs + "restriction") is { } dateRestriction &&
+         ResolveTypeName(dateRestriction, "base") == Xs + "date")
+      Require(members.Count(member => member.Name == Xs + "simpleType" &&
+          Name(member) == Name(typeReplacement)) == 1,
+          "Date override requires one matching simple type.", NativeDecimalUnsupportedReason.DeclarationShape);
      var dateOverride = replacements.Count == 1 && replacements.Values.Single() is { } candidate &&
          candidate.Name == Xs + "element" && candidate.Attribute("type") is not null &&
          ResolveTypeName(candidate) == Xs + "date";

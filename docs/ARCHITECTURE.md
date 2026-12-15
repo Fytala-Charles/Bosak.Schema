@@ -1,4 +1,8 @@
-## Regression coverage and prerelease review - 15 December 2026
+## Date overrides, string assertions and float alternatives - 15 December 2026
+
+The catalog replaces a single matching named simple type before assertion compilation. A date cast on a typed date preserves its offset. The simple string evaluator counts Unicode codepoints and treats absolute paths as failures in the absent context. Nested selection binds both numeric comparisons to the same constructor type and attribute pair. The existing float parser supplies binary32 values. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Previous .61 regression review - 15 December 2026
 
 Public consumer tests exercise the same manifest expectations through both session types against source and package builds. Separate SHA-256 checks pin the requests and manifests for the 35-case and 43-case suites. The new exploratory sample stays outside these suites. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
 

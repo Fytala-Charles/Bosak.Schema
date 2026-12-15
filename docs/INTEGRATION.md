@@ -1,4 +1,8 @@
-## Regression coverage and prerelease review - 15 December 2026
+## Date overrides, string assertions and float alternatives - 15 December 2026
+
+Unpublished .62 supports a single asserted date restriction in a direct same-namespace override. Supply both documents in the closed catalog. A fixed date comparison may use an explicit date constructor around `$value`. Active `current-date()` expressions remain unsupported. Paired float alternatives use the declared fallback for missing operands, invalid conversions or NaN. Capacity failures still report Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Previous .61 regression review - 15 December 2026
 
 Signed beta.11 remains the published baseline. Local .61 has the same public signatures and matches 43 of 43 retained cases, compared with ten on signed beta.11. Both local sessions return Unsupported for 33 of 37 new cases. Consumers should handle this outcome separately from an invalid instance. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
 

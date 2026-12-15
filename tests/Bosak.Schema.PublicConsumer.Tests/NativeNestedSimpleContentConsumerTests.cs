@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 26-11-2026     | Check measured text admissions against unmodified original fixtures |
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Reconcile original markup admissions; preserve source payloads |
 //                      | Charles Korthout | 0.4   | 14-12-2026     | Verify integer constructor alternatives and inherited attribute values on both facades.  |
+//                      | Charles Korthout | 0.5   | 15-12-2026     | Check float branch selection and refuse mixed constructor pairs.                         |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -69,7 +70,24 @@ public sealed class NativeNestedSimpleContentConsumerTests
     [InlineData("<dimension xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:type='t:base'/>", NativeSchemaOutcome.Unsupported)]
     [InlineData("", NativeSchemaOutcome.Invalid)]
     public void IntConstructorSelection(string children, NativeSchemaOutcome expected) =>
-        CheckIntConstructors(ConstructorSchema, children, expected);
+        CheckConstructors(ConstructorSchema, children, expected);
+
+    /// <summary>Checks float rounding, NaN, signed zeros, infinities and dynamic fallback.</summary>
+    /// <param name="children">Repeated local elements.</param>
+    /// <param name="expected">Expected assessment result.</param>
+    [Theory]
+    [InlineData("<dimension x='1.0' y='1'>equal</dimension><dimension x='2' y='1.1'>long</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='1.0' y='1'>long</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='2' y='1.1'>equal</dimension>", NativeSchemaOutcome.Invalid)]
+    [InlineData("<dimension x='16777217' y='16777216'>equal</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='-0' y='+0'>equal</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='NaN' y='NaN'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='INF' y='-INF'>long</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='1e-1' y='.2'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension x='bad' y='1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    [InlineData("<dimension y='1'>other</dimension>", NativeSchemaOutcome.Valid)]
+    public void FloatConstructorSelection(string children, NativeSchemaOutcome expected) =>
+        CheckConstructors(ConstructorSchema.Replace("xs:int(", "xs:float(", StringComparison.Ordinal), children, expected);
 
     /// <summary>Distinguishes the native capacity from a schema occurrence violation.</summary>
     /// <param name="count">Number of repeated children.</param>
@@ -78,7 +96,7 @@ public sealed class NativeNestedSimpleContentConsumerTests
     [InlineData(16, NativeSchemaOutcome.Valid)]
     [InlineData(17, NativeSchemaOutcome.Unsupported)]
     public void IntConstructorCapacity(int count, NativeSchemaOutcome expected) =>
-        CheckIntConstructors(ConstructorSchema, string.Concat(Enumerable.Repeat("<dimension x='2' y='1'>long</dimension>", count)), expected);
+        CheckConstructors(ConstructorSchema, string.Concat(Enumerable.Repeat("<dimension x='2' y='1'>long</dimension>", count)), expected);
 
     /// <summary>Rejects unsupported comparisons, bindings and restriction shapes.</summary>
     /// <param name="original">Original schema fragment.</param>
@@ -86,6 +104,8 @@ public sealed class NativeNestedSimpleContentConsumerTests
     [Theory]
     [InlineData("unbounded", "17")]
     [InlineData("xs:int(", "t:int(")]
+    [InlineData("xs:int(@x)", "xs:float(@x)")]
+    [InlineData("xs:int(@x) = xs:int(@y)", "xs:float(@x) = xs:float(@y)")]
     [InlineData("@y", "@missing")]
     [InlineData(" > ", " >= ")]
     [InlineData("xs:int(@x) = xs:int(@y)", "xs:int(@y) = xs:int(@x)")]
@@ -93,9 +113,9 @@ public sealed class NativeNestedSimpleContentConsumerTests
     [InlineData("name=\"x\"", "name=\"x\" use=\"required\"")]
     [InlineData("xs:enumeration", "xs:pattern")]
     public void IntConstructorRefusal(string original, string replacement) =>
-        CheckIntConstructors(ConstructorSchema.Replace(original, replacement, StringComparison.Ordinal), "", null);
+        CheckConstructors(ConstructorSchema.Replace(original, replacement, StringComparison.Ordinal), "", null);
 
-    private static void CheckIntConstructors(string schema, string children, NativeSchemaOutcome? expected)
+    private static void CheckConstructors(string schema, string children, NativeSchemaOutcome? expected)
     {
         const string uri = "https://example.test/shape.xsd";
         var sources = new Dictionary<string, string>(StringComparer.Ordinal) { [uri] = schema };

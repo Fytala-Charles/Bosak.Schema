@@ -1,4 +1,8 @@
-## Regression coverage and prerelease review - 15 December 2026
+## Date overrides, string assertions and float alternatives - 15 December 2026
+
+Local .62 adds date simple type overrides, explicit date constructors on typed dates, two bounded string assertion forms and paired float constructors for type alternatives. Six more cases match in the independent 37-case selection. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Previous .61 regression review - 15 December 2026
 
 The 43 original Delivery 49 cases now run alongside the 35 earlier regression cases. A separate 37-case sample has four matches and 33 unsupported cases. No implementation status changed. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
 
