@@ -1,0 +1,123 @@
+{
+  "base": "2312ba937749d7fdd65cfdae3fad8c42cfc1f2e0",
+  "candidatePackage": "Bosak.Schema.0.56.0-beta.11.72.nupkg",
+  "candidatePackageSha256": "d85ed8773b57cb224f44315c75aa4a8dd4148ce944450eab12e37d041d99fab0",
+  "candidateDllSha256": "44e9a6e4c90a1bad6545805c9b3ea5dcc87bf00bf2e0cdca3db011f06800eda0",
+  "signedDllSha256": "d3f61c6911870400f1b9687d594e1c5fb71db846ee6f2f0e58b4276727fd8d33",
+  "callerSha256": "f5d3621ece039dc505e367c26852905aa09472c98410f6219c68abeab7e1dc37",
+  "selectorLfSha256": "d6dabbac7e6cf07b4524c52a4e9a2daf0c9b149b5e03f691336e01acc9df98d9",
+  "verifiedGitBlobs": 78,
+  "verifiedFixturePaths": 67,
+  "earlierSamplesExcluded": 8,
+  "priorSelectionsReproduced": [
+    "DELIVERY49",
+    "FOLLOWUP61"
+  ],
+  "samples": {
+    "BROADER-GATE": {
+      "cases": 35,
+      "requestSha256": "c3c3c745900d6a33e83de9411bbd6960d84c87a653194da8d9ffa5db7df6eef1",
+      "signed": {
+        "matched": 4,
+        "unsupported": 31,
+        "replaySha256": "ddb5a48084b6dd683b807c84313a2cd9d54d590604cd71570eb47569185f5388"
+      },
+      "local": {
+        "matched": 35,
+        "unsupported": 0,
+        "replaySha256": "2b7e860437d28fb8c141b18c3c445891b88cdc77332924ec0ebbd114c8fcf285"
+      }
+    },
+    "DELIVERY49": {
+      "cases": 43,
+      "requestSha256": "2a3839e33d1bf0b66d145505432de8f37caba488c65b237b225b900b03d4c986",
+      "signed": {
+        "matched": 10,
+        "unsupported": 33,
+        "replaySha256": "0a9f52fde84cd7526978e68d41f16d32d2cc75db9bd72bf6684dde4221aa4db2"
+      },
+      "local": {
+        "matched": 43,
+        "unsupported": 0,
+        "replaySha256": "8ed1aae6e885406de8004c088abcffb1fc47f22a4a2e43519903086284786a4d"
+      }
+    },
+    "FOLLOWUP61": {
+      "cases": 37,
+      "requestSha256": "605f33ee591f3e11c47f13a4dc372135fe6537849584b55b2ac0375b74b4c561",
+      "signed": {
+        "matched": 2,
+        "unsupported": 35,
+        "replaySha256": "67b16a50fba0add3e73e10eb0717ded9598e2a4177164078b4bc1b7a83f81c07"
+      },
+      "local": {
+        "matched": 37,
+        "unsupported": 0,
+        "replaySha256": "60617034616936ae4cdadd3dacf946b977a61208f5239e98a4866c5b1f4480f9"
+      }
+    },
+    "FOLLOWUP73": {
+      "cases": 36,
+      "requestSha256": "1b81a515d779f7f1d5de10467dba4d264c5d33e4f843251275288bc9b83eee81",
+      "signed": {
+        "matched": 1,
+        "unsupported": 35,
+        "replaySha256": "56a0f542076af88b3447a86520c25b475a228d6fa7b87c1eb4975ae0d8fefc57"
+      },
+      "local": {
+        "matched": 2,
+        "unsupported": 34,
+        "replaySha256": "44334f42a23a95b1945d42fc52ab7e1282a345a9c482da66bab3ade810ec190e"
+      }
+    }
+  },
+  "features": {
+    "assert": {
+      "cases": 7,
+      "signed": 0,
+      "compileUnsupported": 7
+    },
+    "assertion": {
+      "cases": 8,
+      "signed": 0,
+      "compileUnsupported": 8
+    },
+    "alternative": {
+      "cases": 8,
+      "signed": 0,
+      "compileUnsupported": 7,
+      "local": 1
+    },
+    "openContent": {
+      "cases": 7,
+      "signed": 0,
+      "compileUnsupported": 5,
+      "assemblyUnsupported": 2
+    },
+    "keyref": {
+      "cases": 6,
+      "signed": 1,
+      "assemblyUnsupported": 3,
+      "local": 1,
+      "compileUnsupported": 2
+    }
+  },
+  "artifacts": {
+    "FOLLOWUP73-MANIFEST.json": "6116dd01e288b056ebbf65c574beb99660672b0a1c362a0e6d84dfd528f96fdb",
+    "FOLLOWUP73-PROBE-RESULTS.json": "9f96135445ad0948639685203520cb08534c223e803d8071d850897f8630a0c8",
+    "FOLLOWUP73-PROBES.json": "4725378f5211a63dc0fb1b7321ead6de7719ecd07990bfdb5e0cc6d810fa5255",
+    "FOLLOWUP73-REPLAY.json": "a0c8d4e7c3cd27e467eb4eeca64a80cc6400a1000c6c83a535d8e4795a16b1f2",
+    "FOLLOWUP73-REQUEST.json": "1b81a515d779f7f1d5de10467dba4d264c5d33e4f843251275288bc9b83eee81",
+    "FOLLOWUP73-SIGNED.json": "56a0f542076af88b3447a86520c25b475a228d6fa7b87c1eb4975ae0d8fefc57"
+  },
+  "sourceTests": {
+    "internal": 2425,
+    "public": 31824,
+    "total": 34249
+  },
+  "packageConsumerTests": {
+    "total": 31824,
+    "priorNamesRetained": 31786,
+    "added": 38
+  }
+}

@@ -1,0 +1,500 @@
+[
+  {
+    "id": "authored/particles/finite-closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/particles/finite-closed.xsd",
+    "documents": {
+      "https://example.org/authored/particles/finite-closed.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content and regular content match the same input elements -->\n\n  <xs:complexType name=\"T\">\n    \n    <xs:sequence>\n      <xs:element name=\"i\" maxOccurs=\"3\" type=\"xs:integer\"/>\n      <xs:element name=\"d\" minOccurs=\"0\" maxOccurs=\"3\" type=\"xs:date\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n<xs:element name=\"doc\" type=\"T\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/particles/finite-closed/plain",
+        "instance": "<doc><i>1</i><d>2008-08-08</d></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/finite-closed/extra",
+        "instance": "<doc><i>1</i><j/><d>2008-08-08</d></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/finite-closed/decimal",
+        "instance": "<doc><i>1</i><i>1.5</i></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/particles/finite-interleave",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/particles/finite-interleave.xsd",
+    "documents": {
+      "https://example.org/authored/particles/finite-interleave.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content and regular content match the same input elements -->\n\n  <xs:complexType name=\"T\">\n    <xs:openContent> <!-- default mode is interleave -->\n      <xs:any namespace=\"##local\" processContents=\"skip\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"i\" maxOccurs=\"3\" type=\"xs:integer\"/>\n      <xs:element name=\"d\" minOccurs=\"0\" maxOccurs=\"3\" type=\"xs:date\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n<xs:element name=\"doc\" type=\"T\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/particles/finite-interleave/plain",
+        "instance": "<doc><i>1</i><d>2008-08-08</d></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/finite-interleave/extra",
+        "instance": "<doc><i>1</i><j/><d>2008-08-08</d></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/finite-interleave/decimal",
+        "instance": "<doc><i>1</i><i>1.5</i></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/particles/unbounded-closed",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/particles/unbounded-closed.xsd",
+    "documents": {
+      "https://example.org/authored/particles/unbounded-closed.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content and regular content match the same input elements -->\n\n  <xs:complexType name=\"T\">\n    \n    <xs:sequence>\n      <xs:element name=\"i\" maxOccurs=\"unbounded\" type=\"xs:integer\"/>\n      <xs:element name=\"d\" minOccurs=\"0\" maxOccurs=\"unbounded\" type=\"xs:date\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n<xs:element name=\"doc\" type=\"T\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/particles/unbounded-closed/plain",
+        "instance": "<doc><i>1</i><d>2008-08-08</d></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/unbounded-closed/extra",
+        "instance": "<doc><i>1</i><j/><d>2008-08-08</d></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/unbounded-closed/decimal",
+        "instance": "<doc><i>1</i><i>1.5</i></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/particles/unbounded-interleave",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/particles/unbounded-interleave.xsd",
+    "documents": {
+      "https://example.org/authored/particles/unbounded-interleave.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content and regular content match the same input elements -->\n\n  <xs:complexType name=\"T\">\n    <xs:openContent> <!-- default mode is interleave -->\n      <xs:any namespace=\"##local\" processContents=\"skip\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"i\" maxOccurs=\"unbounded\" type=\"xs:integer\"/>\n      <xs:element name=\"d\" minOccurs=\"0\" maxOccurs=\"unbounded\" type=\"xs:date\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n<xs:element name=\"doc\" type=\"T\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/particles/unbounded-interleave/plain",
+        "instance": "<doc><i>1</i><d>2008-08-08</d></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/unbounded-interleave/extra",
+        "instance": "<doc><i>1</i><j/><d>2008-08-08</d></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/particles/unbounded-interleave/decimal",
+        "instance": "<doc><i>1</i><i>1.5</i></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/field/named",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/named.xsd",
+    "documents": {
+      "https://example.org/authored/field/named.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"myNS:row\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/named/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/named/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/named/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/field/wildcard",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/wildcard.xsd",
+    "documents": {
+      "https://example.org/authored/field/wildcard.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/wildcard/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/wildcard/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/wildcard/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/field/axis",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/axis.xsd",
+    "documents": {
+      "https://example.org/authored/field/axis.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"child::*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/axis/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/axis/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/axis/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/field/qualified",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/qualified.xsd",
+    "documents": {
+      "https://example.org/authored/field/qualified.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"myNS:*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/qualified/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/qualified/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/qualified/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/field/foreign",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/foreign.xsd",
+    "documents": {
+      "https://example.org/authored/field/foreign.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"other:*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/foreign/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/foreign/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/foreign/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/string/suffix",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/string/suffix.xsd",
+    "documents": {
+      "https://example.org/authored/string/suffix.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"num\"/><xs:simpleType name=\"num\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"ends-with($value, 'xyz')\"/></xs:restriction></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/string/suffix/long",
+        "instance": "<root>axyz</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/string/suffix/short",
+        "instance": "<root>xyz</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/string/suffix/other",
+        "instance": "<root>abc1</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/string/length",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/string/length.xsd",
+    "documents": {
+      "https://example.org/authored/string/length.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"num\"/><xs:simpleType name=\"num\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"string-length($value) gt 3\"/></xs:restriction></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/string/length/long",
+        "instance": "<root>axyz</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/string/length/short",
+        "instance": "<root>xyz</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/string/length/other",
+        "instance": "<root>abc1</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/string/combined",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/string/combined.xsd",
+    "documents": {
+      "https://example.org/authored/string/combined.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"num\"/><xs:simpleType name=\"num\"><xs:restriction base=\"xs:string\"><xs:assertion test=\"not(ends-with($value, '1')) and (string-length($value) le 10)\"/></xs:restriction></xs:simpleType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/string/combined/long",
+        "instance": "<root>axyz</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/string/combined/short",
+        "instance": "<root>xyz</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/string/combined/other",
+        "instance": "<root>abc1</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/field/named-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/named.xsd",
+    "documents": {
+      "https://example.org/authored/field/named.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"myNS:row\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/named-direct/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/named-direct/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/named-direct/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "authored/field/wildcard-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/wildcard.xsd",
+    "documents": {
+      "https://example.org/authored/field/wildcard.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/wildcard-direct/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/wildcard-direct/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/wildcard-direct/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "authored/field/axis-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/axis.xsd",
+    "documents": {
+      "https://example.org/authored/field/axis.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"child::*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/axis-direct/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/axis-direct/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/axis-direct/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "authored/field/qualified-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/qualified.xsd",
+    "documents": {
+      "https://example.org/authored/field/qualified.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"myNS:*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/qualified-direct/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/qualified-direct/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/qualified-direct/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "authored/field/foreign-direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/field/foreign.xsd",
+    "documents": {
+      "https://example.org/authored/field/foreign.xsd": "<?xml version=\"1.0\"?>\r\n<xsd:schema xmlns:other=\"urn:other\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"myNS.tempuri.org\" xmlns:myNS=\"myNS.tempuri.org\" xmlns=\"myNS.tempuri.org\">\r\n\t<xsd:element name=\"root\">\r\n\t\t<xsd:complexType>\r\n\t\t\t<xsd:sequence>\r\n\t\t\t\t<xsd:element ref=\"t\" maxOccurs=\"unbounded\"/>\r\n\t\t\t\t<xsd:element name=\"kid\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t\t</xsd:sequence>\r\n\t\t</xsd:complexType>\r\n\t\t<xsd:key name=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:kid\"/>\r\n\t\t\t<xsd:field xpath=\".\"/>\r\n\t\t</xsd:key>\r\n\t\t<xsd:keyref id=\"foo123\" name=\"tableu\" refer=\"kkid\">\r\n\t\t\t<xsd:selector xpath=\".//myNS:t\"/>\r\n\t\t\t<xsd:field xpath=\"other:*\"/>\r\n\t\t</xsd:keyref>\r\n\t</xsd:element>\r\n\t<xsd:element name=\"t\" type=\"ttype\"/>\r\n\t<xsd:complexType name=\"ttype\">\r\n\t\t<xsd:sequence>\r\n\t\t\t<xsd:element name=\"row\" type=\"xsd:string\" maxOccurs=\"unbounded\"/>\r\n\t\t</xsd:sequence>\r\n\t\t<xsd:attribute name=\"col\" type=\"xsd:string\"/>\r\n\t</xsd:complexType>\r\n</xsd:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/field/foreign-direct/match",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/foreign-direct/missing",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>b</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/field/foreign-direct/multiple",
+        "instance": "<root xmlns=\"myNS.tempuri.org\"><t><row>a</row><row>a</row></t><kid>a</kid></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  }
+]

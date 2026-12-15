@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Retain all 43 original Delivery 49 cases and pin both inputs.                            |
+//                      | Charles Korthout | 0.3   | 15-12-2026     | Pin both Follow-up 61 inputs and require all 37 original verdicts.                        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Security.Cryptography;
@@ -21,7 +22,7 @@ using Xunit;
 
 namespace Bosak.Schema.PublicConsumer.Tests;
 
-/// <summary>Protects both original samples against regressions in either facade.</summary>
+/// <summary>Protects three frozen samples against regressions in either facade.</summary>
 public sealed class BroaderSampleTests
 {
     private static byte[] Read(string name, string folder = "BroaderGate") =>
@@ -92,6 +93,31 @@ public sealed class BroaderSampleTests
     [Theory]
     [MemberData(nameof(DeliveryCases))]
     public void DeliveryBothSessions(string id, string expected) => Assess(DeliveryRequest, id, expected);
+
+    private static readonly JsonElement FollowUpRequest =
+        JsonSerializer.Deserialize<JsonElement>(Read("FOLLOWUP61-REQUEST.json", "SequenceBudgets"));
+
+    /// <summary>Enumerates the original Follow-up 61 cases and expected outcomes.</summary>
+    public static IEnumerable<object[]> FollowUpCases =>
+        ManifestCases(Read("FOLLOWUP61-MANIFEST.json", "SequenceBudgets"));
+
+    /// <summary>Checks the full original Follow-up 61 selection and catalog bytes.</summary>
+    [Fact]
+    public void FrozenFollowUpInputs()
+    {
+        Assert.Equal("605F33EE591F3E11C47F13A4DC372135FE6537849584B55B2AC0375B74B4C561",
+            Convert.ToHexString(SHA256.HashData(Read("FOLLOWUP61-REQUEST.json", "SequenceBudgets"))));
+        Assert.Equal("570AFDF57F0947BFBC844859B032FE16F97898C799E900B39C03DF63FC2D0464",
+            Convert.ToHexString(SHA256.HashData(Read("FOLLOWUP61-MANIFEST.json", "SequenceBudgets"))));
+        CheckIds(FollowUpRequest, FollowUpCases, 28, 37);
+    }
+
+    /// <summary>Requires successful compilation and the original W3C validity in both sessions.</summary>
+    /// <param name="id">Original case identifier.</param>
+    /// <param name="expected">Validity from the selection manifest.</param>
+    [Theory]
+    [MemberData(nameof(FollowUpCases))]
+    public void FollowUpBothSessions(string id, string expected) => Assess(FollowUpRequest, id, expected);
 
     private static void Assess(JsonElement request, string id, string expected)
     {
