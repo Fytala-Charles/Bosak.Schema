@@ -235,6 +235,7 @@
 //                      | Charles Korthout | 0.219 | 15-12-2026     | Select local enumerations with paired float attribute constructors.                      |
 //                      | Charles Korthout | 0.220 | 15-12-2026     | Retain repeated anyType children on a required global date attribute owner.              |
 //                      | Charles Korthout | 0.221 | 15-12-2026     | Bind a recursive group to its owner and admit disjoint inline all interleave.            |
+//                      | Charles Korthout | 0.222 | 15-12-2026     | Preserve suffix placement through sequence and all extensions and nested defaults.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -539,7 +540,7 @@ internal sealed partial class NativeDecimalSchema
         Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
         (Elements(extension) is [var all] && all.Name == Xs + "all" ||
          Elements(extension) is [var open, var appended] && open.Name == Xs + "openContent" &&
-            appended.Name == Xs + "all" && Collapse((string?)open.Attribute("mode") ?? "") == "interleave")
+            appended.Name == Xs + "all" && Collapse((string?)open.Attribute("mode") ?? "") is "interleave" or "suffix")
             ? extension : null;
 
     private static XElement? NamedProhibitedAttributeRestriction(XElement type) =>
@@ -836,6 +837,15 @@ internal sealed partial class NativeDecimalSchema
             return cycle;
 
         var named = new Dictionary<XName, NativeDecimalSchema>();
+        XElement? suffixExtensionBase = null;
+        if (Elements(schema).Count == 3 && definitions.Count == 2 && declarations is [var extensionOwner] &&
+            extensionOwner.Attribute("type") is not null &&
+            definitions.TryGetValue(ResolveTypeName(extensionOwner), out var derivedOwner) &&
+            derivedOwner.Element(Xs + "complexContent")?.Element(Xs + "extension") is { } derivation &&
+            derivation.Element(Xs + "sequence") is not null && derivation.Attribute("base") is not null &&
+            definitions.TryGetValue(ResolveTypeName(derivation, "base"), out var sourceType) &&
+            sourceType != derivedOwner && sourceType.Element(Xs + "openContent") is not null)
+            suffixExtensionBase = sourceType;
         XElement? admittedSuffixRestrictionBase = null;
         if (Elements(schema).Count == 3 && definitions.Count == 2 &&
             declarations is [var entry] && entry.Attribute("type") is not null &&
@@ -2049,12 +2059,13 @@ internal sealed partial class NativeDecimalSchema
                     if (mode == "suffix" && openMembers is [var suffix, var namedSequence] &&
                         suffix == openContent && namedSequence.Name == Xs + "sequence" &&
                         (Elements(schema).Count == 2 && definitions.Count == 1 && declarations.Length == 1 ||
-                            complex == admittedSuffixRestrictionBase) &&
+                            complex == admittedSuffixRestrictionBase || complex == suffixExtensionBase) &&
                         schema.Attribute("defaultAttributes") is null &&
                         complex.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name"))
                     {
                         Attributes(openContent, "mode");
-                        return CompileSingletonSuffix(root, openContent, namedSequence, allowSkip: true, ownerKind: "Named");
+                        return CompileSingletonSuffix(root, openContent, namedSequence, allowSkip: true, ownerKind: "Named",
+                            extendedBase: complex == suffixExtensionBase, strictIntegers: IsStrictIntegerSuffix(complex));
                     }
 
                     Require(schema.Attribute("defaultAttributes") is null,
@@ -2099,13 +2110,15 @@ internal sealed partial class NativeDecimalSchema
 
                 var openMode = Collapse((string?)openContent.Attribute("mode") ?? "");
                 var schemaMembers = Elements(schema);
+                var namedIntegerOwner = openMode == "interleave" && schema.Attribute("defaultAttributes") is null &&
+                    schemaMembers.Count == 2 && definitions.Count == 1 && IsStrictIntegerSuffix(definitions.Values.Single());
                 var namedEmptyChildOwner = openMode == "interleave" && schema.Attribute("defaultAttributes") is null &&
                     schemaMembers.Count == 2 && definitions.Count == 1 &&
                     definitions.Values.Single() is { } emptyDefinition &&
                     Elements(emptyDefinition).Count == 0 &&
                     emptyDefinition.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name");
                 Require(complex.Parent?.Name == Xs + "element" && complex.Parent.Parent == schema &&
-                    (schemaMembers.Count == 1 || namedEmptyChildOwner) && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
+                    (schemaMembers.Count == 1 || namedEmptyChildOwner || namedIntegerOwner) && complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
                     openMembers.Count == 2 && openMembers[0] == openContent && openMembers[1].Name == Xs + "sequence",
                     "Inline open content owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (openMode == "suffix")
@@ -2121,22 +2134,24 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(openContent, "mode");
                 Require(openMode == "interleave",
                     "Only explicit interleave is supported on this owner.", NativeDecimalUnsupportedReason.DeclarationShape);
-                var constraint = CompileLaxInterleaveWildcard(openContent, targetNamespace);
+                var constraint = CompileLaxInterleaveWildcard(openContent, targetNamespace, allowRelativeName: namedIntegerOwner);
                 Attributes(openMembers[1]);
                 var localParticles = Elements(openMembers[1]);
                 Require(localParticles.All(e => e.Name == Xs + "element" && e.Attribute("ref") is null),
                     "Interleave requires local element particles.", NativeDecimalUnsupportedReason.DeclarationShape);
-                if (namedEmptyChildOwner)
+                if (namedEmptyChildOwner || namedIntegerOwner)
                 {
                     Require(localParticles.Count == 1 && localParticles[0].Attribute("type") is not null &&
                         Elements(localParticles[0]).Count == 0 && definitions.ContainsKey(ResolveTypeName(localParticles[0])),
-                        "Interleave requires a single local particle of the named empty type.",
+                        "Interleave requires a single local particle of the admitted named type.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
                     Attributes(localParticles[0], "name", "type", "form", "minOccurs", "maxOccurs");
                 }
 
                 var particles = CompileParticles(localParticles.ToArray());
-                var admitsParticles = namedEmptyChildOwner
+                var admitsParticles = namedIntegerOwner
+                    ? particles is [{ MinOccurs: 1, MaxOccurs: 1, Container.StrictSuffix: not null }]
+                    : namedEmptyChildOwner
                     ? particles is [{ MinOccurs: 1, MaxOccurs: 1, Container: { } emptyChild }] &&
                         emptyChild.Root.Type.EmptyContent && emptyChild.Children.IsEmpty &&
                         emptyChild.AttributeUses.IsEmpty && emptyChild.AttributeWildcard is null
@@ -2147,7 +2162,7 @@ internal sealed partial class NativeDecimalSchema
                     particles.All(p => !constraint.AllowsName(p.ExpandedName, false))),
                     "Interleave requires bounded leaf particles disjoint from the wildcard.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
-                if (namedEmptyChildOwner)
+                if (namedEmptyChildOwner || namedIntegerOwner)
                     AnyTypeCompilation(schema).Use();
                 return new NativeDecimalSchema(root, particles, [], limits)
                     { NestedProfile = true, Interleave = constraint };
@@ -3315,17 +3330,22 @@ internal sealed partial class NativeDecimalSchema
                 NativeDecimalUnsupportedReason.DeclarationShape);
             var basis = Resolve(baseName);
             NativeStrictAttributeWildcard? interleave = null;
+            NativeSuffixOpenContent? allSuffix = null;
             if (openContent is not null)
             {
                 Attributes(openContent, "mode");
-                interleave = CompileLaxInterleaveWildcard(openContent, targetNamespace);
-                Require(interleave.Mode == "##any" && basis.StrictSuffix?.NamespaceConstraint is { Mode: "##any", IsLax: true },
-                    "Interleaved all extension requires unrestricted lax wildcards on the base and extension.",
+                var wildcard = CompileLaxInterleaveWildcard(openContent, targetNamespace);
+                if (Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix")
+                    allSuffix = new NativeSuffixOpenContent(wildcard);
+                else
+                    interleave = wildcard;
+                Require(wildcard.Mode == "##any" && basis.StrictSuffix?.NamespaceConstraint is { Mode: "##any", IsLax: true },
+                    "Open all extension requires unrestricted lax wildcards on the base and extension.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
             }
             var append = TryCompileAll(extension, root, targetNamespace, defaultForm, attributeForm, assertionNamespace,
                 decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits, cancellationToken,
-                interleave: interleave)!;
+                suffix: allSuffix, interleave: interleave)!;
             var children = basis.Children.AddRange(append.Children);
             Require(basis.AllMinimum == 1 && append.AllMinimum == 1 && children.All(child =>
                     child is { MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Type.IsComplex: false,
@@ -3339,7 +3359,7 @@ internal sealed partial class NativeDecimalSchema
             var type = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
                 baseName: baseName, derivationBase: basis.Root.Type);
             return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, 1, 1, root.NamespaceUri), children, [], limits)
-                { AllMinimum = 1, NestedProfile = true, Interleave = interleave };
+                { AllMinimum = 1, NestedProfile = true, Interleave = interleave, StrictSuffix = allSuffix };
         }
 
         NativeDecimalSchema CompileProductExtension(XElement content, XElement extension, NativeDeclaration root)
@@ -3353,6 +3373,29 @@ internal sealed partial class NativeDecimalSchema
             var sequence = extension.Element(Xs + "sequence")!;
             Attributes(sequence);
             var baseName = ResolveTypeName(extension, "base");
+            if (suffixExtensionBase is not null && definitions.TryGetValue(baseName, out var source) && source == suffixExtensionBase)
+            {
+                Attributes(content.Parent!, "name");
+                var basis = Resolve(baseName);
+                Require(basis.StrictSuffix?.NamespaceConstraint.IsLax == true &&
+                    basis.Children is [{ MinOccurs: 1, MaxOccurs: int.MaxValue }, ..] &&
+                    Elements(sequence) is [var leaf] && leaf.Name == Xs + "element" &&
+                    leaf.Attribute("ref") is null && IsAnyTypeElement(leaf) && Elements(leaf).Count == 0,
+                    "Expected an optional anyType extension of a repeated lax suffix base.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var appended = Elements(sequence)[0];
+                Attributes(appended, "name", "type", "form", "minOccurs", "maxOccurs");
+                var particle = CompileParticles([appended]).Single();
+                Require(particle is { MinOccurs: 0, MaxOccurs: 1 } &&
+                    !basis.StrictSuffix!.NamespaceConstraint.AllowsName(particle.ExpandedName, false) &&
+                    basis.Children.All(child => child.ExpandedName != particle.ExpandedName),
+                    "The extension must be optional and disjoint from the base and wildcard.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                var suffixType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
+                    baseName: baseName, derivationBase: basis.Root.Type);
+                return new NativeDecimalSchema(new NativeDeclaration(root.Name, suffixType, 1, 1, root.NamespaceUri),
+                    basis.Children.Add(particle), [], limits) { NestedProfile = true, StrictSuffix = basis.StrictSuffix };
+            }
             Require(definitions.TryGetValue(baseName, out var baseDefinition) &&
                 Collapse((string?)baseDefinition.Attribute("abstract") ?? "") is "true" or "1",
                 "Product extension requires an abstract product base declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -3708,11 +3751,26 @@ internal sealed partial class NativeDecimalSchema
                 child.Type.NamespaceUri == Xs.NamespaceName && ReferenceEquals(child, child.CanonicalDeclaration) &&
                 child.SubstitutionMembers.IsEmpty);
 
-        NativeDecimalSchema CompileSingletonSuffix(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false, string ownerKind = "Inline")
+        NativeDecimalSchema CompileSingletonSuffix(NativeDeclaration root, XElement openContent, XElement sequence, bool allowSkip = false, string ownerKind = "Inline",
+            bool extendedBase = false, bool strictIntegers = false)
         {
             var wildcard = Single(openContent, "any");
             Attributes(wildcard, "namespace", "processContents");
             var suffixConstraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+            if (strictIntegers)
+            {
+                Attributes(sequence);
+                var members = Elements(sequence);
+                foreach (var member in members)
+                {
+                    Attributes(member, "name", "type", "form");
+                    Require(Elements(member).Count == 0, "Strict integer suffix requires bare particles.",
+                        NativeDecimalUnsupportedReason.DeclarationShape);
+                }
+                var declared = CompileParticles(members.ToArray());
+                return new NativeDecimalSchema(root, declared, [], limits)
+                    { NestedProfile = true, StrictSuffix = new NativeSuffixOpenContent(suffixConstraint) };
+            }
             Require(suffixConstraint.IsLax || allowSkip && suffixConstraint.IsSkip,
                 allowSkip ? "Named suffix requires a bare lax or skip wildcard." : $"{ownerKind} suffix requires a bare lax wildcard.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
@@ -3725,7 +3783,7 @@ internal sealed partial class NativeDecimalSchema
             foreach (var particle in suffixParticles)
                 Attributes(particle, "name", "type", "form", "minOccurs", "maxOccurs");
             var firstParticle = suffixParticles[0];
-            var unboundedLeading = suffixConstraint.IsSkip &&
+            var unboundedLeading = (suffixConstraint.IsSkip || extendedBase && suffixConstraint.IsLax) &&
                 Collapse((string?)firstParticle.Attribute("maxOccurs") ?? "") == "unbounded";
             var suffixChildren = CompileParticles(suffixParticles.ToArray(),
                 unboundedAnyTypeParticle: unboundedLeading ? firstParticle : null);
@@ -4112,7 +4170,8 @@ internal sealed partial class NativeDecimalSchema
 
     private static bool AdmitsNestedDerivedAll(NativeDecimalSchema plan) =>
         plan is { AllMinimum: 1, Root.Type.DerivationBase: not null } &&
-        plan is { Interleave.IsLax: true } or { Interleave: null, StrictSuffix: null, Root.Type.IsComplexRestriction: true };
+        plan is { Interleave.IsLax: true } or { StrictSuffix.NamespaceConstraint.IsLax: true } or
+            { Interleave: null, StrictSuffix: null, Root.Type.IsComplexRestriction: true };
 
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
@@ -4146,7 +4205,7 @@ internal sealed partial class NativeDecimalSchema
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
         if (plan.AllMinimum is not null)
         {
-            var maximum = plan.Interleave is not null && AdmitsNestedDerivedAll(plan)
+            var maximum = (plan.Interleave is not null || plan.StrictSuffix is not null) && AdmitsNestedDerivedAll(plan)
                 ? ScalarSequenceOccurrenceLimit
                 : plan.Children.Sum(c => c.MaxOccurs);
             return (1 + maximum, maximum, 2, plan.AttributeUses.Length);
@@ -4193,7 +4252,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.boundedStringTable)
             return (1 + 2 * ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
                 ScalarSequenceOccurrenceLimit * plan.Children[0].Container!.AttributeUses.Length);
-        if (plan.StrictSuffix?.NamespaceConstraint.IsSkip == true &&
+        if (plan.StrictSuffix is not null &&
             plan.Children is [{ MaxOccurs: int.MaxValue }, ..])
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
         var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
@@ -4547,7 +4606,7 @@ internal sealed partial class NativeDecimalSchema
                 }
                 else if (actual.Container is { } nested)
                 {
-                    Require(interleave is null || !node.HasElements || nested.Root.Type.EmptyContent,
+                    Require(interleave is null || !node.HasElements || nested.Root.Type.EmptyContent || nested.StrictSuffix is not null,
                         "Interleaved anyType particles must be leaves.",
                         NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(complexSelector is null || node.Attribute(Xsi + "type") is null,

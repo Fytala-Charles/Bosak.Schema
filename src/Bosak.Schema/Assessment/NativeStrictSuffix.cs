@@ -35,6 +35,7 @@
 //                      | Charles Korthout | 0.20  | 13-12-2026     | Project document interleave onto a singleton sequence with a closed named empty child.    |
 //                      | Charles Korthout | 0.21  | 13-12-2026     | Assess bounded skip suffix leaves before global declaration lookup.                       |
 //                      | Charles Korthout | 0.22  | 14-12-2026     | Project named skip interleave and bind sibling exclusions to eligible particle names.    |
+//                      | Charles Korthout | 0.23  | 15-12-2026     | Project interleave onto the enclosing type while preserving a strict integer suffix.     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -77,7 +78,8 @@ internal sealed partial class NativeDecimalSchema
         Check(children.Count == 1 && children[0].Name == Xs + "any", "Default open content requires one wildcard.");
         var wildcard = children[0];
         Attributes(wildcard, "namespace", "processContents");
-        var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true,
+            allowRelativeName: interleaveOwner is not null && globals.Any(IsStrictIntegerSuffix));
         if (emptyOwner is not null)
         {
             Require(mode == "suffix" && !constraint.IsSkip, "Empty owner requires a strict or lax schema suffix.",
@@ -179,6 +181,16 @@ internal sealed partial class NativeDecimalSchema
         return sequence?.Name == Xs + "sequence" && Elements(sequence).Count != 0 ? owner : null;
     }
 
+    private static bool IsStrictIntegerSuffix(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        Elements(type) is [var open, var sequence] && open.Name == Xs + "openContent" &&
+        Collapse((string?)open.Attribute("mode") ?? "") == "suffix" &&
+        Elements(open) is [var any] && any.Name == Xs + "any" &&
+        Collapse((string?)any.Attribute("processContents") ?? "strict") == "strict" &&
+        sequence.Name == Xs + "sequence" && Elements(sequence).Count != 0 &&
+        Elements(sequence).All(child => child.Name == Xs + "element" && child.Attribute("type") is not null &&
+            ResolveTypeName(child) == Xs + "integer");
+
     private static XElement? FindInterleaveDefaultOwner(List<XElement> members, string targetNamespace)
     {
         if (members is [_, var soleElement])
@@ -189,7 +201,7 @@ internal sealed partial class NativeDecimalSchema
 
         var named = first.Name == Xs + "complexType" ? first : second;
         var component = named == first ? second : first;
-        if (!IsBareNamedEmptyInterleaveType(named) ||
+        if (!(IsBareNamedEmptyInterleaveType(named) || IsStrictIntegerSuffix(named)) ||
             FindInlineInterleaveDefaultOwner(component) is not { } owner ||
             Elements(owner.Element(Xs + "sequence")!) is not [var child] ||
             child.Name != Xs + "element" || child.Attribute("type") is null ||
@@ -250,7 +262,8 @@ internal sealed partial class NativeDecimalSchema
         var inlineInterleave = mode == "interleave" && members[0] == declaration &&
             FindInterleaveDefaultOwner(members, targetNamespace) is not null;
         Require((mode == "suffix" || inlineInterleave) &&
-            CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true).IsLax,
+            CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true,
+                allowRelativeName: inlineInterleave && members.Any(IsStrictIntegerSuffix)).IsLax,
             "Catalog default open content requires a lax suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
         return declaration;
     }
@@ -279,7 +292,7 @@ internal sealed partial class NativeDecimalSchema
                 return;
             }
             // Admission already checked that the source default does not apply to this empty type.
-            if (IsBareNamedEmptyInterleaveType(component)) return;
+            if (IsBareNamedEmptyInterleaveType(component) || IsStrictIntegerSuffix(component)) return;
 
             var owner = FindInlineInterleaveDefaultOwner(component);
             Require(owner is not null, "Catalog default interleave requires an inline sequence.",
@@ -451,7 +464,7 @@ internal sealed partial class NativeDecimalSchema
     }
 
     private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace,
-        bool allowExactExclusion = false)
+        bool allowExactExclusion = false, bool allowRelativeName = false)
     {
         var wildcard = Single(openContent, "any");
         if (allowExactExclusion && wildcard.Attribute("notQName") is { } exclusion)
@@ -464,7 +477,7 @@ internal sealed partial class NativeDecimalSchema
         else Attributes(wildcard, "namespace", "processContents");
         Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
             "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true, allowRelativeName: allowRelativeName);
     }
 
     private void AssessStrictSuffix(XElement[] nodes, ref int index, NativeDecimalSchema selected,

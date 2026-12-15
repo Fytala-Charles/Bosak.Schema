@@ -1,3 +1,7 @@
+## Suffix inheritance and nested open content - 15 December 2026
+
+Sequence extension places the inherited lax suffix after the appended particle. Nested all extension counts inherited and added members together before accepting suffix content. The enclosing interleave default leaves an explicit strict suffix on a named integer sequence intact. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
 ## Recursive groups, temporal assertions and interleave - 15 December 2026
 
 The recursive group binds the original head declaration and reuses the global owner for recursive occurrences. A date or dateTime union assertion checks the selected member's typed year after normalization. Inline all groups keep one occurrence count per declared name while processing disjoint lax elements in document order. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)

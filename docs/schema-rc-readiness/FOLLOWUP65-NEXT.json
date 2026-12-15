@@ -1,0 +1,527 @@
+[
+  {
+    "id": "authored/ii01/default-poiu",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/default-poiu.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/default-poiu.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><defaultOpenContent mode=\"suffix\"><any processContents=\"lax\"/></defaultOpenContent><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><complexType name=\"d\"><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><sequence><element name=\"p\" type=\"a:c\"/><element name=\"o\" type=\"a:c\"/><element name=\"i\" type=\"a:d\"/><element name=\"u\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/default-poiu/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-poiu/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p><o><a>1</a><e/><b>2</b></o><i><n>1</n><e/><m>2</m></i><u><n>1</n><e/><m>2</m></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-poiu/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m><e/></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-poiu/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/default-po",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/default-po.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/default-po.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><defaultOpenContent mode=\"suffix\"><any processContents=\"lax\"/></defaultOpenContent><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><element name=\"root\"><complexType><sequence><element name=\"p\" type=\"a:c\"/><element name=\"o\" type=\"a:c\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/default-po/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-po/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p><o><a>1</a><e/><b>2</b></o></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-po/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b><e/></o></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-po/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/default-iu",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/default-iu.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/default-iu.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><defaultOpenContent mode=\"suffix\"><any processContents=\"lax\"/></defaultOpenContent><complexType name=\"d\"><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><sequence><element name=\"i\" type=\"a:d\"/><element name=\"u\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/default-iu/clean",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-iu/early",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><e/><m>2</m></i><u><n>1</n><e/><m>2</m></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-iu/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m><e/></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-iu/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/default-p",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/default-p.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/default-p.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><defaultOpenContent mode=\"suffix\"><any processContents=\"lax\"/></defaultOpenContent><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><element name=\"root\"><complexType><sequence><element name=\"p\" type=\"a:c\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/default-p/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-p/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-p/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b><e/></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-p/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/default-i",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/default-i.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/default-i.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><defaultOpenContent mode=\"suffix\"><any processContents=\"lax\"/></defaultOpenContent><complexType name=\"d\"><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><sequence><element name=\"i\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/default-i/clean",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-i/early",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><e/><m>2</m></i></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-i/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m><e/></i></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/default-i/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/explicit-poiu",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/explicit-poiu.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/explicit-poiu.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><complexType name=\"d\"><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><sequence><element name=\"p\" type=\"a:c\"/><element name=\"o\" type=\"a:c\"/><element name=\"i\" type=\"a:d\"/><element name=\"u\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/explicit-poiu/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-poiu/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p><o><a>1</a><e/><b>2</b></o><i><n>1</n><e/><m>2</m></i><u><n>1</n><e/><m>2</m></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-poiu/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m><e/></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-poiu/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/explicit-po",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/explicit-po.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/explicit-po.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><element name=\"root\"><complexType><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><sequence><element name=\"p\" type=\"a:c\"/><element name=\"o\" type=\"a:c\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/explicit-po/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-po/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p><o><a>1</a><e/><b>2</b></o></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-po/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b><e/></o></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-po/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/explicit-iu",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/explicit-iu.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/explicit-iu.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"d\"><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><sequence><element name=\"i\" type=\"a:d\"/><element name=\"u\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/explicit-iu/clean",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-iu/early",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><e/><m>2</m></i><u><n>1</n><e/><m>2</m></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-iu/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m><e/></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-iu/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/explicit-p",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/explicit-p.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/explicit-p.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><element name=\"root\"><complexType><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><sequence><element name=\"p\" type=\"a:c\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/explicit-p/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-p/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-p/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b><e/></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-p/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/explicit-i",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/explicit-i.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/explicit-i.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"d\"><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><openContent mode=\"suffix\"><any processContents=\"lax\"/></openContent><sequence><element name=\"i\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/explicit-i/clean",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-i/early",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><e/><m>2</m></i></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-i/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m><e/></i></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/explicit-i/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><e/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/closed-poiu",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/closed-poiu.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/closed-poiu.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><complexType name=\"d\"><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><sequence><element name=\"p\" type=\"a:c\"/><element name=\"o\" type=\"a:c\"/><element name=\"i\" type=\"a:d\"/><element name=\"u\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/closed-poiu/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-poiu/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p><o><a>1</a><e/><b>2</b></o><i><n>1</n><e/><m>2</m></i><u><n>1</n><e/><m>2</m></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-poiu/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m><e/></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-poiu/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u><e/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/closed-po",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/closed-po.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/closed-po.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><element name=\"root\"><complexType><sequence><element name=\"p\" type=\"a:c\"/><element name=\"o\" type=\"a:c\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/closed-po/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-po/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p><o><a>1</a><e/><b>2</b></o></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-po/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b><e/></o></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-po/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><o><a>1</a><b>2</b></o><e/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/closed-iu",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/closed-iu.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/closed-iu.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"d\"><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><sequence><element name=\"i\" type=\"a:d\"/><element name=\"u\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/closed-iu/clean",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-iu/early",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><e/><m>2</m></i><u><n>1</n><e/><m>2</m></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-iu/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m><e/></u></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-iu/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><u><n>1</n><m>2</m></u><e/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/closed-p",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/closed-p.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/closed-p.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"c\"><openContent mode=\"suffix\"><any/></openContent><sequence><element name=\"a\" type=\"integer\"/><element name=\"b\" type=\"integer\"/></sequence></complexType><element name=\"root\"><complexType><sequence><element name=\"p\" type=\"a:c\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/closed-p/clean",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-p/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><e/><b>2</b></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-p/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b><e/></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-p/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a><b>2</b></p><e/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii01/closed-i",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/ii01/closed-i.xsd",
+    "documents": {
+      "https://example.org/authored/ii01/closed-i.xsd": "<schema xmlns=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"a\" xmlns:a=\"a\"><complexType name=\"d\"><all><element name=\"m\" type=\"integer\"/><element name=\"n\" type=\"integer\"/></all></complexType><element name=\"root\"><complexType><sequence><element name=\"i\" type=\"a:d\"/></sequence></complexType></element></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii01/closed-i/clean",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-i/early",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><e/><m>2</m></i></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-i/inner-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m><e/></i></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/ii01/closed-i/outer-tail",
+        "instance": "<a:root xmlns:a=\"a\"><i><n>1</n><m>2</m></i><e/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

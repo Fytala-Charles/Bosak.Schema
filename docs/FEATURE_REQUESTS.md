@@ -1,3 +1,7 @@
+## Suffix inheritance and nested open content - 15 December 2026
+
+Local .65 matches seven of eight open content cases. The remaining case, s3_4_1ii01, combines an explicit strict suffix with a default lax suffix on nested unordered content. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
 ## Recursive groups, temporal assertions and interleave - 15 December 2026
 
 Local .64 matches all five original instances from over007, assert-simple006 and open008. The frozen selection now has six of six override matches and seven of seven assertion matches. Seventeen cases remain unsupported in other categories. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)

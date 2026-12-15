@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.65` on `feature/inline-lax-suffix` uses base `c134c5f586d0b6893ffa5a09c09f883c29e90c1d` with suffix inheritance and nested wildcard changes. All 34,032 source and 31,609 overlapping package tests passed. The 37 original cases have 24 matches and 13 unsupported outcomes. Investigate nested all support separately from default suffix projection using the s3_4_1ii01 controls. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
+## Recursive group and union checkpoint
+
 Unpublished `0.56.0-beta.11.64` on `feature/inline-lax-suffix` uses base `ac407b8c301ee99f35f76e85baac0e16ba014aa2` with recursive group, temporal assertion and interleave changes. All 34,011 source and 31,588 overlapping package tests passed. The 37 original cases now have 20 matches and 17 unsupported outcomes. Investigate inherited suffix placement in open027, nested all extension in s3_4_1v07 and explicit suffix precedence in s3_4_1ii03. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
 
 ## Integer and attribute checkpoint
