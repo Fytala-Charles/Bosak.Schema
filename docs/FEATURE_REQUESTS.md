@@ -1,3 +1,7 @@
+## Inline alternatives on repeated records - 15 December 2026
+
+Local .67 matches both cta0008 publication cases. Five of eight selected type alternative instances now match. The remaining ten unsupported instances cover type alternatives and key references. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
 ## Default suffixes on nested integer groups - 15 December 2026
 
 Local .66 matches all eight open content cases in the selected sample. The 12 unsupported instances cover type alternatives and key references. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)

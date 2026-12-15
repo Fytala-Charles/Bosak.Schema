@@ -1,0 +1,582 @@
+[
+  {
+    "id": "authored/simple-content/atomic-anySimpleType",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/atomic-anySimpleType.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/atomic-anySimpleType.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"xs:anySimpleType\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/atomic-anySimpleType/numeric",
+        "instance": "<root>3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-anySimpleType/trailing",
+        "instance": "<root>word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-anySimpleType/case",
+        "instance": "<root>word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/atomic-string",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/atomic-string.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/atomic-string.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/atomic-string/numeric",
+        "instance": "<root>3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-string/trailing",
+        "instance": "<root>word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-string/case",
+        "instance": "<root>word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/atomic-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/atomic-decimal.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/atomic-decimal.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"xs:decimal\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/atomic-decimal/numeric",
+        "instance": "<root>3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-decimal/trailing",
+        "instance": "<root>word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-decimal/case",
+        "instance": "<root>word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/atomic-float",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/atomic-float.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/atomic-float.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"xs:float\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/atomic-float/numeric",
+        "instance": "<root>3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-float/trailing",
+        "instance": "<root>word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-float/case",
+        "instance": "<root>word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/atomic-double",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/atomic-double.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/atomic-double.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\" type=\"xs:double\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/atomic-double/numeric",
+        "instance": "<root>3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-double/trailing",
+        "instance": "<root>word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/atomic-double/case",
+        "instance": "<root>word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/root-anySimpleType",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/root-anySimpleType.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/root-anySimpleType.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\" type=\"Value\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/root-anySimpleType/numeric",
+        "instance": "<root kind=\"float\">3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-anySimpleType/trailing",
+        "instance": "<root kind=\"float \">word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-anySimpleType/case",
+        "instance": "<root kind=\"Double\">word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/root-string",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/root-string.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/root-string.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\" type=\"Value\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/root-string/numeric",
+        "instance": "<root kind=\"float\">3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-string/trailing",
+        "instance": "<root kind=\"float \">word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-string/case",
+        "instance": "<root kind=\"Double\">word</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/root-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/root-decimal.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/root-decimal.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:decimal\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\" type=\"Value\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/root-decimal/numeric",
+        "instance": "<root kind=\"float\">3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-decimal/trailing",
+        "instance": "<root kind=\"float \">word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-decimal/case",
+        "instance": "<root kind=\"Double\">word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/root-float",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/root-float.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/root-float.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:float\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\" type=\"Value\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/root-float/numeric",
+        "instance": "<root kind=\"float\">3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-float/trailing",
+        "instance": "<root kind=\"float \">word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-float/case",
+        "instance": "<root kind=\"Double\">word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/root-double",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/root-double.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/root-double.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:double\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\" type=\"Value\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/root-double/numeric",
+        "instance": "<root kind=\"float\">3.5</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-double/trailing",
+        "instance": "<root kind=\"float \">word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/root-double/case",
+        "instance": "<root kind=\"Double\">word</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/local-anySimpleType",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/local-anySimpleType.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/local-anySimpleType.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/local-anySimpleType/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-anySimpleType/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-anySimpleType/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/local-string",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/local-string.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/local-string.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/local-string/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-string/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-string/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/local-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/local-decimal.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/local-decimal.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:decimal\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/local-decimal/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-decimal/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-decimal/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/local-float",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/local-float.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/local-float.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:float\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/local-float/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-float/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-float/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/local-double",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/local-double.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/local-double.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:double\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"1\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/local-double/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-double/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/local-double/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/repeated-anySimpleType",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/repeated-anySimpleType.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/repeated-anySimpleType.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:anySimpleType\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/repeated-anySimpleType/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-anySimpleType/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-anySimpleType/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/repeated-string",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/repeated-string.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/repeated-string.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/repeated-string/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-string/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-string/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/repeated-decimal",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/repeated-decimal.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/repeated-decimal.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:decimal\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/repeated-decimal/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-decimal/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-decimal/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/repeated-float",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/repeated-float.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/repeated-float.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:float\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/repeated-float/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-float/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-float/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/simple-content/repeated-double",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/simple-content/repeated-double.xsd",
+    "documents": {
+      "https://example.org/authored/simple-content/repeated-double.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:double\"><xs:attribute name=\"kind\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"Value\" maxOccurs=\"5\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/simple-content/repeated-double/numeric",
+        "instance": "<root><item kind=\"float\">3.5</item></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-double/trailing",
+        "instance": "<root><item kind=\"float \">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/simple-content/repeated-double/case",
+        "instance": "<root><item kind=\"Double\">word</item></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

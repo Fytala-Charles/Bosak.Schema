@@ -1,3 +1,7 @@
+## Inline alternatives on repeated records - 15 December 2026
+
+A lexical equality test on a local record attribute selects an anonymous extension for that occurrence. The branch retains the declared base type, inherited particle identities and attribute use. Assessment counts both inherited and appended leaves across all records against the shared value limit. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
 ## Default suffixes on nested integer groups - 15 December 2026
 
 The compiler applies a default suffix separately to the enclosing sequence and its named unordered groups. An explicit strict suffix on an ordered group takes precedence. Assessment counts required integers and wildcard leaves across the sibling groups and enclosing suffix against one shared limit. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)

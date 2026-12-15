@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.67` on `feature/inline-lax-suffix` uses base `c91ad62bee22318cd0bd8a0502a8291cb495a808` with repeated records and inline extension selection. All 34,076 source and 31,653 overlapping package tests passed. The 37 original cases have 27 matches and 10 unsupported outcomes. Investigate anySimpleType assessment and simple content extension separately before adding s3_12v04 selection. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
+## Nested integer group checkpoint
+
 Unpublished `0.56.0-beta.11.66` on `feature/inline-lax-suffix` uses base `58de9025902c38e5fbee393beff23f09bd0818f7` with nested integer groups and default suffix projection. All 34,050 source and 31,627 overlapping package tests passed. The 37 original cases have 25 matches and 12 unsupported outcomes. Investigate bounded inline extensions in cta0008 independently from unbounded occurrences. For s3_12v04, isolate the anySimpleType base first. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
 
 ## Suffix inheritance checkpoint

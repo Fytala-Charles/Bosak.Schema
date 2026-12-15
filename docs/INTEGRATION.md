@@ -1,3 +1,7 @@
+## Inline alternatives on repeated records - 15 December 2026
+
+Unpublished .67 accepts a no-namespace record sequence with a required string, optional repeated strings and a required gYear. One exact string attribute comparison can select an inline extension adding one to three required strings. Case and trailing spaces matter. A missing selector keeps the declared type. Unbounded declarations retain a 16-value document limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
 ## Default suffixes on nested integer groups - 15 December 2026
 
 Unpublished .66 admits required nested integer groups with a closed parent or an unrestricted lax suffix. A named sequence keeps its explicit strict suffix. A named all group accepts members in either order and can admit trailing text-only wildcard elements after all required members. The shared limit is 16 values. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)

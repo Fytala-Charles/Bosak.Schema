@@ -237,6 +237,7 @@
 //                      | Charles Korthout | 0.221 | 15-12-2026     | Bind a recursive group to its owner and admit disjoint inline all interleave.            |
 //                      | Charles Korthout | 0.222 | 15-12-2026     | Preserve suffix placement through sequence and all extensions and nested defaults.       |
 //                      | Charles Korthout | 0.223 | 15-12-2026     | Assess required nested integer groups with independent suffixes and a shared value limit. |
+//                      | Charles Korthout | 0.224 | 15-12-2026     | Select anonymous extensions on repeated records and bound their combined leaf count.     |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -680,6 +681,8 @@ internal sealed partial class NativeDecimalSchema
     private const int NestedLaxWildcardLimit = 4;
     private (int Minimum, int Maximum)? nestedLaxSequence;
     private XName? mixedLaxSelector;
+    private bool repeatedRecordOwner;
+    private XName? recordSelector;
     private int mixedLaxSeriesDepth;
 
     private static bool IsNamedMixedLaxBase(XElement complex) =>
@@ -805,8 +808,30 @@ internal sealed partial class NativeDecimalSchema
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
+        var recordUse = FindRecordUse();
         var alternativeUse = FindAlternativeUse();
         var alternativeBase = alternativeUse is null ? null : ResolveTypeName(alternativeUse);
+
+        XElement? FindRecordUse()
+        {
+            if (targetNamespace.Length != 0 || schema.Attribute("defaultAttributes") is not null ||
+                definitions.Count != 1 || declarations is not [var entry] || Elements(schema).Count != 2 ||
+                Elements(entry) is not [var owner] || owner.Name != Xs + "complexType" ||
+                Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+                Elements(sequence) is not [var use] || use.Name != Xs + "element" || use.Attribute("type") is null ||
+                !definitions.TryGetValue(ResolveTypeName(use), out var basis) ||
+                Elements(basis) is not [var group, var attribute] || group.Name != Xs + "sequence" ||
+                attribute.Name != Xs + "attribute" || attribute.Attribute("type") is null ||
+                ResolveTypeName(attribute) != Xs + "string" ||
+                Elements(group) is not [var first, var repeated, var last] ||
+                !Elements(group).All(child => child.Name == Xs + "element" &&
+                    child.Attribute("type") is not null && Elements(child).Count == 0) ||
+                ResolveTypeName(first) != Xs + "string" || ResolveTypeName(repeated) != Xs + "string" ||
+                Collapse((string?)repeated.Attribute("minOccurs") ?? "") != "0" ||
+                ResolveTypeName(last) != Xs + "gYear")
+                return null;
+            return use;
+        }
 
         XElement? FindAlternativeUse()
         {
@@ -1634,6 +1659,9 @@ internal sealed partial class NativeDecimalSchema
                 return mixedLax;
             }
 
+            if (recordUse is not null)
+                return CompileRecordSequence(complex, root, recordUse);
+
             if (alternativeUse is not null)
             {
                 var alternativePlan = definitions[alternativeBase!].Element(Xs + "simpleContent") is not null
@@ -1652,6 +1680,75 @@ internal sealed partial class NativeDecimalSchema
             var plan = ApplyDefaultAttributeUses(complex, ComplexCore(complex, root), apply, cancellationToken);
             NestedBudget(plan, cancellationToken);
             return plan;
+        }
+
+        NativeDecimalSchema CompileRecordSequence(XElement complex, NativeDeclaration root, XElement use)
+        {
+            var baseName = ResolveTypeName(use);
+            if (complex == definitions[baseName])
+            {
+                Attributes(complex, "name");
+                var sequence = complex.Element(Xs + "sequence")!;
+                Attributes(sequence);
+                var members = Elements(sequence);
+                Attributes(members[0], "name", "type");
+                Attributes(members[1], "name", "type", "minOccurs", "maxOccurs");
+                Attributes(members[2], "name", "type");
+                var attribute = complex.Element(Xs + "attribute")!;
+                Attributes(attribute, "name", "type");
+                Require(Elements(attribute).Count == 0 && attributeForm == "unqualified",
+                    "Record selector requires an unqualified string attribute.", NativeDecimalUnsupportedReason.Attributes);
+                var uses = CompileAttributes([attribute], targetNamespace, attributeForm, decimalType, stringType,
+                    booleanType, integerType, simple, cancellationToken);
+                return new NativeDecimalSchema(root, CompileParticles(members.ToArray(), sharedBudget: true), [], limits)
+                    { NestedProfile = true, AttributeUses = uses };
+            }
+
+            Attributes(complex);
+            Attributes(use.Parent!);
+            Attributes(use, "name", "type", "maxOccurs");
+            var maximum = SequenceMaximum(use, true);
+            Require(maximum >= 1, "Expected a positive record maximum.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var fallback = Resolve(baseName);
+            var alternatives = Elements(use);
+            ImmutableArray<NativeLocalTypeAlternative> table = [];
+            XName? selector = null;
+            if (alternatives.Count != 0)
+            {
+                var alternative = Single(use, "alternative");
+                Attributes(alternative, "test");
+                var test = (string?)alternative.Attribute("test") ?? "";
+                Require(test.Length <= 128, "Record selector capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                var match = InheritedAttributeEquality.Match(test);
+                selector = fallback.AttributeUses.Single().ExpandedName;
+                Require(match.Success && match.Groups["name"].Value == selector.LocalName,
+                    "Expected equality on the record attribute.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                var inline = Single(alternative, "complexType");
+                Attributes(inline);
+                var content = Single(inline, "complexContent");
+                Attributes(content);
+                var extension = Single(content, "extension");
+                Attributes(extension, "base");
+                Require(extension.Attribute("base") is not null && ResolveTypeName(extension, "base") == baseName,
+                    "Record extension requires the declared base.", NativeDecimalUnsupportedReason.ValueType);
+                var appended = Single(extension, "sequence");
+                Attributes(appended);
+                var leaves = Elements(appended);
+                Require(leaves.Count is >= 1 and <= 3 && leaves.All(leaf => leaf.Name == Xs + "element" &&
+                    leaf.Attribute("type") is not null && ResolveTypeName(leaf) == Xs + "string" && Elements(leaf).Count == 0),
+                    "Record extension requires direct string leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+                foreach (var leaf in leaves) Attributes(leaf, "name", "type");
+                var children = fallback.Children.AddRange(CompileParticles(leaves.ToArray()));
+                Require(children.Select(child => child.ExpandedName).Distinct().Count() == children.Length,
+                    "Overlapping record member names are excluded.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var derived = new NativeType(null, false, "", baseName: baseName, derivationBase: fallback.Root.Type);
+                var branch = new NativeDecimalSchema(new NativeDeclaration(Name(use), derived, 1, 1, ""),
+                    children, [], limits) { NestedProfile = true, AttributeUses = fallback.AttributeUses };
+                table = [new NativeLocalTypeAlternative(match.Groups["value"].Value, branch)];
+            }
+            var record = ElementDeclaration(use, Name(use), fallback.Root.Type, 1, maximum, "", fallback, table);
+            return new NativeDecimalSchema(root, [record], [], limits)
+                { NestedProfile = true, repeatedRecordOwner = true, recordSelector = selector };
         }
 
         NativeDecimalSchema? TryCompileMixedLax(XElement complex, NativeDeclaration root)
@@ -4233,6 +4330,11 @@ internal sealed partial class NativeDecimalSchema
             return (1 + branch.Nodes, branch.Scalars, 1 + branch.Depth, branch.Attributes);
         }
         if (!plan.Root.Type.IsComplex || plan.Root.Type.ContentType is not null) return (1, 1, 1, plan.AttributeUses.Length);
+        if (plan.repeatedRecordOwner)
+        {
+            var records = Math.Min(plan.Children[0].MaxOccurs, ScalarSequenceOccurrenceLimit / 2);
+            return (1 + records + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3, records);
+        }
         if (plan.nestedIntegerGroups)
         {
             Require(plan.Children.Sum(child => child.Container!.Children.Length) <= ScalarSequenceOccurrenceLimit,
@@ -4536,6 +4638,17 @@ internal sealed partial class NativeDecimalSchema
             return;
         }
 
+        if (plan.repeatedRecordOwner)
+        {
+            var values = 0;
+            foreach (var record in nodes)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                values += record.Elements().Take(ScalarSequenceOccurrenceLimit + 1).Count();
+                Require(values <= ScalarSequenceOccurrenceLimit, "Repeated record value capacity exceeded.",
+                    NativeDecimalUnsupportedReason.RepresentationCapacity);
+            }
+        }
         if (plan.nestedIntegerGroups)
         {
             var leaves = Math.Max(0, nodes.Length - plan.Children.Length);
@@ -4666,7 +4779,7 @@ internal sealed partial class NativeDecimalSchema
                             "Repeated anyType particles require text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
                     }
                     var conditionalPlan = actual.LocalTypeAlternatives.IsEmpty
-                        ? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.mixedLaxSelector);
+                        ? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.recordSelector ?? plan.mixedLaxSelector);
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,
