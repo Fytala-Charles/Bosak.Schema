@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Local unpublished `0.56.0-beta.11.52` on `feature/inline-lax-suffix` uses base `969478bbc6da9e72a95d8e02ee61517fe4454711`. All 33,700 source and 31,284 overlapping package tests passed. Both facades match over018, over019 and over023. Review the date assertion controls and union member selection next. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
+## Sequence budget checkpoint
+
 Local unpublished `0.56.0-beta.11.51` on `feature/inline-lax-suffix` uses base `980fcb37d19596108d1b0175a6f88eef97afbc20`. All 33,689 source and 31,273 overlapping package tests passed. Both facades now match open035 and the two timezone union originals. Review built-in element type references in over018 next. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
 
 ## Standalone catalog checkpoint

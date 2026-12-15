@@ -1,3 +1,7 @@
+## Built-in date overrides - 15 December 2026
+
+Catalog assembly resolves the date replacement QName in its declaring context and matches the target by kind and name. For chameleon targets it records the original positions of retained string elements. It skips an empty return directive only after resolving it to the entry and checking that the entry contains only the forward override. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
 ## Unbounded sequence assessment - 15 December 2026
 
 The nested compiler retains unbounded maxima. For an opted-out record owner it derives a capacity from the repeated record?s node, attribute and scalar costs. Optional dateTime union particles share a single ordered scan that counts each actual scalar once. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)

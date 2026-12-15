@@ -1,3 +1,7 @@
+## Built-in date overrides - 15 December 2026
+
+The independent sample now matches 24 of 43 originals. Six of eleven override cases match. Multiple imports, attribute group replacements and general override graphs remain outside this change. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
 ## Unbounded sequence assessment - 15 December 2026
 
 Both facades match all four unbounded sequence cases from the independent sample. The sample now has 18 matches and 25 unsupported cases. General unbounded content models remain open. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)

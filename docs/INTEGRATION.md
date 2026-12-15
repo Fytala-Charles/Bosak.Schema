@@ -1,3 +1,7 @@
+## Built-in date overrides - 15 December 2026
+
+Local .52 accepts a single global element replacement typed as xs:date in a closed catalog. The supported targets include an element-only chameleon schema with bare string siblings and a same-namespace target with an empty override returning to the sole entry directive. Other cycles remain unsupported. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
 ## Unbounded sequence assessment - 15 December 2026
 
 Local .51 accepts the repeated flat records and optional temporal union sequences described in the linked review. Capacity applies to actual occurrences. For open035 up to three five-field records fit. The temporal union particles share sixteen values. Exceeding capacity returns Unsupported. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)

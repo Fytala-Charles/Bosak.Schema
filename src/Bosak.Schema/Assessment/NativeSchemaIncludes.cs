@@ -78,6 +78,7 @@
 //                      | Charles Korthout | 0.64   | 10-12-2026     | Validate bounded selector unions in the original catalog namespace context. |
 //                      | Charles Korthout | 0.65   | 12-12-2026     | Route validated source-default open content before catalog flattening.                    |
 //                      | Charles Korthout | 0.66  | 15-12-2026     | Keep local default attribute groups in standalone catalog entries.                       |
+//                      | Charles Korthout | 0.67  | 15-12-2026     | Preserve built-in date replacements across direct, projected and empty return overrides. |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -166,8 +167,8 @@ internal sealed partial class NativeDecimalSchema
    if (ReadOptionalGlobalSelfReference(replacement, targetNamespace) is not null) return;
    Attributes(replacement, "name", "type");
    Require(replacement.Attribute("type") is not null && Elements(replacement).Count == 0 &&
-       ResolveTypeName(replacement).NamespaceName == targetNamespace,
-       "An override element requires a type reference in the same schema namespace.",
+       (ResolveTypeName(replacement).NamespaceName == targetNamespace || ResolveTypeName(replacement) == Xs + "date"),
+       "An override element requires a local type or the built-in date type.",
        NativeDecimalUnsupportedReason.DeclarationShape);
    return;
   }
@@ -565,7 +566,31 @@ internal sealed partial class NativeDecimalSchema
     var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements,CatalogRedefinition? Redefinition)>();
     if (replacements is not null)
     {
-     Require(!chameleon && members.All(member => !IsCatalogComposition(member)),
+     var dateOverride = replacements.Count == 1 && replacements.Values.Single() is { } candidate &&
+         candidate.Name == Xs + "element" && candidate.Attribute("type") is not null &&
+         ResolveTypeName(candidate) == Xs + "date";
+     if (dateOverride)
+     {
+      Require(members.Count(member => member.Name == Xs + "element" &&
+          replacements.ContainsKey((member.Name, Name(member)))) == 1,
+          "Date override requires one matching target element.", NativeDecimalUnsupportedReason.DeclarationShape);
+      if (chameleon)
+       Require(ns == target && sourceBlockDefault == blockDefault && members.All(m => m.Name == Xs + "element"),
+           "Projected date overrides require an element-only target.", NativeDecimalUnsupportedReason.DeclarationShape);
+      // An empty return to the sole entry directive contributes no new components.
+      if (!chameleon && members.Where(IsCatalogComposition).ToArray() is [var back] &&
+          back.Name == Xs + "override" && Elements(back).Count == 0 &&
+          Elements(parsed[rootId]) is [var forward] && forward.Name == Xs + "override")
+      {
+       Attributes(back, "schemaLocation");
+       var location = Collapse((string?)back.Attribute("schemaLocation") ?? "");
+       Require(location.Length is > 0 and <= 1024 && Uri.TryCreate(new Uri(id), location, out var destination) &&
+           destination.Fragment.Length == 0 && destination.AbsoluteUri == rootId,
+           "Empty override must return to the entry.", NativeDecimalUnsupportedReason.DeclarationShape);
+       members.Remove(back);
+      }
+     }
+     Require((!chameleon || dateOverride) && members.All(member => !IsCatalogComposition(member)),
          "An override target must be a same-namespace source without composition directives.",
          NativeDecimalUnsupportedReason.DeclarationShape);
      for (var index = 0; index < members.Count; index++)
@@ -922,10 +947,18 @@ internal sealed partial class NativeDecimalSchema
        if (use.Attribute("form") is null) use.SetAttributeValue("form", af);
       }
      }
-     if (chameleon)
-         {
+     if (chameleon && member.Parent?.Name != Xs + "override")
+     {
          var origin = new NativeChameleonOrigin(id, member.Annotation<OriginalSchemaOrdinal>()!.Value, ns);
-         if (recursiveChameleon && member.Name != Xs + "simpleType")
+         if (replacements is not null)
+         {
+             Attributes(member, "name", "type");
+             Require(Elements(member).Count == 0 && member.Attribute("type") is not null &&
+                 ResolveTypeName(member) == Xs + "string",
+                 "Projected date override siblings require built-in string types.", NativeDecimalUnsupportedReason.DeclarationShape);
+             Check(elementOrigins.TryAdd(XName.Get(Name(member), ns), origin), "Duplicate projected global element.");
+         }
+         else if (recursiveChameleon && member.Name != Xs + "simpleType")
          {
              var name = ProjectChameleonRecursiveComponent(member, component, ns);
              if (member.Name == Xs + "element")
