@@ -1,3 +1,7 @@
+## Assessment dates and attribute presence - 15 December 2026
+
+Unpublished .80 supports `current-date() le @date` on a sequence with one required string child and an optional date attribute. The date comes from NativeSchemaAssessmentContext.CurrentDateTime with its supplied offset. ImplicitTimezoneOffsetMinutes applies to dates without a zone. Missing dates fail the comparison. A simple-content extension of xs:string or xs:anyAtomicType with one optional local string attribute can test `@attr`. An empty attribute counts as present. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
 ## Derived assertions and required skip wildcards - 15 December 2026
 
 Unpublished .79 supports a derived rule that tests a flag and a zero or positive direct child count, with an alternate flag that accepts either count. An inline global owner may declare one required skip wildcard with a maximum of one or unbounded and an optional negated descendant name test. Namespace bindings apply to the test. The document may contain up to 64 elements across five levels. Application attributes on skipped descendants return Unsupported. Node-data reads retain the three-step path limit. XML export includes deeper leaves. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)

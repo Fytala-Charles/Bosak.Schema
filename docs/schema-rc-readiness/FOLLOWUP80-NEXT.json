@@ -1,0 +1,284 @@
+[
+  {
+    "id": "authored/selection/presence/base",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/selection/presence/base.xsd",
+    "documents": {
+      "https://example.org/authored/selection/presence/base.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:selection\" targetNamespace=\"urn:selection\"><xs:element name=\"root\" type=\"n:T\"/><xs:complexType name=\"T\" mixed=\"true\"><xs:attribute name=\"a\" type=\"xs:boolean\"/><xs:attribute name=\"b\" type=\"xs:boolean\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/selection/presence/base/none",
+        "instance": "<n:root xmlns:n=\"urn:selection\">word</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/base/both",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"false\" b=\"false\">word</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/base/boolean",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"false\">true</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/base/int",
+        "instance": "<n:root xmlns:n=\"urn:selection\" b=\"true\">42</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/base/bad-boolean",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"false\">42</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/base/bad-int",
+        "instance": "<n:root xmlns:n=\"urn:selection\" b=\"false\">word</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/selection/presence/repeat",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/selection/presence/repeat.xsd",
+    "documents": {
+      "https://example.org/authored/selection/presence/repeat.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:selection\" targetNamespace=\"urn:selection\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"n:T\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\" mixed=\"true\"><xs:attribute name=\"a\" type=\"xs:boolean\"/><xs:attribute name=\"b\" type=\"xs:boolean\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/selection/presence/repeat/none",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item>word</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/repeat/both",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"false\" b=\"false\">word</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/repeat/boolean",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"false\">true</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/repeat/int",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item b=\"true\">42</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/repeat/bad-boolean",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"false\">42</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/repeat/bad-int",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item b=\"false\">word</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/selection/presence/alternatives",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/selection/presence/alternatives.xsd",
+    "documents": {
+      "https://example.org/authored/selection/presence/alternatives.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:selection\" targetNamespace=\"urn:selection\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"n:T\" maxOccurs=\"unbounded\"><xs:alternative test=\"@a and @b\" type=\"n:T\"/><xs:alternative test=\"@a\" type=\"n:A\"/><xs:alternative test=\"@b\" type=\"n:B\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\" mixed=\"true\"><xs:attribute name=\"a\" type=\"xs:boolean\"/><xs:attribute name=\"b\" type=\"xs:boolean\"/></xs:complexType><xs:complexType name=\"A\"><xs:simpleContent><xs:restriction base=\"n:T\"><xs:simpleType><xs:restriction base=\"xs:boolean\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType><xs:complexType name=\"B\"><xs:simpleContent><xs:restriction base=\"n:T\"><xs:simpleType><xs:restriction base=\"xs:int\"/></xs:simpleType></xs:restriction></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/selection/presence/alternatives/none",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item>word</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/alternatives/both",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"false\" b=\"false\">word</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/alternatives/boolean",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"false\">true</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/alternatives/int",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item b=\"true\">42</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/alternatives/bad-boolean",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"false\">42</item></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/presence/alternatives/bad-int",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item b=\"false\">word</item></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/selection/numeric/base",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/selection/numeric/base.xsd",
+    "documents": {
+      "https://example.org/authored/selection/numeric/base.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:selection\" targetNamespace=\"urn:selection\"><xs:element name=\"root\" type=\"n:T\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"a\" type=\"xs:anySimpleType\"/><xs:attribute name=\"b\" type=\"xs:anySimpleType\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/selection/numeric/base/greater",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"2\" b=\"1\">greater</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/base/same",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"01\" b=\"1\">same</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/base/less",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"1\" b=\"2\">other</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/base/bad-greater",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"2\" b=\"1\">same</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/base/bad-same",
+        "instance": "<n:root xmlns:n=\"urn:selection\" a=\"1\" b=\"1\">greater</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/base/absent",
+        "instance": "<n:root xmlns:n=\"urn:selection\">other</n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/selection/numeric/repeat",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/selection/numeric/repeat.xsd",
+    "documents": {
+      "https://example.org/authored/selection/numeric/repeat.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:selection\" targetNamespace=\"urn:selection\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"n:T\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"a\" type=\"xs:anySimpleType\"/><xs:attribute name=\"b\" type=\"xs:anySimpleType\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/selection/numeric/repeat/greater",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"2\" b=\"1\">greater</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/repeat/same",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"01\" b=\"1\">same</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/repeat/less",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"1\" b=\"2\">other</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/repeat/bad-greater",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"2\" b=\"1\">same</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/repeat/bad-same",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"1\" b=\"1\">greater</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/repeat/absent",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item>other</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/selection/numeric/alternatives",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/selection/numeric/alternatives.xsd",
+    "documents": {
+      "https://example.org/authored/selection/numeric/alternatives.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:selection\" targetNamespace=\"urn:selection\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"item\" type=\"n:T\" maxOccurs=\"unbounded\"><xs:alternative test=\"@a cast as xs:int > @b cast as xs:int\" type=\"n:A\"/><xs:alternative test=\"xs:int(@a) = @b cast as xs:int\" type=\"n:B\"/></xs:element></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"a\" type=\"xs:anySimpleType\"/><xs:attribute name=\"b\" type=\"xs:anySimpleType\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"A\"><xs:simpleContent><xs:restriction base=\"n:T\"><xs:enumeration value=\"greater\"/></xs:restriction></xs:simpleContent></xs:complexType><xs:complexType name=\"B\"><xs:simpleContent><xs:restriction base=\"n:T\"><xs:enumeration value=\"same\"/></xs:restriction></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/selection/numeric/alternatives/greater",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"2\" b=\"1\">greater</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/alternatives/same",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"01\" b=\"1\">same</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/alternatives/less",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"1\" b=\"2\">other</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/alternatives/bad-greater",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"2\" b=\"1\">same</item></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/alternatives/bad-same",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item a=\"1\" b=\"1\">greater</item></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/selection/numeric/alternatives/absent",
+        "instance": "<n:root xmlns:n=\"urn:selection\"><item>other</item></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

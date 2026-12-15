@@ -60,6 +60,7 @@
 //                      | Charles Korthout | 1.33  | 15-12-2026     | Use the supplied episode timezone for native date assertions.                            |
 //                      | Charles Korthout | 1.34  | 15-12-2026     | Align projected element text with its actual untypedAtomic type evidence.                |
 //                      | Charles Korthout | 1.35  | 15-12-2026     | Register restricted child declarations and attributes before issuing typed facts.        |
+//                      | Charles Korthout | 1.36  | 15-12-2026     | Pass the fixed episode instant alongside the implicit timezone.                          |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -284,7 +285,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
                 return Assessment.Failure(SchemaAssessmentStatus.Unsupported, "BSK-NATIVE-MODE", "Only strict root assessment is supported.", request.Limits);
             if (input.IsAssessed)
                 return Assessment.Failure(SchemaAssessmentStatus.Unsupported, "BSK-NATIVE-REASSESSMENT", "Original assessment cannot be replaced.", request.Limits);
-            var result = provider.schema.Assess(input.Xml, cancellationToken, timezone);
+            var result = provider.schema.Assess(input.Xml, cancellationToken, timezone, date);
             if (result.Outcome != NativeOutcome.Valid)
                 return Assessment.Failure(result.Outcome == NativeOutcome.Invalid ? SchemaAssessmentStatus.Invalid : SchemaAssessmentStatus.Unsupported,
                     "BSK-NATIVE-" + result.Outcome.ToString().ToUpperInvariant(), result.Diagnostic!, request.Limits, result.UnsupportedReason);

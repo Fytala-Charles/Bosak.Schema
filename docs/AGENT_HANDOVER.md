@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+Unpublished `0.56.0-beta.11.80` on `feature/inline-lax-suffix` uses base `5f9f8ff9ab7597cc5d28abf4819e72e9fde3c74e`. All 115 regression instances remain. The 36-instance review matches 25 at the Unix epoch and 26 at 1 January 2001 UTC. Retain both contexts for d4_3_15ii11. All 34,477 source tests and 32,052 overlapping package tests passed. Next isolate mixed attribute-only owners and numeric cast comparisons. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
+## Derived assertions and required skip wildcards checkpoint
+
 Unpublished `0.56.0-beta.11.79` on `feature/inline-lax-suffix` uses base `5ca0fde47329aadc6549ead8e54fda2ac4406e40`. Derived assertions and required skip wildcards bring the 36-instance review to 24 matches, retaining all 115 frozen regression instances. All 34,444 source tests and 32,019 overlapping package tests passed. Next review the fixed Unix epoch context before qualifying current-date() and isolate simple-content attribute presence. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
 
 ## String and integer assertions checkpoint

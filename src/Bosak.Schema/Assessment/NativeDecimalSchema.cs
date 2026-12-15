@@ -176,6 +176,7 @@
 //                      | Charles Korthout | 1.135 | 15-12-2026     | Compile a local int attribute or a required global string use on named int content.      |
 //                      | Charles Korthout | 1.136 | 15-12-2026     | Bind direct string operands and singleton integer comparisons for finite sequences.      |
 //                      | Charles Korthout | 1.137 | 15-12-2026     | Route required skip sequences through bounded subtree assessment.                        |
+//                      | Charles Korthout | 1.138 | 15-12-2026     | Bind optional attribute assertions and compare dates using the assessment episode.       |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -194,6 +195,8 @@ internal sealed partial class NativeDecimalSchema
     private static readonly UTF8Encoding Utf8 = new(false, true);
     private static readonly Regex DecimalLexical = new(@"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     private readonly ImmutableArray<NativeDecimalAssertion> assertions;
+    private XName? currentDateAttribute { get; init; }
+    private XName? presenceAttribute { get; init; }
     private readonly NativeNumericLimits limits;
 
     private readonly NativeDeclaration? primaryRoot;
@@ -412,7 +415,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
                 }
                 else
                 {
@@ -643,6 +646,7 @@ internal sealed partial class NativeDecimalSchema
             assertionNames.Add(integerName);
         }
         var structuralPlans = CompileStructuralAssertions(assertionMembers.Where(IsStructuralAssertion), targetNamespace, assertionNamespace, cancellationToken);
+        XName? dateAttribute = null;
         var plans = ImmutableArray.CreateBuilder<NativeDecimalAssertion>();
         foreach (var assertion in assertionMembers.Where(a => !IsStructuralAssertion(a)))
         {
@@ -659,6 +663,17 @@ internal sealed partial class NativeDecimalSchema
                     RegexOptions.CultureInvariant | RegexOptions.NonBacktracking),
                     "Expected a singleton integer child compared with an integer literal.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 assertionNames.Add(child.ExpandedName.ToString());
+            }
+            if (!nestedContext && stringType is not null && !hasStrictSuffix && tail.Wildcard is null && assertionMembers.Length == 1 &&
+                children.Count == 1 && children[0] is { MinOccurs: 1, MaxOccurs: 1 } && ReferenceEquals(children[0].Type, stringType) &&
+                attributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type.IsDate: true } dateUse] &&
+                dateUse.Type.Name == "date" && dateUse.Type.NamespaceUri == Xs.NamespaceName &&
+                expression!.Length <= 512 && Regex.IsMatch(expression,
+                    @"\A[ \t\r\n]*current-date[ \t\r\n]*\([ \t\r\n]*\)[ \t\r\n]+le[ \t\r\n]+@" +
+                    Regex.Escape(dateUse.Name) + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking))
+            {
+                dateAttribute = dateUse.ExpandedName;
+                continue;
             }
             if (stringType is not null && expression!.Length <= 512 && !hasStrictSuffix &&
                 StringCallPattern.Match(expression) is { Success: true } call)
@@ -694,7 +709,7 @@ internal sealed partial class NativeDecimalSchema
                 name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames, integerName));
         }
 
-        return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
+        return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { currentDateAttribute = dateAttribute, AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
     }
 
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
@@ -793,6 +808,25 @@ internal sealed partial class NativeDecimalSchema
         var baseName = ResolveTypeName(extension, "base");
         NativeType? baseType = baseName == Xs + "decimal" ? decimalType : baseName == Xs + "integer" ? integerType : simple.GetValueOrDefault(baseName);
         var extensionMembers = Elements(extension);
+        if (!nestedContext && maxStringCharacters is not null && (baseName == Xs + "string" || baseName == Xs + "anyAtomicType") &&
+            extensionMembers is [var local, var assertion] && local.Name == Xs + "attribute" && assertion.Name == Xs + "assert")
+        {
+            Attributes(local, "name", "type", "use", "form");
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            _ = AssertionNamespace(assertion, targetNamespace, assertionNamespace);
+            var test = (string?)assertion.Attribute("test") ?? "";
+            Require(test.Length <= 512, "Presence assertion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(Elements(assertion).Count == 0 && Collapse(test) == "@" + Name(local),
+                "Expected a direct attribute presence test.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            var localUses = CompileAttributes([local], targetNamespace, attributeForm, decimalType, stringType,
+                booleanType, integerType, simple, cancellationToken);
+            Require(localUses is [{ NamespaceUri: "", MinOccurs: 0 }] && ReferenceEquals(localUses[0].Type, stringType),
+                "Expected an optional local string attribute.", NativeDecimalUnsupportedReason.Attributes);
+            var textType = baseName == Xs + "string" ? stringType : AnyTypeCompilation(content).UseAtomicType();
+            var assertedType = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: textType);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, assertedType, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
+                [], [], limits) { AttributeUses = localUses, presenceAttribute = localUses[0].ExpandedName };
+        }
         if (baseName == Xs + "anySimpleType")
         {
             Require(maxStringCharacters is not null && extensionMembers is [var selector] &&
@@ -954,7 +988,7 @@ internal sealed partial class NativeDecimalSchema
         return XName.Get(parts[^1], ns!);
     }
 
-    private NativeResult<NativeAssessedDocument> AssessCore(string instance, CancellationToken cancellationToken, int implicitTimezoneMinutes)
+    private NativeResult<NativeAssessedDocument> AssessCore(string instance, CancellationToken cancellationToken, int implicitTimezoneMinutes, DateTimeOffset? currentDateTime)
     {
         ArgumentNullException.ThrowIfNull(instance);
         cancellationToken.ThrowIfCancellationRequested();
@@ -1082,6 +1116,8 @@ internal sealed partial class NativeDecimalSchema
                 var scalarDeclaration = new NativeDeclaration(selected.Root.Name, contentType, 1, 1, selected.Root.NamespaceUri);
                 var state = AssessScalar(root.Value, scalarDeclaration, patternBudget, root) with { Declaration = selected.Root, EffectiveType = rootType };
                 state = state with { NormalizedStringValue = NormalizedScalarText(state, root.Value) };
+                if ((conditionalRoot ?? selected).presenceAttribute is { } required)
+                    Check(root.Attribute(required) is not null, "Simple-content attribute assertion evaluated false.");
                 (conditionalRoot ?? selected).AssessSimpleContentAssertions(root, state, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [state], attributeStates.ToImmutable()));
@@ -1192,6 +1228,18 @@ internal sealed partial class NativeDecimalSchema
                 elements.Add(AssessLocalSkipLeaf(nodes[index++]));
             if(selected.StrictSuffix is not null)AssessStrictSuffix(nodes,ref index,selected,elements,patternBudget,cancellationToken);
             Check(index == nodes.Length, "Unexpected child or sequence order.");
+            if (selected.currentDateAttribute is { } dateName)
+            {
+                Require(currentDateTime.HasValue, "Current date requires an assessment episode.", NativeDecimalUnsupportedReason.ValueType);
+                var value = attributeStates.FirstOrDefault(state => state.ExpandedName == dateName)?.DateValue;
+                Check(value.HasValue, "Current date comparison has no attribute value.");
+                var now = currentDateTime.GetValueOrDefault();
+                var today = NativeDateFacets.Key(new XPathDateTime(now.Year, now.Month, now.Day, 0, 0, 0, 0,
+                    (int)now.Offset.TotalMinutes, true));
+                var deadline = NativeDateFacets.Key(value.GetValueOrDefault());
+                Check(today.Minutes <= deadline.Minutes - (deadline.Zoned ? 0 : implicitTimezoneMinutes),
+                    "Current date exceeds the attribute date.");
+            }
             selected!.AssessStructuralAssertions(root, cancellationToken);
             foreach (var assertion in selected.assertions)
             {
@@ -1217,7 +1265,8 @@ internal sealed partial class NativeDecimalSchema
 
     private NativeElementState AssessScalar(string text, NativeDeclaration declaration, NativePatternBudget patternBudget, XElement? scope = null)
     {
-        if (IsAnySimpleType(declaration.Type))
+        if (IsAnySimpleType(declaration.Type) ||
+            declaration.Type.Name == "anyAtomicType" && declaration.Type.NamespaceUri == Xs.NamespaceName)
         {
             Require(UntypedAtomicType is not null && maxStringCharacters is not null && text.Length <= maxStringCharacters,
                 "Untyped text capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);

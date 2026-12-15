@@ -1,3 +1,7 @@
+## Assessment dates and attribute presence - 15 December 2026
+
+The provider passes the fixed episode timestamp and implicit timezone separately into assessment. The date assertion compares the supplied local midnight against the validated attribute date using the existing Gregorian day calculation. The implicit timezone applies only to unzoned attribute values. Simple-content presence checks test the original attribute node. The anyAtomicType extension keeps its declared base and exposes its text as untypedAtomic. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
 ## Derived assertions and required skip wildcards - 15 December 2026
 
 Derived sequence assertions retain the base attribute check. The compiler binds both literal values and a direct child count comparison to the declared names. Required skip sequences retain descendant states in document order with untyped values. Only this owner can carry 63 skipped descendant values across five levels including the root. The existing 16-value lax limit remains. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
