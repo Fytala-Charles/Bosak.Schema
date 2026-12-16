@@ -1,0 +1,33 @@
+--- a/select.py
++++ b/select.py
+@@ -58,7 +58,11 @@
+         salt, prior_count = "followup73", "eight"
+     if args.review87:
+         extra.append("docs/schema-rc-readiness/FOLLOWUP73-MANIFEST.json")
+-        salt, prior_count = "followup87", "nine"
++        extra.append("docs/schema-rc-readiness/FOLLOWUP87-MANIFEST.json")
++        salt, prior_count = "audit97", "ten"
++        strata_features = ("assert", "assertion", "alternative", "openContent", "keyref",
++            "unique", "key", "override", "redefine", "include", "import", "anyAttribute",
++            "any", "extension", "restriction", "list", "union", "choice", "all", "sequence")
+     up = args.upstream.resolve()
+     repo = Path.cwd()
+     git = ["git", "-c", f"safe.directory={up.as_posix()}", "-C", str(up)]
+@@ -207,7 +211,7 @@
+             selected_groups.add(key)
+             selected_schema.add(row["schema"])
+             chosen.append(row)
+-            if len(chosen)==6:
++            if len(chosen)==10:
+                 break
+         strata.append(dict(feature=feature,eligibleGroups=len(eligible),chosenGroups=len(chosen)))
+         selected.extend((feature,row) for row in chosen)
+@@ -251,7 +255,7 @@
+             cases=cases))
+     args.output.mkdir(parents=True,exist_ok=True)
+     dump(args.output/"MANIFEST.json",dict(revision=REVISION,configurationTokens=sorted(TOKENS),
+-        selection=f"At most six distinct groups per stratum, ordered by tracked feature count and salted stable hash, with one accepted instance per validity per group. Exclude prior groups and schema or instance Git blobs across {prior_count} samples.",
++        selection=f"At most ten distinct groups per stratum, ordered by tracked feature count and salted stable hash, with one accepted instance per validity per group. Exclude prior groups and schema or instance Git blobs across {prior_count} samples.",
+         strata=strata,cases=inputs,skippedSchemaCandidates=dict(skipped),
+         files={name:dict(gitBlobSha1=oid,sha256=sha(data)) for name,(oid,data) in blobs.items()}))
+     dump(args.output/"REQUEST.json",request)

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-Unpublished `0.56.0-beta.11.97` on `feature/inline-lax-suffix` uses base `9046768dcc62fc86df414658385cef3d9fed5b91`. The original idH034 passes. All 151 frozen cases, 34,802 source tests and 32,376 overlapping package tests passed. Next isolate optional string attributes on integer simple content for d4_3_15ii08, then assess attribute presence. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+Reviewed commit `8d4c4fe1eefa467d1b8e6e78696bee7fa1dc8348` on `feature/inline-lax-suffix`. The [release review](schema-rc-readiness/audit-97/README.md) recommends a reviewed beta before an RC. Keep schema expansion paused. The local rebuild retained all 34,802 source and 32,376 package tests. The new 196-case review has 65 matches and 131 Unsupported. Next profile memory and review the compiler changes against representative XSLT consumers. Keep the two unpublished .97 packages separate. No merge or publication.
 
 ## Independent review checkpoint
 

@@ -1,0 +1,109 @@
+{
+  "manifest": "4dcf20dd584b9244629d31345a81e1a710760fe8320d8604a1483504b83e71d3",
+  "request": "0daca516b77c400357d9ce003457c30c96cf112ef5d0d973959d8373ce4696c6",
+  "selector": "f299d6c7e1a7a25a4030e713eee76d82fedb2c188bdfa7b208cfc0d0ba5ede95",
+  "groups": 178,
+  "cases": 196,
+  "strata": [
+    {
+      "feature": "assert",
+      "eligibleGroups": 58,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "assertion",
+      "eligibleGroups": 7,
+      "chosenGroups": 7
+    },
+    {
+      "feature": "alternative",
+      "eligibleGroups": 9,
+      "chosenGroups": 9
+    },
+    {
+      "feature": "openContent",
+      "eligibleGroups": 2,
+      "chosenGroups": 2
+    },
+    {
+      "feature": "keyref",
+      "eligibleGroups": 52,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "unique",
+      "eligibleGroups": 97,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "key",
+      "eligibleGroups": 137,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "override",
+      "eligibleGroups": 0,
+      "chosenGroups": 0
+    },
+    {
+      "feature": "redefine",
+      "eligibleGroups": 24,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "include",
+      "eligibleGroups": 18,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "import",
+      "eligibleGroups": 92,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "anyAttribute",
+      "eligibleGroups": 205,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "any",
+      "eligibleGroups": 438,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "extension",
+      "eligibleGroups": 421,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "restriction",
+      "eligibleGroups": 6373,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "list",
+      "eligibleGroups": 1906,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "union",
+      "eligibleGroups": 258,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "choice",
+      "eligibleGroups": 1905,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "all",
+      "eligibleGroups": 162,
+      "chosenGroups": 10
+    },
+    {
+      "feature": "sequence",
+      "eligibleGroups": 1994,
+      "chosenGroups": 10
+    }
+  ]
+}
