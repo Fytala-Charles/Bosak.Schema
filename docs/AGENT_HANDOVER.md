@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-16
 
+[Beta.12 local qualification](schema-rc-readiness/BETA12-LOCAL-QUALIFICATION.md) passed for merge `8430f069`. The controller targets this source for preparation only. Verify the hosted artifacts before any publication decision.
+
 PR #202 pins the [frozen manifest checkout](schema-rc-readiness/BETA12-CHECKOUT.md) for reproducible consumer tests.
 
 Local .98 on `feature/inline-lax-suffix` defers specialized pattern initialization. The [memory review](schema-rc-readiness/audit-97/profile/README.md) covers the branch based on `6219a44e48ff5279fec3a14b07264f39fb42d3fa`. All 34,803 source tests and 32,377 overlapping package tests pass. Both published cohorts and all 196 independent verdicts are unchanged. Keep new features paused through beta.12 qualification. The .98 package is for local comparison only.
