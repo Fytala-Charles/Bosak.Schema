@@ -2,7 +2,9 @@
 
 Last updated: 2026-12-16
 
-[Beta.12 local qualification](schema-rc-readiness/BETA12-LOCAL-QUALIFICATION.md) passed for merge `8430f069`. The controller targets this source for preparation only. Verify the hosted artifacts before any publication decision.
+[Preparation SDK controls](schema-rc-readiness/PREPARATION-SDK.md) now verify SDK selection and normalize build paths. Two independent local source checkouts produced identical DLL, PDB and XML files. Verify the SDK receipt on the next approved hosted preparation.
+
+[Beta.12 local qualification](schema-rc-readiness/BETA12-LOCAL-QUALIFICATION.md) passed for merge `8430f069`. The controller targets this source for preparation only. [Hosted preparation](https://github.com/Fytala-Charles/Bosak.Schema/actions/runs/49786432180) passed with publication skipped. The downloaded manifest was independently reconstructed. Publication remains a separate decision.
 
 PR #202 pins the [frozen manifest checkout](schema-rc-readiness/BETA12-CHECKOUT.md) for reproducible consumer tests.
 

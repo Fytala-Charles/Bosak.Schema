@@ -112,6 +112,46 @@ class ReleaseControls(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.seal()
 
+    def test_prepare_pins_sdk_and_maps_paths_before_build(self):
+        workflow = (Path(__file__).parents[1] / "workflows/release.yml").read_text()
+        prepare, publish = workflow.split("\n  publish:\n", 1)
+        steps = ["Copy-Item controller/.github/release/global.json ./global.json",
+                 "global-json-file: global.json", "schema_release.py sdk --source-root source",
+                 "dotnet build source/Bosak.Schema.slnx"]
+        positions = [prepare.index(step) for step in steps]
+        self.assertEqual(positions, sorted(positions))
+        build = prepare[positions[-1]:].splitlines()[0]
+        self.assertIn("-p:ContinuousIntegrationBuild=true", build)
+        self.assertIn("-p:PathMap=$artifacts=/_/build%2C$source=/_/", build)
+        self.assertNotIn("schema_release.py sdk", publish)
+
+    def test_preparation_sdk_pins_cli_and_project(self):
+        pin = Path(__file__).parents[1] / "release/global.json"
+        policy = json.loads(pin.read_text())["sdk"]
+        self.assertEqual(policy["version"], "10.0.301")
+        (self.root / "global.json").write_bytes(pin.read_bytes())
+        results = self.root / "sdk-results"
+        with patch.object(release.subprocess, "check_output", return_value="10.0.301\n") as probe:
+            release.verify_sdk(self.root, self.source, results)
+        self.assertEqual(len(probe.call_args_list), 2)
+        for call in probe.call_args_list:
+            self.assertEqual(call.kwargs["cwd"], self.root)
+        self.assertIn("-getProperty:NETCoreSdkVersion", probe.call_args.args[0])
+        self.assertEqual(release.read_json(results / "sdk.json"),
+                         {"policy": policy, "cli": "10.0.301", "msbuild": "10.0.301"})
+
+    def test_preparation_sdk_refuses_roll_forward_and_version_drift(self):
+        results = self.root / "sdk-results"
+        for roll, versions in [("latestFeature", []), ("disable", ["10.0.302"]),
+                               ("disable", ["10.0.301", "10.0.302"])]:
+            with self.subTest(roll=roll, versions=versions):
+                release.save(self.root / "global.json", {"sdk": {
+                    "version": "10.0.301", "allowPrerelease": False, "rollForward": roll}})
+                with patch.object(release.subprocess, "check_output", side_effect=versions):
+                    with self.assertRaises(ValueError):
+                        release.verify_sdk(self.root, self.source, results)
+                self.assertFalse((results / "sdk.json").exists())
+
     def test_failure_artifact_is_distinct_from_eligible_package(self):
         workflow = (Path(__file__).parent.parent / "workflows/release.yml").read_text(encoding="utf-8")
         self.assertIn("if: failure()\n        with:\n          name: schema-rejected-package-", workflow)

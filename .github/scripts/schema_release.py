@@ -225,13 +225,33 @@ def consumer_identity(package, cache, output, assets, results, published=False, 
     save(results / (prefix + "identity.json" if prefix else "consumer-identity.json"), {"packageSha256": digest(package.read_bytes()), "packageOnly": True, "schemaSignatureExitCode": 0 if published else None, "core": rows})
 
 
+def verify_sdk(workspace, source, results):
+    """Refuse SDK drift before building the accepted source."""
+    policy = read_json(workspace / "global.json")["sdk"]
+    expected = policy["version"]
+    require(re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", expected) and
+            policy == {"version": expected, "rollForward": "disable", "allowPrerelease": False},
+            "Preparation requires an exact stable SDK pin")
+    project = source / "src/Bosak.Schema/Bosak.Schema.csproj"
+    cli = subprocess.check_output(["dotnet", "--version"], cwd=workspace, text=True).strip()
+    require(cli == expected, "Preparation CLI SDK mismatch")
+    sdk = subprocess.check_output(["dotnet", "msbuild", str(project), "-nologo",
+                                   "-getProperty:NETCoreSdkVersion"], cwd=workspace, text=True).strip()
+    require(sdk == expected, "Preparation MSBuild SDK mismatch")
+    results.mkdir(parents=True, exist_ok=True)
+    save(results / "sdk.json", {"policy": policy, "cli": cli, "msbuild": sdk})
+    print(f"Verified preparation SDK {sdk}")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=["seal", "verify", "absent", "legacy", "consumer", "published-consumer", "upgrade-consumer"])
+    parser.add_argument("operation", choices=["sdk", "seal", "verify", "absent", "legacy", "consumer", "published-consumer", "upgrade-consumer"])
     for arg in ["directory", "source-root", "source-commit", "version", "controller-commit", "expected-manifest", "results", "baseline", "package", "cache", "output", "assets"]:
         parser.add_argument("--" + arg)
     args = parser.parse_args()
-    if args.operation == "seal":
+    if args.operation == "sdk":
+        verify_sdk(Path.cwd(), Path(args.source_root), Path(args.results))
+    elif args.operation == "seal":
         print(seal(Path(args.directory), Path(args.source_root), args.source_commit, args.version, args.controller_commit, Path(args.results)))
     elif args.operation in ["verify", "absent"]:
         verify(Path(args.directory), Path(args.source_root), args.source_commit, args.version, args.controller_commit, args.expected_manifest)
