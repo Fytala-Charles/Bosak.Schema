@@ -1,3 +1,7 @@
+## Interleaved groups and skip namespace unions - 16 December 2026
+
+The local .91 candidate supports unrestricted lax interleave on both all groups and a bounded union of skip namespace constraints on a repeated sequence. Next investigate Id/id022. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+
 ## Inherited language and explicit open content - 16 December 2026
 
 The local .90 candidate supports inherited language selection, sibling overrides, closed inline sequences and empty extensions retaining a base interleave wildcard. Next investigate interleave on both all groups in PopenContent/s3_4_1v10. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)

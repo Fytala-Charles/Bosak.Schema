@@ -1,0 +1,474 @@
+[
+  {
+    "id": "authored/followup91/union-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-1.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"urn:one\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-1/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-1/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-2.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"urn:one urn:two\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-2/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-2/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-3.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"urn:two urn:three\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-3/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-3/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-4",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-4.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-4.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"##local urn:two\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-4/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-4/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-5",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-5.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-5.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one urn:two\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"urn:one\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-5/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-5/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-6",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-6.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-6.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one urn:two\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"urn:one urn:two\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-6/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-6/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-7",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-7.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-7.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one urn:two\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"urn:two urn:three\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-7/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-7/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/union-8",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/union-8.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/union-8.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:complexType name=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:one urn:two\" processContents=\"skip\"/></xs:openContent>\n <xs:sequence><xs:element name=\"a\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" type=\"xs:int\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:openContent mode=\"interleave\"><xs:any notNamespace=\"##local urn:two\" processContents=\"skip\"/></xs:openContent><xs:sequence/></xs:extension></xs:complexContent></xs:complexType>\n <xs:element name=\"doc\" type=\"D\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/union-8/one",
+        "instance": "<doc><x xmlns=\"urn:one\"/><a/><x xmlns=\"urn:one\"/><b>42</b><c/><x xmlns=\"urn:one\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/two",
+        "instance": "<doc><x xmlns=\"urn:two\"/><a/><x xmlns=\"urn:two\"/><b>42</b><c/><x xmlns=\"urn:two\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/three",
+        "instance": "<doc><x xmlns=\"urn:three\"/><a/><x xmlns=\"urn:three\"/><b>42</b><c/><x xmlns=\"urn:three\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/four",
+        "instance": "<doc><x xmlns=\"urn:four\"/><a/><x xmlns=\"urn:four\"/><b>42</b><c/><x xmlns=\"urn:four\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/local",
+        "instance": "<doc><x/><a/><x/><b>42</b><c/><x/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/bad-int",
+        "instance": "<doc><a/><b>oops</b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/missing",
+        "instance": "<doc><c/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/union-8/optional",
+        "instance": "<doc><a/><c/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

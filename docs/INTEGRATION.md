@@ -1,3 +1,7 @@
+## Interleaved groups and skip namespace unions - 16 December 2026
+
+Unpublished .91 allows unrestricted lax interleave on both types in the supported all-group extension. For a repeated local sequence with an enumerated skip wildcard, an empty extension with a negative skip wildcard accepts the union of their namespaces. A reachable declared xs:int still rejects invalid integers. Skipped children must be text-only leaves and the sequence accepts at most 16 children per assessment. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+
 ## Inherited language and explicit open content - 16 December 2026
 
 Unpublished .90 accepts the bounded de and fr chapter alternatives with an inheritable parent language. A declared local value overrides the parent for that chapter alone. A missing match selects the explicit xs:error default when present. For the admitted local sequence, mode="none" blocks the default suffix. An empty extension with mode="none" retains the explicit base interleave wildcard. The repeated chapter and open-content examples have a 16-child assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)

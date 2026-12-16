@@ -1,3 +1,7 @@
+## Interleaved groups and skip namespace unions - 16 December 2026
+
+The all-group extension compiler accepts a lax interleaved base when the extension also uses unrestricted lax interleave. For a skip sequence extended with a negative wildcard, the compiler removes the namespaces admitted by the base from the exclusion set. The evaluator checks whether a later declared particle is reachable before skipping a child. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+
 ## Inherited language and explicit open content - 16 December 2026
 
 Chapter selection reads a local attribute before consulting the immutable ancestor values. A referenced attribute use retains its inheritance flag and canonical declaration. Both catalog and direct compilation suppress a default suffix on explicitly closed sequences. An empty extension can retain the base particles, derivation link and lax interleave wildcard. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)

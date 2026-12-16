@@ -254,6 +254,7 @@
 //                      | Charles Korthout | 0.238 | 15-12-2026     | Allow closed restrictions and empty element-only restrictions of optional suffix bases. |
 //                      | Charles Korthout | 0.239 | 15-12-2026     | Select temporal simple content on the actual global declaration.                        |
 //                      | Charles Korthout | 0.240 | 16-12-2026     | Support inherited language selectors and explicit open-content exclusions.              |
+//                      | Charles Korthout | 0.241 | 16-12-2026     | Extend lax interleaved all groups and combine complementary skip namespaces.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -359,6 +360,16 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalUnsupportedReason.ValueType);
         var value = (string?)element.Attribute(selector ?? "type");
         return declaration.LocalTypeAlternatives.FirstOrDefault(branch => branch.Value == value)?.Plan;
+    }
+
+    private static bool HasFollowingParticle(ImmutableArray<NativeDeclaration> children, int position, XName name)
+    {
+        for (var i = position + 1; i < children.Length; i++)
+        {
+            if (children[i].ExpandedName == name) return true;
+            if (children[i].MinOccurs != 0) break;
+        }
+        return false;
     }
 
     private NativeDecimalSchema SelectChapterAlternative(XElement element, ImmutableDictionary<XName, string>? inheritedAttributes)
@@ -2865,6 +2876,9 @@ internal sealed partial class NativeDecimalSchema
                         Require(schema.Attribute("defaultAttributes") is null &&
                             Elements(skipSequence).All(item => item.Name == Xs + "element" && Elements(item).Count == 0),
                             "Named skip interleave requires a flat sequence.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        if (complex == suffixExtensionBase && Elements(skipSequence) is [var firstSkip, ..] &&
+                            (string?)firstSkip.Attribute("maxOccurs") == "unbounded" && IsAnyTypeElement(firstSkip))
+                            return CompileRepeatedSkipBase(root, openContent, skipSequence, firstSkip);
                         if (Elements(schema).Count == 2 && IsIntegerDateSeries(skipSequence) &&
                             openContent.Element(Xs + "any") is { } any &&
                             Collapse((string?)any.Attribute("namespace") ?? "") == "##local")
@@ -4221,6 +4235,30 @@ internal sealed partial class NativeDecimalSchema
                 ReferenceEquals(child, child.CanonicalDeclaration) && ReferenceEquals(child.Type, integerType);
         }
 
+        NativeDecimalSchema CompileRepeatedSkipBase(NativeDeclaration root, XElement openContent,
+            XElement skipSequence, XElement firstSkip)
+        {
+            Attributes(openContent, "mode");
+            var source = Single(openContent, "any");
+            Attributes(source, "namespace", "processContents");
+            var constraint = CompileStrictAttributeWildcard(source, "", allowLax: true);
+            Require(constraint is { Mode: "enumeration", IsSkip: true } && !constraint.Allows(""),
+                "The base skip wildcard must exclude local names.", NativeDecimalUnsupportedReason.DeclarationShape);
+            var particles = Elements(skipSequence);
+            foreach (var particle in particles)
+            {
+                Attributes(particle, "name", "minOccurs", "maxOccurs", "type");
+                Require(IsAnyTypeElement(particle) || particle.Attribute("type") is not null &&
+                    ResolveTypeName(particle) == Xs + "int",
+                    "Expected local anyType or int particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+            }
+            var declared = CompileParticles(particles.ToArray(), unboundedAnyTypeParticle: firstSkip);
+            Require(declared[0].MinOccurs == 1 && declared.Skip(1).All(p => p.MinOccurs == 0 && p.MaxOccurs == 1),
+                "Expected a required repeated particle followed by optional singletons.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(root, declared, [], limits) { NestedProfile = true, Interleave = constraint };
+        }
+
         NativeDecimalSchema CompileAllExtension(XElement complex, XElement extension, NativeDeclaration root)
         {
             Attributes(complex, "name");
@@ -4239,7 +4277,7 @@ internal sealed partial class NativeDecimalSchema
             Require(openContent is null
                     ? baseMembers is [var closedAll] && closedAll.Name == Xs + "all"
                     : baseMembers is [var baseOpen, var openAll] && baseOpen.Name == Xs + "openContent" && openAll.Name == Xs + "all",
-                "All extension requires a bare closed or suffix all base matching the extension profile.",
+                "All extension requires a closed or open all base matching the extension profile.",
                 NativeDecimalUnsupportedReason.DeclarationShape);
             var basis = Resolve(baseName);
             NativeStrictAttributeWildcard? interleave = null;
@@ -4252,7 +4290,8 @@ internal sealed partial class NativeDecimalSchema
                     allSuffix = new NativeSuffixOpenContent(wildcard);
                 else
                     interleave = wildcard;
-                Require(wildcard.Mode == "##any" && basis.StrictSuffix?.NamespaceConstraint is { Mode: "##any", IsLax: true },
+                var baseWildcard = basis.StrictSuffix?.NamespaceConstraint ?? (interleave is null ? null : basis.Interleave);
+                Require(wildcard is { Mode: "##any", IsLax: true } && baseWildcard is { Mode: "##any", IsLax: true },
                     "Open all extension requires unrestricted lax wildcards on the base and extension.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
             }
@@ -4279,23 +4318,39 @@ internal sealed partial class NativeDecimalSchema
         {
             Attributes(content);
             Attributes(extension, "base");
-            if (suffixExtensionBase is not null && HasClosedEmptyExtension(content.Parent!) &&
+            if (suffixExtensionBase is not null && Elements(content) is [var sole] && sole == extension &&
+                Elements(extension) is [var open, var empty] && open.Name == Xs + "openContent" &&
+                empty.Name == Xs + "sequence" && Elements(empty).Count == 0 &&
                 !root.Type.MixedContent && schema.Attribute("defaultAttributes") is null)
             {
                 Attributes(content.Parent!, "name");
-                var closed = extension.Element(Xs + "openContent")!;
-                Attributes(closed, "mode");
-                Check(Elements(closed).Count == 0, "Closed content cannot declare a wildcard.");
-                Attributes(extension.Element(Xs + "sequence")!);
+                Attributes(open, "mode");
+                Attributes(empty);
                 var key = ResolveTypeName(extension, "base");
                 var inherited = Resolve(key);
                 Require(inherited.Interleave is not null && !inherited.Root.Type.MixedContent &&
                     inherited.Children is [{ MinOccurs: 1, MaxOccurs: int.MaxValue }, ..],
                     "An empty extension requires the repeated interleave base.", NativeDecimalUnsupportedReason.DeclarationShape);
+                var combined = inherited.Interleave!;
+                if (Collapse((string?)open.Attribute("mode") ?? "interleave") == "none")
+                    Check(Elements(open).Count == 0, "Closed content cannot declare a wildcard.");
+                else
+                {
+                    Require(Collapse((string?)open.Attribute("mode") ?? "interleave") == "interleave" &&
+                        combined is { Mode: "enumeration", IsSkip: true },
+                        "Expected an enumerated skip interleave base.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    var exclusion = Single(open, "any");
+                    Attributes(exclusion, "notNamespace", "processContents");
+                    var additional = CompileStrictAttributeWildcard(exclusion, targetNamespace, allowLax: true);
+                    Require(additional is { Mode: "not", IsSkip: true },
+                        "Expected a negative skip interleave wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    // A union with the complement of B excludes only the names in B outside A.
+                    combined = additional with { Namespaces = additional.Namespaces.Except(combined.Namespaces) };
+                }
                 var extendedType = new NativeType(root.Type.Name, true, root.Type.NamespaceUri,
                     baseName: key, derivationBase: inherited.Root.Type);
                 return new NativeDecimalSchema(new NativeDeclaration(root.Name, extendedType, 1, 1, root.NamespaceUri),
-                    inherited.Children, [], limits) { NestedProfile = true, Interleave = inherited.Interleave };
+                    inherited.Children, [], limits) { NestedProfile = true, Interleave = combined };
             }
             Require(!root.Type.MixedContent && schema.Attribute("defaultAttributes") is null &&
                 Elements(content) is [var member] && member == extension &&
@@ -5599,8 +5654,9 @@ internal sealed partial class NativeDecimalSchema
         var interleave = plan.Interleave;
         Require((interleave is null && plan.StrictSuffix is null && !plan.integerDateSeries && !plan.repeatedAnySequence) || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open content child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-        foreach (var child in plan.Children)
+        for (var position = 0; position < plan.Children.Length; position++)
         {
+            var child = plan.Children[position];
             if (plan.extendedComplexCapacity is not null)
                 Check(nodes.Length <= child.MaxOccurs, "Maximum occurrence exceeded.");
             var count = 0;
@@ -5611,6 +5667,10 @@ internal sealed partial class NativeDecimalSchema
                 if (interleave?.AllowsName(nextName, false) == true &&
                     (actual is null || count == child.MaxOccurs))
                 {
+                    // The repeating skip base has only optional singletons after the first particle.
+                    // Give any still reachable declaration priority over the combined wildcard.
+                    if (interleave is { IsSkip: true, Mode: "not" } && count >= child.MinOccurs &&
+                        HasFollowingParticle(plan.Children, position, nextName)) break;
                     // A reachable date takes precedence over skip. Once dates start, earlier names can only be skipped.
                     if (plan.integerDateSeries && child == plan.Children[0] && count >= child.MinOccurs &&
                         nextName == plan.Children[1].ExpandedName) break;
