@@ -255,6 +255,7 @@
 //                      | Charles Korthout | 0.239 | 15-12-2026     | Select temporal simple content on the actual global declaration.                        |
 //                      | Charles Korthout | 0.240 | 16-12-2026     | Support inherited language selectors and explicit open-content exclusions.              |
 //                      | Charles Korthout | 0.241 | 16-12-2026     | Extend lax interleaved all groups and combine complementary skip namespaces.            |
+//                      | Charles Korthout | 0.242 | 16-12-2026     | Assess local and global repeated string-content rows within one key scope.              |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -405,7 +406,7 @@ internal sealed partial class NativeDecimalSchema
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
     private bool HasRootIdentityConstraint =>
-        integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
+        attributeRowKey is not null || integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
     private void AssessSharedRootKeys(ImmutableArray<NativeElementState>.Builder elements,
         ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
@@ -708,12 +709,12 @@ internal sealed partial class NativeDecimalSchema
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 Elements(complex) is [var tableSequence] && tableSequence.Name == Xs + "sequence" &&
                 Elements(tableSequence) is [var table] && (IsUnboundedGlobalReference(table) ||
-                    IsAttributeRowSequence(complex)) &&
+                    IsAttributeRowSequence(complex) || StringAttributeParticle(complex) is not null) &&
                 first.Name == Xs + "keyref" && second.Name == Xs + "key" => [second, first],
             [var complex, var first, var second] when complex.Name == Xs + "complexType" &&
                 Elements(complex) is [var tableSequence] && tableSequence.Name == Xs + "sequence" &&
                 Elements(tableSequence) is [var table] && (IsUnboundedGlobalReference(table) ||
-                    IsAttributeRowSequence(complex)) &&
+                    IsAttributeRowSequence(complex) || StringAttributeParticle(complex) is not null) &&
                 first.Name == Xs + "key" && second.Name == Xs + "keyref" => [first, second],
             [var complex, var key, var reference] when complex.Name == Xs + "complexType" &&
                 key.Name == Xs + "key" && reference.Name == Xs + "keyref" &&
@@ -1344,7 +1345,46 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(complex, "mixed", "defaultAttributesApply");
                 var root = new NativeDeclaration(name, MixedComplexType(complex, null, key.NamespaceName), 1, 1, key.NamespaceName)
                     { IsNillable = nillableEmptyOwner };
-                if (Elements(schema).Count == 1 && schema.Attribute("defaultAttributes") is null &&
+                var attributeParticle = targetNamespace.Length == 0 && (constraints.Length == 0 &&
+                    (string?)complex.Element(Xs + "sequence")?.Element(Xs + "element")?.Attribute("maxOccurs") == "unbounded" ||
+                    constraints.Length > 0 && constraints[0].Name == Xs + "key" && (constraints.Length == 1 ||
+                        constraints is [_, var paired] && paired.Name == Xs + "keyref"))
+                    ? StringAttributeParticle(complex) : null;
+                if (attributeParticle is not null)
+                {
+                    Attributes(element, "name");
+                    Attributes(complex);
+                    Attributes(attributeParticle.Parent!);
+                    var maximum = ScopedMaximum(attributeParticle);
+                    NativeDecimalSchema row;
+                    NativeDeclaration particle;
+                    if (attributeParticle.Attribute("ref") is not null)
+                    {
+                        Attributes(attributeParticle, "ref", "maxOccurs");
+                        var rowName = ResolveTypeName(attributeParticle, "ref");
+                        Require(elementDefinitions.TryGetValue(rowName, out var definition),
+                            "Unknown attribute row.", NativeDecimalUnsupportedReason.DeclarationShape);
+                        Attributes(definition!, "name");
+                        row = ResolveElement(rowName);
+                        particle = new NativeDeclaration(row.Root.Name, row.Root.Type, 1, maximum,
+                            referencedDeclaration: row.Root) { Container = row };
+                    }
+                    else
+                    {
+                        Attributes(attributeParticle, "name", "maxOccurs");
+                        var body = Single(attributeParticle, "complexType");
+                        Attributes(body);
+                        var rowName = Name(attributeParticle);
+                        row = Complex(body, new NativeDeclaration(rowName, MixedComplexType(body, null, ""), 1, 1));
+                        particle = ElementDeclaration(attributeParticle, rowName, row.Root.Type, 1, maximum, "", row);
+                    }
+                    Require(row.AttributeUses is [{ MinOccurs: 1, ValueConstraint: null }, { MinOccurs: 0, ValueConstraint: null }] &&
+                        row.AttributeUses.All(use => use.NamespaceUri == "") && row.Root.Type.ContentType?.IsString == true,
+                        "Expected a required key and an optional reference on string content.", NativeDecimalUnsupportedReason.DeclarationShape);
+                    plan = new NativeDecimalSchema(root, [particle], [], limits)
+                        { NestedProfile = true, extendedComplexCapacity = ScalarSequenceOccurrenceLimit };
+                }
+                else if (Elements(schema).Count == 1 && schema.Attribute("defaultAttributes") is null &&
                     RepeatedStringContent(complex) is { } item && (constraints.Length == 0 ||
                         constraints is [_, var contentReference] && contentReference.Name == Xs + "keyref"))
                 {
@@ -1439,7 +1479,9 @@ internal sealed partial class NativeDecimalSchema
                 Require(!nillableEmptyOwner || AdmitsLocalAttributeKeyOwner(plan),
                     "The nillable attribute-key owner must be an empty type with one optional string attribute.",
                     NativeDecimalUnsupportedReason.DeclarationShape);
-                if (constraints is [var constraint])
+                if (attributeParticle is not null && constraints.Length != 0)
+                    plan.BindAttributeRowKey(element!, complex, constraints, identityNames);
+                else if (constraints is [var constraint])
                 {
                     if (plan.scalarChoiceUnionKey)
                     {
@@ -5808,6 +5850,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.recursiveIdGroup) ProjectRecursiveOwner(element, containerIndex, states, attributes);
         if (plan.durationReferences)
             CheckDurationReferences(states, nodes.Length);
+        plan.AssessAttributeRowKey(attributes, cancellationToken);
         plan.AssessRootStringIdentity(nodes, cancellationToken);
         plan.AssessRootStringTuple(nodes, cancellationToken);
         if (plan.assertEvenIntegerChild)

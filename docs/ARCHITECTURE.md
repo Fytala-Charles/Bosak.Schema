@@ -1,3 +1,7 @@
+## Attribute keys on repeated simple content - 16 December 2026
+
+The compiler binds the row selector and attribute fields to one local or global simple-content declaration. Assessment collects the typed keys in a document-local ordinal set, then checks the references. This permits forward references and preserves datatype whitespace handling. A present list must have one item to match an atomic key. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
+
 ## Interleaved groups and skip namespace unions - 16 December 2026
 
 The all-group extension compiler accepts a lax interleaved base when the extension also uses unrestricted lax interleave. For a skip sequence extended with a negative wildcard, the compiler removes the namespaces admitted by the base from the exclusion set. The evaluator checks whether a later declared particle is reachable before skipping a child. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)

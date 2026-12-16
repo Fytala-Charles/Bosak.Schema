@@ -27,6 +27,7 @@
 //                      | Charles Korthout | 0.14  | 15-12-2026     | Resolve child-axis and namespace wildcards against the single closed row declaration.    |
 //                      | Charles Korthout | 0.15  | 15-12-2026     | Bind paired string fields by selector in either particle order.                          |
 //                      | Charles Korthout | 0.16  | 15-12-2026     | Bind a required terminal on repeated named rows without attributes.                     |
+//                      | Charles Korthout | 0.17  | 16-12-2026     | Bind repeated string-content keys and compare assessed singleton references.            |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -351,6 +352,93 @@ internal sealed partial class NativeDecimalSchema
         Elements(sequence) is [var owner] && IsUnboundedGlobalReference(owner) &&
         Elements(constraint) is [var selector, var child, var attribute] &&
         selector.Name == Xs + "selector" && child.Name == Xs + "field" && attribute.Name == Xs + "field";
+
+    private sealed record AttributeRowKey(XName Key, XName? Reference);
+    private AttributeRowKey? attributeRowKey;
+
+    private static XElement? StringAttributeParticle(XElement complex)
+    {
+        if (complex.Parent?.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Attribute("targetNamespace") is not null || schema.Attribute("defaultAttributes") is not null ||
+            schema.Attribute("xpathDefaultNamespace") is not null ||
+            Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var use] || use.Name != Xs + "element" || use.Attribute("maxOccurs") is null)
+            return null;
+
+        var row = use;
+        if (use.Attribute("ref") is not null)
+        {
+            if (Elements(use).Count != 0 || schema.Elements(Xs + "element").Where(e => e != complex.Parent)
+                .ToArray() is not [var global] || (string?)global.Attribute("name") != Collapse(use.Attribute("ref")!.Value))
+                return null;
+            row = global;
+        }
+        if (Elements(row) is not [var body] || body.Name != Xs + "complexType" ||
+            Elements(body) is not [var content] || content.Name != Xs + "simpleContent" ||
+            Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+            extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "string" ||
+            Elements(extension) is not [var key, var reference] ||
+            key.Name != Xs + "attribute" || reference.Name != Xs + "attribute" ||
+            key.Attribute("type") is null || reference.Attribute("type") is null ||
+            Collapse((string?)key.Attribute("use") ?? "") != "required" ||
+            Collapse((string?)reference.Attribute("use") ?? "optional") != "optional")
+            return null;
+        var keyType = ResolveTypeName(key);
+        if (keyType != Xs + "string" && keyType != Xs + "Name") return null;
+        var referenceType = ResolveTypeName(reference);
+        if (referenceType != keyType && !schema.Elements(Xs + "simpleType").Any(type =>
+            referenceType.NamespaceName.Length == 0 && (string?)type.Attribute("name") == referenceType.LocalName &&
+            Elements(type) is [var list] && list.Name == Xs + "list" && list.Attribute("itemType") is not null &&
+            ResolveTypeName(list, "itemType") == keyType)) return null;
+        return schema.Elements().All(e => e == complex.Parent || e == row || e.Name == Xs + "simpleType") ? use : null;
+    }
+
+    private void BindAttributeRowKey(XElement element, XElement complex, XElement[] constraints, HashSet<string> names)
+    {
+        var key = constraints[0];
+        Require(key.Name == Xs + "key" && constraints.Length is 1 or 2,
+            "Expected one attribute key and an optional reference.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (constraints.Length == 2)
+            ValidateRootStringConstraints(element, complex, key, constraints[1], "", names);
+        else
+        {
+            Attributes(key, "name", "id");
+            Check(names.Add(Name(key)), "Duplicate identity-constraint name.");
+            _ = ReadIdentityConstraintId(key);
+        }
+        var particle = Children.Single();
+        var uses = particle.Container!.AttributeUses;
+        for (var i = 0; i < constraints.Length; i++)
+        {
+            Require(Elements(constraints[i]) is [var selector, var field] && selector.Name == Xs + "selector" &&
+                field.Name == Xs + "field" && ReadRootStringPath(selector, true, out _) == particle.ExpandedName &&
+                ReadRootStringPath(field, false, out var attribute) == uses[i].ExpandedName && attribute,
+                "Expected a row selector and its declared attribute field.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        attributeRowKey = new(uses[0].ExpandedName, constraints.Length == 2 ? uses[1].ExpandedName : null);
+    }
+
+    private void AssessAttributeRowKey(ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
+    {
+        if (attributeRowKey is not { } fields) return;
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var state in attributes)
+        {
+            token.ThrowIfCancellationRequested();
+            if (state.ExpandedName == fields.Key)
+                Check(keys.Add(state.StringValue!), "Duplicate attribute key.");
+        }
+        if (fields.Reference is null) return;
+        foreach (var state in attributes)
+        {
+            token.ThrowIfCancellationRequested();
+            if (state.ExpandedName != fields.Reference) continue;
+            // A present list can equal an atomic key only when it contains exactly one item.
+            Check(!state.IsListValue || state.Items.Length == 1, "The reference must identify one atomic key.");
+            var value = state.IsListValue ? state.Items[0].StringValue : state.StringValue;
+            Check(value is not null && keys.Contains(value), "Unresolved attribute key reference.");
+        }
+    }
 
     private static bool IsAttributeRowSequence(XElement complex) =>
         complex.Parent?.Parent is { } schema && schema.Name == Xs + "schema" &&

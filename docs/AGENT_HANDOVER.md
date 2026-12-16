@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-Unpublished `0.56.0-beta.11.91` on `feature/inline-lax-suffix` uses base `1d5bb3d79b4749d6215371f56a5d55044df9c121`. All 151 frozen instances remain. The 41-instance review matches 23 in 1970 and 2001, and 24 in 2026. All 34,745 source tests and 32,320 overlapping package tests passed. Next isolate finite simple-content attribute keys for Id/id022. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+Unpublished `0.56.0-beta.11.92` on `feature/inline-lax-suffix` uses base `4545b119b3b83b50d800e477ccd46cab6b85dc3b`. All 151 frozen instances remain. The 41-instance review matches 25 in 1970 and 2001, and 26 in 2026. All 34,761 source tests and 32,336 overlapping package tests passed. Next isolate reference-first constraint order in idH009. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
 
 ## Independent review checkpoint
 

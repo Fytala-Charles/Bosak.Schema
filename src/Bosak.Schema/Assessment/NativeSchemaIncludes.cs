@@ -92,6 +92,7 @@
 //                      | Charles Korthout | 0.78  | 15-12-2026     | Check self and wildcard fields in the owning catalog context.                            |
 //                      | Charles Korthout | 0.79  | 15-12-2026     | Validate wildcard field prefixes before catalog assembly.                                |
 //                      | Charles Korthout | 0.80  | 15-12-2026     | Retain the optional string particle of a directly redefined complex type.               |
+//                      | Charles Korthout | 0.81  | 16-12-2026     | Validate unqualified selector and attribute paths on simple-content row keys.           |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -965,7 +966,8 @@ internal sealed partial class NativeDecimalSchema
       var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
       var localSelfConstraint = localOwner is not null &&
           (IsLocalStringSelfKey(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
-      var localAttributeKey = localOwner is not null && FindLocalAttributeKeyParticle(localOwner, constraint) is not null;
+      var localAttributeKey = localOwner is not null && (FindLocalAttributeKeyParticle(localOwner, constraint) is not null ||
+          constraint.Name == Xs + "key" && StringAttributeParticle(localOwner) is not null);
       var localTupleUnique = localOwner is not null && IsLocalTableTupleUnique(localOwner, constraint);
       if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeKey || localTupleUnique)
       {

@@ -1,3 +1,7 @@
+## Attribute keys on repeated simple content - 16 December 2026
+
+The local .92 candidate supports required attribute keys on repeated string-content rows and optional atomic or singleton-list references. Next investigate reference-first constraint order for separate target and reference rows. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
+
 ## Interleaved groups and skip namespace unions - 16 December 2026
 
 The local .91 candidate supports unrestricted lax interleave on both all groups and a bounded union of skip namespace constraints on a repeated sequence. Next investigate Id/id022. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)

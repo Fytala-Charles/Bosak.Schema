@@ -4,7 +4,7 @@
 
 ## Current conformance status (16 December 2026)
 
-Both sessions pass the 151 frozen regression instances on unpublished .91. In the 41-instance review, .91 matches 23 at the Unix epoch and 1 January 2001 UTC, and 24 at 1 January 2026 UTC. Only assert_034 differs by date. All three runs retain 17 Unsupported. Signed beta.11 matches four. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+Both sessions pass the 151 frozen regression instances on unpublished .92. In the 41-instance review, .92 matches 25 at the Unix epoch and 1 January 2001 UTC, and 26 at 1 January 2026 UTC. Only assert_034 differs by date. All three runs retain 15 Unsupported. Signed beta.11 matches four. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
 
 The local candidate matches the original `open009`, `open006` and
 `open016` pairs, the original `assert012` negative case, the original

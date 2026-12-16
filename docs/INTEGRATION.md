@@ -1,3 +1,7 @@
+## Attribute keys on repeated simple content - 16 December 2026
+
+Unpublished .92 accepts the bounded Id/id022 pattern for string or Name keys on repeated string-content rows. An absent reference is allowed. A present list must contain exactly one value matching a key in the same document. Forward references work. Duplicate keys fail after datatype normalization. Unbounded declarations retain a 16-row assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
+
 ## Interleaved groups and skip namespace unions - 16 December 2026
 
 Unpublished .91 allows unrestricted lax interleave on both types in the supported all-group extension. For a repeated local sequence with an enumerated skip wildcard, an empty extension with a negative skip wildcard accepts the union of their namespaces. A reachable declared xs:int still rejects invalid integers. Skipped children must be text-only leaves and the sequence accepts at most 16 children per assessment. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
