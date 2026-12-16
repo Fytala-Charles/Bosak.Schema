@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -40,9 +41,9 @@ internal sealed partial class NativeDecimalSchema
     internal NativeDecimalSchema? PositiveRecordPlan => numericRecords?.Positive;
     internal NativeDecimalSchema? ZeroRecordPlan => numericRecords?.Zero;
 
-    private static readonly Regex NumericRecordTest = new(
+    private static readonly Lazy<Regex> NumericRecordTest = new(static () => new Regex(
         """\A@(?<name>[A-Za-z_][A-Za-z0-9._-]*)\s*(?:=\s*0|<\s*(?<upper>[1-9][0-9]*)\s+and\s+@(?<other>[A-Za-z_][A-Za-z0-9._-]*)\s*>\s*0)\z""",
-        RegexOptions.NonBacktracking | RegexOptions.CultureInvariant);
+        RegexOptions.NonBacktracking | RegexOptions.CultureInvariant));
 
     private static NumericRecordSource? FindNumericRecords(XElement schema, XElement[] declarations,
         Dictionary<XName, XElement> definitions, string defaultForm, string attributeForm)
@@ -112,7 +113,7 @@ internal sealed partial class NativeDecimalSchema
                 Require(alternative.Name == Xs + "alternative" && Elements(alternative).Count == 0 &&
                     alternative.Attribute("type") is not null && test.Length <= 256,
                     "Expected a named numeric alternative.", NativeDecimalUnsupportedReason.AssertionGrammar);
-                var match = NumericRecordTest.Match(test.Trim());
+                var match = NumericRecordTest.Value.Match(test.Trim());
                 var branch = resolve(ResolveTypeName(alternative));
                 Require(match.Success && match.Groups["name"].Value == selector.LocalName &&
                     ReferenceEquals(branch.Root.Type.DerivationBase, fallback.Root.Type),

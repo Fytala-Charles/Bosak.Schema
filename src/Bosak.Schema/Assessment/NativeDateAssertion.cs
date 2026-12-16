@@ -14,6 +14,7 @@
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Preserve typed dates when the comparison explicitly constructs a date.                   |
 //                      | Charles Korthout | 0.3   | 15-12-2026     | Compare typed dates strictly against the assessment date.                               |
+//                      | Charles Korthout | 0.4   | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Text.RegularExpressions;
@@ -28,22 +29,24 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
     private const string Space = @"[ \r\n\t]*";
     private const string Gap = @"[ \r\n\t]+";
     private const RegexOptions Options = RegexOptions.NonBacktracking | RegexOptions.CultureInvariant;
-    private static readonly Regex Castability = new(
-        @"\A(?<operand>\$value|\.)" + Gap + "castable" + Gap + "as" + Gap + "(?<prefix>" + Prefix + @"):date\z", Options);
-    private static readonly Regex CurrentComparison = new(
-        @"\A\$value" + Gap + "(?<op>lt|gt)" + Gap + "current-date" + Space + @"\(" + Space + @"\)\z", Options);
-    private static readonly Regex Comparison = new(
+    private static readonly Lazy<Regex> Castability = new(static () => new Regex(
+        @"\A(?<operand>\$value|\.)" + Gap + "castable" + Gap + "as" + Gap + "(?<prefix>" + Prefix + @"):date\z", Options));
+    private static readonly Lazy<Regex> CurrentComparison = new(static () => new Regex(
+        @"\A\$value" + Gap + "(?<op>lt|gt)" + Gap + "current-date" + Space + @"\(" + Space + @"\)\z", Options));
+    private static readonly Lazy<Regex> Comparison = new(static () => new Regex(
         @"\A(?<left>\$value|(?<constructor>" + Prefix + "):date" + Space + @"\(" + Space +
         @"(?:\$value|(?<invalid>concat" + Space + @"\(" + Space + "string" + Space + @"\(" + Space + @"\$value" + Space +
         @"\)" + Space + "," + Space + """(?:'[!?#]+'|"[!?#]+")""" + Space + @"\)))" + Space + @"\))" +
         Gap + "(?<op>lt|le|gt|ge|eq|ne)" + Gap + "(?<prefix>" + Prefix + "):date" + Space +
-        @"\(" + Space + """(?:'(?<date>[^']*)'|"(?<date>[^"]*)")""" + Space + @"\)\z", Options);
+        @"\(" + Space + """(?:'(?<date>[^']*)'|"(?<date>[^"]*)")""" + Space + @"\)\z", Options));
 
     private static Match Parse(string expression)
     {
+        // Both productions require a prefixed date type or constructor.
+        if (!expression.Contains(":date", StringComparison.Ordinal)) return Match.Empty;
         var test = expression.Trim(' ', '\t', '\r', '\n');
-        var cast = Castability.Match(test);
-        return cast.Success ? cast : Comparison.Match(test);
+        var cast = Castability.Value.Match(test);
+        return cast.Success ? cast : Comparison.Value.Match(test);
     }
 
     internal static void ValidateOriginalBindings(XElement facet)
@@ -68,7 +71,7 @@ internal sealed class NativeDateAssertion(string operation, XPathDateTime litera
             throw new NativeProfileException(NativeOutcome.Invalid, "Date assertion test required.");
         NativeDecimalSchema.Require(test.Length <= 512, "Date assertion expression capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);
-        var current = CurrentComparison.Match(test.Trim(' ', '\t', '\r', '\n'));
+        var current = CurrentComparison.Value.Match(test.Trim(' ', '\t', '\r', '\n'));
         if (current.Success) return new(current.Groups["op"].Value, useCurrentDate: true);
         var match = Parse(test);
         NativeDecimalSchema.Require(match.Success, "Unsupported date assertion expression.",

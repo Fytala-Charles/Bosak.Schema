@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-Reviewed commit `8d4c4fe1eefa467d1b8e6e78696bee7fa1dc8348` on `feature/inline-lax-suffix`. The [release review](schema-rc-readiness/audit-97/README.md) recommends a reviewed beta before an RC. Keep schema expansion paused. The local rebuild retained all 34,802 source and 32,376 package tests. The new 196-case review has 65 matches and 131 Unsupported. Next profile memory and review the compiler changes against representative XSLT consumers. Keep the two unpublished .97 packages separate. No merge or publication.
+Local .98 on `feature/inline-lax-suffix` defers specialized pattern initialization. The [memory review](schema-rc-readiness/audit-97/profile/README.md) covers the branch based on `6219a44e48ff5279fec3a14b07264f39fb42d3fa`. All 34,803 source tests and 32,377 overlapping package tests pass. Both published cohorts and all 196 independent verdicts are unchanged. Keep new features paused through beta.12 qualification. The .98 package is for local comparison only.
 
 ## Independent review checkpoint
 

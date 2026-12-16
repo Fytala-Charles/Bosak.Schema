@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.9   | 14-12-2026     | Allow an explicitly bound equality threshold for recursive assertion owners.            |
 //                      | Charles Korthout | 0.10  | 14-12-2026     | Compare an implicit required attribute to an integer using double conversion.            |
 //                      | Charles Korthout | 0.11  | 15-12-2026     | Bind literal flag values and zero or positive child counts in derived assertions.        |
+//                      | Charles Korthout | 0.12  | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -101,12 +102,12 @@ internal sealed class NativeStructuralAssertion
 internal sealed partial class NativeDecimalSchema
 {
     private sealed record NumericAttributeAssertion(XName Attribute, int Threshold, int? Numerator = null);
-    private static readonly Regex AttributeComparisonPattern = new(
+    private static readonly Lazy<Regex> AttributeComparisonPattern = new(static () => new Regex(
         """\A[ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
-    private static readonly Regex AttributeDivisionPattern = new(
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+    private static readonly Lazy<Regex> AttributeDivisionPattern = new(static () => new Regex(
         """\A[ \t\r\n]*(?<numerator>[0-9]{1,6})[ \t\r\n]+div[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):integer[ \t\r\n]*\([ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*\)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
     private NumericAttributeAssertion? numericAttributeAssertion;
     private sealed record InnerAssertions(XName Container, XName Leaf, bool Count, bool Preceding);
     private InnerAssertions? boundedInnerAssertions { get; init; }
@@ -115,11 +116,11 @@ internal sealed partial class NativeDecimalSchema
         string? Conditional = null, string? Alternate = null, bool RequireChild = false);
 
     private const string FlagLiteral = """(?:'(?:[^']|'')*'|"(?:[^"]|"")*")""";
-    private static readonly Regex ConditionalCountPattern = new(
+    private static readonly Lazy<Regex> ConditionalCountPattern = new(static () => new Regex(
         @"\A[ \t\r\n]*\([ \t\r\n]*@(?<first>" + AssertionLocalName + @")[ \t\r\n]*=[ \t\r\n]*(?<conditional>" + FlagLiteral +
         @")[ \t\r\n]+and[ \t\r\n]+count[ \t\r\n]*\([ \t\r\n]*\./(?<child>" + AssertionLocalName + @")[ \t\r\n]*\)[ \t\r\n]+(?<op>eq|gt)[ \t\r\n]+0[ \t\r\n]*\)" +
         @"[ \t\r\n]+or[ \t\r\n]+\([ \t\r\n]*@(?<second>" + AssertionLocalName + @")[ \t\r\n]*=[ \t\r\n]*(?<alternate>" + FlagLiteral + @")[ \t\r\n]*\)[ \t\r\n]*\z",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
     private ImmutableArray<FiniteSequenceAssertion> finiteSequenceAssertions = [];
 
@@ -134,7 +135,7 @@ internal sealed partial class NativeDecimalSchema
             AssertionNamespace(assertion, targetNamespace, defaultNamespace).Length == 0,
             "Finite sequence assertion requires an empty default namespace and no children.",
             NativeDecimalUnsupportedReason.AssertionGrammar);
-        if (!isBase && ConditionalCountPattern.Match(expression) is { Success: true } match)
+        if (!isBase && ConditionalCountPattern.Value.Match(expression) is { Success: true } match)
         {
             Require(match.Groups["first"].Value == attribute.Name && match.Groups["second"].Value == attribute.Name &&
                 match.Groups["child"].Value == particle.Name,
@@ -214,16 +215,16 @@ internal sealed partial class NativeDecimalSchema
     }
 
     private bool rootDateCastability { get; init; }
-    private static readonly Regex RootDateCastabilityPattern = new(
+    private static readonly Lazy<Regex> RootDateCastabilityPattern = new(static () => new Regex(
         """\A[ \t\r\n]*\.[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):date[ \t\r\n]*\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
     private static void CompileRootDateCastability(XElement assertion)
     {
         Attributes(assertion, "test");
         var expression = (string?)assertion.Attribute("test") ?? "";
         Require(expression.Length <= 512, "Date assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-        var match = RootDateCastabilityPattern.Match(expression);
+        var match = RootDateCastabilityPattern.Value.Match(expression);
         Require(Elements(assertion).Count == 0 && match.Success &&
             assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs,
             "Root date castability assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
@@ -234,7 +235,7 @@ internal sealed partial class NativeDecimalSchema
         Attributes(assertion, "test");
         var expression = (string?)assertion.Attribute("test") ?? "";
         Require(expression.Length <= 512, "Attribute assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-        var comparison = AttributeComparisonPattern.Match(expression);
+        var comparison = AttributeComparisonPattern.Value.Match(expression);
         if (comparison.Success)
         {
             Require(Elements(assertion).Count == 0 && comparison.Groups["attribute"].Value == requiredUse.Name,
@@ -242,7 +243,7 @@ internal sealed partial class NativeDecimalSchema
             return new NumericAttributeAssertion(requiredUse.ExpandedName,
                 int.Parse(comparison.Groups["threshold"].Value, NumberStyles.None, CultureInfo.InvariantCulture));
         }
-        var match = AttributeDivisionPattern.Match(expression);
+        var match = AttributeDivisionPattern.Value.Match(expression);
         Require(Elements(assertion).Count == 0 && match.Success &&
             assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs &&
             match.Groups["attribute"].Value == requiredUse.Name,

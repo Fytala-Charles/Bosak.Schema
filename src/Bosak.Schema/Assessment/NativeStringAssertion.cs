@@ -17,6 +17,7 @@
 //                      | Charles Korthout | 0.4   | 15-12-2026     | Check absent-context paths and prefix exclusions with codepoint length.                  |
 //                      | Charles Korthout | 0.5   | 15-12-2026     | Evaluate strict codepoint length bounds and suffix exclusions with an upper bound.       |
 //                      | Charles Korthout | 0.6   | 15-12-2026     | Resolve unprefixed cast targets in the effective XPath default namespace.                |
+//                      | Charles Korthout | 0.7   | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -27,9 +28,9 @@ namespace Bosak.Schema;
 
 internal sealed class NativeStringAssertion(string literal, bool normalize, bool suffix, bool negate)
 {
-    private static readonly Regex AbsoluteComparison = new(
+    private static readonly Lazy<Regex> AbsoluteComparison = new(static () => new Regex(
         """\A[ \t\r\n]*/[ \t\r\n]*[A-Za-z_][A-Za-z0-9._-]*[ \t\r\n]*=[ \t\r\n]*(?:'[^']*'|"[^"]*")[ \t\r\n]*\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
     private bool MissingContext { get; init; }
     private int? ExclusiveMinimum { get; init; }
     private int? MaxLength { get; init; }
@@ -64,7 +65,7 @@ internal sealed class NativeStringAssertion(string literal, bool normalize, bool
 
         Need(!castabilityOnly);
         // A simple assertion has no context item, even if the instance has a matching root.
-        if (AbsoluteComparison.IsMatch(expression))
+        if (expression.Contains('/') && AbsoluteComparison.Value.IsMatch(expression))
             return new("", false, false, false) { MissingContext = true };
         var tokens = NativeAssertionLexer.Tokenize(expression);
         int position = 0;

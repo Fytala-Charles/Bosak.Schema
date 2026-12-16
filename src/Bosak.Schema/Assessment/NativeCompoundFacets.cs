@@ -21,6 +21,7 @@
 //                      | Charles Korthout | 0.7   | 02-12-2026     | Report inherited facet presence for union membership checks                              |
 //                      | Charles Korthout | 0.8   | 15-12-2026     | Evaluate digit prefixes against the typed year of date and dateTime union members.       |
 //                      | Charles Korthout | 0.9   | 15-12-2026     | Check distinct typed integers per list and accept inert Saxon message metadata.          |
+//                      | Charles Korthout | 0.10  | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Globalization;
@@ -35,9 +36,9 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
     ImmutableArray<NativeElementState> enumeration, ImmutableArray<NativePattern> patterns)
 {
     private static readonly XNamespace Xs = "http://www.w3.org/2001/XMLSchema";
-    private static readonly Regex YearTest = new(
+    private static readonly Lazy<Regex> YearTest = new(static () => new Regex(
         """\A[ \t\r\n]*starts-with[ \t\r\n]*\([ \t\r\n]*string[ \t\r\n]*\([ \t\r\n]*\$value[ \t\r\n]*\)[ \t\r\n]*,[ \t\r\n]*(?:'(?<year>[0-9]{1,4})'|"(?<year>[0-9]{1,4})")[ \t\r\n]*\)[ \t\r\n]*\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
     private static readonly ImmutableArray<NativeAssertionLexer.Token> DistinctIntegerTest =
         NativeAssertionLexer.Tokenize("count($value) eq count(distinct-values($value))").ToImmutableArray();
     private static readonly XName SaxonMessage = XName.Get("message", "http://saxon.sf.net/");
@@ -87,7 +88,7 @@ internal sealed class NativeCompoundFacets(NativeCompoundFacets? parent, int? le
                 var expression = (string?)facet.Attribute("test") ?? "";
                 NativeDecimalSchema.Require(expression.Length <= 512, "Union assertion exceeds capacity.",
                     NativeDecimalUnsupportedReason.RepresentationCapacity);
-                var match = YearTest.Match(expression);
+                var match = YearTest.Value.Match(expression);
                 NativeDecimalSchema.Require(match.Success, "Expected a year prefix on the typed temporal value.",
                     NativeDecimalUnsupportedReason.AssertionGrammar);
                 yearPrefix = match.Groups["year"].Value;

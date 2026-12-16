@@ -181,6 +181,7 @@
 //                      | Charles Korthout | 1.140 | 15-12-2026     | Share the episode date across attribute assertions and date facets.                     |
 //                      | Charles Korthout | 1.141 | 15-12-2026     | Assess temporal alternatives at document roots.                                         |
 //                      | Charles Korthout | 1.142 | 16-12-2026     | Retain the inheritable flag on admitted global attribute references.                    |
+//                      | Charles Korthout | 1.143 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -680,7 +681,7 @@ internal sealed partial class NativeDecimalSchema
                 continue;
             }
             if (stringType is not null && expression!.Length <= 512 && !hasStrictSuffix &&
-                StringCallPattern.Match(expression) is { Success: true } call)
+                expression.Contains('(') && StringCallPattern.Value.Match(expression) is { Success: true } call)
             {
                 var quoted = call.Groups["literal"].Value;
                 var delimiter = quoted[0].ToString();
@@ -1473,11 +1474,11 @@ internal sealed partial class NativeDecimalSchema
 
     private const string AssertionLiteral = """(?<literal>'(?:[^']|'')*'|"(?:[^"]|"")*")""";
     private const string AssertionLocalName = @"[A-Za-z_][A-Za-z0-9._-]*";
-    private static readonly Regex StringCallPattern = new(
+    private static readonly Lazy<Regex> StringCallPattern = new(static () => new Regex(
         @"\A[ \t\r\n]*(?:string[ \t\r\n]*\([ \t\r\n]*(?<child>(?:" + AssertionLocalName + ":)?" + AssertionLocalName +
         @")[ \t\r\n]*\)[ \t\r\n]*=[ \t\r\n]*" + AssertionLiteral +
         @"|starts-with[ \t\r\n]*\([ \t\r\n]*@(?<attribute>" + AssertionLocalName + @")[ \t\r\n]*,[ \t\r\n]*" + AssertionLiteral + @"[ \t\r\n]*\))[ \t\r\n]*\z",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
     private static string AssertionNamespace(XElement element, string targetNamespace, string inherited)
     {

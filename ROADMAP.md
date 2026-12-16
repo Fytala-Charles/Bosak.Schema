@@ -11,7 +11,7 @@ Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actua
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Keep new Schema features paused for the [release-readiness review](docs/schema-rc-readiness/audit-97/README.md). Review the compiler changes, profile memory and qualify a fresh beta before considering an RC. Use XSLT consumer cases to prioritize further work.
+2. Keep new Schema features paused for the [release-readiness review](docs/schema-rc-readiness/audit-97/README.md). The [compiler memory review](docs/schema-rc-readiness/audit-97/profile/README.md) reduced startup overhead. Qualify a fresh beta before considering an RC. Use XSLT consumer cases to prioritize further work.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 

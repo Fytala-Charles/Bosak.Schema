@@ -1,0 +1,296 @@
+{
+  "shared": {
+    "request": "8abfd6daacf3f73802d194e93f140fa0315862774c83022fb666d33c04106e6c",
+    "copies": 1,
+    "rows": 61,
+    "stats": {
+      "beta11": {
+        "medianMs": 442.0,
+        "medianPeakBytes": 71974912.0
+      },
+      "reviewed": {
+        "medianMs": 572.5,
+        "medianPeakBytes": 89753600.0
+      },
+      "profile-after": {
+        "medianMs": 491.5,
+        "medianPeakBytes": 73811968.0
+      }
+    },
+    "runs": [
+      {
+        "Lane": "beta11",
+        "Round": 0,
+        "WallMs": 471,
+        "PeakBytes": 68390912
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 0,
+        "WallMs": 540,
+        "PeakBytes": 89903104
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 0,
+        "WallMs": 452,
+        "PeakBytes": 72650752
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 1,
+        "WallMs": 566,
+        "PeakBytes": 88408064
+      },
+      {
+        "Lane": "beta11",
+        "Round": 1,
+        "WallMs": 420,
+        "PeakBytes": 67301376
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 1,
+        "WallMs": 475,
+        "PeakBytes": 78331904
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 2,
+        "WallMs": 493,
+        "PeakBytes": 72781824
+      },
+      {
+        "Lane": "beta11",
+        "Round": 2,
+        "WallMs": 417,
+        "PeakBytes": 67002368
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 2,
+        "WallMs": 579,
+        "PeakBytes": 89903104
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 3,
+        "WallMs": 508,
+        "PeakBytes": 78585856
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 3,
+        "WallMs": 708,
+        "PeakBytes": 90451968
+      },
+      {
+        "Lane": "beta11",
+        "Round": 3,
+        "WallMs": 486,
+        "PeakBytes": 73150464
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 4,
+        "WallMs": 531,
+        "PeakBytes": 89604096
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 4,
+        "WallMs": 490,
+        "PeakBytes": 72728576
+      },
+      {
+        "Lane": "beta11",
+        "Round": 4,
+        "WallMs": 455,
+        "PeakBytes": 72560640
+      },
+      {
+        "Lane": "beta11",
+        "Round": 5,
+        "WallMs": 450,
+        "PeakBytes": 71569408
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 5,
+        "WallMs": 531,
+        "PeakBytes": 74747904
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 5,
+        "WallMs": 508,
+        "PeakBytes": 90611712
+      },
+      {
+        "Lane": "beta11",
+        "Round": 6,
+        "WallMs": 434,
+        "PeakBytes": 72380416
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 6,
+        "WallMs": 601,
+        "PeakBytes": 88190976
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 6,
+        "WallMs": 481,
+        "PeakBytes": 72876032
+      }
+    ]
+  },
+  "batch": {
+    "request": "c41e78a2a2c2bfcaefb309c0fb71289bd8c52cd4721e3a4e178b12dc2fd4a3af",
+    "copies": 20,
+    "rows": 1220,
+    "stats": {
+      "beta11": {
+        "medianMs": 1277.0,
+        "medianPeakBytes": 87230464.0
+      },
+      "reviewed": {
+        "medianMs": 1479.5,
+        "medianPeakBytes": 107020288.0
+      },
+      "profile-after": {
+        "medianMs": 1411.0,
+        "medianPeakBytes": 91799552.0
+      }
+    },
+    "runs": [
+      {
+        "Lane": "beta11",
+        "Round": 0,
+        "WallMs": 1261,
+        "PeakBytes": 86462464
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 0,
+        "WallMs": 1563,
+        "PeakBytes": 106573824
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 0,
+        "WallMs": 1305,
+        "PeakBytes": 91496448
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 1,
+        "WallMs": 1458,
+        "PeakBytes": 106545152
+      },
+      {
+        "Lane": "beta11",
+        "Round": 1,
+        "WallMs": 1407,
+        "PeakBytes": 86020096
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 1,
+        "WallMs": 1627,
+        "PeakBytes": 91545600
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 2,
+        "WallMs": 1308,
+        "PeakBytes": 91754496
+      },
+      {
+        "Lane": "beta11",
+        "Round": 2,
+        "WallMs": 1238,
+        "PeakBytes": 86495232
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 2,
+        "WallMs": 1446,
+        "PeakBytes": 106336256
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 3,
+        "WallMs": 1327,
+        "PeakBytes": 92680192
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 3,
+        "WallMs": 1339,
+        "PeakBytes": 107171840
+      },
+      {
+        "Lane": "beta11",
+        "Round": 3,
+        "WallMs": 1461,
+        "PeakBytes": 88133632
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 4,
+        "WallMs": 1535,
+        "PeakBytes": 106868736
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 4,
+        "WallMs": 1536,
+        "PeakBytes": 91230208
+      },
+      {
+        "Lane": "beta11",
+        "Round": 4,
+        "WallMs": 1244,
+        "PeakBytes": 88297472
+      },
+      {
+        "Lane": "beta11",
+        "Round": 5,
+        "WallMs": 1310,
+        "PeakBytes": 87965696
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 5,
+        "WallMs": 1495,
+        "PeakBytes": 91844608
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 5,
+        "WallMs": 1553,
+        "PeakBytes": 107421696
+      },
+      {
+        "Lane": "beta11",
+        "Round": 6,
+        "WallMs": 1193,
+        "PeakBytes": 86269952
+      },
+      {
+        "Lane": "reviewed",
+        "Round": 6,
+        "WallMs": 1501,
+        "PeakBytes": 107466752
+      },
+      {
+        "Lane": "profile-after",
+        "Round": 6,
+        "WallMs": 1323,
+        "PeakBytes": 92991488
+      }
+    ]
+  }
+}

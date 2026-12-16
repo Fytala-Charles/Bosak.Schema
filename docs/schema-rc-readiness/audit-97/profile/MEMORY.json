@@ -1,0 +1,319 @@
+{
+  "version": "0.56.0-beta.11.98",
+  "profileSha256": "dc4217974cb81690574c1f4710193aea53be5cf74b36171ff070b21571b7cd2e",
+  "optimizedSchemaSha256": "ab002c65f535c5c5de229311c0b5a2f665192fe1b01c8665741f40f044201f3c",
+  "scenarios": {
+    "trivial": {
+      "requestSha256": "051a787ce6ba69b077c23b259db617bdb747b43664ca0c103989d7e5a23d1fb9",
+      "runs": 3,
+      "medians": {
+        "beta11": {
+          "baseline": {
+            "live": 321064,
+            "allocated": 0,
+            "pairs": 0,
+            "documents": 0
+          },
+          "compile": {
+            "live": 1852000,
+            "allocated": 2721424,
+            "pairs": 1,
+            "documents": 0
+          },
+          "first": {
+            "live": 1853720,
+            "allocated": 54816,
+            "pairs": 1,
+            "documents": 0
+          },
+          "reuse20": {
+            "live": 1853960,
+            "allocated": 1063360,
+            "pairs": 1,
+            "documents": 0
+          },
+          "retain": {
+            "live": 1856368,
+            "allocated": 53184,
+            "pairs": 1,
+            "documents": 1
+          },
+          "dispose": {
+            "live": 1804752,
+            "allocated": 968,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile20": {
+            "live": 1804968,
+            "allocated": 4408408,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile40": {
+            "live": 1805136,
+            "allocated": 4408408,
+            "pairs": 0,
+            "documents": 0
+          }
+        },
+        "reviewed": {
+          "baseline": {
+            "live": 321120,
+            "allocated": 0,
+            "pairs": 0,
+            "documents": 0
+          },
+          "compile": {
+            "live": 7952480,
+            "allocated": 13460048,
+            "pairs": 1,
+            "documents": 0
+          },
+          "first": {
+            "live": 7957024,
+            "allocated": 55112,
+            "pairs": 1,
+            "documents": 0
+          },
+          "reuse20": {
+            "live": 7957264,
+            "allocated": 1065600,
+            "pairs": 1,
+            "documents": 0
+          },
+          "retain": {
+            "live": 7959672,
+            "allocated": 53296,
+            "pairs": 1,
+            "documents": 1
+          },
+          "dispose": {
+            "live": 7907576,
+            "allocated": 968,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile20": {
+            "live": 7907792,
+            "allocated": 4474968,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile40": {
+            "live": 7907960,
+            "allocated": 4474968,
+            "pairs": 0,
+            "documents": 0
+          }
+        },
+        "after": {
+          "baseline": {
+            "live": 321040,
+            "allocated": 0,
+            "pairs": 0,
+            "documents": 0
+          },
+          "compile": {
+            "live": 1852112,
+            "allocated": 2720816,
+            "pairs": 1,
+            "documents": 0
+          },
+          "first": {
+            "live": 1853832,
+            "allocated": 54928,
+            "pairs": 1,
+            "documents": 0
+          },
+          "reuse20": {
+            "live": 1854072,
+            "allocated": 1065600,
+            "pairs": 1,
+            "documents": 0
+          },
+          "retain": {
+            "live": 1856480,
+            "allocated": 53296,
+            "pairs": 1,
+            "documents": 1
+          },
+          "dispose": {
+            "live": 1804384,
+            "allocated": 968,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile20": {
+            "live": 1804600,
+            "allocated": 4474968,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile40": {
+            "live": 1804768,
+            "allocated": 4474968,
+            "pairs": 0,
+            "documents": 0
+          }
+        }
+      }
+    },
+    "shared": {
+      "requestSha256": "8abfd6daacf3f73802d194e93f140fa0315862774c83022fb666d33c04106e6c",
+      "runs": 3,
+      "medians": {
+        "beta11": {
+          "baseline": {
+            "live": 636560,
+            "allocated": 0,
+            "pairs": 0,
+            "documents": 0
+          },
+          "compile": {
+            "live": 9429928,
+            "allocated": 26310736,
+            "pairs": 58,
+            "documents": 0
+          },
+          "first": {
+            "live": 10055352,
+            "allocated": 5216568,
+            "pairs": 58,
+            "documents": 0
+          },
+          "reuse20": {
+            "live": 10055520,
+            "allocated": 83720280,
+            "pairs": 58,
+            "documents": 0
+          },
+          "retain": {
+            "live": 10245608,
+            "allocated": 4187328,
+            "pairs": 58,
+            "documents": 38
+          },
+          "dispose": {
+            "live": 6974096,
+            "allocated": 41664,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile20": {
+            "live": 6974904,
+            "allocated": 326753848,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile40": {
+            "live": 6975072,
+            "allocated": 326754392,
+            "pairs": 0,
+            "documents": 0
+          }
+        },
+        "reviewed": {
+          "baseline": {
+            "live": 636616,
+            "allocated": 0,
+            "pairs": 0,
+            "documents": 0
+          },
+          "compile": {
+            "live": 20289320,
+            "allocated": 45676080,
+            "pairs": 58,
+            "documents": 0
+          },
+          "first": {
+            "live": 20914720,
+            "allocated": 5226272,
+            "pairs": 58,
+            "documents": 0
+          },
+          "reuse20": {
+            "live": 20914888,
+            "allocated": 83916120,
+            "pairs": 58,
+            "documents": 0
+          },
+          "retain": {
+            "live": 21104976,
+            "allocated": 4197120,
+            "pairs": 58,
+            "documents": 38
+          },
+          "dispose": {
+            "live": 17800568,
+            "allocated": 41664,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile20": {
+            "live": 17801376,
+            "allocated": 334890504,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile40": {
+            "live": 17826112,
+            "allocated": 334951456,
+            "pairs": 0,
+            "documents": 0
+          }
+        },
+        "after": {
+          "baseline": {
+            "live": 636536,
+            "allocated": 0,
+            "pairs": 0,
+            "documents": 0
+          },
+          "compile": {
+            "live": 9467552,
+            "allocated": 26720016,
+            "pairs": 58,
+            "documents": 0
+          },
+          "first": {
+            "live": 10092888,
+            "allocated": 5226272,
+            "pairs": 58,
+            "documents": 0
+          },
+          "reuse20": {
+            "live": 10093056,
+            "allocated": 83916120,
+            "pairs": 58,
+            "documents": 0
+          },
+          "retain": {
+            "live": 10283144,
+            "allocated": 4197120,
+            "pairs": 58,
+            "documents": 38
+          },
+          "dispose": {
+            "live": 6978736,
+            "allocated": 41664,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile20": {
+            "live": 6979544,
+            "allocated": 334886024,
+            "pairs": 0,
+            "documents": 0
+          },
+          "recompile40": {
+            "live": 6979744,
+            "allocated": 334910648,
+            "pairs": 0,
+            "documents": 0
+          }
+        }
+      }
+    }
+  }
+}

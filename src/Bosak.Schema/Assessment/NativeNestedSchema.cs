@@ -261,6 +261,7 @@
 //                      | Charles Korthout | 0.245 | 16-12-2026     | Share a bounded child budget across repeated identity rows.                             |
 //                      | Charles Korthout | 0.246 | 16-12-2026     | Route a single global row with a nested attribute selector to string binding.           |
 //                      | Charles Korthout | 0.247 | 16-12-2026     | Compile mixed string leaves and apply a single attribute extension on nested rows.      |
+//                      | Charles Korthout | 0.248 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -307,9 +308,9 @@ internal sealed partial class NativeDecimalSchema
         return "(?:" + constructor + "|" + cast + ")";
     }
 
-    private static readonly Regex NumericConstructorTest = new(
+    private static readonly Lazy<Regex> NumericConstructorTest = new(static () => new Regex(
         @"\A[ \t\r\n]*" + NumericOperandPattern("left") + @"[ \t\r\n]*(?<operator>[>=])[ \t\r\n]*" +
-        NumericOperandPattern("right") + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        NumericOperandPattern("right") + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
     private bool presenceAlternatives;
     private bool repeatedAnySequence;
@@ -2736,7 +2737,7 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(branch, "test", "type");
                 var test = (string?)branch.Attribute("test") ?? "";
                 Require(test.Length <= 256, "Constructor test capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
-                var match = NumericConstructorTest.Match(test);
+                var match = NumericConstructorTest.Value.Match(test);
                 Require(match.Success && match.Groups["operator"].Value == op,
                     "Expected ordered numeric attribute comparisons.", NativeDecimalUnsupportedReason.AssertionGrammar);
                 var kind = ResolveTypeQName(branch, match.Groups["leftType"].Value);

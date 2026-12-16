@@ -1,3 +1,7 @@
+## Compiler initialization - 16 December 2026
+
+Specialized assertion and numeric-record patterns initialize on first use and share thread-safe matchers. Required literal checks skip unrelated grammars. The [memory review](schema-rc-readiness/audit-97/profile/README.md) compares compilation, session reuse, node retention and disposal.
+
 ## Mixed text and extended attributes - 16 December 2026
 
 For a named leaf with mixed text and no child particles, the string table can apply one attribute extension. The provider registers inherited and added attributes before assessment. An instance override changes the governing type while preserving the original element declaration and inherited attribute identity. The row budget counts both mixed text and the key value. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)

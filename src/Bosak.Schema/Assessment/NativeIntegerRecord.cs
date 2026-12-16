@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -25,9 +26,9 @@ internal sealed partial class NativeDecimalSchema
     private sealed record ConditionalEquality(XName Attribute, string Value, ImmutableArray<(int Left, int Right)> Pairs);
     private ImmutableArray<ConditionalEquality> conditionalEqualities = [];
 
-    private static readonly Regex ConditionalFields = new(
+    private static readonly Lazy<Regex> ConditionalFields = new(static () => new Regex(
         """\Aif\s*\((?<condition>[^()]+)\)\s*then\s*\((?<fields>[^()]+)\)\s*else\s+true\(\)\z""",
-        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
 
     private static bool PositiveField(XElement field) =>
         field.Name == Xs + "element" && field.Attribute("type") is not null &&
@@ -56,7 +57,7 @@ internal sealed partial class NativeDecimalSchema
         Require(assertion.Name == Xs + "assert" && Elements(assertion).Count == 0 && test.Length <= 512 &&
             AssertionNamespace(assertion, "", assertionNamespace).Length == 0,
             "Expected an unqualified conditional assertion.", NativeDecimalUnsupportedReason.AssertionGrammar);
-        var match = ConditionalFields.Match(test.Trim());
+        var match = ConditionalFields.Value.Match(test.Trim());
         Require(match.Success, "Expected a conditional with a true fallback.", NativeDecimalUnsupportedReason.AssertionGrammar);
         var literal = RecordLiteral(match.Groups["condition"].Value, selector);
         var comparisons = Collapse(match.Groups["fields"].Value).Split(" and ", StringSplitOptions.None);

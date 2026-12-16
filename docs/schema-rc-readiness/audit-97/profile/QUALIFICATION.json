@@ -1,0 +1,16 @@
+{
+  "archive": "Bosak.Schema.0.56.0-beta.11.98.nupkg",
+  "packageSha256": "c98c4d89f98a71d53be4611de597b954b14e6da27ae200f8886c497baaac5e33",
+  "dllSha256": "ab002c65f535c5c5de229311c0b5a2f665192fe1b01c8665741f40f044201f3c",
+  "coreVersion": "1.86.0",
+  "priorInventoryRetained": true,
+  "internal": 2426,
+  "public": 32377,
+  "package": 32377,
+  "internalNamesSha256": "7b5616860dacba1e019c590513f1a68175fd7bf7f321e00d73efebb54eb83bf6",
+  "publicNamesSha256": "f0d10711645478a707317c84921571cf8f8973964d398deffbbadf5d59866121",
+  "failed": 0,
+  "skipped": 0,
+  "releaseConfiguration": true,
+  "localOnly": true
+}

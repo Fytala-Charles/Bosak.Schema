@@ -1,0 +1,14 @@
+[
+  {
+    "rootUri": "https://example.test/a.xsd",
+    "documents": {
+      "https://example.test/a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"x\" type=\"xs:string\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "instance": "<x>a</x>",
+        "expected": "valid"
+      }
+    ]
+  }
+]

@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 15-12-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 15-12-2026     | Cover date type overrides, constructor bindings and timezone preservation.               |
+//                      | Charles Korthout | 0.3   | 16-12-2026     | Exercise concurrent comparison and castability pattern reuse.                           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Text.Json;
@@ -85,6 +86,24 @@ public sealed class DateAssertionTests
           <x:element name="d"><x:simpleType><x:restriction base="x:date">{tests}</x:restriction></x:simpleType></x:element>
         </x:schema>
         """;
+
+    /// <summary>Checks that parallel compilers keep date bindings and assessment results isolated.</summary>
+    [Fact]
+    public void ParallelDatePatterns()
+    {
+        Parallel.For(0, 12, i =>
+        {
+            var expression = (i % 3) switch
+            {
+                0 => "$value castable as x:date",
+                1 => "$value gt x:date('2010-01-01')",
+                _ => "$value lt current-date()"
+            };
+            var catalog = new Dictionary<string, string> { [Root] = Schema($"<x:assertion test=\"{expression}\"/>") };
+            var expected = i % 3 == 0 ? NativeSchemaOutcome.Valid : NativeSchemaOutcome.Invalid;
+            Assess(Root, catalog, "<d>2000-02-29</d>", expected, direct: i % 2 == 0);
+        });
+    }
 
     /// <summary>Checks each date comparison and the implicit timezone on either operand.</summary>
     /// <param name="test">Assertion expression.</param>
