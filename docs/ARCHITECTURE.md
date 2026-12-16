@@ -1,3 +1,219 @@
+## Compiler initialization - 16 December 2026
+
+Specialized assertion and numeric-record patterns initialize on first use and share thread-safe matchers. Required literal checks skip unrelated grammars. The [memory review](schema-rc-readiness/audit-97/profile/README.md) compares compilation, session reuse, node retention and disposal.
+
+## Mixed text and extended attributes - 16 December 2026
+
+For a named leaf with mixed text and no child particles, the string table can apply one attribute extension. The provider registers inherited and added attributes before assessment. An instance override changes the governing type while preserving the original element declaration and inherited attribute identity. The row budget counts both mixed text and the key value. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
+## Nested attribute selectors - 16 December 2026
+
+Catalog assembly recognizes a two-step local keyref selector. The compiler binds both names to the declared row and its singleton child. Assessment collects the string keys across all rows before checking the selected child attributes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+
+## Repeated child fields - 16 December 2026
+
+The paired identity compiler records whether a selected child has empty complex content. Assessment rejects that field when present and checks the number of matching nodes before comparing string values. Repeated child groups share one 16-element budget across source rows. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+
+## Named identity rows and substitution members - 16 December 2026
+
+The paired row compiler resolves a single direct substitution member to the same named type as its head. The sequence matcher counts both names against one particle. Assessment uses the actual declaration, and identity selectors retain the expanded name written in the selector. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
+
+## Paired identity constraints - 16 December 2026
+
+The paired identity compiler binds the target and keyref in a consistent order, validates the refer QName and retains the original particle order. The sequence evaluator counts each particle separately. A declared maximum takes precedence when it coincides with the assessment ceiling. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+
+## Attribute keys on repeated simple content - 16 December 2026
+
+The compiler binds the row selector and attribute fields to one local or global simple-content declaration. Assessment collects the typed keys in a document-local ordinal set, then checks the references. This permits forward references and preserves datatype whitespace handling. A present list must have one item to match an atomic key. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
+
+## Interleaved groups and skip namespace unions - 16 December 2026
+
+The all-group extension compiler accepts a lax interleaved base when the extension also uses unrestricted lax interleave. For a skip sequence extended with a negative wildcard, the compiler removes the namespaces admitted by the base from the exclusion set. The evaluator checks whether a later declared particle is reachable before skipping a child. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+
+## Inherited language and explicit open content - 16 December 2026
+
+Chapter selection reads a local attribute before consulting the immutable ancestor values. A referenced attribute use retains its inheritance flag and canonical declaration. Both catalog and direct compilation suppress a default suffix on explicitly closed sequences. An empty extension can retain the base particles, derivation link and lax interleave wildcard. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
+
+## Temporal simple-content alternatives - 15 December 2026
+
+The compiler resolves inline or named simple-content branches for each global declaration. A reference matches the actual declaration before testing the type attribute. This keeps the head and member timezone requirements independent and budgets one scalar and one attribute per occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+
+## Strict date comparisons and open-content restrictions - 15 December 2026
+
+Each assessment passes the fixed instant and implicit timezone through its validation budget. The date facet and attribute assertion paths share the same local calendar date and offset. A repeated sequence restriction may remove its suffix or narrow a fully optional open base to an empty element-only sequence with a contained wildcard. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
+## Repeated string rows and catalog extension - 15 December 2026
+
+A direct no-namespace catalog redefinition can retain one optional string particle from the private original type. Extension appends a distinct required string terminal. Named local rows can precede repeated global key owners. The field binder checks the required terminal and excludes the optional prefix. Empty key owners consume attribute capacity while the two string leaves use the scalar budget. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
+## Integer keys on qualified rows - 15 December 2026
+
+A single qualified owner can use a named table whose rows extend string with two optional integer attributes. The compiler binds each constraint to its row and attribute declarations. After structural assessment, the engine checks typed integer keys for duplicates and completeness before resolving references. This permits cycles and forward references within the owner. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
+## String keys in either particle order - 15 December 2026
+
+For two unbounded global element references, the compiler uses the local name of each selector to identify the particle whose field shape it must check. The selectors must address distinct particles. Assessment still compares expanded names and collects string keys before checking references, regardless of document order. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+
+## Mixed restrictions and derived all groups - 15 December 2026
+
+A mixed restriction can remove an entirely optional sequence while retaining a subset of the base wildcard namespaces. The assessment stores the aggregate string value and preserves text and element order. Direct and closed-catalog loading apply the default lax suffix independently to the enclosing sequence and derived integer xs:all group. Explicit open content on the base remains intact. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
+## Repeated sequences and derived suffix content - 15 December 2026
+
+The nested compiler retains the leading particle maximum in the named base. A restriction replaces the sequence with one required occurrence of the first declaration and checks wildcard namespace containment. An extension of a closed base appends a distinct optional child before processing the suffix. Declared and wildcard children share one 16-child assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
+## Attribute presence and integer casts - 15 December 2026
+
+The mixed type table binds the two attribute names and verifies that the conjunction selects the declared type. Single-attribute branches reuse the original attribute declarations while validating boolean or int content. The numeric table binds constructors and integer casts to the same ordered pair of attributes. It evaluates the pair once per child. A failed conversion makes both tests false. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
+## Assessment dates and attribute presence - 15 December 2026
+
+The provider passes the fixed episode timestamp and implicit timezone separately into assessment. The date assertion compares the supplied local midnight against the validated attribute date using the existing Gregorian day calculation. The implicit timezone applies only to unzoned attribute values. Simple-content presence checks test the original attribute node. The anyAtomicType extension keeps its declared base and exposes its text as untypedAtomic. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
+## Derived assertions and required skip wildcards - 15 December 2026
+
+Derived sequence assertions retain the base attribute check. The compiler binds both literal values and a direct child count comparison to the declared names. Required skip sequences retain descendant states in document order with untyped values. Only this owner can carry 63 skipped descendant values across five levels including the root. The existing 16-value lax limit remains. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
+
+## String and integer assertions - 15 December 2026
+
+The finite sequence compiler resolves the child in string(child) using the assertion namespace context. An empty selection produces an empty string. A prefix test reads the original unqualified attribute after normal attribute validation. The existing logical expression parser compares integer values exactly for a required string and integer pair. Each assertion must pass. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
+## Integer content and repeated type selection - 15 December 2026
+
+A named xs:int extension retains separate validators for its text and attribute. For repeated alternatives the compiler checks that all three branches reference the same required global string attribute. Assessment uses its lexical value on each child to select the first matching branch. An unmatched selector reaches xs:error. A failed conversion in a selected branch invalidates the element. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
+
+## Temporal and chapter defaults - 15 December 2026
+
+The temporal selector retains the original union declaration and reuses its gYearMonth member for an explicit default. Standalone and referenced elements share that default. The chapter selector checks a physical attribute before inherited context. If neither language branch matches, an explicit error default rejects the element and an omitted default retains its declared anyType under the bounded fallback profile. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
+## Cast namespaces and integer list assertions - 15 December 2026
+
+String assertion binding uses the effective XPath default namespace for unprefixed casts. Explicit prefixes resolve at the facet. A restricted integer list can compare its count with the count of distinct values. The validator uses a fresh set of exact integer values for each list and charges each visited item to the existing evaluation budget. A Saxon message annotation on this assertion has no effect on evaluation. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
+## Wildcard fields, string assertions and repeated interleave - 15 December 2026
+
+In a closed single-name table, the compiler resolves wildcard prefixes at the field and tests the resulting namespace against the row declaration. A foreign namespace yields no reference value. String assertion facets count Unicode code points and retain ancestor checks. For the bounded integer and date sequence, a reachable declared particle takes precedence over the local skip wildcard. After a declared date matches, later integer names are eligible for skip. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
+## Composite keys and scoped references - 15 December 2026
+
+The tuple validator compares two original string attribute values in field order. In a repeated choice, branches share one compiled sequence type. The validator checks the typed decimal attributes added for each branch occurrence in two passes, collecting keys before resolving references. Tables expire at the end of each occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
+## String keys and wildcard reference fields - 15 December 2026
+
+Repeated simple content binds each string value as a key and its optional attribute as a reference. The validator collects keys before checking references. A closed table with one possible child name can bind a wildcard field to that declaration and still checks that each row supplies at most one value. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
+## Numeric alternatives on nested attribute records - 15 December 2026
+
+The compiler binds a numeric selector to named restrictions for an empty parent or a required child sequence. The provider registers both branches before issuing facts. Each parent selects its own governing type, and its children retain the selected attribute declarations and original node paths. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
+## Conditional assertions on repeated integer records - 15 December 2026
+
+A named extension retains three required positive integer particles from its concrete base and adds a fourth. The compiler binds conditional equality checks to field positions. Assessment selects the type for each record and compares typed integer values after checking sequence order. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
+## Unconstrained simple content and floating alternatives - 15 December 2026
+
+Unconstrained anySimpleType retains its canonical component and projects preserved text as untypedAtomic. A simple content extension keeps its own governing type. Named floating restrictions share the inherited attribute and select the first matching lexical test separately for each occurrence. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
+## Inline alternatives on repeated records - 15 December 2026
+
+A lexical equality test on a local record attribute selects an anonymous extension for that occurrence. The branch retains the declared base type, inherited particle identities and attribute use. Assessment counts both inherited and appended leaves across all records against the shared value limit. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
+## Default suffixes on nested integer groups - 15 December 2026
+
+The compiler applies a default suffix separately to the enclosing sequence and its named unordered groups. An explicit strict suffix on an ordered group takes precedence. Assessment counts required integers and wildcard leaves across the sibling groups and enclosing suffix against one shared limit. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
+## Suffix inheritance and nested open content - 15 December 2026
+
+Sequence extension places the inherited lax suffix after the appended particle. Nested all extension counts inherited and added members together before accepting suffix content. The enclosing interleave default leaves an explicit strict suffix on a named integer sequence intact. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
+## Recursive groups, temporal assertions and interleave - 15 December 2026
+
+The recursive group binds the original head declaration and reuses the global owner for recursive occurrences. A date or dateTime union assertion checks the selected member's typed year after normalization. Inline all groups keep one occurrence count per declared name while processing disjoint lax elements in document order. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
+## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
+
+The parent assertion reads an already validated integer as an exact decimal with scale zero. A date attribute replacement binds through the original global reference and the repeated child keeps its anyType declaration. The Boolean selector retains the declared positiveInteger type and supplies the selected extension as the effective type. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
+## Date overrides, string assertions and float alternatives - 15 December 2026
+
+The catalog replaces a single matching named simple type before assertion compilation. A date cast on a typed date preserves its offset. The simple string evaluator counts Unicode codepoints and treats absolute paths as failures in the absent context. Nested selection binds both numeric comparisons to the same constructor type and attribute pair. The existing float parser supplies binary32 values. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Previous .61 regression review - 15 December 2026
+
+Public consumer tests exercise the same manifest expectations through both session types against source and package builds. Separate SHA-256 checks pin the requests and manifests for the 35-case and 43-case suites. The new exploratory sample stays outside these suites. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
+## Mixed content and XML group overrides - 15 December 2026
+
+The closed catalog resolves a shared XML attribute library from the entry and override target. It replaces the attribute group in the target context and retains XML declaration namespaces. The compiler expands acyclic model groups into disjoint sets of global names. Content assessment follows the original child order and owner paths. Recursive element references reuse their global declarations. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
+## Recursive ID group overrides - 15 December 2026
+
+A bounded recursive group replacement binds the required ID through the attribute group and the lax foreign wildcard on the owner. After content validation, each partially assessed owner and ancestor projects to anyType with its original string value. Unaffected siblings keep their declared types. Document-wide ID checks still run before publication. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported fields on scalar overrides - 15 December 2026
+
+The catalog checks the replacement sequence against its original namespace bindings and resolves a single foreign declaration library. Imported global attributes now carry their source namespace through the aggregate document. Element and attribute uses both resolve to their original global declarations. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Identity constraints on repeated rows - 15 December 2026
+
+The repeated row compiler binds selector steps to row and field declarations. The assessor checks the original content model before comparing typed fields. A root unique table permits forward references across a repeated choice. A keyref on a nested row can see only tables in its own subtree. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML attribute defaults in composed schemas - 15 December 2026
+
+The catalog reader validates an XML-only lax default group before building the aggregate. It retains the group on the entry root and a redefining restriction. An override uses the target context. Partial assessment projects the affected empty owner and mixed root to anyType after content checks, retaining the original declarations and attribute owner index. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Versioning metadata on assertion facets - 15 December 2026
+
+During conditional inclusion, the native schema reader compares expanded names case-sensitively. On assertion facets it removes unrecognized versioning metadata before checking for unsupported availability conditions. Known bounds and availability predicates retain their existing handling. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar keys and duration references - 15 December 2026
+
+The nested compiler resolves scalar key names after registering the global declarations. A scalar reference root cannot see sibling roots. The duration pair uses the existing shared sequence budget and compares typed month counts after element validation. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion facets - 15 December 2026
+
+The provider passes the episode timezone into each assessment. Compiled date predicates share the per-assessment work budget. The compiler checks original constructor bindings during catalog assembly. Date assertion errors reject only the candidate under evaluation. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
+## Built-in date overrides - 15 December 2026
+
+Catalog assembly resolves the date replacement QName in its declaring context and matches the target by kind and name. For chameleon targets it records the original positions of retained string elements. It skips an empty return directive only after resolving it to the entry and checking that the entry contains only the forward override. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
+## Unbounded sequence assessment - 15 December 2026
+
+The nested compiler retains unbounded maxima. For an opted-out record owner it derives a capacity from the repeated record?s node, attribute and scalar costs. Optional dateTime union particles share a single ordered scan that counts each actual scalar once. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
+## Standalone catalog defaults - 15 December 2026
+
+After conditional inclusion, catalog assembly preserves the entry default group when there are no active composition directives and the QName resolves in the entry namespace. The normal compiler resolves attribute uses and type opt-out. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
+## Schema delivery review - 15 December 2026
+
+The public consumer suite loads the frozen W3C manifest and closed catalogs from its test output. Both session types must compile each catalog and reproduce the manifest validity. No engine layer changed during qualification. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Mixed lax sequences and nested alternatives - 15 December 2026
+
+The named mixed base shares its optional attribute declarations with direct extensions. A local selector chooses an extension for each repeated child. The first matching declared element ends the lax prefix. The provider registers declarations from the alternative plans before exposing typed values and original owner paths. [Scope and evidence](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Integer constructor alternatives - 14 December 2026
+
+The nested compiler resolves the two optional xs:anySimpleType attributes once. Each enumerated restriction retains those attribute declarations. The alternative table binds both xs:int constructor names to the schema namespace and compares the same two ordered operands for each occurrence. [Scope and evidence](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+## Finite local type alternatives - 14 December 2026
+
+The nested compiler resolves the named mixed base and the anonymous content types of its direct restrictions. Each branch shares the original optional attribute use. Repeated local elements select a governing type independently and preserve the original element declaration. [Scope and evidence](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+## Named sequence skip interleave - 14 December 2026
+
+Both compilation routes project the document default onto one named nonempty sequence. Explicit and projected interleave use the same particle compiler. The wildcard excludes resolved particle names and eligible substitution members before assessment, so later siblings cannot bypass sequence ordering. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+## Required attribute comparison - 14 December 2026
+
+The empty-sequence compiler binds one numeric assertion to the required implicit attribute of the existing two-attribute profile. A direct greater-than comparison uses bounded double conversion. The division form retains integer parsing and exact cross multiplication. [Scope and evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md)
+
+## Conditional inclusion on both native compilation routes - 14 December 2026
+
+Before schema construction and catalog discovery, the native filter applies version bounds and empty availability conditions. Empty type or facet unavailability lists remove the entire subtree. The filter strips empty availability attributes from retained elements. Retained nonempty lists still return Unsupported. This extends the November version-filtering profile. [Scope and qualification](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.

@@ -21,6 +21,9 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.8 | 28-11-2026 | Retain original strict suffix source members alongside attribute tails. |
 //                      | Charles Korthout | 0.9   | 03-12-2026     | Match a literal relative target namespace without normalization                         |
+//                      | Charles Korthout | 0.10  | 15-12-2026     | Retain the original xml:lang attribute on qualified empty child owners.                  |
+//                      | Charles Korthout | 0.11  | 15-12-2026     | Allow lax extras on recursive owners with qualified partial projection.                  |
+//                      | Charles Korthout | 0.12  | 15-12-2026     | Allow a single relative namespace name on bounded enclosing interleave.                  |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml;
@@ -52,7 +55,7 @@ internal sealed partial class NativeDecimalSchema
         return (uses, source is null ? null : CompileStrictAttributeWildcard(source, targetNamespace), assertions);
     }
 
-    private static NativeStrictAttributeWildcard CompileStrictAttributeWildcard(XElement source, string targetNamespace, bool allowLax = false)
+    private static NativeStrictAttributeWildcard CompileStrictAttributeWildcard(XElement source, string targetNamespace, bool allowLax = false, bool allowRelativeName = false)
     {
         Attributes(source, "namespace", "notNamespace", "notQName", "processContents");
         Require(Elements(source).Count == 0, "Wildcard children are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -73,7 +76,9 @@ internal sealed partial class NativeDecimalSchema
             else
             {
                 Require(!token.StartsWith("##", StringComparison.Ordinal) &&
-                    (token == targetNamespace || Uri.TryCreate(token, UriKind.Absolute, out _)),
+                    (token == targetNamespace || Uri.TryCreate(token, UriKind.Absolute, out _) ||
+                        allowRelativeName && tokens.Length == 1 && char.IsAsciiLetter(token[0]) &&
+                        token.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_' or '.')),
                     "Namespace token is outside the bounded wildcard profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 namespaces.Add(token);
             }
@@ -114,7 +119,7 @@ internal sealed partial class NativeDecimalSchema
             Check(plan.AttributeWildcard is { } wildcard && wildcard.AllowsName(attribute.Name, defined), "Attribute does not match the strict wildcard.");
             if (plan.AttributeWildcard!.IsSkip || !defined && plan.AttributeWildcard.IsLax)
             {
-                Require(path.IsEmpty && ownerIndex == 0, "Unvalidated attribute beneath a strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
+                Require(recursiveIdGroup || path.IsEmpty && ownerIndex == 0 || xmlLanguageSequence && path.Length == 1 && attribute.Name == XmlLanguage, "Unvalidated attribute beneath a strict ancestor awaits projection.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(attribute.Value.Length <= maxStringCharacters!.Value, "Lax attribute string capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
                 attributes.Add(new NativeElementState(null, null, StringValue: attribute.Value) { EffectiveType = LaxAttributeType!, ActualAtomicType = UntypedAtomicType!, OriginalName = attribute.Name, OwnerElementPath = path, OwnerElementIndex = ownerIndex });
             }

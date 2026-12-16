@@ -1,0 +1,442 @@
+[
+  {
+    "id": "authored/open027/inline-single",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:element name=\"doc\"><xs:complexType>\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" />\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    <xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence>\n  </xs:complexType></xs:element>\n  \n    \n\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/inline-single/declared",
+        "instance": "<doc><a/><b/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-single/early",
+        "instance": "<doc><a/><b/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-single/last",
+        "instance": "<doc><a/><b/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open027/inline-required",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:element name=\"doc\"><xs:complexType>\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" />\n      <xs:element name=\"b\" />\n      <xs:element name=\"c\" />\n    <xs:element name=\"d\" /></xs:sequence>\n  </xs:complexType></xs:element>\n  \n    \n\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/inline-required/declared",
+        "instance": "<doc><a/><b/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-required/early",
+        "instance": "<doc><a/><b/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-required/last",
+        "instance": "<doc><a/><b/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open027/bounded",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:sequence>\n  </xs:complexType>\n  \n  <xs:complexType name=\"R\">\n    <xs:complexContent>\n      <xs:extension base=\"B\">\n        <xs:sequence>\n          <xs:element name=\"d\" minOccurs=\"0\"/>\n        </xs:sequence>\n      </xs:extension>\n    </xs:complexContent>  \n  </xs:complexType>  \n\n<xs:element name=\"doc\" type=\"R\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/bounded/declared",
+        "instance": "<doc><a/><b/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/bounded/early",
+        "instance": "<doc><a/><b/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/bounded/last",
+        "instance": "<doc><a/><b/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open027/flat",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:complexType name=\"B\">\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    <xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence>\n  </xs:complexType>\n  \n    \n\n<xs:element name=\"doc\" type=\"B\"/>\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/flat/declared",
+        "instance": "<doc><a/><b/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/flat/early",
+        "instance": "<doc><a/><b/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/flat/last",
+        "instance": "<doc><a/><b/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open027/inline",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:element name=\"doc\"><xs:complexType>\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"unbounded\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    <xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence>\n  </xs:complexType></xs:element>\n  \n    \n\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/inline/declared",
+        "instance": "<doc><a/><b/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline/early",
+        "instance": "<doc><a/><b/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline/last",
+        "instance": "<doc><a/><b/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open027/inline-bounded",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:element name=\"doc\"><xs:complexType>\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    <xs:element name=\"d\" minOccurs=\"0\"/></xs:sequence>\n  </xs:complexType></xs:element>\n  \n    \n\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/inline-bounded/declared",
+        "instance": "<doc><a/><b/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-bounded/early",
+        "instance": "<doc><a/><b/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-bounded/last",
+        "instance": "<doc><a/><b/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/v07/closed-root",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->\n\n<complexType name=\"c\">\n \n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n </all>\n</complexType>\n\n<complexType name=\"d\">\n <complexContent>\n  <extension base=\"a:c\">\n   \n   <all>\n    <element name=\"z\" type=\"integer\"/> \n   </all>\n  </extension>\n </complexContent>\n</complexType>\n\n<element name=\"root\" type=\"a:d\"/></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/v07/closed-root/declared",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><z>3</z></a:root>"
+      },
+      {
+        "id": "authored/v07/closed-root/early",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><extra/><z>3</z></a:root>"
+      },
+      {
+        "id": "authored/v07/closed-root/last",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><z>3</z><extra/></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/v07/closed",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->\n\n<complexType name=\"c\">\n \n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n </all>\n</complexType>\n\n<complexType name=\"d\">\n <complexContent>\n  <extension base=\"a:c\">\n   \n   <all>\n    <element name=\"z\" type=\"integer\"/> \n   </all>\n  </extension>\n </complexContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:d\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n "
+    },
+    "cases": [
+      {
+        "id": "authored/v07/closed/declared",
+        "instance": "<a:root xmlns:a=\"a\"><p><x>1</x><y>2</y><z>3</z></p></a:root>"
+      },
+      {
+        "id": "authored/v07/closed/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><x>1</x><y>2</y><extra/><z>3</z></p></a:root>"
+      },
+      {
+        "id": "authored/v07/closed/last",
+        "instance": "<a:root xmlns:a=\"a\"><p><x>1</x><y>2</y><z>3</z><extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/v07/flat",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\"/>\n </openContent>\n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n <element name=\"z\" type=\"integer\"/></all>\n</complexType>\n\n\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n "
+    },
+    "cases": [
+      {
+        "id": "authored/v07/flat/declared",
+        "instance": "<a:root xmlns:a=\"a\"><p><x>1</x><y>2</y><z>3</z></p></a:root>"
+      },
+      {
+        "id": "authored/v07/flat/early",
+        "instance": "<a:root xmlns:a=\"a\"><p><x>1</x><y>2</y><extra/><z>3</z></p></a:root>"
+      },
+      {
+        "id": "authored/v07/flat/last",
+        "instance": "<a:root xmlns:a=\"a\"><p><x>1</x><y>2</y><z>3</z><extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/v07/flat-root",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\"/>\n </openContent>\n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n <element name=\"z\" type=\"integer\"/></all>\n</complexType>\n\n\n\n<element name=\"root\" type=\"a:c\"/></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/v07/flat-root/declared",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><z>3</z></a:root>"
+      },
+      {
+        "id": "authored/v07/flat-root/early",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><extra/><z>3</z></a:root>"
+      },
+      {
+        "id": "authored/v07/flat-root/last",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><z>3</z><extra/></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/v07/derived-root",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Valid test\nDescription   :Tests derivation by extension with openContent mode suffix in both type and its derived type\n-->\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\"/>\n </openContent>\n <all>\n  <element name=\"x\" type=\"integer\"/>\n  <element name=\"y\" type=\"integer\"/>\n </all>\n</complexType>\n\n<complexType name=\"d\">\n <complexContent>\n  <extension base=\"a:c\">\n   <openContent mode=\"suffix\">\n    <any processContents=\"lax\"/>\n   </openContent>\n   <all>\n    <element name=\"z\" type=\"integer\"/> \n   </all>\n  </extension>\n </complexContent>\n</complexType>\n\n<element name=\"root\" type=\"a:d\"/></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/v07/derived-root/declared",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><z>3</z></a:root>"
+      },
+      {
+        "id": "authored/v07/derived-root/early",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><extra/><z>3</z></a:root>"
+      },
+      {
+        "id": "authored/v07/derived-root/last",
+        "instance": "<a:root xmlns:a=\"a\"><x>1</x><y>2</y><z>3</z><extra/></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/lax-any",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\" namespace=\"b\"/>\n </openContent>\n <sequence>\n  <element name=\"a\" />\n  <element name=\"b\" />\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/lax-any/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b:extra/><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b><b:extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/lax-any-root",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\" namespace=\"b\"/>\n </openContent>\n <sequence>\n  <element name=\"a\" />\n  <element name=\"b\" />\n </sequence>\n</complexType>\n\n<element name=\"root\" type=\"a:c\"/></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/lax-any-root/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><a>1</a><b>2</b></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any-root/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><a>1</a><b:extra/><b>2</b></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any-root/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><a>1</a><b>2</b><b:extra/></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/no-default",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any/>\n </openContent>\n <sequence>\n  <element name=\"a\" type=\"integer\"/>\n  <element name=\"b\" type=\"integer\"/>\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/no-default/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/no-default/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b:extra/><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/no-default/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b><b:extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/explicit-lax",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n<defaultOpenContent mode=\"interleave\" appliesToEmpty=\"false\">\n <any processContents=\"lax\" namespace=\"b\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\"/>\n </openContent>\n <sequence>\n  <element name=\"a\" type=\"integer\"/>\n  <element name=\"b\" type=\"integer\"/>\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/explicit-lax/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/explicit-lax/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b:extra/><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/explicit-lax/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b><b:extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/no-default-lax",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\"/>\n </openContent>\n <sequence>\n  <element name=\"a\" type=\"integer\"/>\n  <element name=\"b\" type=\"integer\"/>\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/no-default-lax/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/no-default-lax/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b:extra/><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/no-default-lax/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b><b:extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/default-only",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n<defaultOpenContent mode=\"interleave\" appliesToEmpty=\"false\">\n <any processContents=\"lax\" namespace=\"b\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n \n <sequence>\n  <element name=\"a\" type=\"integer\"/>\n  <element name=\"b\" type=\"integer\"/>\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/default-only/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/default-only/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b:extra/><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/default-only/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"b\"><p><a>1</a><b>2</b><b:extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/open027/inline-required-control",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- complex type extension: base has open content, derived does not -->\n\n  <xs:element name=\"doc\"><xs:complexType>\n    <xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n    </xs:openContent>\n    <xs:sequence>\n      <xs:element name=\"a\" />\n      <xs:element name=\"b\" />\n      <xs:element name=\"c\" />\n    <xs:element name=\"d\" /></xs:sequence>\n  </xs:complexType></xs:element>\n  \n    \n\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/open027/inline-required-control/declared",
+        "instance": "<doc><a/><b/><c/><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-required-control/early",
+        "instance": "<doc><a/><b/><c/><extra xmlns=\"http://open.com/\">42</extra><d/></doc>"
+      },
+      {
+        "id": "authored/open027/inline-required-control/last",
+        "instance": "<doc><a/><b/><c/><d/><extra xmlns=\"http://open.com/\">42</extra></doc>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/lax-any-control",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\" namespace=\"urn:extra\"/>\n </openContent>\n <sequence>\n  <element name=\"a\" />\n  <element name=\"b\" />\n </sequence>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/lax-any-control/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:extra\"><p><a>1</a><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any-control/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:extra\"><p><a>1</a><b:extra/><b>2</b></p></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any-control/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:extra\"><p><a>1</a><b>2</b><b:extra/></p></a:root>"
+      }
+    ]
+  },
+  {
+    "id": "authored/ii03/lax-any-root-control",
+    "original": false,
+    "rootUri": "https://example.test/next.xsd",
+    "documents": {
+      "https://example.test/next.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\"\n        xmlns:b=\"b\">\n        \n<!-- \nTest Case Type: Instance invalid test\t\nDescription   : Tests defaultOpenContent: when openContent is present in CT, defaultOpenContent should not be used\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"suffix\">\n  <any processContents=\"lax\" namespace=\"urn:extra\"/>\n </openContent>\n <sequence>\n  <element name=\"a\" />\n  <element name=\"b\" />\n </sequence>\n</complexType>\n\n<element name=\"root\" type=\"a:c\"/></schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/ii03/lax-any-root-control/declared",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:extra\"><a>1</a><b>2</b></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any-root-control/early",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:extra\"><a>1</a><b:extra/><b>2</b></a:root>"
+      },
+      {
+        "id": "authored/ii03/lax-any-root-control/last",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:b=\"urn:extra\"><a>1</a><b>2</b><b:extra/></a:root>"
+      }
+    ]
+  }
+]

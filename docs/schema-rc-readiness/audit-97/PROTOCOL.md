@@ -1,0 +1,7 @@
+# Schema .97 independent review protocol
+
+Frozen on 16 December 2026 before running either engine. Compare the signed beta.11 release against the local package at Schema commit `8d4c4fe1eefa467d1b8e6e78696bee7fa1dc8348`. Reuse the Follow-up 87 selector at this commit with the [audit-only patch](selector.patch). SHA-256 of the patched LF source is `f299d6c7e1a7a25a4030e713eee76d82fedb2c188bdfa7b208cfc0d0ba5ede95`. Run with `--review87` from the Schema root, the existing W3C pin and a separate output directory. Leave historical scripts and receipts intact.
+
+Take up to ten groups in each of 20 ordered categories with salt `audit97-v1`. Exclude groups and payload blobs from the ten earlier samples. Require accepted, valid schemas and a local dependency closure. Take at most one accepted instance per expected validity per group. Use pinned Git blobs. Record the manifest and request hashes before evaluation. No replacement after selection.
+
+Run both public sessions with closed catalogs at 1 January 2026 UTC, offset zero. Use the same consumer binary with the two sets of qualified assemblies. Check schema compilation separately from instance validity. Count wrong outcomes, disagreement, execution errors and loss of published matches separately from explicit Unsupported. Investigate every discrepancy before recommending promotion. This sample measures selected instance validation only. It cannot certify full XSD 1.1 behavior or rejection of invalid schemas.

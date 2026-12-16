@@ -1,0 +1,266 @@
+[
+  {
+    "id": "assertion/d4_3_15ii12/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-local-assertion/direct",
+    "stage": "extension-local-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:assert test=\"count(//n) eq 1\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extension-identity",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "local-overcount",
+        "instance": "<root><owner><n>one</n><n>two</n></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-inherited-assertion/direct",
+    "stage": "extension-inherited-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-local-assertion/catalog",
+    "stage": "extension-local-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:assert test=\"count(//n) eq 1\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extension-identity",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "local-overcount",
+        "instance": "<root><owner><n>one</n><n>two</n></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-inherited-assertion/catalog",
+    "stage": "extension-inherited-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-relative-assertion/direct",
+    "stage": "extension-relative-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:assert test=\"count(.//n) eq 1\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extension-identity",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "local-overcount",
+        "instance": "<root><owner><n>one</n><n>two</n></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-relative-assertion/catalog",
+    "stage": "extension-relative-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:assert test=\"count(.//n) eq 1\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extension-identity",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "local-overcount",
+        "instance": "<root><owner><n>one</n><n>two</n></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

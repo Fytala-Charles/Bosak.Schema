@@ -1,0 +1,134 @@
+[
+  {
+    "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct",
+    "stage": "named-empty-child-overlap",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct/identity",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><o:before/><p/><p>lax</p><o:after/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct/invalid-text-first",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><p>invalid</p><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct/invalid-child-first",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><p><a/></p><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct/missing",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><o:before/><o:after/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct/nested-wildcard-refusal",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><p/><p><a/></p></a:root>",
+        "expected": "unsupported",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/direct/expanded-name",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><o:p>lax</o:p><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii02/s3_4_1ii02i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii02.xsd\">\n <p>\n  <a>1</a>\t<!-- this element is not valid -->\n </p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog",
+    "stage": "named-empty-child-overlap",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog/identity",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><o:before/><p/><p>lax</p><o:after/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog/invalid-text-first",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><p>invalid</p><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog/invalid-child-first",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><p><a/></p><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog/missing",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><o:before/><o:after/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog/nested-wildcard-refusal",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><p/><p><a/></p></a:root>",
+        "expected": "unsupported",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "PopenContent/s3_4_1ii02/named-empty-child-overlap/catalog/expanded-name",
+        "instance": "<a:root xmlns:a='a' xmlns:o='urn:other'><o:p>lax</o:p><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii02/s3_4_1ii02i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii02.xsd\">\n <p>\n  <a>1</a>\t<!-- this element is not valid -->\n </p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

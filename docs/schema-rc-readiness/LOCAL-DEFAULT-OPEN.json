@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Open/open202/direct",
+    "caseId": "Open/open202/open202.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": null,
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "Open/open202/direct",
+    "caseId": "Open/open202/open202.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": null,
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Open/open202/catalog",
+    "caseId": "Open/open202/open202.n1.xml",
+    "expected": "invalid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "Open/open202/catalog",
+    "caseId": "Open/open202/open202.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Open/open201/direct",
+    "caseId": "Open/open201/open201.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": null,
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Open/open201/catalog",
+    "caseId": "Open/open201/open201.v1.xml",
+    "expected": "valid",
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  }
+]

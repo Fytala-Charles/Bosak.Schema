@@ -1,0 +1,527 @@
+[
+  {
+    "id": "authored/person/string-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/string-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/string-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/string-1-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-1-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-1-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-1-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/string-unbounded-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/string-unbounded-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/string-unbounded-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/string-unbounded-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-unbounded-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-unbounded-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-unbounded-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/string-1-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/string-1-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/person/string-1-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/string-1-unbounded/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-1-unbounded/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-1-unbounded/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/string-1-unbounded/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/untyped-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/untyped-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/untyped-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/untyped-1-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-1-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-1-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-1-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/untyped-unbounded-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/untyped-unbounded-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/untyped-unbounded-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"unbounded\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/untyped-unbounded-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-unbounded-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-unbounded-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-unbounded-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/untyped-1-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/untyped-1-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/person/untyped-1-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/untyped-1-unbounded/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-1-unbounded/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-1-unbounded/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/untyped-1-unbounded/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/zero-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/zero-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/zero-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Empty\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"><xs:alternative test=\"@count = 0\" type=\"t:Empty\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/zero-1-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-1-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-1-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-1-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/zero-unbounded-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/zero-unbounded-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/zero-unbounded-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Empty\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"unbounded\"><xs:alternative test=\"@count = 0\" type=\"t:Empty\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/zero-unbounded-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-unbounded-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-unbounded-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-unbounded-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/zero-1-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/zero-1-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/person/zero-1-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Empty\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"><xs:alternative test=\"@count = 0\" type=\"t:Empty\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/zero-1-unbounded/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-1-unbounded/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-1-unbounded/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/zero-1-unbounded/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/range-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/range-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/range-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Dated\"><xs:complexContent><xs:restriction base=\"t:Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:date\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Family\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Dated\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"><xs:alternative test=\"@count &lt; 5 and @count &gt; 0\" type=\"t:Family\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/range-1-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-1-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-1-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-1-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/range-unbounded-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/range-unbounded-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/range-unbounded-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Dated\"><xs:complexContent><xs:restriction base=\"t:Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:date\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Family\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Dated\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"unbounded\"><xs:alternative test=\"@count &lt; 5 and @count &gt; 0\" type=\"t:Family\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/range-unbounded-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-unbounded-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-unbounded-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-unbounded-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/range-1-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/range-1-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/person/range-1-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Dated\"><xs:complexContent><xs:restriction base=\"t:Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:date\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Family\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Dated\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"><xs:alternative test=\"@count &lt; 5 and @count &gt; 0\" type=\"t:Family\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/range-1-unbounded/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-1-unbounded/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-1-unbounded/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/range-1-unbounded/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/both-1-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/both-1-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/both-1-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Dated\"><xs:complexContent><xs:restriction base=\"t:Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:date\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Family\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Dated\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Empty\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"><xs:alternative test=\"@count &lt; 5 and @count &gt; 0\" type=\"t:Family\"/><xs:alternative test=\"@count = 0\" type=\"t:Empty\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/both-1-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-1-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-1-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-1-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/both-unbounded-1",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/both-unbounded-1.xsd",
+    "documents": {
+      "https://example.org/authored/person/both-unbounded-1.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Dated\"><xs:complexContent><xs:restriction base=\"t:Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:date\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Family\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Dated\" maxOccurs=\"1\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Empty\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"unbounded\"><xs:alternative test=\"@count &lt; 5 and @count &gt; 0\" type=\"t:Family\"/><xs:alternative test=\"@count = 0\" type=\"t:Empty\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/both-unbounded-1/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-unbounded-1/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-unbounded-1/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-unbounded-1/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/person/both-1-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/person/both-1-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/person/both-1-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:t=\"urn:t\" targetNamespace=\"urn:t\"><xs:complexType name=\"Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:anySimpleType\"/></xs:complexType><xs:complexType name=\"Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Child\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:complexType><xs:complexType name=\"Dated\"><xs:complexContent><xs:restriction base=\"t:Child\"><xs:attribute name=\"name\" type=\"xs:string\"/><xs:attribute name=\"DOB\" type=\"xs:date\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Family\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:sequence><xs:element name=\"child\" type=\"t:Dated\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:complexType name=\"Empty\"><xs:complexContent><xs:restriction base=\"t:Person\"><xs:attribute name=\"count\" type=\"xs:int\"/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"person\" type=\"t:Person\" maxOccurs=\"1\"><xs:alternative test=\"@count &lt; 5 and @count &gt; 0\" type=\"t:Family\"/><xs:alternative test=\"@count = 0\" type=\"t:Empty\"/></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/person/both-1-unbounded/dated",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-1-unbounded/bad-date",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"1\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-1-unbounded/fallback",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"6\"><child name=\"A\" DOB=\"bad\"/></person></t:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/person/both-1-unbounded/zero",
+        "instance": "<t:root xmlns:t=\"urn:t\"><person count=\"0\"><child name=\"A\" DOB=\"2020-01-02\"/></person></t:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -1,0 +1,926 @@
+[
+  {
+    "id": "PopenContent/s3_4_1ii02/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii02/s3_4_1ii02i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii02.xsd\">\n <p>\n  <a>1</a>\t<!-- this element is not valid -->\n </p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/omitted-mode-false/direct",
+    "stage": "omitted-mode-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-interleave-false/direct",
+    "stage": "explicit-interleave-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent mode=\"interleave\" appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/omitted-applies-to-empty/direct",
+    "stage": "omitted-applies-to-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent:\n-->\n\n<defaultOpenContent>\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/numeric-false/direct",
+    "stage": "numeric-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"0\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"0\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/omitted-mode-true/direct",
+    "stage": "omitted-mode-true",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"true\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"true\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-suffix-false/direct",
+    "stage": "explicit-suffix-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/no-schema-default/direct",
+    "stage": "no-schema-default",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-outer-interleave-empty-child/direct",
+    "stage": "explicit-outer-interleave-empty-child",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-interleave-both-owners/direct",
+    "stage": "explicit-interleave-both-owners",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "PopenContent/s3_4_1ii02/s3_4_1ii02i",
+        "instance": "<?xml version=\"1.0\"?>\n<a:root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xmlns:a=\"a\"\n        xsi:schemaLocation=\"a s3_4_1ii02.xsd\">\n <p>\n  <a>1</a>\t<!-- this element is not valid -->\n </p>\n</a:root>\n\n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/omitted-mode-false/catalog",
+    "stage": "omitted-mode-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-interleave-false/catalog",
+    "stage": "explicit-interleave-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent mode=\"interleave\" appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/omitted-applies-to-empty/catalog",
+    "stage": "omitted-applies-to-empty",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent:\n-->\n\n<defaultOpenContent>\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/numeric-false/catalog",
+    "stage": "numeric-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"0\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"0\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/omitted-mode-true/catalog",
+    "stage": "omitted-mode-true",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"true\"\n-->\n\n<defaultOpenContent appliesToEmpty=\"true\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-suffix-false/catalog",
+    "stage": "explicit-suffix-false",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n<defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n <any processContents=\"lax\"/>\n</defaultOpenContent>\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/no-schema-default/catalog",
+    "stage": "no-schema-default",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-outer-interleave-empty-child/catalog",
+    "stage": "explicit-outer-interleave-empty-child",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/explicit-interleave-both-owners/catalog",
+    "stage": "explicit-interleave-both-owners",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "empty-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-inside-named-child",
+        "instance": "<a:root xmlns:a=\"a\"><p><a>1</a></p></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "extra-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><p/><extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\"><extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/inline-implicit-child-overlap/direct",
+    "stage": "inline-implicit-child-overlap",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><p/><x:extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/inline-implicit-child-disjoint/direct",
+    "stage": "inline-implicit-child-disjoint",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\" namespace=\"urn:other\"/></openContent>\n  <sequence>\n   <element name=\"p\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><p/><x:extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/named-empty-child-disjoint/direct",
+    "stage": "named-empty-child-disjoint",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\" namespace=\"urn:other\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><p/><x:extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/inline-implicit-child-overlap/catalog",
+    "stage": "inline-implicit-child-overlap",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\"/></openContent>\n  <sequence>\n   <element name=\"p\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><p/><x:extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/inline-implicit-child-disjoint/catalog",
+    "stage": "inline-implicit-child-disjoint",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\" namespace=\"urn:other\"/></openContent>\n  <sequence>\n   <element name=\"p\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><p/><x:extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "PopenContent/s3_4_1ii02/named-empty-child-disjoint/catalog",
+    "stage": "named-empty-child-disjoint",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/S3_4_1/s3_4_1ii02.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n        targetNamespace=\"a\"\n        xmlns:a=\"a\">\n        \n<!-- \nTest Case Type: Instance invalid test\nDescription   : Tests defaultOpenContent: appliesToEmpty=\"false\"\n-->\n\n\n\n<complexType name=\"c\">\n</complexType>\n\n<element name=\"root\">\n <complexType>\n  <openContent mode=\"interleave\"><any processContents=\"lax\" namespace=\"urn:other\"/></openContent>\n  <sequence>\n   <element name=\"p\" type=\"a:c\"/>\t<!-- tests openContent -->\n  </sequence>\n </complexType>\n</element>\n\n</schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign-before-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/><p/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "foreign-after-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><p/><x:extra/></a:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-required-child",
+        "instance": "<a:root xmlns:a=\"a\" xmlns:x=\"urn:other\"><x:extra/></a:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

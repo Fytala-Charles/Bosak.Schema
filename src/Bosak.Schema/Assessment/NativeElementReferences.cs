@@ -40,6 +40,14 @@
 //                      | Charles Korthout | 0.27  | 09-12-2026     | Permit a bounded repeated anyType reference for the typed self-unique only.              |
 //                      | Charles Korthout | 0.28  | 09-12-2026     | Permit a bounded repeat of an empty local attribute-key owner.                           |
 //                      | Charles Korthout | 0.29  | 09-12-2026     | Admit the bounded anonymous qualified table for standalone unique.                        |
+//                      | Charles Korthout | 0.30  | 12-12-2026     | Admit a sole required repetition of the bounded date restriction.                       |
+//                      | Charles Korthout | 0.31  | 12-12-2026     | Bind group or particle repetition for the bounded inner owner.                           |
+//                      | Charles Korthout | 0.32 | 13-12-2026     | Permit an unbounded required event reference in the qualified temporal graph.            |
+//                      | Charles Korthout | 0.33 | 13-12-2026     | Admit the original unbounded global chapter and part references.                         |
+//                      | Charles Korthout | 0.34  | 15-12-2026     | Permit finite and unqualified named rows for closed string key tables.                   |
+//                      | Charles Korthout | 0.35  | 16-12-2026     | Admit named empty string rows and a same-type member in a paired sequence.              |
+//                      | Charles Korthout | 0.36  | 16-12-2026     | Allow repeated string or empty attributed child fields on bounded identity rows.        |
+//                      | Charles Korthout | 0.37  | 16-12-2026     | Bound unbounded global string rows with a singleton attributed child.                   |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -140,7 +148,8 @@ internal sealed partial class NativeDecimalSchema
   return flags;
  }
 
- private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false)
+ private static NativeDeclaration? CompileElementReference(XElement source,bool allowComplex,bool allowExtendedSequence = false, bool allowExtendedComplex = false, bool allowPairedComplex = false, bool allowNamedStringTable = false, bool allowLocalStringField = false, bool allowTypedSelfUnique = false, bool allowLocalAttributeKey = false, bool allowQualifiedTableUnique = false,
+   (int Minimum, int Maximum)? singletonSequenceBounds = null, bool allowUnboundedInheritedReference = false)
  {
   if(source.Attribute("ref") is null)return null;
   Check(source.Attribute("name") is null && source.Attribute("type") is null && source.Attribute("form") is null,
@@ -157,16 +166,28 @@ internal sealed partial class NativeDecimalSchema
    NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!plan.HasRootIdentityConstraint,"References to global identity constraints are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
-  Require(!plan.sharedSequenceBudget,"References to global shared occurrence are outside the profile.",
+  Require(!plan.sharedSequenceBudget && !plan.boundedInnerSeries,"References to global shared occurrence are outside the profile.",
    NativeDecimalUnsupportedReason.DeclarationShape);
   var members = context.ResolveSubstitutionMembers(global);
   Require(!global.Type.IsComplex || allowComplex,"Complex references are outside flat scalar compositors.",NativeDecimalUnsupportedReason.DeclarationShape);
   Require(!global.Type.IsComplex || plan.AllMinimum is null && plan.ChoiceMinimum is null,"Nested all/choice global containers are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
-  var min=Occurs(source,"minOccurs",1);var max=SequenceMaximum(source,allowExtendedSequence);
-  var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
-   (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan)) ||
-    allowPairedComplex && AdmitsPairedComplexReference(plan) ||
-    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true) ||
+  Require(singletonSequenceBounds is null || allowExtendedComplex && members.IsEmpty && plan.boundedInnerOwner,
+   "Repeated singleton reference group requires the admitted inner owner.",NativeDecimalUnsupportedReason.DeclarationShape);
+  var min=singletonSequenceBounds?.Minimum ?? Occurs(source,"minOccurs",1);
+  var max=singletonSequenceBounds?.Maximum ?? SequenceMaximum(source,allowExtendedSequence);
+  var pairedRow = allowPairedComplex && AdmitsPairedComplexReference(plan);
+  var pairedMember = pairedRow && members.Count == 1 && global.Type.Name is not null &&
+   ReferenceEquals(members.Values.Single().Type, global.Type);
+  var admitsExtendedComplexReference = max == int.MaxValue && (members.IsEmpty || pairedMember) &&
+   (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
+       AdmitsNestedAttributeRow(plan) ||
+       min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
+    allowUnboundedInheritedReference && min == 1 &&
+       (!plan.chapterAlternatives.IsEmpty || plan.chapterReferenceOwner ||
+        plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
+        !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
+    pairedRow ||
+    allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true, keyTable: true) ||
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
     allowTypedSelfUnique && global is { Type.IsAnyType: true, IsNillable: false, ValueConstraint: null } ||
@@ -182,13 +203,14 @@ internal sealed partial class NativeDecimalSchema
   AdmitsUnboundedStringTable(plan, named: true) || AdmitsUnboundedStringTable(plan, qualifiedAnonymous: true);
 
  private static bool AdmitsUnboundedStringTable(NativeDecimalSchema plan, bool named = false, bool localField = false,
-     bool qualifiedAnonymous = false) =>
+     bool qualifiedAnonymous = false, bool keyTable = false) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
-  (named ? plan.Root is { NamespaceUri.Length: > 0, Type.Name: not null } :
+  (named ? plan.Root.Type.Name is not null && (keyTable || plan.Root.NamespaceUri.Length > 0) :
       plan.Root.Type.Name is null && (qualifiedAnonymous ? plan.Root.NamespaceUri.Length != 0 : plan.Root.NamespaceUri.Length == 0)) &&
-  plan.Children is [{ MinOccurs: 0 or 1, MaxOccurs: int.MaxValue, IsNillable: false,
+  plan.Children is [{ MinOccurs: 0 or 1, IsNillable: false,
       ValueConstraint: null, Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
+  (child.MaxOccurs == int.MaxValue || keyTable && child.MaxOccurs is >= 1 and <= ScalarSequenceOccurrenceLimit) &&
   (localField || child.MinOccurs == 1) && child.NamespaceUri == (qualifiedAnonymous ? "" : plan.Root.NamespaceUri) && ReferenceEquals(child, child.CanonicalDeclaration) &&
   child.SubstitutionMembers.IsEmpty && child.LocalTypeAlternatives.IsEmpty &&
   (plan.AttributeUses.Length == 1 || localField && plan.AttributeUses.Length == 2) &&
@@ -201,18 +223,22 @@ internal sealed partial class NativeDecimalSchema
   plan.inheritedScalarAlternative is null && plan.inheritedComplexAlternative is null && plan.inheritedIntegerAlternatives is null;
 
  private static bool AdmitsPairedComplexReference(NativeDecimalSchema plan) =>
-  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplex: true,
+  (plan.Root.Type.Name is null || plan.Root.NamespaceUri.Length == 0 && plan.Root.Type.EmptyContent &&
+   plan.Children.IsEmpty && plan.Root.LocalTypeAlternatives.IsEmpty && plan.globalBooleanAlternative is null) &&
+  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
   plan.AttributeWildcard is null && plan.Interleave is null && plan.StrictSuffix is null &&
   plan.OptionalElementWildcard is null &&
   plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
-  plan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
-      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
-  ReferenceEquals(attribute, attribute.CanonicalDeclaration) &&
-  (plan.Root.Type.EmptyContent && plan.Children.IsEmpty ||
-   plan.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
-       Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
-   ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty);
+  plan.AttributeUses.Length is 1 or 2 && plan.AttributeUses.All(attribute =>
+   attribute is { MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
+      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+   ReferenceEquals(attribute, attribute.CanonicalDeclaration)) &&
+  (plan.Root.Type.EmptyContent && plan.Children.IsEmpty && plan.AttributeUses.Length == 1 ||
+   plan.Children is [{ MinOccurs: 1, IsNillable: false, ValueConstraint: null } child] &&
+   ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty &&
+   (child is { Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } ||
+    child.Container is { } empty && AdmitsLocalAttributeKeyOwner(empty)));
 
  private static bool AdmitsUnboundedOptionalIdReference(NativeDecimalSchema plan) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplexRestriction: false,

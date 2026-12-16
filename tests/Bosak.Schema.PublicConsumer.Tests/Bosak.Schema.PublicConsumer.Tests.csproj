@@ -112,6 +112,13 @@
 <ItemGroup><None Include="../../docs/catalog-dependency-recovery/upstream/saxonData/Open/open205*.xsd;../../docs/expanded-conformance/upstream/saxonData/Open/open205.*.xml" Link="TestData/AttributeGroups/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../../docs/expanded-conformance/upstream/saxonData/Open/open011.xsd;../../docs/expanded-conformance/upstream/saxonData/Open/open012.*;../../docs/expanded-conformance/upstream/saxonData/Open/open013.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open010.*;../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open007.*;../../docs/expanded-conformance/cohort2/upstream/ibmData/valid/S3_4_1/s3_4_1v03.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open001.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open009.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open006.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Open/open016.*" Link="TestData/StrictSuffix/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Assert/assert012.*" Link="TestData/Assertions/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Assert/assert005.*" Link="TestData/Assertions/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+<ItemGroup><None Include="../../docs/expanded-conformance/cohort2/upstream/saxonData/Assert/assert016.*" Link="TestData/Assertions/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/StrictSuffix/**" Link="TestData/StrictSuffix/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/SuffixInstanceTypeRefusal/**" Link="TestData/SuffixInstanceTypeRefusal/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 <ItemGroup><None Include="../TestData/ConditionalInclusion/**" Link="TestData/ConditionalInclusion/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
@@ -127,4 +134,16 @@
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-ATTRIBUTE-GROUP-PROBE-REQUEST.json" Link="TestData/RedefineAttributeGroup/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-INTEGER-ENUMERATION-PROBE-REQUEST.json" Link="TestData/RedefineIntegerEnumeration/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><None Include="../../docs/schema-rc-readiness/REDEFINE-INTEGER-CHAIN-PROBE-REQUEST.json" Link="TestData/RedefineIntegerChain/cases.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <None Include="../../docs/schema-rc-readiness/BETA11-BROADER-SAMPLE-MANIFEST.json;../../docs/schema-rc-readiness/BROADER-GATE-REQUEST.json"
+          Link="TestData/BroaderGate/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../docs/schema-rc-readiness/DELIVERY49-OPEN-REQUEST.json"
+          Link="TestData/LocalDefault/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../docs/schema-rc-readiness/DELIVERY49-REQUEST.json;../../docs/schema-rc-readiness/DELIVERY49-MANIFEST.json;../../docs/schema-rc-readiness/FOLLOWUP61-REQUEST.json;../../docs/schema-rc-readiness/FOLLOWUP61-MANIFEST.json;../../docs/schema-rc-readiness/FOLLOWUP73-REQUEST.json;../../docs/schema-rc-readiness/FOLLOWUP73-MANIFEST.json;../../docs/schema-rc-readiness/FOLLOWUP87-REQUEST.json"
+          Link="TestData/SequenceBudgets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

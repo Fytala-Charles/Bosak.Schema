@@ -76,6 +76,24 @@
 //                      | Charles Korthout | 0.62  | 09-12-2026     | Project one bare no-namespace global for the wildcard sequence tail.                     |
 //                      | Charles Korthout | 0.63  | 09-12-2026     | Preserve projected components in a bounded reciprocal import.                            |
 //                      | Charles Korthout | 0.64   | 10-12-2026     | Validate bounded selector unions in the original catalog namespace context. |
+//                      | Charles Korthout | 0.65   | 12-12-2026     | Route validated source-default open content before catalog flattening.                    |
+//                      | Charles Korthout | 0.66  | 15-12-2026     | Keep local default attribute groups in standalone catalog entries.                       |
+//                      | Charles Korthout | 0.67  | 15-12-2026     | Preserve built-in date replacements across direct, projected and empty return overrides. |
+//                      | Charles Korthout | 0.68  | 15-12-2026     | Check date constructor bindings before combining catalog namespaces.                     |
+//                      | Charles Korthout | 0.69  | 15-12-2026     | Resolve scalar reference names before catalog projection and isolate duration keys.      |
+//                      | Charles Korthout | 0.70  | 15-12-2026     | Keep XML wildcard defaults in entry scope across direct override and redefine.           |
+//                      | Charles Korthout | 0.71  | 15-12-2026     | Keep repeated identity bindings local to standalone catalog entries.                     |
+//                      | Charles Korthout | 0.72  | 15-12-2026     | Admit scalar sequence replacements with one closed foreign declaration library.          |
+//                      | Charles Korthout | 0.73  | 15-12-2026     | Validate direct ID group overrides against a matching empty original group.              |
+//                      | Charles Korthout | 0.74  | 15-12-2026     | Compose a shared XML declaration library with a direct group replacement.                |
+//                      | Charles Korthout | 0.75  | 15-12-2026     | Admit a single asserted date restriction replacing one matching simple type.             |
+//                      | Charles Korthout | 0.76  | 15-12-2026     | Replace a matching global attribute with a date declaration.                             |
+//                      | Charles Korthout | 0.77  | 15-12-2026     | Match a recursive model group replacement and omit the unreferenced sibling.             |
+//                      | Charles Korthout | 0.78  | 15-12-2026     | Check self and wildcard fields in the owning catalog context.                            |
+//                      | Charles Korthout | 0.79  | 15-12-2026     | Validate wildcard field prefixes before catalog assembly.                                |
+//                      | Charles Korthout | 0.80  | 15-12-2026     | Retain the optional string particle of a directly redefined complex type.               |
+//                      | Charles Korthout | 0.81  | 16-12-2026     | Validate unqualified selector and attribute paths on simple-content row keys.           |
+//                      | Charles Korthout | 0.82  | 16-12-2026     | Recognize the two-step local selector during catalog assembly.                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Text;
@@ -100,6 +118,8 @@ internal sealed record NativeImportedTypeNamespace(string NamespaceUri);
 internal abstract record NativeRedefinedComplexBase(XName Name);
 internal sealed record NativeRedefinedInterleaveBase(XName Name, NativeStrictAttributeWildcard Wildcard)
     : NativeRedefinedComplexBase(Name);
+internal sealed record NativeRedefinedStringBase(XName Name, XElement Particle)
+    : NativeRedefinedComplexBase(Name);
 internal sealed record NativeRedefinedAttributeBase(XName Name, XElement Attribute)
     : NativeRedefinedComplexBase(Name);
 
@@ -116,7 +136,38 @@ internal sealed partial class NativeDecimalSchema
      XElement directive, string targetNamespace, CancellationToken cancellationToken)
  {
   var declarations = Elements(directive);
-  if (declarations.Count == 1)
+  if (declarations.Count is 1 or 2 && declarations.All(d => d.Name == Xs + "group"))
+  {
+   var entry = directive.Parent!;
+   var owner = entry.Element(Xs + "element");
+   Require(targetNamespace.Length == 0 && Elements(entry).Count == 2 && owner is not null &&
+       declarations.Select(group => Name(group)).Distinct().Count() == declarations.Count,
+       "Expected a single recursive owner and distinct model groups.", NativeDecimalUnsupportedReason.DeclarationShape);
+   var used = declarations.Where(group => ReadOptionalGlobalSelfReference(owner!, targetNamespace, group) is not null).ToArray();
+   Require(used.Length == 1, "Expected one matching recursive group replacement.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   foreach (var unused in declarations.Where(group => group != used[0]))
+   {
+    Attributes(unused, "name");
+    var sequence = Single(unused, "sequence");
+    Attributes(sequence);
+    var leaf = Single(sequence, "element");
+    Attributes(leaf, "name", "type");
+    _ = Name(leaf);
+    Require(leaf.Attribute("type") is not null && ResolveTypeName(leaf) == Xs + "string" && Elements(leaf).Count == 0,
+        "An unused group requires a single string leaf.", NativeDecimalUnsupportedReason.DeclarationShape);
+   }
+   return new() { [(Xs + "group", Name(used[0]))] = used[0] };
+  }
+  if (declarations.Count == 1 && declarations[0].Name == Xs + "attributeGroup")
+  {
+   Require(targetNamespace.Length == 0 && directive.Parent is { } entry && Elements(entry).Count == 2 &&
+       entry.Element(Xs + "element")?.Element(Xs + "complexType")?.Element(Xs + "attributeGroup") is { } use &&
+       AttributeReferenceName(use) == XName.Get(Name(declarations[0])),
+       "Expected a sole recursive owner referencing the replacement group.");
+   _ = ReadRecursiveIdWildcard(declarations[0]);
+  }
+  else if (declarations.Count == 1)
    ValidateSingleOverrideReplacement(declarations[0], targetNamespace);
   else
    ValidateNotationChoiceReplacements(declarations, targetNamespace, cancellationToken);
@@ -156,6 +207,14 @@ internal sealed partial class NativeDecimalSchema
 
  private static void ValidateSingleOverrideReplacement(XElement replacement, string targetNamespace)
  {
+  if (replacement.Name == Xs + "attribute")
+  {
+   Attributes(replacement, "name", "type");
+   Require(replacement.Attribute("type") is not null && ResolveTypeName(replacement) == Xs + "date" &&
+       Elements(replacement).Count == 0, "A global attribute replacement requires the built-in date type.",
+       NativeDecimalUnsupportedReason.DeclarationShape);
+   return;
+  }
   Require(replacement.Name == Xs + "complexType" || replacement.Name == Xs + "simpleType" || replacement.Name == Xs + "element",
       "Override requires one named type or global element replacement.", NativeDecimalUnsupportedReason.DeclarationShape);
   _ = Name(replacement);
@@ -164,8 +223,8 @@ internal sealed partial class NativeDecimalSchema
    if (ReadOptionalGlobalSelfReference(replacement, targetNamespace) is not null) return;
    Attributes(replacement, "name", "type");
    Require(replacement.Attribute("type") is not null && Elements(replacement).Count == 0 &&
-       ResolveTypeName(replacement).NamespaceName == targetNamespace,
-       "An override element requires a type reference in the same schema namespace.",
+       (ResolveTypeName(replacement).NamespaceName == targetNamespace || ResolveTypeName(replacement) == Xs + "date"),
+       "An override element requires a local type or the built-in date type.",
        NativeDecimalUnsupportedReason.DeclarationShape);
    return;
   }
@@ -174,6 +233,15 @@ internal sealed partial class NativeDecimalSchema
   {
    var restriction = Single(replacement, "restriction");
    Attributes(restriction, "base");
+   if (restriction.Attribute("base") is not null && ResolveTypeName(restriction, "base") == Xs + "date")
+   {
+    var assertion = Single(restriction, "assertion");
+    Attributes(assertion, "test");
+    Require(Elements(assertion).Count == 0, "A date override assertion must be empty.",
+        NativeDecimalUnsupportedReason.DeclarationShape);
+    NativeDateAssertion.ValidateOriginalBindings(assertion);
+    return;
+   }
    Require(restriction.Attribute("base") is not null && ResolveTypeName(restriction, "base") == Xs + "integer",
        "An override simple type requires an integer restriction.", NativeDecimalUnsupportedReason.DeclarationShape);
    var bound = Single(restriction, "maxInclusive");
@@ -505,6 +573,7 @@ internal sealed partial class NativeDecimalSchema
    var attributeOrigins = ImmutableDictionary.CreateBuilder<XName, NativeChameleonOrigin>();var parsed=new Dictionary<string,XElement>(StringComparer.Ordinal);var namespaces=ImmutableDictionary.CreateBuilder<int,string>();XElement? aggregate=null;string? target=null;string? elementForm=null;string? attributeForm=null;string? assertionNamespace=null;
    var blockDefault = NativeElementBlock.None;
    NativeRedefinedComplexBase? redefinedBase = null;
+   ScalarOverride? scalarOverride = null;
    void Visit(string id,string? expectedNamespace,bool simpleOnly,bool importReference,bool projectedInclude = false, Dictionary<(XName Kind, string Name), XElement>? replacements = null, CatalogRedefinition? incomingRedefinition = null)
    {
     token.ThrowIfCancellationRequested();if(!parsed.TryGetValue(id,out var source))
@@ -517,19 +586,35 @@ internal sealed partial class NativeDecimalSchema
       PrepareConditionalInclusion(source, token);
      }
      PrepareSchemaAnnotations(source,token);Require(source.Name==Xs+"schema","Schema root namespace is unsupported.",NativeDecimalUnsupportedReason.DeclarationShape);
-     var allowEntryDefault = allowImports && id == rootId && !source.Elements(Xs + "include").Any() &&
-         source.Elements(Xs + "import").Any();
+     // Without composition the aggregate retains the entry's own namespace and component scope.
+     if (allowImports && id == rootId && source.Attribute("defaultAttributes") is not null &&
+         source.Elements().Any(e => e.Name == Xs + "override" || e.Name == Xs + "redefine"))
+      redefinedBase = ReadXmlDefaults(source);
+     if (allowImports && id == rootId) PrepareRepeatedChoiceMetadata(source);
+     var standalone = allowImports && id == rootId && source.Attribute("defaultAttributes") is not null &&
+         !source.Elements().Any(IsCatalogComposition);
+     var allowEntryDefault = standalone || (allowImports && id == rootId && !source.Elements(Xs + "include").Any() &&
+         source.Elements(Xs + "import").Any());
      Attributes(source, allowEntryDefault
          ? ["version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "blockDefault", "defaultAttributes"]
          : ["version", "xpathDefaultNamespace", "targetNamespace", "elementFormDefault", "attributeFormDefault", "blockDefault"]);
      if (source.Attribute("defaultAttributes") is { } defaultGroup)
      {
       var name = ReadDefaultAttributeGroupName(source, defaultGroup);
-      Require(name.NamespaceName.Length != 0 && source.Elements(Xs + "import").Any(e =>
-          Collapse((string?)e.Attribute("namespace") ?? "") == name.NamespaceName),
-          "Catalog entry default must refer to a directly imported group.", NativeDecimalUnsupportedReason.DeclarationShape);
+      if (standalone)
+       Require(name.NamespaceName == TargetNamespace(source, true),
+           "Standalone entry default must refer to a local group.", NativeDecimalUnsupportedReason.DeclarationShape);
+      else
+       Require(name.NamespaceName.Length != 0 && source.Elements(Xs + "import").Any(e =>
+           Collapse((string?)e.Attribute("namespace") ?? "") == name.NamespaceName),
+           "Catalog entry default must refer to a directly imported group.", NativeDecimalUnsupportedReason.DeclarationShape);
      }
      Require(source.Attribute("version") is null || (string?)source.Attribute("version")=="1.1","Only schema version1.1 is admitted.",NativeDecimalUnsupportedReason.DeclarationShape);parsed.Add(id,source);
+    }
+    if (allowImports && id == rootId && ComposeXmlGroup(source, id, catalog, namespaces, token) is { } composed)
+    {
+     aggregate = composed;
+     return;
     }
     var sourceNamespace = TargetNamespace(source, true);
     var chameleon = allowImports && !importReference && sourceNamespace.Length == 0 && expectedNamespace is { Length: > 0 };
@@ -554,9 +639,75 @@ internal sealed partial class NativeDecimalSchema
     var recursiveChameleon = chameleon && ns == target && sourceBlockDefault == blockDefault &&
         ReadChameleonRecursiveGroup(source, "") is not null;
     var members=Elements(source);var references=new List<(string Id,string Namespace,bool SimpleOnly,bool Import,bool ProjectedInclude,Dictionary<(XName Kind, string Name), XElement>? Replacements,CatalogRedefinition? Redefinition)>();
+    if (allowImports && id == rootId) scalarOverride = ReadScalarOverride(source, ns);
+    var scalarLibrary = importReference && scalarOverride?.Element is not null;
+    if (scalarLibrary) ValidateScalarLibrary(scalarOverride!, source, ns);
+    if (scalarOverride is not null && replacements is not null)
+    {
+     Require(!chameleon && members.Count == 1 && members[0].Name == Xs + "complexType",
+         "A scalar replacement requires a single original named type.");
+     Check(Name(members[0]) == Name(scalarOverride.Replacement), "Scalar replacement target is missing.");
+    }
+    if (id != rootId && redefinedBase is NativeXmlAttributeDefaults scope)
+    {
+     Attributes(source);
+     Require(members.Count is >= 1 and <= 8 && members.All(e => e.Name == Xs + "complexType") &&
+         members.Count(e => Name(e) == scope.Name.LocalName) == 1,
+         "XML defaults require a closed target with one matching named type.");
+     foreach (var member in members)
+     {
+      var basisWildcard = CheckEmptyXmlType(member, scope.Redefine && Name(member) == scope.Name.LocalName);
+      if (basisWildcard is not null) redefinedBase = scope with { Basis = basisWildcard };
+     }
+    }
     if (replacements is not null)
     {
-     Require(!chameleon && members.All(member => !IsCatalogComposition(member)),
+     if (replacements.Count == 1 && replacements.Values.Single().Name == Xs + "group")
+      Require(members is [var model] && model.Name == Xs + "group" &&
+          replacements.ContainsKey((model.Name, Name(model))),
+          "Expected a sole matching model group in the target.", NativeDecimalUnsupportedReason.DeclarationShape);
+     if (replacements.Count == 1 && replacements.Values.Single().Name == Xs + "attributeGroup")
+     {
+      Require(members is [var group] && group.Name == Xs + "attributeGroup" && Elements(group).Count == 0,
+          "The recursive override target must contain one empty group.");
+      Attributes(members[0], "name");
+      Check(replacements.ContainsKey((members[0].Name, Name(members[0]))), "Missing original group.");
+     }
+     if (replacements.Count == 1 && replacements.Values.Single().Name == Xs + "attribute")
+      Require(members.Count(member => member.Name == Xs + "attribute" &&
+          replacements.ContainsKey((member.Name, Name(member)))) == 1,
+          "Date override requires one matching global attribute.", NativeDecimalUnsupportedReason.DeclarationShape);
+     if (replacements.Count == 1 && replacements.Values.Single() is { } typeReplacement &&
+         typeReplacement.Name == Xs + "simpleType" && typeReplacement.Element(Xs + "restriction") is { } dateRestriction &&
+         ResolveTypeName(dateRestriction, "base") == Xs + "date")
+      Require(members.Count(member => member.Name == Xs + "simpleType" &&
+          Name(member) == Name(typeReplacement)) == 1,
+          "Date override requires one matching simple type.", NativeDecimalUnsupportedReason.DeclarationShape);
+     var dateOverride = replacements.Count == 1 && replacements.Values.Single() is { } candidate &&
+         candidate.Name == Xs + "element" && candidate.Attribute("type") is not null &&
+         ResolveTypeName(candidate) == Xs + "date";
+     if (dateOverride)
+     {
+      Require(members.Count(member => member.Name == Xs + "element" &&
+          replacements.ContainsKey((member.Name, Name(member)))) == 1,
+          "Date override requires one matching target element.", NativeDecimalUnsupportedReason.DeclarationShape);
+      if (chameleon)
+       Require(ns == target && sourceBlockDefault == blockDefault && members.All(m => m.Name == Xs + "element"),
+           "Projected date overrides require an element-only target.", NativeDecimalUnsupportedReason.DeclarationShape);
+      // An empty return to the sole entry directive contributes no new components.
+      if (!chameleon && members.Where(IsCatalogComposition).ToArray() is [var back] &&
+          back.Name == Xs + "override" && Elements(back).Count == 0 &&
+          Elements(parsed[rootId]) is [var forward] && forward.Name == Xs + "override")
+      {
+       Attributes(back, "schemaLocation");
+       var location = Collapse((string?)back.Attribute("schemaLocation") ?? "");
+       Require(location.Length is > 0 and <= 1024 && Uri.TryCreate(new Uri(id), location, out var destination) &&
+           destination.Fragment.Length == 0 && destination.AbsoluteUri == rootId,
+           "Empty override must return to the entry.", NativeDecimalUnsupportedReason.DeclarationShape);
+       members.Remove(back);
+      }
+     }
+     Require((!chameleon || dateOverride) && members.All(member => !IsCatalogComposition(member)),
          "An override target must be a same-namespace source without composition directives.",
          NativeDecimalUnsupportedReason.DeclarationShape);
      for (var index = 0; index < members.Count; index++)
@@ -623,6 +774,17 @@ internal sealed partial class NativeDecimalSchema
        }
       }
      }
+     else if (redefinedBase is NativeXmlAttributeDefaults xml)
+      Require(xml is { Redefine: true, Basis: not null } && xml.Name == XName.Get(name, ns),
+          "XML restriction requires its original foreign wildcard.");
+     else if (ns.Length == 0 && StringRowExtension(redefinition) is not null)
+     {
+      var prefix = OptionalStringBase(basis);
+      Require(members.Count == 1 && source.Attribute("finalDefault") is null &&
+          source.Attribute("defaultAttributes") is null && prefix is not null,
+          "The original string type must contain one optional local string.", NativeDecimalUnsupportedReason.DeclarationShape);
+      redefinedBase = new NativeRedefinedStringBase(XName.Get(name), CopyRedefineComponent(prefix!));
+     }
      else if (NamedProhibitedAttributeRestriction(redefinition) is not null)
      {
       Attributes(basis, "name");
@@ -643,7 +805,7 @@ internal sealed partial class NativeDecimalSchema
       redefinedBase = new NativeRedefinedInterleaveBase(XName.Get(name, ns), CompileNamedEmptyInterleave(basis, ns));
      members[members.IndexOf(basis)] = redefinition;
     }
-    var sourceDefault = allowImports ? ReadCatalogDefaultSuffix(members, ns, chameleon || simpleOnly || importReference) : null;
+    var sourceDefault = allowImports ? ReadCatalogDefaultOpenContent(members, ns, chameleon || simpleOnly || importReference) : null;
     foreach(var member in members)
     {
      if (sourceDefault is not null && member.Name == Xs + "defaultOpenContent") continue;
@@ -691,9 +853,10 @@ internal sealed partial class NativeDecimalSchema
       CatalogRedefinition? nextRedefinition = null;
       if (directOverride)
       {
-       Require(id == rootId && members.Count(IsCatalogComposition) == 1,
+       Require(id == rootId && (scalarOverride is not null || members.Count(IsCatalogComposition) == 1),
            "Override requires a single composition directive on the entry schema.", NativeDecimalUnsupportedReason.DeclarationShape);
-       nextReplacements = ReadDirectOverrideReplacements(member, ns, token);
+       nextReplacements = scalarOverride is null ? ReadDirectOverrideReplacements(member, ns, token) :
+           new() { [(Xs + "complexType", Name(scalarOverride.Replacement))] = scalarOverride.Replacement };
       }
       else if (redefine && Elements(member).Count != 0)
       {
@@ -721,14 +884,15 @@ internal sealed partial class NativeDecimalSchema
        }
        else
        {
-        var restriction = ReadEmptyComplexContentRestriction(declaration) ??
+        var restriction = (ns.Length == 0 && sourceDefault is null ? StringRowExtension(declaration) : null) ??
+            ReadEmptyComplexContentRestriction(declaration) ??
             (ns.Length == 0 ? NamedProhibitedAttributeRestriction(declaration)?.Parent : null);
         Require(declaration.Name == Xs + "complexType" && restriction is not null &&
             ResolveTypeName(restriction, "base") == XName.Get(Name(declaration), ns),
             "Redefine requires a bare restriction whose base names the original type.", NativeDecimalUnsupportedReason.DeclarationShape);
        }
        var projected = CopyRedefineComponent(declaration);
-       if (sourceDefault is not null) ProjectCatalogDefaultSuffix(projected, sourceDefault);
+       if (sourceDefault is not null) ProjectCatalogDefaultOpenContent(projected, sourceDefault);
        nextRedefinition = new CatalogRedefinition(projected, chainedIntegerRedefine ? redefinition : null);
       }
       else Require(Elements(member).Count == 0, "Composition metadata is outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -743,6 +907,8 @@ internal sealed partial class NativeDecimalSchema
            "Override or nonempty redefine requires a distinct target present in the closed catalog.", NativeDecimalUnsupportedReason.DeclarationShape);
       if (import)
       {
+       if (scalarOverride is not null)
+        Require(catalog.ContainsKey(referenceId), "Scalar override import is absent from the closed catalog.");
        if (!catalog.ContainsKey(referenceId) && !Uri.TryCreate(expected, UriKind.Absolute, out _)) continue;
        if (expected.Length != 0) NamespaceUri(expected);
       }
@@ -750,19 +916,39 @@ internal sealed partial class NativeDecimalSchema
       references.Add((referenceId, expected, simpleOnly || import, import, chameleon, nextReplacements, nextRedefinition));
       continue;
      }
-     if (simpleOnly && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
+     if (simpleOnly && !scalarLibrary && !reciprocalLeafChoiceLibrary && member != strictRestrictionImport && member.Name != Xs + "simpleType")
      {
       Require(!chameleon && (member.Name == Xs + "attributeGroup" ||
           member.Name == Xs + "complexType" && Elements(member).Count == 0),
           "Foreign component is outside the closed import profile.", NativeDecimalUnsupportedReason.DeclarationShape);
       Attributes(member, "name");
      }
+     if (HasTypedSelfConstraint(member))
+     {
+      _ = ResolveTypeName(member);
+      if (member.Element(Xs + "keyref") is { } selfReference)
+       _ = ResolveTypeName(selfReference, "refer");
+     }
      var rootConstraints = RootIdentityConstraints(member);
      var stringIdentityPair = rootConstraints is [_, var pairedReference] && pairedReference.Name == Xs + "keyref";
      var scalarSelfKey = stringIdentityPair && member.Element(Xs + "complexType") is { } rootComplex &&
          HasScalarSelfKeySequence(rootComplex);
+     var contentSelfKey = stringIdentityPair && member.Element(Xs + "complexType") is { } contentOwner &&
+         RepeatedStringContent(contentOwner) is not null;
      foreach (var constraint in rootConstraints)
      {
+      if (RepeatedIdentityShape(source) is not null)
+      {
+       Require(id == rootId && !source.Elements().Any(IsCatalogComposition),
+           "Repeated identity tables require a standalone entry.");
+       continue;
+      }
+      if (stringIdentityPair && member.Element(Xs + "complexType") is { } ownerType && IsDurationPair(ownerType))
+      {
+       Require(id == rootId && !source.Elements().Any(IsCatalogComposition),
+           "Duration references require a standalone entry.", NativeDecimalUnsupportedReason.DeclarationShape);
+       continue;
+      }
       if (stringIdentityPair && member.Element(Xs + "complexType") is { } laxOwner &&
           IsNestedLaxIdentityOwner(laxOwner))
       {
@@ -781,15 +967,18 @@ internal sealed partial class NativeDecimalSchema
       var localStringField = localOwner is not null && IsLocalStringFieldConstraint(localOwner, constraint);
       var localSelfConstraint = localOwner is not null &&
           (IsLocalStringSelfKey(localOwner, constraint) || IsLocalTypedSelfUnique(localOwner, constraint));
-      var localAttributeKey = localOwner is not null && FindLocalAttributeKeyParticle(localOwner, constraint) is not null;
+      var localAttributeKey = localOwner is not null && (FindLocalAttributeKeyParticle(localOwner, constraint) is not null ||
+          constraint.Name == Xs + "key" && StringAttributeParticle(localOwner) is not null);
       var localTupleUnique = localOwner is not null && IsLocalTableTupleUnique(localOwner, constraint);
       if (stringIdentityPair || localStringField || localSelfConstraint || localAttributeKey || localTupleUnique)
       {
        Require(source.Attribute("xpathDefaultNamespace") is null,
            "The root string identity constraint requires local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
-       _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
+       if (!(ns.Length == 0 && isKeyReference && IsNestedAttributeReference(constraint)))
+        _ = ReadRootStringPath(identityMembers[0], allowDescendant: true, out _);
        foreach (var field in identityMembers.Skip(1))
-        if ((!scalarSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field))
+        if (!(scalarSelfKey && isKeyReference && IsWildcardStringField(field, out _)) &&
+            ((!scalarSelfKey && !contentSelfKey && !localSelfConstraint) || isKeyReference || !IsRootSelfField(field)))
          _ = ReadRootStringPath(field, allowDescendant: scalarSelfKey && isKeyReference, out _);
        continue;
       }
@@ -867,7 +1056,10 @@ internal sealed partial class NativeDecimalSchema
       foreach (var facet in member.Descendants(Xs + "assertion"))
        if (facet.Parent?.Name == Xs + "restriction" && (facet.Parent.Parent?.Name == Xs + "simpleType" ||
            facet.Parent.Parent?.Name == Xs + "simpleContent"))
+       {
         NativeStringAssertion.ValidateOriginalCastTarget(facet);
+        NativeDateAssertion.ValidateOriginalBindings(facet);
+       }
      }
      foreach (var restriction in member.Descendants(Xs + "restriction"))
      {
@@ -891,7 +1083,7 @@ internal sealed partial class NativeDecimalSchema
      if (!ReferenceEquals(member, redefinition))
      {
       CopyNamespaceBindings(component, namespaceSources);
-      if (sourceDefault is not null) ProjectCatalogDefaultSuffix(component, sourceDefault);
+      if (sourceDefault is not null) ProjectCatalogDefaultOpenContent(component, sourceDefault);
      }
      var originalRestrictions = member.Descendants(Xs + "restriction").ToArray();
      var projectedRestrictions = component.Descendants(Xs + "restriction").ToArray();
@@ -913,10 +1105,18 @@ internal sealed partial class NativeDecimalSchema
        if (use.Attribute("form") is null) use.SetAttributeValue("form", af);
       }
      }
-     if (chameleon)
-         {
+     if (chameleon && member.Parent?.Name != Xs + "override")
+     {
          var origin = new NativeChameleonOrigin(id, member.Annotation<OriginalSchemaOrdinal>()!.Value, ns);
-         if (recursiveChameleon && member.Name != Xs + "simpleType")
+         if (replacements is not null)
+         {
+             Attributes(member, "name", "type");
+             Require(Elements(member).Count == 0 && member.Attribute("type") is not null &&
+                 ResolveTypeName(member) == Xs + "string",
+                 "Projected date override siblings require built-in string types.", NativeDecimalUnsupportedReason.DeclarationShape);
+             Check(elementOrigins.TryAdd(XName.Get(Name(member), ns), origin), "Duplicate projected global element.");
+         }
+         else if (recursiveChameleon && member.Name != Xs + "simpleType")
          {
              var name = ProjectChameleonRecursiveComponent(member, component, ns);
              if (member.Name == Xs + "element")

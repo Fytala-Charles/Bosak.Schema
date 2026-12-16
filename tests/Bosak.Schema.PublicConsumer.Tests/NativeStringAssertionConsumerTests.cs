@@ -13,6 +13,7 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 20-11-2026     | Creation                                                                                 |
 //                      | Charles Korthout | 0.2   | 01-12-2026     | Verify string assertion facets and typed whitespace through both facades                 |
+//                      | Charles Korthout | 0.3   | 15-12-2026     | Exercise absent context and prefix checks with Unicode length boundaries.                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -28,6 +29,46 @@ public sealed class NativeStringAssertionConsumerTests
 {
     private static NativeSchemaSessionOptions Options(int strings=1024)=>new(256,256,strings,65536,1,32,1,256,256);
     private static NativeSchemaAssessmentContext Context=>new(DateTimeOffset.UnixEpoch,0);
+    /// <summary>Checks codepoint length, negated prefixes, missing context and grammar limits.</summary>
+    /// <param name="test">Assertion predicate.</param>
+    /// <param name="text">Instance text.</param>
+    /// <param name="expected">Assessment outcome or null for unsupported grammar.</param>
+    [Theory]
+    [InlineData("not(starts-with($value, '0')) and (string-length($value) le 2)", "10", NativeSchemaOutcome.Valid)]
+    [InlineData("not(starts-with($value, '0')) and (string-length($value) le 2)", "01", NativeSchemaOutcome.Invalid)]
+    [InlineData("not(starts-with($value, '0')) and (string-length($value) le 2)", "123", NativeSchemaOutcome.Invalid)]
+    [InlineData("not(starts-with($value, '0')) and (string-length($value) le 2)", "\U0001F600x", NativeSchemaOutcome.Valid)]
+    [InlineData("not(starts-with($value, 'x')) and (string-length($value) le 0)", "", NativeSchemaOutcome.Valid)]
+    [InlineData("/root = 'present'", "present", NativeSchemaOutcome.Invalid)]
+    [InlineData("/other = ''", "", NativeSchemaOutcome.Invalid)]
+    [InlineData("/root/a = 'present'", "present", null)]
+    [InlineData("not(starts-with($value, '0')) and (string-length($value) le 2) or true()", "0", null)]
+    public void BoundedPredicates(string test, string text, NativeSchemaOutcome? expected)
+    {
+        var schema = $"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+              <xs:element name="root"><xs:simpleType><xs:restriction base="xs:string">
+                <xs:assertion test="{test}"/>
+              </xs:restriction></xs:simpleType></xs:element>
+            </xs:schema>
+            """;
+        var scalar = NativeSchemaSession.Create(schema, Options());
+        var node = NativeSchemaNodeDataSession.Create(schema, Options());
+        using var session = scalar.Value;
+        using var nodes = node.Value;
+        var compile = expected is null ? NativeSchemaOutcome.Unsupported : NativeSchemaOutcome.Valid;
+        Assert.Equal(compile, scalar.Outcome);
+        Assert.Equal(compile, node.Outcome);
+        if (expected is null) return;
+        var xml = $"<root>{text}</root>";
+        var first = session!.Assess(xml, Context);
+        var second = nodes!.Assess(xml, Context);
+        using var document = first.Value;
+        using var tree = second.Value;
+        Assert.Equal(expected.Value, first.Outcome);
+        Assert.Equal(expected.Value, second.Outcome);
+    }
+
     /// <summary>Gets authored clause-mapped inputs for each owned facade.</summary>
     /// <returns>Stable identity, payload and facade selection.</returns>
     public static IEnumerable<object[]> Cases()

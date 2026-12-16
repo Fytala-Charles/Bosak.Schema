@@ -1,6 +1,54 @@
 # XSD 1.1 implementation coverage
 
-## Current conformance status (10 December 2026)
+<a id="current-conformance-status-14-december-2026"></a>
+
+## Current conformance status (16 December 2026)
+
+Both sessions pass the 151 frozen regression instances on unpublished .97. In the 41-instance review, .97 matches 29 at the Unix epoch and 1 January 2001 UTC, and 30 at 1 January 2026 UTC. Only assert_034 differs by date. All three runs retain 11 Unsupported. Signed beta.11 matches four. These samples do not estimate overall conformance. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
+The [separate release review](schema-rc-readiness/audit-97/README.md) retained the 61 beta.11 matches and added four in 196 new instances. Both sessions returned Unsupported for the remaining 131. The review does not cover rejection of invalid schemas.
+
+The local candidate matches the original `open009`, `open006` and
+`open016` pairs, the original `assert012` negative case, the original
+`assert016` positive case, and the original `assert005` pair.
+The original `d4_3_15v10` case and its finite variants match across both facades and compilation routes. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
+
+Both original `cta0015` instances match through direct and closed-catalog compilation. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
+Both original `cta0013` instances match through direct and closed-catalog compilation. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
+The original `wild082` case matches through both compilation routes. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
+The original `s3_4_1ii04` negative case matches through both compilation routes. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
+
+The original `s3_4_1ii02` negative case matches through both compilation routes. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)
+
+The original `open024` positive case matches through both compilation routes. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
+
+The original `d4_3_15ii12` negative case returns Invalid through both compilation routes. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
+
+Both original `vc008` instances match through both compilation routes after [empty-list filtering](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md) and [numeric comparison](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md).
+
+Both original `wild074` instances match through both compilation routes. [Skip interleave and sibling exclusions](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+The original `s3_12v01` instance matches through both compilation routes. [Finite mixed alternatives](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+The original `s3_12v07` instance matches through both compilation routes. [Integer constructor alternatives](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+The original `s3_12v09` invoice matches through both compilation routes. [Mixed lax sequences and nested alternatives](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+Both facades match 35 of 35 broader sample cases,
+79 of 79 gap-focused cases, and 747 of 748 earlier cases. The earlier sample retains the [notation discrepancy](unused-notation/EARLIER-SAMPLE-DISPOSITION.md). These frozen samples cover selected workflows. Overall XSD 1.1 conformance and full PSVI remain open.
+[Inline all suffix](schema-rc-readiness/OPEN009-ADOPTION.md) · [Default interleave](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date simple content](schema-rc-readiness/OPEN016-ADOPTION.md) · [Attribute assertion](schema-rc-readiness/ASSERT012-ADOPTION.md) · [Date assertion](schema-rc-readiness/ASSERT016-ADOPTION.md) · [Inner-owner assertions](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
+
+## Conformance checkpoint (11 December 2026)
+
+The local inline lax suffix candidate matches the original `open001` pair.
+Both facades match 8 of 35 broader sample cases, 79 of 79 gap-focused cases,
+and 747 of 748 earlier cases. The signed release results below still apply.
+[Local qualification](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
+## Conformance checkpoint (10 December 2026)
 
 Bosak.Schema implements bounded XSD 1.1 profiles. Full XSD 1.1 conformance and full PSVI remain open. The selected fixtures measure supported workflows within their recorded scope.
 

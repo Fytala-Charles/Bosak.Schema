@@ -1,0 +1,122 @@
+[
+  {
+    "id": "explicitTimezone/d4_3_16v04/bounded-4-5-6",
+    "caseId": "authored/explicitTimezone/d4_3_16v04/d4_3_16v04i/4-5-6",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "explicitTimezone/d4_3_16v04/bounded-16",
+    "caseId": "authored/explicitTimezone/d4_3_16v04/d4_3_16v04i/16",
+    "expected": null,
+    "diagnostic": "Aggregate maximum exceeds sixteen.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "explicitTimezone/d4_3_16ii04/bounded-4-5-6",
+    "caseId": "authored/explicitTimezone/d4_3_16ii04/d4_3_16ii04i/4-5-6",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "explicitTimezone/d4_3_16ii04/bounded-16",
+    "caseId": "authored/explicitTimezone/d4_3_16ii04/d4_3_16ii04i/16",
+    "expected": null,
+    "diagnostic": "Aggregate maximum exceeds sixteen.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Open/open035/bounded-1",
+    "caseId": "authored/Open/open035/open035.n1.xml/1",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "Open/open035/bounded-1",
+    "caseId": "authored/Open/open035/open035.v1.xml/1",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Open/open035/bounded-2",
+    "caseId": "authored/Open/open035/open035.n1.xml/2",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Invalid",
+    "nodeAssessment": "Invalid"
+  },
+  {
+    "id": "Open/open035/bounded-2",
+    "caseId": "authored/Open/open035/open035.v1.xml/2",
+    "expected": null,
+    "diagnostic": null,
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Valid",
+    "nodeCompile": "Valid",
+    "scalarAssessment": "Valid",
+    "nodeAssessment": "Valid"
+  },
+  {
+    "id": "Open/open035/bounded-16",
+    "caseId": "authored/Open/open035/open035.n1.xml/16",
+    "expected": null,
+    "diagnostic": "Expanded nested representation ceiling exceeded.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  },
+  {
+    "id": "Open/open035/bounded-16",
+    "caseId": "authored/Open/open035/open035.v1.xml/16",
+    "expected": null,
+    "diagnostic": "Expanded nested representation ceiling exceeded.",
+    "assemblyDiagnostic": null,
+    "assembly": "Valid",
+    "scalarCompile": "Unsupported",
+    "nodeCompile": "Unsupported",
+    "scalarAssessment": null,
+    "nodeAssessment": null
+  }
+]

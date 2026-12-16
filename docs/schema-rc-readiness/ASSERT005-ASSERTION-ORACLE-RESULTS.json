@@ -1,0 +1,337 @@
+{
+  "expressions": [
+    "count(.//b) le 4",
+    "not(a[preceding::a[not(b)]])"
+  ],
+  "assemblies": {
+    "Bosak.XPath.Api": "b141c9d0651042a4fcf19e100053321ae5ddd7675d0b02ed1fdd8708a2069f36",
+    "Bosak.XPath.Core": "ac68574ac1a955183b4c5f4c178beadbd600774cbf7b8f3393f245c7f159bbb8",
+    "Bosak.XPath.Providers": "27bdb7f6a8f10cfab7c3510966a91488005b6a7c22d12047f8cda39af3ae5abb",
+    "Bosak.XPath.Runtime": "a8d87bbe5ca2980569bc9037c240445ca18d45724dc324dd0dcafd30e8901d04",
+    "Bosak.XPath.Standard": "bc24e95122c5180f97c15819a2ce24e576238d19e296377f299fa3afd252cb67"
+  },
+  "outcomes": [
+    {
+      "id": "Assert/assert005/assert005.n1.xml",
+      "outcome": "invalid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            true
+          ]
+        },
+        {
+          "owner": 2,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            false
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            true
+          ]
+        },
+        {
+          "owner": 3,
+          "local": [
+            true,
+            false
+          ],
+          "attached": [
+            true,
+            false
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Assert/assert005/assert005.v1.xml",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 2,
+          "candidate": [
+            true,
+            true
+          ]
+        },
+        {
+          "owner": 2,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-four",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 4,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-five",
+      "outcome": "invalid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            false,
+            true
+          ],
+          "attached": [
+            false,
+            true
+          ],
+          "descendantCount": 5,
+          "candidate": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty-before-nonempty",
+      "outcome": "invalid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            false
+          ],
+          "attached": [
+            true,
+            false
+          ],
+          "descendantCount": 1,
+          "candidate": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trailing-empty",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 1,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-empty",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-a",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preceding-outside-owner",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 0,
+          "candidate": [
+            true,
+            true
+          ]
+        },
+        {
+          "owner": 2,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            false
+          ],
+          "descendantCount": 1,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-reset",
+      "outcome": "valid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 3,
+          "candidate": [
+            true,
+            true
+          ]
+        },
+        {
+          "owner": 2,
+          "local": [
+            true,
+            true
+          ],
+          "attached": [
+            true,
+            true
+          ],
+          "descendantCount": 3,
+          "candidate": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both-fail",
+      "outcome": "invalid",
+      "owners": [
+        {
+          "owner": 1,
+          "local": [
+            false,
+            false
+          ],
+          "attached": [
+            false,
+            false
+          ],
+          "descendantCount": 5,
+          "candidate": [
+            false,
+            false
+          ]
+        }
+      ]
+    }
+  ]
+}

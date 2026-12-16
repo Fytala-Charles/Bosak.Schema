@@ -15,6 +15,8 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.2   | 27-11-2026     | Validate bounded xml:lang on documentation without traversing opaque payloads.             |
 //                      | Charles Korthout | 0.3 | 28-11-2026 | Adopt opaque annotations on admitted open-content wrappers only. |
+//                      | Charles Korthout | 0.4   | 11-12-2026     | Check inline lax suffix IDs against annotation IDs in their source document.             |
+//                      | Charles Korthout | 0.5   | 16-12-2026     | Process opaque annotations on schema default open content.                              |
 // ===========================================================================================================================================================
 using System.Xml;
 using System.Xml.Linq;
@@ -26,7 +28,7 @@ internal sealed partial class NativeDecimalSchema
     {
         var parents = new HashSet<string>(StringComparer.Ordinal)
         {
-            "schema", "element", "attribute", "simpleType", "complexType", "simpleContent", "complexContent",
+            "schema", "defaultOpenContent", "element", "attribute", "simpleType", "complexType", "simpleContent", "complexContent",
             "restriction", "extension", "list", "union", "sequence", "choice", "all", "group", "attributeGroup",
             "include", "import", "assert", "length", "minLength", "maxLength", "pattern", "enumeration", "whiteSpace",
             "minInclusive", "maxInclusive", "minExclusive", "maxExclusive", "totalDigits", "fractionDigits", "explicitTimezone"
@@ -49,9 +51,7 @@ internal sealed partial class NativeDecimalSchema
                 Attributes(child, "id");
                 if (child.Attribute("id") is { } identifier)
                 {
-                    var text = Collapse(identifier.Value);
-                    try { XmlConvert.VerifyNCName(text); }
-                    catch (XmlException) { throw new NativeProfileException(NativeOutcome.Invalid, "Invalid annotation ID."); }
+                    var text = ReadSchemaMetadataId(identifier, "Invalid annotation ID.");
                     Check(identifiers.Add(text), "Duplicate annotation ID.");
                 }
                 Check(child.Nodes().All(n => n is XElement or XComment or XProcessingInstruction || n is XText t && IsWhitespace(t.Value)), "Annotation wrapper cannot contain character content.");
@@ -66,7 +66,22 @@ internal sealed partial class NativeDecimalSchema
             }
         }
         Visit(schema);
+        if (identifiers.Count != 0 && Elements(schema) is [var root] && root.Name == Xs + "element" &&
+            root.Element(Xs + "complexType")?.Element(Xs + "openContent") is { } openContent &&
+            Collapse((string?)openContent.Attribute("mode") ?? "") == "suffix" &&
+            Collapse((string?)openContent.Element(Xs + "any")?.Attribute("processContents") ?? "") == "lax" &&
+            openContent.Attribute("id") is { } openId)
+            Check(!identifiers.Contains(Collapse(openId.Value)), "Duplicate open-content ID.");
     }
+
+    private static string ReadSchemaMetadataId(XAttribute id, string diagnostic)
+    {
+        var text = Collapse(id.Value);
+        Check(text.Length != 0, diagnostic);
+        try { return XmlConvert.VerifyNCName(text); }
+        catch (XmlException) { throw new NativeProfileException(NativeOutcome.Invalid, diagnostic); }
+    }
+
     private static void DocumentationAttributes(XElement documentation)
     {
         var languageName = XNamespace.Xml + "lang";

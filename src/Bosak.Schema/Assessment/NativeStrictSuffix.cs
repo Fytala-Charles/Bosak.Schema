@@ -28,8 +28,21 @@
 //                      | Charles Korthout | 0.13  | 08-12-2026     | Project a source default onto a bare empty complex-content restriction.                  |
 //                      | Charles Korthout | 0.14  | 08-12-2026     | Share named empty interleave compilation with the original redefine base.               |
 //                      | Charles Korthout | 0.15  | 09-12-2026     | Refuse wildcard lookup beyond the projected foreign declaration.                          |
+//                      | Charles Korthout | 0.16  | 12-12-2026     | Project a source document lax suffix onto its sole inline all owner.                     |
+//                      | Charles Korthout | 0.17  | 12-12-2026     | Project bounded source-default lax interleave onto inline sequences.                     |
+//                      | Charles Korthout | 0.18  | 12-12-2026     | Keep sole inline date simple content closed under a lax schema suffix.                   |
+//                      | Charles Korthout | 0.19 | 13-12-2026     | Bind one explicit QName exclusion on the qualified lax interleave owner.                 |
+//                      | Charles Korthout | 0.20  | 13-12-2026     | Project document interleave onto a singleton sequence with a closed named empty child.    |
+//                      | Charles Korthout | 0.21  | 13-12-2026     | Assess bounded skip suffix leaves before global declaration lookup.                       |
+//                      | Charles Korthout | 0.22  | 14-12-2026     | Project named skip interleave and bind sibling exclusions to eligible particle names.    |
+//                      | Charles Korthout | 0.23  | 15-12-2026     | Project interleave onto the enclosing type while preserving a strict integer suffix.     |
+//                      | Charles Korthout | 0.24  | 15-12-2026     | Project default suffixes independently on enclosing and unordered integer groups.        |
+//                      | Charles Korthout | 0.25  | 15-12-2026     | Retain skipped descendants and check expanded name exclusions on required wildcards.     |
+//                      | Charles Korthout | 0.26  | 15-12-2026     | Apply the default suffix inside all derivations and on their enclosing sequence.         |
+//                      | Charles Korthout | 0.27  | 16-12-2026     | Respect explicit open content on the base and empty extension.                          |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 internal sealed partial class NativeDecimalSchema
@@ -37,18 +50,105 @@ internal sealed partial class NativeDecimalSchema
     private sealed record NativeSuffixOpenContent(NativeStrictAttributeWildcard NamespaceConstraint);
     private NativeSuffixOpenContent? StrictSuffix { get; set; }
     private static List<XElement> StrictSuffixContentMembers(XElement complex) => Elements(complex).Where(e => e.Name != Xs + "openContent").ToList();
+    private bool nestedIntegerGroups;
+
+    private static bool IsIntegerAllGroup(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        StrictSuffixContentMembers(type) is [var all] && all.Name == Xs + "all" &&
+        all.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(all).Count > 0 &&
+        Elements(all).All(IsRequiredIntegerMember);
+
+    private static bool IsRequiredIntegerMember(XElement member) =>
+        member.Name == Xs + "element" && member.Attribute("type") is not null &&
+        ResolveTypeName(member) == Xs + "integer" && Elements(member).Count == 0 &&
+        member.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form");
+
+    private static XElement? IntegerAllDerivation(XElement type)
+    {
+        if (type.Name != Xs + "complexType" || type.Attribute("name") is null ||
+            Elements(type) is not [var content] || content.Name != Xs + "complexContent" ||
+            Elements(content) is not [var step] || step.Name != Xs + "restriction" && step.Name != Xs + "extension" ||
+            step.Attribute("base") is null || StrictSuffixContentMembers(step) is not [var group] ||
+            group.Name != Xs + "all" || group.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            Elements(group).Count == 0 || !Elements(group).All(IsRequiredIntegerMember)) return null;
+        return step;
+    }
+
+    private static XElement? FindIntegerGroupOwner(List<XElement> members)
+    {
+        var components = members.Where(m => m.Name != Xs + "defaultOpenContent").ToArray();
+        if (components.Length is < 2 or > 3 ||
+            components.Where(m => m.Name == Xs + "element").ToArray() is not [var root] ||
+            Elements(root) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(a => !a.IsNamespaceDeclaration) ||
+            owner.Element(Xs + "openContent") is { } outer && Collapse((string?)outer.Attribute("mode") ?? "") != "suffix" ||
+            Elements(owner).Count > 2 || StrictSuffixContentMembers(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence).Count == 0 || !Elements(sequence).All(child =>
+                child.Name == Xs + "element" && child.Attribute("type") is not null && Elements(child).Count == 0 &&
+                child.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type" || a.Name == "form")))
+            return null;
+
+        if (components.Length == 3 && Elements(sequence) is [var use] &&
+            (members[0].Name == Xs + "defaultOpenContent" || owner.Element(Xs + "openContent") is not null) &&
+            components.FirstOrDefault(IsIntegerAllGroup) is { } basis &&
+            components.FirstOrDefault(type => IntegerAllDerivation(type) is not null) is { } derived &&
+            basis.Element(Xs + "openContent") is not null && derived.Parent is { } schema)
+        {
+            var ns = (string?)schema.Attribute("targetNamespace") ?? "";
+            return ResolveTypeName(IntegerAllDerivation(derived)!, "base") == XName.Get(Name(basis), ns) &&
+                ResolveTypeName(use) == XName.Get(Name(derived), ns) ? owner : null;
+        }
+
+        return components.All(type => type == root || IsIntegerAllGroup(type) ||
+            IsStrictIntegerSuffix(type) && Elements(type.Element(Xs + "sequence")!).All(IsRequiredIntegerMember))
+            ? owner : null;
+    }
+
+    private static void ProjectIntegerGroupSuffix(XElement component, XElement declaration)
+    {
+        var owner = component.Name == Xs + "element" ? component.Element(Xs + "complexType")! :
+            IntegerAllDerivation(component) ?? component;
+        if (owner.Element(Xs + "openContent") is null) ProjectSuffix(owner, declaration);
+    }
+
+    private static bool HasClosedEmptyExtension(XElement owner) =>
+        owner.Name == Xs + "complexType" && Elements(owner) is [var content] &&
+        content.Name == Xs + "complexContent" && Elements(content) is [var extension] &&
+        extension.Name == Xs + "extension" && Elements(extension) is [var open, var sequence] &&
+        open.Name == Xs + "openContent" && Collapse((string?)open.Attribute("mode") ?? "") == "none" &&
+        sequence.Name == Xs + "sequence" && Elements(sequence).Count == 0;
+
     private static void PrepareDefaultOpenContent(List<XElement> globals, string targetNamespace)
     {
         if (globals.Count < 2 || globals[0].Name != Xs + "defaultOpenContent") return;
 
+        if (FindSkipSequenceOwner(globals, targetNamespace) is { } sequenceOwner)
+        {
+            var declaration = globals[0];
+            ProjectSequenceInterleaveDefault(sequenceOwner, declaration);
+            declaration.Remove();
+            globals.RemoveAt(0);
+            return;
+        }
+
         var emptyOwner = FindDefaultOpenContentEmptyOwner(globals);
-        if (emptyOwner is null && globals.Skip(1).Any(e => e.Name != Xs + "element" ||
+        var allOwner = globals.Count == 2 ? FindInlineDefaultAllOwner(globals[1]) : null;
+        var schemaDefault = globals[0];
+        var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
+        var interleaveOwner = mode == "interleave"
+            ? FindInterleaveDefaultOwner(globals, targetNamespace) : null;
+        var closedDateOwner = mode == "suffix" && globals.Count == 2 && FindInlineDateAttribute(globals[1]) is not null;
+        var integerGroups = mode == "suffix" && FindIntegerGroupOwner(globals) is not null;
+        var explicitExtension = mode == "suffix" && globals.Count == 4 &&
+            globals.Count(HasClosedEmptyExtension) == 1 &&
+            globals.Count(e => e.Name == Xs + "complexType" && e.Element(Xs + "openContent") is not null) == 1 &&
+            globals.Count(e => e.Name == Xs + "element" && e.Attribute("type") is not null && Elements(e).Count == 0) == 1;
+        if (!explicitExtension && !integerGroups && emptyOwner is null && allOwner is null && interleaveOwner is null && !closedDateOwner &&
+            globals.Skip(1).Any(e => e.Name != Xs + "element" ||
             e.Element(Xs + "complexType")?.Element(Xs + "openContent") is null))
             return;
 
-        var schemaDefault = globals[0];
         Attributes(schemaDefault, "mode", "appliesToEmpty");
-        var mode = Collapse((string?)schemaDefault.Attribute("mode") ?? "interleave");
         Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
         var appliesToEmpty = Collapse((string?)schemaDefault.Attribute("appliesToEmpty") ?? "false");
         Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
@@ -56,7 +156,21 @@ internal sealed partial class NativeDecimalSchema
         Check(children.Count == 1 && children[0].Name == Xs + "any", "Default open content requires one wildcard.");
         var wildcard = children[0];
         Attributes(wildcard, "namespace", "processContents");
-        var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        var constraint = CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true,
+            allowRelativeName: interleaveOwner is not null && globals.Any(IsStrictIntegerSuffix));
+        if (explicitExtension)
+        {
+            Require(constraint.IsLax, "Only a lax default suffix is supported with explicit extensions.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            schemaDefault.Remove();
+        }
+        if (integerGroups)
+        {
+            Require(constraint.IsLax && constraint.Mode == "##any",
+                "Nested integer groups require an unrestricted lax default suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
+            foreach (var component in globals.Skip(1)) ProjectIntegerGroupSuffix(component, schemaDefault);
+            schemaDefault.Remove();
+        }
         if (emptyOwner is not null)
         {
             Require(mode == "suffix" && !constraint.IsSkip, "Empty owner requires a strict or lax schema suffix.",
@@ -64,10 +178,160 @@ internal sealed partial class NativeDecimalSchema
             if (appliesToEmpty is "true" or "1" || ReadMixedContent(emptyOwner))
                 emptyOwner.AddAnnotation(new NativeSuffixOpenContent(constraint));
         }
+        if (allOwner is not null)
+        {
+            Require(mode == "suffix" && constraint.IsLax, "Inline all requires a lax schema suffix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            ProjectSuffix(allOwner, schemaDefault);
+        }
+        if (interleaveOwner is not null)
+        {
+            Require(constraint.IsLax || interleaveOwner.Element(Xs + "openContent") is not null,
+                "Inline sequence requires a lax interleave default.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (constraint.IsLax)
+            {
+                ProjectSequenceInterleaveDefault(interleaveOwner, schemaDefault);
+                schemaDefault.Remove();
+            }
+        }
+        if (closedDateOwner)
+        {
+            Require(constraint.IsLax && Elements(wildcard).Count == 0,
+                "Inline date simple content requires a bare lax schema suffix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            schemaDefault.Remove();
+        }
         globals.RemoveAt(0);
     }
 
-    private static XElement? ReadCatalogDefaultSuffix(List<XElement> members, string targetNamespace, bool projected)
+    private static XElement? FindSkipSequenceOwner(List<XElement> members, string targetNamespace)
+    {
+        if (targetNamespace.Length != 0 || members.Count < 3 ||
+            members[0].Name != Xs + "defaultOpenContent" ||
+            members.Skip(1).Count(item => item.Name == Xs + "complexType") != 1 ||
+            members.Skip(1).Any(item => item.Name != Xs + "complexType" &&
+                (item.Name != Xs + "element" || Elements(item).Count != 0)))
+            return null;
+
+        var owner = members.Single(item => item.Name == Xs + "complexType");
+        var declaration = members[0];
+        if (Elements(owner) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence).Count == 0 ||
+            Collapse((string?)declaration.Attribute("mode") ?? "interleave") != "interleave" ||
+            Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is not ("false" or "0") ||
+            Elements(declaration) is not [var wildcard] || wildcard.Name != Xs + "any" ||
+            Collapse((string?)wildcard.Attribute("processContents") ?? "") != "skip")
+            return null;
+
+        Attributes(declaration, "mode", "appliesToEmpty");
+        return owner;
+    }
+
+    private static NativeStrictAttributeWildcard CompileSkipInterleave(XElement openContent,
+        ImmutableArray<NativeDeclaration> children, NativeType stringType)
+    {
+        Attributes(openContent, "mode");
+        var source = Single(openContent, "any");
+        Attributes(source, "namespace", "processContents", "notQName");
+        var wildcard = new XElement(source);
+        var exclusion = wildcard.Attribute("notQName");
+        Require(exclusion is null || Collapse(exclusion.Value) == "##definedSibling",
+            "Skip interleave allows only the sibling exclusion.", NativeDecimalUnsupportedReason.DeclarationShape);
+        exclusion?.Remove();
+        var constraint = CompileStrictAttributeWildcard(wildcard, "", allowLax: true);
+        var names = new HashSet<XName>();
+        foreach (var child in children)
+        {
+            Require(child.MaxOccurs == 1 && child.Container is null && child.LocalTypeAlternatives.IsEmpty &&
+                ReferenceEquals(child.Type, stringType) &&
+                child.SubstitutionMembers.Values.All(member => ReferenceEquals(member.Type, stringType)),
+                "Skip interleave requires singleton string particles.", NativeDecimalUnsupportedReason.DeclarationShape);
+            // CompileParticles has already checked that these expanded names are unique.
+            names.Add(child.ExpandedName);
+            names.UnionWith(child.SubstitutionMembers.Keys);
+        }
+        Require(constraint.IsSkip && (exclusion is not null || names.All(name => !constraint.Allows(name.NamespaceName))),
+            "Skip interleave must exclude all particle names.", NativeDecimalUnsupportedReason.DeclarationShape);
+        return exclusion is null ? constraint : constraint with { DisallowedNames = names.ToImmutableHashSet() };
+    }
+
+    private static XElement? FindInlineInterleaveDefaultOwner(XElement component)
+    {
+        if (component.Name != Xs + "element" ||
+            Elements(component) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration))
+            return null;
+
+        var members = Elements(owner);
+        var sequence = members switch
+        {
+            [var closed] => closed,
+            [var open, var content] when open.Name == Xs + "openContent" => content,
+            _ => null
+        };
+        return sequence?.Name == Xs + "sequence" && Elements(sequence).Count != 0 ? owner : null;
+    }
+
+    private static bool IsStrictIntegerSuffix(XElement type) =>
+        type.Name == Xs + "complexType" && type.Attribute("name") is not null &&
+        Elements(type) is [var open, var sequence] && open.Name == Xs + "openContent" &&
+        Collapse((string?)open.Attribute("mode") ?? "") == "suffix" &&
+        Elements(open) is [var any] && any.Name == Xs + "any" &&
+        Collapse((string?)any.Attribute("processContents") ?? "strict") == "strict" &&
+        sequence.Name == Xs + "sequence" && Elements(sequence).Count != 0 &&
+        Elements(sequence).All(child => child.Name == Xs + "element" && child.Attribute("type") is not null &&
+            ResolveTypeName(child) == Xs + "integer");
+
+    private static XElement? FindInterleaveDefaultOwner(List<XElement> members, string targetNamespace)
+    {
+        if (members is [_, var soleElement])
+            return FindInlineInterleaveDefaultOwner(soleElement);
+        if (members is not [var declaration, var first, var second] ||
+            Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is not ("false" or "0"))
+            return null;
+
+        var named = first.Name == Xs + "complexType" ? first : second;
+        var component = named == first ? second : first;
+        if (!(IsBareNamedEmptyInterleaveType(named) || IsStrictIntegerSuffix(named)) ||
+            FindInlineInterleaveDefaultOwner(component) is not { } owner ||
+            Elements(owner.Element(Xs + "sequence")!) is not [var child] ||
+            child.Name != Xs + "element" || child.Attribute("type") is null ||
+            ResolveTypeName(child) != XName.Get(Name(named), targetNamespace))
+            return null;
+
+        return owner;
+    }
+
+    private static bool IsBareNamedEmptyInterleaveType(XElement component) =>
+        component.Name == Xs + "complexType" && component.Attribute("name") is not null &&
+        Elements(component).Count == 0 &&
+        component.Attributes().All(attribute => attribute.IsNamespaceDeclaration || attribute.Name == "name");
+
+    private static void ProjectSequenceInterleaveDefault(XElement owner, XElement declaration)
+    {
+        if (owner.Element(Xs + "openContent") is not null) return;
+        var wildcard = Single(declaration, "any");
+        Require(Elements(wildcard).Count == 0, "Default interleave requires a bare wildcard.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        owner.AddFirst(new XElement(Xs + "openContent",
+            new XAttribute("mode", "interleave"), new XElement(wildcard)));
+    }
+
+    private static XElement? FindInlineDefaultAllOwner(XElement component)
+    {
+        if (component.Name != Xs + "element" ||
+            Elements(component) is not [var owner] || owner.Name != Xs + "complexType" ||
+            owner.Attributes().Any(attribute => !attribute.IsNamespaceDeclaration) ||
+            Elements(owner) is not [var particle] || particle.Name != Xs + "all")
+            return null;
+        return owner;
+    }
+
+    private static void ProjectSuffix(XElement owner, XElement declaration) =>
+        owner.AddFirst(new XElement(Xs + "openContent",
+            new XAttribute("mode", "suffix"), new XElement(declaration.Element(Xs + "any")!)));
+
+    private static XElement? ReadCatalogDefaultOpenContent(List<XElement> members, string targetNamespace, bool projected)
     {
         var defaults = members.Where(member => member.Name == Xs + "defaultOpenContent").ToArray();
         if (defaults.Length == 0) return null;
@@ -83,9 +347,14 @@ internal sealed partial class NativeDecimalSchema
         Check(mode is "interleave" or "suffix", "Invalid default open content mode.");
         var appliesToEmpty = Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false");
         Check(appliesToEmpty is "true" or "false" or "1" or "0", "Invalid appliesToEmpty value.");
+        if (FindSkipSequenceOwner(members, targetNamespace) is not null) return declaration;
         var wildcard = Single(declaration, "any");
         Attributes(wildcard, "namespace", "processContents");
-        Require(mode == "suffix" && CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true).IsLax,
+        var inlineInterleave = mode == "interleave" && members[0] == declaration &&
+            FindInterleaveDefaultOwner(members, targetNamespace) is not null;
+        Require((mode == "suffix" || inlineInterleave) &&
+            CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true,
+                allowRelativeName: inlineInterleave && members.Any(IsStrictIntegerSuffix)).IsLax,
             "Catalog default open content requires a lax suffix.", NativeDecimalUnsupportedReason.DeclarationShape);
         return declaration;
     }
@@ -104,19 +373,50 @@ internal sealed partial class NativeDecimalSchema
             ? restriction : null;
     }
 
-    private static void ProjectCatalogDefaultSuffix(XElement component, XElement declaration)
+    private static void ProjectCatalogDefaultOpenContent(XElement component, XElement declaration)
     {
+        if (Collapse((string?)declaration.Attribute("mode") ?? "interleave") == "interleave")
+        {
+            if (Collapse((string?)Single(declaration, "any").Attribute("processContents") ?? "") == "skip")
+            {
+                if (component.Name == Xs + "complexType") ProjectSequenceInterleaveDefault(component, declaration);
+                return;
+            }
+            // Admission already checked that the source default does not apply to this empty type.
+            if (IsBareNamedEmptyInterleaveType(component) || IsStrictIntegerSuffix(component)) return;
+
+            var owner = FindInlineInterleaveDefaultOwner(component);
+            Require(owner is not null, "Catalog default interleave requires an inline sequence.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            ProjectSequenceInterleaveDefault(owner!, declaration);
+            return;
+        }
+
+        if (declaration.Parent is { } document && FindIntegerGroupOwner(Elements(document)) is not null)
+        {
+            ProjectIntegerGroupSuffix(component, declaration);
+            return;
+        }
+
+        if (declaration.Parent is { } source && Elements(source).Count == 2 &&
+            FindInlineDefaultAllOwner(component) is { } allOwner)
+        {
+            ProjectSuffix(allOwner, declaration);
+            return;
+        }
+
         foreach (var owner in component.DescendantsAndSelf(Xs + "complexType"))
         {
             if (owner.Element(Xs + "openContent") is not null ||
                 Elements(owner) is [var content] && content.Name == Xs + "simpleContent")
                 continue;
 
+            if (owner == component && HasClosedEmptyExtension(owner)) continue;
             if (owner == component && ReadEmptyComplexContentRestriction(owner) is { } restriction)
             {
                 if (restriction.Element(Xs + "openContent") is null &&
                     Collapse((string?)declaration.Attribute("appliesToEmpty") ?? "false") is "true" or "1")
-                    ProjectSuffix(restriction);
+                    ProjectSuffix(restriction, declaration);
                 continue;
             }
 
@@ -132,11 +432,8 @@ internal sealed partial class NativeDecimalSchema
             Require(owner == component && empty && !mixed ||
                 component.Name == Xs + "element" && owner.Parent == component && mixed && !empty,
                 "Catalog default suffix owner is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
-            ProjectSuffix(owner);
+            ProjectSuffix(owner, declaration);
         }
-
-        void ProjectSuffix(XElement owner) => owner.AddFirst(new XElement(Xs + "openContent",
-            new XAttribute("mode", "suffix"), new XElement(declaration.Element(Xs + "any")!)));
     }
 
     private static XElement? FindDefaultOpenContentEmptyOwner(List<XElement> globals)
@@ -178,6 +475,63 @@ internal sealed partial class NativeDecimalSchema
     }
     private NativeStrictAttributeWildcard? Interleave { get; set; }
     private NativeStrictAttributeWildcard? OptionalElementWildcard { get; set; }
+    private sealed record RequiredSkipSequence(int Maximum, XName? Excluded);
+    private RequiredSkipSequence? requiredSkip { get; init; }
+
+    private static RequiredSkipSequence? ReadRequiredSkipSequence(XElement complex, string targetNamespace, string inherited)
+    {
+        if (complex.Parent?.Name != Xs + "element" || complex.Parent.Parent?.Name != Xs + "schema" ||
+            complex.Parent.Parent.Attribute("defaultAttributes") is not null ||
+            Elements(complex) is not { Count: 1 or 2 } members || members[0].Name != Xs + "sequence" ||
+            Elements(members[0]) is not [var any] || any.Name != Xs + "any" ||
+            (string?)any.Attribute("processContents") != "skip" || (string?)any.Attribute("minOccurs") is not (null or "1"))
+            return null;
+
+        Attributes(complex);
+        Attributes(members[0]);
+        Attributes(any, "processContents", "minOccurs", "maxOccurs", "namespace");
+        Require(Elements(any).Count == 0 && (string?)any.Attribute("namespace") is null or "##any" &&
+            (string?)any.Attribute("maxOccurs") is null or "1" or "unbounded",
+            "Expected one required singleton or unbounded skip wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+        XName? excluded = null;
+        if (members.Count == 2)
+        {
+            var assertion = members[1];
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            var test = (string?)assertion.Attribute("test") ?? "";
+            Require(test.Length <= 512, "Descendant exclusion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            var match = Regex.Match(test, @"\A[ \t\r\n]*not[ \t\r\n]*\([ \t\r\n]*\.//(?:(?<prefix>" +
+                AssertionLocalName + @"):)?(?<local>" + AssertionLocalName + @")[ \t\r\n]*\)[ \t\r\n]*\z",
+                RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);
+            Require(assertion.Name == Xs + "assert" && Elements(assertion).Count == 0 && match.Success,
+                "Expected a negated descendant name test.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            var ns = AssertionNamespace(assertion, targetNamespace, inherited);
+            if (match.Groups["prefix"].Success)
+            {
+                var bound = assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value);
+                Require(bound is not null, "Unbound descendant prefix.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                ns = bound!.NamespaceName;
+            }
+            excluded = XName.Get(match.Groups["local"].Value, ns);
+        }
+        AnyTypeCompilation(complex).Use();
+        return new RequiredSkipSequence(SequenceMaximum(any, true), excluded);
+    }
+
+    private void AssessRequiredSkip(XElement root, RequiredSkipSequence skip,
+        ImmutableArray<NativeElementState>.Builder states, CancellationToken token)
+    {
+        // CheckKnownLaxInput has already bounded the entire tree. Keep the provider's document order.
+        foreach (var node in root.Descendants())
+        {
+            token.ThrowIfCancellationRequested();
+            Require(node.Attributes().All(IsNamespaceOrLocationHint), "Skipped subtree attributes are outside the profile.",
+                NativeDecimalUnsupportedReason.Attributes);
+            Check(node.Name != skip.Excluded, "Excluded descendant found in skipped content.");
+            states.Add(SkippedElementState(node));
+        }
+    }
+
     private bool RequiredLocalSkipParticle { get; init; }
 
     private static XElement? ReadDateAndLocalSkipParticle(XElement complex)
@@ -206,8 +560,18 @@ internal sealed partial class NativeDecimalSchema
     private NativeElementState AssessLocalSkipLeaf(XElement node)
     {
         Check(node.Name.Namespace == XNamespace.None, "Element does not match the local skip particle.");
+        return AssessSkippedLeaf(node, "Local skip particles admit text-only leaves.");
+    }
+
+    private NativeElementState AssessSkippedLeaf(XElement node, string shapeDiagnostic)
+    {
         Require(!node.HasElements && node.Attributes().All(IsNamespaceOrLocationHint),
-            "Local skip particles admit text-only leaves.", NativeDecimalUnsupportedReason.DeclarationShape);
+            shapeDiagnostic, NativeDecimalUnsupportedReason.DeclarationShape);
+        return SkippedElementState(node);
+    }
+
+    private NativeElementState SkippedElementState(XElement node)
+    {
         var value = node.Value;
         Require(value.Length <= maxStringCharacters!.Value, "Skipped wildcard string capacity exceeded.",
             NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -243,7 +607,8 @@ internal sealed partial class NativeDecimalSchema
         return CompileStrictAttributeWildcard(constraintSource, targetNamespace, allowLax: true);
     }
 
-    private static NativeStrictAttributeWildcard CompileNamedEmptyInterleave(XElement complex, string targetNamespace)
+    private static NativeStrictAttributeWildcard CompileNamedEmptyInterleave(XElement complex, string targetNamespace,
+        bool allowExactExclusion = false)
     {
         Attributes(complex, "name");
         var openContent = complex.Element(Xs + "openContent");
@@ -255,16 +620,24 @@ internal sealed partial class NativeDecimalSchema
             "Named interleave requires an otherwise empty complex type.", NativeDecimalUnsupportedReason.DeclarationShape);
         Attributes(openContent!);
         if (sequence is not null) Attributes(sequence);
-        return CompileLaxInterleaveWildcard(openContent!, targetNamespace);
+        return CompileLaxInterleaveWildcard(openContent!, targetNamespace, allowExactExclusion);
     }
 
-    private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace)
+    private static NativeStrictAttributeWildcard CompileLaxInterleaveWildcard(XElement openContent, string targetNamespace,
+        bool allowExactExclusion = false, bool allowRelativeName = false)
     {
         var wildcard = Single(openContent, "any");
-        Attributes(wildcard, "namespace", "processContents");
+        if (allowExactExclusion && wildcard.Attribute("notQName") is { } exclusion)
+        {
+            Attributes(wildcard, "namespace", "processContents", "notQName");
+            var token = Collapse(exclusion.Value);
+            Require(token.Length != 0 && !token.Contains(' ') && !token.StartsWith("##", StringComparison.Ordinal),
+                "Named lax interleave supports one explicit QName exclusion.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        else Attributes(wildcard, "namespace", "processContents");
         Require(Collapse((string?)wildcard.Attribute("processContents") ?? "") == "lax",
             "Interleave requires lax processing.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true);
+        return CompileStrictAttributeWildcard(wildcard, targetNamespace, allowLax: true, allowRelativeName: allowRelativeName);
     }
 
     private void AssessStrictSuffix(XElement[] nodes, ref int index, NativeDecimalSchema selected,
@@ -279,6 +652,12 @@ internal sealed partial class NativeDecimalSchema
     {
         token.ThrowIfCancellationRequested();
         Check(constraint.AllowsName(node.Name, false), "Element does not match the open content namespace.");
+        if (constraint.IsSkip)
+        {
+            states.Add(AssessSkippedLeaf(node, "Skip suffix admits text-only leaves."));
+            return;
+        }
+
         Require(node.Attribute(XName.Get("type", "http://www.w3.org/2001/XMLSchema-instance")) is null,
             "Wildcard instance-type selection is outside this bounded profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         if (!roots.TryGetValue(node.Name, out var global))

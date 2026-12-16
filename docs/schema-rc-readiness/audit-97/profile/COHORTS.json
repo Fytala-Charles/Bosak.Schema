@@ -1,0 +1,18 @@
+{
+  "GAP": {
+    "input": "18166319ee51c0e8767f6ac00253a2143c2487061dec711c96f6e7b45b9903fc",
+    "beta11Receipt": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886",
+    "replay": "7f73f4638dea575b118a2f9c16bdb5e2f5daebaaf3c81d24944542daf8b0ede2",
+    "cases": 79,
+    "matched": 79,
+    "changed": 0
+  },
+  "EARLIER": {
+    "input": "c497bd911fb96f25942102a70532fb994b6c3a64ef02310718054fbbcd3238b8",
+    "beta11Receipt": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f",
+    "replay": "f513ad6c614017873af5600ff46b460a1066af9c439e2c759786db7a4e4c0269",
+    "cases": 748,
+    "matched": 747,
+    "changed": 0
+  }
+}

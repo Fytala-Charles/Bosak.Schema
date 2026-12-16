@@ -1,0 +1,60 @@
+{
+  "schema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n",
+  "documents": [
+    {
+      "id": "Assert/assert005/assert005.n1.xml",
+      "xml": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+      "expected": "invalid"
+    },
+    {
+      "id": "Assert/assert005/assert005.v1.xml",
+      "xml": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+      "expected": "valid"
+    },
+    {
+      "id": "count-four",
+      "xml": "<inner x='1'><a><b/><b/></a><a><b/><b/></a></inner>",
+      "expected": "valid"
+    },
+    {
+      "id": "count-five",
+      "xml": "<inner x='1'><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+      "expected": "invalid"
+    },
+    {
+      "id": "empty-before-nonempty",
+      "xml": "<inner x='1'><a/><a><b/></a></inner>",
+      "expected": "invalid"
+    },
+    {
+      "id": "trailing-empty",
+      "xml": "<inner x='1'><a><b/></a><a/></inner>",
+      "expected": "valid"
+    },
+    {
+      "id": "single-empty",
+      "xml": "<inner x='1'><a/></inner>",
+      "expected": "valid"
+    },
+    {
+      "id": "no-a",
+      "xml": "<inner x='1'/>",
+      "expected": "valid"
+    },
+    {
+      "id": "preceding-outside-owner",
+      "xml": "<outer><inner x='1'><a/></inner><inner x='2'><a><b/></a></inner></outer>",
+      "expected": "valid"
+    },
+    {
+      "id": "count-reset",
+      "xml": "<outer><inner x='1'><a><b/><b/><b/></a></inner><inner x='2'><a><b/><b/><b/></a></inner></outer>",
+      "expected": "valid"
+    },
+    {
+      "id": "both-fail",
+      "xml": "<inner x='1'><a/><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+      "expected": "invalid"
+    }
+  ]
+}

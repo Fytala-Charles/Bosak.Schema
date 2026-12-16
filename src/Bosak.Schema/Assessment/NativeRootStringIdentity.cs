@@ -22,6 +22,17 @@
 //                      | Charles Korthout | 0.9   | 09-12-2026     | Bind standalone table uniqueness to ordered child and attribute tuples.                   |
 //                      | Charles Korthout | 0.10  | 09-12-2026     | Bind unqualified rows in the bounded empty foreign-selector route.                        |
 //                      | Charles Korthout | 0.11  | 09-12-2026     | Recognize the scoped integer simple-content unique shape.                                 |
+//                      | Charles Korthout | 0.12  | 15-12-2026     | Bind string content keys, optional attribute references and closed table wildcard fields. |
+//                      | Charles Korthout | 0.13  | 15-12-2026     | Bind ordered pairs of local string attributes on empty rows.                             |
+//                      | Charles Korthout | 0.14  | 15-12-2026     | Resolve child-axis and namespace wildcards against the single closed row declaration.    |
+//                      | Charles Korthout | 0.15  | 15-12-2026     | Bind paired string fields by selector in either particle order.                          |
+//                      | Charles Korthout | 0.16  | 15-12-2026     | Bind a required terminal on repeated named rows without attributes.                     |
+//                      | Charles Korthout | 0.17  | 16-12-2026     | Bind repeated string-content keys and compare assessed singleton references.            |
+//                      | Charles Korthout | 0.18  | 16-12-2026     | Allow finite and mixed maxima on the bounded paired identity plan.                      |
+//                      | Charles Korthout | 0.19  | 16-12-2026     | Bind a member selector to the row shape while preserving its expanded name.             |
+//                      | Charles Korthout | 0.20  | 16-12-2026     | Check selected child field types and bind optional string attributes by name.           |
+//                      | Charles Korthout | 0.21  | 16-12-2026     | Bind and assess a nested attribute keyref against the whole row key set.                |
+//                      | Charles Korthout | 0.22  | 16-12-2026     | Check nested attribute fields against the assessed string leaf and its extension.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -33,7 +44,7 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false);
+    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false, bool EmptyComplex = false, XName? SelectorChild = null);
     private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
     private RootStringIdentity? rootStringIdentity;
     private bool typedSelfUnique;
@@ -200,10 +211,62 @@ internal sealed partial class NativeDecimalSchema
         plan.rootStringIdentity = new(new(selector, field, false), null, constraint.Name == Xs + "key");
     }
 
+    internal NativeDecimalSchema? AttributeExtension { get; private set; }
+
+    private static bool AdmitsNestedAttributeRow(NativeDecimalSchema row) =>
+        row.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null, Type.MixedContent: false } &&
+        row.AttributeUses.IsEmpty && row.AttributeWildcard is null && row.Interleave is null &&
+        row.ChoiceMinimum is null && row.AllMinimum is null &&
+        row.Children is [
+            { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null,
+              Container: { AttributeWildcard: null, Root.Type: { EmptyContent: true } or { MixedContent: true } } child } owner,
+            { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
+              Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } key] &&
+        owner.SubstitutionMembers.IsEmpty && key.SubstitutionMembers.IsEmpty &&
+        row.Root.ExpandedName != owner.ExpandedName && row.Root.ExpandedName != key.ExpandedName &&
+        child.Children.IsEmpty && child.AttributeUses.Length is 1 or 2 &&
+        child.AttributeUses.All(use => use is { NamespaceUri: "", MinOccurs: 0, ValueConstraint: null,
+            Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+            ReferenceEquals(use, use.CanonicalDeclaration));
+
+    private static bool IsNestedAttributeReference(XElement reference) =>
+        Elements(reference) is [var selector, var field] && selector.Name == Xs + "selector" &&
+        field.Name == Xs + "field" && selector.Attribute("xpath") is { Value.Length: <= 256 } path &&
+        Collapse(path.Value) is var token && token.StartsWith(".//", StringComparison.Ordinal) &&
+        token[3..].Split('/') is [var row, var child] && IsLocalIdentityName(row) && IsLocalIdentityName(child);
+
+    private static void CompileNestedAttributeReference(XElement element, XElement complex, XElement key,
+        XElement reference, NativeDecimalSchema plan, HashSet<string> identityNames)
+    {
+        ValidateRootStringConstraints(element, complex, key, reference, "", identityNames);
+        Require(element.Parent?.Attribute("xpathDefaultNamespace") is null &&
+            Elements(key) is [var selector, var field] && selector.Name == Xs + "selector" && field.Name == Xs + "field" &&
+            plan.Children is [{ Container: { } row, IsNillable: false } particle] &&
+            particle.SubstitutionMembers.IsEmpty && AdmitsNestedAttributeRow(row),
+            "Expected one local row with an attributed child and a string key.", NativeDecimalUnsupportedReason.DeclarationShape);
+
+        var table = plan.Children[0];
+        var children = table.Container!.Children;
+        var keySteps = Elements(key);
+        var rowName = ReadRootStringPath(keySteps[0], true, out _);
+        var keyName = ReadRootStringPath(keySteps[1], false, out var keyAttribute);
+        var steps = Elements(reference);
+        Attributes(steps[0], "xpath");
+        var attribute = ReadRootStringPath(steps[1], false, out var isAttribute);
+        Require(rowName == table.ExpandedName && !keyAttribute && keyName == children[1].ExpandedName &&
+            Elements(steps[0]).Count == 0 && Collapse(steps[0].Attribute("xpath")!.Value) == $".//{rowName}/{children[0].ExpandedName}" &&
+            isAttribute && children[0].Container is { } leaf &&
+            (leaf.AttributeExtension ?? leaf).AttributeUses.Any(use => use.ExpandedName == attribute),
+            "The nested selector must address the declared child and a local string attribute.",
+            NativeDecimalUnsupportedReason.DeclarationShape);
+        plan.rootStringIdentity = new(new(rowName, keyName, false),
+            new(rowName, attribute, true, SelectorChild: children[0].ExpandedName), IsKey: true);
+    }
+
     private static void CompileRootStringIdentityPair(XElement element, XElement complex, XElement key,
         XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
     {
-        Require(plan.extendedComplexCapacity is not null && plan.Children is [{ MaxOccurs: int.MaxValue }, { MaxOccurs: int.MaxValue }] &&
+        Require(plan.extendedComplexCapacity is not null && plan.Children is [{ Container: not null }, { Container: not null }] &&
             complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
             "The root string identity pair requires the bounded two-reference sequence and local XPath defaults.",
             NativeDecimalUnsupportedReason.DeclarationShape);
@@ -211,9 +274,71 @@ internal sealed partial class NativeDecimalSchema
         ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
         // An unprefixed local XPath step can select no rows in a qualified sequence.
         // Match the declared local names to verify field shape even when the selector's namespace selects nothing.
-        var keyField = BindRootStringField(key, plan.Children[1], plan.Children);
-        var referenceField = BindRootStringField(reference, plan.Children[0], plan.Children);
+        var keyField = BindRootStringField(key, plan.Children);
+        var referenceField = BindRootStringField(reference, plan.Children);
+        Require(keyField.Selector.LocalName != referenceField.Selector.LocalName,
+            "The paired selectors must address distinct particles.", NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(keyField, referenceField, key.Name == Xs + "key");
+    }
+
+    private static XElement? RepeatedStringContent(XElement complex)
+    {
+        if (Elements(complex) is not [var group] || group.Name != Xs + "sequence" ||
+            Elements(group) is not [var item] || item.Name != Xs + "element" ||
+            Elements(item) is not [var type] || type.Name != Xs + "complexType" ||
+            Elements(type) is not [var content] || content.Name != Xs + "simpleContent" ||
+            Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+            extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "string" ||
+            Elements(extension) is not [var attribute] || attribute.Name != Xs + "attribute" ||
+            attribute.Attribute("type") is null || ResolveTypeName(attribute) != Xs + "string" ||
+            Elements(attribute).Count != 0 || Collapse((string?)attribute.Attribute("use") ?? "optional") != "optional")
+            return null;
+
+        var groupMax = Collapse((string?)group.Attribute("maxOccurs") ?? "1");
+        var itemMax = Collapse((string?)item.Attribute("maxOccurs") ?? "1");
+        return (groupMax, itemMax) is ("unbounded", "1") or ("1", "unbounded") ? item : null;
+    }
+
+    private static void CompileStringContentReference(XElement element, XElement complex, XElement key,
+        XElement reference, NativeDecimalSchema plan, string targetNamespace, HashSet<string> identityNames)
+    {
+        Require(complex.Parent?.Parent?.Attribute("xpathDefaultNamespace") is null,
+            "Simple content keys require local XPath defaults.", NativeDecimalUnsupportedReason.DeclarationShape);
+        ValidateRootStringConstraints(element, complex, key, reference, targetNamespace, identityNames);
+        var owner = plan.Children.Single();
+        var attribute = owner.Container!.AttributeUses.Single();
+        foreach (var constraint in new[] { key, reference })
+        {
+            var members = Elements(constraint);
+            Require(members is [var selector, var field] && selector.Name == Xs + "selector" &&
+                field.Name == Xs + "field" && ReadRootStringPath(selector, true, out _) == owner.ExpandedName &&
+                (constraint == key ? IsRootSelfField(field) :
+                    ReadRootStringPath(field, false, out var isAttribute) == attribute.ExpandedName && isAttribute),
+                "Expected a self key and optional attribute reference on the same records.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        plan.rootStringIdentity = new(new(owner.ExpandedName, owner.ExpandedName, false, IsSelf: true),
+            new(owner.ExpandedName, attribute.ExpandedName, true), IsKey: true);
+    }
+
+    private static bool IsWildcardStringField(XElement field, out XNamespace? requiredNamespace)
+    {
+        requiredNamespace = null;
+        if (field.Attribute("xpath") is not { Value.Length: <= 256 } path) return false;
+        var step = Collapse(path.Value);
+        if (step.StartsWith("child::", StringComparison.Ordinal)) step = step[7..].TrimStart(' ');
+        if (step != "*")
+        {
+            if (!step.EndsWith(":*", StringComparison.Ordinal)) return false;
+            var prefix = step[..^2];
+            Require(prefix != "xmlns" && IsLocalIdentityName(prefix), "Expected a namespace prefix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+            requiredNamespace = field.GetNamespaceOfPrefix(prefix);
+            Require(requiredNamespace is not null, "Unknown wildcard namespace prefix.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        Attributes(field, "xpath");
+        return Elements(field).Count == 0;
     }
 
     private static void CompileScalarSelfKey(XElement element, XElement complex, XElement key, XElement reference,
@@ -231,8 +356,11 @@ internal sealed partial class NativeDecimalSchema
             NativeDecimalUnsupportedReason.DeclarationShape);
         var keySelector = ReadRootStringPath(keyMembers[0], allowDescendant: true, out _);
         var ownerSelector = ReadRootStringPath(referenceMembers[0], allowDescendant: true, out _);
-        var rowName = ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
         var owner = plan.Children[0];
+        // AdmitsUnboundedStringTable guarantees a closed model with a single possible child name.
+        var rowName = IsWildcardStringField(referenceMembers[1], out var requiredNamespace)
+            ? owner.Container!.Children.Single().ExpandedName
+            : ReadRootStringPath(referenceMembers[1], allowDescendant: true, out _);
         var scalar = plan.Children[1];
         Require(IsRootSelfField(keyMembers[1]) && keySelector == scalar.ExpandedName &&
             ownerSelector == owner.ExpandedName && rowName == owner.Container!.Children[0].ExpandedName &&
@@ -240,7 +368,8 @@ internal sealed partial class NativeDecimalSchema
             "The scalar key must select itself and the reference must select only the table row.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(new(keySelector, keySelector, false, IsSelf: true),
-            new(ownerSelector, rowName, false), IsKey: true);
+            requiredNamespace is null || requiredNamespace == rowName.Namespace
+                ? new(ownerSelector, rowName, false) : null, IsKey: true);
     }
 
     private static bool IsRootSelfField(XElement field)
@@ -281,7 +410,110 @@ internal sealed partial class NativeDecimalSchema
         Elements(constraint) is [var selector, var child, var attribute] &&
         selector.Name == Xs + "selector" && child.Name == Xs + "field" && attribute.Name == Xs + "field";
 
-    private sealed record RootStringTuple(XName Child, XName Attribute, bool IsKey = true);
+    private sealed record AttributeRowKey(XName Key, XName? Reference);
+    private AttributeRowKey? attributeRowKey;
+
+    private static XElement? StringAttributeParticle(XElement complex)
+    {
+        if (complex.Parent?.Parent is not { } schema || schema.Name != Xs + "schema" ||
+            schema.Attribute("targetNamespace") is not null || schema.Attribute("defaultAttributes") is not null ||
+            schema.Attribute("xpathDefaultNamespace") is not null ||
+            Elements(complex) is not [var sequence] || sequence.Name != Xs + "sequence" ||
+            Elements(sequence) is not [var use] || use.Name != Xs + "element" || use.Attribute("maxOccurs") is null)
+            return null;
+
+        var row = use;
+        if (use.Attribute("ref") is not null)
+        {
+            if (Elements(use).Count != 0 || schema.Elements(Xs + "element").Where(e => e != complex.Parent)
+                .ToArray() is not [var global] || (string?)global.Attribute("name") != Collapse(use.Attribute("ref")!.Value))
+                return null;
+            row = global;
+        }
+        if (Elements(row) is not [var body] || body.Name != Xs + "complexType" ||
+            Elements(body) is not [var content] || content.Name != Xs + "simpleContent" ||
+            Elements(content) is not [var extension] || extension.Name != Xs + "extension" ||
+            extension.Attribute("base") is null || ResolveTypeName(extension, "base") != Xs + "string" ||
+            Elements(extension) is not [var key, var reference] ||
+            key.Name != Xs + "attribute" || reference.Name != Xs + "attribute" ||
+            key.Attribute("type") is null || reference.Attribute("type") is null ||
+            Collapse((string?)key.Attribute("use") ?? "") != "required" ||
+            Collapse((string?)reference.Attribute("use") ?? "optional") != "optional")
+            return null;
+        var keyType = ResolveTypeName(key);
+        if (keyType != Xs + "string" && keyType != Xs + "Name") return null;
+        var referenceType = ResolveTypeName(reference);
+        if (referenceType != keyType && !schema.Elements(Xs + "simpleType").Any(type =>
+            referenceType.NamespaceName.Length == 0 && (string?)type.Attribute("name") == referenceType.LocalName &&
+            Elements(type) is [var list] && list.Name == Xs + "list" && list.Attribute("itemType") is not null &&
+            ResolveTypeName(list, "itemType") == keyType)) return null;
+        return schema.Elements().All(e => e == complex.Parent || e == row || e.Name == Xs + "simpleType") ? use : null;
+    }
+
+    private void BindAttributeRowKey(XElement element, XElement complex, XElement[] constraints, HashSet<string> names)
+    {
+        var key = constraints[0];
+        Require(key.Name == Xs + "key" && constraints.Length is 1 or 2,
+            "Expected one attribute key and an optional reference.", NativeDecimalUnsupportedReason.DeclarationShape);
+        if (constraints.Length == 2)
+            ValidateRootStringConstraints(element, complex, key, constraints[1], "", names);
+        else
+        {
+            Attributes(key, "name", "id");
+            Check(names.Add(Name(key)), "Duplicate identity-constraint name.");
+            _ = ReadIdentityConstraintId(key);
+        }
+        var particle = Children.Single();
+        var uses = particle.Container!.AttributeUses;
+        for (var i = 0; i < constraints.Length; i++)
+        {
+            Require(Elements(constraints[i]) is [var selector, var field] && selector.Name == Xs + "selector" &&
+                field.Name == Xs + "field" && ReadRootStringPath(selector, true, out _) == particle.ExpandedName &&
+                ReadRootStringPath(field, false, out var attribute) == uses[i].ExpandedName && attribute,
+                "Expected a row selector and its declared attribute field.", NativeDecimalUnsupportedReason.DeclarationShape);
+        }
+        attributeRowKey = new(uses[0].ExpandedName, constraints.Length == 2 ? uses[1].ExpandedName : null);
+    }
+
+    private void AssessAttributeRowKey(ImmutableArray<NativeElementState>.Builder attributes, CancellationToken token)
+    {
+        if (attributeRowKey is not { } fields) return;
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var state in attributes)
+        {
+            token.ThrowIfCancellationRequested();
+            if (state.ExpandedName == fields.Key)
+                Check(keys.Add(state.StringValue!), "Duplicate attribute key.");
+        }
+        if (fields.Reference is null) return;
+        foreach (var state in attributes)
+        {
+            token.ThrowIfCancellationRequested();
+            if (state.ExpandedName != fields.Reference) continue;
+            // A present list can equal an atomic key only when it contains exactly one item.
+            Check(!state.IsListValue || state.Items.Length == 1, "The reference must identify one atomic key.");
+            var value = state.IsListValue ? state.Items[0].StringValue : state.StringValue;
+            Check(value is not null && keys.Contains(value), "Unresolved attribute key reference.");
+        }
+    }
+
+    private static bool IsAttributeRowSequence(XElement complex) =>
+        complex.Parent?.Parent is { } schema && schema.Name == Xs + "schema" &&
+        schema.Attribute("targetNamespace") is null && schema.Attribute("defaultAttributes") is null &&
+        Elements(schema).Count == 2 && Elements(complex) is [var sequence] && sequence.Name == Xs + "sequence" &&
+        Elements(sequence) is [var particle] && particle.Name == Xs + "element" && particle.Attribute("ref") is not null &&
+        particle.Attribute("maxOccurs") is not null && Elements(particle).Count == 0 &&
+        schema.Elements(Xs + "element").Any(row => row != complex.Parent &&
+            Collapse(particle.Attribute("ref")!.Value) == (string?)row.Attribute("name") &&
+            row.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name") &&
+            Elements(row) is [var type] && type.Name == Xs + "complexType" &&
+            type.Attributes().All(a => a.IsNamespaceDeclaration) && Elements(type).Count == 2 &&
+            Elements(type).All(a => a.Name == Xs + "attribute" && a.Attribute("name") is not null &&
+                a.Attribute("type") is not null && ResolveTypeName(a) == Xs + "string" &&
+                a.Attributes().All(x => x.IsNamespaceDeclaration || x.Name == "name" || x.Name == "type" ||
+                    x.Name == "use" && x.Value == "optional")));
+
+    private sealed record RootStringTuple(XName First, XName Attribute, bool IsKey = true, bool FirstIsAttribute = false);
     private RootStringTuple? rootStringTuple;
 
     private static void CompileRootStringTuple(XElement element, XElement complex, XElement key, XElement reference,
@@ -324,6 +556,14 @@ internal sealed partial class NativeDecimalSchema
         var selector = ReadRootStringPath(members[0], allowDescendant: true, out _);
         var child = ReadRootStringPath(members[1], allowDescendant: false, out var firstAttribute);
         var attribute = ReadRootStringPath(members[2], allowDescendant: false, out var secondAttribute);
+        if (container.Children.IsEmpty)
+        {
+            Require(selector == owner.ExpandedName && firstAttribute && secondAttribute && child != attribute &&
+                container.AttributeUses.Any(a => a.ExpandedName == child) &&
+                container.AttributeUses.Any(a => a.ExpandedName == attribute),
+                "Expected both declared attributes.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new(child, attribute, FirstIsAttribute: true);
+        }
         Require(selector == owner.ExpandedName && selector != child && !firstAttribute && secondAttribute &&
             child == container.Children[0].ExpandedName && attribute == container.AttributeUses[0].ExpandedName,
             "The root string tuple requires the direct owner's string child and attribute in order.",
@@ -334,11 +574,21 @@ internal sealed partial class NativeDecimalSchema
     private void AssessRootStringTuple(XElement[] nodes, CancellationToken token)
     {
         if (rootStringTuple is not { } tuple) return;
-        var keys = new HashSet<(string Child, string Attribute)>();
+        var keys = new HashSet<(string First, string Attribute)>();
         foreach (var owner in nodes)
         {
             token.ThrowIfCancellationRequested();
-            var children = owner.Elements(tuple.Child).Take(2).ToArray();
+            if (tuple.FirstIsAttribute)
+            {
+                Require(owner.Attribute(Xsi + "type") is null, "Row type overrides are outside the profile.",
+                    NativeDecimalUnsupportedReason.ValueType);
+                var first = owner.Attribute(tuple.First);
+                var second = owner.Attribute(tuple.Attribute);
+                Check(first is not null && second is not null, "A selected key requires both attributes.");
+                Check(keys.Add((first!.Value, second!.Value)), "Duplicate identity-constraint tuple.");
+                continue;
+            }
+            var children = owner.Elements(tuple.First).Take(2).ToArray();
             var attribute = owner.Attribute(tuple.Attribute);
             if (tuple.IsKey)
                 Check(children.Length == 1 && attribute is not null, "A selected key node requires exactly one value for each field.");
@@ -353,7 +603,7 @@ internal sealed partial class NativeDecimalSchema
         // The keyref binds the identical selector and ordered fields, so every key row is a matching reference row.
     }
 
-    private static RootStringField BindRootStringField(XElement constraint, NativeDeclaration owner,
+    private static RootStringField BindRootStringField(XElement constraint,
         ImmutableArray<NativeDeclaration> owners)
     {
         var members = Elements(constraint);
@@ -364,17 +614,20 @@ internal sealed partial class NativeDecimalSchema
         var field = members[1];
         var selectorName = ReadRootStringPath(selector, allowDescendant: true, out _);
         var fieldName = ReadRootStringPath(field, allowDescendant: false, out var isAttribute);
+        var owner = owners[0].Name == selectorName.LocalName || owners[0].SubstitutionMembers.ContainsKey(selectorName)
+            ? owners[0] : owners[1];
         var container = owner.Container!;
-        Require(selectorName.LocalName == owner.Name &&
+        Require((selectorName.LocalName == owner.Name || owner.SubstitutionMembers.ContainsKey(selectorName)) &&
             owners.All(candidate => ReferenceEquals(candidate, owner) || candidate.ExpandedName != selectorName) &&
             owners.All(candidate => candidate.Container!.Children.All(child => child.ExpandedName != selectorName)),
             "The selector must select only its direct owner particle or an empty node set.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isAttribute
-                ? container.AttributeUses[0].ExpandedName == fieldName
-                : container.Children is [var terminal] && terminal.ExpandedName == fieldName,
+                ? container.AttributeUses.Any(use => use.ExpandedName == fieldName)
+                : container.Children is [.., var terminal] && terminal.ExpandedName == fieldName,
             "The field must name the admitted string attribute or child.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return new(selectorName, fieldName, isAttribute);
+        return new(selectorName, fieldName, isAttribute,
+            EmptyComplex: !isAttribute && container.Children[^1].Type.EmptyContent);
     }
 
     private static bool IsQualifiedTableUnique(XElement complex, XElement constraint, string targetNamespace) =>
@@ -529,7 +782,13 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             if (node.Name != reference.Selector) continue;
-            var value = ReadRootStringIdentityValue(node, reference);
+            // Binding guarantees a required singleton child. Keep lookup relative to this row.
+            var selected = reference.SelectorChild is null ? node : node.Element(reference.SelectorChild);
+            if (selected is null) continue;
+            // Nested attributes have already been checked against the governing type.
+            var value = reference.SelectorChild is null
+                ? ReadRootStringIdentityValue(selected, reference)
+                : selected.Attribute(reference.Name)?.Value;
             if (value is not null) Check(keys.Contains(value), "Key reference has no corresponding value.");
         }
     }
@@ -542,6 +801,7 @@ internal sealed partial class NativeDecimalSchema
         Require(node.Attribute(Xsi + "type") is null && child?.Attribute(Xsi + "type") is null,
             "Instance type overrides on selected identity fields are outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);
+        Check(child is null || !field.EmptyComplex, "A selected identity field must have simple content.");
         return field.IsAttribute ? node.Attribute(field.Name)?.Value : child?.Value;
     }
 }

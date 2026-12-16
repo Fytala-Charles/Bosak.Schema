@@ -1,0 +1,40 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v01/original/direct",
+    "sameDeclaration": true,
+    "sharedAttribute": true,
+    "selectorType": "anySimpleType",
+    "governing": [
+      "stringTitleType",
+      "integerTitleType",
+      "mixedTitleType",
+      "titleType"
+    ],
+    "actual": [
+      null,
+      null,
+      "string",
+      null
+    ],
+    "integer": "122323"
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v01/original/catalog",
+    "sameDeclaration": true,
+    "sharedAttribute": true,
+    "selectorType": "anySimpleType",
+    "governing": [
+      "stringTitleType",
+      "integerTitleType",
+      "mixedTitleType",
+      "titleType"
+    ],
+    "actual": [
+      null,
+      null,
+      "string",
+      null
+    ],
+    "integer": "122323"
+  }
+]

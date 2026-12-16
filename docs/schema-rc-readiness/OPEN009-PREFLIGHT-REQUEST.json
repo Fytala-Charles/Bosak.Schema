@@ -1,0 +1,522 @@
+[
+  {
+    "id": "original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "default-fixed-required-atomic/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "default-fixed-required-atomic/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n<xs:defaultOpenContent mode=\"suffix\" appliesToEmpty=\"false\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:defaultOpenContent>\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inline-explicit/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inline-explicit/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "inline-explicit-fixed-required-atomic/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "inline-explicit-fixed-required-atomic/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "closed-original-members/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "control/reordered",
+        "instance": "<doc><c/><a/><b/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "control/repeated",
+        "instance": "<doc><a/><c/><a/></doc>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "closed-original-members/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element name=\"a\" maxOccurs=\"2\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "control/reordered",
+        "instance": "<doc><c/><a/><b/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "control/repeated",
+        "instance": "<doc><a/><c/><a/></doc>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "closed-singleton-members/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "control/reordered",
+        "instance": "<doc><c/><a/><b/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "control/repeated",
+        "instance": "<doc><a/><c/><a/></doc>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "closed-singleton-members/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:element name=\"doc\">\n  <xs:complexType>\n    <xs:all>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\" minOccurs=\"0\"/>\n      <xs:element name=\"c\" minOccurs=\"0\"/>\n    </xs:all>\n  </xs:complexType>\n</xs:element>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "control/reordered",
+        "instance": "<doc><c/><a/><b/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "control/repeated",
+        "instance": "<doc><a/><c/><a/></doc>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "named-explicit-fixed-required-atomic/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "named-explicit-fixed-required-atomic/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "named-explicit-singleton-optional-atomic/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\" minOccurs=\"0\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "named-explicit-singleton-optional-atomic/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\"/>\n      <xs:element type=\"xs:string\" name=\"b\" minOccurs=\"0\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "named-explicit-singleton-required-anytype/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\"/>\n      <xs:element name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "named-explicit-singleton-required-anytype/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element name=\"a\"/>\n      <xs:element name=\"b\"/>\n      <xs:element name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "named-explicit-repeated-required-atomic/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\" maxOccurs=\"2\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "named-explicit-repeated-required-atomic/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open009.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- open content mode=\"suffix\" within an xs:all content model -->\n\n\n\n<xs:complexType name=\"Record\">\n<xs:openContent mode=\"suffix\">\n      <xs:any namespace=\"http://open.com/\" processContents=\"lax\"/>\n</xs:openContent>\n    <xs:all>\n      <xs:element type=\"xs:string\" name=\"a\" maxOccurs=\"2\"/>\n      <xs:element type=\"xs:string\" name=\"b\"/>\n      <xs:element type=\"xs:string\" name=\"c\"/>\n    </xs:all>\n  </xs:complexType>\n<xs:element name=\"doc\" type=\"Record\"/>\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open009/open009.n1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n  <a/>\n</doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open009/open009.v1.xml",
+        "instance": "<doc>\n  <c/>\n  <a/>\n  <b/>\n  <extra xmlns=\"http://open.com/\">42</extra>\n  <extra xmlns=\"http://open.com/\">97</extra>\n</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

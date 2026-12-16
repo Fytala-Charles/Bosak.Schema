@@ -1,0 +1,155 @@
+{
+  "sourceBase": "1ce448f2b1cee9f87d4a376d944edef2f665bb55",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeComplexRestriction.cs": "595e3e99fd30f88dbd6b239dceae7dccaf4d12db5edb8658864aa5a5de7ef9a6",
+    "src/Bosak.Schema/Assessment/NativeDecimalSchema.cs": "639e2f85c4e291d6714ff1a05845b5c8e9bc090a7e182660ad20a66eb648ec3f",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "b6fdc0b32abcdb8189d0cbb6cf8cb53f474fd46332ff0aee274e9ff6c1f7afe8",
+    "src/Bosak.Schema/Assessment/NativeStrictSuffix.cs": "148b89b39f2c052d8cbe35ed30acd924c67bdab62313bfa7639858c28fa45eca",
+    "src/Bosak.Schema/Assessment/NativeStructuralAssertion.cs": "763b41f95fb0307bc6fcfb250a2186eb759b6e5845972c62c8a55d18061a817d",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeConditionalInclusionConsumerTests.cs": "d53f054f6772120e8a31921c1c25e57312dfbae680844cd435aaa685e77793be",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeMixedSequencesConsumerTests.cs": "67ef020a59524e8f8383b1b8f65958aeff1c19a86ffbfd3117548e5ffbb61604",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeNestedSimpleContentConsumerTests.cs": "0ad461685b3a60fb8e682386e209c8332359a6b618b02b93c59f6f928d0de8a7",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeStrictSuffixConsumerTests.cs": "7363395f94a07fae8b926c5c39ead3dac2e2ab0ba297b40f2645c17ffc51ff3d"
+  },
+  "originalFixturesSha256": {
+    "ibmData/valid/S3_12/s3_12v07.xsd": "2e825c6d2bf6eab6abc8c10df18dd3fdc0d3244c606cc113d451f8d4cbaffa3a",
+    "ibmData/valid/S3_12/s3_12v07.xml": "18e2f0c4788e7b9bec3532182469f53c9c612d749e708647e9ea7ea250cded04"
+  },
+  "sourceTests": {
+    "internal": 2416,
+    "public": 31189,
+    "total": 33605
+  },
+  "packageConsumerTests": {
+    "total": 31189,
+    "priorNamesRetained": 31164,
+    "added": 25
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.47.nupkg",
+  "packageSha256": "f243876bac30a4990814376a3a4073113a9ce97aa84206b6d360cb5d9757560f",
+  "schemaAssemblySha256": "a8bf8e300a33e857d3e6356f8cd604ffb75248cc30b9e6a4da3416812de14fb6",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11.47+1ce448f2b1cee9f87d4a376d944edef2f665bb55",
+    "newInformationalVersion": "0.56.0-beta.11.47+1ce448f2b1cee9f87d4a376d944edef2f665bb55"
+  },
+  "replay": {
+    "GAP": {
+      "cases": 79,
+      "matches": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "EARLIER": {
+      "cases": 748,
+      "matches": 747,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "BROADER": {
+      "cases": 35,
+      "matches": 34,
+      "sha256": "6102330f95b0c5db7637a37eea236de70f2bac73fbd8005fc6d785ac55251013"
+    },
+    "QNAME": {
+      "cases": 40,
+      "matches": 40,
+      "sha256": "684f058f1d63110c0a01e3c61df4ac09c2f7239d5ac0a659e2f5b3c6f7b9e434"
+    },
+    "DEFAULT": {
+      "cases": 46,
+      "matches": 36,
+      "sha256": "c25a5c90588fc22651313385b72520565d11b35d9fb6e23e8d2d943aefed5948"
+    },
+    "OPEN024": {
+      "cases": 16,
+      "matches": 16,
+      "sha256": "e50c1f534a9238c50632224d75c93f34921e1e8da585a227f16c263613ca99dc"
+    },
+    "RECURSIVE": {
+      "cases": 18,
+      "matches": 18,
+      "sha256": "15dd93be3152a38decb692c02accf772d68a7c1ba360e5bc0122acadd8fd780b"
+    },
+    "DISTINCT": {
+      "cases": 30,
+      "matches": 30,
+      "sha256": "d3bcf2547c0ccb6ded78e542aa83a33d569756e13c5033d6a4194b52affff134"
+    },
+    "PREFLIGHT": {
+      "cases": 78,
+      "unchanged": true,
+      "sha256": "5e4d9722a215ea973b4aaf071359219f305ec4eab310e1cb85e0695bfffb11ac"
+    },
+    "EMPTY": {
+      "cases": 38,
+      "unchanged": true,
+      "sha256": "4eb32274a673755c830992571de1fbe05869e8cca345eae2bdee6774459d84c9"
+    },
+    "COMPARISON": {
+      "cases": 16,
+      "unchanged": true,
+      "sha256": "f12a3b4a41ac7d946e190bc09fecf7209daf69b28883cb53df59e5de183030cc"
+    },
+    "ALTERNATIVES": {
+      "cases": 28,
+      "matches": 28,
+      "sha256": "468aa36aef9dd691b31e3b73bd317cff58ccaad54401e20fd39789189bc5ba07"
+    },
+    "SIBLING": {
+      "cases": 28,
+      "unchanged": true,
+      "sha256": "a3b79747338801ff7b4a34c5e1fa93f093c8c40931882f205f7b45a5ff47ad59"
+    },
+    "REVIEW": {
+      "cases": 18,
+      "unchanged": true,
+      "sha256": "bcfa6807d24c8952545cdef280896aa45b594055205399bd00e6e1c5821c4aa1"
+    },
+    "BINDING": {
+      "cases": 28,
+      "unchanged": true,
+      "sha256": "35f656b576bd0ea20a3dce632fca609234d1de0d256d797586744f33b498bdcf"
+    },
+    "IDENTITY": {
+      "routes": 2,
+      "sha256": "6ce9645b2ed9d059d9d5585ba85b45a8fd3c2d75d5bbc97901b72a8d4d221ed9"
+    },
+    "TITLES": {
+      "cases": 38,
+      "unchanged": true,
+      "sha256": "da2a51fe40e055f1ce9253c40ed1276c9e114a0401dc88794334983b366250c5"
+    },
+    "FOLLOWUP": {
+      "cases": 30,
+      "valid": 12,
+      "unsupported": 18,
+      "sha256": "6e1b8e7b4a4d7c821b51cdd62f0426de4ee3547c0c772d4e8e48a59303ae4f04"
+    },
+    "ADDRESS_BASE": {
+      "cases": 54,
+      "valid": 18,
+      "unsupported": 36,
+      "sha256": "b62328faf5a9aa3a04c07557bdb3c32676eff428c85e827ddb74242b482d7256",
+      "requestSha256": "551a37097c385310238f03e041ffbfd29ab470fbefef264e84e8cde1063b1328"
+    }
+  },
+  "alternativeRequestSha256": "777cd0be657aa25ba9594a7eff240445cb7f82f58602dc93686144b7789d418f",
+  "alternativeBaselineSha256": "c8c4bc3926c61e54b7b77e44594f4d18f45973a45b71b861bbac3c3fdfaaca1d"
+}

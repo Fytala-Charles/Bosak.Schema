@@ -1,0 +1,272 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v07/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) > xs:int(@width)\" type=\"ns:rectType\" />\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) = xs:int(@width)\" type=\"ns:squareType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v07/s3_12v07i",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/greater",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2\" width=\"1\">lrectangle</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/greater-reject",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2\" width=\"1\">other</dimension></ns:shape>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/equal",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"+01\" width=\"1\">square</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/equal-reject",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"0\" width=\"-0\">other</dimension></ns:shape>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/less",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"-2\" width=\"-1\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/decimal",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"1.0\" width=\"1\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/overflow",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2147483648\" width=\"2\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/malformed",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"bad\" width=\"2\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/limits",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2147483647\" width=\"-2147483648\">other</dimension></ns:shape>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) > xs:int(@width)\" type=\"ns:rectType\" />\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) = xs:int(@width)\" type=\"ns:squareType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v07/s3_12v07i",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/greater",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2\" width=\"1\">lrectangle</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/greater-reject",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2\" width=\"1\">other</dimension></ns:shape>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/equal",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"+01\" width=\"1\">square</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/equal-reject",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"0\" width=\"-0\">other</dimension></ns:shape>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/less",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"-2\" width=\"-1\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/decimal",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"1.0\" width=\"1\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/overflow",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2147483648\" width=\"2\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/malformed",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"bad\" width=\"2\">other</dimension></ns:shape>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/limits",
+        "instance": "<ns:shape xmlns:ns=\"tns\"><dimension length=\"2147483647\" width=\"-2147483648\">other</dimension></ns:shape>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/finite/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"5\" type=\"ns:dimType\">\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) > xs:int(@width)\" type=\"ns:rectType\" />\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) = xs:int(@width)\" type=\"ns:squareType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/finite",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/finite/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"5\" type=\"ns:dimType\">\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) > xs:int(@width)\" type=\"ns:rectType\" />\n\t\t\t\t\t<xs:alternative test=\"xs:int(@length) = xs:int(@width)\" type=\"ns:squareType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/finite",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/no-tests/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-tests",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/no-tests/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"squareType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"square\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"rectType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"ns:dimType\">\n\t\t\t\t<xs:enumeration value=\"lrectangle\"/>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-tests",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/base/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t\n\n\t\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/base",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/base/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"unbounded\" type=\"ns:dimType\">\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t\n\n\t\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/base",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/finite-base/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"5\" type=\"ns:dimType\">\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t\n\n\t\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/finite-base",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/finite-base/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v07.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->\n\n\t<xs:element name=\"shape\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"dimension\" maxOccurs=\"5\" type=\"ns:dimType\">\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"dimType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:extension base=\"xs:string\">\n\t\t\t\t<xs:attribute name=\"length\" type=\"xs:anySimpleType\" />\n\t\t\t\t<xs:attribute name=\"width\" type=\"xs:anySimpleType\" />\n\t\t\t</xs:extension>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t\n\n\t\n\n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/finite-base",
+        "instance": "<?xml version=\"1.0\"?>\n<ns:shape xmlns:ns=\"tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"tns s3_12v07.xsd\">\n   <dimension length=\"1.0\" width=\"1\">square</dimension>\n   <dimension length=\"2.0\" width=\"1.1\">lrectangle</dimension>\n   <dimension length=\"1\" width=\"2\">other</dimension>\n</ns:shape>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n          Selection of the alternative type is dertermined by evaluating a Constructor function on attribute values\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

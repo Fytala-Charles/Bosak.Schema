@@ -1,0 +1,740 @@
+[
+  {
+    "id": "authored/followup88/dateTime-direct-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-direct-single.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-direct-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-direct-single/zoned",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-direct-single/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-direct-single/bad",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-direct-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-direct-finite.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-direct-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-direct-finite/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-direct-finite/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-direct-finite/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-direct-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-direct-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-direct-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-direct-unbounded/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-direct-unbounded/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-direct-unbounded/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-named-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-named-single.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-named-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Tdate\"><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"TdateTime\"><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Ttime\"><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" type=\"Tdate\"/><xs:alternative test=\"@type='dateTime'\" type=\"TdateTime\"/><xs:alternative test=\"@type='time'\" type=\"Ttime\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-named-single/zoned",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-single/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-single/bad",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-single/date",
+        "instance": "<chap type=\"date\">2010-12-12</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-single/time",
+        "instance": "<chap type=\"time\">12:30:15Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-single/fallback",
+        "instance": "<chap type=\"other\">untyped</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-named-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-named-finite.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-named-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Tdate\"><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"TdateTime\"><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Ttime\"><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" type=\"Tdate\"/><xs:alternative test=\"@type='dateTime'\" type=\"TdateTime\"/><xs:alternative test=\"@type='time'\" type=\"Ttime\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-named-finite/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-finite/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-finite/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-finite/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-finite/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-finite/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-named-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-named-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-named-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Tdate\"><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"TdateTime\"><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Ttime\"><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" type=\"Tdate\"/><xs:alternative test=\"@type='dateTime'\" type=\"TdateTime\"/><xs:alternative test=\"@type='time'\" type=\"Ttime\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-named-unbounded/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-unbounded/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-unbounded/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-unbounded/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-unbounded/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-named-unbounded/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-inline-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-inline-single.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-inline-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='dateTime'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='time'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-inline-single/zoned",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-single/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-single/bad",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-single/date",
+        "instance": "<chap type=\"date\">2010-12-12</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-single/time",
+        "instance": "<chap type=\"time\">12:30:15Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-single/fallback",
+        "instance": "<chap type=\"other\">untyped</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-inline-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-inline-finite.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-inline-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='dateTime'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='time'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-inline-finite/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-finite/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-finite/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-finite/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-finite/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-finite/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTime-inline-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTime-inline-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTime-inline-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='dateTime'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTime\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='time'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTime-inline-unbounded/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-unbounded/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-unbounded/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-unbounded/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-unbounded/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTime-inline-unbounded/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-direct-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-direct-single.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-direct-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-single/zoned",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-single/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-single/bad",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-direct-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-direct-finite.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-direct-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-finite/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-finite/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-finite/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-direct-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-direct-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-direct-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-unbounded/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-unbounded/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-direct-unbounded/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-named-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-named-single.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-named-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Tdate\"><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"TdateTime\"><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Ttime\"><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" type=\"Tdate\"/><xs:alternative test=\"@type='dateTime'\" type=\"TdateTime\"/><xs:alternative test=\"@type='time'\" type=\"Ttime\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-named-single/zoned",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-single/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-single/bad",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-single/date",
+        "instance": "<chap type=\"date\">2010-12-12</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-single/time",
+        "instance": "<chap type=\"time\">12:30:15Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-single/fallback",
+        "instance": "<chap type=\"other\">untyped</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-named-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-named-finite.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-named-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Tdate\"><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"TdateTime\"><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Ttime\"><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" type=\"Tdate\"/><xs:alternative test=\"@type='dateTime'\" type=\"TdateTime\"/><xs:alternative test=\"@type='time'\" type=\"Ttime\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-named-finite/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-finite/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-finite/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-finite/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-finite/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-finite/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-named-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-named-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-named-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"Tdate\"><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"TdateTime\"><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:complexType name=\"Ttime\"><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" type=\"Tdate\"/><xs:alternative test=\"@type='dateTime'\" type=\"TdateTime\"/><xs:alternative test=\"@type='time'\" type=\"Ttime\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-named-unbounded/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-unbounded/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-unbounded/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-unbounded/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-unbounded/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-named-unbounded/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-inline-single",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-inline-single.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-inline-single.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='dateTime'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='time'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-single/zoned",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-single/local",
+        "instance": "<chap type=\"dateTime\">2010-10-10T12:30:00</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-single/bad",
+        "instance": "<chap type=\"dateTime\">bad</chap>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-single/date",
+        "instance": "<chap type=\"date\">2010-12-12</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-single/time",
+        "instance": "<chap type=\"time\">12:30:15Z</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-single/fallback",
+        "instance": "<chap type=\"other\">untyped</chap>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-inline-finite",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-inline-finite.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-inline-finite.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='dateTime'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='time'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-finite/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-finite/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-finite/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-finite/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-finite/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-finite/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup88/dateTimeStamp-inline-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup88/dateTimeStamp-inline-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/followup88/dateTimeStamp-inline-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@type='date'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:date\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='dateTime'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:dateTimeStamp\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative><xs:alternative test=\"@type='time'\" ><xs:complexType><xs:simpleContent><xs:extension base=\"xs:time\"><xs:attribute name=\"type\" type=\"xs:NCName\"/></xs:extension></xs:simpleContent></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-unbounded/zoned",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap><chap type=\"dateTime\">2010-10-10T12:30:00Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-unbounded/local",
+        "instance": "<doc><chap type=\"dateTime\">2010-10-10T12:30:00</chap><chap type=\"dateTime\">2010-10-10T12:30:00</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-unbounded/bad",
+        "instance": "<doc><chap type=\"dateTime\">bad</chap><chap type=\"dateTime\">bad</chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-unbounded/date",
+        "instance": "<doc><chap type=\"date\">2010-12-12</chap><chap type=\"date\">2010-12-12</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-unbounded/time",
+        "instance": "<doc><chap type=\"time\">12:30:15Z</chap><chap type=\"time\">12:30:15Z</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup88/dateTimeStamp-inline-unbounded/fallback",
+        "instance": "<doc><chap type=\"other\">untyped</chap><chap type=\"other\">untyped</chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v01/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"title\" type=\"tns:titleType\" maxOccurs=\"5\">\n\t\t\t\t\t<xs:alternative test=\"@type='text'\" type=\"tns:stringTitleType\" />\n\t\t\t\t\t<xs:alternative test=\"@type='number'\" type=\"tns:integerTitleType\" />\n\t\t\t\t\t<xs:alternative test=\"@type='mixed'\" type=\"tns:mixedTitleType\" />\n\t\t\t\t\t<!-- \n\t\t\t\t\t<xs:alternative test=\"@type\" type=\"xs:error\" />\n\t\t\t\t\t -->\n\t\t\t\t\t<xs:alternative type=\"tns:titleType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"titleType\" mixed=\"true\">\n\t\t<xs:attribute name=\"type\" type=\"xs:anySimpleType\"></xs:attribute>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"stringTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:string\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"integerTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:integer\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n\t\t<xs:complexType name=\"mixedTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:union memberTypes=\"xs:integer xs:string\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v01/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v01.xsd\">\n\n\t<!-- 1st type alternative selected: xs:string -->\n\t<title type=\"text\">My News</title>\n\n\t<!-- 3rd type alternative selected: xs:integer -->\n\t<title type=\"number\">122323</title>\n\n\t<!-- 2rd type alternative selected: xs:anyType -->\n\t<title type=\"mixed\">D413</title>\n\t\n\t<!-- default type alternative selected: xs:string -->\n\t<title>My News</title>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/absent",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title>news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"other\">news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/nested",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title><x/></title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-number",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">1.2</title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/repeat",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">007</title><title type=\"mixed\">abc</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/six",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title/><title/><title/><title/><title/><title/></t:root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v01/base/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"title\" type=\"tns:titleType\" maxOccurs=\"5\"></xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"titleType\" mixed=\"true\">\n\t\t<xs:attribute name=\"type\" type=\"xs:anySimpleType\"></xs:attribute>\n\t</xs:complexType>\n\n\t\n\n\t\n\t\n\t\t\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/absent",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title>news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"other\">news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/nested",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title><x/></title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-number",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">1.2</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/repeat",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">007</title><title type=\"mixed\">abc</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/six",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title/><title/><title/><title/><title/><title/></t:root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v01/integer/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"title\" type=\"tns:titleType\" maxOccurs=\"5\">\n\t\t\t\t\t\n\t\t\t\t\t<xs:alternative test=\"@type='number'\" type=\"tns:integerTitleType\" />\n\t\t\t\t\t\n\t\t\t\t\t<!-- \n\t\t\t\t\t<xs:alternative test=\"@type\" type=\"xs:error\" />\n\t\t\t\t\t -->\n\t\t\t\t\t<xs:alternative type=\"tns:titleType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"titleType\" mixed=\"true\">\n\t\t<xs:attribute name=\"type\" type=\"xs:anySimpleType\"></xs:attribute>\n\t</xs:complexType>\n\n\t\n\n\t<xs:complexType name=\"integerTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:integer\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n\t\t\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/absent",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title>news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"other\">news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/nested",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title><x/></title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-number",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">1.2</title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/repeat",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">007</title><title type=\"mixed\">abc</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/six",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title/><title/><title/><title/><title/><title/></t:root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v01/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"title\" type=\"tns:titleType\" maxOccurs=\"5\">\n\t\t\t\t\t<xs:alternative test=\"@type='text'\" type=\"tns:stringTitleType\" />\n\t\t\t\t\t<xs:alternative test=\"@type='number'\" type=\"tns:integerTitleType\" />\n\t\t\t\t\t<xs:alternative test=\"@type='mixed'\" type=\"tns:mixedTitleType\" />\n\t\t\t\t\t<!-- \n\t\t\t\t\t<xs:alternative test=\"@type\" type=\"xs:error\" />\n\t\t\t\t\t -->\n\t\t\t\t\t<xs:alternative type=\"tns:titleType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"titleType\" mixed=\"true\">\n\t\t<xs:attribute name=\"type\" type=\"xs:anySimpleType\"></xs:attribute>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"stringTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:string\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\n\t<xs:complexType name=\"integerTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:integer\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n\t\t<xs:complexType name=\"mixedTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:union memberTypes=\"xs:integer xs:string\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "TypeAlternativeTests/s3_12v01/s3_12v01i",
+        "instance": "<?xml version=\"1.0\"?>\n<tns:root xmlns:tns=\"http://xstest-tns\" \n          xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\t        xsi:schemaLocation=\"http://xstest-tns s3_12v01.xsd\">\n\n\t<!-- 1st type alternative selected: xs:string -->\n\t<title type=\"text\">My News</title>\n\n\t<!-- 3rd type alternative selected: xs:integer -->\n\t<title type=\"number\">122323</title>\n\n\t<!-- 2rd type alternative selected: xs:anyType -->\n\t<title type=\"mixed\">D413</title>\n\t\n\t<!-- default type alternative selected: xs:string -->\n\t<title>My News</title>\n\n</tns:root>\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/absent",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title>news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"other\">news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/nested",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title><x/></title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-number",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">1.2</title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/repeat",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">007</title><title type=\"mixed\">abc</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/six",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title/><title/><title/><title/><title/><title/></t:root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v01/base/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"title\" type=\"tns:titleType\" maxOccurs=\"5\"></xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"titleType\" mixed=\"true\">\n\t\t<xs:attribute name=\"type\" type=\"xs:anySimpleType\"></xs:attribute>\n\t</xs:complexType>\n\n\t\n\n\t\n\t\n\t\t\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/absent",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title>news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"other\">news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/nested",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title><x/></title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-number",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">1.2</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/repeat",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">007</title><title type=\"mixed\">abc</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/six",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title/><title/><title/><title/><title/><title/></t:root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v01/integer/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v01.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns\" \n\txmlns:tns=\"http://xstest-tns\"\n\telementFormDefault=\"unqualified\">\n\t\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives. The alternative type extends the base element's type. More that one alternative type is present. One of the alternative types is the default type.\n-->\n\n\t<xs:element name=\"root\">\n\t\t<xs:complexType>\n\t\t\t<xs:sequence>\n\t\t\t\t<xs:element name=\"title\" type=\"tns:titleType\" maxOccurs=\"5\">\n\t\t\t\t\t\n\t\t\t\t\t<xs:alternative test=\"@type='number'\" type=\"tns:integerTitleType\" />\n\t\t\t\t\t\n\t\t\t\t\t<!-- \n\t\t\t\t\t<xs:alternative test=\"@type\" type=\"xs:error\" />\n\t\t\t\t\t -->\n\t\t\t\t\t<xs:alternative type=\"tns:titleType\" />\n\t\t\t\t</xs:element>\n\t\t\t</xs:sequence>\n\t\t</xs:complexType>\n\t</xs:element>\n\n\t<xs:complexType name=\"titleType\" mixed=\"true\">\n\t\t<xs:attribute name=\"type\" type=\"xs:anySimpleType\"></xs:attribute>\n\t</xs:complexType>\n\n\t\n\n\t<xs:complexType name=\"integerTitleType\">\n\t\t<xs:simpleContent>\n\t\t\t<xs:restriction base=\"tns:titleType\">\n\t\t\t\t<xs:simpleType>\n\t\t\t\t\t<xs:restriction base=\"xs:integer\" />\n\t\t\t\t</xs:simpleType>\n\t\t\t</xs:restriction>\n\t\t</xs:simpleContent>\n\t</xs:complexType>\n\t\n\t\t\n\t\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/absent",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title>news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unknown",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"other\">news</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/nested",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title><x/></title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/bad-number",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">1.2</title></t:root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/repeat",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title type=\"number\">007</title><title type=\"mixed\">abc</title></t:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/six",
+        "instance": "<t:root xmlns:t=\"http://xstest-tns\"><title/><title/><title/><title/><title/><title/></t:root>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

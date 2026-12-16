@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Capture explicit block flags with original element declarations                          |
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Initialize ordered local alternatives on element declarations                             |
 //                      | Charles Korthout | 0.7   | 09-12-2026     | Allow nil on the admitted empty complex declaration.                                     |
+//                      | Charles Korthout | 0.8   | 16-12-2026     | Parse explicit extension blocks on named string leaves.                                 |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -33,7 +34,19 @@ internal sealed partial class NativeDecimalSchema
  private static bool ReadNillable(XElement source)=>source.Attribute("nillable") is { } flag && NilBoolean(flag.Value);
  private static NativeDeclaration ElementDeclaration(XElement source,string name,NativeType type,int min,int max,string ns,NativeDecimalSchema? container=null, ImmutableArray<NativeLocalTypeAlternative> localTypeAlternatives=default)
  {
-  var nil=ReadNillable(source);Require(!nil || !type.IsComplex || type.IsAnyType,"Complex nillability is outside the simple-valued profile.",NativeDecimalUnsupportedReason.DeclarationShape);return new NativeDeclaration(name,type,min,max,ns){IsNillable=nil,Container=container,LocalTypeAlternatives=localTypeAlternatives.IsDefault ? [] : localTypeAlternatives,Block=ReadElementBlock(source,type),ValueConstraint=CompileValueConstraint(source,type)};
+  var nil = ReadNillable(source);
+  Require(!nil || !type.IsComplex || type.IsAnyType,
+   "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
+  var block = source.Attribute("block") is { } explicitBlock &&
+   container is { Children.IsEmpty: true, AttributeUses: [{ Type.IsString: true }] } &&
+   type.Name is not null && (type.MixedContent || type.EmptyContent)
+    ? ParseElementBlock(explicitBlock) : ReadElementBlock(source, type);
+  return new NativeDeclaration(name, type, min, max, ns)
+  {
+   IsNillable = nil, Container = container,
+   LocalTypeAlternatives = localTypeAlternatives.IsDefault ? [] : localTypeAlternatives,
+   Block = block, ValueConstraint = CompileValueConstraint(source, type)
+  };
  }
  private static NativeElementState? NilledState(XElement element,NativeDeclaration declaration,NativeType selected)
  {

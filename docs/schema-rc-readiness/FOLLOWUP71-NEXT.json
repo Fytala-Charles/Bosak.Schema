@@ -1,0 +1,527 @@
+[
+  {
+    "id": "authored/keyref/tuple-none-4",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/tuple-none-4.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/tuple-none-4.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"4\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"t\"><xs:complexType><xs:attribute name=\"row\" type=\"xs:string\"/><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/tuple-none-4/distinct",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"2\"/><t row=\"2\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-none-4/duplicate",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-none-4/missing",
+        "instance": "<root><t row=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-none-4/empty",
+        "instance": "<root><t col=\"\" row=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/tuple-none-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/tuple-none-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/tuple-none-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"t\"><xs:complexType><xs:attribute name=\"row\" type=\"xs:string\"/><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/tuple-none-unbounded/distinct",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"2\"/><t row=\"2\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-none-unbounded/duplicate",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-none-unbounded/missing",
+        "instance": "<root><t row=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-none-unbounded/empty",
+        "instance": "<root><t col=\"\" row=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/tuple-key-first-4",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/tuple-key-first-4.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/tuple-key-first-4.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"4\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:keyref></xs:element><xs:element name=\"t\"><xs:complexType><xs:attribute name=\"row\" type=\"xs:string\"/><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/tuple-key-first-4/distinct",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"2\"/><t row=\"2\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-key-first-4/duplicate",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-key-first-4/missing",
+        "instance": "<root><t row=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-key-first-4/empty",
+        "instance": "<root><t col=\"\" row=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/tuple-key-first-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/tuple-key-first-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/tuple-key-first-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:keyref></xs:element><xs:element name=\"t\"><xs:complexType><xs:attribute name=\"row\" type=\"xs:string\"/><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/tuple-key-first-unbounded/distinct",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"2\"/><t row=\"2\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-key-first-unbounded/duplicate",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-key-first-unbounded/missing",
+        "instance": "<root><t row=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-key-first-unbounded/empty",
+        "instance": "<root><t col=\"\" row=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/tuple-ref-first-4",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/tuple-ref-first-4.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/tuple-ref-first-4.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"4\"/></xs:sequence></xs:complexType><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:keyref><xs:key name=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:key></xs:element><xs:element name=\"t\"><xs:complexType><xs:attribute name=\"row\" type=\"xs:string\"/><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/tuple-ref-first-4/distinct",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"2\"/><t row=\"2\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-ref-first-4/duplicate",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-ref-first-4/missing",
+        "instance": "<root><t row=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-ref-first-4/empty",
+        "instance": "<root><t col=\"\" row=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/tuple-ref-first-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/tuple-ref-first-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/tuple-ref-first-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:keyref><xs:key name=\"K\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"@row\"/><xs:field xpath=\"@col\"/></xs:key></xs:element><xs:element name=\"t\"><xs:complexType><xs:attribute name=\"row\" type=\"xs:string\"/><xs:attribute name=\"col\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/tuple-ref-first-unbounded/distinct",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"2\"/><t row=\"2\" col=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-ref-first-unbounded/duplicate",
+        "instance": "<root><t row=\"1\" col=\"1\"/><t row=\"1\" col=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-ref-first-unbounded/missing",
+        "instance": "<root><t row=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/tuple-ref-first-unbounded/empty",
+        "instance": "<root><t col=\"\" row=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-none-2-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-none-2-3.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-none-2-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"2\"><xs:element name=\"chap\" type=\"Group\"></xs:element><xs:element name=\"appx\" type=\"Group\"></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"3\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-none-2-3/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-2-3/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-2-3/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-2-3/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-none-unbounded-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-none-unbounded-3.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-none-unbounded-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"unbounded\"><xs:element name=\"chap\" type=\"Group\"></xs:element><xs:element name=\"appx\" type=\"Group\"></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"3\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-none-unbounded-3/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-unbounded-3/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-unbounded-3/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-unbounded-3/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-none-2-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-none-2-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-none-2-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"2\"><xs:element name=\"chap\" type=\"Group\"></xs:element><xs:element name=\"appx\" type=\"Group\"></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"unbounded\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-none-2-unbounded/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-2-unbounded/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-2-unbounded/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-none-2-unbounded/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-declared-2-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-declared-2-3.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-declared-2-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"2\"><xs:element name=\"chap\" type=\"Group\"><xs:key name=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RA\" refer=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element><xs:element name=\"appx\" type=\"Group\"><xs:key name=\"KB\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RB\" refer=\"KB\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"3\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-declared-2-3/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-2-3/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-2-3/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-2-3/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-declared-unbounded-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-declared-unbounded-3.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-declared-unbounded-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"unbounded\"><xs:element name=\"chap\" type=\"Group\"><xs:key name=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RA\" refer=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element><xs:element name=\"appx\" type=\"Group\"><xs:key name=\"KB\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RB\" refer=\"KB\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"3\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-declared-unbounded-3/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-unbounded-3/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-unbounded-3/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-unbounded-3/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-declared-2-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-declared-2-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-declared-2-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"2\"><xs:element name=\"chap\" type=\"Group\"><xs:key name=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RA\" refer=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element><xs:element name=\"appx\" type=\"Group\"><xs:key name=\"KB\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RB\" refer=\"KB\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"unbounded\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-declared-2-unbounded/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-2-unbounded/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-2-unbounded/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-declared-2-unbounded/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-reference-2-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-reference-2-3.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-reference-2-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"2\"><xs:element name=\"chap\" type=\"Group\"><xs:key name=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RA\" refer=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element><xs:element name=\"appx\" type=\"Group\"><xs:key ref=\"KA\"/><xs:keyref ref=\"RA\"/></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"3\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-reference-2-3/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-2-3/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-2-3/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-2-3/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-reference-unbounded-3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-reference-unbounded-3.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-reference-unbounded-3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"unbounded\"><xs:element name=\"chap\" type=\"Group\"><xs:key name=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RA\" refer=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element><xs:element name=\"appx\" type=\"Group\"><xs:key ref=\"KA\"/><xs:keyref ref=\"RA\"/></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"3\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-reference-unbounded-3/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-unbounded-3/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-unbounded-3/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-unbounded-3/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/keyref/scope-reference-2-unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/keyref/scope-reference-2-unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/keyref/scope-reference-2-unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:choice maxOccurs=\"2\"><xs:element name=\"chap\" type=\"Group\"><xs:key name=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@nr\"/></xs:key><xs:keyref name=\"RA\" refer=\"KA\"><xs:selector xpath=\"section\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element><xs:element name=\"appx\" type=\"Group\"><xs:key ref=\"KA\"/><xs:keyref ref=\"RA\"/></xs:element></xs:choice></xs:complexType></xs:element><xs:complexType name=\"Group\"><xs:sequence maxOccurs=\"unbounded\"><xs:element name=\"section\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:decimal\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/keyref/scope-reference-2-unbounded/shared",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"1\" ref=\"1.0\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-2-unbounded/external",
+        "instance": "<root><chap><section nr=\"1\"/></chap><appx><section nr=\"2\" ref=\"1\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-2-unbounded/duplicate",
+        "instance": "<root><appx><section nr=\"1\"/><section nr=\"1.0\"/></appx></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/keyref/scope-reference-2-unbounded/forward",
+        "instance": "<root><appx><section nr=\"1\" ref=\"2\"/><section nr=\"2\"/></appx></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

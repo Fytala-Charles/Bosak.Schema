@@ -1,0 +1,658 @@
+[
+  {
+    "id": "authored/followup89/local-error-2-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-error-2-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-error-2-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-error-2-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-error-2-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-error-2-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-error-2-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-error-2-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-2-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-error-unbounded-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-error-unbounded-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-error-unbounded-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-error-unbounded-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-error-unbounded-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-error-unbounded-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-error-unbounded-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-error-unbounded-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-error-unbounded-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-implicit-2-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-implicit-2-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-implicit-2-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-implicit-2-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-implicit-2-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-implicit-2-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-implicit-2-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-implicit-2-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-2-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-implicit-unbounded-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-implicit-unbounded-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-implicit-unbounded-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/local-implicit-unbounded-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/local-implicit-unbounded-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/local-implicit-unbounded-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/local-implicit-unbounded-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-error-2-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-error-2-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-error-2-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-error-2-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-error-2-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-error-2-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-error-2-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-error-2-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-2-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-error-unbounded-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-error-unbounded-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-error-unbounded-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-error-unbounded-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-error-unbounded-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-error-unbounded-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-error-unbounded-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative type=\"xs:error\"/></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-error-unbounded-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-error-unbounded-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-implicit-2-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-implicit-2-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-implicit-2-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-implicit-2-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-implicit-2-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-implicit-2-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-implicit-2-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"2\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-implicit-2-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-2-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-implicit-unbounded-override-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-implicit-unbounded-override-False.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-implicit-unbounded-override-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-False/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-False/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-False/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-False/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-False/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup89/global-implicit-unbounded-override-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup89/global-implicit-unbounded-override-True.xsd",
+    "documents": {
+      "https://example.org/authored/followup89/global-implicit-unbounded-override-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:attribute name=\"lang\" type=\"xs:language\"/><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"chap\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute ref=\"lang\" inheritable=\"true\"/></xs:complexType></xs:element><xs:element name=\"chap\"><xs:alternative test=\"@lang='de'\"><xs:complexType><xs:sequence><xs:element name=\"de\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative><xs:alternative test=\"@lang='fr'\"><xs:complexType><xs:sequence><xs:element name=\"fr\"/></xs:sequence><xs:attribute name=\"lang\" type=\"xs:language\" inheritable=\"true\"/></xs:complexType></xs:alternative></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-True/inherited",
+        "instance": "<doc lang=\"de\"><chap><de/></chap><chap><de/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-True/wrong",
+        "instance": "<doc lang=\"fr\"><chap><de/></chap></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-True/missing",
+        "instance": "<doc><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-True/unknown",
+        "instance": "<doc lang=\"en\"><chap/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup89/global-implicit-unbounded-override-True/sibling",
+        "instance": "<doc lang=\"fr\"><chap lang=\"de\"><de/></chap><chap><fr/></chap></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

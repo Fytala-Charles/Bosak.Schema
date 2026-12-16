@@ -1,0 +1,96 @@
+[
+  {
+    "id": "authored/followup96/3-mixed-True-direct-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup96/3-mixed-True-direct-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup96/3-mixed-True-direct-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup96/3-mixed-True-direct-keyref/text-matches-only",
+        "instance": "<root><t><c val2='y'>x</c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/3-mixed-True-direct-keyref/attribute-matches-only",
+        "instance": "<root><t><c val2='x'>y</c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/3-mixed-True-direct-keyref/attribute-absent",
+        "instance": "<root><t><c val='z'>y</c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/3-mixed-True-direct-keyref/no-text",
+        "instance": "<root><t><c val2='x'></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/3-mixed-True-direct-keyref/whitespace",
+        "instance": "<root><t><c val2='x'>  </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/3-mixed-True-direct-keyref/undeclared-child",
+        "instance": "<root><t><c val2='x'><extra/></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup96/unbounded-mixed-True-direct-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup96/unbounded-mixed-True-direct-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup96/unbounded-mixed-True-direct-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup96/unbounded-mixed-True-direct-keyref/text-matches-only",
+        "instance": "<root><t><c val2='y'>x</c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/unbounded-mixed-True-direct-keyref/attribute-matches-only",
+        "instance": "<root><t><c val2='x'>y</c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/unbounded-mixed-True-direct-keyref/attribute-absent",
+        "instance": "<root><t><c val='z'>y</c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/unbounded-mixed-True-direct-keyref/no-text",
+        "instance": "<root><t><c val2='x'></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/unbounded-mixed-True-direct-keyref/whitespace",
+        "instance": "<root><t><c val2='x'>  </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup96/unbounded-mixed-True-direct-keyref/undeclared-child",
+        "instance": "<root><t><c val2='x'><extra/></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

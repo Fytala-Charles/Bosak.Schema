@@ -6,13 +6,12 @@
 
 ## 1. Current Direction
 
-Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.11 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-10-december-2026) records published and development replay results.
+Develop broad, explicit XSD 1.1 coverage shared with Bosak while retaining actual component identity, original-node provenance, owner lifetime and bounded resource behavior. The [current matrix](docs/SPECIFICATION_COVERAGE.md) describes implemented profiles and remaining gaps. Signed beta.11 is the current release baseline. The [conformance status](docs/SPECIFICATION_COVERAGE.md#current-conformance-status-16-december-2026) records published and development replay results.
 
 ## 2. Next Work
 
 1. Use signed beta.11 for source and package conformance comparisons. The frozen samples measure 79 of 79 gap-focused matches and 747 of 748 earlier matches. [Publication](docs/schema-rc-readiness/BETA11-HOSTED-PREPARATION.md#registry-publication)
-2. Review the qualified open-content checkpoint covering s3_4_1v08 and s3_4_1ii05 for source integration. [Exact-package qualification](docs/schema-rc-readiness/BETA11-BROADER-PREFLIGHT.md#exact-local-package-qualification)
-3. Use the separate breadth sample and representative consumer catalogs to rank subsequent assertion, type alternative, and open content work.
+2. Keep new Schema features paused for the [release-readiness review](docs/schema-rc-readiness/audit-97/README.md). The [compiler memory review](docs/schema-rc-readiness/audit-97/profile/README.md) reduced startup overhead. Qualify a fresh beta before considering an RC. Use XSLT consumer cases to prioritize further work.
 
 Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling is a limit, not a target to fill with repetitive tests. The [structural checkpoint](docs/markup-coverage/README.md) and [readiness assessment](docs/markup-coverage/BETA-READINESS.md) record the current evidence.
 
@@ -20,7 +19,7 @@ Use smaller reviewed implementation checkpoints. A behavioral-contract ceiling i
 
 No overall conformance percentage is claimed without an exhaustive normative denominator. Selected W3C samples, authored tests, package consumers and repeated lanes must remain distinguishable. Keep historical adoption evidence and sealed receipts intact; record changed expectations separately. See [development history](docs/DEVELOPMENT_HISTORY.md) for earlier checkpoints.
 
-*Last updated: 2026-12-10*
+*Last updated: 2026-12-16*
 
 ## Document identity and remaining specification work
 

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "authored/mixed-group",
+    "stage": "authored",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n  \n  <xs:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"over030b.xsd\"/>\n\n  <xs:override schemaLocation=\"over030a.xsd\">\n    <xs:attributeGroup name=\"common.attributes\">\n      <xs:attribute ref=\"xml:id\"/>\n      <xs:attribute ref=\"xml:base\"/>\n    </xs:attributeGroup>\n  </xs:override>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030b.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"http://www.w3.org/XML/1998/namespace\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:docbook=\"http://docbook.org/ns/docbook\">\n  <xs:attribute name=\"id\" type=\"xs:ID\"/>\n  <xs:attribute name=\"lang\"/>\n  <xs:attribute name=\"base\"/>\n  <xs:attribute name=\"space\">\n    <xs:simpleType>\n      <xs:restriction base=\"xs:token\">\n        <xs:enumeration value=\"preserve\"/>\n      </xs:restriction>\n    </xs:simpleType>\n  </xs:attribute>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  <xs:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"over030b.xsd\"/>\n\n  <xs:attributeGroup name=\"common.attributes\">\n    <xs:attribute ref=\"xml:id\"/>\n    <xs:attribute ref=\"xml:lang\"/>\n    <xs:attribute ref=\"xml:base\"/>\n  </xs:attributeGroup>\n\n  <xs:group name=\"all.inlines\">\n    <xs:choice>\n      <xs:group ref=\"ex:ubiq.inlines\"/>\n      <xs:group ref=\"ex:general.inlines\"/>\n      <xs:group ref=\"ex:domain.inlines\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"ubiq.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:phrase\"/>\n      <xs:element ref=\"ex:superscript\"/>\n      <xs:element ref=\"ex:subscript\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"general.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:abbrev\"/>\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"domain.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:property\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"all.blocks\">\n    <xs:choice>\n      <xs:group ref=\"ex:para.blocks\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:p\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"non-para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:blockquote\"/>\n    </xs:choice>\n  </xs:group>\n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:group ref=\"ex:all.blocks\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-group/original-fields",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title>T</title><p>one<emphasis>two</emphasis>three</p></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/attributes",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title xml:id=\"t\">T</title><p role=\"lead\" xml:base=\"dir/\">P</p></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/duplicate-id",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title xml:id=\"t\">T</title><p xml:id=\"t\"/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/removed-language",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title xml:lang=\"en\"/><p/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/bad-id",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p xml:id=\"bad id\"/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/foreign",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p xmlns=\"urn:x\"/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/missing-block",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/order",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><p/><title/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/empty-type",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><xsdextra/><p/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/empty-text",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><xsdextra> </xsdextra><p/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/mixed-choice",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title><superscript/></title><p><abbrev/><property/><phrase><subscript/></phrase></p></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/sequence",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><blockquote><title/><p/></blockquote><p/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/recursive",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p><blockquote><p><emphasis>q</emphasis></p></blockquote></p></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/wrong-branch",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title><blockquote><p/></blockquote></title><p/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/unlisted",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p><other/></p></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/role-unqualified",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p xmlns:x=\"urn:t\" x:role=\"x\"/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/element-only",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/>text<p/></doc>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/mixed-group/standalone",
+        "instance": "<p xmlns=\"http://example.org/ns/document\">text<emphasis/>after</p>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/depth-six",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p><phrase><phrase><phrase><phrase>x</phrase></phrase></phrase></phrase></p></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/depth-seven",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p><phrase><phrase><phrase><phrase><phrase>x</phrase></phrase></phrase></phrase></phrase></p></doc>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/mixed-group/sixteen",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/seventeen",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/><p/></doc>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/mixed-group/aggregate-limit",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<phrase>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</phrase></p></doc>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/mixed-group/aggregate-over",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\"><title/><p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<phrase>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</phrase></p></doc>",
+        "expected": "unsupported"
+      }
+    ]
+  }
+]

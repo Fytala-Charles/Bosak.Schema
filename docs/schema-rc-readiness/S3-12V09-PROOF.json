@@ -1,0 +1,38 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v09/original/direct",
+    "sameDeclaration": true,
+    "sharedAttributes": true,
+    "ownerPathsVerified": true,
+    "governing": [
+      "usaddressType",
+      "canaddressType",
+      "canaddressType",
+      "canaddressType"
+    ],
+    "zip": "75244",
+    "postal": [
+      "M1V4K9",
+      "L3S3H6",
+      "M3F2W5"
+    ]
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/original/catalog",
+    "sameDeclaration": true,
+    "sharedAttributes": true,
+    "ownerPathsVerified": true,
+    "governing": [
+      "usaddressType",
+      "canaddressType",
+      "canaddressType",
+      "canaddressType"
+    ],
+    "zip": "75244",
+    "postal": [
+      "M1V4K9",
+      "L3S3H6",
+      "M3F2W5"
+    ]
+  }
+]

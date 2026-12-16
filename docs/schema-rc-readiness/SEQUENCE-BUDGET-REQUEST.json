@@ -1,0 +1,252 @@
+[
+  {
+    "id": "explicitTimezone/d4_3_16v04/direct",
+    "stage": "unbounded-sequence-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_v04\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet,explicitTimezone \n\t\t\tused with unions\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeUnionA\">\n\t<union memberTypes=\"sv:dTimeETRequired string\"/>\n</simpleType>\n\n\n<simpleType name=\"dTimeUnionB\">\n\t<union>\n\t\t<simpleType>\n\t\t\t<restriction base=\"sv:dTimeETProhibited\"/>\n\t\t</simpleType>\t\n\t\t<simpleType>\n\t\t\t<restriction base=\"integer\"/>\n\t\t</simpleType>\t\t\t\n\t</union>\n</simpleType>\n\n<simpleType name=\"dTimeUnionC\">\n\t<union memberTypes=\"string integer sv:dTimeETOptional\">\n\t\t<annotation>\n\t\t\t<documentation>\n\t\t\t\tTests the simpleType dateTime, explicitTimezone used in a unions\n\t\t\t</documentation>\n\t\t</annotation>\n\t</union>\n</simpleType>\n\n<element name=\"root\">\n\t<complexType>\n\t\t<sequence>\t\t\t\t\t\t\n\t\t\t<element name=\"eldTimeUnionA\" type=\"sv:dTimeUnionA\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<element name=\"eldTimeUnionB\" type=\"sv:dTimeUnionB\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t\t<element name=\"eldTimeUnionC\" type=\"sv:dTimeUnionC\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</sequence>\n\t</complexType>\n</element>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16v04/d4_3_16v04i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>1999-10-12T12:00:00Z</eldTimeUnionA>\n\t<eldTimeUnionA>2000-10-12T12:00:00-05:00</eldTimeUnionA>\n\t<eldTimeUnionA>2001-10-12T12:00:00+05:00</eldTimeUnionA>\n\t<eldTimeUnionA>2002-10-12T12:00:00-5:00</eldTimeUnionA>\n\t<eldTimeUnionB>2003-10-12T12:00:00</eldTimeUnionB>\n\t<eldTimeUnionB>2004</eldTimeUnionB>\n\t<eldTimeUnionC>2005-10-12T12:00:00Z</eldTimeUnionC>\n\t<eldTimeUnionC>2006-10-12T12:00:00+5:00</eldTimeUnionC>\n\t<eldTimeUnionC>2007-10-12T12:00:00+05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2008-10-12T12:00:00-05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2009-10-12T12:00:00</eldTimeUnionC>\n\t<eldTimeUnionC>12345</eldTimeUnionC>\n\t\n</dv:root>\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet, explicitTimezone\n\t\t\tused with unions\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/unions-0-0-0",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t</dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-16-0-0",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-0-0-16",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-8-0-8",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-5-5-6",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-5-6-6",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/unions-0-0-17",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "unsupported"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "explicitTimezone/d4_3_16v04/catalog",
+    "stage": "unbounded-sequence-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_16/d4_3_16v04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_v04\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet,explicitTimezone \n\t\t\tused with unions\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeUnionA\">\n\t<union memberTypes=\"sv:dTimeETRequired string\"/>\n</simpleType>\n\n\n<simpleType name=\"dTimeUnionB\">\n\t<union>\n\t\t<simpleType>\n\t\t\t<restriction base=\"sv:dTimeETProhibited\"/>\n\t\t</simpleType>\t\n\t\t<simpleType>\n\t\t\t<restriction base=\"integer\"/>\n\t\t</simpleType>\t\t\t\n\t</union>\n</simpleType>\n\n<simpleType name=\"dTimeUnionC\">\n\t<union memberTypes=\"string integer sv:dTimeETOptional\">\n\t\t<annotation>\n\t\t\t<documentation>\n\t\t\t\tTests the simpleType dateTime, explicitTimezone used in a unions\n\t\t\t</documentation>\n\t\t</annotation>\n\t</union>\n</simpleType>\n\n<element name=\"root\">\n\t<complexType>\n\t\t<sequence>\t\t\t\t\t\t\n\t\t\t<element name=\"eldTimeUnionA\" type=\"sv:dTimeUnionA\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<element name=\"eldTimeUnionB\" type=\"sv:dTimeUnionB\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t\t<element name=\"eldTimeUnionC\" type=\"sv:dTimeUnionC\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</sequence>\n\t</complexType>\n</element>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16v04/d4_3_16v04i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>1999-10-12T12:00:00Z</eldTimeUnionA>\n\t<eldTimeUnionA>2000-10-12T12:00:00-05:00</eldTimeUnionA>\n\t<eldTimeUnionA>2001-10-12T12:00:00+05:00</eldTimeUnionA>\n\t<eldTimeUnionA>2002-10-12T12:00:00-5:00</eldTimeUnionA>\n\t<eldTimeUnionB>2003-10-12T12:00:00</eldTimeUnionB>\n\t<eldTimeUnionB>2004</eldTimeUnionB>\n\t<eldTimeUnionC>2005-10-12T12:00:00Z</eldTimeUnionC>\n\t<eldTimeUnionC>2006-10-12T12:00:00+5:00</eldTimeUnionC>\n\t<eldTimeUnionC>2007-10-12T12:00:00+05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2008-10-12T12:00:00-05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2009-10-12T12:00:00</eldTimeUnionC>\n\t<eldTimeUnionC>12345</eldTimeUnionC>\n\t\n</dv:root>\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facet, explicitTimezone\n\t\t\tused with unions\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/unions-0-0-0",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t</dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-16-0-0",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-0-0-16",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-8-0-8",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-5-5-6",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/unions-5-6-6",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionA>2000-01-01T00:00:00Z</eldTimeUnionA><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionB>2000-01-01T00:00:00</eldTimeUnionB><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/unions-0-0-17",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_v04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_v04\n\td4_3_16v04.xsd\">\n\t<eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC><eldTimeUnionC>2000-01-01T00:00:00Z</eldTimeUnionC></dv:root>",
+        "expected": "unsupported"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "explicitTimezone/d4_3_16ii04/direct",
+    "stage": "unbounded-sequence-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_ii04\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_ii04\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets, explictionTimezone\n\t\t\tused with unions\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeUnionA\">\n\t<union memberTypes=\"sv:dTimeETRequired string\"/>\n</simpleType>\n\n\n<simpleType name=\"dTimeUnionB\">\n\t<union>\n\t\t<simpleType>\n\t\t\t<restriction base=\"sv:dTimeETProhibited\"/>\n\t\t</simpleType>\t\n\t\t<simpleType>\n\t\t\t<restriction base=\"integer\"/>\n\t\t</simpleType>\t\t\t\n\t</union>\n</simpleType>\n\n<simpleType name=\"dTimeUnionC\">\n\t<union memberTypes=\"string integer sv:dTimeETOptional\">\n\t\t<annotation>\n\t\t\t<documentation>\n\t\t\t\tTests the simpleType dateTime, explicitTimezone used in a unions\n\t\t\t</documentation>\n\t\t</annotation>\n\t</union>\n</simpleType>\n\n<element name=\"root\">\n\t<complexType>\n\t\t<sequence>\t\t\t\t\t\t\n\t\t\t<element name=\"eldTimeUnionA\" type=\"sv:dTimeUnionA\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<element name=\"eldTimeUnionB\" type=\"sv:dTimeUnionB\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t\t<element name=\"eldTimeUnionC\" type=\"sv:dTimeUnionC\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</sequence>\n\t</complexType>\n</element>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16ii04/d4_3_16ii04i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_ii04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_ii04\n\td4_3_16ii04.xsd\">\n\t<eldTimeUnionA>1999-10-12T12:00:00</eldTimeUnionA>\n\t<eldTimeUnionB>2003-10-12T12:00:00Z</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00-5:00</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00+05:00</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00-05:00</eldTimeUnionB>\n\t<eldTimeUnionB>2004</eldTimeUnionB>\n\t<eldTimeUnionC>2005-10-12T12:00:00Z</eldTimeUnionC>\n\t<eldTimeUnionC>2006-10-12T12:00:00+5:00</eldTimeUnionC>\n\t<eldTimeUnionC>2007-10-12T12:00:00+05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2008-10-12T12:00:00-05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2009-10-12T12:00:00</eldTimeUnionC>\n\t<eldTimeUnionC>12345</eldTimeUnionC>\n\t\n</dv:root>\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets explicitionTimezone,\n\t\t\tused with unions, the 2nd, 3rd, 4th and 5th element are invalid.\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "explicitTimezone/d4_3_16ii04/catalog",
+    "stage": "unbounded-sequence-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii04.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_16/d4_3_16ii04.xsd": "<?xml version=\"1.0\"?>\n<schema xmlns=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"http://xstest-tns/schema11_F4_3_16_ii04\"\n\txmlns:sv=\"http://xstest-tns/schema11_F4_3_16_ii04\">\n\t\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets, explictionTimezone\n\t\t\tused with unions\n-->\n\n<simpleType name=\"dTimeETRequired\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"required\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETProhibited\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"prohibited\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeETOptional\">\n\t<restriction base=\"dateTime\">\n\t\t<explicitTimezone value=\"optional\"/>\n\t</restriction>\n</simpleType>\n\n<simpleType name=\"dTimeUnionA\">\n\t<union memberTypes=\"sv:dTimeETRequired string\"/>\n</simpleType>\n\n\n<simpleType name=\"dTimeUnionB\">\n\t<union>\n\t\t<simpleType>\n\t\t\t<restriction base=\"sv:dTimeETProhibited\"/>\n\t\t</simpleType>\t\n\t\t<simpleType>\n\t\t\t<restriction base=\"integer\"/>\n\t\t</simpleType>\t\t\t\n\t</union>\n</simpleType>\n\n<simpleType name=\"dTimeUnionC\">\n\t<union memberTypes=\"string integer sv:dTimeETOptional\">\n\t\t<annotation>\n\t\t\t<documentation>\n\t\t\t\tTests the simpleType dateTime, explicitTimezone used in a unions\n\t\t\t</documentation>\n\t\t</annotation>\n\t</union>\n</simpleType>\n\n<element name=\"root\">\n\t<complexType>\n\t\t<sequence>\t\t\t\t\t\t\n\t\t\t<element name=\"eldTimeUnionA\" type=\"sv:dTimeUnionA\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<element name=\"eldTimeUnionB\" type=\"sv:dTimeUnionB\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t\t<element name=\"eldTimeUnionC\" type=\"sv:dTimeUnionC\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</sequence>\n\t</complexType>\n</element>\n\n</schema>"
+    },
+    "cases": [
+      {
+        "id": "explicitTimezone/d4_3_16ii04/d4_3_16ii04i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<dv:root xmlns:dv=\"http://xstest-tns/schema11_F4_3_16_ii04\"\n\txmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://xstest-tns/schema11_F4_3_16_ii04\n\td4_3_16ii04.xsd\">\n\t<eldTimeUnionA>1999-10-12T12:00:00</eldTimeUnionA>\n\t<eldTimeUnionB>2003-10-12T12:00:00Z</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00-5:00</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00+05:00</eldTimeUnionB>\n\t<eldTimeUnionB>2003-10-12T12:00:00-05:00</eldTimeUnionB>\n\t<eldTimeUnionB>2004</eldTimeUnionB>\n\t<eldTimeUnionC>2005-10-12T12:00:00Z</eldTimeUnionC>\n\t<eldTimeUnionC>2006-10-12T12:00:00+5:00</eldTimeUnionC>\n\t<eldTimeUnionC>2007-10-12T12:00:00+05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2008-10-12T12:00:00-05:00</eldTimeUnionC>\n\t<eldTimeUnionC>2009-10-12T12:00:00</eldTimeUnionC>\n\t<eldTimeUnionC>12345</eldTimeUnionC>\n\t\n</dv:root>\n<!-- \n\tTest Case Type: Schema Valid test (Datatypes section 4.3.16) \n\tBase Type     : dateTime\n\tDescription   : Tests the simpleType dateTime and its facets explicitionTimezone,\n\t\t\tused with unions, the 2nd, 3rd, 4th and 5th element are invalid.\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "Open/open035/direct",
+    "stage": "unbounded-sequence-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open035.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open035.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           targetNamespace=\"http://www.books.org\"\n           xmlns=\"http://www.books.org\"\n           defaultAttributes=\"myDefaultAttributes\"\n           elementFormDefault=\"qualified\">\n\n    <xs:element name=\"BookStore\">\n        <xs:complexType defaultAttributesApply=\"false\">\n            <xs:sequence>\n                <xs:element name=\"Book\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"Title\" type=\"xs:string\"/>\n                            <xs:element name=\"Author\" type=\"xs:string\"/>\n                            <xs:element name=\"Date\" type=\"xs:string\"/>\n                            <xs:element name=\"ISBN\" type=\"xs:string\"/>\n                            <xs:element name=\"Publisher\" type=\"xs:string\"/>\n                        </xs:sequence>\n                    </xs:complexType>\n                </xs:element>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:element>\n\n    <xs:attributeGroup name=\"myDefaultAttributes\">\n        <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\" />\n    </xs:attributeGroup>\n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open035/open035.n1.xml",
+        "instance": "<BookStore id=\"bbb\" xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open035/open035.v1.xml",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/books-0",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  \n</BookStore>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/books-2",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b0\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/books-3",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b0\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b2\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/books-4",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b0\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b2\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b3\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/duplicate-id",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/missing-id",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book>\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "Open/open035/catalog",
+    "stage": "unbounded-sequence-controls",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open035.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open035.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           targetNamespace=\"http://www.books.org\"\n           xmlns=\"http://www.books.org\"\n           defaultAttributes=\"myDefaultAttributes\"\n           elementFormDefault=\"qualified\">\n\n    <xs:element name=\"BookStore\">\n        <xs:complexType defaultAttributesApply=\"false\">\n            <xs:sequence>\n                <xs:element name=\"Book\" maxOccurs=\"unbounded\">\n                    <xs:complexType>\n                        <xs:sequence>\n                            <xs:element name=\"Title\" type=\"xs:string\"/>\n                            <xs:element name=\"Author\" type=\"xs:string\"/>\n                            <xs:element name=\"Date\" type=\"xs:string\"/>\n                            <xs:element name=\"ISBN\" type=\"xs:string\"/>\n                            <xs:element name=\"Publisher\" type=\"xs:string\"/>\n                        </xs:sequence>\n                    </xs:complexType>\n                </xs:element>\n            </xs:sequence>\n        </xs:complexType>\n    </xs:element>\n\n    <xs:attributeGroup name=\"myDefaultAttributes\">\n        <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\" />\n    </xs:attributeGroup>\n\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Open/open035/open035.n1.xml",
+        "instance": "<BookStore id=\"bbb\" xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Open/open035/open035.v1.xml",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/books-0",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  \n</BookStore>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/books-2",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b0\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/books-3",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b0\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b2\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/books-4",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b0\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b2\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b3\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "unsupported"
+      },
+      {
+        "id": "authored/duplicate-id",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/missing-id",
+        "instance": "<BookStore xmlns=\"http://www.books.org\">\n  <Book id=\"b1\">\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book><Book>\n    <Title>T</Title>\n    <Author>A</Author>\n    <Date>date</Date>\n    <ISBN>is</ISBN>\n    <Publisher>Pub</Publisher>\n  </Book>\n</BookStore>",
+        "expected": "invalid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

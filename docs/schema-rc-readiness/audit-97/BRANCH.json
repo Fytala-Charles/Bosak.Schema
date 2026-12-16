@@ -1,0 +1,649 @@
+{
+  "base": "89ada6988ed4a34bd1335900d9218a8f22d8a979",
+  "head": "8d4c4fe1eefa467d1b8e6e78696bee7fa1dc8348",
+  "netChangesFilesAddedLinesDeletedLines": {
+    ".gitattributes": [
+      1,
+      108,
+      0
+    ],
+    "ROADMAP.md": [
+      1,
+      3,
+      4
+    ],
+    "docs": [
+      615,
+      220322,
+      4
+    ],
+    "src": [
+      40,
+      6468,
+      300
+    ],
+    "tests": [
+      58,
+      8902,
+      0
+    ]
+  },
+  "commits": [
+    {
+      "commit": "b910b05ffa9ac56866d5cab061a5a5d983f35ad3",
+      "subject": "Qualify bounded open content and inline schema assertions",
+      "source": 9,
+      "tests": 2,
+      "docs": 53
+    },
+    {
+      "commit": "602b2d5404e685f532a55eb78a26c9af696f5a13",
+      "subject": "Qualify bounded assert005 and finite named restriction assertions",
+      "source": 3,
+      "tests": 2,
+      "docs": 34
+    },
+    {
+      "commit": "937045e381cc3d9d2fb454097dcddaa60d991da8",
+      "subject": "Record unbounded named restriction assessment preflight",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "ab0368fe2dd9ad52508c98a78e14c752f8fd630c",
+      "subject": "Qualify unbounded anyType in named sequence restrictions",
+      "source": 1,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "29411965dcbb7306ea30a88d3c80b7de773c3fe4",
+      "subject": "Record cta0015 reference and inheritance preflight",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "e63dd7591a452ad4be4f1c7510fc570ce17a41ff",
+      "subject": "Qualify implicit attribute types on finite temporal references",
+      "source": 1,
+      "tests": 1,
+      "docs": 6
+    },
+    {
+      "commit": "013dd80b30db8c249980c2cdf175e1bbb437eb12",
+      "subject": "Qualify inherited temporal alternatives on finite references",
+      "source": 2,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "e16c6d48c95ac6a53dbb5e1bce00ba60c9c3be0f",
+      "subject": "Record cta0015 unbounded reference preflight",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "9c9ddbebc2622a02d65aa60611bdcb31fd0fe71a",
+      "subject": "Qualify unbounded event references for original cta0015",
+      "source": 2,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "33651279543fa965d56db09022c4b0e43c50cc3c",
+      "subject": "Record cta0013 reference and alternative preflight",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "250287cf7357016d67cc02a70e6c4b7e58653633",
+      "subject": "Qualify finite inline alternatives for cta0013 chapters",
+      "source": 3,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "29acc0edc90c29e04d74d074aa30c02733b58e42",
+      "subject": "Qualify inherited chapter selection on finite cta0013 references",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "b53a48936bcb48c105a3d72cad5ac671b253d4b2",
+      "subject": "Record cta0013 two-level occurrence preflight",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "3e9f23772186c5869c2fcf5a69de34ac8440063f",
+      "subject": "Qualify shared chapter budget for original cta0013",
+      "source": 2,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "b746481ca76774627d785f87ae308298963d822b",
+      "subject": "Record wild082 strict lookup and table preflight",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "7ac6f96ad9a7e3782cc08eedd9edca01c79a2579",
+      "subject": "Qualify strict local wildcard lookup for wild082 controls",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "a019a63c819392f47dc3fdf1a81183bf2cc7f58c",
+      "subject": "Qualify typed local prefix for wild082 strict lookup",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "ead2d481b4381fc830e36430f0df39bacbe6a58f",
+      "subject": "Qualify typed global dispatch for wild082 strict lookup",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "a4984d8952590807ada17d9e80580ce1ad331eb9",
+      "subject": "Qualify matching alternative tables for original wild082",
+      "source": 2,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "cf9df572e31748f1546ee67193850685ea6bf8a2",
+      "subject": "Review broader gaps and preflight exact open-content QName exclusion",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "635fe5e998661a1c2c0871384f8c91773f27d8b3",
+      "subject": "Qualify exact QName exclusion for named lax interleave",
+      "source": 2,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "1f16ecc08538198ceedf93de8f007f67d50c0fbc",
+      "subject": "Preflight s3_4_1ii02 default open content and named empty owner",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "314c32f0365cc268955007da73febe83b109d4b0",
+      "subject": "Qualify disjoint lax interleave around a named empty child",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "3b3b8ae13ac7d8dbd71bcc4285862b259c149e22",
+      "subject": "Qualify required particle attribution at lax interleave overlap",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "90421cc922bac5992cd26d799f71f7d8d2c61a59",
+      "subject": "Qualify default lax interleave on the original s3_4_1ii02",
+      "source": 1,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "840409faa33cf299e87c8ce843af7458ff1a5cc6",
+      "subject": "Preflight open024 named suffix restriction",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "f53c0bee4e5cc0212ee02ea7f39b90c049922af7",
+      "subject": "Qualify finite named sequence lax suffix",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "9f642c8be98536eb22576696febc55e090736519",
+      "subject": "Qualify finite named sequence skip suffix",
+      "source": 2,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "2fa5d0c66dde25354d88eeb5a1ad0402442b1367",
+      "subject": "Qualify unbounded leading particle on named skip suffix base",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "59d3e2cb56192e279d49511d57a286c63aad2214",
+      "subject": "Qualify the original open024 named suffix restriction",
+      "source": 1,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "0e8afa306ead79881963860f580dc979f332c176",
+      "subject": "Preflight d4_3_15ii12 occurrence recursion and assertions",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "ab1c26e57f99ef9003445d40c5eb984c8c0344c0",
+      "subject": "Qualify owner-local descendant counts on a finite nested sequence",
+      "source": 2,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "0530a27031417966b9f6a975622667eca181cd03",
+      "subject": "Qualify descendant assertion scope on nested owners",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "ccffa2c0423bcf403bddeada1e451c1eb53c45c6",
+      "subject": "Qualify descendant counts introduced by a named extension",
+      "source": 2,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "c77f4e413f34ff3e2f2f2598a741cc2b44f84f10",
+      "subject": "Qualify inherited descendant counts on a named extension",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "153338c3916d5894d2821cd982e8356db30f44a3",
+      "subject": "Preflight bounded named-type cycles for d4_3_15ii12",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "0497c26fe7f83c02c0fb3086258a882f73fafa84",
+      "subject": "Qualify optional singleton named-type cycles",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "11bf6707e130bdf8b01178e2e44662ce35b76974",
+      "subject": "Qualify finite repeated edges on named-type cycles",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "c1bc3943e9d3cd2a2e1654a774d4b71d60386f40",
+      "subject": "Qualify optional unbounded edges on named-type cycles",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "792e35cb246468c1f031aa730b2039d5b9521038",
+      "subject": "Qualify ordered recursive particles with a shared target",
+      "source": 1,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "c13b209c3e94fafd8955f3d537493c2d85f84b1a",
+      "subject": "Qualify distinct named targets on recursive sequences",
+      "source": 1,
+      "tests": 1,
+      "docs": 7
+    },
+    {
+      "commit": "72a61c95d7e16d221d862936b79bb806c8581d18",
+      "subject": "Qualify the original d4_3_15ii12 recursive assertions",
+      "source": 2,
+      "tests": 1,
+      "docs": 8
+    },
+    {
+      "commit": "7d2a8c84e17a38efd7a75bcb459985119da32961",
+      "subject": "Preflight vc008 empty availability predicates",
+      "source": 0,
+      "tests": 0,
+      "docs": 4
+    },
+    {
+      "commit": "1ce448f2b1cee9f87d4a376d944edef2f665bb55",
+      "subject": "Handle empty XSD availability lists and record vc008 qualification",
+      "source": 1,
+      "tests": 1,
+      "docs": 9
+    },
+    {
+      "commit": "fdae422c30020be2e50ba79669d2cb303bb1c7cf",
+      "subject": "Complete the 35-case XSD 1.1 sample and enforce it in consumer tests",
+      "source": 6,
+      "tests": 7,
+      "docs": 59
+    },
+    {
+      "commit": "980fcb37d19596108d1b0175a6f88eef97afbc20",
+      "subject": "Resolve local default attribute groups in standalone schema catalogs",
+      "source": 1,
+      "tests": 2,
+      "docs": 13
+    },
+    {
+      "commit": "90059c928fe54694b818c07490a940499c8b142f",
+      "subject": "Enforce actual occurrence budgets for repeated records and temporal unions",
+      "source": 1,
+      "tests": 2,
+      "docs": 13
+    },
+    {
+      "commit": "969478bbc6da9e72a95d8e02ee61517fe4454711",
+      "subject": "Distinguish control and sample request hashes for case-insensitive JSON readers",
+      "source": 0,
+      "tests": 0,
+      "docs": 1
+    },
+    {
+      "commit": "9145d6f47c818625756cb52e323e0ff977322fac",
+      "subject": "Support built-in date element overrides in bounded closed catalogs",
+      "source": 1,
+      "tests": 1,
+      "docs": 10
+    },
+    {
+      "commit": "2abdacdf0f61cddf5706c722dbf1cd36424b5ec7",
+      "subject": "Qualify bounded date assertions, identity constraints and schema overrides through beta.11.59",
+      "source": 16,
+      "tests": 11,
+      "docs": 51
+    },
+    {
+      "commit": "f1c38792f11624bd0542031209214ba47e1b46b5",
+      "subject": "Support bounded recursive mixed choices and XML attribute group overrides",
+      "source": 7,
+      "tests": 2,
+      "docs": 10
+    },
+    {
+      "commit": "0d14c1d15d95ecc3797d1971156a35ef735b55ff",
+      "subject": "Retain 43 Schema regression cases and compare an independent sample with beta.11",
+      "source": 0,
+      "tests": 2,
+      "docs": 15
+    },
+    {
+      "commit": "baa11164e55ad636d734e64de71210f367a00263",
+      "subject": "Support bounded date overrides, string assertions and float type alternatives",
+      "source": 4,
+      "tests": 4,
+      "docs": 13
+    },
+    {
+      "commit": "ac407b8c301ee99f35f76e85baac0e16ba014aa2",
+      "subject": "Support restricted integer child assertions, date attribute overrides and Boolean type selection",
+      "source": 5,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "c134c5f586d0b6893ffa5a09c09f883c29e90c1d",
+      "subject": "Support recursive group overrides, temporal union assertions and inline all interleave",
+      "source": 4,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "58de9025902c38e5fbee393beff23f09bd0818f7",
+      "subject": "Preserve open content suffixes across sequence and all extensions and nested defaults",
+      "source": 3,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "c91ad62bee22318cd0bd8a0502a8291cb495a808",
+      "subject": "Apply default suffixes independently to nested integer groups",
+      "source": 2,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "131c3457349480cc34582b928deadbaacf88aabc",
+      "subject": "Select inline extension alternatives independently for repeated records",
+      "source": 1,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "e5476934a8f1e225ee6d81a802105bcaca7530d6",
+      "subject": "Preserve anySimpleType text and select named floating point restrictions",
+      "source": 4,
+      "tests": 2,
+      "docs": 12
+    },
+    {
+      "commit": "5193e07fd00f0ed1352091558590016430d53d8c",
+      "subject": "Validate named integer record extensions and conditional field equalities",
+      "source": 2,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "63fde16f440d81b94f6cf116d5a8c38a564123be",
+      "subject": "Select numeric type restrictions on repeated parent and child records",
+      "source": 3,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "51cfe7be0453bcaf2c9becced2712a791909ddd8",
+      "subject": "Validate repeated string keys and wildcard reference fields in closed tables",
+      "source": 4,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "2312ba937749d7fdd65cfdae3fad8c42cfc1f2e0",
+      "subject": "Validate composite attribute keys and scope decimal references per choice occurrence",
+      "source": 4,
+      "tests": 1,
+      "docs": 9
+    },
+    {
+      "commit": "f61f43d5cbea5eee04b98ad057b0b0028165e17d",
+      "subject": "Guard 115 W3C regressions and compare a fresh XSD 1.1 sample against beta.11",
+      "source": 0,
+      "tests": 2,
+      "docs": 11
+    },
+    {
+      "commit": "f3fd747a73b8c100e38b9d4b82357b2ee40a7169",
+      "subject": "Validate wildcard key fields, string length assertions and repeated integer-date interleave",
+      "source": 4,
+      "tests": 2,
+      "docs": 11
+    },
+    {
+      "commit": "f5882216f7de7c13fda13f01519d7349a4adf729",
+      "subject": "Resolve XPath default cast namespaces and enforce distinct integer list values",
+      "source": 3,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "c04c4f56377394c89977e50e16367c2290242b46",
+      "subject": "Support explicit year-month defaults and inherited chapter type selection",
+      "source": 1,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "28b9a96aa7d924e78df9802e152b58f3decdd052",
+      "subject": "Validate attributed integer content and select repeated simple-content alternatives",
+      "source": 2,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "5ca0fde47329aadc6549ead8e54fda2ac4406e40",
+      "subject": "Evaluate namespace-aware string assertions and exact integer pricing rules",
+      "source": 2,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "5f9f8ff9ab7597cc5d28abf4819e72e9fde3c74e",
+      "subject": "Evaluate derived child counts and descendant exclusions on required skip wildcards",
+      "source": 4,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "a2690d0b00b82670ecbb248f795bafbb6447ad71",
+      "subject": "Evaluate current-date from the assessment episode and test simple-content attribute presence",
+      "source": 4,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "91b47c186741d8b34bed2d6036fd106033059b58",
+      "subject": "Select mixed content restrictions by attribute presence and bind integer casts in type alternatives",
+      "source": 2,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "8e8030149efcb7ca78e57213f59af1e484bdd350",
+      "subject": "Validate repeated base sequences in suffix restrictions and extensions",
+      "source": 1,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "d1d185ca120e00c97772d49eac148ccc06975975",
+      "subject": "Validate empty mixed restrictions and default suffixes on derived integer all groups",
+      "source": 2,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "cdd6c531c83258b45e01f395cb6c78075851602b",
+      "subject": "Bind paired string keys and references by selector in either particle order",
+      "source": 1,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "839b64ab5e9758f38ef8b336ad791185db234b1a",
+      "subject": "Validate scoped integer keys and references on qualified table rows",
+      "source": 2,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "2d6c0516ac215d06a14ea1f5a855d2a635dc07be",
+      "subject": "Validate repeated named string rows and direct catalog extension redefinitions",
+      "source": 3,
+      "tests": 1,
+      "docs": 11
+    },
+    {
+      "commit": "b9c4cfdfda39fb6fd8fcbe23cf35e096cb5528bc",
+      "subject": "Freeze 36 dated schema regressions and assess 41 independent W3C instances",
+      "source": 0,
+      "tests": 2,
+      "docs": 12
+    },
+    {
+      "commit": "6252b11f55d74a477c6686d0e10a6327cccdcb75",
+      "subject": "Evaluate strict date facets against the assessment date and narrow open sequences",
+      "source": 4,
+      "tests": 2,
+      "docs": 13
+    },
+    {
+      "commit": "6f51b63921f8f50ee60fdbf89a2f2a28085d290e",
+      "subject": "Select temporal simple content per declaration across repeated references and substitution groups",
+      "source": 3,
+      "tests": 1,
+      "docs": 13
+    },
+    {
+      "commit": "1d5bb3d79b4749d6215371f56a5d55044df9c121",
+      "subject": "Respect inherited language selectors and explicit open content on closed sequences and extensions",
+      "source": 4,
+      "tests": 1,
+      "docs": 13
+    },
+    {
+      "commit": "4545b119b3b83b50d800e477ccd46cab6b85dc3b",
+      "subject": "Support interleaved all-group extensions and skip wildcard namespace unions",
+      "source": 1,
+      "tests": 1,
+      "docs": 14
+    },
+    {
+      "commit": "3e469eeeebb46fad3c4bd129bbc847d398d49ca0",
+      "subject": "Validate attribute keys and singleton list references on repeated simple-content rows",
+      "source": 3,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "ee972754a299d056a795edb4c23c9bfd21b39a32",
+      "subject": "Resolve paired keyrefs in either declaration order and enforce independent occurrence limits",
+      "source": 2,
+      "tests": 1,
+      "docs": 13
+    },
+    {
+      "commit": "e2c116318876c399d006fa3e23aab9f458e33c07",
+      "subject": "Support named identity rows and select substitution members by actual element name",
+      "source": 3,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "d39aae20d80e193332d66fd4c3fb5acddf1773c6",
+      "subject": "Validate repeated identity child fields and reject empty complex field values",
+      "source": 3,
+      "tests": 1,
+      "docs": 12
+    },
+    {
+      "commit": "9046768dcc62fc86df414658385cef3d9fed5b91",
+      "subject": "Bind nested attribute key references on bounded global rows",
+      "source": 4,
+      "tests": 1,
+      "docs": 10
+    },
+    {
+      "commit": "8d4c4fe1eefa467d1b8e6e78696bee7fa1dc8348",
+      "subject": "Validate mixed identity rows with derived string attributes and xsi:type",
+      "source": 4,
+      "tests": 2,
+      "docs": 13
+    }
+  ]
+}

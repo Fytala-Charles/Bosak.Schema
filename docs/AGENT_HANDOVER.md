@@ -1,6 +1,226 @@
 ## Current handover
 
-Last updated: 2026-12-09
+Last updated: 2026-12-16
+
+PR #202 pins the [frozen manifest checkout](schema-rc-readiness/BETA12-CHECKOUT.md) for reproducible consumer tests.
+
+Local .98 on `feature/inline-lax-suffix` defers specialized pattern initialization. The [memory review](schema-rc-readiness/audit-97/profile/README.md) covers the branch based on `6219a44e48ff5279fec3a14b07264f39fb42d3fa`. All 34,803 source tests and 32,377 overlapping package tests pass. Both published cohorts and all 196 independent verdicts are unchanged. Keep new features paused through beta.12 qualification. The .98 package is for local comparison only.
+
+## Independent review checkpoint
+
+Follow-up 87 on `feature/inline-lax-suffix` uses unchanged unpublished package `0.56.0-beta.11.86` from `2d6c0516ac215d06a14ea1f5a855d2a635dc07be`. The 151 frozen instances now include the 36 Follow-up 73 cases at both dates. All 34,684 source tests and 32,259 overlapping package tests passed. Signed beta.11 and .86 each match four of 41 fresh instances. All other 37 are Unsupported. Start with strict date assertion facets, preserve both recorded contexts and record adoption evidence before semantic changes. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
+
+## Repeated named string row checkpoint
+
+Unpublished `0.56.0-beta.11.86` on `feature/inline-lax-suffix` uses base `839b64ab5e9758f38ef8b336ad791185db234b1a`. All 115 regression instances remain. The review matches 35 of 36 at the Unix epoch and all 36 at 1 January 2001 UTC. All 34,647 source tests and 32,222 overlapping package tests passed. Next review the 36 cases for regression coverage and select a fresh pinned sample. Retain both assessment dates and record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
+## Integer keys on qualified rows checkpoint
+
+Unpublished `0.56.0-beta.11.85` on `feature/inline-lax-suffix` uses base `cdd6c531c83258b45e01f395cb6c78075851602b`. All 115 regression instances remain. The review matches 34 of 36 at the Unix epoch and 35 at 1 January 2001 UTC. All 34,618 source tests and 32,193 overlapping package tests passed. Next isolate repeated named rows before handling the mixed local and global sequence and catalog extension in idH028. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
+## String keys in either particle order checkpoint
+
+Unpublished `0.56.0-beta.11.84` on `feature/inline-lax-suffix` uses base `d1d185ca120e00c97772d49eac148ccc06975975`. All 115 regression instances remain. The review matches 33 of 36 at the Unix epoch and 34 at 1 January 2001 UTC. All 34,593 source tests and 32,168 overlapping package tests passed. Next isolate finite numeric row keys before extending occurrence handling in addB047. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+
+## Mixed restrictions and derived all groups checkpoint
+
+Unpublished `0.56.0-beta.11.83` on `feature/inline-lax-suffix` uses base `8e8030149efcb7ca78e57213f59af1e484bdd350`. All 115 regression instances remain. The review matches 32 of 36 at the Unix epoch and 33 at 1 January 2001 UTC. All 34,579 source tests and 32,154 overlapping package tests passed. Next isolate string keys and references in idK005. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
+## Repeated sequences and derived suffix checkpoint
+
+Unpublished `0.56.0-beta.11.82` on `feature/inline-lax-suffix` uses base `91b47c186741d8b34bed2d6036fd106033059b58`. All 115 regression instances remain. The 36-instance review matches 29 at the Unix epoch and 30 at 1 January 2001 UTC. Both open015 and open028 match in each context. All 34,545 source tests and 32,120 overlapping package tests passed. Next isolate mixed empty restrictions and default suffixes on derived xs:all groups. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
+## Attribute presence and integer casts checkpoint
+
+Unpublished `0.56.0-beta.11.81` on `feature/inline-lax-suffix` uses base `a2690d0b00b82670ecbb248f795bafbb6447ad71`. All 115 regression instances remain. The 36-instance review matches 27 at the Unix epoch and 28 at 1 January 2001 UTC. Both type alternative cases now match in each context. All 34,513 source tests and 32,088 overlapping package tests passed. Next review the repeated first base particle and derived suffix behavior in open015 and open028. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
+## Assessment dates and attribute presence checkpoint
+
+Unpublished `0.56.0-beta.11.80` on `feature/inline-lax-suffix` uses base `5f9f8ff9ab7597cc5d28abf4819e72e9fde3c74e`. All 115 regression instances remain. The 36-instance review matches 25 at the Unix epoch and 26 at 1 January 2001 UTC. Retain both contexts for d4_3_15ii11. All 34,477 source tests and 32,052 overlapping package tests passed. Next isolate mixed attribute-only owners and numeric cast comparisons. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
+## Derived assertions and required skip wildcards checkpoint
+
+Unpublished `0.56.0-beta.11.79` on `feature/inline-lax-suffix` uses base `5ca0fde47329aadc6549ead8e54fda2ac4406e40`. Derived assertions and required skip wildcards bring the 36-instance review to 24 matches, retaining all 115 frozen regression instances. All 34,444 source tests and 32,019 overlapping package tests passed. Next review the fixed Unix epoch context before qualifying current-date() and isolate simple-content attribute presence. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
+
+## String and integer assertions checkpoint
+
+Unpublished `0.56.0-beta.11.78` on `feature/inline-lax-suffix` uses base `28b9a96aa7d924e78df9802e152b58f3decdd052`. String and integer assertions bring the 36-instance review to 21 matches, retaining all 115 frozen regression instances. All 34,408 source tests and 31,983 overlapping package tests passed. Next review CompileFiniteSequenceAssertion for assert_010, then required skip wildcards for assert009. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
+## Integer content and repeated type selection checkpoint
+
+Unpublished `0.56.0-beta.11.77` on `feature/inline-lax-suffix` uses base `c04c4f56377394c89977e50e16367c2290242b46`. Integer content and repeated type selection bring the 36-instance review to 19 matches, retaining all 115 frozen regression instances. All 34,374 source tests and 31,949 overlapping package tests passed. Next review the decimal operand fallback for assert_011 and assert_004. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
+
+## Temporal and chapter defaults checkpoint
+
+Unpublished `0.56.0-beta.11.76` on `feature/inline-lax-suffix` uses base `f5882216f7de7c13fda13f01519d7349a4adf729`. Temporal and chapter defaults bring the 36-instance review to 17 matches, retaining all 115 frozen regression instances. All 34,343 source tests and 31,918 overlapping package tests passed. Next isolate attributes on xs:int extensions before unbounded repetition in assert_014 and alternative selection in typeAlternatives_002. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
+## Cast and list assertion checkpoint
+
+Unpublished `0.56.0-beta.11.75` on `feature/inline-lax-suffix` uses base `f3fd747a73b8c100e38b9d4b82357b2ee40a7169`. Cast namespaces and integer list uniqueness bring the 36-instance review to 13 matches, retaining all 115 regression instances. All 34,314 source tests and 31,889 overlapping package tests passed. Next investigate the explicit gYearMonth fallback in cta0014. For cta0009 isolate the single inherited selector owner, branch attributes and implicit fallback. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
+## Wildcard and string assertion checkpoint
+
+Unpublished `0.56.0-beta.11.74` on `feature/inline-lax-suffix` uses base `f61f43d5cbea5eee04b98ad057b0b0028165e17d`. Both sessions match all 115 frozen regressions and nine of 36 review instances after extending wildcard fields, inherited string assertions and repeated integer and date interleave. All 34,283 source tests and 31,858 overlapping package tests passed. Next isolate default namespace resolution for unprefixed cast targets in assert-simple003, then integer list uniqueness and extension metadata in assert-simple005. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
+## Independent review checkpoint
+
+The review on base `2312ba937749d7fdd65cfdae3fad8c42cfc1f2e0` retains all 115 regression instances and adds 38 public checks. All 34,249 source tests and 31,824 overlapping exact-package tests passed. The unchanged .72 candidate matches two of 36 new instances and signed beta.11 matches one. Begin with idL060 and idL063 through both catalog and direct compilation. Preserve namespace distinctions and record immutable adoption evidence before changing semantics. [Independent review](schema-rc-readiness/FOLLOWUP73.md)
+
+## Composite key checkpoint
+
+Unpublished `0.56.0-beta.11.72` on `feature/inline-lax-suffix` uses base `51cfe7be0453bcaf2c9becced2712a791909ddd8`. Composite attribute keys and scoped decimal references complete the 37-case selection. All 34,211 source and 31,786 overlapping package tests passed. Retain the three samples for regression checks. Select a fresh, disjoint sample from the pinned W3C corpus and record the baseline against signed beta.11 and .72 before extending the profile. Record immutable adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
+## String reference checkpoint
+
+Unpublished `0.56.0-beta.11.71` on `feature/inline-lax-suffix` uses base `63fde16f440d81b94f6cf116d5a8c38a564123be` with repeated simple content keys and wildcard reference fields. All 34,184 source and 31,759 overlapping package tests passed. The 37 original cases have 34 matches and three unsupported key references. Start with repeated attribute-only rows and composite keys in idH018. For id044, isolate the repeated choice and inner sequence before sharing declarations across independent scopes. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
+## Numeric record checkpoint
+
+Unpublished `0.56.0-beta.11.70` on `feature/inline-lax-suffix` uses base `5193e07fd00f0ed1352091558590016430d53d8c` with numeric alternatives and nested attribute records. All 34,152 source and 31,727 overlapping package tests passed. The 37 original cases have 30 matches and seven unsupported key references. Start with repeated simple content and parent references in idconstrdefs00204m. Investigate descendant selectors and wildcard field cardinality in idL059 and idL062 separately. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
+## Integer record checkpoint
+
+Unpublished `0.56.0-beta.11.69` on `feature/inline-lax-suffix` uses base `e5476934a8f1e225ee6d81a802105bcaca7530d6` with integer record extensions and conditional equality assertions. All 34,122 source and 31,697 overlapping package tests passed. The 37 original cases have 29 matches and eight unsupported outcomes. Investigate explicit anySimpleType on local attributes and nested repetition separately before range selection in s3_12ii02. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
+## Floating alternative checkpoint
+
+Unpublished `0.56.0-beta.11.68` on `feature/inline-lax-suffix` uses base `131c3457349480cc34582b928deadbaacf88aabc` with unconstrained anySimpleType and named floating restrictions. All 34,097 source and 31,672 overlapping package tests passed. The 37 original cases have 28 matches and nine unsupported outcomes. Investigate direct named extension of the polygon base before alternatives and assertions. Test unbounded occurrences separately. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
+## Repeated record checkpoint
+
+Unpublished `0.56.0-beta.11.67` on `feature/inline-lax-suffix` uses base `c91ad62bee22318cd0bd8a0502a8291cb495a808` with repeated records and inline extension selection. All 34,076 source and 31,653 overlapping package tests passed. The 37 original cases have 27 matches and 10 unsupported outcomes. Investigate anySimpleType assessment and simple content extension separately before adding s3_12v04 selection. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
+## Nested integer group checkpoint
+
+Unpublished `0.56.0-beta.11.66` on `feature/inline-lax-suffix` uses base `58de9025902c38e5fbee393beff23f09bd0818f7` with nested integer groups and default suffix projection. All 34,050 source and 31,627 overlapping package tests passed. The 37 original cases have 25 matches and 12 unsupported outcomes. Investigate bounded inline extensions in cta0008 independently from unbounded occurrences. For s3_12v04, isolate the anySimpleType base first. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
+## Suffix inheritance checkpoint
+
+Unpublished `0.56.0-beta.11.65` on `feature/inline-lax-suffix` uses base `c134c5f586d0b6893ffa5a09c09f883c29e90c1d` with suffix inheritance and nested wildcard changes. All 34,032 source and 31,609 overlapping package tests passed. The 37 original cases have 24 matches and 13 unsupported outcomes. Investigate nested all support separately from default suffix projection using the s3_4_1ii01 controls. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
+## Recursive group and union checkpoint
+
+Unpublished `0.56.0-beta.11.64` on `feature/inline-lax-suffix` uses base `ac407b8c301ee99f35f76e85baac0e16ba014aa2` with recursive group, temporal assertion and interleave changes. All 34,011 source and 31,588 overlapping package tests passed. The 37 original cases now have 20 matches and 17 unsupported outcomes. Investigate inherited suffix placement in open027, nested all extension in s3_4_1v07 and explicit suffix precedence in s3_4_1ii03. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
+## Integer and attribute checkpoint
+
+Unpublished `0.56.0-beta.11.63` on `feature/inline-lax-suffix` uses base `baa11164e55ad636d734e64de71210f367a00263` with integer, attribute and Boolean selection changes. All 33,974 source and 31,551 overlapping package tests passed. The original 37 cases now have 15 matches and 22 unsupported outcomes. Preserve the direct integer exclusion in M2C3-58. Investigate recursive group replacement in over007, then union assertions in assert-simple006 and interleave on all in open008. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
+## Date and float checkpoint
+
+Unpublished `0.56.0-beta.11.62` on `feature/inline-lax-suffix` uses base `0d14c1d15d95ecc3797d1971156a35ef735b55ff` with local date, string and alternative changes. All 33,942 source and 31,519 overlapping package tests passed. The independent selection now has ten matches and 27 unsupported cases. Preserve the 37 original inputs. Investigate the parent comparison in assert_013 before addressing over005 and vc_007. Record immutable adoption evidence before semantic changes. Signed beta.11 remains the baseline. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Independent sample checkpoint
+
+Unpublished `0.56.0-beta.11.61` on `feature/inline-lax-suffix` uses base `f1c38792f11624bd0542031209214ba47e1b46b5` with test and evidence changes only. All 33,911 source tests and 31,488 overlapping package tests passed. Both regression suites are green. Keep all 37 new cases frozen. Investigate the over010 date assertion pair first and record specification pins before implementation. Signed beta.11 remains the baseline. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
+## Mixed group checkpoint
+
+Unpublished `0.56.0-beta.11.60` on `feature/inline-lax-suffix` uses base `2abdacdf0f61cddf5706c722dbf1cd36424b5ec7` plus the mixed group changes. Both sessions match all 43 original cases. All 33,867 source tests and 31,444 overlapping package tests passed. Local release workflow checks passed. Preserve the independent sample as a regression set and select new cases before drawing wider conclusions. Signed beta.11 remains the publication baseline. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
+## Recursive ID checkpoint
+
+Local unpublished `0.56.0-beta.11.59` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .58 changes. All 33,833 source and 31,411 overlapping package tests passed. Both over008 inputs match. Review the mixed choice and implicit role type in the reduced over030 schemas separately from the XML import and model groups. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported field checkpoint
+
+Local unpublished `0.56.0-beta.11.58` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .57 changes. All 33,812 source and 31,391 overlapping package tests passed. Both over029 inputs match. Next review the required ID, XML space attribute and partial owner types on the existing recursive sequence route for over008. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Repeated identity checkpoint
+
+Local unpublished `0.56.0-beta.11.57` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .56 changes. All 33,790 source and 31,370 overlapping package tests passed. Both addB050 and idZ007 match on the two sessions. Next isolate replacement type validation and imported element and attribute bindings in over029. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML defaults checkpoint
+
+Local unpublished `0.56.0-beta.11.56` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus local .53 through .55 changes. All 33,763 source and 31,343 overlapping package tests passed. Both open044 and open045 pairs now match. Review the repeated A and B particle limits and nested key scope in addB050 next. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Assertion metadata checkpoint
+
+Local unpublished `0.56.0-beta.11.55` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus the local .53 and .54 changes. All 33,746 source and 31,327 overlapping package tests passed. The vc_001 pair now matches. Next isolate xml:lang assessment under explicit child wildcards before carrying default groups across override and redefine. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar reference checkpoint
+
+Local unpublished `0.56.0-beta.11.54` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac` plus the local .53 date assertion changes. All 33,737 source and 31,318 overlapping package tests passed. Both facades match name00505m1 and zone302. Review versioning namespace rules for vc_001 and XML attribute handling in open045. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion checkpoint
+
+Local unpublished `0.56.0-beta.11.53` on `feature/inline-lax-suffix` uses base `9145d6f47c818625756cb52e323e0ff977322fac`. All 33,721 source and 31,302 overlapping package tests passed. Both facades match assert-simple007, assert-simple008 and assert_033. Review scalar self keys in name00505m1 next. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
+## Date override checkpoint
+
+Local unpublished `0.56.0-beta.11.52` on `feature/inline-lax-suffix` uses base `969478bbc6da9e72a95d8e02ee61517fe4454711`. All 33,700 source and 31,284 overlapping package tests passed. Both facades match over018, over019 and over023. Review the date assertion controls and union member selection next. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
+## Sequence budget checkpoint
+
+Local unpublished `0.56.0-beta.11.51` on `feature/inline-lax-suffix` uses base `980fcb37d19596108d1b0175a6f88eef97afbc20`. All 33,689 source and 31,273 overlapping package tests passed. Both facades now match open035 and the two timezone union originals. Review built-in element type references in over018 next. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
+## Standalone catalog checkpoint
+
+Local unpublished `0.56.0-beta.11.50` on `feature/inline-lax-suffix` uses base `fdae422c30020be2e50ba79669d2cb303bb1c7cf`. All 33,677 source and 31,261 overlapping package tests passed. Both facades now match open201, open202 and s3_4_2_4ii11 through closed catalogs. Review unbounded repetitions in open035 and the timezone unions next. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
+## Delivery review baseline
+
+Local unpublished `0.56.0-beta.11.49` on `feature/inline-lax-suffix` uses base `1ce448f2b1cee9f87d4a376d944edef2f665bb55` plus the uncommitted changes. All 33,670 source and 31,254 overlapping package tests passed, including the 35-case gate and input check. The new sample matches 10 of 43. Investigate catalog assembly for open201 and open202 next. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Previous delivery candidate
+
+The local s3_12v09 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008, wild074, s3_12v01 and s3_12v07 changes. Both facades match all 35 broader cases. All 33,634 source and 31,218 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.48`. All 58 input paths match the frozen manifest. The earlier sample remains at 747 of 748 with the documented notation discrepancy. Preserve the completed cohort and review the cumulative changes before delivery. [Scope and qualification](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Earlier checkpoints
+
+The local s3_12v07 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008, wild074 and s3_12v01 changes. Both facades now match 34 of 35 broader cases. All 33,605 source and 31,189 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.47`. Next, qualify the named mixed address base and its optional lax wildcard in s3_12v09. [Qualification and address probes](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+The local s3_12v01 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008 and wild074 changes. The original instance now matches through both compilation routes and facades. All 33,580 source and 31,164 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.46`. The broader sample matches 33 of 35. Next, isolate explicit xs:anySimpleType attributes and their inheritance in s3_12v07. [Qualification and remaining cases](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+The local wild074 candidate on `feature/inline-lax-suffix` builds on `1ce448f2b1cee9f87d4a376d944edef2f665bb55` and the uncommitted vc008 changes. Both original wild074 instances match through both compilation routes and facades. The broader sample now matches 32 of 35. All 33,563 source tests and 31,147 overlapping consumer tests passed with local unpublished package `0.56.0-beta.11.45`. Next, isolate the mixed title base in s3_12v01. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+On `feature/inline-lax-suffix` at base `1ce448f2b1cee9f87d4a376d944edef2f665bb55`, the local candidate assesses both original vc008 instances through direct and closed-catalog compilation. All 33,545 source and 31,129 overlapping package tests passed. The local package is unpublished. The broader sample now matches 30 of 35. Next, isolate default interleave with skip for the named wild074 sequence before implementing sibling exclusions. [Comparison evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md) and [remaining cases](schema-rc-readiness/WILD074-GAP-REVIEW.md).
+
+The vc008 availability preflight was pushed as `7d2a8c84e17a38efd7a75bcb459985119da32961`. On branch `feature/inline-lax-suffix`, both compilation routes now handle empty availability lists. All 33,534 source tests and 31,118 overlapping consumer tests passed against the source and unpublished package `0.56.0-beta.11.43`, respectively. Both original `vc008` instances still return Unsupported at assertion compilation. Next, qualify `@x > 300` on the required untyped attribute, including 300 and an unconvertible value. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
+The broader review and QName preflight were pushed as `cf9df572e31748f1546ee67193850685ea6bf8a2`. The local implementation assesses the original s3_4_1ii04 negative case with its exact QName exclusion. Next, isolate default-open-content preprocessing in s3_4_1ii02. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
+
+The original wild082 checkpoint was pushed as `a4984d8952590807ada17d9e80580ce1ad331eb9`. The local broader review reproduced the 24-of-35 report and isolated the leading s3_4_1ii04 QName exclusion. [Review and preflight](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-PREFLIGHT.md)
+
+The wild082 typed-global checkpoint was pushed as `ead2d481b4381fc830e36430f0df39bacbe6a58f`. The local implementation admits the original and rejects inconsistent overlap tables. Next, review the 11 remaining broader-sample gaps. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
+The wild082 typed-prefix checkpoint was pushed as `a019a63c819392f47dc3fdf1a81183bf2cc7f58c`. The local implementation qualifies typed global dispatch with both alternative tables removed. The next slice is local and global table selection and equivalence at the wildcard overlap. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
+
+The wild082 strict-local checkpoint was pushed as `7ac6f96ad9a7e3782cc08eedd9edca01c79a2579`. The local implementation qualifies the original typed local prefix. The table-free typed global control reaches the wildcard dispatch refusal. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
+
+The wild082 lookup and table preflight was pushed as `b746481ca76774627d785f87ae308298963d822b`. The local implementation qualifies strict ##local lookup with implicit anyType declarations. The original advances to the typed-prefix guard. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)
+
+The original cta0013 checkpoint was pushed as `3e9f23772186c5869c2fcf5a69de34ac8440063f`. The local wild082 preflight isolated ##local lookup, typed declaration admission, and local/global table comparison. [Preflight](schema-rc-readiness/WILD082-LOOKUP-TABLE-PREFLIGHT.md)
+
+The two-level cta0013 preflight was pushed as `b53a48936bcb48c105a3d72cad5ac671b253d4b2`. The local implementation admits both original cases and verifies the shared 16-chapter limit. Next, isolate the remaining wild082 requirements. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
+The finite cta0013 inheritance checkpoint was pushed as `29acc0edc90c29e04d74d074aa30c02733b58e42`. The local preflight isolates both unbounded occurrence refusals and the combined 16-chapter capacity. [Preflight](schema-rc-readiness/CTA0013-UNBOUNDED-PREFLIGHT.md)
+
+The inline chapter checkpoint was pushed as `250287cf7357016d67cc02a70e6c4b7e58653633`. The local implementation qualifies inherited chapter selection on both finite references, including the original non-inheritable intervening use. Next, isolate the two unbounded references and their combined budget. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
+
+The cta0013 reference preflight was pushed as `33651279543fa965d56db09022c4b0e43c50cc3c`. The local implementation supports both original inline chapter types and the explicit error default on finite references. Next, qualify the original ancestor attribute uses. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
+
+The original cta0015 checkpoint was pushed as `9c9ddbebc2622a02d65aa60611bdcb31fd0fe71a`. The local cta0013 preflight isolated its inline chapter table, omitted attribute types, inheritance flags and independently unbounded references. [Preflight](schema-rc-readiness/CTA0013-REFERENCE-ALTERNATIVE-PREFLIGHT.md)
+
+The unbounded cta0015 preflight was pushed as `e16c6d48c95ac6a53dbb5e1bce00ba60c9c3be0f`. The local implementation admits both original cases and enforces the 16-event assessment limit. Next, isolate the remaining cta0013 reference and alternative requirements. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
+The finite cta0015 inheritance checkpoint was pushed as `013dd80b30db8c249980c2cdf175e1bbb437eb12`. The local unbounded-reference preflight confirmed the 16-event boundary with the original alternative table, and the unchanged schema reaches the reference occurrence guard. [Preflight](schema-rc-readiness/CTA0015-UNBOUNDED-PREFLIGHT.md)
+
+The isolated branch `feature/inline-lax-suffix` starts from upstream Schema main `89ada6988ed4a34bd1335900d9218a8f22d8a979`. It reuses the bounded nested sequence and suffix evaluator for the unchanged `open001` pair. Both native facades match both originals on direct and catalog compilation. The candidate is local and awaiting source review. [Scope and evidence](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
+The same branch now follows the `open009` preflight with bounded inline `all` counts and explicit and document-default suffix support. Both facades match both unchanged originals on direct and closed-catalog compilation. The two slices are local. [Preflight](schema-rc-readiness/OPEN009-PREFLIGHT.md) · [Adoption and verification](schema-rc-readiness/OPEN009-ADOPTION.md)
+
+The local suffix review found no blocking regression in the exercised scope. The subsequent `open006` slice reuses explicit interleave assessment after projecting a bounded source-document default, and `open016` preserves closed date simple content with an implicit attribute. Both original pairs match through both facades and compilation routes. [Review and follow-up replay](schema-rc-readiness/INLINE-SUFFIX-FOLLOW-UP.md) · [Interleave adoption](schema-rc-readiness/OPEN006-ADOPTION.md) · [Date adoption](schema-rc-readiness/OPEN016-ADOPTION.md)
+
+The local `assert012` candidate qualifies the empty-owner implicit attribute pair and the bounded integer division assertion. Both facades match the unchanged negative fixture on both compilation routes. [Preflight and replay](schema-rc-readiness/ASSERT012-PREFLIGHT.md) · [Adoption](schema-rc-readiness/ASSERT012-ADOPTION.md)
+
+The local `assert012` review passed 15 focused package tests. Both facades agreed on 76 follow-up observations. The subsequent `assert016` candidate qualifies the restricted date owner, repeated reference and assertion context. The cumulative checkpoint was committed and pushed as `b910b05ffa9ac56866d5cab061a5a5d983f35ad3` on `feature/inline-lax-suffix`. [Review and ranked evidence](schema-rc-readiness/ASSERTION-CTA-FOLLOW-UP.md) · [Date assertion adoption](schema-rc-readiness/ASSERT016-ADOPTION.md)
+
+The local `assert005` preflight found agreement across 74 observations. The first slice qualifies finite bounds on the original singleton inner sequence. The following slice qualifies the implicit attributes and the repeated outer reference independently. Both originals still require the assertion forms. [Preflight](schema-rc-readiness/ASSERT005-PREFLIGHT.md) · [Local inner sequence scope](schema-rc-readiness/ASSERT005-INNER-SEQUENCE-ADOPTION.md) · [Attribute and outer reference scope](schema-rc-readiness/ASSERT005-INNER-ATTRIBUTES-OUTER-ADOPTION.md)
+
+The assertion preflight reproduced the original outcomes using Core XPath on 16 detached owners. The negative original fails the preceding assertion only in its third owner. Both bounded assertion forms now qualify in local native Schema, including both unchanged original instances. [Assertion preflight and replay](schema-rc-readiness/ASSERT005-ASSERTION-PREFLIGHT.md) · [Local adoption](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
+
+The local `assert005` review passed 27 focused package tests and replayed 70 observations with agreement across both facades. The finite `d4_3_15v10` restriction now applies base and derived assertions independently. The finite checkpoint was pushed as `602b2d5404e685f532a55eb78a26c9af696f5a13`. The unbounded preflight confirmed the 16-child limit on the scalar control and isolated the original anyType compile refusal. [Preflight](schema-rc-readiness/D4-3-15V10-UNBOUNDED-PREFLIGHT.md) The preflight was pushed as `937045e381cc3d9d2fb454097dcddaa60d991da8`. The local implementation admits the original fixture while enforcing the occurrence and value-state limits. The implementation was pushed as `ab0368fe2dd9ad52508c98a78e14c752f8fd630c`. The `cta0015` preflight was pushed as `29411965dcbb7306ea30a88d3c80b7de773c3fe4`. The omitted-type checkpoint was pushed as `e63dd7591a452ad4be4f1c7510fc570ce17a41ff`. The local candidate qualifies inheritance and temporal selection on the finite chain. The original cases now stop at the unbounded event reference. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md) [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md) [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md) [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md) [Review and ranked evidence](schema-rc-readiness/ASSERT005-FOLLOW-UP.md)
 
 The isolated local attribute-key candidate now rejects the original idG009 instance for its missing attribute. The source matches 56/79 gap-focused cases and preserves all earlier outcomes. The signed beta.10 publication baseline remains a separate package checkpoint. [Source replay](schema-rc-readiness/LOCAL-ATTRIBUTE-KEY-RC-REPLAY.json)
 
@@ -12,7 +232,7 @@ The scalar self-key candidate admits idL053 and idL055. The exact local 0.56.0-b
 
 The idL053 and idL055 preflight isolates the root constraint shape and three occurrence-budget guards. The next implementation should share the row and scalar key budget, then bind the self-key and direct or descendant reference field. [Preflight](schema-rc-readiness/SCALAR-SELF-KEY-PREFLIGHT.md)
 
-The [current XSD 1.1 conformance status](SPECIFICATION_COVERAGE.md#current-conformance-status-9-december-2026) records the signed beta.9 baseline, development replay and remaining gaps. Next preflight idL053 and idL055.
+The [current XSD 1.1 conformance status](SPECIFICATION_COVERAGE.md#current-conformance-status-14-december-2026) records the signed beta.9 baseline, development replay and remaining gaps. Next preflight idL053 and idL055.
 
 The idH019 preflight is 671b981e. Its unchanged catalog and original instance now match through both native facades. The frozen replay reaches 49 matches in 79 cases. Only idH019 changed outcome. [Adoption and replay](schema-rc-readiness/IDENTITY-TUPLE-ADOPTION.md)
 

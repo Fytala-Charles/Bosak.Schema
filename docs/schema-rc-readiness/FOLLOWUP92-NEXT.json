@@ -1,0 +1,658 @@
+[
+  {
+    "id": "authored/followup92/3-key-target-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-key-target-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-key-target-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-key-target-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-key-target-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-key-target-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-key-target-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-key-target-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-target-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-key-reference-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-key-reference-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-key-reference-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:key name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:key></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-key-reference-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-key-reference-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-key-reference-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-key-reference-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-key-reference-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-key-reference-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-unique-target-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-unique-target-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-unique-target-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:unique name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:unique><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-unique-target-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-unique-target-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-unique-target-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-unique-target-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:unique name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:unique><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-unique-target-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-target-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-unique-reference-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-unique-reference-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-unique-reference-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:unique name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:unique></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-unique-reference-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/3-unique-reference-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/3-unique-reference-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/3-unique-reference-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"3\"/><xs:element ref=\"kid\" maxOccurs=\"3\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:unique name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:unique></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/3-unique-reference-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/3-unique-reference-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-key-target-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-key-target-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-key-target-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-key-target-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-key-target-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-key-target-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-key-target-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-key-target-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-target-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-key-reference-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-key-reference-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-key-reference-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:key name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:key></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-key-reference-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-key-reference-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-key-reference-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:key name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:key></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-key-reference-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-unique-target-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-unique-target-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-unique-target-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:unique name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:unique><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-unique-target-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-unique-target-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-unique-target-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:unique name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:unique><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-target-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-unique-reference-first-child",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-unique-reference-first-child.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-unique-reference-first-child.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:unique name=\"k\"><xs:selector xpath=\"kid\"/><xs:field xpath=\"@val\"/></xs:unique></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-child/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-child/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-child/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-child/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-child/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup92/unbounded-unique-reference-first-descendant",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup92/unbounded-unique-reference-first-descendant.xsd",
+    "documents": {
+      "https://example.org/authored/followup92/unbounded-unique-reference-first-descendant.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence>\n <xs:element ref=\"uid\" maxOccurs=\"unbounded\"/><xs:element ref=\"kid\" maxOccurs=\"unbounded\"/>\n </xs:sequence></xs:complexType><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\".//uid\"/><xs:field xpath=\"@val\"/></xs:keyref><xs:unique name=\"k\"><xs:selector xpath=\".//kid\"/><xs:field xpath=\"@val\"/></xs:unique></xs:element>\n <xs:element name=\"uid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n <xs:element name=\"kid\"><xs:complexType><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType></xs:element>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-descendant/forward",
+        "instance": "<root><uid val=\"x\"/><uid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-descendant/missing",
+        "instance": "<root><uid val=\"x\"/><kid val=\"y\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-descendant/duplicate",
+        "instance": "<root><uid/><kid val=\"x\"/><kid val=\"x\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-descendant/absent",
+        "instance": "<root><uid/><kid/><kid/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup92/unbounded-unique-reference-first-descendant/empty",
+        "instance": "<root><uid val=\"\"/><kid val=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

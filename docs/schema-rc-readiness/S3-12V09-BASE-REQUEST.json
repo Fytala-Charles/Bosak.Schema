@@ -1,0 +1,488 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v09/lax/pair/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/lax/pair/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/lax/country/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/lax/country/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/lax/none/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/lax/none/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"unbounded\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/bounded-lax/pair/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"4\"></xs:any>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/bounded-lax/pair/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"4\"></xs:any>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/bounded-lax/country/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"4\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/bounded-lax/country/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"4\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/bounded-lax/none/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"4\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/bounded-lax/none/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:any processContents=\"lax\" minOccurs=\"0\" maxOccurs=\"4\"></xs:any>\n\t    </xs:sequence>\n\t\t\n\t\t\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/local/pair/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:element name=\"state\" type=\"xs:string\" minOccurs=\"0\"/>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/local/pair/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:element name=\"state\" type=\"xs:string\" minOccurs=\"0\"/>\n\t    </xs:sequence>\n\t\t<xs:attribute name=\"type\">\n\t\t\t<xs:simpleType>\n\t\t\t\t<xs:restriction base=\"xs:string\">\n\t\t\t\t\t<xs:enumeration value=\"billing\" />\n\t\t\t\t\t<xs:enumeration value=\"shipping\" />\n\t\t\t\t</xs:restriction>\n\t\t\t</xs:simpleType>\n\t\t</xs:attribute>\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" type=\"shipping\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/local/country/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:element name=\"state\" type=\"xs:string\" minOccurs=\"0\"/>\n\t    </xs:sequence>\n\t\t\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/local/country/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:element name=\"state\" type=\"xs:string\" minOccurs=\"0\"/>\n\t    </xs:sequence>\n\t\t\n\t\t<xs:attribute name=\"country\" type=\"ns:countryType\"/>\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\" country=\"us\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/local/none/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:element name=\"state\" type=\"xs:string\" minOccurs=\"0\"/>\n\t    </xs:sequence>\n\t\t\n\t\t\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v09/local/none/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/S3_12/s3_12v09.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n\ttargetNamespace=\"tns\" xmlns:ns=\"tns\" elementFormDefault=\"unqualified\">\n\n<!-- \nTest Case Type: Valid test\nDescription   : Basic type alternatives.\n-->\t\n\n\t<xs:element name=\"address\" type=\"ns:addressType\"/><xs:complexType name=\"addressType\" mixed=\"true\">\n\t    <xs:sequence>\n\t       <xs:element name=\"state\" type=\"xs:string\" minOccurs=\"0\"/>\n\t    </xs:sequence>\n\t\t\n\t\t\n\t</xs:complexType>\n\n\t\n\n\t\n\n\t<xs:simpleType name=\"countryType\">\n\t\t<xs:restriction base=\"xs:string\">\n\t\t\t<xs:enumeration value=\"us\" />\n\t\t\t<xs:enumeration value=\"can\" />\n\t\t</xs:restriction>\n\t</xs:simpleType>\n    \n</xs:schema>\n\n\n"
+    },
+    "cases": [
+      {
+        "id": "authored/empty",
+        "instance": "<ns:address xmlns:ns=\"tns\"></ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/text",
+        "instance": "<ns:address xmlns:ns=\"tns\">text</ns:address>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/child",
+        "instance": "<ns:address xmlns:ns=\"tns\">one<state>Texas</state>two</ns:address>",
+        "expected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

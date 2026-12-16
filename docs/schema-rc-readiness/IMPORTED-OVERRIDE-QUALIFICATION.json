@@ -1,0 +1,268 @@
+{
+  "priorReceiptSha256": "a70efce69d1b5c3bacf8f500d8d89fbd35f934b7e6331ec1bdef7e8ed60d155e",
+  "sourceBase": "9145d6f47c818625756cb52e323e0ff977322fac",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeConditionalInclusion.cs": "2605c044d380575f5a01341193c4e7caefa68fb594dec029c314f325edf9f733",
+    "src/Bosak.Schema/Assessment/NativeDateFacets.cs": "fdc963eeee9becb92a1effe78a72b6e0c19f48373acec8171d0c1e63c4520462",
+    "src/Bosak.Schema/Assessment/NativeDecimalSchema.cs": "cc4a6111cdce8110f1ffb84a43f50546fcecdd4de53caa065551c4a45d4f65e5",
+    "src/Bosak.Schema/Assessment/NativeDocumentIdentity.cs": "34ffef430fa9f17d82c964bc086b12dc596af55a82bb2d0822f8e16082c0c441",
+    "src/Bosak.Schema/Assessment/NativeGlobalAttributes.cs": "5dbfb5d520b35bb517195d8aa3f97dcdd8b8617de349e1f9f7e3189975a469e9",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "20bbcbe7bce3ada983e3e2321c5f1d46a53c70722d4812fcea40c0902c3401d8",
+    "src/Bosak.Schema/Assessment/NativePattern.cs": "8b24ea0675299378ea9c760494dfa496be63f75d00bcc405ec02d8e749e053b9",
+    "src/Bosak.Schema/Assessment/NativeSchemaIncludes.cs": "54f7303c6d20fa25e82c86b0fd4f9fe71dce1c0983d193f15c8838ad3e750d21",
+    "src/Bosak.Schema/Assessment/NativeSchemaProvider.cs": "af853a587cf985e9a85aa24e9fd89b0b4539c7cb14d00daed4d0b949d04904bb",
+    "src/Bosak.Schema/Assessment/NativeStrictAttributeWildcard.cs": "36755a679c5c05ad9dac995941061b20e26f1df69c7ba227d6def8dfd125161e",
+    "tests/Bosak.Schema.PublicConsumer.Tests/ImportedOverrideTests.cs": "188501f18de7151b56e67e257d3ef191ac9f9856fa1acb2d4c52b6dacff5d55d",
+    "tests/Bosak.Schema.Tests/ImportedOverrideProofTests.cs": "4a4306f24da6366e32e7fabea00244b1afd2e089004231e784970e4951aac3e6",
+    "src/Bosak.Schema/Assessment/NativeScalarOverride.cs": "2bb739fe944b837e36ba5ee7cf26da0523931a7b5f96eacea5cb45c9d0fc5b05",
+    "tests/Bosak.Schema.PublicConsumer.Tests/RepeatedIdentityTests.cs": "238d8fa7b2258c926e2a7a9c5c62fc857e7e647e1bd146d2fe8ab4fdba9be410",
+    "src/Bosak.Schema/Assessment/NativeRepeatedIdentity.cs": "5242aa62a781e0f49ed726b79ac8944144dcdb8861d7b1fb7b449ca4d8d44787",
+    "tests/Bosak.Schema.PublicConsumer.Tests/XmlDefaultTests.cs": "e9c6d0444dc946fd2f8e0c31627f8977a4eb3156d6defb82fef69b1ba7b13a73",
+    "tests/Bosak.Schema.Tests/XmlDefaultProofTests.cs": "88806d42dccd9f9769b9d5128d647023867ae3d7b175fbc73de4829133154f13",
+    "src/Bosak.Schema/Assessment/NativeXmlAttributeDefaults.cs": "a6073713faccc8e8643cca27624914d498f633fc176f6289c5cb5afcd6e10250",
+    "tests/Bosak.Schema.PublicConsumer.Tests/AssertionMetadataTests.cs": "189b7f7fd3e0d4ab1a9eb7b6680c03c9e66d508201f6d957a0648eca2a9327be",
+    "tests/Bosak.Schema.PublicConsumer.Tests/ScalarReferenceTests.cs": "18f5fe51e7310d8867c6d8591ef93f498f12ba835b390f6699474225e1f4f10e",
+    "src/Bosak.Schema/Assessment/NativeScalarIdentity.cs": "d7d143a88ac9b784be5b463e75a5fe10de3ac23f5ed7bb102813697bc12876a2",
+    "tests/Bosak.Schema.PublicConsumer.Tests/DateAssertionTests.cs": "f6016241ed3c426476bbc8e5805fd992f70a47b42c336dc7c48f64862ff5ae0b",
+    "tests/Bosak.Schema.Tests/DateAssertionProofTests.cs": "73b6775af35110f7504cbbe74ad3e19e685cc67633b28fb9a711b4d0f1434f4e",
+    "src/Bosak.Schema/Assessment/NativeDateAssertion.cs": "6f3edb50d00ea2a5b1978a9e2e3bc50f47daf280eac8d7579a7f0218093d4e97"
+  },
+  "gateRequestSha256": "c3c3c745900d6a33e83de9411bbd6960d84c87a653194da8d9ffa5db7df6eef1",
+  "sourceTests": {
+    "internal": 2421,
+    "public": 31391,
+    "total": 33812
+  },
+  "packageConsumerTests": {
+    "total": 31391,
+    "priorNamesRetained": 31370,
+    "added": 21
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.58.nupkg",
+  "packageSha256": "50b77f9497c2d6bc25ca28565cf2c219241cc070ff55505ef33851c094bd6f16",
+  "schemaAssemblySha256": "275d4edd8653791604936a1a076cef49875343beb968dfe5d24f2e8437bd2e19",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11.57+9145d6f47c818625756cb52e323e0ff977322fac",
+    "newInformationalVersion": "0.56.0-beta.11.58+9145d6f47c818625756cb52e323e0ff977322fac"
+  },
+  "replay": {
+    "BASE": {
+      "rows": 54,
+      "unchanged": true,
+      "sha256": "2b8c0d1ac1906412228868ce5cce94f1583456d26606bf3ca57c37043c1c0a72"
+    },
+    "BINDING": {
+      "rows": 28,
+      "unchanged": true,
+      "sha256": "35f656b576bd0ea20a3dce632fca609234d1de0d256d797586744f33b498bdcf"
+    },
+    "BROADER": {
+      "rows": 35,
+      "unchanged": true,
+      "sha256": "636d5dcd7a12263000929373b726cce21584ddfcf4975ed745ad611b4b7ca72f"
+    },
+    "COMPARISON": {
+      "rows": 16,
+      "unchanged": true,
+      "sha256": "f12a3b4a41ac7d946e190bc09fecf7209daf69b28883cb53df59e5de183030cc"
+    },
+    "CONSTRUCTORS": {
+      "rows": 28,
+      "unchanged": true,
+      "sha256": "468aa36aef9dd691b31e3b73bd317cff58ccaad54401e20fd39789189bc5ba07"
+    },
+    "DEFAULT": {
+      "rows": 46,
+      "unchanged": true,
+      "sha256": "c25a5c90588fc22651313385b72520565d11b35d9fb6e23e8d2d943aefed5948"
+    },
+    "DISTINCT": {
+      "rows": 30,
+      "unchanged": true,
+      "sha256": "d3bcf2547c0ccb6ded78e542aa83a33d569756e13c5033d6a4194b52affff134"
+    },
+    "EARLIER": {
+      "rows": 748,
+      "unchanged": true,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "EMPTY": {
+      "rows": 38,
+      "unchanged": true,
+      "sha256": "4eb32274a673755c830992571de1fbe05869e8cca345eae2bdee6774459d84c9"
+    },
+    "FOLLOWUP": {
+      "rows": 30,
+      "unchanged": true,
+      "sha256": "2ce494ee42663f5752de089637f36d4ed1d344377bcfdd17832af8f55a03936f"
+    },
+    "GAP": {
+      "rows": 79,
+      "unchanged": true,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "INVOICE": {
+      "rows": 26,
+      "unchanged": true,
+      "sha256": "72ee1d3abadc0b620ca2bfb9e2c4e35c9284394cc78b121dddeac33127e6b630"
+    },
+    "OPEN024": {
+      "rows": 16,
+      "unchanged": true,
+      "sha256": "e50c1f534a9238c50632224d75c93f34921e1e8da585a227f16c263613ca99dc"
+    },
+    "PREFLIGHT": {
+      "rows": 78,
+      "unchanged": true,
+      "sha256": "5e4d9722a215ea973b4aaf071359219f305ec4eab310e1cb85e0695bfffb11ac"
+    },
+    "QNAME": {
+      "rows": 40,
+      "unchanged": true,
+      "sha256": "684f058f1d63110c0a01e3c61df4ac09c2f7239d5ac0a659e2f5b3c6f7b9e434"
+    },
+    "RECURSIVE": {
+      "rows": 18,
+      "unchanged": true,
+      "sha256": "15dd93be3152a38decb692c02accf772d68a7c1ba360e5bc0122acadd8fd780b"
+    },
+    "REVIEW": {
+      "rows": 18,
+      "unchanged": true,
+      "sha256": "bcfa6807d24c8952545cdef280896aa45b594055205399bd00e6e1c5821c4aa1"
+    },
+    "SIBLING": {
+      "rows": 28,
+      "unchanged": true,
+      "sha256": "a3b79747338801ff7b4a34c5e1fa93f093c8c40931882f205f7b45a5ff47ad59"
+    },
+    "TITLES": {
+      "rows": 38,
+      "unchanged": true,
+      "sha256": "da2a51fe40e055f1ce9253c40ed1276c9e114a0401dc88794334983b366250c5"
+    },
+    "DATE-OVERRIDE-NEXT-RESULTS": {
+      "rows": 12,
+      "unchanged": true,
+      "sha256": "229f38ccd9e237d6b8365cf3e1bbcb9f4e0ddd45753b4fcfefe352ffc5dfbfd9"
+    },
+    "LOCAL-DEFAULT-OPEN": {
+      "rows": 6,
+      "unchanged": true,
+      "sha256": "a79fc5ccfe022f77935889ce0dd30137a5fba2e7690922d0075c5fc494bba88d"
+    },
+    "LOCAL-DEFAULT-BOUNDED-RESULTS": {
+      "rows": 10,
+      "unchanged": true,
+      "sha256": "05be5a0915b7b94de343502cc49dab2bc87630692ecec43685b4be9472f0eb3f"
+    },
+    "SEQUENCE-BUDGET-PRIOR-CONTROLS": {
+      "rows": 14,
+      "unchanged": true,
+      "sha256": "83cc08f4742581ee19f9aa28af7443814ce7c06d0431426ef7bfbaea203069e3"
+    },
+    "SEQUENCE-BUDGET-RESULTS": {
+      "rows": 34,
+      "unchanged": true,
+      "sha256": "262f8fad7826c08b0396ffb3cf0f0535ef33ae2539850d585fdeb079958a436a"
+    },
+    "SEQUENCE-BUDGET-OVERRIDE-RESULTS": {
+      "rows": 12,
+      "unchanged": true,
+      "sha256": "4e41195326b991fdc143a8809af7e6a5285416e53dcc1862027daf8885317bbf"
+    },
+    "SELF-REFERENCE-COMPOSITION-RESULTS": {
+      "rows": 20,
+      "unchanged": true,
+      "sha256": "cbc4658e3ffe7dc4faec5563271e8b19295bfc6492eb95d484d9f3b96170afc7"
+    },
+    "XML-DEFAULT-NEXT-RESULTS": {
+      "rows": 22,
+      "changed": [
+        "authored/no-id/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "authored/no-metadata/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "authored/direct-child/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v"
+      ],
+      "sha256": "19c3a53367d3449e513927d17a014b05d03ccc423fd5e253592f88cb00a1611c"
+    },
+    "SELF-REFERENCE-PRIOR-PROBES": {
+      "rows": 13,
+      "changed": [
+        "authored/no-dataset-marker/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "authored/MS-IdentityConstraint2006-07-15/idZ007/no-schema-id",
+        "authored/MS-IdentityConstraint2006-07-15/idZ007/no-dataset-marker/no-schema-id"
+      ],
+      "sha256": "45a6ce06aaeaa616f7a2247e273f8bf9401e8f9384cfad3c8487c9e2fb9bfe11"
+    },
+    "SIGNED_COMPARISON": {
+      "groups": 24,
+      "verifiedFixturePaths": 58,
+      "signedReplaySha256": "c8431193d246393edf0b5584b9ae5519c58278b2cc1fb056e323814e2c0f8cb2",
+      "new": 31,
+      "retained": 4
+    }
+  },
+  "sample": {
+    "override": {
+      "match": 8,
+      "unsupported": 3
+    },
+    "assertion": {
+      "match": 8
+    },
+    "explicitTimezone": {
+      "match": 7
+    },
+    "defaultAttributes": {
+      "match": 10
+    },
+    "keyref": {
+      "match": 7
+    },
+    "versionControlsSha256": "8cfe41fe136bc5611417e8925317059b58cfcd4b3ffbced2a2d27a654cdd3b1c",
+    "xmlRequestSha256": "990eb67ef85007ce3cea60ce961229757ca87aea249f6bbd0596bdb67c1abf48",
+    "xmlResultsSha256": "f0942ebb5fe52f868fa5919fb2ae3e5c45793788cbf992bd2568b7db25684e78",
+    "nextRequestSha256": "efbe66f26e5b9cd6470ebe8a461ecf66ea19906172b577ffff7e0f78443cc4f2",
+    "nextResultsSha256": "eb3e6d3a206a7afe8c325d65908085d4b10193fde7c405fcfd11c2538148f557",
+    "controlsRequestSha256": "76697e15c03dd284d993e5222097c5f528debb56aeda47236ad79c000ae24136",
+    "controlsResultsSha256": "4957de9db860d0a7cf26d9d64e538c6ddfa8bde2fb4b485a49bda0ff04285d70",
+    "overrideRequestSha256": "9665b0051227a6db54962414d39164d28cb3640ceb83530147d2e9106b4758bf",
+    "overrideResultsSha256": "f525a8f774f3c610ace0b166900809024ad2cbbabdcd28792855f8427479a7d5",
+    "localVariantsSha256": "2257f32dbf4f6a2f841a12a80ef750d2a7ecbd403eb5dc20b7c10fb143839057",
+    "remainingRequestSha256": "b5dc4d19ff827d97ca7005c2d77c6f5b65cd47dfe06663c10d9aa54c2bec9a07",
+    "remainingResultsSha256": "d917cf5394213651d40afa3cf42eb345bf94797c808caa762852411bd59701fe",
+    "replaySha256": "a694c8a40a551a67e452b9e695d3ed21df54c26fafb45533c25b4b3bb6a704b4",
+    "manifestSha256": "300556f35f787d4313dcea7bd64d7a3143a510e7c42ef9fcbc4eca4ead36cd6b",
+    "requestSha256": "2a3839e33d1bf0b66d145505432de8f37caba488c65b237b225b900b03d4c986"
+  },
+  "signedApi": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.58+9145d6f47c818625756cb52e323e0ff977322fac"
+  }
+}

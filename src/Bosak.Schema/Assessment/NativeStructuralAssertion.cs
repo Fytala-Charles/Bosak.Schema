@@ -13,17 +13,29 @@
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 22-11-2026     | Creation of isolated structural assertion prototype |
 //                      | Charles Korthout | 0.2   | 22-11-2026     | Adopt qualified bounded structural and empty-content semantics |
+//                      | Charles Korthout | 0.3   | 12-12-2026     | Assess a bounded integer cast and division comparison on an original attribute.         |
+//                      | Charles Korthout | 0.4   | 12-12-2026     | Cast the assertion owner's string value under the bounded date grammar.                  |
+//                      | Charles Korthout | 0.5   | 12-12-2026     | Assess the bounded descendant count and preceding order within each owner.               |
+//                      | Charles Korthout | 0.6   | 12-12-2026     | Evaluate inherited attribute presence and the finite derived sequence forms.              |
+//                      | Charles Korthout | 0.7   | 14-12-2026     | Count the bound descendant name within the finite assertion owner.                      |
+//                      | Charles Korthout | 0.8   | 14-12-2026     | Share bounded descendant-count recognition with named extensions.                       |
+//                      | Charles Korthout | 0.9   | 14-12-2026     | Allow an explicitly bound equality threshold for recursive assertion owners.            |
+//                      | Charles Korthout | 0.10  | 14-12-2026     | Compare an implicit required attribute to an integer using double conversion.            |
+//                      | Charles Korthout | 0.11  | 15-12-2026     | Bind literal flag values and zero or positive child counts in derived assertions.        |
+//                      | Charles Korthout | 0.12  | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
 
 using System.Collections.Immutable;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 namespace Bosak.Schema;
 internal sealed class NativeStructuralAssertion
 {
     private const string Functions="http://www.w3.org/2005/xpath-functions";
-    internal sealed record Context(XName Name);
+    internal sealed record Context(XElement Element);
     internal string Expression { get; }
     internal ImmutableDictionary<string,string> Namespaces { get; }
     internal string DefaultNamespace { get; }
@@ -35,10 +47,21 @@ internal sealed class NativeStructuralAssertion
     private static void Need(bool condition,bool capacity=false)=>NativeDecimalSchema.Require(condition,
         capacity?"Structural assertion capacity exceeded.":"Structural assertion grammar is outside the profile.",
         capacity?NativeDecimalUnsupportedReason.RepresentationCapacity:NativeDecimalUnsupportedReason.AssertionGrammar);
-    private sealed record Token(string Text,bool Literal=false);
-    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri)
+    internal static bool MatchesDescendantCount(string expression, XName leaf, int expectedCount = 1)
     {
-        Need(expression.Length<=512,true);var tokens=new List<Token>();
+        var form = expression.Trim();
+        return form == $"count(//{leaf.LocalName}) eq {expectedCount}" || form == $"count(.//{leaf.LocalName}) eq {expectedCount}";
+    }
+
+    private sealed record Token(string Text,bool Literal=false);
+    internal static NativeStructuralAssertion Compile(string expression,ImmutableDictionary<string,string> namespaces,string defaultNamespace,string baseUri, XName? descendantLeaf = null, int expectedCount = 1)
+    {
+        Need(expression.Length<=512,true);
+        if (descendantLeaf is not null && descendantLeaf.NamespaceName == defaultNamespace &&
+            MatchesDescendantCount(expression, descendantLeaf, expectedCount))
+            return new(expression, namespaces, defaultNamespace, baseUri,
+                context => context.Element.Descendants(descendantLeaf).Take(expectedCount + 1).Count() == expectedCount);
+        var tokens=new List<Token>();
         for(var i=0;i<expression.Length;)
         {
             char c=expression[i];if(c is ' ' or '\t' or '\r' or '\n'){i++;continue;}int start=i++;
@@ -72,12 +95,166 @@ internal sealed class NativeStructuralAssertion
             Need(Take("("));if(!Take(")")){Need(Take("."));Need(Take(")"));}
             bool unequal=false;if(Take("=")||Take("eq")){}else if(Take("!=")||Take("ne"))unequal=true;else Need(false);
             Need(index<tokens.Count&&tokens[index].Literal);var expected=tokens[index++].Text;
-            return c=>unequal?!StringComparer.Ordinal.Equals(c.Name.NamespaceName,expected):StringComparer.Ordinal.Equals(c.Name.NamespaceName,expected);
+            return c=>unequal?!StringComparer.Ordinal.Equals(c.Element.Name.NamespaceName,expected):StringComparer.Ordinal.Equals(c.Element.Name.NamespaceName,expected);
         }
     }
 }
 internal sealed partial class NativeDecimalSchema
 {
+    private sealed record NumericAttributeAssertion(XName Attribute, int Threshold, int? Numerator = null);
+    private static readonly Lazy<Regex> AttributeComparisonPattern = new(static () => new Regex(
+        """\A[ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+    private static readonly Lazy<Regex> AttributeDivisionPattern = new(static () => new Regex(
+        """\A[ \t\r\n]*(?<numerator>[0-9]{1,6})[ \t\r\n]+div[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):integer[ \t\r\n]*\([ \t\r\n]*@(?<attribute>[A-Za-z_][A-Za-z0-9_.-]*)[ \t\r\n]*\)[ \t\r\n]*>[ \t\r\n]*(?<threshold>[0-9]{1,6})[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+    private NumericAttributeAssertion? numericAttributeAssertion;
+    private sealed record InnerAssertions(XName Container, XName Leaf, bool Count, bool Preceding);
+    private InnerAssertions? boundedInnerAssertions { get; init; }
+    private enum FiniteAssertionKind { AttributePresent, EmptySequence, ConditionalCount }
+    private sealed record FiniteSequenceAssertion(FiniteAssertionKind Kind, XName Attribute, XName Particle,
+        string? Conditional = null, string? Alternate = null, bool RequireChild = false);
+
+    private const string FlagLiteral = """(?:'(?:[^']|'')*'|"(?:[^"]|"")*")""";
+    private static readonly Lazy<Regex> ConditionalCountPattern = new(static () => new Regex(
+        @"\A[ \t\r\n]*\([ \t\r\n]*@(?<first>" + AssertionLocalName + @")[ \t\r\n]*=[ \t\r\n]*(?<conditional>" + FlagLiteral +
+        @")[ \t\r\n]+and[ \t\r\n]+count[ \t\r\n]*\([ \t\r\n]*\./(?<child>" + AssertionLocalName + @")[ \t\r\n]*\)[ \t\r\n]+(?<op>eq|gt)[ \t\r\n]+0[ \t\r\n]*\)" +
+        @"[ \t\r\n]+or[ \t\r\n]+\([ \t\r\n]*@(?<second>" + AssertionLocalName + @")[ \t\r\n]*=[ \t\r\n]*(?<alternate>" + FlagLiteral + @")[ \t\r\n]*\)[ \t\r\n]*\z",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+
+    private ImmutableArray<FiniteSequenceAssertion> finiteSequenceAssertions = [];
+
+    private static FiniteSequenceAssertion CompileFiniteSequenceAssertion(XElement assertion, NativeDeclaration attribute,
+        NativeDeclaration particle, string targetNamespace, string defaultNamespace, bool isBase)
+    {
+        Attributes(assertion, "test", "xpathDefaultNamespace");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "Finite sequence assertion capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        Require(Elements(assertion).Count == 0 &&
+            AssertionNamespace(assertion, targetNamespace, defaultNamespace).Length == 0,
+            "Finite sequence assertion requires an empty default namespace and no children.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
+        if (!isBase && ConditionalCountPattern.Value.Match(expression) is { Success: true } match)
+        {
+            Require(match.Groups["first"].Value == attribute.Name && match.Groups["second"].Value == attribute.Name &&
+                match.Groups["child"].Value == particle.Name,
+                "Conditional assertion must reference the declared attribute and particle.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            static string Literal(string text) => text[1..^1].Replace(new string(text[0], 2), text[0].ToString(), StringComparison.Ordinal);
+            return new FiniteSequenceAssertion(FiniteAssertionKind.ConditionalCount, attribute.ExpandedName, particle.ExpandedName,
+                Literal(match.Groups["conditional"].Value), Literal(match.Groups["alternate"].Value), match.Groups["op"].Value == "gt");
+        }
+        expression = Collapse(expression);
+        var attributeRef = $"@{attribute.Name}";
+        var empty = $"count(./{particle.Name}) eq 0";
+        var kind = (isBase, expression) switch
+        {
+            (true, _) when expression == attributeRef => FiniteAssertionKind.AttributePresent,
+            (false, _) when expression == empty => FiniteAssertionKind.EmptySequence,
+            _ => throw new NativeProfileException(NativeOutcome.Unsupported,
+                "Finite sequence assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar)
+        };
+        return new FiniteSequenceAssertion(kind, attribute.ExpandedName, particle.ExpandedName);
+    }
+
+    private static InnerAssertions CompileBoundedInnerAssertions(XElement[] assertions, NativeDeclaration container,
+        string targetNamespace, string defaultNamespace, CancellationToken token)
+    {
+        Require(assertions.Length <= 2, "Bounded inner assertion capacity exceeded.",
+            NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var leaf = container.Container!.Children.Single();
+        var countForm = $"count(.//{leaf.Name}) le 4";
+        var precedingForm = $"not({container.Name}[preceding::{container.Name}[not({leaf.Name})]])";
+        var count = false;
+        var preceding = false;
+        foreach (var assertion in assertions)
+        {
+            token.ThrowIfCancellationRequested();
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            var expression = (string?)assertion.Attribute("test") ?? "";
+            Require(expression.Length <= 512, "Bounded inner assertion capacity exceeded.",
+                NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(Elements(assertion).Count == 0 &&
+                AssertionNamespace(assertion, targetNamespace, defaultNamespace).Length == 0,
+                "Bounded inner assertions require an empty default namespace and no children.",
+                NativeDecimalUnsupportedReason.AssertionGrammar);
+            expression = Collapse(expression);
+            if (expression == countForm && !count)
+                count = true;
+            else if (expression == precedingForm && !preceding)
+                preceding = true;
+            else
+                Require(false, "Inner assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        }
+        return new InnerAssertions(container.ExpandedName, leaf.ExpandedName, count, preceding);
+    }
+
+    private static void AssessBoundedInnerAssertions(XElement element, InnerAssertions assertions, CancellationToken token)
+    {
+        var count = 0;
+        var sawEmpty = false;
+        var precedingValid = true;
+        foreach (var container in element.Elements(assertions.Container))
+        {
+            token.ThrowIfCancellationRequested();
+            var leaves = 0;
+            foreach (var leaf in container.Elements(assertions.Leaf))
+            {
+                token.ThrowIfCancellationRequested();
+                Require(!leaf.HasElements && leaf.Attributes().All(attribute => attribute.IsNamespaceDeclaration),
+                    "Bounded inner assertions require text leaves without application attributes.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                leaves++;
+            }
+            count += leaves;
+            precedingValid &= !sawEmpty;
+            sawEmpty |= leaves == 0;
+        }
+        Check(!assertions.Count || count <= 4, "Inner descendant count assertion evaluated false.");
+        Check(!assertions.Preceding || precedingValid, "Inner preceding assertion evaluated false.");
+    }
+
+    private bool rootDateCastability { get; init; }
+    private static readonly Lazy<Regex> RootDateCastabilityPattern = new(static () => new Regex(
+        """\A[ \t\r\n]*\.[ \t\r\n]+castable[ \t\r\n]+as[ \t\r\n]+(?<prefix>[A-Za-z_][A-Za-z0-9_.-]*):date[ \t\r\n]*\z""",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+
+    private static void CompileRootDateCastability(XElement assertion)
+    {
+        Attributes(assertion, "test");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "Date assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var match = RootDateCastabilityPattern.Value.Match(expression);
+        Require(Elements(assertion).Count == 0 && match.Success &&
+            assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs,
+            "Root date castability assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+    }
+
+    private static NumericAttributeAssertion CompileNumericAttributeAssertion(XElement assertion, NativeDeclaration requiredUse)
+    {
+        Attributes(assertion, "test");
+        var expression = (string?)assertion.Attribute("test") ?? "";
+        Require(expression.Length <= 512, "Attribute assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        var comparison = AttributeComparisonPattern.Value.Match(expression);
+        if (comparison.Success)
+        {
+            Require(Elements(assertion).Count == 0 && comparison.Groups["attribute"].Value == requiredUse.Name,
+                "Comparison requires the required attribute.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            return new NumericAttributeAssertion(requiredUse.ExpandedName,
+                int.Parse(comparison.Groups["threshold"].Value, NumberStyles.None, CultureInfo.InvariantCulture));
+        }
+        var match = AttributeDivisionPattern.Value.Match(expression);
+        Require(Elements(assertion).Count == 0 && match.Success &&
+            assertion.GetNamespaceOfPrefix(match.Groups["prefix"].Value) == Xs &&
+            match.Groups["attribute"].Value == requiredUse.Name,
+            "Attribute division assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
+        var numerator = int.Parse(match.Groups["numerator"].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+        var threshold = int.Parse(match.Groups["threshold"].Value, NumberStyles.None, CultureInfo.InvariantCulture);
+        Require(numerator > 0 && threshold > 0, "Attribute division requires positive literals.",
+            NativeDecimalUnsupportedReason.AssertionGrammar);
+        return new NumericAttributeAssertion(requiredUse.ExpandedName, threshold, numerator);
+    }
+
     private ImmutableArray<NativeStructuralAssertion> structuralAssertions=[];
     internal ImmutableArray<NativeStructuralAssertion> StructuralAssertions=>structuralAssertions;
     private static bool IsStructuralAssertion(XElement element)
@@ -87,7 +264,7 @@ internal sealed partial class NativeDecimalSchema
         var unquoted=System.Text.RegularExpressions.Regex.Replace(text,"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"", " ",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
         return System.Text.RegularExpressions.Regex.IsMatch(unquoted,@"(?:^|[^\w.:-])(?:[A-Za-z_][\w.-]*:)?namespace-uri\s*\(",System.Text.RegularExpressions.RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1));
     }
-    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token)
+    private static ImmutableArray<NativeStructuralAssertion> CompileStructuralAssertions(IEnumerable<XElement> elements,string targetNamespace,string defaultNamespace,CancellationToken token, XName? descendantLeaf = null, int expectedCount = 1)
     {
         var result=ImmutableArray.CreateBuilder<NativeStructuralAssertion>();
         foreach(var element in elements)
@@ -97,14 +274,53 @@ internal sealed partial class NativeDecimalSchema
             var text=(string?)element.Attribute("test");Require(text is not null,"Assertion expression required.",NativeDecimalUnsupportedReason.AssertionGrammar);
             var ns=ImmutableDictionary.CreateBuilder<string,string>(StringComparer.Ordinal);ns["xml"]=XNamespace.Xml.NamespaceName;
             foreach(var scope in element.AncestorsAndSelf().Reverse())foreach(var a in scope.Attributes().Where(a=>a.IsNamespaceDeclaration))ns[a.Name.LocalName=="xmlns"?"":a.Name.LocalName]=a.Value;
-            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri));
+            result.Add(NativeStructuralAssertion.Compile(text!,ns.ToImmutable(),AssertionNamespace(element,targetNamespace,defaultNamespace),element.BaseUri,descendantLeaf,expectedCount));
             Require(result.Count<=8,"Structural assertion capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
         return result.ToImmutable();
     }
     private void AssessStructuralAssertions(XElement element,CancellationToken token)
     {
-        var context=new NativeStructuralAssertion.Context(element.Name);
+        var context=new NativeStructuralAssertion.Context(element);
         foreach(var assertion in structuralAssertions){token.ThrowIfCancellationRequested();Check(assertion.Evaluate(context),"Structural assertion evaluated false.");}
+        if (boundedInnerAssertions is { } inner)
+            AssessBoundedInnerAssertions(element, inner, token);
+        foreach (var assertion in finiteSequenceAssertions)
+        {
+            token.ThrowIfCancellationRequested();
+            var attribute = element.Attribute(assertion.Attribute);
+            var passed = assertion.Kind switch
+            {
+                FiniteAssertionKind.AttributePresent => attribute is not null,
+                FiniteAssertionKind.EmptySequence => element.Element(assertion.Particle) is null,
+                FiniteAssertionKind.ConditionalCount => attribute is not null &&
+                    (attribute.Value == assertion.Alternate || attribute.Value == assertion.Conditional &&
+                        (element.Element(assertion.Particle) is not null) == assertion.RequireChild),
+                _ => false
+            };
+            Check(passed, "Finite sequence assertion evaluated false.");
+        }
+        if (rootDateCastability)
+        {
+            token.ThrowIfCancellationRequested();
+            _ = NativeDateParser.Parse(element.Value);
+        }
+        if (numericAttributeAssertion is { } numeric)
+        {
+            token.ThrowIfCancellationRequested();
+            var value = element.Attribute(numeric.Attribute);
+            Check(value is not null, "Assertion attribute is missing.");
+            if (numeric.Numerator is not int numerator)
+            {
+                // General comparison atomizes the implicit attribute and converts it to xs:double.
+                var number = NativeFloatingValue.Parse(value!.Value, NativeFloatingKind.Double, 256);
+                Check(number.Number > numeric.Threshold, "Attribute comparison evaluated false.");
+                return;
+            }
+            var divisor = NativeIntegerFacets.ParseValue(value!.Value, limits, NativeOutcome.Invalid);
+            Check(!divisor.IsZero, "Attribute division assertion divides by zero.");
+            Check(divisor.Sign > 0 && numerator > divisor * numeric.Threshold,
+                "Attribute division assertion evaluated false.");
+        }
     }
 }

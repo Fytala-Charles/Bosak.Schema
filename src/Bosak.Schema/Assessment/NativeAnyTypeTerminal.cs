@@ -22,6 +22,7 @@
 //                      | Charles Korthout | 0.24  | 06-12-2026     | Register untyped components for the bounded local skip particle.                         |
 //                      | Charles Korthout | 0.27  | 08-12-2026     | Preserve direct anySimpleType declarations within the bounded compile profile.           |
 //                      | Charles Korthout | 0.28  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
+//                      | Charles Korthout | 0.29  | 15-12-2026     | Register anyAtomicType for asserted simple content and preserve untyped values.          |
 // ===========================================================================================================================================================
 using System.Xml.Linq;
 namespace Bosak.Schema;
@@ -30,6 +31,8 @@ internal sealed class NativeAnyTypeCompilation
 {
     internal NativeType? Type { get; private set; }
     internal NativeType? SimpleType { get; private set; }
+    internal NativeType? AtomicType { get; private set; }
+    internal NativeType UseAtomicType() => AtomicType ??= new NativeType("anyAtomicType", false, "http://www.w3.org/2001/XMLSchema", isString: true);
     internal NativeType UseSimpleType() => SimpleType ??= new NativeType("anySimpleType", false, "http://www.w3.org/2001/XMLSchema", isString: true);
     internal NativeType Use() => Type ??= new NativeType("anyType", false, "http://www.w3.org/2001/XMLSchema", isMixed: true, isAnyType: true);
 }
@@ -82,6 +85,11 @@ internal sealed partial class NativeDecimalSchema
             UntypedAtomicType ??= new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
         }
 
+        if (context.AtomicType is { } atomicType)
+        {
+            NamedTypes = NamedTypes.Add(atomicType);
+            UntypedAtomicType ??= new NativeType("untypedAtomic", false, Xs.NamespaceName, isString: true);
+        }
         if (context.SimpleType is { } simpleType)
         {
             Require(!NamedTypes.Any(t => t.Name == "anySimpleType" && t.NamespaceUri == Xs.NamespaceName),

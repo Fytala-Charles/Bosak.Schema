@@ -1,0 +1,426 @@
+[
+  {
+    "id": "authored/structural/count/present/eq",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/count/present/eq.xsd",
+    "documents": {
+      "https://example.org/authored/structural/count/present/eq.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\" type=\"D\"/><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"@flag\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:restriction base=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"(@flag = 'present' and count(./part) eq 0) or (@flag = 'absent')\"/></xs:restriction></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/count/present/eq/empty",
+        "instance": "<doc flag=\"present\"></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/eq/one",
+        "instance": "<doc flag=\"present\"><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/eq/many",
+        "instance": "<doc flag=\"present\"><part>v</part><part>v</part><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/eq/alternate",
+        "instance": "<doc flag=\"absent\"></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/eq/alternate-many",
+        "instance": "<doc flag=\"absent\"><part>v</part><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/eq/unknown",
+        "instance": "<doc flag=\"other\"><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/eq/missing",
+        "instance": "<doc><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/count/present/gt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/count/present/gt.xsd",
+    "documents": {
+      "https://example.org/authored/structural/count/present/gt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\" type=\"D\"/><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"@flag\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:restriction base=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"(@flag = 'present' and count(./part) gt 0) or (@flag = 'absent')\"/></xs:restriction></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/count/present/gt/empty",
+        "instance": "<doc flag=\"present\"></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/gt/one",
+        "instance": "<doc flag=\"present\"><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/gt/many",
+        "instance": "<doc flag=\"present\"><part>v</part><part>v</part><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/gt/alternate",
+        "instance": "<doc flag=\"absent\"></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/gt/alternate-many",
+        "instance": "<doc flag=\"absent\"><part>v</part><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/gt/unknown",
+        "instance": "<doc flag=\"other\"><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/present/gt/missing",
+        "instance": "<doc><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/count/YES/eq",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/count/YES/eq.xsd",
+    "documents": {
+      "https://example.org/authored/structural/count/YES/eq.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\" type=\"D\"/><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"@flag\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:restriction base=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"(@flag = 'YES' and count(./part) eq 0) or (@flag = 'NO')\"/></xs:restriction></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/count/YES/eq/empty",
+        "instance": "<doc flag=\"YES\"></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/eq/one",
+        "instance": "<doc flag=\"YES\"><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/eq/many",
+        "instance": "<doc flag=\"YES\"><part>v</part><part>v</part><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/eq/alternate",
+        "instance": "<doc flag=\"NO\"></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/eq/alternate-many",
+        "instance": "<doc flag=\"NO\"><part>v</part><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/eq/unknown",
+        "instance": "<doc flag=\"other\"><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/eq/missing",
+        "instance": "<doc><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/count/YES/gt",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/count/YES/gt.xsd",
+    "documents": {
+      "https://example.org/authored/structural/count/YES/gt.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\" type=\"D\"/><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"@flag\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:restriction base=\"B\"><xs:sequence><xs:element name=\"part\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence><xs:attribute name=\"flag\" type=\"xs:string\"/><xs:assert test=\"(@flag = 'YES' and count(./part) gt 0) or (@flag = 'NO')\"/></xs:restriction></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/count/YES/gt/empty",
+        "instance": "<doc flag=\"YES\"></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/gt/one",
+        "instance": "<doc flag=\"YES\"><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/gt/many",
+        "instance": "<doc flag=\"YES\"><part>v</part><part>v</part><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/gt/alternate",
+        "instance": "<doc flag=\"NO\"></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/gt/alternate-many",
+        "instance": "<doc flag=\"NO\"><part>v</part><part>v</part></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/gt/unknown",
+        "instance": "<doc flag=\"other\"><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/count/YES/gt/missing",
+        "instance": "<doc><part>v</part></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/skip/1/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/skip/1/plain.xsd",
+    "documents": {
+      "https://example.org/authored/structural/skip/1/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:any processContents=\"skip\" maxOccurs=\"1\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/skip/1/plain/leaf",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/plain/deep",
+        "instance": "<doc><a><b>hello</b></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/plain/qualified",
+        "instance": "<doc><a><blocked xmlns=\"urn:other\"/></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/plain/direct",
+        "instance": "<doc><blocked/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/plain/nested",
+        "instance": "<doc><a><b><blocked/></b></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/plain/second",
+        "instance": "<doc><a/><b><blocked/></b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/plain/absent",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/skip/1/predicate",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/skip/1/predicate.xsd",
+    "documents": {
+      "https://example.org/authored/structural/skip/1/predicate.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:any processContents=\"skip\" maxOccurs=\"1\"/></xs:sequence><xs:assert test=\"not(.//blocked)\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/skip/1/predicate/leaf",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/predicate/deep",
+        "instance": "<doc><a><b>hello</b></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/predicate/qualified",
+        "instance": "<doc><a><blocked xmlns=\"urn:other\"/></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/predicate/direct",
+        "instance": "<doc><blocked/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/predicate/nested",
+        "instance": "<doc><a><b><blocked/></b></a></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/predicate/second",
+        "instance": "<doc><a/><b><blocked/></b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/1/predicate/absent",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/skip/unbounded/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/skip/unbounded/plain.xsd",
+    "documents": {
+      "https://example.org/authored/structural/skip/unbounded/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:any processContents=\"skip\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/skip/unbounded/plain/leaf",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/plain/deep",
+        "instance": "<doc><a><b>hello</b></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/plain/qualified",
+        "instance": "<doc><a><blocked xmlns=\"urn:other\"/></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/plain/direct",
+        "instance": "<doc><blocked/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/plain/nested",
+        "instance": "<doc><a><b><blocked/></b></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/plain/second",
+        "instance": "<doc><a/><b><blocked/></b></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/plain/absent",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/structural/skip/unbounded/predicate",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/structural/skip/unbounded/predicate.xsd",
+    "documents": {
+      "https://example.org/authored/structural/skip/unbounded/predicate.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:any processContents=\"skip\" maxOccurs=\"unbounded\"/></xs:sequence><xs:assert test=\"not(.//blocked)\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/structural/skip/unbounded/predicate/leaf",
+        "instance": "<doc><a/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/predicate/deep",
+        "instance": "<doc><a><b>hello</b></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/predicate/qualified",
+        "instance": "<doc><a><blocked xmlns=\"urn:other\"/></a></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/predicate/direct",
+        "instance": "<doc><blocked/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/predicate/nested",
+        "instance": "<doc><a><b><blocked/></b></a></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/predicate/second",
+        "instance": "<doc><a/><b><blocked/></b></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/structural/skip/unbounded/predicate/absent",
+        "instance": "<doc></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "sourceBase": "b910b05ffa9ac56866d5cab061a5a5d983f35ad3",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeElementReferences.cs": "d3b682485907d3b7278e78303c7f98b01538dab4d24da4022f4c09146b4aed0b",
+    "src/Bosak.Schema/Assessment/NativeNestedSchema.cs": "b898b2b9265d4bba5ed80ee402dc42ca60709bbee27b5588734442885f7ea8e8",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeStrictSuffixConsumerTests.cs": "8f2c38a5ad5e3f6a06037ecd1051efa976fb897417b2a1f6ab8c5eb6d50f8d80"
+  },
+  "originalFixturesSha256": {
+    "saxonData/Assert/assert005.xsd": "de1defdc249e5f52f8894a90ebedf38d905a940ac8f506b0449266573dd97ac7",
+    "saxonData/Assert/assert005.n1.xml": "80381f7b7b116a24fd57ebb295a263c5d0ba1fd27f950adecb5adff7f5be95ef",
+    "saxonData/Assert/assert005.v1.xml": "0c6635803cb79ac7ab93e7038cab4bc0281c61edd9b2536eb81d7fe4dbc0f5e5"
+  },
+  "sourceTests": {
+    "internal": 2416,
+    "public": 30971,
+    "total": 33387
+  },
+  "packageConsumerTests": {
+    "total": 30971,
+    "priorNamesRetained": 30965,
+    "added": 6
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.10.nupkg",
+  "packageSha256": "3fd90ac19e8995c4540c6b41f20e55e975e014bfdc09d2c4b7dd9b31cb763c71",
+  "schemaAssemblySha256": "bbda670e377830cfcdf31a0bc95f6458919b81fd32cfff4d4a20090d53f6760e",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.4+b910b05ffa9ac56866d5cab061a5a5d983f35ad3"
+  },
+  "replay": {
+    "GAP": {
+      "cases": 79,
+      "matches": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "EARLIER": {
+      "cases": 748,
+      "matches": 747,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "BROADER": {
+      "cases": 35,
+      "matches": 16,
+      "sha256": "656e1ad2a44c9bd234813d69759d4a206d6746fa5abd6f4915ed5f7b8da77fc5"
+    },
+    "ASSERT005": {
+      "cases": 74,
+      "matches": 56,
+      "originalUnsupported": 4,
+      "sha256": "eacbe3a935387957825bc779f3ecb4715b593169470651fd8183a6f16048adce"
+    }
+  },
+  "broaderDiagnosticOnlyChanges": [
+    "Assert/assert005/assert005.n1.xml",
+    "Assert/assert005/assert005.v1.xml"
+  ]
+}

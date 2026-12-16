@@ -1,0 +1,157 @@
+[
+  {
+    "id": "authored/over008/recursive-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       \n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/recursive-only/over008.n01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/recursive-only/over008.v01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/recursive-space",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       \n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/recursive-space/over008.n01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/recursive-space/over008.v01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/recursive-wildcard",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       \n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     <xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/></xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/recursive-wildcard/over008.n01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/recursive-wildcard/over008.v01.xml",
+        "instance": "<section nr=\"1\">\n <head>Intro</head>\n <section nr=\"1.1\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/recursive-inline",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       \n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/><xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/></xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/recursive-inline/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/recursive-inline/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over008/recursive-no-wildcard",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       \n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/></xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/over008/recursive-no-wildcard/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/over008/recursive-no-wildcard/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "authored/over030/one-inline-and-block",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:element ref=\"ex:emphasis\"/>\n      \n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:element ref=\"ex:p\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over030/one-inline-and-block/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  },
+  {
+    "id": "authored/over030/no-restriction",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:element ref=\"ex:emphasis\"/>\n      \n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        \n        <xs:element ref=\"ex:p\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  \n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over030/no-restriction/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  },
+  {
+    "id": "authored/over030/nonrecursive-inline",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  <!-- ============================================================ -->\n\n  \n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:element ref=\"ex:emphasis\"/>\n      \n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        \n        <xs:element ref=\"ex:p\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  \n\n  <xs:element name=\"title\" type=\"xs:string\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"xs:string\"/>\n  <xs:element name=\"emphasis\" type=\"xs:string\"/>\n  <xs:element name=\"superscript\" type=\"xs:string\"/>\n  <xs:element name=\"subscript\" type=\"xs:string\"/>\n  <xs:element name=\"abbrev\" type=\"xs:string\"/>\n  <xs:element name=\"property\" type=\"xs:string\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over030/nonrecursive-inline/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  },
+  {
+    "id": "authored/over030/single-inline",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  \n\n  <!-- ============================================================ -->\n\n  \n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"1\">\n      <xs:element ref=\"ex:emphasis\"/>\n      \n    </xs:choice>\n    \n    \n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        \n        <xs:element ref=\"ex:p\" maxOccurs=\"1\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  \n\n  <xs:element name=\"title\" type=\"xs:string\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      \n      \n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"xs:string\"/>\n  <xs:element name=\"emphasis\" type=\"xs:string\"/>\n  <xs:element name=\"superscript\" type=\"xs:string\"/>\n  <xs:element name=\"subscript\" type=\"xs:string\"/>\n  <xs:element name=\"abbrev\" type=\"xs:string\"/>\n  <xs:element name=\"property\" type=\"xs:string\"/>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/over030/single-inline/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  }
+]

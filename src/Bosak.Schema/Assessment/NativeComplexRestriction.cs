@@ -39,6 +39,7 @@
 
 //                      | Charles Korthout | 0.22  | 04-12-2026     | Retain the original optional integer attribute on unchanged string restrictions          |
 //                      | Charles Korthout | 0.23  | 04-12-2026     | Carry native numeric limits into text facet compilation                                   |
+//                      | Charles Korthout | 0.24  | 14-12-2026     | Retain both selector declarations in bounded string enumeration restrictions.            |
 using System.Collections.Immutable;
 using System.Xml;
 using System.Xml.Linq;
@@ -49,7 +50,8 @@ internal sealed partial class NativeDecimalSchema
 {
     private static NativeDecimalSchema CompileComplexRestriction(XElement restriction, NativeDeclaration root,
         string targetNamespace, Dictionary<XName, NativeType> simple, NativeNumericLimits limits,
-        Func<XName, NativeDecimalSchema?>? resolveComplex, CancellationToken token, string assertionNamespace, int? maxStringCharacters, NativePatternCompilation? patternCompilation)
+        Func<XName, NativeDecimalSchema?>? resolveComplex, CancellationToken token, string assertionNamespace, int? maxStringCharacters, NativePatternCompilation? patternCompilation,
+        bool retainConstructorAttributes = false)
     {
         token.ThrowIfCancellationRequested();
         Attributes(restriction, "base");
@@ -97,6 +99,16 @@ internal sealed partial class NativeDecimalSchema
             basePlan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null } use] &&
             ReferenceEquals(use, use.CanonicalDeclaration) && use.Type.IsInteger &&
             use.Type.Name == "integer" && use.Type.NamespaceUri == Xs.NamespaceName;
+        if (retainConstructorAttributes)
+        {
+            Require(children is [var facet] && facet.Name == Xs + "enumeration" &&
+                baseType.ContentType is { Name: "string", IsString: true } &&
+                basePlan.AttributeUses.Length == 2 && basePlan.AttributeUses.All(use =>
+                    use.MinOccurs == 0 && use.NamespaceUri.Length == 0 && IsAnySimpleType(use.Type)),
+                "Constructor targets require a single enumeration and the original selector pair.",
+                NativeDecimalUnsupportedReason.ValueType);
+            retainBaseAttribute = true;
+        }
         Require(castabilityFacet is null || retainBaseAttribute,
             "Complex simple-content assertion is outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
         Require(attributeOnly || retainBaseAttribute || basePlan.AttributeUses.IsEmpty, "Base attribute uses are outside the restriction profile.", NativeDecimalUnsupportedReason.Attributes);

@@ -15,6 +15,7 @@
 //                      | Charles Korthout | 0.2   | 19-11-2026     | Carry bounded Unsupported reasons without changing refusal outcomes                       |
 //                      | Charles Korthout | 0.3   | 19-11-2026     | Adopt bounded expanded names and optional native assertions                              |
 //                      | Charles Korthout | 0.4   | 20-11-2026     | Add opt-in string equality, literal and sequence semantics under existing bounds          |
+//                      | Charles Korthout | 0.5   | 15-12-2026     | Evaluate bounded string calls and exact singleton integer equality.                      |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -30,9 +31,9 @@ internal sealed class NativeDecimalAssertion
     private NativeDecimalAssertion(Predicate predicate) => this.predicate = predicate;
 
     internal static NativeDecimalAssertion Compile(string expression, HashSet<string> names, NativeNumericLimits limits,
-        Func<string, string?>? resolveName = null, HashSet<string>? stringNames = null)
+        Func<string, string?>? resolveName = null, HashSet<string>? stringNames = null, string? integerName = null)
     {
-        try { return CompileCore(expression, names, limits, resolveName ?? (name => names.Contains(name) ? name : null), stringNames); }
+        try { return CompileCore(expression, names, limits, resolveName ?? (name => names.Contains(name) ? name : null), stringNames, integerName); }
         catch (NativeProfileException ex) when (ex.Outcome == NativeOutcome.Unsupported &&
             ex.UnsupportedReason != NativeDecimalUnsupportedReason.RepresentationCapacity)
         {
@@ -40,7 +41,7 @@ internal sealed class NativeDecimalAssertion
         }
     }
 
-    private static NativeDecimalAssertion CompileCore(string expression, HashSet<string> names, NativeNumericLimits limits, Func<string, string?> resolveName, HashSet<string>? stringNames)
+    private static NativeDecimalAssertion CompileCore(string expression, HashSet<string> names, NativeNumericLimits limits, Func<string, string?> resolveName, HashSet<string>? stringNames, string? integerName)
     {
         NativeDecimalSchema.Require(expression.Length <= 512, "Assertion exceeds 512 characters.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var tokens = new List<string>();
@@ -75,13 +76,30 @@ internal sealed class NativeDecimalAssertion
             tokens.Add(expression[start..index]);
             NativeDecimalSchema.Require(tokens.Count <= 128, "Assertion exceeds 128 tokens.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
-        var parser = new Parser(tokens, resolveName, limits, stringNames);
+        var parser = new Parser(tokens, resolveName, limits, stringNames, integerName);
         var plan = parser.ParseOr();
         NativeDecimalSchema.Require(parser.AtEnd, "Trailing assertion tokens.");
         return new NativeDecimalAssertion(plan);
     }
 
     internal bool Evaluate(Dictionary<string, List<XdmExactDecimal>> values, Dictionary<string, List<string>>? strings = null) => predicate.Evaluate(values, strings);
+
+    internal string? PrefixAttribute { get; private init; }
+
+    internal static NativeDecimalAssertion AttributePrefix(string name, string prefix) =>
+        new(new StringCall("@" + name, prefix, true)) { PrefixAttribute = name };
+
+    internal static NativeDecimalAssertion ChildStringEquals(string? name, string literal) =>
+        new(new StringCall(name, literal, false));
+
+    private sealed class StringCall(string? name, string literal, bool prefix) : Predicate
+    {
+        internal override bool Evaluate(Dictionary<string, List<XdmExactDecimal>> values, Dictionary<string, List<string>>? strings)
+        {
+            var value = name is null ? "" : strings![name].FirstOrDefault() ?? "";
+            return prefix ? value.StartsWith(literal, System.StringComparison.Ordinal) : value == literal;
+        }
+    }
 
     private abstract class Predicate
     {
@@ -144,6 +162,7 @@ internal sealed class NativeDecimalAssertion
     private sealed class Operand(string? name, bool count, XdmExactDecimal? constant, bool isString = false, string? stringConstant = null)
     {
         internal bool IsString => isString;
+        internal bool IsChild(string key) => name == key && !count;
         internal IReadOnlyList<string> GetStrings(Dictionary<string, List<string>>? strings) =>
             name is null ? [stringConstant!] : strings![name];
         internal XdmExactDecimal? Get(Dictionary<string, List<XdmExactDecimal>> values, Dictionary<string, List<string>>? strings)
@@ -156,7 +175,7 @@ internal sealed class NativeDecimalAssertion
         }
     }
 
-    private sealed class Parser(List<string> tokens, Func<string, string?> resolveName, NativeNumericLimits limits, HashSet<string>? stringNames)
+    private sealed class Parser(List<string> tokens, Func<string, string?> resolveName, NativeNumericLimits limits, HashSet<string>? stringNames, string? integerName)
     {
         private int position;
         private int depth;
@@ -207,6 +226,8 @@ internal sealed class NativeDecimalAssertion
                     "Only string equality operands are admitted.");
                 return new StringComparison(left, right, operation);
             }
+            if (operation == "=" && integerName is not null && (left.IsChild(integerName) || right.IsChild(integerName)))
+                operation = "eq";
             NativeDecimalSchema.Require(operation is "eq" or "ne" or "lt" or "le" or "gt" or "ge", "Unsupported comparison operator.");
             return new Comparison(left, right, operation);
         }

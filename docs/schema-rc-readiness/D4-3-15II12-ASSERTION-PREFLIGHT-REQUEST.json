@@ -1,0 +1,890 @@
+[
+  {
+    "id": "assertion/d4_3_15ii12/original/direct",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/assertions-removed/direct",
+    "stage": "assertions-removed",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "original-instance",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-occurrences/direct",
+    "stage": "bounded-occurrences",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "original-instance",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-no-assertions/direct",
+    "stage": "bounded-no-assertions",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "original-instance",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "recursive-depth",
+        "instance": "<root><eleBaseNotasserted1><subElement1><eleBaseNotasserted1/></subElement1></eleBaseNotasserted1></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/recursion-cut/direct",
+    "stage": "recursion-cut",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-recursion-cut/direct",
+    "stage": "bounded-recursion-cut",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-recursion-cut-no-assertions/direct",
+    "stage": "bounded-recursion-cut-no-assertions",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "simple-leaf",
+        "instance": "<root><eleBaseNotasserted1><subElement1/></eleBaseNotasserted1></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-unbounded-string/direct",
+    "stage": "standalone-unbounded-string",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "twice",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "out-of-sequence",
+        "instance": "<root><wrong/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-bounded-string/direct",
+    "stage": "standalone-bounded-string",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "twice",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "out-of-sequence",
+        "instance": "<root><wrong/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-absolute-count/direct",
+    "stage": "standalone-absolute-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><n>one</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-relative-count/direct",
+    "stage": "standalone-relative-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(.//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><n>one</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-child-count/direct",
+    "stage": "standalone-child-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><n>one</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-local-assertion/direct",
+    "stage": "extension-local-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:assert test=\"count(//n) eq 1\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-inherited-assertion/direct",
+    "stage": "extension-inherited-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/original/catalog",
+    "stage": "original",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15ii12/d4_3_15ii12i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/assertions-removed/catalog",
+    "stage": "assertions-removed",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "original-instance",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-occurrences/catalog",
+    "stage": "bounded-occurrences",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "original-instance",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-no-assertions/catalog",
+    "stage": "bounded-no-assertions",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"rootType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "original-instance",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15ii12.xsd\"\n\t>\n\t<eleBaseNotasserted1>\t\t\n\t\t<subElement1>\t\n\t\t\t<eleDerivedAsserted1>\n\t\t\t\t<subElement1>\n\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t</subElement1>\n\t\t\t</eleDerivedAsserted1>\n\t\t\t<eleDerivedAsserted2>\t\t\t\n\t\t\t\t<subElement2>\n\t\t\t\t\t<eleDerivedAsserted1>\n\t\t\t\t\t\t<subElement1>\n\t\t\t\t\t\t\t<eleBaseNotasserted1/>\t\t\n\t\t\t\t\t\t</subElement1>\n\t\t\t\t\t</eleDerivedAsserted1>  \n\t\t\t\t</subElement2>\n\t\t\t</eleDerivedAsserted2>\n\t\t</subElement1>\n\t</eleBaseNotasserted1>\n\t\n</root>\n\n<!-- \n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "recursive-depth",
+        "instance": "<root><eleBaseNotasserted1><subElement1><eleBaseNotasserted1/></subElement1></eleBaseNotasserted1></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/recursion-cut/catalog",
+    "stage": "recursion-cut",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-recursion-cut/catalog",
+    "stage": "bounded-recursion-cut",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t<xs:assert test=\"count(//eleBaseNotasserted1) eq 1\"/>\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t<xs:assert test=\"count(//eleDerivedAsserted1) eq 2\"/>\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/bounded-recursion-cut-no-assertions/catalog",
+    "stage": "bounded-recursion-cut-no-assertions",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\t<xs:element name=\"root\" type=\"rootType\" />\n\t<xs:complexType name=\"rootType\">\n\t\t<xs:sequence>\n\t\t\t<xs:element name=\"eleBaseNotasserted1\" type=\"elementBaseType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\t\t\t\n\t\t\t<xs:element name=\"eleDerivedAsserted1\" type=\"elementDerivedType1\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t\t<xs:element name=\"eleDerivedAsserted2\" type=\"elementDerivedType2\" minOccurs=\"0\" maxOccurs=\"2\"/>\n\t\t</xs:sequence>\t\t\n\t</xs:complexType>  \n\t\n\t<xs:complexType name=\"elementBaseType1\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement1\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementDerivedType1\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType1\">\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t</xs:extension>\t\t\t\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n\t\n\t<xs:complexType name=\"elementBaseType2\">\n\t\t<xs:sequence>\t\t\t\n\t\t\t<xs:element name=\"subElement2\" type=\"xs:anyType\" minOccurs=\"0\" maxOccurs=\"2\"/>\t\t\t\n\t\t</xs:sequence>\t\t\n\t\t\t\t\t\n\t</xs:complexType>\n\t\n\t<xs:complexType name=\"elementDerivedType2\">\n\t\t<xs:complexContent>\n\t\t\t<xs:extension base=\"elementBaseType2\"/>\n\t\t</xs:complexContent>\t\n\t</xs:complexType> \n\t\n</xs:schema>\n\n<!--\n\tTest Case Type: Instance Invalid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : inability to navigate outside the subtree, assertion on elements with derivation by extension\n-->"
+    },
+    "cases": [
+      {
+        "id": "empty-root",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "simple-leaf",
+        "instance": "<root><eleBaseNotasserted1><subElement1/></eleBaseNotasserted1></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-unbounded-string/catalog",
+    "stage": "standalone-unbounded-string",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "twice",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "out-of-sequence",
+        "instance": "<root><wrong/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-bounded-string/catalog",
+    "stage": "standalone-bounded-string",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "empty",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "twice",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "out-of-sequence",
+        "instance": "<root><wrong/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-absolute-count/catalog",
+    "stage": "standalone-absolute-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><n>one</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-relative-count/catalog",
+    "stage": "standalone-relative-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(.//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><n>one</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/standalone-child-count/catalog",
+    "stage": "standalone-child-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><n>one</n></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><n>one</n><n>two</n></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-local-assertion/catalog",
+    "stage": "extension-local-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"><xs:assert test=\"count(//n) eq 1\"/></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/extension-inherited-assertion/catalog",
+    "stage": "extension-inherited-assertion",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\"><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"B\"></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\"/><xs:element name=\"owner\" type=\"D\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "outside-ignored",
+        "instance": "<root><n>outside</n><owner><n>one</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "outside-cannot-satisfy",
+        "instance": "<root><n>outside</n><owner/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "sibling-isolation",
+        "instance": "<root><owner><n>one</n></owner><owner><n>two</n></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/nested-baseline/direct",
+    "stage": "nested-baseline",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"branch\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><branch><n>one</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root><branch></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><branch><n>one</n><n>two</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/nested-absolute-count/direct",
+    "stage": "nested-absolute-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"branch\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><branch><n>one</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root><branch></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><branch><n>one</n><n>two</n></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/nested-relative-count/direct",
+    "stage": "nested-relative-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"branch\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:sequence><xs:assert test=\"count(.//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><branch><n>one</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root><branch></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><branch><n>one</n><n>two</n></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15ii12/nested-baseline/catalog",
+    "stage": "nested-baseline",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"branch\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><branch><n>one</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root><branch></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><branch><n>one</n><n>two</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/nested-absolute-count/catalog",
+    "stage": "nested-absolute-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"branch\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:sequence><xs:assert test=\"count(//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><branch><n>one</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root><branch></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><branch><n>one</n><n>two</n></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15ii12/nested-relative-count/catalog",
+    "stage": "nested-relative-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/instance_invalid/D4_3_15/d4_3_15ii12.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"branch\"><xs:complexType><xs:sequence><xs:element name=\"n\" type=\"xs:string\" minOccurs=\"0\" maxOccurs=\"2\"/></xs:sequence></xs:complexType></xs:element></xs:sequence><xs:assert test=\"count(.//n) eq 1\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "one",
+        "instance": "<root><branch><n>one</n></branch></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "zero",
+        "instance": "<root><branch></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "two",
+        "instance": "<root><branch><n>one</n><n>two</n></branch></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

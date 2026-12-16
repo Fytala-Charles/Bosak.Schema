@@ -55,6 +55,14 @@
 //                      | Charles Korthout | 1.28  | 07-12-2026     | Carry schema-supplied optional local fixed attributes on empty validation roots.         |
 //                      | Charles Korthout | 1.29  | 08-12-2026     | Carry schema-supplied local union defaults on admitted simple-content children.          |
 //                      | Charles Korthout | 1.30  | 08-12-2026     | Preserve implicit anySimpleType and compare supplied fixed attribute text.               |
+//                      | Charles Korthout | 1.31  | 13-12-2026     | Register original components from the selected inline chapter types.                    |
+//                      | Charles Korthout | 1.32  | 15-12-2026     | Register original child declarations of local alternative types before assessment.       |
+//                      | Charles Korthout | 1.33  | 15-12-2026     | Use the supplied episode timezone for native date assertions.                            |
+//                      | Charles Korthout | 1.34  | 15-12-2026     | Align projected element text with its actual untypedAtomic type evidence.                |
+//                      | Charles Korthout | 1.35  | 15-12-2026     | Register restricted child declarations and attributes before issuing typed facts.        |
+//                      | Charles Korthout | 1.36  | 15-12-2026     | Pass the fixed episode instant alongside the implicit timezone.                          |
+//                      | Charles Korthout | 1.37  | 15-12-2026     | Register temporal alternative types and their simple content.                           |
+//                      | Charles Korthout | 1.38  | 16-12-2026     | Register extension attributes with their original declarations.                         |
 using System.Collections.Immutable;
 using Bosak.XPath.Api.Schema;
 using Bosak.XPath.Core.Schema;
@@ -97,6 +105,20 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
 
     private void RegisterChildren(NativeDecimalSchema plan)
     {
+        if (plan.AttributeExtension is { } extension) RegisterChildren(extension);
+        if (plan.PositiveRecordPlan is { } positive) RegisterChildren(positive);
+        if (plan.ZeroRecordPlan is { } zero) RegisterChildren(zero);
+        foreach (var branch in plan.TemporalContentPlans)
+        {
+            Add(branch.Root.Type);
+            if (branch.Root.Type.ContentType is { } content) Add(content);
+            RegisterChildren(branch);
+        }
+        foreach (var branch in plan.ChapterAlternativePlans)
+        {
+            Add(branch.Root.Type);
+            RegisterChildren(branch);
+        }
         if (plan.InheritedComplexAlternativeType is { } alternativeType) Add(alternativeType);
         if (plan.GlobalBooleanAlternativePlan is { } alternativePlan) RegisterChildren(alternativePlan);
         foreach (var declaration in plan.Children.Concat(plan.AttributeUses))
@@ -105,7 +127,13 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             var known = components.ContainsKey(canonical);
             components[declaration] = Add(canonical); Add(declaration.Type);
             if (declaration.Type.ContentType is { } contentType) Add(contentType);
-            if (!known && declaration.Container is { } child) RegisterChildren(child);
+            if (known) continue;
+            if (declaration.Container is { } child) RegisterChildren(child);
+            foreach (var alternative in declaration.LocalTypeAlternatives)
+            {
+                Add(alternative.Plan.Root.Type);
+                RegisterChildren(alternative.Plan);
+            }
         }
     }
 
@@ -266,7 +294,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
                 return Assessment.Failure(SchemaAssessmentStatus.Unsupported, "BSK-NATIVE-MODE", "Only strict root assessment is supported.", request.Limits);
             if (input.IsAssessed)
                 return Assessment.Failure(SchemaAssessmentStatus.Unsupported, "BSK-NATIVE-REASSESSMENT", "Original assessment cannot be replaced.", request.Limits);
-            var result = provider.schema.Assess(input.Xml, cancellationToken);
+            var result = provider.schema.Assess(input.Xml, cancellationToken, timezone, date);
             if (result.Outcome != NativeOutcome.Valid)
                 return Assessment.Failure(result.Outcome == NativeOutcome.Invalid ? SchemaAssessmentStatus.Invalid : SchemaAssessmentStatus.Unsupported,
                     "BSK-NATIVE-" + result.Outcome.ToString().ToUpperInvariant(), result.Diagnostic!, request.Limits, result.UnsupportedReason);
@@ -327,7 +355,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.UriValue is { } uri) value = new IssuedValue(input, origin, type, XdmValue.FromString(uri, "anyURI"), actualType);
             else if (state.TypedValue is { } scalar) value = new IssuedValue(input, origin, type, XdmValue.FromDecimal(scalar), actualType);
             else if (state.StringValue is { } text) value = new IssuedValue(input, origin, type, state.GoverningType.MixedContent ||
-                IsAnySimpleAttribute(state) ||
+                state.ActualAtomicType is { Name: "untypedAtomic", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } ||
                 state.Declaration is null && (state.GoverningType.IsAnyType || state.ActualAtomicType is not null)
                 ? XdmValue.FromString(text, "untypedAtomic") : XdmValue.FromString(text), actualType);
             else if (state.BooleanValue is { } logical) value = new IssuedValue(input, origin, type, XdmValue.FromBoolean(logical), actualType);
@@ -337,9 +365,7 @@ internal sealed class NativeSchemaProvider : ISchemaAssessor, ISchemaAuthority
             else if (state.DateValue is { } date) value = new IssuedValue(input, origin, type, XdmValue.FromDate(date, date.HasTimezone), actualType);
             else if (state.IntegerValue is { } integer) value = new IssuedValue(input, origin, type, XdmValue.FromInteger(integer), actualType);
         }
-        private static bool IsAnySimpleAttribute(NativeElementState state) =>
-            state.Declaration is { IsAttribute: true } && state.GoverningType is
-                { Name: "anySimpleType", NamespaceUri: "http://www.w3.org/2001/XMLSchema" };
+
 
         internal bool IsListValue { get { Input.Check(); return value?.IsList ?? false; } }
         internal NativeSchemaInput Input { get; }

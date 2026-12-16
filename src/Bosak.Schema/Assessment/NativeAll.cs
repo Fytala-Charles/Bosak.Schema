@@ -24,6 +24,8 @@
 //                      | Charles Korthout | 0.11  | 10-12-2026     | Reuse unordered member assessment before a disjoint lax suffix.                         |
 //                      | Charles Korthout | 0.12  | 10-12-2026     | Attribute children after the required all group to the lax suffix.                      |
 //                      | Charles Korthout | 0.13  | 10-12-2026     | Match named all members before lax interleave at each position.                          |
+//                      | Charles Korthout | 0.14  | 12-12-2026     | Count bounded inline all members before a lax suffix.                                    |
+//                      | Charles Korthout | 0.15  | 15-12-2026     | Count named occurrences before considering the interleaved lax wildcard.                 |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -37,7 +39,7 @@ internal sealed partial class NativeDecimalSchema
         NativeType decimalType, NativeType stringType, NativeType? booleanType, NativeType? integerType,
         Dictionary<XName, NativeType> simple, Dictionary<XElement, NativeType> anonymousSimple,
         NativeNumericLimits limits, CancellationToken token, NativeSuffixOpenContent? suffix = null,
-        NativeStrictAttributeWildcard? interleave = null)
+        NativeStrictAttributeWildcard? interleave = null, bool inlineLaxOpen = false)
     {
         var members = Elements(complex);
         var index = suffix is null && interleave is null ? 0 : 1;
@@ -52,6 +54,10 @@ internal sealed partial class NativeDecimalSchema
         {
             token.ThrowIfCancellationRequested();
             Require(declaration.Name == Xs + "element", "All requires direct scalar element members.", NativeDecimalUnsupportedReason.DeclarationShape);
+            if (inlineLaxOpen)
+                Require(declaration.Attribute("ref") is null && IsAnyTypeElement(declaration) &&
+                    Elements(declaration).Count == 0,
+                    "Inline open all requires local anyType members.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (CompileElementReference(declaration, allowComplex: false) is { } reference)
             {
                 Check(reference.RegisterParticleNames(names), "Competing referenced element particles.");
@@ -62,7 +68,8 @@ internal sealed partial class NativeDecimalSchema
             var name = Name(declaration);var ns = Form(declaration, "form", defaultForm) == "qualified" ? targetNamespace : "";
             Check(names.Add(XName.Get(name, ns)), "Competing direct all element particles.");
             var min = Occurs(declaration, "minOccurs", 1);var max = Occurs(declaration, "maxOccurs", 1);
-            Require(min is 0 or 1 && max == 1, "All member occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
+            Require(min is 0 or 1 && (max == 1 || inlineLaxOpen && max == 2),
+                "All member occurrence is outside the first phase.", NativeDecimalUnsupportedReason.DeclarationShape);
             if (IsAnyTypeElement(declaration))
             {
                 Require(!ReadNillable(declaration) && !HasValueConstraint(declaration), "AnyType member nillability/value constraints are outside this profile.", NativeDecimalUnsupportedReason.DeclarationShape);
@@ -78,6 +85,13 @@ internal sealed partial class NativeDecimalSchema
                 type = anonymousSimple[inline[0]];
             }
             children.Add(ElementDeclaration(declaration, name, type, min, max, ns));
+        }
+        if (inlineLaxOpen)
+        {
+            Require(minimum == 1 && children.All(child => !(interleave ?? suffix!.NamespaceConstraint).AllowsName(child.ExpandedName, false)),
+                "Inline open all requires a required group disjoint from the wildcard.", NativeDecimalUnsupportedReason.DeclarationShape);
+            return new NativeDecimalSchema(root, children.ToImmutable(), [], limits)
+                { AllMinimum = minimum, StrictSuffix = suffix, Interleave = interleave, NestedProfile = true };
         }
         if (suffix is not null || interleave is not null)
         {
@@ -111,23 +125,27 @@ internal sealed partial class NativeDecimalSchema
         Require(owner.Nodes().All(n => n is XElement or XText or XComment or XProcessingInstruction), "All container comments or processing instructions are excluded.");
         var nodes = owner.Elements().ToArray();
         if (nodes.Length == 0 && plan.AllMinimum == 0) return;
-        var seen = new HashSet<XName>();
+        var counts = new Dictionary<XName, int>();
+        var exhausted = 0;
         Require((plan.StrictSuffix is null && plan.Interleave is null) || nodes.Length <= ScalarSequenceOccurrenceLimit,
             "Open all child capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         var position = 0;
-        for (; position < nodes.Length && (plan.StrictSuffix is null || seen.Count < plan.Children.Length); position++)
+        for (; position < nodes.Length && (plan.StrictSuffix is null || exhausted < plan.Children.Length); position++)
         {
             token.ThrowIfCancellationRequested();
             var node = nodes[position];
             var selected = plan.Children.FirstOrDefault(c => c.MatchParticleName(node.Name) is not null);
-            if (plan.Interleave is { } interleave && (selected is null || seen.Contains(selected.ExpandedName)))
+            if (plan.Interleave is { } interleave && (selected is null || counts.GetValueOrDefault(selected.ExpandedName) >= selected.MaxOccurs))
             {
                 AssessOpenContentChild(node, interleave, states, budget, token);
                 continue;
             }
             if (selected is null && plan.StrictSuffix is not null) break;
             Check(selected is not null, "No all member matches the original expanded name.");
-            Check(seen.Add(selected!.ExpandedName), "All member occurs more than once.");
+            var count = counts.GetValueOrDefault(selected!.ExpandedName) + 1;
+            Check(count <= selected.MaxOccurs, "All member exceeds its occurrence maximum.");
+            counts[selected.ExpandedName] = count;
+            if (count == selected.MaxOccurs) exhausted++;
             var actual = selected.MatchParticleName(node.Name)!;
             if (actual.Type.IsAnyType)
             {
@@ -145,7 +163,7 @@ internal sealed partial class NativeDecimalSchema
         foreach (var member in plan.Children)
         {
             token.ThrowIfCancellationRequested();
-            Check(member.MinOccurs == 0 || seen.Contains(member.ExpandedName), "Required all member is absent.");
+            Check(counts.GetValueOrDefault(member.ExpandedName) >= member.MinOccurs, "Required all member is absent.");
         }
         if (plan.StrictSuffix is not null)
             AssessStrictSuffix(nodes, ref position, plan, states, budget, token);

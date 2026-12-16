@@ -1,3 +1,371 @@
+## Mixed text and extended attributes - 16 December 2026
+
+The nested reference field can select a string attribute added by a declared extension or by an allowed `xsi:type` override. Only the attribute value supplies the reference. Text on the child remains separate, and an absent optional attribute creates no reference. Unbounded rows with a mixed leaf and a string key accept eight rows. The ninth returns Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
+## Nested attribute selectors - 16 December 2026
+
+A keyref selector such as `.//row/link` may select an optional string attribute such as `@target` on a required child. An absent attribute creates no reference. An empty attribute requires a matching empty key. A fourth row under maxOccurs 3 is Invalid. A seventeenth row under unbounded repetition is Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+
+## Repeated child fields - 16 December 2026
+
+Unpublished .95 supports one or two optional string attributes on the admitted child-bearing identity rows. A child field may select one string element, including an empty string. Multiple selected elements or a selected element with empty complex content make the instance invalid. An attribute on that child does not supply the child element value. Repeated child groups exceeding 16 children across source rows return Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+
+## Named identity rows and substitution members - 16 December 2026
+
+Unpublished .94 supports an unqualified reference row with a named empty complex type and one optional string attribute. A direct substitution member sharing that type can occupy the same sequence position. A selector for uid ignores uid2, even when uid2 substitutes for uid. An explicit selector for uid2 checks only those members. The paired unbounded particle accepts up to eight combined occurrences per assessment. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
+
+## Paired identity constraints - 16 December 2026
+
+Unpublished .93 accepts keyref before or after a key or unique target on two supported global row declarations. The document must still follow the declared element sequence. Each particle has its own occurrence count and an assessment limit of eight rows. Exceeding a declared maximum of eight returns Invalid. A ninth row under an unbounded declaration returns Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+
+## Attribute keys on repeated simple content - 16 December 2026
+
+Unpublished .92 accepts the bounded Id/id022 pattern for string or Name keys on repeated string-content rows. An absent reference is allowed. A present list must contain exactly one value matching a key in the same document. Forward references work. Duplicate keys fail after datatype normalization. Unbounded declarations retain a 16-row assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
+
+## Interleaved groups and skip namespace unions - 16 December 2026
+
+Unpublished .91 allows unrestricted lax interleave on both types in the supported all-group extension. For a repeated local sequence with an enumerated skip wildcard, an empty extension with a negative skip wildcard accepts the union of their namespaces. A reachable declared xs:int still rejects invalid integers. Skipped children must be text-only leaves and the sequence accepts at most 16 children per assessment. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+
+## Inherited language and explicit open content - 16 December 2026
+
+Unpublished .90 accepts the bounded de and fr chapter alternatives with an inheritable parent language. A declared local value overrides the parent for that chapter alone. A missing match selects the explicit xs:error default when present. For the admitted local sequence, mode="none" blocks the default suffix. An empty extension with mode="none" retains the explicit base interleave wildcard. The repeated chapter and open-content examples have a 16-child assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
+
+## Temporal simple-content alternatives - 15 December 2026
+
+Unpublished .89 supports literal @type comparisons for date, time and dateTime in the admitted unqualified schemas. The dateTime branch can require a zone by selecting xs:dateTimeStamp. An unmatched or absent selector allows text through the implicit anyType default. Nested fallback elements and xsi:type overrides remain unsupported. The repeated reference accepts a maximum of one, two or unbounded with a 16-element assessment limit. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+
+## Strict date comparisons and open-content restrictions - 15 December 2026
+
+Unpublished .88 accepts xs:date facets with `$value lt current-date()` or `$value gt current-date()`. Equality fails both tests. The supplied assessment instant determines the day and offset. Unzoned inputs use the implicit timezone. Reusing the session with another date can change validity. A supported closed restriction rejects former suffix elements. An empty element-only restriction accepts up to 16 wildcard children in the admitted namespaces and rejects non-whitespace text. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
+## Repeated string rows and catalog extension - 15 December 2026
+
+Unpublished .86 accepts a repeated named row with an optional leading string element and a required string terminal. For a paired sequence, up to eight reference rows may precede up to eight global key rows. A ninth row in either group returns Unsupported. The closed catalog supports a single direct extension of a matching no-namespace original with one optional string child. General redefinition chains remain outside this profile. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
+## Integer keys on qualified rows - 15 December 2026
+
+Unpublished .85 accepts qualified rows with two unqualified integer attributes under a single qualified local owner. Each selected row must provide the key when declared. Integer keys 01 and 1 compare equal. A reference can be absent, but every supplied reference must match a key. An additional unique constraint may repeat the key field. A fourth row violates a declared maximum of three. With an unbounded maximum, a seventeenth row returns Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
+## String keys in either particle order - 15 December 2026
+
+Unpublished .84 accepts either order of the key and reference particles in the schema. Documents must follow the declared sequence. String keys preserve whitespace and distinguish 1, 01 and 1.0. Missing or duplicate keys and unmatched references invalidate the document. The paired profile still requires an optional string attribute on each owner and permits a single required string child. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+
+## Mixed restrictions and derived all groups - 15 December 2026
+
+Unpublished .83 accepts mixed text and wildcard children after an empty sequence restriction of a mixed named base. The aggregate string occupies one of 16 assessed values, leaving room for 15 wildcard children. For derived integer xs:all groups with a default lax suffix, required members must precede suffix elements. Inner and outer values share the 16-value limit. Exceeding either limit returns Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
+## Repeated sequences and derived suffix content - 15 December 2026
+
+Unpublished .82 accepts an unqualified named base with a required repeating local anyType element and two optional singleton siblings. A restriction may keep just one occurrence of the first element. An extension of a closed base may add a distinct optional element. A lax suffix can accept elements from an explicit list of other namespaces after the declared sequence. Finite maxima still apply. More than 16 total children return Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
+## Attribute presence and integer casts - 15 December 2026
+
+Unpublished .81 supports two optional unqualified boolean attributes on a named mixed type with no element particles. When both or neither are present the declared mixed type applies. A single attribute selects the corresponding restriction, even when its value is false. Ordered numeric alternatives can use `cast as xs:int` or `xs:int()` on paired anySimpleType attributes. Missing or uncastable operands leave the declared string type in effect. Invalid content in a selected branch fails validation. The repeated local tables retain a 16-entry assessment limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
+## Assessment dates and attribute presence - 15 December 2026
+
+Unpublished .80 supports `current-date() le @date` on a sequence with one required string child and an optional date attribute. The date comes from NativeSchemaAssessmentContext.CurrentDateTime with its supplied offset. ImplicitTimezoneOffsetMinutes applies to dates without a zone. Missing dates fail the comparison. A simple-content extension of xs:string or xs:anyAtomicType with one optional local string attribute can test `@attr`. An empty attribute counts as present. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
+## Derived assertions and required skip wildcards - 15 December 2026
+
+Unpublished .79 supports a derived rule that tests a flag and a zero or positive direct child count, with an alternate flag that accepts either count. An inline global owner may declare one required skip wildcard with a maximum of one or unbounded and an optional negated descendant name test. Namespace bindings apply to the test. The document may contain up to 64 elements across five levels. Application attributes on skipped descendants return Unsupported. Node-data reads retain the three-step path limit. XML export includes deeper leaves. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
+
+## String and integer assertions - 15 December 2026
+
+Unpublished .78 accepts literal equality on string(child) for a single xs:string declaration with at most one occurrence. It also supports starts-with on an unqualified local xs:string attribute without a default or fixed value. Prefix comparisons are case sensitive. Missing attributes supply an empty string. For a required xs:string child followed by a required xs:integer child, assertions can combine string and integer equality with the `and` and `or` operators. The existing 512-character expression limit applies. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
+## Integer content and repeated type selection - 15 December 2026
+
+Unpublished .77 supports a named xs:int extension with one optional local int attribute, including the supported inline assertion restriction, or a required global string attribute reference. A repeated local xs:anyType element can select three named int, decimal and string extensions with literal equality tests on a shared required string attribute and a final xs:error. Missing and unknown selectors are invalid. Declared maxima still apply. More than 16 occurrences of an unbounded particle return Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
+
+## Temporal and chapter defaults - 15 December 2026
+
+Unpublished .76 accepts a final untested `xs:gYearMonth` alternative after the date, dateTime and time tests in the supported temporal union. Without it, the full union remains available. A single chapter reference owner can supply an inherited language selector. Inherited values do not create attributes. A physical selector must be allowed by the selected branch. The implicit chapter fallback accepts at most one undeclared leaf. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
+## Cast namespaces and integer list assertions - 15 December 2026
+
+Unpublished .75 accepts unprefixed `double` and `integer` targets in supported string cast assertions when the effective XPath default namespace is the XML Schema namespace. A facet can override the schema setting. Integer list restrictions can use `count($value) eq count(distinct-values($value))`. The list `2 02` fails because both spellings represent the same number. An empty list passes this assertion. The validator ignores the optional `saxon:message` attribute in `http://saxon.sf.net/` on this form. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
+## Wildcard fields, string assertions and repeated interleave - 15 December 2026
+
+Unpublished .74 accepts child wildcards such as `child::*` and `p:*` in a closed string table with one possible child name. String assertions can require `string-length($value) gt N` or combine a negated suffix with an inclusive upper length bound. A named sequence of required integers followed by optional dates can interleave local skip leaves under a total limit of 16 children. A declared particle still validates its value when eligible. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
+## Composite keys and scoped references - 15 December 2026
+
+Unpublished .72 accepts closed empty rows with two local string attributes when a key and keyref select the same fields in the same order. Both attributes must be present. Two local choice branches sharing a sequence of string extensions can use a required decimal key and optional decimal reference per row. Each branch occurrence owns its keys. Forward references work within that occurrence. The assessment limit is 16 rows across all owners. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
+## String keys and wildcard reference fields - 15 December 2026
+
+Unpublished .71 accepts a repeating singleton sequence or a repeating local element with plain string content and one optional unqualified string attribute. A self key supports forward and backward references. String comparisons preserve whitespace and case. A wildcard reference field in a closed string table must select at most one child per owner. The 16-value assessment limit remains. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
+## Numeric alternatives on nested attribute records - 15 December 2026
+
+Unpublished .70 supports bounded numeric selection for nested attribute records. A zero value can require empty content. A positive value below a fixed bound can require one or more children and restrict an optional attribute to a date. An absent or unmatched selector keeps the base type. The selector does not enforce the exact child count. The profile admits at most 16 parents and 16 children in total. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
+## Conditional assertions on repeated integer records - 15 December 2026
+
+Unpublished .69 accepts a no-namespace sequence of three-field positive integer records with a required string attribute. A single alternative may test one or two exact attribute values to select a named extension with a fourth field. Up to two conditional assertions can compare fields for equality. The shared document limit is 16 values. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
+## Unconstrained simple content and floating alternatives - 15 December 2026
+
+Unpublished .68 accepts unconstrained anySimpleType text and simple content extensions with one optional unqualified string attribute. A bounded local sequence can select named restrictions to float or double by exact equality on that attribute. Missing selectors, trailing spaces and case differences retain the fallback when no test matches. Direct value constraints and instance overrides remain outside this profile. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
+## Inline alternatives on repeated records - 15 December 2026
+
+Unpublished .67 accepts a no-namespace record sequence with a required string, optional repeated strings and a required gYear. One exact string attribute comparison can select an inline extension adding one to three required strings. Case and trailing spaces matter. A missing selector keeps the declared type. Unbounded declarations retain a 16-value document limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
+## Default suffixes on nested integer groups - 15 December 2026
+
+Unpublished .66 admits required nested integer groups with a closed parent or an unrestricted lax suffix. A named sequence keeps its explicit strict suffix. A named all group accepts members in either order and can admit trailing text-only wildcard elements after all required members. The shared limit is 16 values. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
+## Suffix inheritance and nested open content - 15 December 2026
+
+Unpublished .65 accepts a disjoint lax suffix after a bounded extension of a sequence with a required repeating first child. A nested all extension can use unrestricted lax suffixes on both types. An enclosing default interleave can use one simple relative namespace name when its sole child has an explicit strict integer sequence suffix. Existing assessment limits apply. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
+## Recursive groups, temporal assertions and interleave - 15 December 2026
+
+Unpublished .64 accepts a direct recursive model group with a required string head and decimal attribute, digit prefixes on the typed year of a date or dateTime union, and disjoint lax interleave on an inline all group. Named anyType members can occur up to twice according to their declarations. The open group retains its 16-child assessment limit. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
+## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
+
+Unpublished .63 admits a direct global date attribute replacement in a closed catalog. The matching required reference still rejects missing attributes. A Boolean attribute cast may select a positiveInteger extension with an integer assertion. Missing, malformed or false operands select the error fallback. Versioning controls remain case-sensitive. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
+## Date overrides, string assertions and float alternatives - 15 December 2026
+
+Unpublished .62 supports a single asserted date restriction in a direct same-namespace override. Supply both documents in the closed catalog. A fixed date comparison may use an explicit date constructor around `$value`. Active `current-date()` expressions remain unsupported. Paired float alternatives use the declared fallback for missing operands, invalid conversions or NaN. Capacity failures still report Unsupported. Signed beta.11 remains the publication baseline. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Previous .61 regression review - 15 December 2026
+
+Signed beta.11 remains the published baseline. Local .61 has the same public signatures and matches 43 of 43 retained cases, compared with ten on signed beta.11. Both local sessions return Unsupported for 33 of 37 new cases. Consumers should handle this outcome separately from an invalid instance. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
+## Mixed content and XML group overrides - 15 December 2026
+
+Local .60 supports bounded mixed choices and element sequences in a catalog with a shared XML attribute library and a direct group override. Supply all three documents and resolve both import locations to the same catalog key. The replacement controls the XML attributes allowed on each owner. Mixed text and implicit anySimpleType attributes expose untypedAtomic values. This route admits up to six element levels, 64 elements, 16 attributes per owner, 64 total attributes and 16 value-bearing elements, subject to the configured session limits. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
+## Recursive ID group overrides - 15 December 2026
+
+Local .59 accepts a no-namespace recursive sequence with a required string head, a required decimal attribute and an ID group with a lax foreign wildcard. The group may replace an empty original group. Read xml:space at its original owner path. IDs remain unique across the document. At most three recursive owner levels are supported. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported fields on scalar overrides - 15 December 2026
+
+Local .58 accepts a named scalar sequence replacement with one optional terminal element reference and an attribute reference to the same closed import. Supply all three documents. Use the foreign namespace when reading the imported attribute. Its nonNegativeInteger constraint and the original element order still apply. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Identity constraints on repeated rows - 15 December 2026
+
+Local .57 supports a repeated two-branch choice with optional string fields and a qualified two-row sequence with integer attribute keys and a nested keyref. Each profile allows up to sixteen rows and sixteen leaf elements in total. Absent reference fields do not participate. An empty string is a present value. A populated nested reference cannot resolve a key on an ancestor. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML attribute defaults in composed schemas - 15 December 2026
+
+Local .56 admits xml:lang on a mixed root with a scoped lax XML default group and on an empty type redefined under that group. A replacement under override retains the target defaults. Undeclared xml:lang values are untypedAtomic and accessible on their original owners. The profile does not expand support for xml:space, xml:id or xml:base. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Versioning metadata on assertion facets - 15 December 2026
+
+Local .55 ignores unknown versioning attributes on xs:assertion facets. A misspelled vc:minversion leaves the facet active. Use vc:minVersion to set a lower bound. Nonempty type and facet availability lists on retained facets remain unsupported. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar keys and duration references - 15 December 2026
+
+Local .54 supports self keys on isolated global string elements and a single yearMonthDuration target followed by repeated references. Reference scope is the assessed subtree. The duration sequence admits sixteen actual values including the target. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion facets - 15 December 2026
+
+Local .53 evaluates bounded date comparisons against literal dates using the implicit timezone supplied to each assessment. A failing assertion rejects the current union member and permits later members to match. The supported grammar includes date castability and a limited constructor error case. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
+## Built-in date overrides - 15 December 2026
+
+Local .52 accepts a single global element replacement typed as xs:date in a closed catalog. The supported targets include an element-only chameleon schema with bare string siblings and a same-namespace target with an empty override returning to the sole entry directive. Other cycles remain unsupported. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
+## Unbounded sequence assessment - 15 December 2026
+
+Local .51 accepts the repeated flat records and optional temporal union sequences described in the linked review. Capacity applies to actual occurrences. For open035 up to three five-field records fit. The temporal union particles share sixteen values. Exceeding capacity returns Unsupported. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
+## Standalone catalog defaults - 15 December 2026
+
+With local .50, a standalone catalog entry may reference a default attribute group in its own target namespace, including a schema with no target namespace. Both sessions respect defaultAttributesApply on each type. Existing composition limits remain. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
+## Schema delivery review - 15 December 2026
+
+Local package `0.56.0-beta.11.49` retains the signed beta.11 API. For open201 and open202, direct schema input matches all three cases. Closed catalogs currently return Unsupported during assembly. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Mixed lax sequences and nested alternatives - 15 December 2026
+
+A named mixed type with an optional lax wildcard can supply the base for direct extensions with one to three required scalar children. Attribute equality can select the extension independently for each repeated local element. Up to four wildcard children can precede the required sequence. Once that sequence starts, extra children fail assessment. Repeated owners share the document budget of 16 typed values. [Scope and evidence](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Integer constructor alternatives - 14 December 2026
+
+For a repeated unqualified local element with a named string-content base, two optional unqualified `xs:anySimpleType` attributes can drive `xs:int` comparisons. Greater-than followed by equality selects direct enumeration restrictions. Missing, malformed, decimal-looking or out-of-range operands leave the declared base in effect. The native limit is sixteen occurrences even for an unbounded declaration. A seventeenth occurrence on that route returns Unsupported. [Scope and evidence](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+## Finite local type alternatives - 14 December 2026
+
+A single unqualified local element in an inline root sequence can repeat up to sixteen times with a named mixed base and optional unqualified `type` attribute of `xs:anySimpleType`. One to four lexical equality tests select direct string, integer or integer-first union restrictions. The first matching test wins for each occurrence. The explicit final default uses the mixed base. Unbounded repetition and instance type overrides on this table remain Unsupported. [Scope and evidence](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+## Named sequence skip interleave - 14 December 2026
+
+A named sequence without a target namespace can use explicit or default skip interleave with one to sixteen distinct string particles, each required or optional with maximum one. Use a disjoint wildcard namespace or `notQName="##definedSibling"`. A head and its eligible substitution members share one position. Unrelated text leaves can appear between particles. Nested skipped elements remain Unsupported. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+## Required attribute comparison - 14 December 2026
+
+For an inline empty sequence with one required and one optional unqualified implicit attribute, a single assertion such as `@x > 300` can test the required attribute. A value of 300, NaN or an unconvertible value fails assessment. The optional attribute cannot be the comparison operand. Thresholds accept one to six ASCII digits. The 256-character conversion limit remains in force. [Scope and evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md)
+
+## Empty version-availability lists - 14 December 2026
+
+Empty `vc:typeAvailable` and `vc:facetAvailable` lists retain their owner. Empty `vc:typeUnavailable` and `vc:facetUnavailable` lists exclude the owner and its descendants. XML whitespace-only lists count as empty. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
+## Recursive named extension assertions - 14 December 2026
+
+The bounded recursive sequence supports assertion-only and empty named extensions. Each owner evaluates its inherited or local count over its own subtree. The derived type retains its original base and return particle. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
+
+## Distinct named recursive targets - 14 December 2026
+
+The bounded entry sequence can use distinct named targets on its optional particles. Each target keeps its own governing type and optional return particle. All occurrences share the existing traversal limit. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)
+
+## Ordered recursive particles with a shared target - 14 December 2026
+
+The entry type in the bounded cycle can declare up to three distinct optional local recursive particles targeting the same named type. Each particle keeps its original declaration, order and occurrence maximum. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)
+
+## Optional unbounded edges in a named cycle - 14 December 2026
+
+The bounded two-type cycle accepts an unbounded maximum on either optional edge. A finite edge retains its per-owner maximum, and all edges continue to share the 16-element assessment limit. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)
+
+## Finite repeated edges in a named cycle - 14 December 2026
+
+Each optional cycle edge can have a maximum of one or two. Its original maximum applies independently to each owner, and all branches share one 16-element assessment limit including the root. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)
+
+## Optional singleton cycle between two named types - 14 December 2026
+
+Within the bounded unqualified schema, each of two named types can declare one optional singleton local element of the other type. Assessment uses the original types and local declarations and admits up to sixteen elements, including the root. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)
+
+## Descendant count inherited from a named base - 14 December 2026
+
+An empty named extension of the bounded finite base retains its original descendant assertion and namespace context. Each derived owner evaluates the assertion against its own subtree. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)
+
+## Descendant count introduced by a named extension - 14 December 2026
+
+The bounded named extension can introduce one owner-local descendant-count assertion over its inherited finite string particle. Each derived owner evaluates its own subtree, with the original base type and inherited particle retained. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)
+
+## Descendant assertion scope on a finite nested owner - 14 December 2026
+
+On the bounded inline local sequence owner, each occurrence evaluates its own descendant assertion. Matching elements in the surrounding sequence or under another owner do not contribute. The absolute and relative forms both use the same owner-local subtree. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)
+
+## Owner-local descendant count on a finite nested sequence - 14 December 2026
+
+The bounded inline root supports `count(//n) eq 1` and `count(.//n) eq 1` for its declared nested string leaf. The assertion default namespace binds the leaf's expanded name. Zero or multiple matches are Invalid. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DESCENDANT-COUNT-ADOPTION.md)
+
+## Named skip-to-lax suffix restriction - 14 December 2026
+
+The bounded named restriction keeps one required occurrence of the base's leading element, removes its optional tail, and strengthens the allowed suffix from skip to lax. The derived type retains its original named base. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
+
+## Unbounded leading particle on a named skip suffix base - 14 December 2026
+
+The bounded named skip suffix owner can have one required unbounded leading anyType particle followed by optional singleton particles. The 16-child assessment capacity applies across leading occurrences, the optional tail and the suffix. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
+## Explicit skip suffix on a finite named sequence - 13 December 2026
+
+The bounded finite named owner accepts an explicit skip suffix. A matching text-only suffix leaf receives no governing declaration, even when its expanded name matches a global element. The suffix namespace constraint and required particle prefix still apply. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
+## Explicit lax suffix on a finite named sequence - 13 December 2026
+
+A bounded named owner can declare a lax suffix after a finite sequence of disjoint local required or optional singleton anyType elements. The global element retains its named type, and its suffix uses the existing lax wildcard rules. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
+
+## Source-default lax interleave on a named empty child - 13 December 2026
+
+On the bounded inline sequence, an omitted mode defaults to interleave. An omitted or false `appliesToEmpty` keeps the named empty child closed while the outer owner inherits the wildcard. The required child retains its declaration and governing type. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)
+
+## Explicit lax interleave overlap - 13 December 2026
+
+When the wildcard also admits the required local expanded name, its first occurrence uses the local declaration and named empty type. Later same-name elements use the wildcard and its existing lax assessment rules. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
+
+## Explicit lax interleave around a named empty child - 13 December 2026
+
+On the bounded inline owner, foreign elements admitted by the disjoint lax wildcard can appear before or after a required local element of a named empty type. The required element retains its declaration and governing type. Missing, duplicate or nonempty required elements are Invalid. Ordinary attributes on the closed child retain the existing Unsupported classification. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
+
+## Exact QName exclusion for named lax interleave - 13 December 2026
+
+A qualified named empty lax interleave type can declare one explicit QName in `notQName`. The expanded name is excluded even when a global declaration exists. The same local name in another namespace remains eligible for lax lookup. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
+
+## Equivalent type tables at a strict wildcard overlap - 13 December 2026
+
+Within the qualified strict local wildcard shape, the two ordered lexical type tables must select equivalent named restrictions and the same default at the overlapping local and global positions. Same-name positions retain distinct original declarations. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
+## Typed global strict wildcard dispatch - 13 December 2026
+
+A qualified typed prefix followed by a strict `##local` wildcard can assess the same-name global declaration with the prefix type or its admitted direct restriction. The suffix validates its own attributes and content assertions. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
+
+## Typed prefix of a strict local wildcard - 13 December 2026
+
+A named strict `##local` sequence can assess a required local prefix with the qualified named string simple-content type and optional unqualified integer attribute. The suffix resolves its own global declaration. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
+
+## Strict local wildcard lookup - 13 December 2026
+
+A named strict singleton wildcard sequence accepts `##local` and resolves the matching no-namespace global declaration. A same-name prefix remains a distinct local declaration. An undeclared wildcard match or foreign namespace is Invalid. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)
+
+## Shared chapter budget on unbounded references - 13 December 2026
+
+Either or both required references in the qualified chapter graph can be unbounded. Assessment applies the 16-chapter budget across all parts. The original source minima still require one part and one chapter per part. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
+## Inherited chapter alternatives on finite references - 13 December 2026
+
+A non-inheritable intervening attribute leaves an ancestor's inheritable value available to a chapter selector. A nearer inheritable attribute overrides the same expanded name. A physical chapter attribute takes precedence over inherited context. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
+
+## Inline chapter alternatives on finite references - 13 December 2026
+
+A physical chapter selector can select the German or French inline type within the bounded `cta0013` graph. An absent or unmatched selector reaches `xs:error` and returns Invalid. Assessment retains the original local declarations of the selected type. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
+
+## Unbounded temporal event reference - 13 December 2026
+
+Native assessment supports the original unbounded event reference in the qualified three-declaration temporal graph. The original maximum remains unbounded in the schema. An otherwise valid seventeenth event returns Unsupported. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
+## Inherited temporal alternatives on finite references - 12 December 2026
+
+The finite `cta0015` profile uses the nearest present inheritable attribute for temporal branch selection. Missing or non-inheritable intervening uses preserve an earlier value. Selection does not insert attributes into the instance. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md)
+
+## Implicit attribute types on temporal reference owners - 12 December 2026
+
+A single optional local attribute on each qualified finite temporal reference owner can omit its type. Assessment keeps the original declaration, assigns canonical `xs:anySimpleType`, and preserves untyped lexical values and attribute absence. [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Unbounded named anyType restriction - 12 December 2026
+
+Native assessment supports the unbounded form of the qualified sole local anyType particle in a named restriction. It applies the existing 16-occurrence limit and dynamic lax value and input ceilings. Undeclared nested payload still requires projection. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
+
+## Finite named restriction and inherited assertions - 12 December 2026
+
+Native assessment supports a finite named restriction over one local anyType particle and one optional unqualified string attribute. The bounded profile applies inherited and derived assertions on the original assessed element. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
+
+## Bounded inner-owner assertions - 12 December 2026
+
+The local candidate admits the two `assert005` expression forms on the qualified nested owner. Descendant count and preceding order are evaluated independently within each assessed element. The existing declaration, attribute and repetition limits still apply. [Scope and evidence](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
+
+## Implicit inner attributes and bounded outer repetition - 12 December 2026
+
+The local candidate admits the required and optional implicit attributes on the bounded nested-sequence owner. A sole required outer reference can repeat up to three times, with at most 16 leaf values in total. The bound can be specified on the original reference or on its singleton sequence. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-ATTRIBUTES-OUTER-ADOPTION.md)
+
+## Finite singleton inner sequence - 12 December 2026
+
+The local candidate admits explicit finite occurrence bounds on a nested inline sequence containing one required local anyType particle. Each owner counts its occurrences independently. The existing nested assessment keeps the original declaration and document order. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-SEQUENCE-ADOPTION.md)
+
+## Inline date restriction and assertion - 12 December 2026
+
+The local candidate admits a global inline restriction of a named singleton date sequence and a sole required repeated reference to that owner under the existing nested budgets. The optional date castability assertion uses the string value of its own element. Descendant date values and the original declaration paths remain available through both assessment facades. [Scope and evidence](schema-rc-readiness/ASSERT016-ADOPTION.md)
+
+## Bounded empty-owner attribute assertion - 12 December 2026
+
+The local candidate admits one required and one optional implicit attribute on a sole inline empty-sequence owner. Its bounded assertion casts the original required attribute to an integer and compares the quotient against a positive literal. False results, invalid casts and division by zero return Invalid. The integer parser's capacity refusals return Unsupported. [Scope and evidence](schema-rc-readiness/ASSERT012-ADOPTION.md)
+
+## Inline date simple content - 12 December 2026
+
+The local candidate admits one implicit optional unqualified attribute on a sole inline root extending built-in `xs:date`. The original attribute declaration uses `xs:anySimpleType` and its value is preserved as `xs:untypedAtomic`. The bounded document lax suffix leaves this simple-content owner closed to child elements on direct and closed-catalog routes. [Scope and evidence](schema-rc-readiness/OPEN016-ADOPTION.md)
+
+## Document-default lax interleave - 12 December 2026
+
+The local candidate admits a source-document lax interleave default for a sole inline root on the existing bounded sequence route. An omitted default mode means interleave. An explicit open-content declaration takes precedence. Declared particles retain their order while admitted wildcard children can appear before, between or after them. [Scope and evidence](schema-rc-readiness/OPEN006-ADOPTION.md)
+
+## Inline all-group lax suffix - 12 December 2026
+
+The local candidate admits an explicit or document-default lax suffix on a sole inline root with a bounded `all` group of local anyType leaves. Group members may be optional or repeat twice, including at nonadjacent positions. A declared member cannot follow the start of the suffix. An explicit suffix takes precedence over the source document default on direct and closed-catalog routes. [Scope and evidence](schema-rc-readiness/OPEN009-ADOPTION.md)
+
+## Inline lax suffix open content - 11 December 2026
+
+The local candidate admits explicit lax suffixes after a single inline root's bounded sequence of distinct local anyType declarations. A wildcard child can follow the required members and any selected optional members. The declared sequence cannot resume afterward. Both native facades preserve the original child order and values. The supported open-content `id` and annotation are schema metadata. [Scope and evidence](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.

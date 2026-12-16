@@ -1,0 +1,522 @@
+[
+  {
+    "id": "authored/mixed-empty/suffix/type/2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/suffix/type/2.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/suffix/type/2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\" mixed=\"true\"><xs:complexContent><xs:restriction base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/suffix/type/2/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/2/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/2/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/2/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/2/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/2/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/suffix/type/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/suffix/type/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/suffix/type/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\" mixed=\"true\"><xs:complexContent><xs:restriction base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/suffix/type/unbounded/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/unbounded/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/unbounded/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/unbounded/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/unbounded/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/type/unbounded/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/suffix/content/2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/suffix/content/2.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/suffix/content/2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent mixed=\"true\"><xs:restriction base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/suffix/content/2/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/2/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/2/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/2/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/2/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/2/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/suffix/content/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/suffix/content/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/suffix/content/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent mixed=\"true\"><xs:restriction base=\"B\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/suffix/content/unbounded/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/unbounded/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/unbounded/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/unbounded/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/unbounded/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/suffix/content/unbounded/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/interleave/type/2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/interleave/type/2.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/interleave/type/2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\" mixed=\"true\"><xs:complexContent><xs:restriction base=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/interleave/type/2/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/2/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/2/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/2/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/2/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/2/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/interleave/type/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/interleave/type/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/interleave/type/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\" mixed=\"true\"><xs:complexContent><xs:restriction base=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/interleave/type/unbounded/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/unbounded/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/unbounded/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/unbounded/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/unbounded/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/type/unbounded/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/interleave/content/2",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/interleave/content/2.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/interleave/content/2.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"2\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent mixed=\"true\"><xs:restriction base=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/interleave/content/2/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/2/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/2/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/2/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/2/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/2/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/mixed-empty/interleave/content/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/mixed-empty/interleave/content/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/mixed-empty/interleave/content/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:complexType name=\"B\" mixed=\"true\"><xs:openContent mode=\"suffix\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence><xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"unbounded\"/><xs:element name=\"b\" minOccurs=\"0\"/><xs:element name=\"c\" minOccurs=\"0\"/></xs:sequence></xs:complexType><xs:complexType name=\"R\"><xs:complexContent mixed=\"true\"><xs:restriction base=\"B\"><xs:openContent mode=\"interleave\"><xs:any namespace=\"urn:extra\" processContents=\"lax\"/></xs:openContent><xs:sequence/></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"doc\" type=\"R\"/></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/mixed-empty/interleave/content/unbounded/empty",
+        "instance": "<doc></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/unbounded/text",
+        "instance": "<doc>text</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/unbounded/wildcard",
+        "instance": "<doc><extra xmlns=\"urn:extra\">42</extra></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/unbounded/mixed",
+        "instance": "<doc>one<extra xmlns=\"urn:extra\">42</extra>two<extra xmlns=\"urn:extra\">42</extra>three</doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/unbounded/removed",
+        "instance": "<doc><a/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/mixed-empty/interleave/content/unbounded/other",
+        "instance": "<doc><extra/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/default-all/restriction/direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootOnly": true,
+    "rootUri": "https://example.org/authored/default-all/restriction/direct.xsd",
+    "documents": {
+      "https://example.org/authored/default-all/restriction/direct.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:n=\"urn:all\"><xs:defaultOpenContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:defaultOpenContent><xs:complexType name=\"B\"><xs:openContent><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:restriction base=\"n:B\"><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"n:R\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/default-all/restriction/direct/members",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/restriction/direct/suffix",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x><extra>text</extra></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/restriction/direct/interleave",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><extra/><y>2</y><x>1</x></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/restriction/direct/missing",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><x>1</x></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/default-all/restriction/catalog",
+    "stage": "diagnostic",
+    "original": false,
+    "rootOnly": false,
+    "rootUri": "https://example.org/authored/default-all/restriction/catalog.xsd",
+    "documents": {
+      "https://example.org/authored/default-all/restriction/catalog.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:n=\"urn:all\"><xs:defaultOpenContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:defaultOpenContent><xs:complexType name=\"B\"><xs:openContent><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:restriction base=\"n:B\"><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:restriction></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"n:R\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/default-all/restriction/catalog/members",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/restriction/catalog/suffix",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x><extra>text</extra></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/restriction/catalog/interleave",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><extra/><y>2</y><x>1</x></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/restriction/catalog/missing",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><x>1</x></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/default-all/extension/direct",
+    "stage": "diagnostic",
+    "original": false,
+    "rootOnly": true,
+    "rootUri": "https://example.org/authored/default-all/extension/direct.xsd",
+    "documents": {
+      "https://example.org/authored/default-all/extension/direct.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:n=\"urn:all\"><xs:defaultOpenContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:defaultOpenContent><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:extension base=\"n:B\"><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"n:R\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/default-all/extension/direct/members",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x><z>3</z></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/extension/direct/suffix",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x><z>3</z><extra>text</extra></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/extension/direct/interleave",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><extra/><y>2</y><x>1</x><z>3</z></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/extension/direct/missing",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><x>1</x></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/default-all/extension/catalog",
+    "stage": "diagnostic",
+    "original": false,
+    "rootOnly": false,
+    "rootUri": "https://example.org/authored/default-all/extension/catalog.xsd",
+    "documents": {
+      "https://example.org/authored/default-all/extension/catalog.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:all\" xmlns:n=\"urn:all\"><xs:defaultOpenContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:defaultOpenContent><xs:complexType name=\"B\"><xs:openContent mode=\"suffix\"><xs:any processContents=\"lax\"/></xs:openContent><xs:all><xs:element name=\"x\" type=\"xs:integer\"/><xs:element name=\"y\" type=\"xs:integer\"/></xs:all></xs:complexType><xs:complexType name=\"R\"><xs:complexContent><xs:extension base=\"n:B\"><xs:all><xs:element name=\"z\" type=\"xs:integer\"/></xs:all></xs:extension></xs:complexContent></xs:complexType><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"p\" type=\"n:R\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/default-all/extension/catalog/members",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x><z>3</z></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/extension/catalog/suffix",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><y>2</y><x>1</x><z>3</z><extra>text</extra></p></n:root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/extension/catalog/interleave",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><extra/><y>2</y><x>1</x><z>3</z></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/default-all/extension/catalog/missing",
+        "instance": "<n:root xmlns:n=\"urn:all\"><p><x>1</x></p></n:root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

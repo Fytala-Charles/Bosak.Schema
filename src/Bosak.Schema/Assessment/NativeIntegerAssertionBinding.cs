@@ -18,6 +18,7 @@
 //                      | Charles Korthout | 0.5  | 01-12-2026     | Bind assertions over admitted integer lists in simple content                            |
 //                      | Charles Korthout | 0.6   | 04-12-2026     | Bind string castability in the facet scope                                                |
 //                      | Charles Korthout | 0.7   | 04-12-2026     | Bind string castability in a complex restriction                                         |
+//                      | Charles Korthout | 0.8   | 15-12-2026     | Share effective assertion namespaces between original and compiled string facets.        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 
@@ -89,11 +90,16 @@ internal sealed partial class NativeDecimalSchema
         else
             RequireSimpleTypeAssertionFacet(element);
         var expression = ReadAssertionExpression(element);
+        return NativeStringAssertion.Compile(element, expression, limits, capacity, complexCastability,
+            StringAssertionNamespace(element));
+    }
+
+    internal static string StringAssertionNamespace(XElement element)
+    {
         var schema = element.Ancestors(Xs + "schema").FirstOrDefault();
         var target = Collapse((string?)schema?.Attribute("targetNamespace") ?? "");
         var defaultNamespace = schema is null ? "" : AssertionNamespace(schema, target, "");
-        _ = AssertionNamespace(element, target, defaultNamespace);
-        return NativeStringAssertion.Compile(element, expression, limits, capacity, complexCastability);
+        return AssertionNamespace(element, target, defaultNamespace);
     }
 
     private static ImmutableArray<NativeIntegerListAssertion> CompileIntegerListAssertions(

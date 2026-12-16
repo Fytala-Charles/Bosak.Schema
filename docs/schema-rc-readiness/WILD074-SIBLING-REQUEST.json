@@ -1,0 +1,186 @@
+[
+  {
+    "id": "Wild/wild074/sibling/member/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"##definedSibling\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild074/wild074.n1.xml",
+        "instance": "<root><A/><c/><b/><c/><d/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Wild/wild074/wild074.v1.xml",
+        "instance": "<root><A/><zizz/><b/><c/><d/><e/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/a,A",
+        "instance": "<root><a/><A/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/A,a",
+        "instance": "<root><A/><a/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/c,A",
+        "instance": "<root><c/><A/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/b,b",
+        "instance": "<root><b/><b/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/c,b",
+        "instance": "<root><c/><b/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/a,b,c",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/A,b,c",
+        "instance": "<root><A/><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/b,c",
+        "instance": "<root><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/z,A,z,b,z,c,z",
+        "instance": "<root><z/><A/><z/><b/><z/><c/><z/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/c,c",
+        "instance": "<root><c/><c/></root>",
+        "expected": "invalid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/sibling/member/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" notQName=\"##definedSibling\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Wild/wild074/wild074.n1.xml",
+        "instance": "<root><A/><c/><b/><c/><d/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Wild/wild074/wild074.v1.xml",
+        "instance": "<root><A/><zizz/><b/><c/><d/><e/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/a,A",
+        "instance": "<root><a/><A/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/A,a",
+        "instance": "<root><A/><a/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/c,A",
+        "instance": "<root><c/><A/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/b,b",
+        "instance": "<root><b/><b/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/c,b",
+        "instance": "<root><c/><b/></root>",
+        "expected": "invalid"
+      },
+      {
+        "id": "authored/a,b,c",
+        "instance": "<root><a/><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/A,b,c",
+        "instance": "<root><A/><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/b,c",
+        "instance": "<root><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/z,A,z,b,z,c,z",
+        "instance": "<root><z/><A/><z/><b/><z/><c/><z/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "authored/c,c",
+        "instance": "<root><c/><c/></root>",
+        "expected": "invalid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/disjoint/member/direct",
+    "rootOnly": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" namespace=\"##other\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign",
+        "instance": "<root><A/><b xmlns=\"urn:other\"/><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "local",
+        "instance": "<root><z/></root>",
+        "expected": "invalid"
+      }
+    ]
+  },
+  {
+    "id": "Wild/wild074/disjoint/member/catalog",
+    "rootOnly": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Wild/wild074.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n<!-- ##definedSibling in interleaved open content -->\n\n<xs:defaultOpenContent mode=\"interleave\">\n    <xs:any processContents=\"skip\" namespace=\"##other\"/> \n</xs:defaultOpenContent>\n\n<xs:element name=\"root\" type=\"zing\"/>\n\n<xs:complexType name=\"zing\">\n  <xs:sequence>\n    <xs:element ref=\"a\" minOccurs=\"0\"/>\n    <xs:element name=\"b\" type=\"xs:string\" minOccurs=\"0\"/>\n    <xs:element name=\"c\" type=\"xs:string\" minOccurs=\"0\"/>\n  </xs:sequence>  \n</xs:complexType>\n\n<xs:element name=\"a\" type=\"xs:string\"/>\n\n<xs:element name=\"A\" substitutionGroup=\"a\"/>\n\n   \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "foreign",
+        "instance": "<root><A/><b xmlns=\"urn:other\"/><b/><c/></root>",
+        "expected": "valid"
+      },
+      {
+        "id": "local",
+        "instance": "<root><z/></root>",
+        "expected": "invalid"
+      }
+    ]
+  }
+]

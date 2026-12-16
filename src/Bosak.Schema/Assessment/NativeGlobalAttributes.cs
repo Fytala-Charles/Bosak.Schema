@@ -15,6 +15,8 @@
 //                      | Charles Korthout | 0.2   | 25-11-2026     | Validate provided effective attribute constraints and fixed override identity |
 //                      | Charles Korthout | 0.3 | 26-11-2026     | Admit bounded empty groups and original anonymous attribute types |
 //                      | Charles Korthout | 0.4 | 26-11-2026     | Retain source declaration order independently from hashed attribute lookup |
+//                      | Charles Korthout | 0.5   | 15-12-2026     | Resolve imported global attributes by their source namespace.                            |
+//                      | Charles Korthout | 0.6   | 15-12-2026     | Preserve implicit anySimpleType on imported XML attributes.                              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -46,11 +48,15 @@ internal sealed partial class NativeDecimalSchema
    Require(Elements(definition).Count==0 || definition.Attribute("type") is null && Elements(definition).Count==1 && Elements(definition)[0].Name==Xs+"simpleType","Global attribute children are outside the profile.",NativeDecimalUnsupportedReason.DeclarationShape);
    var name=Name(definition,NativeDecimalUnsupportedReason.DeclarationShape);
    Require(name.Length<=256,"Global attribute name capacity exceeded.",NativeDecimalUnsupportedReason.RepresentationCapacity);
-   Require(name!="xmlns" && targetNamespace is not "http://www.w3.org/2000/xmlns/" and not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace",
+   var ns = DefinitionNamespace(definition, targetNamespace);
+   var xmlLibrary = definition.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri == XNamespace.Xml.NamespaceName;
+   Require(name!="xmlns" && (xmlLibrary || ns is not "http://www.w3.org/2000/xmlns/" and not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
     "Reserved global attribute declaration.",NativeDecimalUnsupportedReason.Attributes);
-   var key=XName.Get(name,targetNamespace);Check(!declarations.ContainsKey(key),"Duplicate global attribute declaration.");
-   var type=ResolveScalarType(definition,decimalType,stringType,booleanType,integerType,simple);
-   var declaration=new NativeDeclaration(name,type,0,1,targetNamespace,isAttribute:true){ValueConstraint=CompileAttributeConstraint(definition,type)};
+   var key=XName.Get(name,ns);Check(!declarations.ContainsKey(key),"Duplicate global attribute declaration.");
+   var type = xmlLibrary && definition.Attribute("type") is null && Elements(definition).Count == 0
+       ? AnyTypeCompilation(definition).UseSimpleType()
+       : ResolveScalarType(definition,decimalType,stringType,booleanType,integerType,simple);
+   var declaration=new NativeDeclaration(name,type,0,1,ns,isAttribute:true){ValueConstraint=CompileAttributeConstraint(definition,type)};
    declarations.Add(key,declaration);ordered.Add(declaration);
   }
   var context=new NativeAttributeDeclarations(declarations.ToImmutable(),ordered.ToImmutable());schema.AddAnnotation(context);return context;

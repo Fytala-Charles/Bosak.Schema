@@ -1,0 +1,986 @@
+[
+  {
+    "id": "authored/identity/numeric/inline/3/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/3/plain.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/3/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/3/plain/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/plain/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/plain/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/plain/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/plain/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/3/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/3/plain.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/3/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/3/plain/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/plain/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/plain/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/plain/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/plain/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/3/key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/3/key.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/3/key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/3/key/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/key/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/key/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/key/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/key/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/3/key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/3/key.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/3/key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/3/key/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/key/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/key/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/key/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/key/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/3/reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/3/reference.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/3/reference.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/3/reference/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/reference/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/reference/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/reference/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/reference/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/3/reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/3/reference.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/3/reference.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/3/reference/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/reference/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/reference/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/reference/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/reference/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/3/unique",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/3/unique.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/3/unique.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref><xs:unique name=\"U\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:unique></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/3/unique/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/unique/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/unique/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/unique/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/3/unique/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/3/unique",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/3/unique.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/3/unique.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref><xs:unique name=\"U\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:unique></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/3/unique/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/unique/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/unique/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/unique/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/3/unique/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/unbounded/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/unbounded/plain.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/unbounded/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/unbounded/plain/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/plain/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/plain/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/plain/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/plain/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/unbounded/plain",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/unbounded/plain.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/unbounded/plain.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/unbounded/plain/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/plain/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/plain/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/plain/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/plain/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/unbounded/key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/unbounded/key.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/unbounded/key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/unbounded/key/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/key/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/key/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/key/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/key/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/unbounded/key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/unbounded/key.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/unbounded/key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/unbounded/key/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/key/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/key/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/key/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/key/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/unbounded/reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/unbounded/reference.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/unbounded/reference.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/unbounded/reference/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/reference/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/reference/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/reference/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/reference/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/unbounded/reference",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/unbounded/reference.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/unbounded/reference.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/unbounded/reference/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/reference/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/reference/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/reference/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/reference/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/inline/unbounded/unique",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/inline/unbounded/unique.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/inline/unbounded/unique.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref><xs:unique name=\"U\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:unique></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/inline/unbounded/unique/cycle",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/unique/missing",
+        "instance": "<root xmlns=\"urn:items\"><owner><item/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/unique/duplicate",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\"/><item v=\"01\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/unique/unresolved",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"2\"/></owner></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/inline/unbounded/unique/equal",
+        "instance": "<root xmlns=\"urn:items\"><owner><item v=\"1\" r=\"01\"/></owner></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/numeric/root/unbounded/unique",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/numeric/root/unbounded/unique.xsd",
+    "documents": {
+      "https://example.org/authored/identity/numeric/root/unbounded/unique.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:n=\"urn:items\" targetNamespace=\"urn:items\" elementFormDefault=\"qualified\"><xs:element name=\"owner\"><xs:complexType><xs:sequence><xs:element name=\"item\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"v\" type=\"xs:integer\"/><xs:attribute name=\"r\" type=\"xs:integer\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"n:K\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@r\"/></xs:keyref><xs:unique name=\"U\"><xs:selector xpath=\"n:item\"/><xs:field xpath=\"@v\"/></xs:unique></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/numeric/root/unbounded/unique/cycle",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/><item v=\"2\" r=\"1\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/unique/missing",
+        "instance": "<owner xmlns=\"urn:items\"><item/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/unique/duplicate",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\"/><item v=\"01\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/unique/unresolved",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"2\"/></owner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/numeric/root/unbounded/unique/equal",
+        "instance": "<owner xmlns=\"urn:items\"><item v=\"1\" r=\"01\"/></owner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-False/attribute-False/constraints-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-False/attribute-False/constraints-False.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-False/attribute-False/constraints-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-False/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-False/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-False/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-False/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-False/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-False/attribute-False/constraints-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-False/attribute-False/constraints-True.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-False/attribute-False/constraints-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-True/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-True/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-True/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-True/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-False/constraints-True/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-False/attribute-True/constraints-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-False/attribute-True/constraints-False.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-False/attribute-True/constraints-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-False/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-False/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-False/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-False/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-False/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-False/attribute-True/constraints-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-False/attribute-True/constraints-True.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-False/attribute-True/constraints-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-True/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-True/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-True/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-True/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-False/attribute-True/constraints-True/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-True/attribute-False/constraints-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-True/attribute-False/constraints-False.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-True/attribute-False/constraints-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-False/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-False/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-False/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-False/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-False/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-True/attribute-False/constraints-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-True/attribute-False/constraints-True.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-True/attribute-False/constraints-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-True/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-True/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-True/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-True/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-False/constraints-True/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-True/attribute-True/constraints-False",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-True/attribute-True/constraints-False.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-True/attribute-True/constraints-False.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-False/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-False/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-False/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-False/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-False/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/identity/reverse/optional-True/attribute-True/constraints-True",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/identity/reverse/optional-True/attribute-True/constraints-True.xsd",
+    "documents": {
+      "https://example.org/authored/identity/reverse/optional-True/attribute-True/constraints-True.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"ref\" maxOccurs=\"unbounded\"/><xs:element ref=\"key\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"K\"><xs:selector xpath=\".//key\"/><xs:field xpath=\"@v\"/></xs:key><xs:keyref name=\"R\" refer=\"K\"><xs:selector xpath=\".//ref\"/><xs:field xpath=\"value\"/></xs:keyref></xs:element><xs:element name=\"key\"><xs:complexType><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element><xs:element name=\"ref\"><xs:complexType><xs:sequence><xs:element name=\"optional\" minOccurs=\"0\" type=\"xs:string\"/><xs:element name=\"value\" type=\"xs:string\"/></xs:sequence><xs:attribute name=\"v\" type=\"xs:string\"/></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-True/valid",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/><key v=\"01\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-True/missing",
+        "instance": "<root><ref><value>1</value></ref><key/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-True/duplicate",
+        "instance": "<root><ref><value>1</value></ref><key v=\"1\"/><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-True/lexical",
+        "instance": "<root><ref><value>01</value></ref><key v=\"1\"/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/identity/reverse/optional-True/attribute-True/constraints-True/empty",
+        "instance": "<root><ref><value></value></ref><key v=\"\"/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

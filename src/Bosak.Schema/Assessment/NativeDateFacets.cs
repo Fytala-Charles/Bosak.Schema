@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.6   | 24-11-2026     | Compile date pattern groups with inherited lexical and value constraints |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.7 | 27-11-2026 | Preserve original anonymous date base and facet source elements. |
+//                      | Charles Korthout | 0.8   | 15-12-2026     | Compile inherited date assertions and evaluate them on typed values.                     |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Numerics;
@@ -31,8 +32,10 @@ internal sealed class NativeDateFacets(
     HashSet<(bool Zoned, BigInteger Minutes)>? entries,
     XPathDateTime? lower = null, bool lowerExclusive = false,
     XPathDateTime? upper = null, bool upperExclusive = false,
-    string timezone = "optional", NativeDateFacets? parent = null, ImmutableArray<NativePattern> patterns = default)
+    string timezone = "optional", NativeDateFacets? parent = null, ImmutableArray<NativePattern> patterns = default,
+    ImmutableArray<NativeDateAssertion> assertions = default)
 {
+    private int AssertionCount => (assertions.IsDefault ? 0 : assertions.Length) + (parent?.AssertionCount ?? 0);
     internal bool HasPatterns => !patterns.IsDefaultOrEmpty || parent?.HasPatterns == true;
     private NativeDateFacets? Parent => parent;
     private XPathDateTime? Lower => lower;
@@ -52,17 +55,22 @@ internal sealed class NativeDateFacets(
         {
             compilation.Check();
             NativeDecimalSchema.Require(facet.Name.NamespaceName == "http://www.w3.org/2001/XMLSchema" &&
-                facet.Name.LocalName is "enumeration" or "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive" or "explicitTimezone" or "pattern",
+                facet.Name.LocalName is "assertion" or "enumeration" or "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive" or "explicitTimezone" or "pattern",
                 "Unsupported date facet.", NativeDecimalUnsupportedReason.ValueType);
-            NativeDecimalSchema.Attributes(facet, "value");
+            NativeDecimalSchema.Attributes(facet, facet.Name.LocalName == "assertion" ? "test" : "value");
             NativeDecimalSchema.Require(NativeDecimalSchema.Elements(facet).Count == 0,
                 "Date facet children unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
-            if (facet.Name.LocalName is not ("enumeration" or "pattern") && !seen.Add(facet.Name.LocalName))
+            if (facet.Name.LocalName is not ("enumeration" or "pattern" or "assertion") && !seen.Add(facet.Name.LocalName))
                 Invalid("Duplicate date facet.");
         }
         NativeDecimalSchema.Require(facets.Count(f => f.Name.LocalName == "enumeration") <= 16,
             "Date enumeration source capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         NativePattern.Capacity(facets.Count(f => f.Name.LocalName == "pattern") <= 8);
+        NativeDecimalSchema.Require((parent?.AssertionCount ?? 0) + facets.Count(f => f.Name.LocalName == "assertion") <= 8,
+            "Date assertion capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+        NativeDecimalSchema.Require(parent?.AssertionCount is null or 0 ||
+            facets.All(f => f.Name.LocalName is "assertion" or "pattern" or "explicitTimezone"),
+            "Derived date bounds and enumeration over assertions are outside the profile.", NativeDecimalUnsupportedReason.ValueType);
         if (facets.Length == 0) return parent is null ? null : new(null, parent: parent);
         NativeDecimalSchema.Require(parent?.HasPatterns != true || !facets.Any(f => f.Name.LocalName is "minInclusive" or "minExclusive" or "maxInclusive" or "maxExclusive"),
             "Bounds over patterned date bases require separate value-space support.", NativeDecimalUnsupportedReason.ValueType);
@@ -73,10 +81,16 @@ internal sealed class NativeDateFacets(
         var lowerExclusive = seen.Contains("minExclusive");
         var upperExclusive = seen.Contains("maxExclusive");
         var timezone = "optional";
+        var predicates = ImmutableArray.CreateBuilder<NativeDateAssertion>();
         var compiledPatterns = ImmutableArray.CreateBuilder<NativePattern>();
         foreach (var facet in facets)
         {
             compilation.Check();
+            if (facet.Name.LocalName == "assertion")
+            {
+                predicates.Add(NativeDateAssertion.Compile(facet, maxCharacters));
+                continue;
+            }
             var text = (string?)facet.Attribute("value");
             if (text is null) Invalid("Date facet value required.");
             var kind = facet.Name.LocalName;
@@ -107,11 +121,20 @@ internal sealed class NativeDateFacets(
             var compare = Compare(lo, hi);
             if (compare > 0 || compare == 0 && lowerExclusive != upperExclusive) Invalid("Inconsistent date bounds.");
         }
-        return new(entries, lower, lowerExclusive, upper, upperExclusive, timezone, parent, compiledPatterns.ToImmutable());
+        return new(entries, lower, lowerExclusive, upper, upperExclusive, timezone, parent, compiledPatterns.ToImmutable(), predicates.ToImmutable());
     }
 
     internal bool Accepts(XPathDateTime value, string text, NativePatternBudget budget) =>
-        ValuesAccept(value) && PatternsAccept(string.Join(" ", text.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries)), budget);
+        ValuesAccept(value) && AssertionsAccept(value, budget) && PatternsAccept(string.Join(" ", text.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries)), budget);
+
+    private bool AssertionsAccept(XPathDateTime value, NativePatternBudget budget)
+    {
+        if (parent is not null && !parent.AssertionsAccept(value, budget)) return false;
+        if (!assertions.IsDefaultOrEmpty)
+            foreach (var assertion in assertions)
+                if (!assertion.Accepts(value, budget)) return false;
+        return true;
+    }
 
     private bool PatternsAccept(string lexical, NativePatternBudget budget) =>
         (parent is null || parent.PatternsAccept(lexical, budget)) &&

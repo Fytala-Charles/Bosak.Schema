@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "authored/followup91/local-3-string-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-string-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-string-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-string-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-string-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-string-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-string-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-string-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-string-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-string-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-string-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-string-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-string-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-string-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-string-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-string-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-string-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-string-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-string-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-string-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-string-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-string-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-string-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-string-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-string-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-Name-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-Name-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-Name-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-Name-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-Name-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-Name-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-Name-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-Name-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-Name-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-Name-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-Name-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-Name-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-Name-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-Name-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-Name-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-Name-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-Name-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-Name-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-Name-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-Name-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-3-Name-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-3-Name-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-3-Name-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"3\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-3-Name-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-3-Name-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-string-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-string-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-string-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-string-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-string-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-string-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-string-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-string-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-string-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-string-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-string-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-string-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-string-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-string-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-string-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-string-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-string-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-string-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-string-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-string-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-string-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-string-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-Name-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-Name-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-Name-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-Name-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-Name-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-Name-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-Name-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-Name-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-Name-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-Name-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-Name-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-Name-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-Name-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-Name-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-Name-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/local-unbounded-Name-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/local-unbounded-Name-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/local-unbounded-Name-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"para\" maxOccurs=\"unbounded\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/local-unbounded-Name-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-string-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-string-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-string-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-string-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-string-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-string-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-string-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-string-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-string-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-string-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-string-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-string-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-string-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-string-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-string-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-string-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-string-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-string-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-string-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-string-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-string-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-string-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-string-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-string-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-string-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-Name-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-Name-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-Name-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-Name-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-Name-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-Name-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-Name-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-Name-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-Name-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-Name-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-Name-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-Name-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-Name-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-Name-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-Name-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-Name-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-Name-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-Name-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-Name-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-Name-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-3-Name-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-3-Name-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-3-Name-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-3-Name-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-3-Name-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-string-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-string-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-string-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-string-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-string-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-string-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-string-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-string-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-string-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-string-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-string-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-string-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-string-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-string-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-string-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-string-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-string-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-string-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-string-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-string-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:string\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:string\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-string-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-string-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-Name-atomic-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-Name-atomic-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-Name-atomic-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-Name-atomic-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-Name-atomic-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-Name-atomic-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-Name-atomic-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-Name-atomic-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-Name-atomic-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"xs:Name\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-atomic-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-Name-list-none",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-Name-list-none.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-Name-list-none.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-none/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-none/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-none/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-none/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-Name-list-key",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-Name-list-key.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-Name-list-key.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-key/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-key/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-key/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-key/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup91/global-unbounded-Name-list-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup91/global-unbounded-Name-list-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup91/global-unbounded-Name-list-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:simpleType name=\"Names\"><xs:list itemType=\"xs:Name\"/></xs:simpleType><xs:element name=\"para\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"key\" type=\"xs:Name\" use=\"required\"/><xs:attribute name=\"ref\" type=\"Names\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element ref=\"para\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@key\"/></xs:key><xs:keyref name=\"r\" refer=\"k\"><xs:selector xpath=\"para\"/><xs:field xpath=\"@ref\"/></xs:keyref></xs:element></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-keyref/single",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\" ref=\"a\"/></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-keyref/missing",
+        "instance": "<doc><para key=\"a\" ref=\"b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-keyref/duplicate",
+        "instance": "<doc><para key=\"a\"/><para key=\"a\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup91/global-unbounded-Name-list-keyref/multiple",
+        "instance": "<doc><para key=\"a\"/><para key=\"b\"/><para key=\"c\" ref=\"a b\"/></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

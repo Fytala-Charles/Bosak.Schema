@@ -1,0 +1,103 @@
+{
+  "sourceBase": "7d2a8c84e17a38efd7a75bcb459985119da32961",
+  "unpublished": true,
+  "modifiedSourceAndTestSha256": {
+    "src/Bosak.Schema/Assessment/NativeConditionalInclusion.cs": "64e5d5853a3d03425974362e74241a98582cc2073479b8ebc71fd9e8804e5113",
+    "tests/Bosak.Schema.PublicConsumer.Tests/NativeConditionalInclusionConsumerTests.cs": "b5d3fd79dc2fd48c3bb17ad4950037a4a9ac7e277e7c3e130e3fac7aeb16a638"
+  },
+  "originalFixturesSha256": {
+    "saxonData/VC/vc008.xsd": "8c780077c4c9e44a306a2e4696b8b27f006a522c946ebbc42ce4e626504d2dbf",
+    "saxonData/VC/vc001.n1.xml": "928573bc8a1e8b5085c5f5d87bcb9d5b7118678ca0d02e025479cce8237c18b5",
+    "saxonData/VC/vc001.v1.xml": "7478cb29a5a41705dcdbb77ae90ba7f8e1d71b11642e042320b2662fd73c6186"
+  },
+  "sourceTests": {
+    "internal": 2416,
+    "public": 31118,
+    "total": 33534
+  },
+  "packageConsumerTests": {
+    "total": 31118,
+    "priorNamesRetained": 31112,
+    "added": 6
+  },
+  "package": "Bosak.Schema.0.56.0-beta.11.43.nupkg",
+  "packageSha256": "f82e0d427c23ed9d3c9c48d35e2d967f2c82a7e4ffd56519267ecb85a52ea178",
+  "schemaAssemblySha256": "caeff4ef734e40e7f18f07ddc6f1a2743cd9af26c2caa365329424edf4a435a0",
+  "coreArchiveSha256": {
+    "bosak.xpath.api": "c0e3f14d2cb371a5ce39473272c404e28ce902ceabb1e004091253c29a4fcecd",
+    "bosak.xpath.compiler": "b3b035b69e2b1015a154abc07bf6d895baa37aaacd8f3308635ce6c5db8c5b8b",
+    "bosak.xpath.core": "0e18903053869899a1e13054131cc9ae6a7aff82e02d0a9096bf820149fddaea",
+    "bosak.xpath.parser": "7893757be0d40a0c7bea9b285281ef0f68c0c24018ddb59aefa5ca4b86e5d0a8",
+    "bosak.xpath.providers": "adccb4201a33e243ecf3feaa99365511c6e0d5f73772477f78caf12a50e3240e",
+    "bosak.xpath.runtime": "4acdbe845ab4b7b8755e983945c25de54385eee92b499b9fea43e10da9a85856",
+    "bosak.xpath.standard": "cb8fa802cd8648c184c83bd65a382b72a495abeee12a38b184aa4cdc2992c7b2",
+    "bosak.xquery": "9daf3b89633cf920bef8e31f9828b0e664d1b4ef88db0960a0c0dee3f25e993e",
+    "bosak.xslt": "18bdbe9e8342221bed3430b4bd3e236aa78c04e92872edcb7053a4f5143f9f40"
+  },
+  "api": {
+    "oldTypes": 55,
+    "newTypes": 55,
+    "oldMembers": 663,
+    "newMembers": 663,
+    "removed": [],
+    "added": [],
+    "changed": [],
+    "oldInformationalVersion": "0.56.0-beta.11+212d8a063df04ccc9e19d1e367bbfdced79a80a2",
+    "newInformationalVersion": "0.56.0-beta.11.46+7d2a8c84e17a38efd7a75bcb459985119da32961"
+  },
+  "replay": {
+    "GAP": {
+      "cases": 79,
+      "matches": 79,
+      "sha256": "d192e48f5af3214c8960e252287e50e4e170be40ac617839b919ebe907b82886"
+    },
+    "EARLIER": {
+      "cases": 748,
+      "matches": 747,
+      "sha256": "f980e4bc8d85603171914d5d1641e0b7f82f4cecc834c13cb3d4e25a77e0634f"
+    },
+    "BROADER": {
+      "cases": 35,
+      "matches": 28,
+      "sha256": "d060dee7f6e243249b9157c7ece371947d060317990981cfb066a309d81995b5"
+    },
+    "QNAME": {
+      "cases": 40,
+      "matches": 40,
+      "sha256": "684f058f1d63110c0a01e3c61df4ac09c2f7239d5ac0a659e2f5b3c6f7b9e434"
+    },
+    "DEFAULT": {
+      "cases": 46,
+      "matches": 36,
+      "sha256": "c25a5c90588fc22651313385b72520565d11b35d9fb6e23e8d2d943aefed5948"
+    },
+    "OPEN024": {
+      "cases": 16,
+      "matches": 16,
+      "sha256": "e50c1f534a9238c50632224d75c93f34921e1e8da585a227f16c263613ca99dc"
+    },
+    "RECURSIVE": {
+      "cases": 18,
+      "matches": 18,
+      "sha256": "15dd93be3152a38decb692c02accf772d68a7c1ba360e5bc0122acadd8fd780b"
+    },
+    "DISTINCT": {
+      "cases": 30,
+      "matches": 30,
+      "sha256": "d3bcf2547c0ccb6ded78e542aa83a33d569756e13c5033d6a4194b52affff134"
+    }
+  },
+  "preflightReplay": {
+    "cases": 78,
+    "changedOutcomes": 20,
+    "changedDiagnosticsOnly": 16,
+    "sha256": "ad3e4f919ebd92d96f422a90e645daa3ad3b37925db96d99a423ae6471ade7ef"
+  },
+  "emptyAvailabilityReplay": {
+    "cases": 38,
+    "profileMatches": 34,
+    "originalRefusals": 4,
+    "requestSha256": "2b85b83d15b373ab6a07700c7bb599422c3a71dd8d18cd87e47eae021037b547",
+    "resultSha256": "2fcf64d59b18a5e406045c9387d52d3413c8b06c223ea610d92559928e21cef0"
+  }
+}

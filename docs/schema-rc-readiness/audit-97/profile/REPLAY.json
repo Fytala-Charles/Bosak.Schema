@@ -1,0 +1,68 @@
+{
+  "audit196": {
+    "input": "0daca516b77c400357d9ce003457c30c96cf112ef5d0d973959d8373ce4696c6",
+    "year": 2026,
+    "count": 196,
+    "out": "ebb7359bd8c6685a25d8b042091034c5963962824a5f5c0ab4a479d85a80727e"
+  },
+  "BROADER-GATE-REQUEST": {
+    "input": "c3c3c745900d6a33e83de9411bbd6960d84c87a653194da8d9ffa5db7df6eef1",
+    "year": 1970,
+    "count": 35,
+    "out": "2b7e860437d28fb8c141b18c3c445891b88cdc77332924ec0ebbd114c8fcf285"
+  },
+  "DELIVERY49-REQUEST": {
+    "input": "2a3839e33d1bf0b66d145505432de8f37caba488c65b237b225b900b03d4c986",
+    "year": 1970,
+    "count": 43,
+    "out": "8ed1aae6e885406de8004c088abcffb1fc47f22a4a2e43519903086284786a4d"
+  },
+  "FOLLOWUP61-REQUEST": {
+    "input": "605f33ee591f3e11c47f13a4dc372135fe6537849584b55b2ac0375b74b4c561",
+    "year": 1970,
+    "count": 37,
+    "out": "60617034616936ae4cdadd3dacf946b977a61208f5239e98a4866c5b1f4480f9"
+  },
+  "73dated": {
+    "input": "1b81a515d779f7f1d5de10467dba4d264c5d33e4f843251275288bc9b83eee81",
+    "year": 2001,
+    "count": 36,
+    "out": "3f764495b4760f06c45af40577f2d7877baa9982532971f80c3ebd06e103577c"
+  },
+  "FOLLOWUP87-REQUEST": {
+    "input": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "year": 1970,
+    "count": 41,
+    "out": "883d2c4cbf86614387a3ef1c2f32741ea845af99d63007547004f9ddfdc1ac38"
+  },
+  "2001": {
+    "input": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "year": 2001,
+    "count": 41,
+    "out": "883d2c4cbf86614387a3ef1c2f32741ea845af99d63007547004f9ddfdc1ac38"
+  },
+  "2026": {
+    "input": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "year": 2026,
+    "count": 41,
+    "out": "1db2c5181f991472420c45e46869ccbd9ccd2af1cc34014fcd301f767096a1fa"
+  },
+  "FOLLOWUP94-NEXT": {
+    "input": "9f9ac578131c4c142d792d305d63d0bd0594219113bf492c9ee32dffa45c3d82",
+    "year": 1970,
+    "count": 192,
+    "out": "5b2e6c14908fcf43f10d4690e55f880cf38a4c69246be0fc49f9fece59d510dd"
+  },
+  "FOLLOWUP95-NEXT": {
+    "input": "80bc4da5c91dbc65705629d2cc87b1771c6496758689d4a989219be5f5f46787",
+    "year": 1970,
+    "count": 96,
+    "out": "068041499ae075d794d0f491d79bd779d9438ddda743d8311a8eefaeba609e93"
+  },
+  "FOLLOWUP96-NEXT": {
+    "input": "fa391dac5a8554e87f433c09786f51e28525b38e24841d849dc4201db08c0827",
+    "year": 1970,
+    "count": 12,
+    "out": "a18d3986b2c5371c975009ce0f78d8484845a8953f7ad280579d68da1a37bfae"
+  }
+}

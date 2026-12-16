@@ -1,0 +1,51 @@
+{
+  "BROADER-GATE-REQUEST": {
+    "assessmentYear": 1970,
+    "count": 35,
+    "request": "c3c3c745900d6a33e83de9411bbd6960d84c87a653194da8d9ffa5db7df6eef1",
+    "output": "2b7e860437d28fb8c141b18c3c445891b88cdc77332924ec0ebbd114c8fcf285",
+    "agreesWithOriginalCandidate": true
+  },
+  "DELIVERY49-REQUEST": {
+    "assessmentYear": 1970,
+    "count": 43,
+    "request": "2a3839e33d1bf0b66d145505432de8f37caba488c65b237b225b900b03d4c986",
+    "output": "8ed1aae6e885406de8004c088abcffb1fc47f22a4a2e43519903086284786a4d",
+    "agreesWithOriginalCandidate": true
+  },
+  "FOLLOWUP61-REQUEST": {
+    "assessmentYear": 1970,
+    "count": 37,
+    "request": "605f33ee591f3e11c47f13a4dc372135fe6537849584b55b2ac0375b74b4c561",
+    "output": "60617034616936ae4cdadd3dacf946b977a61208f5239e98a4866c5b1f4480f9",
+    "agreesWithOriginalCandidate": true
+  },
+  "73dated": {
+    "assessmentYear": 2001,
+    "count": 36,
+    "request": "1b81a515d779f7f1d5de10467dba4d264c5d33e4f843251275288bc9b83eee81",
+    "output": "3f764495b4760f06c45af40577f2d7877baa9982532971f80c3ebd06e103577c",
+    "agreesWithOriginalCandidate": true
+  },
+  "2026": {
+    "assessmentYear": 2026,
+    "count": 41,
+    "request": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "output": "1db2c5181f991472420c45e46869ccbd9ccd2af1cc34014fcd301f767096a1fa",
+    "agreesWithOriginalCandidate": true
+  },
+  "2001": {
+    "assessmentYear": 2001,
+    "count": 41,
+    "request": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "output": "883d2c4cbf86614387a3ef1c2f32741ea845af99d63007547004f9ddfdc1ac38",
+    "agreesWithOriginalCandidate": true
+  },
+  "FOLLOWUP87-REQUEST": {
+    "assessmentYear": 1970,
+    "count": 41,
+    "request": "6918b32e8a86625728941cda531438b9122768a17a4a378238e5d8328c8ce52e",
+    "output": "883d2c4cbf86614387a3ef1c2f32741ea845af99d63007547004f9ddfdc1ac38",
+    "agreesWithOriginalCandidate": true
+  }
+}

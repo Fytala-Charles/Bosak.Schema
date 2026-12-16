@@ -1,0 +1,40 @@
+[
+  {
+    "id": "TypeAlternativeTests/s3_12v07/original/direct",
+    "sameDeclaration": true,
+    "sharedAttributes": true,
+    "attributeTypes": [
+      "anySimpleType",
+      "anySimpleType"
+    ],
+    "original": [
+      "dimType",
+      "dimType",
+      "dimType"
+    ],
+    "controls": [
+      "rectType",
+      "squareType",
+      "dimType"
+    ]
+  },
+  {
+    "id": "TypeAlternativeTests/s3_12v07/original/catalog",
+    "sameDeclaration": true,
+    "sharedAttributes": true,
+    "attributeTypes": [
+      "anySimpleType",
+      "anySimpleType"
+    ],
+    "original": [
+      "dimType",
+      "dimType",
+      "dimType"
+    ],
+    "controls": [
+      "rectType",
+      "squareType",
+      "dimType"
+    ]
+  }
+]

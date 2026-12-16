@@ -1,0 +1,422 @@
+[
+  {
+    "id": "authored/integer-content/plain/root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/plain/root.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/plain/root.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"x\" type=\"T\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/plain/root/valid",
+        "instance": "<x>101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/root/absent",
+        "instance": "<x>101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/root/overflow",
+        "instance": "<x>2147483648</x>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/root/odd",
+        "instance": "<x>-1</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/plain/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/plain/3.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/plain/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/plain/3/valid",
+        "instance": "<doc><x>1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/3/absent",
+        "instance": "<doc><x>1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/3/overflow",
+        "instance": "<doc><x>1</x><x>2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/3/odd",
+        "instance": "<doc><x>1</x><x>-1</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/plain/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/plain/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/plain/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/plain/unbounded/valid",
+        "instance": "<doc><x>1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/unbounded/absent",
+        "instance": "<doc><x>1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/unbounded/overflow",
+        "instance": "<doc><x>1</x><x>2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/plain/unbounded/odd",
+        "instance": "<doc><x>1</x><x>-1</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/local/root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/local/root.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/local/root.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"x\" type=\"T\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute name=\"a\" type=\"xs:int\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/local/root/valid",
+        "instance": "<x a=\"2\">101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/root/absent",
+        "instance": "<x>101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/root/overflow",
+        "instance": "<x a=\"2\">2147483648</x>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/root/odd",
+        "instance": "<x a=\"3\">-1</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/local/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/local/3.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/local/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute name=\"a\" type=\"xs:int\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/local/3/valid",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/3/absent",
+        "instance": "<doc><x a=\"4\">1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/3/overflow",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/3/odd",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"3\">-1</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/local/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/local/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/local/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute name=\"a\" type=\"xs:int\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/local/unbounded/valid",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/unbounded/absent",
+        "instance": "<doc><x a=\"4\">1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/unbounded/overflow",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/local/unbounded/odd",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"3\">-1</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/even/root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/even/root.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/even/root.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"x\" type=\"T\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute name=\"a\"><xs:simpleType><xs:restriction base=\"xs:int\"><xs:assertion test=\"$value mod 2 = 0\"/></xs:restriction></xs:simpleType></xs:attribute></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/even/root/valid",
+        "instance": "<x a=\"2\">101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/root/absent",
+        "instance": "<x>101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/root/overflow",
+        "instance": "<x a=\"2\">2147483648</x>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/root/odd",
+        "instance": "<x a=\"3\">-1</x>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/even/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/even/3.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/even/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute name=\"a\"><xs:simpleType><xs:restriction base=\"xs:int\"><xs:assertion test=\"$value mod 2 = 0\"/></xs:restriction></xs:simpleType></xs:attribute></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/even/3/valid",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/3/absent",
+        "instance": "<doc><x a=\"4\">1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/3/overflow",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/3/odd",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"3\">-1</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/even/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/even/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/even/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute name=\"a\"><xs:simpleType><xs:restriction base=\"xs:int\"><xs:assertion test=\"$value mod 2 = 0\"/></xs:restriction></xs:simpleType></xs:attribute></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/even/unbounded/valid",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/unbounded/absent",
+        "instance": "<doc><x a=\"4\">1</x><x>101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/unbounded/overflow",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"2\">2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/even/unbounded/odd",
+        "instance": "<doc><x a=\"4\">1</x><x a=\"3\">-1</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/global/root",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/global/root.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/global/root.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"x\" type=\"T\"/><xs:attribute name=\"kind\" type=\"xs:string\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute ref=\"kind\" use=\"required\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/global/root/valid",
+        "instance": "<x kind=\"quantity\">101</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/root/absent",
+        "instance": "<x>101</x>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/root/overflow",
+        "instance": "<x kind=\"quantity\">2147483648</x>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/root/odd",
+        "instance": "<x kind=\"quantity\">-1</x>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/global/3",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/global/3.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/global/3.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element><xs:attribute name=\"kind\" type=\"xs:string\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute ref=\"kind\" use=\"required\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/global/3/valid",
+        "instance": "<doc><x kind=\"quantity\">1</x><x kind=\"quantity\">101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/3/absent",
+        "instance": "<doc><x kind=\"quantity\">1</x><x>101</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/3/overflow",
+        "instance": "<doc><x kind=\"quantity\">1</x><x kind=\"quantity\">2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/3/odd",
+        "instance": "<doc><x kind=\"quantity\">1</x><x kind=\"quantity\">-1</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/integer-content/global/unbounded",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/integer-content/global/unbounded.xsd",
+    "documents": {
+      "https://example.org/authored/integer-content/global/unbounded.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"doc\"><xs:complexType><xs:sequence><xs:element name=\"x\" type=\"T\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element><xs:attribute name=\"kind\" type=\"xs:string\"/><xs:complexType name=\"T\"><xs:simpleContent><xs:extension base=\"xs:int\"><xs:attribute ref=\"kind\" use=\"required\"/></xs:extension></xs:simpleContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/integer-content/global/unbounded/valid",
+        "instance": "<doc><x kind=\"quantity\">1</x><x kind=\"quantity\">101</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/unbounded/absent",
+        "instance": "<doc><x kind=\"quantity\">1</x><x>101</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/unbounded/overflow",
+        "instance": "<doc><x kind=\"quantity\">1</x><x kind=\"quantity\">2147483648</x></doc>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/integer-content/global/unbounded/odd",
+        "instance": "<doc><x kind=\"quantity\">1</x><x kind=\"quantity\">-1</x></doc>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

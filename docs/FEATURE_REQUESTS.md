@@ -1,3 +1,375 @@
+## Mixed text and extended attributes - 16 December 2026
+
+Unpublished .97 accepts the original idH034 instance and matches all 96 selector controls. It supports a single attribute extension on a named leaf in the two-child string row. Next investigate the string attribute on integer content in d4_3_15ii08. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
+## Nested attribute selectors - 16 December 2026
+
+The unpublished .96 candidate supports two-step selectors for direct attribute declarations on bounded rows. The original idH034 still requires mixed content and derived attributes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+
+## Repeated child fields - 16 December 2026
+
+The local .95 candidate supports repeated child fields and a second optional attribute on paired identity rows. Next investigate two-step selectors and derived attributes for idH034. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+
+## Named identity rows and substitution members - 16 December 2026
+
+The local .94 candidate supports named empty string rows and a same-type substitution member in the paired identity profile. Next investigate repeated child fields for idH006. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
+
+## Paired identity constraints - 16 December 2026
+
+The local .93 candidate supports either declaration order for a paired keyref and its key or unique target, including finite and mixed occurrence limits. Next investigate named reference rows and substitution members for idH029. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+
+## Attribute keys on repeated simple content - 16 December 2026
+
+The local .92 candidate supports required attribute keys on repeated string-content rows and optional atomic or singleton-list references. Next investigate reference-first constraint order for separate target and reference rows. [Results and limits](schema-rc-readiness/FOLLOWUP92-ADOPTION.md#local-qualification)
+
+## Interleaved groups and skip namespace unions - 16 December 2026
+
+The local .91 candidate supports unrestricted lax interleave on both all groups and a bounded union of skip namespace constraints on a repeated sequence. Next investigate Id/id022. [Results and limits](schema-rc-readiness/FOLLOWUP91-ADOPTION.md#local-qualification)
+
+## Inherited language and explicit open content - 16 December 2026
+
+The local .90 candidate supports inherited language selection, sibling overrides, closed inline sequences and empty extensions retaining a base interleave wildcard. Next investigate interleave on both all groups in PopenContent/s3_4_1v10. [Results and limits](schema-rc-readiness/FOLLOWUP90-ADOPTION.md#local-qualification)
+
+## Temporal simple-content alternatives - 15 December 2026
+
+The local .89 candidate supports temporal simple-content alternatives on standalone and repeated global elements, including one substitution member. Next investigate inherited language selectors. [Results and limits](schema-rc-readiness/FOLLOWUP89-ADOPTION.md#local-qualification)
+
+## Strict date comparisons and open-content restrictions - 15 December 2026
+
+The local .88 candidate supports strict date assertion facets against current-date() and the open014 and open020 restrictions. Next isolate temporal type alternatives in cta0040 and cta0041. [Results and limits](schema-rc-readiness/FOLLOWUP88-ADOPTION.md#local-qualification)
+
+## Independent XSD 1.1 review - 15 December 2026
+
+The regression suite now checks 151 instances. The fresh sample has 37 unsupported instances. Start with strict date comparisons against current-date(), then closed and empty open-content restrictions and temporal type alternatives. [Follow-up 87 results](schema-rc-readiness/FOLLOWUP87.md)
+
+## Repeated string rows and catalog extension - 15 December 2026
+
+The local .86 candidate matches idH028 and all 36 reviewed instances at the fixed 2001 assessment date. The epoch replay retains one date-dependent difference. [Results and limits](schema-rc-readiness/FOLLOWUP86-ADOPTION.md#local-qualification)
+
+## Integer keys on qualified rows - 15 December 2026
+
+The local .85 candidate matches addB047 with integer keys and references scoped to a qualified local owner. The remaining unsupported review case is idH028. Start with repeated named rows, then bind references and investigate the catalog extension. [Results and limits](schema-rc-readiness/FOLLOWUP85-ADOPTION.md#local-qualification)
+
+## String keys in either particle order - 15 December 2026
+
+The local .84 candidate matches idK005 with key elements preceding their references. Next investigate numeric keys on qualified simple-content rows in addB047 and the optional child introduced by the base type in idH028. [Results and limits](schema-rc-readiness/FOLLOWUP84-ADOPTION.md#local-qualification)
+
+## Mixed restrictions and derived all groups - 15 December 2026
+
+The local .83 candidate matches open021, s3_4_1v05 and s3_4_1v06. Next investigate string keys and references in idK005, then qualified numeric fields in addB047 and schema redefinition in idH028. [Results and limits](schema-rc-readiness/FOLLOWUP83-ADOPTION.md#local-qualification)
+
+## Repeated sequences and derived suffix content - 15 December 2026
+
+The local .82 candidate matches open015 and open028. Next isolate mixed content in the empty restriction in open021 and default suffix handling on derived xs:all groups in s3_4_1v05 and s3_4_1v06. [Results and limits](schema-rc-readiness/FOLLOWUP82-ADOPTION.md#local-qualification)
+
+## Attribute presence and integer casts - 15 December 2026
+
+The local .81 candidate handles the mixed presence table in s3_12v08 and integer casts in s3_12v10. Next isolate repeated base particles in open015 and open028 before checking suffix restrictions and extensions. [Results and limits](schema-rc-readiness/FOLLOWUP81-ADOPTION.md#local-qualification)
+
+## Assessment dates and attribute presence - 15 December 2026
+
+The local .80 candidate handles d4_3_15ii11 with an explicit assessment date and d4_3_15ii19 with attribute presence on atomic content. Next isolate mixed content in s3_12v08 and integer cast comparisons in s3_12v10. [Results and limits](schema-rc-readiness/FOLLOWUP80-ADOPTION.md#local-qualification)
+
+## Derived assertions and required skip wildcards - 15 December 2026
+
+The local .79 candidate matches assert_010 and both assert009 instances. Next isolate the assessment date used by d4_3_15ii11 and attribute presence on simple content for d4_3_15ii19. [Results and limits](schema-rc-readiness/FOLLOWUP79-ADOPTION.md#local-qualification)
+
+## String and integer assertions - 15 December 2026
+
+The local .78 candidate matches assert_011 and assert_004. Next isolate flag values and positive child counts in assert_010, then required skip wildcards and descendant exclusions in assert009. [Results and limits](schema-rc-readiness/FOLLOWUP78-ADOPTION.md#local-qualification)
+
+## Integer content and repeated type selection - 15 December 2026
+
+The local .77 candidate matches both assert_014 and typeAlternatives_002. The next assertion cases are string equality with a default XPath namespace in assert_011 and two simultaneous rules for customer IDs and plan prices in assert_004. [Results and limits](schema-rc-readiness/FOLLOWUP77-ADOPTION.md#local-qualification)
+
+## Temporal and chapter defaults - 15 December 2026
+
+The local .76 candidate matches both original instances each for cta0014 and cta0009. The next cases to investigate are integer simple content with an asserted attribute in assert_014 and a required global attribute reference in typeAlternatives_002. [Results and limits](schema-rc-readiness/FOLLOWUP76-ADOPTION.md#local-qualification)
+
+## Cast namespaces and integer list assertions - 15 December 2026
+
+The local .75 candidate matches both original instances each for assert-simple003 and assert-simple005. The next cases to investigate are the explicit temporal fallback in cta0014 and inherited chapter selection in cta0009. [Results and limits](schema-rc-readiness/FOLLOWUP75-ADOPTION.md#local-qualification)
+
+## Wildcard fields, string assertions and repeated interleave - 15 December 2026
+
+The local .74 candidate adds seven matches in the 36-instance review. These cover two wildcard key references, three string assertions and both open025 instances. Unprefixed cast targets and integer list uniqueness remain outside this extension. [Results and limits](schema-rc-readiness/FOLLOWUP74-ADOPTION.md#local-qualification)
+
+## Composite keys and scoped references - 15 December 2026
+
+The local .72 candidate matches idH018 and both id044 instances. All eight key reference cases in the selected sample now match. Other selector paths, different reference tuples and general nested choices require separate review. [Results and limits](schema-rc-readiness/FOLLOWUP72-ADOPTION.md#local-qualification)
+
+## String keys and wildcard reference fields - 15 December 2026
+
+Local .71 matches both idconstrdefs00204m instances, idL059 and idL062. Five of eight selected key reference instances now match. The remaining three instances cover composite attribute keys and constraints reused in separate scopes. [Results and limits](schema-rc-readiness/FOLLOWUP71-ADOPTION.md#local-qualification)
+
+## Numeric alternatives on nested attribute records - 15 December 2026
+
+Local .70 matches s3_12ii02 and all eight selected type alternative instances. The remaining seven unsupported instances in the sample all involve key references. [Results and limits](schema-rc-readiness/FOLLOWUP70-ADOPTION.md#local-qualification)
+
+## Conditional assertions on repeated integer records - 15 December 2026
+
+Local .69 matches typeAlternatives_001. Seven of eight selected type alternative instances now match. The remaining eight unsupported instances cover s3_12ii02 and seven key references. [Results and limits](schema-rc-readiness/FOLLOWUP69-ADOPTION.md#local-qualification)
+
+## Unconstrained simple content and floating alternatives - 15 December 2026
+
+Local .68 matches s3_12v04. Six of eight selected type alternative instances now match. The remaining nine unsupported instances cover two type alternatives and seven key references. [Results and limits](schema-rc-readiness/FOLLOWUP68-ADOPTION.md#local-qualification)
+
+## Inline alternatives on repeated records - 15 December 2026
+
+Local .67 matches both cta0008 publication cases. Five of eight selected type alternative instances now match. The remaining ten unsupported instances cover type alternatives and key references. [Results and limits](schema-rc-readiness/FOLLOWUP67-ADOPTION.md#local-qualification)
+
+## Default suffixes on nested integer groups - 15 December 2026
+
+Local .66 matches all eight open content cases in the selected sample. The 12 unsupported instances cover type alternatives and key references. [Results and limits](schema-rc-readiness/FOLLOWUP66-ADOPTION.md#local-qualification)
+
+## Suffix inheritance and nested open content - 15 December 2026
+
+Local .65 matches seven of eight open content cases. The remaining case, s3_4_1ii01, combines an explicit strict suffix with a default lax suffix on nested unordered content. [Results and limits](schema-rc-readiness/FOLLOWUP65-ADOPTION.md#local-qualification)
+
+## Recursive groups, temporal assertions and interleave - 15 December 2026
+
+Local .64 matches all five original instances from over007, assert-simple006 and open008. The frozen selection now has six of six override matches and seven of seven assertion matches. Seventeen cases remain unsupported in other categories. [Results and limits](schema-rc-readiness/FOLLOWUP64-ADOPTION.md#local-qualification)
+
+## Integer comparisons, date attributes and Boolean alternatives - 15 December 2026
+
+Local .63 matches the five original instances from assert_013, over005 and vc_007. Parent comparisons are limited to a single required child with an anonymous integer restriction. The direct built-in integer exclusion remains in force. [Results and limits](schema-rc-readiness/FOLLOWUP63-ADOPTION.md#local-qualification)
+
+## Date overrides, string assertions and float alternatives - 15 December 2026
+
+Local .62 adds date simple type overrides, explicit date constructors on typed dates, two bounded string assertion forms and paired float constructors for type alternatives. Six more cases match in the independent 37-case selection. [Results and limits](schema-rc-readiness/FOLLOWUP62.md)
+
+## Previous .61 regression review - 15 December 2026
+
+The 43 original Delivery 49 cases now run alongside the 35 earlier regression cases. A separate 37-case sample has four matches and 33 unsupported cases. No implementation status changed. [Sample and release review](schema-rc-readiness/FOLLOWUP61.md)
+
+## Mixed content and XML group overrides - 15 December 2026
+
+The original over030 document now matches on both sessions. This completes the independent 43-case sample, including all eleven override instances. Broader XSD 1.1 support and publication remain separate work. [Scope and evidence](schema-rc-readiness/MIXED-GROUP-ADOPTION.md)
+
+## Recursive ID group overrides - 15 December 2026
+
+The two original over008 instances now match on both sessions. The independent sample reaches 42 of 43 matches. The remaining over030 case combines XML imports, group replacement and recursive mixed choices. [Scope and evidence](schema-rc-readiness/RECURSIVE-ID-ADOPTION.md)
+
+## Imported fields on scalar overrides - 15 December 2026
+
+The two original over029 instances now match on both sessions. The independent sample reaches 40 of 43 matches. The over008 pair and over030 remain unsupported during assembly. [Scope and evidence](schema-rc-readiness/IMPORTED-OVERRIDE-ADOPTION.md)
+
+## Identity constraints on repeated rows - 15 December 2026
+
+All seven key reference cases now match across both sessions. The independent sample reaches 38 of 43 matches. The five remaining cases use override with imported components, recursive declarations or model groups. [Scope and evidence](schema-rc-readiness/REPEATED-IDENTITY-ADOPTION.md)
+
+## XML attribute defaults in composed schemas - 15 December 2026
+
+All ten defaultAttributes cases now match across both sessions. The independent sample reaches 36 of 43 matches. Five override cases and two identity constraint cases remain unsupported at assembly. [Scope and evidence](schema-rc-readiness/XML-DEFAULT-ADOPTION.md)
+
+## Versioning metadata on assertion facets - 15 December 2026
+
+The two original vc_001 cases now match on both public sessions. The independent sample reaches 32 of 43 matches. Nine composition cases and two identity constraint cases still stop during assembly. [Scope and evidence](schema-rc-readiness/ASSERTION-METADATA-ADOPTION.md)
+
+## Scalar keys and duration references - 15 December 2026
+
+The independent sample matches 30 of 43 originals. Five of seven key reference cases match. Nested references in addB050 and idZ007 remain unsupported. [Scope and evidence](schema-rc-readiness/SELF-REFERENCE-ADOPTION.md)
+
+## Date assertion facets - 15 December 2026
+
+The independent sample now matches 27 of 43 originals. Three date assertion cases pass. The two versioning cases in the assertion sample remain unsupported. [Scope and evidence](schema-rc-readiness/DATE-ASSERTION-ADOPTION.md)
+
+## Built-in date overrides - 15 December 2026
+
+The independent sample now matches 24 of 43 originals. Six of eleven override cases match. Multiple imports, attribute group replacements and general override graphs remain outside this change. [Scope and evidence](schema-rc-readiness/DATE-OVERRIDE-ADOPTION.md)
+
+## Unbounded sequence assessment - 15 December 2026
+
+Both facades match all four unbounded sequence cases from the independent sample. The sample now has 18 matches and 25 unsupported cases. General unbounded content models remain open. [Scope and evidence](schema-rc-readiness/SEQUENCE-BUDGET-ADOPTION.md)
+
+## Standalone catalog defaults - 15 December 2026
+
+The standalone catalog now resolves local default groups. The independent sample matches 14 of 43 originals, with 29 unsupported. Full coverage remains open. [Scope and evidence](schema-rc-readiness/LOCAL-DEFAULT-ADOPTION.md)
+
+## Schema delivery review - 15 December 2026
+
+The 35-case broader sample now runs as a regression gate. The independent 43-case sample has 10 matches and 33 unsupported cases. XSD 1.1 coverage remains open. [Delivery review](schema-rc-readiness/DELIVERY49.md)
+
+## Mixed lax sequences and nested alternatives - 15 December 2026
+
+The original s3_12v09 invoice now matches on both compilation routes and facades. All 35 selected broader cases match. Full XSD 1.1 conformance and PSVI coverage remain open. [Scope and evidence](schema-rc-readiness/S3-12V09-ADOPTION.md)
+
+## Integer constructor alternatives - 14 December 2026
+
+The original s3_12v07 case now matches through both compilation routes and facades. The remaining broader case is s3_12v09, where a named mixed type contains a lax wildcard. [Scope and evidence](schema-rc-readiness/S3-12V07-ADOPTION.md)
+
+## Finite local type alternatives - 14 December 2026
+
+The original s3_12v01 case matches through both compilation routes and facades. The two remaining broader cases require separate work on simple-content attributes and nested mixed wildcards. [Scope and evidence](schema-rc-readiness/S3-12V01-ADOPTION.md)
+
+## Named sequence skip interleave - 14 December 2026
+
+Both original wild074 instances now match on both facades and compilation routes. The named sequence supports skip interleave with a disjoint namespace or the sole exclusion token `##definedSibling`. [Scope and evidence](schema-rc-readiness/WILD074-SIBLING-ADOPTION.md)
+
+## Required attribute comparison - 14 December 2026
+
+Both original vc008 instances now match their expected validity through direct and closed-catalog compilation. The comparison grammar remains limited to the required attribute and a one-to-six-digit unsigned integer threshold. [Scope and evidence](schema-rc-readiness/VC008-COMPARISON-ADOPTION.md)
+
+## Empty version-availability lists - 14 December 2026
+
+Empty type and facet availability lists now filter correctly on both compilation routes. The original `vc008` pair reaches the retained attribute assertion compiler. [Scope and evidence](schema-rc-readiness/VC008-EMPTY-AVAILABILITY-ADOPTION.md)
+
+## Recursive named extension assertions - 14 December 2026
+
+The original `d4_3_15ii12` fixture now returns Invalid on both compilation routes and assessment facades. The broader sample advances to 28 of 35 matches. [Scope and evidence](schema-rc-readiness/D4-3-15II12-RECURSIVE-ASSERTION-ADOPTION.md)
+
+## Distinct named recursive targets - 14 December 2026
+
+The bounded `d4_3_15ii12` cycle control now assesses distinct named recursive targets through both compilation routes and facades. Recursive extension and the combined assertions on the unchanged original remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DISTINCT-CYCLE-ADOPTION.md)
+
+## Ordered recursive particles with a shared target - 14 December 2026
+
+The bounded ordered cycle control for `d4_3_15ii12` matches through both compilation routes and facades. The original fixture still awaits distinct recursive targets and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-ORDERED-CYCLE-ADOPTION.md)
+
+## Optional unbounded edges in a named cycle - 14 December 2026
+
+The isolated two-type cycle for `d4_3_15ii12` assesses optional unbounded edges on both compilation routes and facades. The original multi-particle fixture and its assertions remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-UNBOUNDED-CYCLE-ADOPTION.md)
+
+## Finite repeated edges in a named cycle - 14 December 2026
+
+The bounded two-type cycle for `d4_3_15ii12` now assesses finite repeated edges on both compilation routes and facades. The unchanged original still awaits unbounded recursive references and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-FINITE-REPEATED-CYCLE-ADOPTION.md)
+
+## Optional singleton cycle between two named types - 14 December 2026
+
+The bounded two-type cycle for `d4_3_15ii12` assesses on both compilation routes and facades. The unchanged original still awaits repeated recursive references and combined assertions. [Scope and evidence](schema-rc-readiness/D4-3-15II12-MUTUAL-SINGLETON-CYCLE-ADOPTION.md)
+
+## Descendant count inherited from a named base - 14 December 2026
+
+The finite inherited-assertion control for `d4_3_15ii12` matches through both compilation routes and facades. The original recursive fixture remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-INHERITED-COUNT-ADOPTION.md)
+
+## Descendant count introduced by a named extension - 14 December 2026
+
+The finite extension-local assertion control for `d4_3_15ii12` matches through both compilation routes and facades. Base assertion inheritance and the original recursive fixture remain open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-EXTENSION-COUNT-ADOPTION.md)
+
+## Descendant assertion scope on a finite nested owner - 14 December 2026
+
+An inline local owner can evaluate both supported descendant count forms independently of sibling owners and the surrounding document. The original recursive assertion case remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-NESTED-OWNER-SCOPE-ADOPTION.md)
+
+## Owner-local descendant count on a finite nested sequence - 14 December 2026
+
+Both absolute and relative descendant counts assess on the finite nested control of `d4_3_15ii12`. The original recursive assertion case remains open. [Scope and evidence](schema-rc-readiness/D4-3-15II12-DESCENDANT-COUNT-ADOPTION.md)
+
+## Named skip-to-lax suffix restriction - 14 December 2026
+
+The original `open024` instance returns Valid on both compilation routes and assessment facades. The broader sample advances to 27 of 35 matches. [Scope and evidence](schema-rc-readiness/OPEN024-SUFFIX-RESTRICTION-ADOPTION.md)
+
+## Unbounded leading particle on a named skip suffix base - 14 December 2026
+
+The isolated original `open024` base sequence with a skip suffix assesses on both compilation routes and facades. The unchanged derived fixture awaits the restriction. [Scope and evidence](schema-rc-readiness/OPEN024-UNBOUNDED-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
+## Explicit skip suffix on a finite named sequence - 13 December 2026
+
+The finite named skip suffix control of `open024` assesses on both compilation routes and facades. The original fixture awaits unbounded leading particle support and the derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-SKIP-SUFFIX-ADOPTION.md)
+
+## Explicit lax suffix on a finite named sequence - 13 December 2026
+
+The finite named lax suffix control of `open024` assesses on both compilation routes and facades. The original fixture awaits the skip base, unbounded leading particle and derived restriction. [Scope and evidence](schema-rc-readiness/OPEN024-FINITE-NAMED-LAX-SUFFIX-ADOPTION.md)
+
+## Source-default lax interleave on a named empty child - 13 December 2026
+
+The unchanged `s3_4_1ii02` instance returns Invalid on both compilation routes and assessment facades. The broader sample advances to 26 of 35 matches. [Scope and evidence](schema-rc-readiness/S3-4-1II02-DEFAULT-INTERLEAVE-ADOPTION.md)
+
+## Explicit lax interleave overlap - 13 December 2026
+
+The bounded explicit overlap control of `s3_4_1ii02` assesses on both compilation routes and facades. The original source-default case still awaits default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-INTERLEAVE-OVERLAP-ADOPTION.md)
+
+## Explicit lax interleave around a named empty child - 13 December 2026
+
+The bounded disjoint explicit control of `s3_4_1ii02` assesses on both compilation routes and facades. The original source-default case still awaits overlap routing and default projection. [Scope and evidence](schema-rc-readiness/S3-4-1II02-EXPLICIT-INTERLEAVE-ADOPTION.md)
+
+## Exact QName exclusion for named lax interleave - 13 December 2026
+
+The original `s3_4_1ii04` invalid instance now returns Invalid on both compilation routes and assessment facades. The explicit exclusion on its named lax interleave owner matches the expanded name before lookup. [Scope and evidence](schema-rc-readiness/S3-4-1II04-OPEN-QNAME-ADOPTION.md)
+
+## Equivalent type tables at a strict wildcard overlap - 13 December 2026
+
+The original `wild082` fixture matches through both compilation routes and assessment facades. The qualified local and global type tables compare at the strict wildcard overlap. [Scope and evidence](schema-rc-readiness/WILD082-ALTERNATIVE-TABLE-ADOPTION.md)
+
+## Typed global strict wildcard dispatch - 13 December 2026
+
+The table-free `wild082` control now dispatches the strict suffix to its original typed global declaration. The original fixture still requires local and global type tables. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-GLOBAL-ADOPTION.md)
+
+## Typed prefix of a strict local wildcard - 13 December 2026
+
+The local candidate qualifies the typed local prefix in the `wild082` control with an implicit-anyType global suffix. With both tables removed, a typed global now reaches the wildcard dispatch refusal. [Scope and evidence](schema-rc-readiness/WILD082-TYPED-PREFIX-ADOPTION.md)
+
+## Strict local wildcard lookup - 13 December 2026
+
+The local candidate qualifies strict `##local` lookup in the implicit-anyType control isolated from `wild082`. The original fixture now reaches the typed-prefix guard. [Scope and evidence](schema-rc-readiness/WILD082-STRICT-LOCAL-ADOPTION.md)
+
+## Shared chapter budget on unbounded references - 13 December 2026
+
+Both original `cta0013` instance outcomes match across both compilation routes and assessment facades. Both source maxima remain unbounded and assessment shares a 16-chapter limit. [Scope and evidence](schema-rc-readiness/CTA0013-UNBOUNDED-ADOPTION.md)
+
+## Inherited chapter alternatives on finite references - 13 December 2026
+
+The local candidate qualifies inherited chapter selection in the finite `cta0013` graph. Both original instance outcomes match when only the reference maxima are bounded. [Scope and evidence](schema-rc-readiness/CTA0013-INHERITANCE-ADOPTION.md)
+
+## Inline chapter alternatives on finite references - 13 December 2026
+
+The local candidate qualifies the two original `cta0013` chapter branch types and explicit `xs:error` default on finite references with ordinary outer attribute uses. The original cases still need inherited selection and both unbounded references. [Scope and evidence](schema-rc-readiness/CTA0013-INLINE-ALTERNATIVE-ADOPTION.md)
+
+## Unbounded temporal event reference - 13 December 2026
+
+Both original `cta0015` instances match through both compilation routes and assessment facades. The unbounded event reference retains its declared maximum and uses the existing 16-event assessment budget. [Scope and evidence](schema-rc-readiness/CTA0015-UNBOUNDED-ADOPTION.md)
+
+## Inherited temporal alternatives on finite references - 12 December 2026
+
+The local candidate qualifies inheritance and temporal type selection for the finite `cta0015` reference chain. The unchanged unbounded schema still requires occurrence admission. [Scope and evidence](schema-rc-readiness/CTA0015-INHERITANCE-ADOPTION.md)
+
+## Implicit attribute types on temporal reference owners - 12 December 2026
+
+The local candidate qualifies omitted attribute types on the isolated finite `cta0015` reference owners. The original cases still require inheritable uses, alternative selection and the unbounded reference. [Scope and evidence](schema-rc-readiness/CTA0015-IMPLICIT-ATTRIBUTE-ADOPTION.md)
+
+## Unbounded named anyType restriction - 12 December 2026
+
+The local candidate admits the unchanged `d4_3_15v10` fixture through both compilation routes and assessment facades. The unbounded maximum is preserved in the named restriction check. [Scope and evidence](schema-rc-readiness/D4-3-15V10-UNBOUNDED-ADOPTION.md)
+
+## Finite named restriction and inherited assertions - 12 December 2026
+
+The local candidate covers the finite named restriction isolated from `d4_3_15v10`. Base and derived assertions were exercised independently, including failure of the inherited assertion when the derived assertion passes. [Scope and evidence](schema-rc-readiness/D4-3-15V10-FINITE-ADOPTION.md)
+
+## Bounded inner-owner assertions - 12 December 2026
+
+The local candidate covers both original `assert005` instances on both facades and compilation routes. The two expression forms were qualified independently before replaying the combined schema. [Scope and evidence](schema-rc-readiness/ASSERT005-ASSERTION-ADOPTION.md)
+
+## Implicit inner attributes and bounded outer repetition - 12 December 2026
+
+The local candidate qualifies the implicit attributes and both outer repetition forms used to isolate `assert005`. The two original fixtures still require the assertion forms. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-ATTRIBUTES-OUTER-ADOPTION.md)
+
+## Finite singleton inner sequence - 12 December 2026
+
+The local candidate qualifies the inner compositor used by `assert005`. The two original instances still require implicit attributes, the outer repeated reference and the assertion forms. [Scope and evidence](schema-rc-readiness/ASSERT005-INNER-SEQUENCE-ADOPTION.md)
+
+## Inline date restriction and assertion - 12 December 2026
+
+The local candidate covers `assert016` on both native facades through direct and closed-catalog compilation. The singleton restriction, repeated reference and assertion context were exercised independently. [Scope and evidence](schema-rc-readiness/ASSERT016-ADOPTION.md)
+
+## Bounded empty-owner attribute assertion - 12 December 2026
+
+The local candidate covers `assert012` through direct and closed-catalog compilation on both native facades. The implicit attribute pair and integer division assertion use the bounded profile recorded in the adoption. [Scope and evidence](schema-rc-readiness/ASSERT012-ADOPTION.md)
+
+## Inline date simple content - 12 December 2026
+
+The local candidate covers `open016` on both native facades through direct and closed-catalog compilation. It retains date validation and binds the original implicit attribute without projecting an element wildcard onto simple content. [Scope and evidence](schema-rc-readiness/OPEN016-ADOPTION.md)
+
+## Document-default lax interleave - 12 December 2026
+
+The local candidate covers `open006` through direct and closed-catalog compilation on both native facades. The slice reuses existing bounded inline sequence interleave assessment. [Scope and evidence](schema-rc-readiness/OPEN006-ADOPTION.md)
+
+## Inline all-group lax suffix - 12 December 2026
+
+The local candidate covers `open009` with bounded per-member counts and source-document default projection. Both facades accept the original positive instance and reject the original negative instance on direct and closed-catalog compilation. [Scope and evidence](schema-rc-readiness/OPEN009-ADOPTION.md)
+
+## Inline lax suffix open content - 11 December 2026
+
+The local candidate covers `open001` in the bounded native open-content profile. Both facades accept the original positive case and reject the original negative case. Default suffix over `all` remains a separate follow-up. [Scope and evidence](schema-rc-readiness/INLINE-LAX-SUFFIX-ADOPTION.md)
+
 ## Suffix instance-type refusal ordering - 28 November 2026
 
 Development 0.54 qualifies correct Unsupported classification for excluded suffix xsi:type before global declaration lookup. All 31,387 source tests (2,226 internal / 29,161 public) and 29,161 overlapping exact-package checks pass. All 31,378 prior names and original fixture bytes remain. 3 authored contracts through both facades plus 3 native proofs add 9 checks. Historical reconciliations: 0 public / 0 internal assertions. Pilot: 21 matches; structural: 75 matches / 54 Unsupported; datatype: 584 matches / 14 Unsupported; zero errors. API 55/663 and nine signed Core 1.86.0 payloads are unchanged. Unpublished; full XSD 1.1, PSVI and C45 acceptance remain pending. [Scope and evidence](suffix-instance-type-refusal/README.md). Earlier entries remain historical.
@@ -418,7 +790,7 @@ The transition does not implement the proposed core session API, change frozen W
 
 The 3 November [O1/O2 versioned responses](core-disposition-responses/2026-11-03-v2/README.md) are scoped historical design acceptance, not proof of current native adapter/runtime delivery. Their original source/proposal hashes and the unsigned [confirmation drafts](core-disposition-inbox/2026-11-03/README.md) remain unchanged. The published Core 1.81.2 release and its budget deferral do not complete Schema's native provider/session or performance requirements. See [history](DEVELOPMENT_HISTORY.md).
 
-*Last updated: 2026-12-09*
+*Last updated: 2026-12-16*
 
 REQ-009 remains In Progress. The bounded catalog self-restriction admits the original attZ001 case through both native facades. [Scope and replay](schema-rc-readiness/REDEFINE-PROHIBITED-ATTRIBUTE-ADOPTION.md)
 

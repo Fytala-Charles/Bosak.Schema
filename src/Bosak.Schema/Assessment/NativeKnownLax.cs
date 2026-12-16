@@ -19,6 +19,7 @@
 //                      | Charles Korthout | 0.24  | 05-12-2026     | Use the qualified root plan depth when checking lax input.                               |
 //                      | Charles Korthout | 0.25  | 09-12-2026     | Refuse lax lookup beyond the projected foreign declaration.                              |
 //                      | Charles Korthout | 0.26  | 10-12-2026     | Reuse lax child assessment for a bounded nested wildcard sequence.                        |
+//                      | Charles Korthout | 0.27  | 15-12-2026     | Bound required skip values by the subtree ceiling and retain the lax value budget.       |
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
 using System.Xml.Linq;
@@ -38,14 +39,17 @@ internal sealed partial class NativeDecimalSchema
         }
     }
 
-    private static void CheckKnownLaxValues(NativeAssessedDocument document, CancellationToken token)
+    private void CheckKnownLaxValues(NativeAssessedDocument document, CancellationToken token)
     {
+        // A required skip owner contributes no typed value. Its descendants are bounded by the element budget.
+        var limit = roots.TryGetValue(document.Elements[0].ExpandedName, out var owner) && owner.requiredSkip is not null
+            ? 63 : ScalarSequenceOccurrenceLimit;
         var values = 0;
         foreach (var state in document.Elements)
         {
             token.ThrowIfCancellationRequested();
             if (!state.GoverningType.HasNoTypedValue && !state.GoverningType.EmptyContent)
-                Require(++values <= 16, "Dynamic lax value-state capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Require(++values <= limit, "Dynamic lax value-state capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
         }
     }
 

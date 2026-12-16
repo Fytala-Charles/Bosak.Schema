@@ -1,0 +1,362 @@
+[
+  {
+    "id": "assertion/d4_3_15v10/original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-both/direct",
+    "stage": "finite-both",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "present-child",
+        "instance": "<root attr=\"present\"><baseElement/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "absent-child",
+        "instance": "<root attr=\"absent\"><baseElement/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-no-assertions/direct",
+    "stage": "finite-no-assertions",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-base-only/direct",
+    "stage": "finite-base-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-attr",
+        "instance": "<root attr=\"\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-derived-only/direct",
+    "stage": "finite-derived-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "present-child",
+        "instance": "<root attr=\"present\"><baseElement/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-inherited-count/direct",
+    "stage": "finite-inherited-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"count(./baseElement) eq 0\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-derived-count/direct",
+    "stage": "finite-derived-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"count(./baseElement) eq 0\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "assertion/d4_3_15v10/original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-both/catalog",
+    "stage": "finite-both",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "present-child",
+        "instance": "<root attr=\"present\"><baseElement/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "absent-child",
+        "instance": "<root attr=\"absent\"><baseElement/></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-no-assertions/catalog",
+    "stage": "finite-no-assertions",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-base-only/catalog",
+    "stage": "finite-base-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        \n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-attr",
+        "instance": "<root attr=\"\"/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-derived-only/catalog",
+    "stage": "finite-derived-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"(@attr = 'present' and count(./baseElement) eq 0)\n                       or (@attr = 'absent')\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "present-child",
+        "instance": "<root attr=\"present\"><baseElement/></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-inherited-count/catalog",
+    "stage": "finite-inherited-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    <xs:assert test=\"@attr\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"count(./baseElement) eq 0\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "assertion/d4_3_15v10/finite-derived-count/catalog",
+    "stage": "finite-derived-count",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/ibmData/valid/D4_3_15/d4_3_15v10.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n\n  <xs:complexType name=\"baseType\">\n    <xs:sequence>\n      <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n    </xs:sequence>\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n    \n  </xs:complexType>\n\n  <xs:complexType name=\"derivedType\">\n    <xs:complexContent>\n      <xs:restriction base=\"baseType\">\n        <xs:sequence>\n          <xs:element name=\"baseElement\" minOccurs=\"0\" maxOccurs=\"4\"/>\n        </xs:sequence>\n        <xs:attribute name=\"attr\" type=\"xs:string\"/>\n        <xs:assert test=\"count(./baseElement) eq 0\"/>\n     </xs:restriction>\n   </xs:complexContent>\n </xs:complexType>\n\n <xs:element name=\"root\" type=\"derivedType\"/>\n \n</xs:schema> \n\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type, both 'derivedType' and of base type must succeed\n-->"
+    },
+    "cases": [
+      {
+        "id": "assertion/d4_3_15v10/d4_3_15v10i",
+        "instance": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:noNamespaceSchemaLocation=\"d4_3_15v10.xsd\"\n\tattr=\"present\">\t\n</root>\n\n\n<!-- \n\tTest Case Type: valid test (Datatype/facet section 4.3.15) \t\n\tfacet Type \t  : Assertions\n\tDescription   : assertions on derived complex type\n-->",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "missing-attr",
+        "instance": "<root/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

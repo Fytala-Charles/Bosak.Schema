@@ -1,0 +1,434 @@
+[
+  {
+    "id": "original/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "original/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": true,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "count-only/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "count-only/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "preceding-only/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "preceding-only/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "without-assertions/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-four",
+        "instance": "<inner x='1'><a><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-five",
+        "instance": "<inner x='1'><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-before-nonempty",
+        "instance": "<inner x='1'><a/><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "trailing-empty",
+        "instance": "<inner x='1'><a><b/></a><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "single-empty",
+        "instance": "<inner x='1'><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "no-a",
+        "instance": "<inner x='1'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "preceding-outside-owner",
+        "instance": "<outer><inner x='1'><a/></inner><inner x='2'><a><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-reset",
+        "instance": "<outer><inner x='1'><a><b/><b/><b/></a></inner><inner x='2'><a><b/><b/><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "both-fail",
+        "instance": "<inner x='1'><a/><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "without-assertions/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       \n       \n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "Assert/assert005/assert005.n1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n  <inner x=\"205\" y=\"204\"><a/><a/></inner>  \n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "Assert/assert005/assert005.v1.xml",
+        "instance": "<outer>\n  <inner x=\"205\" y=\"204\"><a><b/></a><a><b/></a></inner>\n  <inner x=\"205\" y=\"204\"><a/></inner>\n</outer>  ",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-four",
+        "instance": "<inner x='1'><a><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-five",
+        "instance": "<inner x='1'><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-before-nonempty",
+        "instance": "<inner x='1'><a/><a><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "trailing-empty",
+        "instance": "<inner x='1'><a><b/></a><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "single-empty",
+        "instance": "<inner x='1'><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "no-a",
+        "instance": "<inner x='1'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "preceding-outside-owner",
+        "instance": "<outer><inner x='1'><a/></inner><inner x='2'><a><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-reset",
+        "instance": "<outer><inner x='1'><a><b/><b/><b/></a></inner><inner x='2'><a><b/><b/><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "both-fail",
+        "instance": "<inner x='1'><a/><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  },
+  {
+    "id": "combined-authored/direct",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "count-four",
+        "instance": "<inner x='1'><a><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-five",
+        "instance": "<inner x='1'><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-before-nonempty",
+        "instance": "<inner x='1'><a/><a><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "trailing-empty",
+        "instance": "<inner x='1'><a><b/></a><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "single-empty",
+        "instance": "<inner x='1'><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "no-a",
+        "instance": "<inner x='1'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "preceding-outside-owner",
+        "instance": "<outer><inner x='1'><a/></inner><inner x='2'><a><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-reset",
+        "instance": "<outer><inner x='1'><a><b/><b/><b/></a></inner><inner x='2'><a><b/><b/><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "both-fail",
+        "instance": "<inner x='1'><a/><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": true
+  },
+  {
+    "id": "combined-authored/catalog",
+    "stage": "post-beta11-closed-catalog",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Assert/assert005.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n\n  <xs:element name=\"outer\">\n    <xs:complexType>\n      <xs:sequence maxOccurs=\"unbounded\">\n        <xs:element ref=\"inner\"/>\n      </xs:sequence>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"inner\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"a\" minOccurs=\"0\" maxOccurs=\"4\">\n           <xs:complexType>\n               <xs:sequence minOccurs=\"0\" maxOccurs=\"4\">\n                 <xs:element name=\"b\"/>\n               </xs:sequence>\n           </xs:complexType>\n         </xs:element>\n       </xs:sequence>       \n       <xs:attribute name=\"x\" use=\"required\"/>\n       <xs:attribute name=\"y\" use=\"optional\"/>      \n       <xs:assert test=\"count(.//b) le 4\"/>\n       <xs:assert test=\"not(a[preceding::a[not(b)]])\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "count-four",
+        "instance": "<inner x='1'><a><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-five",
+        "instance": "<inner x='1'><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "empty-before-nonempty",
+        "instance": "<inner x='1'><a/><a><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "trailing-empty",
+        "instance": "<inner x='1'><a><b/></a><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "single-empty",
+        "instance": "<inner x='1'><a/></inner>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "no-a",
+        "instance": "<inner x='1'/>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "preceding-outside-owner",
+        "instance": "<outer><inner x='1'><a/></inner><inner x='2'><a><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "count-reset",
+        "instance": "<outer><inner x='1'><a><b/><b/><b/></a></inner><inner x='2'><a><b/><b/><b/></a></inner></outer>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "both-fail",
+        "instance": "<inner x='1'><a/><a><b/><b/><b/></a><a><b/><b/></a></inner>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ],
+    "rootOnly": false
+  }
+]

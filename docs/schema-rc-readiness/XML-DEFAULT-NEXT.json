@@ -1,0 +1,270 @@
+[
+  {
+    "id": "Override/over029/element-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  <xs:import namespace=\"http://datypic.com/spc\" schemaLocation=\"over029a.xsd\"/>\n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        <xs:element ref=\"spc:giftWrap\" minOccurs=\"0\"/>\n      </xs:sequence>\n      \n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns=\"http://datypic.com/spc\"\n           targetNamespace=\"http://datypic.com/spc\">\n  <xs:element name=\"giftWrap\" type=\"xs:string\"/>\n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/element-only/Override/over029/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/element-only/Override/over029/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over029/attribute-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:spc=\"http://datypic.com/spc\"\n           xmlns=\"http://datypic.com/ord\"\n           targetNamespace=\"http://datypic.com/ord\"\n           elementFormDefault=\"qualified\">\n  <xs:import namespace=\"http://datypic.com/spc\" schemaLocation=\"over029a.xsd\"/>\n  \n    <xs:complexType name=\"ProductType\">\n      <xs:sequence>\n        <xs:element name=\"number\" type=\"xs:integer\"/>\n        <xs:element name=\"name\" type=\"xs:string\"/>\n        <xs:element name=\"size\" type=\"xs:integer\" minOccurs=\"0\"/>\n        \n      </xs:sequence>\n      <xs:attribute ref=\"spc:points\"/>\n    </xs:complexType>\n  \n    <xs:complexType name=\"OrderType\">\n      <xs:sequence>\n        <xs:element name=\"product\" type=\"ProductType\"/>\n      </xs:sequence>\n    </xs:complexType>\n    <xs:element name=\"order\" type=\"OrderType\"/>\n</xs:schema>",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over029a.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns=\"http://datypic.com/spc\"\n           targetNamespace=\"http://datypic.com/spc\">\n  \n  <xs:attribute name=\"points\" type=\"xs:nonNegativeInteger\"/>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/attribute-only/Override/over029/over029.n01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n  </product>\n</order>"
+      },
+      {
+        "id": "authored/attribute-only/Override/over029/over029.v01.xml",
+        "instance": "<order xmlns=\"http://datypic.com/ord\"\n       xmlns:spc=\"http://datypic.com/spc\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xsi:schemaLocation=\"http://datypic.com/ord newsch3.xsd\">\n  <product spc:points=\"100\">\n    <number>557</number>\n    <name>Short-Sleeved Linen Blouse</name>\n    <size>10</size>\n    <spc:giftWrap>ADULT BDAY</spc:giftWrap>\n  </product>\n</order>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over008/local-group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n      <xs:attributeGroup name=\"g\">\n        <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n        <xs:anyAttribute namespace=\"##other\" processContents=\"lax\"/>\n      </xs:attributeGroup> \n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       <xs:attributeGroup ref=\"g\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/local-group/Override/over008/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/local-group/Override/over008/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over008/no-wildcard",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n      <xs:attributeGroup name=\"g\">\n        <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n        \n      </xs:attributeGroup> \n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       <xs:attributeGroup ref=\"g\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-wildcard/Override/over008/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/no-wildcard/Override/over008/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over008/inline-id",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n       \n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         <xs:element ref=\"section\" minOccurs=\"0\" maxOccurs=\"unbounded\"/>\n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/inline-id/Override/over008/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/inline-id/Override/over008/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over008/no-recursion",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over008.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" attributeFormDefault=\"unqualified\">\n  \n       \n  \n  \n  <xs:element name=\"section\">\n    <xs:complexType>\n       <xs:sequence>\n         <xs:element name=\"head\" type=\"xs:string\"/>\n         \n       </xs:sequence> \n       <xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\"/>\n       <xs:attribute name=\"nr\" type=\"xs:decimal\" use=\"required\"/>\n     </xs:complexType>\n  </xs:element>  \n  \n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-recursion/Override/over008/over008.n01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"b\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      },
+      {
+        "id": "authored/no-recursion/Override/over008/over008.v01.xml",
+        "instance": "<section nr=\"1\" id=\"a\">\n <head>Intro</head>\n <section nr=\"1.1\" id=\"b\">\n   <head>Bumph</head>\n </section>\n <section nr=\"1.2\" id=\"c\" xml:space=\"preserve\" >\n   <head>More Bumph</head>\n </section>\n</section>"
+      }
+    ]
+  },
+  {
+    "id": "Override/over030/local-group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  <xs:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"over030b.xsd\"/>\n\n  <xs:attributeGroup name=\"common.attributes\">\n    <xs:attribute ref=\"xml:id\"/>\n    \n    <xs:attribute ref=\"xml:base\"/>\n  </xs:attributeGroup>\n\n  <xs:group name=\"all.inlines\">\n    <xs:choice>\n      <xs:group ref=\"ex:ubiq.inlines\"/>\n      <xs:group ref=\"ex:general.inlines\"/>\n      <xs:group ref=\"ex:domain.inlines\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"ubiq.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:phrase\"/>\n      <xs:element ref=\"ex:superscript\"/>\n      <xs:element ref=\"ex:subscript\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"general.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:abbrev\"/>\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"domain.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:property\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"all.blocks\">\n    <xs:choice>\n      <xs:group ref=\"ex:para.blocks\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:p\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"non-para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:blockquote\"/>\n    </xs:choice>\n  </xs:group>\n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:group ref=\"ex:all.blocks\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030b.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"http://www.w3.org/XML/1998/namespace\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:docbook=\"http://docbook.org/ns/docbook\">\n  <xs:attribute name=\"id\" type=\"xs:ID\"/>\n  <xs:attribute name=\"lang\"/>\n  <xs:attribute name=\"base\"/>\n  <xs:attribute name=\"space\">\n    <xs:simpleType>\n      <xs:restriction base=\"xs:token\">\n        <xs:enumeration value=\"preserve\"/>\n      </xs:restriction>\n    </xs:simpleType>\n  </xs:attribute>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/local-group/Override/over030/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  },
+  {
+    "id": "Override/over030/target-only",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n           xmlns:ex=\"http://example.org/ns/document\"\n           elementFormDefault=\"qualified\"\n           targetNamespace=\"http://example.org/ns/document\">\n\n  <xs:annotation>\n    <xs:documentation>whatever</xs:documentation>\n  </xs:annotation>\n\n  <xs:import namespace=\"http://www.w3.org/XML/1998/namespace\" schemaLocation=\"over030b.xsd\"/>\n\n  <xs:attributeGroup name=\"common.attributes\">\n    <xs:attribute ref=\"xml:id\"/>\n    <xs:attribute ref=\"xml:lang\"/>\n    <xs:attribute ref=\"xml:base\"/>\n  </xs:attributeGroup>\n\n  <xs:group name=\"all.inlines\">\n    <xs:choice>\n      <xs:group ref=\"ex:ubiq.inlines\"/>\n      <xs:group ref=\"ex:general.inlines\"/>\n      <xs:group ref=\"ex:domain.inlines\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"ubiq.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:phrase\"/>\n      <xs:element ref=\"ex:superscript\"/>\n      <xs:element ref=\"ex:subscript\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"general.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:abbrev\"/>\n      <xs:element ref=\"ex:emphasis\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"domain.inlines\">\n    <xs:choice>\n      <xs:element ref=\"ex:property\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"all.blocks\">\n    <xs:choice>\n      <xs:group ref=\"ex:para.blocks\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:p\"/>\n    </xs:choice>\n  </xs:group>\n\n  <xs:group name=\"non-para.blocks\">\n    <xs:choice>\n      <xs:element ref=\"ex:blockquote\"/>\n    </xs:choice>\n  </xs:group>\n\n  <!-- ============================================================ -->\n\n  <xs:complexType name=\"inline.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <xs:complexType name=\"para.type\" mixed=\"true\">\n    <xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\">\n      <xs:group ref=\"ex:all.inlines\"/>\n      <xs:group ref=\"ex:non-para.blocks\"/>\n    </xs:choice>\n    <xs:attribute name=\"role\"/>\n    <xs:attributeGroup ref=\"ex:common.attributes\"/>\n  </xs:complexType>\n\n  <!-- ============================================================ -->\n\n  <xs:element name=\"doc\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\"/>\n        <xs:element ref=\"ex:xsdextra\" minOccurs=\"0\" maxOccurs=\"1\"/>\n        <xs:group ref=\"ex:all.blocks\" maxOccurs=\"unbounded\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"xsdextra\">\n    <xs:complexType>\n      <xs:complexContent>\n        <xs:restriction base=\"xs:anyType\"/>\n      </xs:complexContent>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"title\" type=\"ex:inline.type\"/>\n  <xs:element name=\"p\" type=\"ex:para.type\"/>\n\n  <xs:element name=\"blockquote\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element ref=\"ex:title\" minOccurs=\"0\"/>\n        <xs:element ref=\"ex:p\"/>\n      </xs:sequence>\n      <xs:attribute name=\"role\"/>\n      <xs:attributeGroup ref=\"ex:common.attributes\"/>\n    </xs:complexType>\n  </xs:element>\n\n  <xs:element name=\"phrase\" type=\"ex:inline.type\"/>\n  <xs:element name=\"emphasis\" type=\"ex:inline.type\"/>\n  <xs:element name=\"superscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"subscript\" type=\"ex:inline.type\"/>\n  <xs:element name=\"abbrev\" type=\"ex:inline.type\"/>\n  <xs:element name=\"property\" type=\"ex:inline.type\"/>\n</xs:schema>\n",
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Override/over030b.xsd": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"http://www.w3.org/XML/1998/namespace\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:docbook=\"http://docbook.org/ns/docbook\">\n  <xs:attribute name=\"id\" type=\"xs:ID\"/>\n  <xs:attribute name=\"lang\"/>\n  <xs:attribute name=\"base\"/>\n  <xs:attribute name=\"space\">\n    <xs:simpleType>\n      <xs:restriction base=\"xs:token\">\n        <xs:enumeration value=\"preserve\"/>\n      </xs:restriction>\n    </xs:simpleType>\n  </xs:attribute>\n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/target-only/Override/over030/over030.v01.xml",
+        "instance": "<doc xmlns=\"http://example.org/ns/document\">\n<title>Document Title</title>\n<p>This is some <emphasis>text</emphasis>.</p>\n</doc>\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050/no-reference",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     \r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  <xs:key name=\"pNumKey\">\r\n   <xs:selector xpath=\"r:B/r:part\"/>\r\n   <xs:field xpath=\"@key-number\"/>\r\n  </xs:key>\r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-reference/MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050/no-key",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     <xs:keyref name=\"dummy\" refer=\"r:pNumKey\">\r\n      <xs:selector xpath=\"r:part\"/>\r\n      <xs:field xpath=\"@ref-number\"/>\r\n     </xs:keyref>\r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  \r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-key/MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050/no-tables",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\" maxOccurs=\"10\">\r\n     \r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\" maxOccurs=\"10\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  \r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" maxOccurs=\"unbounded\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/no-tables/MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-Additional2006-07-15/addB050/single-use",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/additional/test72232_2.xsd": "<xs:schema \r\n        xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\r\n\ttargetNamespace=\"foo\"\r\n        xmlns:r=\"foo\"\r\n        elementFormDefault=\"qualified\">\r\n\r\n <xs:element name=\"root\">\r\n  <xs:complexType>\r\n   <xs:sequence>\r\n    <xs:element name=\"A\" type=\"r:A\">\r\n     \r\n    </xs:element>\r\n\r\n    <xs:element name=\"B\" type=\"r:B\"/>\r\n   </xs:sequence>\r\n  </xs:complexType>\r\n\r\n  \r\n\r\n  </xs:element>\r\n\r\n <xs:complexType name=\"A\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\" minOccurs=\"0\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"ref-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n <xs:complexType name=\"B\">\r\n  <xs:sequence>\r\n   <xs:element name=\"part\">\r\n    <xs:complexType>\r\n     <xs:simpleContent>\r\n      <xs:extension base=\"xs:string\">\r\n       <xs:attribute name=\"key-number\" type=\"xs:integer\"/>\r\n      </xs:extension>\r\n     </xs:simpleContent>\r\n    </xs:complexType>\r\n   </xs:element>\r\n  </xs:sequence>\r\n </xs:complexType>\r\n\r\n</xs:schema>\r\n"
+    },
+    "cases": [
+      {
+        "id": "authored/single-use/MS-Additional2006-07-15/addB050/addB050.i",
+        "instance": "<root xmlns=\"foo\"\r\n   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n   xsi:schemaLocation=\"foo test72232_2.xsd\"\r\n>\r\n  <A/>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n  </A>\r\n  <A>\r\n    <!-- if the ref-number is not equal to one of the key-number, the validation will give error -->\r\n    <part ref-number=\"1\"/>\r\n    <part ref-number=\"2\"/>\r\n    <part ref-number=\"3\"/>\r\n    <part ref-number=\"4\"/>\r\n  </A>\r\n\r\n  <B>\r\n    <part key-number=\"1\"/>\r\n    <part key-number=\"2\"/>\r\n    <part key-number=\"3\"/>\r\n  </B>\r\n\r\n</root>\r\n\t\r\n"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-id",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\" msdata:IsDataSet=\"true\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-id/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-metadata",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\".//t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\".//t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-metadata/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/direct-child",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    <xs:unique name=\"Constraint1\">\r\n      <xs:selector xpath=\"t1\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:unique>\r\n    <xs:keyref name=\"t1t2\" refer=\"Constraint1\">\r\n      <xs:selector xpath=\"t2\" />\r\n      <xs:field xpath=\"Id\" />\r\n    </xs:keyref>\r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/direct-child/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  },
+  {
+    "id": "MS-IdentityConstraint2006-07-15/idZ007/no-tables",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/msData/identityConstraint/idZ007.xsd": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<xs:schema xmlns=\"\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:msdata=\"urn:schemas-microsoft-com:xml-msdata\">\r\n  <xs:element name=\"NewDataSet\">\r\n    <xs:complexType>\r\n      <xs:choice maxOccurs=\"unbounded\">\r\n        <xs:element name=\"t1\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n        <xs:element name=\"t2\">\r\n          <xs:complexType>\r\n            <xs:sequence>\r\n              <xs:element name=\"Id\" minOccurs=\"0\">\r\n                <xs:simpleType>\r\n                  <xs:restriction base=\"xs:string\">\r\n                    <xs:maxLength value=\"5\" />\r\n                  </xs:restriction>\r\n                </xs:simpleType>\r\n              </xs:element>\r\n            </xs:sequence>\r\n          </xs:complexType>\r\n        </xs:element>\r\n      </xs:choice>\r\n    </xs:complexType>\r\n    \r\n  </xs:element>\r\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/no-tables/MS-IdentityConstraint2006-07-15/idZ007/idZ007.v",
+        "instance": "<?xml version=\"1.0\" standalone=\"yes\"?>\r\n<NewDataSet xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"idZ007.xsd\">\r\n  <t1>\r\n    <Id>foo</Id>\r\n  </t1>\r\n  <t2>\r\n    <Id>foo</Id>\r\n  </t2>\r\n</NewDataSet>"
+      }
+    ]
+  }
+]

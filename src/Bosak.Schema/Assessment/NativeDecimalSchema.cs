@@ -156,6 +156,32 @@
 //                      | Charles Korthout | 1.115 | 09-12-2026     | Read private namespace metadata for the bounded foreign global element.                   |
 //                      | Charles Korthout | 1.116 | 09-12-2026     | Accept private foreign element metadata for the reciprocal import.                        |
 //                      | Charles Korthout | 1.117 | 10-12-2026     | Apply the scoped six-level input bound for a nested lax sequence.                          |
+//                      | Charles Korthout | 1.118 | 12-12-2026     | Bind one implicit optional attribute on a sole inline date extension.                   |
+//                      | Charles Korthout | 1.119 | 12-12-2026     | Bind required and optional implicit attributes on a bounded empty owner.                 |
+//                      | Charles Korthout | 1.120 | 12-12-2026     | Compile one integer division assertion on the bounded implicit pair.                     |
+//                      | Charles Korthout | 1.121 | 12-12-2026     | Preserve inheritable flags on the admitted local attribute uses.                         |
+//                      | Charles Korthout | 1.122 | 13-12-2026     | Assess a directly validated chapter with its selected inline type.                       |
+//                      | Charles Korthout | 1.123 | 13-12-2026     | Assess a directly validated lexical table with its selected named restriction.           |
+//                      | Charles Korthout | 1.124 | 14-12-2026     | Route the implicit attribute pair to the numeric assertion compiler.                     |
+//                      | Charles Korthout | 1.125 | 14-12-2026     | Bind explicit anySimpleType uses on guarded local alternative owners.                    |
+//                      | Charles Korthout | 1.126 | 15-12-2026     | Initialize date assertion context once per assessment.                                   |
+//                      | Charles Korthout | 1.127 | 15-12-2026     | Keep scalar key references scoped to the current assessed subtree.                       |
+//                      | Charles Korthout | 1.128 | 15-12-2026     | Project partially validated mixed XML attribute owners after strict validation.          |
+//                      | Charles Korthout | 1.129 | 15-12-2026     | Compile bounded repeated identity owners and check typed fields before publication.      |
+//                      | Charles Korthout | 1.130 | 15-12-2026     | Preserve imported namespaces on global attribute declarations.                           |
+//                      | Charles Korthout | 1.131 | 15-12-2026     | Separate a recursive group wildcard before ordinary ID use compilation.                  |
+//                      | Charles Korthout | 1.132 | 15-12-2026     | Compile XML group catalogs and enforce assessment limits on recursive references.        |
+//                      | Charles Korthout | 1.133 | 15-12-2026     | Compare exact integer children and assess Boolean-selected positive integer extensions.  |
+//                      | Charles Korthout | 1.134 | 15-12-2026     | Project unconstrained anySimpleType text and compile string selector extensions.         |
+//                      | Charles Korthout | 1.135 | 15-12-2026     | Compile a local int attribute or a required global string use on named int content.      |
+//                      | Charles Korthout | 1.136 | 15-12-2026     | Bind direct string operands and singleton integer comparisons for finite sequences.      |
+//                      | Charles Korthout | 1.137 | 15-12-2026     | Route required skip sequences through bounded subtree assessment.                        |
+//                      | Charles Korthout | 1.138 | 15-12-2026     | Bind optional attribute assertions and compare dates using the assessment episode.       |
+//                      | Charles Korthout | 1.139 | 15-12-2026     | Admit paired anySimpleType selectors on a standalone named string extension.             |
+//                      | Charles Korthout | 1.140 | 15-12-2026     | Share the episode date across attribute assertions and date facets.                     |
+//                      | Charles Korthout | 1.141 | 15-12-2026     | Assess temporal alternatives at document roots.                                         |
+//                      | Charles Korthout | 1.142 | 16-12-2026     | Retain the inheritable flag on admitted global attribute references.                    |
+//                      | Charles Korthout | 1.143 | 16-12-2026     | Initialize specialized regular expressions on first use.                                |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -174,6 +200,8 @@ internal sealed partial class NativeDecimalSchema
     private static readonly UTF8Encoding Utf8 = new(false, true);
     private static readonly Regex DecimalLexical = new(@"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
     private readonly ImmutableArray<NativeDecimalAssertion> assertions;
+    private XName? currentDateAttribute { get; init; }
+    private XName? presenceAttribute { get; init; }
     private readonly NativeNumericLimits limits;
 
     private readonly NativeDeclaration? primaryRoot;
@@ -199,7 +227,7 @@ internal sealed partial class NativeDecimalSchema
     internal bool HasStrictAttributeWildcards { get; private set; }
     internal NativeStrictAttributeWildcard? CompiledAttributeWildcard { get; init; }
     internal NativeStrictAttributeWildcard? SequenceAttributeWildcard => CompiledAttributeWildcard;
-    internal NativeStrictAttributeWildcard? AttributeWildcard => CompiledAttributeWildcard ?? Root.Type.AttributeWildcard;
+    internal NativeStrictAttributeWildcard? AttributeWildcard => xmlRootDefault ?? CompiledAttributeWildcard ?? Root.Type.AttributeWildcard;
     private int? maxStringCharacters;
     internal NativeDeclaration Root => primaryRoot ?? throw new InvalidOperationException("The schema has no root declaration.");
     internal ImmutableArray<NativeDeclaration> Children { get; }
@@ -227,6 +255,7 @@ internal sealed partial class NativeDecimalSchema
             var mixedProfile = maxStringCharacters is not null;
             if (mixedProfile) PrepareConditionalInclusion(root, cancellationToken);
             if (mixedProfile) PrepareSchemaAnnotations(root, cancellationToken);
+            if (mixedProfile) PrepareRepeatedChoiceMetadata(root);
             if (mixedProfile) root.AddAnnotation(new NativeValueConstraintCompilation(limits, maxStringCharacters!.Value, cancellationToken));
             if (mixedProfile)
             {
@@ -250,7 +279,7 @@ internal sealed partial class NativeDecimalSchema
                 foreach (var entry in importedTypeNamespaces)
                 {
                     Require(entry.Key >= 0 && entry.Key < globals.Count && (globals[entry.Key].Name == Xs + "simpleType" || globals[entry.Key].Name == Xs + "complexType" ||
-                        globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "element"), "Invalid private imported-component projection.");
+                        globals[entry.Key].Name == Xs + "attributeGroup" || globals[entry.Key].Name == Xs + "attribute" || globals[entry.Key].Name == Xs + "element"), "Invalid private imported-component projection.");
                     globals[entry.Key].AddAnnotation(new NativeImportedTypeNamespace(entry.Value));
                 }
             }
@@ -326,8 +355,15 @@ internal sealed partial class NativeDecimalSchema
                     "Type-only schemas require supported named string restrictions.", NativeDecimalUnsupportedReason.ValueType);
             var anonymousSimple = CompileAnonymousRestrictions(root, limits, maxStringCharacters, cancellationToken, patternCompilation, simple);
             var globalAttributes = CompileGlobalAttributeDeclarations(root, targetNamespace, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+            if (mixedProfile) PrepareRecursiveIdGroup(root, targetNamespace);
             CompileAttributeGroups(root, targetNamespace, attributeForm, decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+            if (mixedProfile && globals.Any(e => e.Annotation<NativeImportedTypeNamespace>()?.NamespaceUri == XNamespace.Xml.NamespaceName))
+                return NativeResult<NativeDecimalSchema>.Valid(CompileXmlContent(root, targetNamespace, declarations,
+                    simple, limits, maxStringCharacters!.Value, globalAttributes, cancellationToken));
             if (mixedProfile) PrepareDefaultAttributeGroup(root, cancellationToken);
+            if (mixedProfile && RepeatedIdentityShape(root) is { } repeated)
+                return NativeResult<NativeDecimalSchema>.Valid(CompileRepeatedIdentity(root, declarations.Single(),
+                    repeated, targetNamespace, simple, anonymousSimple, limits, maxStringCharacters!.Value, cancellationToken));
             if (stringType is not null && HasNestedDeclarations(root, types, targetNamespace))
             {
                 var nested = CompileNestedSchema(root, types, declarations, targetNamespace,
@@ -360,6 +396,11 @@ internal sealed partial class NativeDecimalSchema
                 named.Add(key, plan);
                 return plan;
             }
+            var integerAlternative = mixedProfile && targetNamespace.Length == 0 && globals.Count == 2 &&
+                declarations is [var owner] && complexDefinitions.Count == 1 && root.Attribute("defaultAttributes") is null
+                ? CompileBooleanIntegerAlternative(owner, complexDefinitions.Single().Value, named, simple,
+                    decimalType, stringType!, booleanType!, integerType!, attributeForm, assertionNamespace, limits, cancellationToken)
+                : null;
             foreach (var key in complexDefinitions.Keys) ResolveComplex(key);
             var compiled = ImmutableDictionary.CreateBuilder<XName, NativeDecimalSchema>();
             NativeDecimalSchema? first = null;
@@ -371,7 +412,7 @@ internal sealed partial class NativeDecimalSchema
                 var key = XName.Get(name, targetNamespace);
                 Require(!compiled.ContainsKey(key), "Duplicate root declaration.", NativeDecimalUnsupportedReason.DeclarationShape);
                 NativeDecimalSchema plan;
-                var scalarRoot = TryCompileSimpleRoot(declaration, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
+                var scalarRoot = integerAlternative ?? TryCompileSimpleRoot(declaration, targetNamespace, decimalType, stringType, booleanType, integerType, simple, anonymousSimple, limits);
                 Require(scalarRoot is not null || !ReadNillable(declaration), "Complex nillability is outside the simple-valued profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(scalarRoot is not null || !HasValueConstraint(declaration), "Complex value constraints are outside the provided-content profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 if (scalarRoot is not null) plan = scalarRoot;
@@ -379,7 +420,7 @@ internal sealed partial class NativeDecimalSchema
                 {
                     Require(Elements(declaration).Count == 0, "Inline and named types cannot coexist.", NativeDecimalUnsupportedReason.DeclarationShape);
                     Require(named.TryGetValue(ResolveTypeName(declaration), out var shared), "Unresolved root complex type.", NativeDecimalUnsupportedReason.ValueType);
-                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
+                    plan = new NativeDecimalSchema(new NativeDeclaration(name, shared!.Root.Type, 1, 1, targetNamespace), shared.Children, shared.assertions, limits) { currentDateAttribute = shared.currentDateAttribute, presenceAttribute = shared.presenceAttribute, AttributeUses = shared.AttributeUses, CompiledAttributeWildcard = shared.CompiledAttributeWildcard, integerAssertions = shared.integerAssertions, integerListAssertions = shared.integerListAssertions, structuralAssertions = shared.structuralAssertions, NestedProfile = shared.NestedProfile, ChoiceMinimum = shared.ChoiceMinimum, AllMinimum = shared.AllMinimum, ClosedDefaultAttributeOptOut = shared.ClosedDefaultAttributeOptOut, RequiredLocalSkipParticle = shared.RequiredLocalSkipParticle };
                 }
                 else
                 {
@@ -456,7 +497,21 @@ internal sealed partial class NativeDecimalSchema
             Require(minimum is "0" or "1" && maximum == "1", "Empty group occurrence bounds are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
             Require(group.Name != Xs + "choice" || minimum == "0", "Required empty choice is outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         }
-        Require(attributeMembers.Length == 0 || assertions.Length == 0, "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
+        var emptyImplicitPair = hasGroup && members[0].Name == Xs + "sequence" &&
+            members[0].Attributes().All(a => a.IsNamespaceDeclaration) &&
+            complex.Attributes().All(a => a.IsNamespaceDeclaration) &&
+            root.Type.Name is null && !root.IsNillable && wildcardSource is null &&
+            complex.Parent is { } inlineOwner && inlineOwner.Name == Xs + "element" &&
+            inlineOwner.Parent is { } inlineSchema && inlineSchema.Name == Xs + "schema" &&
+            inlineSchema.Attribute("defaultAttributes") is null && Elements(inlineSchema) is [var soleRoot] &&
+            inlineOwner == soleRoot && attributeMembers.Length == 2 &&
+            attributeMembers.All(a => a.Name == Xs + "attribute" && a.Attribute("ref") is null &&
+                a.Attribute("type") is null && !HasValueConstraint(a) && Elements(a).Count == 0 &&
+                Form(a, "form", attributeForm) == "unqualified") &&
+            attributeMembers.Count(a => Collapse((string?)a.Attribute("use") ?? "optional") == "required") == 1;
+        var hasNumericAttributeAssertion = emptyImplicitPair && assertions.Length == 1;
+        Require(attributeMembers.Length == 0 || assertions.Length == 0 || hasNumericAttributeAssertion,
+            "Empty-owner attributes with structural assertions are excluded.", NativeDecimalUnsupportedReason.Attributes);
         var allowsIdentityDefaults = !hasGroup && root.Type.Name is not null && wildcardSource is null &&
             complex.Parent is { } schema && schema.Name == Xs + "schema" && schema.Attribute("defaultAttributes") is null &&
             attributeMembers.Length == 2 && attributeMembers.All(attribute => attribute.Name == Xs + "attribute" &&
@@ -484,8 +539,8 @@ internal sealed partial class NativeDecimalSchema
                 attributeMembers.Count(attribute => attribute.Name == Xs + "attribute" && attribute.Attribute("ref") is not null) == 1);
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
             booleanType, integerType, simple, cancellationToken, allowPairedIdentityDefaults: allowsIdentityDefaults,
-            localIdRefsDefault: localIdRefsDefault, implicitFixedAttribute: implicitFixedAttribute,
-            allowImplicitGroupChoiceTypes: allowImplicitGroupChoiceTypes);
+            localIdRefsDefault: localIdRefsDefault, implicitAttribute: implicitFixedAttribute,
+            allowImplicitTypes: allowImplicitGroupChoiceTypes || emptyImplicitPair);
         Require(wildcardSource is null || assertions.Length == 0 && !ReadMixedContent(complex), "Strict attribute wildcard assertions/mixed content are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace, allowLax: true);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri)
@@ -501,7 +556,10 @@ internal sealed partial class NativeDecimalSchema
         {
             AttributeUses = uses,
             NestedProfile = true,
-            structuralAssertions = CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken)
+            numericAttributeAssertion = hasNumericAttributeAssertion
+                ? CompileNumericAttributeAssertion(assertions[0], uses.Single(use => use.MinOccurs == 1)) : null,
+            structuralAssertions = hasNumericAttributeAssertion ? []
+                : CompileStructuralAssertions(assertions, targetNamespace, assertionNamespace, cancellationToken)
         };
     }
 
@@ -517,6 +575,8 @@ internal sealed partial class NativeDecimalSchema
             return new NativeDecimalSchema(root, [ElementDeclaration(date, Name(date), type, 1, 1, ns)], [], limits)
                 { RequiredLocalSkipParticle = true };
         }
+        if (!hasStrictSuffix && stringType is not null && ReadRequiredSkipSequence(complex, targetNamespace, assertionNamespace) is { } skip)
+            return new NativeDecimalSchema(root, [], [], limits) { requiredSkip = skip };
         if (stringType is not null && ReadOptionalElementWildcard(complex, targetNamespace) is { } optionalWildcard)
             return new NativeDecimalSchema(root, [], [], limits) { OptionalElementWildcard = optionalWildcard };
         if (!hasStrictSuffix && stringType is not null && TryCompileEmpty(complex, root, limits, targetNamespace, assertionNamespace, cancellationToken, attributeForm, decimalType, stringType, booleanType, integerType, simple) is { } empty) return empty;
@@ -582,7 +642,16 @@ internal sealed partial class NativeDecimalSchema
 
         var assertionNames = children.Where(c => !c.Type.IsBoolean && !c.Type.IsInteger && !c.Type.IsDate && c.Type.CalendarKind is null && c.Type.InterchangeKind is null && !c.Type.IsCompound && !c.Type.IsUri && c.Type.FloatingKind is null && c.Type.DurationKind is null && c.Type.GregorianKind is null).Select(c => c.ExpandedName.ToString()).ToHashSet(StringComparer.Ordinal);
         var stringNames = stringType is null ? null : children.Where(c => c.Type.IsString).Select(c => c.ExpandedName.ToString()).ToHashSet(StringComparer.Ordinal);
+        string? integerName = null;
+        if (stringType is not null && integerType is not null && children.Count == 2 &&
+            children.All(c => c.MinOccurs == 1 && c.MaxOccurs == 1 && c.ValueConstraint is null) &&
+            ReferenceEquals(children[0].Type, stringType) && ReferenceEquals(children[1].Type, integerType))
+        {
+            integerName = children[1].ExpandedName.ToString();
+            assertionNames.Add(integerName);
+        }
         var structuralPlans = CompileStructuralAssertions(assertionMembers.Where(IsStructuralAssertion), targetNamespace, assertionNamespace, cancellationToken);
+        XName? dateAttribute = null;
         var plans = ImmutableArray.CreateBuilder<NativeDecimalAssertion>();
         foreach (var assertion in assertionMembers.Where(a => !IsStructuralAssertion(a)))
         {
@@ -592,19 +661,68 @@ internal sealed partial class NativeDecimalSchema
             Require(Elements(assertion).Count == 0, "Assertion children are unsupported.", NativeDecimalUnsupportedReason.AssertionGrammar);
             var expression = (string?)assertion.Attribute("test");
             Require(expression is not null, "Assertion test is required.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            if (children.Count == 1 && children[0] is { MinOccurs: 1, MaxOccurs: 1, Type.IsInteger: true, Type.Name: null } child)
+            {
+                Require(expression!.Length <= 512, "Integer child assertion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+                Require(Regex.IsMatch(expression, @"\A[ \t\r\n]*[A-Za-z_][A-Za-z0-9._:-]*[ \t\r\n]+(?:eq|ne|lt|le|gt|ge)[ \t\r\n]+[+-]?[0-9]+[ \t\r\n]*\z",
+                    RegexOptions.CultureInvariant | RegexOptions.NonBacktracking),
+                    "Expected a singleton integer child compared with an integer literal.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                assertionNames.Add(child.ExpandedName.ToString());
+            }
+            if (!nestedContext && stringType is not null && !hasStrictSuffix && tail.Wildcard is null && assertionMembers.Length == 1 &&
+                children.Count == 1 && children[0] is { MinOccurs: 1, MaxOccurs: 1 } && ReferenceEquals(children[0].Type, stringType) &&
+                attributeUses is [{ NamespaceUri: "", MinOccurs: 0, ValueConstraint: null, Type.IsDate: true } dateUse] &&
+                dateUse.Type.Name == "date" && dateUse.Type.NamespaceUri == Xs.NamespaceName &&
+                expression!.Length <= 512 && Regex.IsMatch(expression,
+                    @"\A[ \t\r\n]*current-date[ \t\r\n]*\([ \t\r\n]*\)[ \t\r\n]+le[ \t\r\n]+@" +
+                    Regex.Escape(dateUse.Name) + @"[ \t\r\n]*\z", RegexOptions.CultureInvariant | RegexOptions.NonBacktracking))
+            {
+                dateAttribute = dateUse.ExpandedName;
+                continue;
+            }
+            if (stringType is not null && expression!.Length <= 512 && !hasStrictSuffix &&
+                expression.Contains('(') && StringCallPattern.Value.Match(expression) is { Success: true } call)
+            {
+                var quoted = call.Groups["literal"].Value;
+                var delimiter = quoted[0].ToString();
+                var literal = quoted[1..^1].Replace(delimiter + delimiter, delimiter, StringComparison.Ordinal);
+                if (call.Groups["attribute"].Success)
+                {
+                    var name = call.Groups["attribute"].Value;
+                    Require(attributeUses.Any(use => use.Name == name && use.NamespaceUri == "" &&
+                        ReferenceEquals(use.Type, stringType) && use.ValueConstraint is null &&
+                        ReferenceEquals(use, use.CanonicalDeclaration)),
+                        "Expected an unconstrained local string attribute.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    plans.Add(NativeDecimalAssertion.AttributePrefix(name, literal));
+                }
+                else
+                {
+                    Require(children.Count == 1 && children[0].MaxOccurs == 1 && children[0].ValueConstraint is null &&
+                        ReferenceEquals(children[0].Type, stringType),
+                        "Expected one singleton string declaration.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    var token = call.Groups["child"].Value;
+                    var colon = token.IndexOf(':');
+                    Require(colon < 0 || assertion.GetNamespaceOfPrefix(token[..colon]) is not null,
+                        "Unbound assertion prefix.", NativeDecimalUnsupportedReason.AssertionGrammar);
+                    // A bound name in a different namespace selects nothing. string(()) is the empty string.
+                    plans.Add(NativeDecimalAssertion.ChildStringEquals(
+                        ResolveAssertionName(assertion, token, defaultNamespace, assertionNames), literal));
+                }
+                continue;
+            }
             plans.Add(NativeDecimalAssertion.Compile(expression!, assertionNames, limits,
-                name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames));
+                name => ResolveAssertionName(assertion, name, defaultNamespace, assertionNames), stringNames, integerName));
         }
 
-        return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
+        return new NativeDecimalSchema(root, children.ToImmutable(), plans.ToImmutable(), limits) { currentDateAttribute = dateAttribute, AttributeUses = attributeUses, CompiledAttributeWildcard = tail.Wildcard, structuralAssertions = structuralPlans };
     }
 
     private static ImmutableArray<NativeDeclaration> CompileAttributes(IReadOnlyList<XElement> attributeMembers,
         string targetNamespace, string attributeForm, NativeType decimalType, NativeType? stringType, NativeType? booleanType,
         NativeType? integerType, Dictionary<XName, NativeType> simple, CancellationToken cancellationToken,
         XElement? inheritableAttribute = null, XElement? localIdDefault = null, bool allowPairedIdentityDefaults = false,
-        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false, XElement? implicitFixedAttribute = null,
-        bool allowImplicitGroupChoiceTypes = false)
+        XElement? localIdRefsDefault = null, bool allowMultipleIdDefaults = false, XElement? implicitAttribute = null,
+        bool allowImplicitTypes = false, bool allowExplicitAnySimpleType = false)
     {
         Require(attributeMembers.All(IsAttributeUseMember), "Only admitted attribute/group uses are supported here.", NativeDecimalUnsupportedReason.DeclarationShape);
         Require(attributeMembers.Count <= 16, "Root attribute use ceiling exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
@@ -637,17 +755,26 @@ internal sealed partial class NativeDecimalSchema
             {
                 Check(attribute.Attribute("name") is null && attribute.Attribute("type") is null && attribute.Attribute("form") is null,
                     "An attribute reference cannot redefine name, type or form.");
-                Attributes(attribute, "ref", "use", "default", "fixed");
+                Attributes(attribute, attribute == inheritableAttribute
+                    ? ["ref", "use", "inheritable"]
+                    : ["ref", "use", "default", "fixed"]);
                 AttributeConstraintRepresentation(attribute);
                 Require(Elements(attribute).Count == 0, "Reference children are unsupported.", NativeDecimalUnsupportedReason.DeclarationShape);
                 var key = AttributeReferenceName(attribute);
                 var context = NativeAttributeDeclarations.For(attribute);
                 Require(context is not null && context.Declarations.ContainsKey(key), "Unresolved closed attribute reference.", NativeDecimalUnsupportedReason.Attributes);
                 var global = context!.Declarations[key];
+                Require(attribute != inheritableAttribute || global.Type.IsString && global.ValueConstraint is null,
+                    "Inheritance requires a string reference without a value constraint.", NativeDecimalUnsupportedReason.Attributes);
                 var referenceUse = Collapse((string?)attribute.Attribute("use") ?? "optional");
                 Require(referenceUse is "optional" or "required", "Unsupported attribute reference use.", NativeDecimalUnsupportedReason.DeclarationShape);
                 AddUse(new NativeDeclaration(global.Name, global.Type, referenceUse == "required" ? 1 : 0, 1,
-                    global.NamespaceUri, isAttribute: true, referencedDeclaration: global) { ValueConstraint = CompileAttributeConstraint(attribute, global.Type, global) });
+                    global.NamespaceUri, isAttribute: true, referencedDeclaration: global)
+                {
+                    ValueConstraint = CompileAttributeConstraint(attribute, global.Type, global),
+                    IsInheritable = attribute == inheritableAttribute &&
+                        Collapse((string?)attribute.Attribute("inheritable") ?? "") is "true" or "1"
+                });
                 continue;
             }
             Attributes(attribute, attribute == inheritableAttribute
@@ -661,17 +788,22 @@ internal sealed partial class NativeDecimalSchema
                 "Reserved attribute declaration.", NativeDecimalUnsupportedReason.Attributes);
             var use = Collapse((string?)attribute.Attribute("use") ?? "optional");
             Require(use is "optional" or "required", "Unsupported attribute use.", NativeDecimalUnsupportedReason.DeclarationShape);
-            var implicitType = ReferenceEquals(attribute, implicitFixedAttribute) ||
-                allowImplicitGroupChoiceTypes && attribute.Attribute("type") is null && Elements(attribute).Count == 0 &&
+            var useAnySimpleType = ReferenceEquals(attribute, implicitAttribute) ||
+                allowExplicitAnySimpleType && attribute.Attribute("type") is not null &&
+                    ResolveTypeName(attribute) == Xs + "anySimpleType" ||
+                allowImplicitTypes && attribute.Attribute("type") is null && Elements(attribute).Count == 0 &&
                 attribute.Attribute("default") is null;
-            var type = implicitType
+            var type = useAnySimpleType
                 ? AnyTypeCompilation(attribute).UseSimpleType()
                 : ResolveScalarType(attribute, decimalType, stringType, booleanType, integerType, simple);
             AddUse(new NativeDeclaration(name, type, use == "required" ? 1 : 0, 1, ns, isAttribute: true) { ValueConstraint = CompileAttributeConstraint(attribute, type,
                 allowIdentityDefault: ns.Length == 0 && attribute.Attribute("default") is not null &&
                     ((ReferenceEquals(attribute, localIdDefault) || allowMultipleIdDefaults) && IsBuiltInId(type) ||
                         ReferenceEquals(attribute, localIdRefsDefault) && IsBuiltInIdRefs(type) ||
-                        allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))) });
+                        allowPairedIdentityDefaults && (IsBuiltInId(type) || IsBuiltInIdRef(type)))),
+                IsInheritable = attribute == inheritableAttribute &&
+                    Collapse((string?)attribute.Attribute("inheritable") ?? "") is "true" or "1"
+            });
         }
 
         return attributeUses.ToImmutable();
@@ -690,6 +822,37 @@ internal sealed partial class NativeDecimalSchema
         var baseName = ResolveTypeName(extension, "base");
         NativeType? baseType = baseName == Xs + "decimal" ? decimalType : baseName == Xs + "integer" ? integerType : simple.GetValueOrDefault(baseName);
         var extensionMembers = Elements(extension);
+        if (!nestedContext && maxStringCharacters is not null && (baseName == Xs + "string" || baseName == Xs + "anyAtomicType") &&
+            extensionMembers is [var local, var assertion] && local.Name == Xs + "attribute" && assertion.Name == Xs + "assert")
+        {
+            Attributes(local, "name", "type", "use", "form");
+            Attributes(assertion, "test", "xpathDefaultNamespace");
+            _ = AssertionNamespace(assertion, targetNamespace, assertionNamespace);
+            var test = (string?)assertion.Attribute("test") ?? "";
+            Require(test.Length <= 512, "Presence assertion exceeds capacity.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            Require(Elements(assertion).Count == 0 && Collapse(test) == "@" + Name(local),
+                "Expected a direct attribute presence test.", NativeDecimalUnsupportedReason.AssertionGrammar);
+            var localUses = CompileAttributes([local], targetNamespace, attributeForm, decimalType, stringType,
+                booleanType, integerType, simple, cancellationToken);
+            Require(localUses is [{ NamespaceUri: "", MinOccurs: 0 }] && ReferenceEquals(localUses[0].Type, stringType),
+                "Expected an optional local string attribute.", NativeDecimalUnsupportedReason.Attributes);
+            var textType = baseName == Xs + "string" ? stringType : AnyTypeCompilation(content).UseAtomicType();
+            var assertedType = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: textType);
+            return new NativeDecimalSchema(new NativeDeclaration(root.Name, assertedType, root.MinOccurs, root.MaxOccurs, root.NamespaceUri),
+                [], [], limits) { AttributeUses = localUses, presenceAttribute = localUses[0].ExpandedName };
+        }
+        if (baseName == Xs + "anySimpleType")
+        {
+            Require(maxStringCharacters is not null && extensionMembers is [var selector] &&
+                selector.Name == Xs + "attribute" && selector.Attribute("type") is not null &&
+                ResolveTypeName(selector) == Xs + "string" && Elements(selector).Count == 0 &&
+                Form(selector, "form", attributeForm) == "unqualified" &&
+                Collapse((string?)selector.Attribute("use") ?? "optional") == "optional",
+                "anySimpleType extensions require one optional unqualified string attribute.",
+                NativeDecimalUnsupportedReason.Attributes);
+            Attributes(extensionMembers[0], "name", "type", "use", "form");
+            baseType = AnyTypeCompilation(content).UseSimpleType();
+        }
         bool hasListAssertions = baseType?.ListItemType?.IsInteger == true && extensionMembers.Any(e => e.Name == Xs + "assert");
         if (nestedContext && baseType?.IsInteger != true && !hasListAssertions && extensionMembers.Any(e => e.Name == Xs + "assert"))
             Require(false, "Noninteger nested assertions are outside the profile.", NativeDecimalUnsupportedReason.AssertionGrammar);
@@ -699,6 +862,27 @@ internal sealed partial class NativeDecimalSchema
         {
             var integerTypePlan = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType);
             var declaration = new NativeDeclaration(root.Name, integerTypePlan, root.MinOccurs, root.MaxOccurs, root.NamespaceUri);
+            if (baseName == Xs + "int" && root.Type.Name is not null && targetNamespace.Length == 0 &&
+                content.Parent?.Parent is { } source && source.Name == Xs + "schema" &&
+                source.Attribute("defaultAttributes") is null &&
+                extensionMembers is [var intUse] && intUse.Name == Xs + "attribute")
+            {
+                Attributes(intUse, "name", "ref", "type", "use", "form");
+                var reference = intUse.Attribute("ref") is not null;
+                var typeSource = intUse.Element(Xs + "simpleType")?.Element(Xs + "restriction");
+                Require(reference || (intUse.Attribute("type") is not null
+                    ? ResolveTypeName(intUse) == Xs + "int"
+                    : typeSource?.Attribute("base") is not null && ResolveTypeName(typeSource, "base") == Xs + "int"),
+                    "Expected a local int use or a global string reference.", NativeDecimalUnsupportedReason.Attributes);
+                var intUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
+                    decimalType, stringType, booleanType, integerType, simple, cancellationToken);
+                var use = intUses.Single();
+                Require(use.NamespaceUri == "" && use.ValueConstraint is null && (reference
+                    ? use.MinOccurs == 1 && ReferenceEquals(use.Type, stringType)
+                    : use.MinOccurs == 0 && use.Type.IsInteger),
+                    "Expected an optional int or required global string use.", NativeDecimalUnsupportedReason.Attributes);
+                return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = intUses };
+            }
             if (ReferenceEquals(baseType, integerType) && root.Type.Name is not null &&
                 content.Ancestors(Xs + "schema").FirstOrDefault()?.Attribute("defaultAttributes") is null &&
                 extensionMembers.Count == 2 && extensionMembers.All(e => e.Name == Xs + "attribute" && e.Attribute("type") is not null))
@@ -722,7 +906,7 @@ internal sealed partial class NativeDecimalSchema
             {
                 var fieldUses = CompileAttributes(extensionMembers, targetNamespace, attributeForm,
                     decimalType, stringType, booleanType, integerType, simple, cancellationToken,
-                    allowImplicitGroupChoiceTypes: true);
+                    allowImplicitTypes: true);
                 return new NativeDecimalSchema(declaration, [], [], limits) { AttributeUses = fieldUses };
             }
             Require(!extensionMembers.Any(e => e.Name == Xs + "attribute" || e.Name == Xs + "attributeGroup" || e.Name == Xs + "anyAttribute"),
@@ -751,8 +935,23 @@ internal sealed partial class NativeDecimalSchema
             attributeMembers is [var attribute] && attribute.Name == Xs + "attribute" &&
             attribute.Attribute("ref") is null && attribute.Attribute("default") is not null
                 ? attribute : null;
+        var implicitDateAttribute = root.Type.Name is null && baseName == Xs + "date" && wildcardSource is null &&
+            schema is not null && schema.Attribute("defaultAttributes") is null &&
+            content.Parent?.Parent is { } dateOwner && Elements(schema) is [var soleRoot] && dateOwner == soleRoot &&
+            FindInlineDateAttribute(dateOwner) is { } dateAttribute &&
+            dateAttribute.Attribute("type") is null && dateAttribute.Attribute("default") is null &&
+            dateAttribute.Attribute("fixed") is null && Elements(dateAttribute).Count == 0 &&
+            Collapse((string?)dateAttribute.Attribute("use") ?? "optional") == "optional" &&
+            (targetNamespace.Length == 0 || Form(dateAttribute, "form", attributeForm) == "unqualified")
+                ? dateAttribute : null;
         var uses = CompileAttributes(attributeMembers, targetNamespace, attributeForm, decimalType, stringType,
-            booleanType, integerType, simple, cancellationToken, localIdDefault: localIdDefault);
+            booleanType, integerType, simple, cancellationToken, localIdDefault: localIdDefault,
+            implicitAttribute: implicitDateAttribute,
+            allowExplicitAnySimpleType: !nestedContext && baseName == Xs + "string" && root.Type.Name is not null &&
+                targetNamespace.Length != 0 && wildcardSource is null && attributeMembers.Length == 2 &&
+                attributeMembers.All(member => member.Name == Xs + "attribute" && member.Attribute("type") is not null &&
+                    ResolveTypeName(member) == Xs + "anySimpleType" && Form(member, "form", attributeForm) == "unqualified" &&
+                    Collapse((string?)member.Attribute("use") ?? "optional") == "optional" && !HasValueConstraint(member)));
         var wildcard = wildcardSource is null ? null : CompileStrictAttributeWildcard(wildcardSource, targetNamespace);
         var type = new NativeType(root.Type.Name, false, root.Type.NamespaceUri, contentType: baseType)
         {
@@ -761,6 +960,19 @@ internal sealed partial class NativeDecimalSchema
                 attributeMembers.All(a => a.Name == Xs + "attribute" && a.Attribute("ref") is null)
         };
         return new NativeDecimalSchema(new NativeDeclaration(root.Name, type, root.MinOccurs, root.MaxOccurs, root.NamespaceUri), [], [], limits) { AttributeUses = uses, CompiledAttributeWildcard = wildcard };
+    }
+
+    private static XElement? FindInlineDateAttribute(XElement element)
+    {
+        if (element.Name != Xs + "element" || Elements(element) is not [var owner] ||
+            owner.Name != Xs + "complexType" || Elements(owner) is not [var content] ||
+            content.Name != Xs + "simpleContent" || Elements(content) is not [var extension] ||
+            extension.Name != Xs + "extension" || extension.Attribute("base") is null ||
+            ResolveTypeName(extension, "base") != Xs + "date" ||
+            Elements(extension) is not [var attribute] || attribute.Name != Xs + "attribute" ||
+            attribute.Attribute("ref") is not null)
+            return null;
+        return attribute;
     }
 
     private static NativeType ResolveScalarType(XElement declaration, NativeType decimalType, NativeType? stringType,
@@ -795,13 +1007,17 @@ internal sealed partial class NativeDecimalSchema
         return XName.Get(parts[^1], ns!);
     }
 
-    private NativeResult<NativeAssessedDocument> AssessCore(string instance, CancellationToken cancellationToken = default)
+    private NativeResult<NativeAssessedDocument> AssessCore(string instance, CancellationToken cancellationToken, int implicitTimezoneMinutes, DateTimeOffset? currentDateTime)
     {
         ArgumentNullException.ThrowIfNull(instance);
         cancellationToken.ThrowIfCancellationRequested();
         try
         {
-            var patternBudget = new NativePatternBudget(cancellationToken);
+            var patternBudget = new NativePatternBudget(cancellationToken)
+            {
+                ImplicitTimezoneMinutes = implicitTimezoneMinutes,
+                CurrentDateTime = currentDateTime
+            };
             var document = Parse(instance, 65536, cancellationToken);
             var root = document.Root!;
             if (primaryRoot is null)
@@ -813,12 +1029,30 @@ internal sealed partial class NativeDecimalSchema
 
             var found = roots.TryGetValue(root.Name, out var selected);
             if (!found) RequireProjectedForeignDeclaration(root.Name);
-            if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
+            if (xmlContent is not null)
+            {
+                CheckKnownLaxInput(document, 6, cancellationToken);
+                Require(!root.DescendantsAndSelf().Any(e => e.Attribute(Xsi + "type") is not null),
+                    "Instance type overrides are outside the XML group profile.", NativeDecimalUnsupportedReason.ValueType);
+            }
+            else if (HasStrictAttributeWildcards || NamedTypes.Any(t => t.IsAnyType))
                 CheckKnownLaxInput(document,
                     selected?.Children.Any(child => child.Container?.nestedLaxSequence is not null) == true ? 6 :
-                    selected?.boundedDeepSequence == true ? 5 : 4, cancellationToken);
+                    selected?.boundedDeepSequence == true || selected?.requiredSkip is not null ? 5 : 4, cancellationToken);
             if (found) CheckConcreteDeclaration(selected!.Root);
+            if (selected is not null && (!selected.temporalContent.IsEmpty || !selected.chapterAlternatives.IsEmpty || !selected.Root.LocalTypeAlternatives.IsEmpty))
+            {
+                var alternativeStates = ImmutableArray.CreateBuilder<NativeElementState>();
+                var alternativeAttributes = ImmutableArray.CreateBuilder<NativeElementState>();
+                var lexicalPlan = SelectLexicalAlternative(root, selected.Root);
+                AssessContainer(root, selected.Root, lexicalPlan ?? selected, alternativeStates, alternativeAttributes, [],
+                    cancellationToken, patternBudget, conditionalType: lexicalPlan?.Root.Type);
+                return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document,
+                    alternativeStates.ToImmutable(), alternativeAttributes.ToImmutable()));
+            }
             var conditionalRoot = selected?.SelectGlobalBooleanAlternative(root);
+            if (selected?.globalBooleanAlternative is not null && !selected.Root.Type.IsComplex)
+                Check(conditionalRoot is not null, "The default type alternative selects xs:error.");
             var rootType = conditionalRoot?.Root.Type ??
                 (found ? ResolveInstanceType(root, selected!.Root, allowAnyTypeRootOverride: true,
                     selectedByAlternative: selected.DefaultGlobalAtomicAlternative) : null);
@@ -852,9 +1086,9 @@ internal sealed partial class NativeDecimalSchema
             }
             var attributeStates = ImmutableArray.CreateBuilder<NativeElementState>();
             if (found && rootType!.IsAnyType) { /* Actual global wildcard attributes are assessed with the anyType owner below. */ }
-            else if (found && (selected!.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
+            else if (found && (selected!.xmlContent is not null || selected.xmlLanguageSequence || selected.Root.Type.HasProhibitedLocalAttribute || selected.ClosedDefaultAttributeOptOut || selected.AttributeUses.Length != 0 || selected.Root.Type.ContentType?.IsDate == true || selected.AttributeWildcard is not null))
             {
-                Require(root.Attributes().All(a => IsAdmittedInstanceAttribute(a) || a.Name.NamespaceName is not "http://www.w3.org/2001/XMLSchema-instance" and not "http://www.w3.org/XML/1998/namespace"),
+                Require(root.Attributes().All(CanAssessAttribute),
                     "Special attribute requests are unsupported.", NativeDecimalUnsupportedReason.Attributes);
                 foreach (var use in selected.AttributeUses)
                 {
@@ -880,10 +1114,12 @@ internal sealed partial class NativeDecimalSchema
                 if (rootType!.IsAnyType) AssessKnownLaxAttributes(root, attributeStates, [], 0, cancellationToken, patternBudget, true);
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [nilled], attributeStates.ToImmutable()));
             }
-            if (!selected!.Root.Type.IsComplex)
+            if (!selected!.Root.Type.IsComplex && conditionalRoot is null)
             {
                 Check(!root.HasElements, "Simple root cannot contain child elements.");
                 Require(root.Nodes().All(n => n is XText or XComment or XProcessingInstruction), "Simple-root comments or processing instructions are unsupported.");
+                // A scalar root has no descendants to supply a sibling declaration's key table.
+                Check(selected.scalarReferenceTarget is null, "No referenced key table exists in this scalar subtree.");
                 var declaration = selected.Root;
                 var scalar = ReferenceEquals(declaration.Type, StringType) && ReferenceEquals(rootType, StringType) &&
                     declaration.CanonicalDeclaration.ValueConstraint is { IsFixed: false, Text: { } defaultText } &&
@@ -896,14 +1132,16 @@ internal sealed partial class NativeDecimalSchema
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [scalar], []));
             }
-            if (selected.Root.Type.ContentType is { } contentType)
+            if ((conditionalRoot ?? selected).Root.Type.ContentType is { } contentType)
             {
                 Check(!root.HasElements, "Simple-content root cannot contain child elements.");
                 Require(root.Nodes().All(n => n is XText || maxStringCharacters is not null && (n is XComment or XProcessingInstruction)), "Simple-content XML node is outside the profile.");
                 var scalarDeclaration = new NativeDeclaration(selected.Root.Name, contentType, 1, 1, selected.Root.NamespaceUri);
                 var state = AssessScalar(root.Value, scalarDeclaration, patternBudget, root) with { Declaration = selected.Root, EffectiveType = rootType };
                 state = state with { NormalizedStringValue = NormalizedScalarText(state, root.Value) };
-                selected.AssessSimpleContentAssertions(root, state, cancellationToken);
+                if ((conditionalRoot ?? selected).presenceAttribute is { } required)
+                    Check(root.Attribute(required) is not null, "Simple-content attribute assertion evaluated false.");
+                (conditionalRoot ?? selected).AssessSimpleContentAssertions(root, state, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 return NativeResult<NativeAssessedDocument>.Valid(new NativeAssessedDocument(document, [state], attributeStates.ToImmutable()));
             }
@@ -929,6 +1167,13 @@ internal sealed partial class NativeDecimalSchema
                 var nestedElements = ImmutableArray.CreateBuilder<NativeElementState>();
                 AssessContainer(root, selected.Root, conditionalRoot ?? selected, nestedElements, attributeStates, [],
                     cancellationToken, patternBudget, isRoot: true, conditionalType: conditionalRoot?.Root.Type);
+                if (selected.xmlLanguageSequence && attributeStates.Any(a => a.Declaration is null))
+                    nestedElements[0] = nestedElements[0] with
+                    {
+                        EffectiveType = NamedTypes.Single(t => t.IsAnyType),
+                        ActualAtomicType = UntypedAtomicType!
+                    };
+                selected.CheckRepeatedIdentity(nestedElements, attributeStates);
                 if (selected.rootIntegerUnique)
                 {
                     var uniqueValues = new HashSet<BigInteger>();
@@ -962,6 +1207,12 @@ internal sealed partial class NativeDecimalSchema
             var index = 0;
             if (selected.RequiredLocalSkipParticle)
                 Check(nodes.Length == 2, "The date and required local skip particle require exactly two children.");
+            if (selected.requiredSkip is { } skip)
+            {
+                Check(nodes.Length >= 1 && nodes.Length <= skip.Maximum, "Required skip wildcard occurrence mismatch.");
+                AssessRequiredSkip(root, skip, elements, cancellationToken);
+                index = nodes.Length;
+            }
             if (selected.OptionalElementWildcard is { } elementWildcard)
             {
                 Check(nodes.Length <= 1, "Optional element wildcard allows at most one child.");
@@ -984,6 +1235,8 @@ internal sealed partial class NativeDecimalSchema
                     Require(leaf.Nodes().All(n => n is XText || maxStringCharacters is not null && (n is XComment or XProcessingInstruction)), "Scalar XML node is outside the profile.");
                     var state = AssessElementScalar(leaf, declaration, patternBudget);
                     if (state.TypedValue is { } numeric) present.Add(numeric);
+                    else if (!selected.assertions.IsEmpty && state.IntegerValue is { } integer)
+                        present.Add(new XdmExactDecimal(integer, 0, limits.MaxDigits, limits.MaxScale));
                     if (state.StringValue is { } textValue) textValues.Add(textValue);
                     elements.Add(state);
                     Check(++occurrences <= declaration.MaxOccurs, "Maximum occurrence exceeded.");
@@ -998,10 +1251,21 @@ internal sealed partial class NativeDecimalSchema
                 elements.Add(AssessLocalSkipLeaf(nodes[index++]));
             if(selected.StrictSuffix is not null)AssessStrictSuffix(nodes,ref index,selected,elements,patternBudget,cancellationToken);
             Check(index == nodes.Length, "Unexpected child or sequence order.");
+            if (selected.currentDateAttribute is { } dateName)
+            {
+                var value = attributeStates.FirstOrDefault(state => state.ExpandedName == dateName)?.DateValue;
+                Check(value.HasValue, "Current date comparison has no attribute value.");
+                var today = NativeDateFacets.Key(NativeDateAssertion.CurrentDate(patternBudget));
+                var deadline = NativeDateFacets.Key(value.GetValueOrDefault());
+                Check(today.Minutes <= deadline.Minutes - (deadline.Zoned ? 0 : implicitTimezoneMinutes),
+                    "Current date exceeds the attribute date.");
+            }
             selected!.AssessStructuralAssertions(root, cancellationToken);
             foreach (var assertion in selected.assertions)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                if (assertion.PrefixAttribute is { } name)
+                    strings["@" + name] = [(string?)root.Attribute(name) ?? ""];
                 Check(assertion.Evaluate(values, strings), "Assertion evaluated false.");
             }
 
@@ -1021,6 +1285,14 @@ internal sealed partial class NativeDecimalSchema
 
     private NativeElementState AssessScalar(string text, NativeDeclaration declaration, NativePatternBudget patternBudget, XElement? scope = null)
     {
+        if (IsAnySimpleType(declaration.Type) ||
+            declaration.Type.Name == "anyAtomicType" && declaration.Type.NamespaceUri == Xs.NamespaceName)
+        {
+            Require(UntypedAtomicType is not null && maxStringCharacters is not null && text.Length <= maxStringCharacters,
+                "Untyped text capacity exceeded.", NativeDecimalUnsupportedReason.RepresentationCapacity);
+            return new NativeElementState(declaration, null, StringValue: text, NormalizedStringValue: text)
+                { ActualAtomicType = UntypedAtomicType };
+        }
         if (declaration.Type.IsCompound) return AssessCompound(text, declaration, patternBudget, scope);
         if (declaration.Type.GregorianKind is { } gregorianKind)
         {
@@ -1200,6 +1472,14 @@ internal sealed partial class NativeDecimalSchema
         return form;
     }
 
+    private const string AssertionLiteral = """(?<literal>'(?:[^']|'')*'|"(?:[^"]|"")*")""";
+    private const string AssertionLocalName = @"[A-Za-z_][A-Za-z0-9._-]*";
+    private static readonly Lazy<Regex> StringCallPattern = new(static () => new Regex(
+        @"\A[ \t\r\n]*(?:string[ \t\r\n]*\([ \t\r\n]*(?<child>(?:" + AssertionLocalName + ":)?" + AssertionLocalName +
+        @")[ \t\r\n]*\)[ \t\r\n]*=[ \t\r\n]*" + AssertionLiteral +
+        @"|starts-with[ \t\r\n]*\([ \t\r\n]*@(?<attribute>" + AssertionLocalName + @")[ \t\r\n]*,[ \t\r\n]*" + AssertionLiteral + @"[ \t\r\n]*\))[ \t\r\n]*\z",
+        RegexOptions.CultureInvariant | RegexOptions.NonBacktracking));
+
     private static string AssertionNamespace(XElement element, string targetNamespace, string inherited)
     {
         var value = element.Attribute("xpathDefaultNamespace");
@@ -1344,6 +1624,7 @@ internal sealed class NativeDeclaration(string name, NativeType type, int minOcc
         names.Add(ExpandedName) && SubstitutionMembers.Keys.All(names.Add);
 
     internal bool IsAttribute { get; } = isAttribute;
+    internal bool IsInheritable { get; init; }
     internal NativeDeclaration CanonicalDeclaration => referencedDeclaration ?? this;
     internal NativeElementBlock Block { get; init; }
     internal string Name { get; } = name;

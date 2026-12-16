@@ -1,0 +1,177 @@
+[
+  {
+    "id": "Open/xml-attribute/closed",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/closed/bare",
+        "instance": "<doc><a/><b/></doc>"
+      },
+      {
+        "id": "authored/closed/root",
+        "instance": "<doc xml:lang=\"en\"><a/><b/></doc>"
+      },
+      {
+        "id": "authored/closed/first",
+        "instance": "<doc><a xml:lang=\"de\"/><b/></doc>"
+      },
+      {
+        "id": "authored/closed/second",
+        "instance": "<doc><a/><b xml:lang=\"jp\"/></doc>"
+      },
+      {
+        "id": "authored/closed/ordinary",
+        "instance": "<doc><a/><b extra=\"x\"/></doc>"
+      },
+      {
+        "id": "authored/closed/foreign",
+        "instance": "<doc><a/><b xmlns:f=\"urn:f\" f:extra=\"x\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/xml-attribute/explicit-child",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/><xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/explicit-child/bare",
+        "instance": "<doc><a/><b/></doc>"
+      },
+      {
+        "id": "authored/explicit-child/root",
+        "instance": "<doc xml:lang=\"en\"><a/><b/></doc>"
+      },
+      {
+        "id": "authored/explicit-child/first",
+        "instance": "<doc><a xml:lang=\"de\"/><b/></doc>"
+      },
+      {
+        "id": "authored/explicit-child/second",
+        "instance": "<doc><a/><b xml:lang=\"jp\"/></doc>"
+      },
+      {
+        "id": "authored/explicit-child/ordinary",
+        "instance": "<doc><a/><b extra=\"x\"/></doc>"
+      },
+      {
+        "id": "authored/explicit-child/foreign",
+        "instance": "<doc><a/><b xmlns:f=\"urn:f\" f:extra=\"x\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/xml-attribute/explicit-root",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence><xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/explicit-root/bare",
+        "instance": "<doc><a/><b/></doc>"
+      },
+      {
+        "id": "authored/explicit-root/root",
+        "instance": "<doc xml:lang=\"en\"><a/><b/></doc>"
+      },
+      {
+        "id": "authored/explicit-root/first",
+        "instance": "<doc><a xml:lang=\"de\"/><b/></doc>"
+      },
+      {
+        "id": "authored/explicit-root/second",
+        "instance": "<doc><a/><b xml:lang=\"jp\"/></doc>"
+      },
+      {
+        "id": "authored/explicit-root/ordinary",
+        "instance": "<doc><a/><b extra=\"x\"/></doc>"
+      },
+      {
+        "id": "authored/explicit-root/foreign",
+        "instance": "<doc><a/><b xmlns:f=\"urn:f\" f:extra=\"x\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/xml-attribute/group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:attributeGroup name=\"dag\"><xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/></xs:attributeGroup><xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence><xs:attributeGroup ref=\"dag\"/>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/group/bare",
+        "instance": "<doc><a/><b/></doc>"
+      },
+      {
+        "id": "authored/group/root",
+        "instance": "<doc xml:lang=\"en\"><a/><b/></doc>"
+      },
+      {
+        "id": "authored/group/first",
+        "instance": "<doc><a xml:lang=\"de\"/><b/></doc>"
+      },
+      {
+        "id": "authored/group/second",
+        "instance": "<doc><a/><b xml:lang=\"jp\"/></doc>"
+      },
+      {
+        "id": "authored/group/ordinary",
+        "instance": "<doc><a/><b extra=\"x\"/></doc>"
+      },
+      {
+        "id": "authored/group/foreign",
+        "instance": "<doc><a/><b xmlns:f=\"urn:f\" f:extra=\"x\"/></doc>"
+      }
+    ]
+  },
+  {
+    "id": "Open/xml-attribute/default-group",
+    "stage": "diagnostic-only",
+    "original": false,
+    "rootUri": "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd",
+    "documents": {
+      "https://raw.githubusercontent.com/w3c/xsdtests/7bc3365c652a322f3d762021b3879eb92dae7e30/saxonData/Open/open045.xsd": "<?xml version=\"1.0\"?>\n<xs:schema defaultAttributes=\"dag\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    >\n\n\n<xs:complexType name=\"alpha\"><xs:sequence/></xs:complexType><xs:complexType name=\"beta\"><xs:sequence/></xs:complexType>\n\n\n    \n\n\n<xs:attributeGroup name=\"dag\"><xs:anyAttribute namespace=\"http://www.w3.org/XML/1998/namespace\" processContents=\"lax\"/></xs:attributeGroup><xs:element name=\"doc\">\n  <xs:complexType mixed=\" 1 \">\n    <xs:sequence>\n        <xs:element name=\"a\" type=\"alpha\"/>\n        <xs:element name=\"b\" type=\"beta\"/>\n    </xs:sequence>\n  </xs:complexType>\n</xs:element>\n\n\n    \n</xs:schema>\n"
+    },
+    "cases": [
+      {
+        "id": "authored/default-group/bare",
+        "instance": "<doc><a/><b/></doc>"
+      },
+      {
+        "id": "authored/default-group/root",
+        "instance": "<doc xml:lang=\"en\"><a/><b/></doc>"
+      },
+      {
+        "id": "authored/default-group/first",
+        "instance": "<doc><a xml:lang=\"de\"/><b/></doc>"
+      },
+      {
+        "id": "authored/default-group/second",
+        "instance": "<doc><a/><b xml:lang=\"jp\"/></doc>"
+      },
+      {
+        "id": "authored/default-group/ordinary",
+        "instance": "<doc><a/><b extra=\"x\"/></doc>"
+      },
+      {
+        "id": "authored/default-group/foreign",
+        "instance": "<doc><a/><b xmlns:f=\"urn:f\" f:extra=\"x\"/></doc>"
+      }
+    ]
+  }
+]
