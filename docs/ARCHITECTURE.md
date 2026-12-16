@@ -1,3 +1,7 @@
+## Mixed text and extended attributes - 16 December 2026
+
+For a named leaf with mixed text and no child particles, the string table can apply one attribute extension. The provider registers inherited and added attributes before assessment. An instance override changes the governing type while preserving the original element declaration and inherited attribute identity. The row budget counts both mixed text and the key value. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
 ## Nested attribute selectors - 16 December 2026
 
 Catalog assembly recognizes a two-step local keyref selector. The compiler binds both names to the declared row and its singleton child. Assessment collects the string keys across all rows before checking the selected child attributes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)

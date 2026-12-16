@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-Unpublished `0.56.0-beta.11.96` on `feature/inline-lax-suffix` uses base `d39aae20d80e193332d66fd4c3fb5acddf1773c6`. The two-step selector matrix now has 16 matches and 80 Unsupported. All 151 frozen cases, 34,797 source tests and 32,372 overlapping package tests passed. Next isolate mixed content for idH034 before derived types and xsi:type. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)
+Unpublished `0.56.0-beta.11.97` on `feature/inline-lax-suffix` uses base `9046768dcc62fc86df414658385cef3d9fed5b91`. The original idH034 passes. All 151 frozen cases, 34,802 source tests and 32,376 overlapping package tests passed. Next isolate optional string attributes on integer simple content for d4_3_15ii08, then assess attribute presence. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
 
 ## Independent review checkpoint
 

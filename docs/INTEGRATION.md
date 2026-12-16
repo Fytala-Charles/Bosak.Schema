@@ -1,3 +1,7 @@
+## Mixed text and extended attributes - 16 December 2026
+
+The nested reference field can select a string attribute added by a declared extension or by an allowed `xsi:type` override. Only the attribute value supplies the reference. Text on the child remains separate, and an absent optional attribute creates no reference. Unbounded rows with a mixed leaf and a string key accept eight rows. The ninth returns Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
 ## Nested attribute selectors - 16 December 2026
 
 A keyref selector such as `.//row/link` may select an optional string attribute such as `@target` on a required child. An absent attribute creates no reference. An empty attribute requires a matching empty key. A fourth row under maxOccurs 3 is Invalid. A seventeenth row under unbounded repetition is Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)

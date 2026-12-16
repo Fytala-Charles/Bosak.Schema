@@ -12,6 +12,7 @@
 //                      |     Author       |Version|  Date          | Notes                                                                                    |
 //                      |==================|=======|================|=========================================================================================
 //                      | Charles Korthout | 0.1   | 16-12-2026     | Creation                                                                                 |
+//                      | Charles Korthout | 0.2   | 16-12-2026     | Check mixed text and derived attribute references with both session types.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using Xunit;
@@ -86,6 +87,57 @@ public sealed class NestedAttributeSelectorTests
         using var nodes = node.Value;
         Assert.Equal(NativeSchemaOutcome.Unsupported, scalar.Outcome);
         Assert.Equal(NativeSchemaOutcome.Unsupported, node.Outcome);
+    }
+
+    /// <summary>Checks the unchanged upstream case with a derived attribute selected by xsi:type.</summary>
+    [Fact]
+    public void OriginalMixedExtension()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "TestData", "SequenceBudgets", "FOLLOWUP87-REQUEST.json");
+        using var request = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(path));
+        var group = request.RootElement.EnumerateArray().Single(g =>
+            g.GetProperty("id").GetString() == "MS-IdentityConstraint2006-07-15/idH034");
+        var schema = group.GetProperty("documents").GetProperty(group.GetProperty("rootUri").GetString()!).GetString()!;
+        Assess(schema, group.GetProperty("cases")[0].GetProperty("instance").GetString()!, true);
+    }
+
+    /// <summary>Checks mixed text, absence, extension blocking and per-row type selection.</summary>
+    /// <param name="maximum">Maximum row count in the schema.</param>
+    [Theory]
+    [InlineData("3")]
+    [InlineData("unbounded")]
+    public void MixedExtension(string maximum)
+    {
+        var schema = Schema(maximum).Replace("name=\"Link\">", "name=\"Link\" mixed=\"true\">");
+        const string rows = "<root xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>" +
+            "<row><link other='z' target='b'>different</link><id>a</id></row>" +
+            "<row><link>absent</link><id>b</id></row></root>";
+        Assess(schema, rows, true);
+        Assess(schema, rows.Replace("target='b'>different", "target='z'>b"), false);
+        Assess(schema, rows.Replace("different", "<unexpected/>"), false);
+        schema = schema.Replace("<xs:attribute name=\"target\"", """
+            </xs:complexType><xs:complexType name="Extra" mixed="true">
+            <xs:complexContent><xs:extension base="Link"><xs:attribute name="target"
+            """).Replace("type=\"xs:string\"/></xs:complexType>",
+                "type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType>");
+        var instance = rows.Replace("target=", "xsi:type='Extra' target=");
+        Assess(schema, instance, true);
+        Assess(schema, instance.Replace("target='b'", "target='z'"), false);
+        Assess(schema, rows, false);
+        Assess(schema, instance.Replace("Extra", "Row"), false);
+        Assess(schema.Replace("type=\"Link\"", "type=\"Link\" block=\"extension\""), instance, false);
+        Assess(schema.Replace("type=\"Link\"", "type=\"Extra\""), rows, true);
+    }
+
+    /// <summary>Checks the mixed scalar budget independently of the schema maximum.</summary>
+    [Fact]
+    public void MixedCapacity()
+    {
+        var schema = Schema("unbounded").Replace("name=\"Link\">", "name=\"Link\" mixed=\"true\">");
+        static string Rows(int count) => "<root>" + string.Concat(Enumerable.Range(1, count)
+            .Select(i => $"<row><link target='{i}'>text</link><id>{i}</id></row>")) + "</root>";
+        Assess(schema, Rows(8), true);
+        Assess(schema, Rows(9), true, unsupported: true);
     }
 
     private static void Assess(string schema, string xml, bool valid, bool unsupported = false)

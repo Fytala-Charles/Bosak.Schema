@@ -32,6 +32,7 @@
 //                      | Charles Korthout | 0.19  | 16-12-2026     | Bind a member selector to the row shape while preserving its expanded name.             |
 //                      | Charles Korthout | 0.20  | 16-12-2026     | Check selected child field types and bind optional string attributes by name.           |
 //                      | Charles Korthout | 0.21  | 16-12-2026     | Bind and assess a nested attribute keyref against the whole row key set.                |
+//                      | Charles Korthout | 0.22  | 16-12-2026     | Check nested attribute fields against the assessed string leaf and its extension.       |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -210,13 +211,15 @@ internal sealed partial class NativeDecimalSchema
         plan.rootStringIdentity = new(new(selector, field, false), null, constraint.Name == Xs + "key");
     }
 
+    internal NativeDecimalSchema? AttributeExtension { get; private set; }
+
     private static bool AdmitsNestedAttributeRow(NativeDecimalSchema row) =>
         row.Root is { NamespaceUri: "", IsNillable: false, ValueConstraint: null, Type.MixedContent: false } &&
         row.AttributeUses.IsEmpty && row.AttributeWildcard is null && row.Interleave is null &&
         row.ChoiceMinimum is null && row.AllMinimum is null &&
         row.Children is [
             { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null,
-              Container: { AttributeWildcard: null, Root.Type: { MixedContent: false, EmptyContent: true } } child } owner,
+              Container: { AttributeWildcard: null, Root.Type: { EmptyContent: true } or { MixedContent: true } } child } owner,
             { NamespaceUri: "", MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
               Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } key] &&
         owner.SubstitutionMembers.IsEmpty && key.SubstitutionMembers.IsEmpty &&
@@ -252,7 +255,8 @@ internal sealed partial class NativeDecimalSchema
         var attribute = ReadRootStringPath(steps[1], false, out var isAttribute);
         Require(rowName == table.ExpandedName && !keyAttribute && keyName == children[1].ExpandedName &&
             Elements(steps[0]).Count == 0 && Collapse(steps[0].Attribute("xpath")!.Value) == $".//{rowName}/{children[0].ExpandedName}" &&
-            isAttribute && children[0].Container!.AttributeUses.Any(use => use.ExpandedName == attribute),
+            isAttribute && children[0].Container is { } leaf &&
+            (leaf.AttributeExtension ?? leaf).AttributeUses.Any(use => use.ExpandedName == attribute),
             "The nested selector must address the declared child and a local string attribute.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         plan.rootStringIdentity = new(new(rowName, keyName, false),
@@ -781,7 +785,10 @@ internal sealed partial class NativeDecimalSchema
             // Binding guarantees a required singleton child. Keep lookup relative to this row.
             var selected = reference.SelectorChild is null ? node : node.Element(reference.SelectorChild);
             if (selected is null) continue;
-            var value = ReadRootStringIdentityValue(selected, reference);
+            // Nested attributes have already been checked against the governing type.
+            var value = reference.SelectorChild is null
+                ? ReadRootStringIdentityValue(selected, reference)
+                : selected.Attribute(reference.Name)?.Value;
             if (value is not null) Check(keys.Contains(value), "Key reference has no corresponding value.");
         }
     }

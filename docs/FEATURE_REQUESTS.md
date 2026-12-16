@@ -1,3 +1,7 @@
+## Mixed text and extended attributes - 16 December 2026
+
+Unpublished .97 accepts the original idH034 instance and matches all 96 selector controls. It supports a single attribute extension on a named leaf in the two-child string row. Next investigate the string attribute on integer content in d4_3_15ii08. [Results and limits](schema-rc-readiness/FOLLOWUP97-ADOPTION.md#local-qualification)
+
 ## Nested attribute selectors - 16 December 2026
 
 The unpublished .96 candidate supports two-step selectors for direct attribute declarations on bounded rows. The original idH034 still requires mixed content and derived attributes. [Results and limits](schema-rc-readiness/FOLLOWUP96-ADOPTION.md#local-qualification)

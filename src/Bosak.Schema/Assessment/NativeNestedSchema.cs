@@ -260,6 +260,7 @@
 //                      | Charles Korthout | 0.244 | 16-12-2026     | Resolve same-type named row substitutions and assess the actual declaration.            |
 //                      | Charles Korthout | 0.245 | 16-12-2026     | Share a bounded child budget across repeated identity rows.                             |
 //                      | Charles Korthout | 0.246 | 16-12-2026     | Route a single global row with a nested attribute selector to string binding.           |
+//                      | Charles Korthout | 0.247 | 16-12-2026     | Compile mixed string leaves and apply a single attribute extension on nested rows.      |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -954,6 +955,7 @@ internal sealed partial class NativeDecimalSchema
         NativeRedefinedComplexBase? redefinedBase)
     {
         // Structural assertions are parsed eagerly on each complex owner below.
+        var attributedLeaves = new List<NativeDecimalSchema>();
         var definitions = types.Where(t => t.Name == Xs + "complexType")
             .ToDictionary(t => XName.Get(Name(t), DefinitionNamespace(t, targetNamespace)));
         var hasMixedLaxBase = definitions.Values.Any(IsNamedMixedLaxBase);
@@ -2245,8 +2247,62 @@ internal sealed partial class NativeDecimalSchema
                 { NestedProfile = true, repeatedAnySequence = true, StrictSuffix = suffix };
         }
 
+        // Keep the extension local to the two global declarations of the string table.
+        NativeDecimalSchema? TryCompileAttributedLeaf(XElement complex, NativeDeclaration root)
+        {
+            if (complex.Parent != schema || targetNamespace.Length != 0 || root.NamespaceUri.Length != 0 ||
+                declarations.Length != 2 || definitions.Count is not (2 or 3) ||
+                schema.Attribute("defaultAttributes") is not null || schema.Attribute("finalDefault") is not null ||
+                !declarations.Any(e => e.Element(Xs + "complexType")?.Element(Xs + "sequence") is { } sequence &&
+                    Elements(sequence) is [var row] && row.Name == Xs + "element" && row.Attribute("ref") is not null))
+                return null;
+
+            var members = Elements(complex);
+            NativeDecimalSchema? basis = null;
+            if (members is [var content] && content.Name == Xs + "complexContent" &&
+                Elements(content) is [var extension] && extension.Name == Xs + "extension" &&
+                Elements(extension) is [var added] && OptionalString(added))
+            {
+                Attributes(content);
+                Attributes(extension, "base");
+                var baseName = ResolveTypeName(extension, "base");
+                Require(definitions.TryGetValue(baseName, out var source) && Elements(source) is [var original] &&
+                    OptionalString(original), "Expected one local string attribute on the base type.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                basis = Resolve(baseName);
+                Require(basis.Root.Type.MixedContent == root.Type.MixedContent && basis.AttributeUses.Length == 1 &&
+                    basis.AttributeExtension is null, "Expected one extension preserving the content variety.",
+                    NativeDecimalUnsupportedReason.DeclarationShape);
+                members = Elements(extension);
+            }
+            else if (!root.Type.MixedContent || members.Count is not (1 or 2) || !members.All(OptionalString))
+                return null;
+
+            Attributes(complex, "name", "mixed");
+            var uses = CompileAttributes(members, targetNamespace, attributeForm, decimalType, stringType,
+                booleanType, integerType, simple, cancellationToken);
+            if (basis is not null)
+            {
+                Check(basis.AttributeUses[0].ExpandedName != uses[0].ExpandedName, "Duplicate extended attribute.");
+                uses = basis.AttributeUses.AddRange(uses);
+                var type = new NativeType(root.Type.Name, false, "", derivationBase: basis.Root.Type,
+                    isMixed: root.Type.MixedContent) { EmptyContent = !root.Type.MixedContent };
+                root = new NativeDeclaration(root.Name, type, 1, 1);
+            }
+            var plan = new NativeDecimalSchema(root, [], [], limits) { NestedProfile = true, AttributeUses = uses };
+            attributedLeaves.Add(plan);
+            if (basis is not null) basis.AttributeExtension = plan;
+            return plan;
+
+            static bool OptionalString(XElement use) =>
+                use.Name == Xs + "attribute" && use.Attribute("name") is not null &&
+                use.Attribute("type") is not null && ResolveTypeName(use) == Xs + "string" &&
+                use.Attributes().All(a => a.IsNamespaceDeclaration || a.Name == "name" || a.Name == "type");
+        }
+
         NativeDecimalSchema Complex(XElement complex, NativeDeclaration root)
         {
+            if (TryCompileAttributedLeaf(complex, root) is { } attributedLeaf) return attributedLeaf;
             if (repeatedBase is not null && complex.Parent == schema)
                 return CompileRepeatedSequence(complex, root, repeatedBase);
             if (complex.Parent?.Parent == schema && targetNamespace.Length == 0 &&
@@ -5072,6 +5128,15 @@ internal sealed partial class NativeDecimalSchema
             var plan = ResolveElement(XName.Get(Name(element), DefinitionNamespace(element, targetNamespace)));
             first ??= plan;
         }
+        if (attributedLeaves.Count != 0)
+        {
+            Require(roots.Values.Any(table => table.Children is [{ Container: { } row }] &&
+                AdmitsNestedAttributeRow(row) && row.Children[0].Container is { } leaf &&
+                attributedLeaves.All(candidate => ReferenceEquals(candidate, leaf) ||
+                    ReferenceEquals(candidate, leaf.AttributeExtension) || ReferenceEquals(candidate.AttributeExtension, leaf))),
+                "Attributed mixed and extended leaves require the two-child string row.",
+                NativeDecimalUnsupportedReason.DeclarationShape);
+        }
         foreach (var owner in roots.Values)
             if (owner.scalarReferenceTarget is { } target)
                 Check(roots.Values.Any(plan => plan.scalarReferenceTarget is null &&
@@ -5403,7 +5468,7 @@ internal sealed partial class NativeDecimalSchema
         if (plan.repeatedAnySequence || (plan.StrictSuffix is not null || plan.Interleave is not null) &&
             plan.Children is [{ MaxOccurs: int.MaxValue }, ..])
             return (1 + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 2, 0);
-        var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = plan.AttributeUses.Length;
+        var nodes = 1; var scalars = plan.Root.Type.MixedContent ? 1 : 0; var depth = 1; var attributes = (plan.AttributeExtension ?? plan).AttributeUses.Length;
         var depthLimit = plan.boundedDeepSequence ? 5 : 4;
         foreach (var child in plan.Children)
         {
@@ -5856,6 +5921,16 @@ internal sealed partial class NativeDecimalSchema
                         ? plan.numericRecords?.Select(node) ?? plan.numericConstructorTable?.Select(node) ?? selectedContainer : SelectLexicalAlternative(node, actual, plan.lexicalSelector ?? plan.mixedLaxSelector);
                     if (plan.simpleContentErrorDefault)
                         Check(conditionalPlan is not null, "The simple-content alternative selects xs:error.");
+                    if (conditionalPlan is null && nested.AttributeExtension is { } extension &&
+                        node.Attribute(Xsi + "type") is { } request &&
+                        ReadInstanceTypeName(node, request) == extension.Root.ExpandedName)
+                    {
+                        Require(maxStringCharacters is not null && ReferenceEquals(actual.Type, nested.Root.Type),
+                            "Extension requires the declared attributed leaf.", NativeDecimalUnsupportedReason.ValueType);
+                        Check((actual.CanonicalDeclaration.Block & NativeElementBlock.Extension) == 0,
+                            "The declaration blocks instance type substitution by extension.");
+                        conditionalPlan = extension;
+                    }
                     AssessContainer(node, actual, conditionalPlan ?? nested, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false,
                         conditionalType: conditionalPlan?.Root.Type,

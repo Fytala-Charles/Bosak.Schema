@@ -1,0 +1,248 @@
+[
+  {
+    "id": "authored/followup97/integer-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup97/integer-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup97/integer-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"root\" type=\"Value\"/>\n  <xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:integer\">\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n  </xs:extension></xs:simpleContent></xs:complexType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup97/integer-bare/missing",
+        "instance": "<root>777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-bare/empty",
+        "instance": "<root attr=\"\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-bare/false-text",
+        "instance": "<root attr=\"false\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-bare/word",
+        "instance": "<root attr=\"yes\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-bare/lexical",
+        "instance": "<root attr=\"yes\">bad</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup97/integer-presence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup97/integer-presence.xsd",
+    "documents": {
+      "https://example.org/authored/followup97/integer-presence.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"root\" type=\"Value\"/>\n  <xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:integer\">\n    <xs:attribute name=\"attr\" type=\"xs:string\"/><xs:assert test=\"@attr\"/>\n  </xs:extension></xs:simpleContent></xs:complexType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup97/integer-presence/missing",
+        "instance": "<root>777</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-presence/empty",
+        "instance": "<root attr=\"\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-presence/false-text",
+        "instance": "<root attr=\"false\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-presence/word",
+        "instance": "<root attr=\"yes\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/integer-presence/lexical",
+        "instance": "<root attr=\"yes\">bad</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup97/decimal-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup97/decimal-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup97/decimal-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"root\" type=\"Value\"/>\n  <xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:decimal\">\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n  </xs:extension></xs:simpleContent></xs:complexType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup97/decimal-bare/missing",
+        "instance": "<root>777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-bare/empty",
+        "instance": "<root attr=\"\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-bare/false-text",
+        "instance": "<root attr=\"false\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-bare/word",
+        "instance": "<root attr=\"yes\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-bare/lexical",
+        "instance": "<root attr=\"yes\">bad</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup97/decimal-presence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup97/decimal-presence.xsd",
+    "documents": {
+      "https://example.org/authored/followup97/decimal-presence.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"root\" type=\"Value\"/>\n  <xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:decimal\">\n    <xs:attribute name=\"attr\" type=\"xs:string\"/><xs:assert test=\"@attr\"/>\n  </xs:extension></xs:simpleContent></xs:complexType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup97/decimal-presence/missing",
+        "instance": "<root>777</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-presence/empty",
+        "instance": "<root attr=\"\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-presence/false-text",
+        "instance": "<root attr=\"false\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-presence/word",
+        "instance": "<root attr=\"yes\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/decimal-presence/lexical",
+        "instance": "<root attr=\"yes\">bad</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup97/string-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup97/string-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup97/string-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"root\" type=\"Value\"/>\n  <xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:string\">\n    <xs:attribute name=\"attr\" type=\"xs:string\"/>\n  </xs:extension></xs:simpleContent></xs:complexType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup97/string-bare/missing",
+        "instance": "<root>777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-bare/empty",
+        "instance": "<root attr=\"\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-bare/false-text",
+        "instance": "<root attr=\"false\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-bare/word",
+        "instance": "<root attr=\"yes\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-bare/lexical",
+        "instance": "<root attr=\"yes\">bad</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup97/string-presence",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup97/string-presence.xsd",
+    "documents": {
+      "https://example.org/authored/followup97/string-presence.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"root\" type=\"Value\"/>\n  <xs:complexType name=\"Value\"><xs:simpleContent><xs:extension base=\"xs:string\">\n    <xs:attribute name=\"attr\" type=\"xs:string\"/><xs:assert test=\"@attr\"/>\n  </xs:extension></xs:simpleContent></xs:complexType>\n</xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup97/string-presence/missing",
+        "instance": "<root>777</root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-presence/empty",
+        "instance": "<root attr=\"\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-presence/false-text",
+        "instance": "<root attr=\"false\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-presence/word",
+        "instance": "<root attr=\"yes\">777</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup97/string-presence/lexical",
+        "instance": "<root attr=\"yes\">bad</root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]
