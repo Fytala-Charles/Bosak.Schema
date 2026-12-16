@@ -1,3 +1,7 @@
+## Repeated child fields - 16 December 2026
+
+The local .95 candidate supports repeated child fields and a second optional attribute on paired identity rows. Next investigate two-step selectors and derived attributes for idH034. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+
 ## Named identity rows and substitution members - 16 December 2026
 
 The local .94 candidate supports named empty string rows and a same-type substitution member in the paired identity profile. Next investigate repeated child fields for idH006. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)

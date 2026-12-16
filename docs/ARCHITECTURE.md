@@ -1,3 +1,7 @@
+## Repeated child fields - 16 December 2026
+
+The paired identity compiler records whether a selected child has empty complex content. Assessment rejects that field when present and checks the number of matching nodes before comparing string values. Repeated child groups share one 16-element budget across source rows. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+
 ## Named identity rows and substitution members - 16 December 2026
 
 The paired row compiler resolves a single direct substitution member to the same named type as its head. The sequence matcher counts both names against one particle. Assessment uses the actual declaration, and identity selectors retain the expanded name written in the selector. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)

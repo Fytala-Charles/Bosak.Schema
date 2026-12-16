@@ -30,6 +30,7 @@
 //                      | Charles Korthout | 0.17  | 16-12-2026     | Bind repeated string-content keys and compare assessed singleton references.            |
 //                      | Charles Korthout | 0.18  | 16-12-2026     | Allow finite and mixed maxima on the bounded paired identity plan.                      |
 //                      | Charles Korthout | 0.19  | 16-12-2026     | Bind a member selector to the row shape while preserving its expanded name.             |
+//                      | Charles Korthout | 0.20  | 16-12-2026     | Check selected child field types and bind optional string attributes by name.           |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -41,7 +42,7 @@ namespace Bosak.Schema;
 
 internal sealed partial class NativeDecimalSchema
 {
-    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false);
+    private sealed record RootStringField(XName Selector, XName Name, bool IsAttribute, bool IsSelf = false, bool EmptyComplex = false);
     private sealed record RootStringIdentity(RootStringField Key, RootStringField? Reference, bool IsKey);
     private RootStringIdentity? rootStringIdentity;
     private bool typedSelfUnique;
@@ -568,10 +569,11 @@ internal sealed partial class NativeDecimalSchema
             "The selector must select only its direct owner particle or an empty node set.",
             NativeDecimalUnsupportedReason.DeclarationShape);
         Require(isAttribute
-                ? container.AttributeUses is [var use] && use.ExpandedName == fieldName
+                ? container.AttributeUses.Any(use => use.ExpandedName == fieldName)
                 : container.Children is [.., var terminal] && terminal.ExpandedName == fieldName,
             "The field must name the admitted string attribute or child.", NativeDecimalUnsupportedReason.DeclarationShape);
-        return new(selectorName, fieldName, isAttribute);
+        return new(selectorName, fieldName, isAttribute,
+            EmptyComplex: !isAttribute && container.Children[^1].Type.EmptyContent);
     }
 
     private static bool IsQualifiedTableUnique(XElement complex, XElement constraint, string targetNamespace) =>
@@ -739,6 +741,7 @@ internal sealed partial class NativeDecimalSchema
         Require(node.Attribute(Xsi + "type") is null && child?.Attribute(Xsi + "type") is null,
             "Instance type overrides on selected identity fields are outside the profile.",
             NativeDecimalUnsupportedReason.ValueType);
+        Check(child is null || !field.EmptyComplex, "A selected identity field must have simple content.");
         return field.IsAttribute ? node.Attribute(field.Name)?.Value : child?.Value;
     }
 }

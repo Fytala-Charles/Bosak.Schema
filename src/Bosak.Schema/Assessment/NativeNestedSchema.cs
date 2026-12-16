@@ -258,6 +258,7 @@
 //                      | Charles Korthout | 0.242 | 16-12-2026     | Assess local and global repeated string-content rows within one key scope.              |
 //                      | Charles Korthout | 0.243 | 16-12-2026     | Resolve paired key references in either order and enforce each particle maximum.        |
 //                      | Charles Korthout | 0.244 | 16-12-2026     | Resolve same-type named row substitutions and assess the actual declaration.            |
+//                      | Charles Korthout | 0.245 | 16-12-2026     | Share a bounded child budget across repeated identity rows.                             |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -407,6 +408,7 @@ internal sealed partial class NativeDecimalSchema
     private ImmutableArray<SharedRootKeyReference> sharedRootKeyReferences = [];
     private bool optionalMixedSequence;
     private XName? selfIdentityConstraint;
+    private bool pairedChildFields;
     private bool HasRootIdentityConstraint =>
         attributeRowKey is not null || integerTableKey is not null || durationReferences || selfIdentityConstraint is not null || nestedLaxIdentity is not null || rootIntegerUnique || rootAttributeUnique is not null || rootKey is not null || schemaDefaultIntegerKey is not null || localIntegerContentUnique is not null || scalarChoiceUnionKey || !sharedRootKeys.IsEmpty || rootStringIdentity is not null || rootStringTuple is not null || typedSelfUnique;
 
@@ -3751,6 +3753,11 @@ internal sealed partial class NativeDecimalSchema
                     plan.boundedNestedKeyReference = (referenceOwner, terminal);
                 }
             }
+            if (directRootSequence && children is [{ Container: { } sourceRow } sourceUse, { Container: { } targetRow } targetUse] &&
+                sourceRow.Children is [{ MaxOccurs: > 1 }] && AdmitsPairedComplexReference(sourceRow) &&
+                AdmitsLocalAttributeKeyOwner(targetRow) && sourceUse.SubstitutionMembers.IsEmpty &&
+                targetUse.SubstitutionMembers.IsEmpty && locals.All(local => local.Attribute("ref") is not null))
+                plan.pairedChildFields = true;
             NestedBudget(plan, cancellationToken);
             return plan;
         }
@@ -4986,6 +4993,12 @@ internal sealed partial class NativeDecimalSchema
                     "Repeated required nested containers are outside the profile.", NativeDecimalUnsupportedReason.DeclarationShape);
                 Require(max <= ScalarSequenceOccurrenceLimit || sharedBudget || container is null && !type.IsComplex ||
                     local == unboundedAnyTypeParticle && type.IsAnyType ||
+                    max == int.MaxValue && min == 1 && locals.Length == 1 && targetNamespace.Length == 0 &&
+                        local.Parent?.Parent?.Parent is { } row && row.Parent == schema && row.Name == Xs + "element" &&
+                        container is not null && AdmitsLocalAttributeKeyOwner(container) && declarations.Length == 3 &&
+                        declarations.Any(entry => entry.Element(Xs + "complexType") is { } pair &&
+                            IsPairedIdentitySequence(pair) && pair.Element(Xs + "sequence")!.Elements().First()
+                                .Attribute("ref")?.Value == Name(row)) ||
                     max == int.MaxValue && (local == unboundedChoiceBranch || local == integerTable?.Row) ||
                     (allowExtendedComplex || pairedComplexReferences) && IsRepeatedNamedRow(local) &&
                         container is not null && AdmitsStringRow(container) ||
@@ -5279,6 +5292,13 @@ internal sealed partial class NativeDecimalSchema
     private static (int Nodes, int Scalars, int Depth, int Attributes) NestedBudget(NativeDecimalSchema plan, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        if (plan.pairedChildFields)
+        {
+            // Reserve the combined field budget once, independently of the two outer row counts.
+            var rows = plan.extendedComplexCapacity ?? ScalarSequenceOccurrenceLimit;
+            return (1 + 2 * rows + ScalarSequenceOccurrenceLimit, ScalarSequenceOccurrenceLimit, 3,
+                3 * rows + ScalarSequenceOccurrenceLimit);
+        }
         if (!plan.temporalContent.IsEmpty) return (1, 1, 1, 1);
         if (!plan.chapterAlternatives.IsEmpty) return (2, 1, 2, 1);
         if (plan.SharedChapterReferences() is not null)
@@ -5686,6 +5706,20 @@ internal sealed partial class NativeDecimalSchema
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     Require(++chapterCount <= ScalarSequenceOccurrenceLimit, "Shared chapter capacity exceeded.",
+                        NativeDecimalUnsupportedReason.RepresentationCapacity);
+                }
+            }
+        }
+        if (plan.pairedChildFields)
+        {
+            var fieldCount = 0;
+            foreach (var row in nodes)
+            {
+                if (row.Name != plan.Children[0].ExpandedName) continue;
+                foreach (var field in row.Elements())
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    Require(++fieldCount <= ScalarSequenceOccurrenceLimit, "Repeated child field capacity exceeded.",
                         NativeDecimalUnsupportedReason.RepresentationCapacity);
                 }
             }

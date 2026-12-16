@@ -1,3 +1,7 @@
+## Repeated child fields - 16 December 2026
+
+Unpublished .95 supports one or two optional string attributes on the admitted child-bearing identity rows. A child field may select one string element, including an empty string. Multiple selected elements or a selected element with empty complex content make the instance invalid. An attribute on that child does not supply the child element value. Repeated child groups exceeding 16 children across source rows return Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP95-ADOPTION.md#local-qualification)
+
 ## Named identity rows and substitution members - 16 December 2026
 
 Unpublished .94 supports an unqualified reference row with a named empty complex type and one optional string attribute. A direct substitution member sharing that type can occupy the same sequence position. A selector for uid ignores uid2, even when uid2 substitutes for uid. An explicit selector for uid2 checks only those members. The paired unbounded particle accepts up to eight combined occurrences per assessment. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)

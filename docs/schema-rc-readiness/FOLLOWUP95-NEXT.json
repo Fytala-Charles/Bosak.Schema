@@ -1,0 +1,842 @@
+[
+  {
+    "id": "authored/followup95/3-mixed-True-direct-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-True-direct-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-True-direct-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-True-direct-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-direct-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-direct-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-direct-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-True-direct-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-True-direct-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-True-direct-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-True-direct-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-direct-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-direct-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-direct-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-True-derived-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-True-derived-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-True-derived-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-True-derived-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-derived-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-derived-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-derived-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-True-derived-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-True-derived-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-True-derived-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-True-derived-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-derived-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-derived-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-derived-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-True-override-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-True-override-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-True-override-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-True-override-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-override-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-override-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-override-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-True-override-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-True-override-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-True-override-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-True-override-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-override-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-override-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-True-override-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-False-direct-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-False-direct-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-False-direct-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-False-direct-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-direct-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-direct-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-direct-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-False-direct-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-False-direct-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-False-direct-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-False-direct-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-direct-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-direct-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-direct-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-False-derived-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-False-derived-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-False-derived-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-False-derived-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-derived-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-derived-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-derived-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-False-derived-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-False-derived-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-False-derived-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-False-derived-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-derived-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-derived-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-derived-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-False-override-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-False-override-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-False-override-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-False-override-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-override-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-override-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-override-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/3-mixed-False-override-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/3-mixed-False-override-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/3-mixed-False-override-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"3\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/3-mixed-False-override-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-override-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-override-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/3-mixed-False-override-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-True-direct-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-True-direct-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-True-direct-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-True-direct-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-True-direct-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-True-direct-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-direct-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-True-derived-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-True-derived-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-True-derived-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-True-derived-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-True-derived-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-True-derived-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"> text </c><r>x</r></t><t><c val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-derived-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-True-override-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-True-override-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-True-override-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-True-override-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-True-override-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-True-override-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\" mixed=\"true\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\" mixed=\"true\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"> text </c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-True-override-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"> text </c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-False-direct-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-False-direct-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-False-direct-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-False-direct-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-False-direct-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-False-direct-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-direct-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-False-derived-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-False-derived-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-False-derived-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-False-derived-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-False-derived-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-False-derived-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"D\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t><t><c val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c val2=\"x\"></c><r>x</r></t><t><c val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-derived-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-False-override-bare",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-False-override-bare.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-False-override-bare.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-bare/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-bare/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-bare/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-bare/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  },
+  {
+    "id": "authored/followup95/unbounded-mixed-False-override-keyref",
+    "stage": "diagnostic",
+    "original": false,
+    "rootUri": "https://example.org/authored/followup95/unbounded-mixed-False-override-keyref.xsd",
+    "documents": {
+      "https://example.org/authored/followup95/unbounded-mixed-False-override-keyref.xsd": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n <xs:element name=\"root\"><xs:complexType><xs:sequence><xs:element ref=\"t\" maxOccurs=\"unbounded\"/></xs:sequence></xs:complexType><xs:key name=\"k\"><xs:selector xpath=\".//t\"/><xs:field xpath=\"r\"/></xs:key><xs:keyref name=\"ref\" refer=\"k\"><xs:selector xpath=\".//t/c\"/><xs:field xpath=\"@val2\"/></xs:keyref></xs:element>\n <xs:element name=\"t\" type=\"T\"/>\n <xs:complexType name=\"T\"><xs:sequence><xs:element name=\"c\" type=\"C\"/><xs:element name=\"r\" type=\"xs:string\"/></xs:sequence></xs:complexType>\n <xs:complexType name=\"C\"><xs:attribute name=\"val\" type=\"xs:string\"/></xs:complexType><xs:complexType name=\"D\"><xs:complexContent><xs:extension base=\"C\"><xs:attribute name=\"val2\" type=\"xs:string\"/></xs:extension></xs:complexContent></xs:complexType></xs:schema>"
+    },
+    "cases": [
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-keyref/forward",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>y</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-keyref/missing",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"y\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-keyref/duplicate",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t><t><c xsi:type=\"D\" val2=\"x\"></c><r>x</r></t></root>",
+        "expected": "invalid",
+        "schemaExpected": "valid"
+      },
+      {
+        "id": "authored/followup95/unbounded-mixed-False-override-keyref/absent",
+        "instance": "<root xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><t><c xsi:type=\"D\"></c><r>x</r></t></root>",
+        "expected": "valid",
+        "schemaExpected": "valid"
+      }
+    ]
+  }
+]

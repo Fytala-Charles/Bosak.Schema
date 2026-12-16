@@ -46,6 +46,7 @@
 //                      | Charles Korthout | 0.33 | 13-12-2026     | Admit the original unbounded global chapter and part references.                         |
 //                      | Charles Korthout | 0.34  | 15-12-2026     | Permit finite and unqualified named rows for closed string key tables.                   |
 //                      | Charles Korthout | 0.35  | 16-12-2026     | Admit named empty string rows and a same-type member in a paired sequence.              |
+//                      | Charles Korthout | 0.36  | 16-12-2026     | Allow repeated string or empty attributed child fields on bounded identity rows.        |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -227,13 +228,15 @@ internal sealed partial class NativeDecimalSchema
   plan.AttributeWildcard is null && plan.Interleave is null && plan.StrictSuffix is null &&
   plan.OptionalElementWildcard is null &&
   plan.structuralAssertions.IsEmpty && !plan.assertEvenIntegerChild &&
-  plan.AttributeUses is [{ MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
-      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } attribute] &&
-  ReferenceEquals(attribute, attribute.CanonicalDeclaration) &&
-  (plan.Root.Type.EmptyContent && plan.Children.IsEmpty ||
-   plan.Children is [{ MinOccurs: 1, MaxOccurs: 1, IsNillable: false, ValueConstraint: null, Container: null,
-       Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } child] &&
-   ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty);
+  plan.AttributeUses.Length is 1 or 2 && plan.AttributeUses.All(attribute =>
+   attribute is { MinOccurs: 0, NamespaceUri: "", ValueConstraint: null,
+      Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } &&
+   ReferenceEquals(attribute, attribute.CanonicalDeclaration)) &&
+  (plan.Root.Type.EmptyContent && plan.Children.IsEmpty && plan.AttributeUses.Length == 1 ||
+   plan.Children is [{ MinOccurs: 1, IsNillable: false, ValueConstraint: null } child] &&
+   ReferenceEquals(child, child.CanonicalDeclaration) && child.SubstitutionMembers.IsEmpty &&
+   (child is { Container: null, Type: { Name: "string", NamespaceUri: "http://www.w3.org/2001/XMLSchema" } } ||
+    child.Container is { } empty && AdmitsLocalAttributeKeyOwner(empty)));
 
  private static bool AdmitsUnboundedOptionalIdReference(NativeDecimalSchema plan) =>
   plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplexRestriction: false,
