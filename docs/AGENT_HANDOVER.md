@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-16
 
-Unpublished `0.56.0-beta.11.93` on `feature/inline-lax-suffix` uses base `3e469eeeebb46fad3c4bd129bbc847d398d49ca0`. All 151 frozen instances remain. The 41-instance review matches 26 in 1970 and 2001, and 27 in 2026. All 34,771 source tests and 32,346 overlapping package tests passed. Next isolate named complex rows before substitution groups for idH029. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)
+Unpublished `0.56.0-beta.11.94` on `feature/inline-lax-suffix` uses base `ee972754a299d056a795edb4c23c9bfd21b39a32`. All 151 frozen instances remain. The 41-instance review matches 27 in 1970 and 2001, and 28 in 2026. All 34,779 source tests and 32,354 overlapping package tests passed. Next isolate the second optional attribute and repeated child fields for idH006. Record adoption evidence before semantic changes. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
 
 ## Independent review checkpoint
 

@@ -1,3 +1,7 @@
+## Named identity rows and substitution members - 16 December 2026
+
+Unpublished .94 supports an unqualified reference row with a named empty complex type and one optional string attribute. A direct substitution member sharing that type can occupy the same sequence position. A selector for uid ignores uid2, even when uid2 substitutes for uid. An explicit selector for uid2 checks only those members. The paired unbounded particle accepts up to eight combined occurrences per assessment. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
+
 ## Paired identity constraints - 16 December 2026
 
 Unpublished .93 accepts keyref before or after a key or unique target on two supported global row declarations. The document must still follow the declared element sequence. Each particle has its own occurrence count and an assessment limit of eight rows. Exceeding a declared maximum of eight returns Invalid. A ninth row under an unbounded declaration returns Unsupported. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)

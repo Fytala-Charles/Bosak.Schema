@@ -547,3 +547,4 @@ docs/conditional-inclusion-feasibility/EXPERIMENT-SOURCE.patch.txt -text whitesp
 /docs/schema-rc-readiness/FOLLOWUP91-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/FOLLOWUP92-*.json -text whitespace=cr-at-eol
 /docs/schema-rc-readiness/FOLLOWUP93-*.json -text whitespace=cr-at-eol
+/docs/schema-rc-readiness/FOLLOWUP94-*.json -text whitespace=cr-at-eol

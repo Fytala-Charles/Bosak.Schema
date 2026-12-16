@@ -1,3 +1,7 @@
+## Named identity rows and substitution members - 16 December 2026
+
+The local .94 candidate supports named empty string rows and a same-type substitution member in the paired identity profile. Next investigate repeated child fields for idH006. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
+
 ## Paired identity constraints - 16 December 2026
 
 The local .93 candidate supports either declaration order for a paired keyref and its key or unique target, including finite and mixed occurrence limits. Next investigate named reference rows and substitution members for idH029. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)

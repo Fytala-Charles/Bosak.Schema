@@ -29,6 +29,7 @@
 //                      | Charles Korthout | 0.16  | 15-12-2026     | Bind a required terminal on repeated named rows without attributes.                     |
 //                      | Charles Korthout | 0.17  | 16-12-2026     | Bind repeated string-content keys and compare assessed singleton references.            |
 //                      | Charles Korthout | 0.18  | 16-12-2026     | Allow finite and mixed maxima on the bounded paired identity plan.                      |
+//                      | Charles Korthout | 0.19  | 16-12-2026     | Bind a member selector to the row shape while preserving its expanded name.             |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -558,9 +559,10 @@ internal sealed partial class NativeDecimalSchema
         var field = members[1];
         var selectorName = ReadRootStringPath(selector, allowDescendant: true, out _);
         var fieldName = ReadRootStringPath(field, allowDescendant: false, out var isAttribute);
-        var owner = owners[0].Name == selectorName.LocalName ? owners[0] : owners[1];
+        var owner = owners[0].Name == selectorName.LocalName || owners[0].SubstitutionMembers.ContainsKey(selectorName)
+            ? owners[0] : owners[1];
         var container = owner.Container!;
-        Require(selectorName.LocalName == owner.Name &&
+        Require((selectorName.LocalName == owner.Name || owner.SubstitutionMembers.ContainsKey(selectorName)) &&
             owners.All(candidate => ReferenceEquals(candidate, owner) || candidate.ExpandedName != selectorName) &&
             owners.All(candidate => candidate.Container!.Children.All(child => child.ExpandedName != selectorName)),
             "The selector must select only its direct owner particle or an empty node set.",

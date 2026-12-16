@@ -45,6 +45,7 @@
 //                      | Charles Korthout | 0.32 | 13-12-2026     | Permit an unbounded required event reference in the qualified temporal graph.            |
 //                      | Charles Korthout | 0.33 | 13-12-2026     | Admit the original unbounded global chapter and part references.                         |
 //                      | Charles Korthout | 0.34  | 15-12-2026     | Permit finite and unqualified named rows for closed string key tables.                   |
+//                      | Charles Korthout | 0.35  | 16-12-2026     | Admit named empty string rows and a same-type member in a paired sequence.              |
 //                      |==================|=======|================|=========================================================================================
 // ===========================================================================================================================================================
 using System.Collections.Immutable;
@@ -172,14 +173,17 @@ internal sealed partial class NativeDecimalSchema
    "Repeated singleton reference group requires the admitted inner owner.",NativeDecimalUnsupportedReason.DeclarationShape);
   var min=singletonSequenceBounds?.Minimum ?? Occurs(source,"minOccurs",1);
   var max=singletonSequenceBounds?.Maximum ?? SequenceMaximum(source,allowExtendedSequence);
-  var admitsExtendedComplexReference = max == int.MaxValue && members.IsEmpty &&
+  var pairedRow = allowPairedComplex && AdmitsPairedComplexReference(plan);
+  var pairedMember = pairedRow && members.Count == 1 && global.Type.Name is not null &&
+   ReferenceEquals(members.Values.Single().Type, global.Type);
+  var admitsExtendedComplexReference = max == int.MaxValue && (members.IsEmpty || pairedMember) &&
    (allowExtendedComplex && (AdmitsUnboundedOptionalIdReference(plan) || AdmitsUnboundedStringTable(plan) ||
        min == 1 && (plan.inlineDateRestriction || plan.boundedInnerOwner)) ||
     allowUnboundedInheritedReference && min == 1 &&
        (!plan.chapterAlternatives.IsEmpty || plan.chapterReferenceOwner ||
         plan.temporalReferenceOwner && plan.Children is [var temporalLeaf] && IsTemporalUnionReference(temporalLeaf) &&
         !context.Resolve(temporalLeaf.ExpandedName).temporalAlternatives.IsEmpty) ||
-    allowPairedComplex && AdmitsPairedComplexReference(plan) ||
+    pairedRow ||
     allowNamedStringTable && AdmitsUnboundedStringTable(plan, named: true, keyTable: true) ||
     allowQualifiedTableUnique && AdmitsQualifiedTableUnique(plan) ||
     allowLocalStringField && AdmitsUnboundedStringTable(plan, localField: true) ||
@@ -216,7 +220,9 @@ internal sealed partial class NativeDecimalSchema
   plan.inheritedScalarAlternative is null && plan.inheritedComplexAlternative is null && plan.inheritedIntegerAlternatives is null;
 
  private static bool AdmitsPairedComplexReference(NativeDecimalSchema plan) =>
-  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { Name: null, IsComplex: true,
+  (plan.Root.Type.Name is null || plan.Root.NamespaceUri.Length == 0 && plan.Root.Type.EmptyContent &&
+   plan.Children.IsEmpty && plan.Root.LocalTypeAlternatives.IsEmpty && plan.globalBooleanAlternative is null) &&
+  plan.Root is { IsNillable: false, ValueConstraint: null, Type: { IsComplex: true,
       MixedContent: false, ContentType: null, IsComplexRestriction: false } } &&
   plan.AttributeWildcard is null && plan.Interleave is null && plan.StrictSuffix is null &&
   plan.OptionalElementWildcard is null &&

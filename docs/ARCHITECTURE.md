@@ -1,3 +1,7 @@
+## Named identity rows and substitution members - 16 December 2026
+
+The paired row compiler resolves a single direct substitution member to the same named type as its head. The sequence matcher counts both names against one particle. Assessment uses the actual declaration, and identity selectors retain the expanded name written in the selector. [Results and limits](schema-rc-readiness/FOLLOWUP94-ADOPTION.md#local-qualification)
+
 ## Paired identity constraints - 16 December 2026
 
 The paired identity compiler binds the target and keyref in a consistent order, validates the refer QName and retains the original particle order. The sequence evaluator counts each particle separately. A declared maximum takes precedence when it coincides with the assessment ceiling. [Results and limits](schema-rc-readiness/FOLLOWUP93-ADOPTION.md#local-qualification)

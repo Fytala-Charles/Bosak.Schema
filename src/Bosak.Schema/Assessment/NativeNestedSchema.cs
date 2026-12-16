@@ -257,6 +257,7 @@
 //                      | Charles Korthout | 0.241 | 16-12-2026     | Extend lax interleaved all groups and combine complementary skip namespaces.            |
 //                      | Charles Korthout | 0.242 | 16-12-2026     | Assess local and global repeated string-content rows within one key scope.              |
 //                      | Charles Korthout | 0.243 | 16-12-2026     | Resolve paired key references in either order and enforce each particle maximum.        |
+//                      | Charles Korthout | 0.244 | 16-12-2026     | Resolve same-type named row substitutions and assess the actual declaration.            |
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
@@ -1242,6 +1243,21 @@ internal sealed partial class NativeDecimalSchema
             }
         }
 
+        bool IsPairedRowMember(XElement member, XName head)
+        {
+            if (targetNamespace.Length != 0 || declarations.Length != 4 || definitions.Count != 1 ||
+                affiliations.Count != 1 || schema.Attribute("blockDefault") is not null ||
+                schema.Attribute("defaultAttributes") is not null ||
+                !elementDefinitions.TryGetValue(head, out var owner) || owner.Attribute("type") is null ||
+                member.Attribute("type") is null || Elements(member).Count != 0 || Elements(owner).Count != 0 ||
+                ResolveTypeName(member) != ResolveTypeName(owner) || !definitions.ContainsKey(ResolveTypeName(owner)))
+                return false;
+            return declarations.Any(entry => entry.Element(Xs + "complexType") is { } complex &&
+                IsPairedIdentitySequence(complex) && Elements(complex.Element(Xs + "sequence")!) is [var first, var second] &&
+                first.Attribute("ref") is not null && ResolveTypeName(first, "ref") == head &&
+                ResolveTypeName(second, "ref") != head);
+        }
+
         var roots = new Dictionary<XName, NativeDecimalSchema>();
         var visitingElements = new HashSet<XName>();
         NativeDecimalSchema ResolveElement(XName key)
@@ -1283,6 +1299,19 @@ internal sealed partial class NativeDecimalSchema
             else if (FindSelfIdentityConstraint(element!) is { } selfConstraint)
             {
                 scalarRoot = CompileSelfIdentityConstraint(element!, selfConstraint);
+            }
+            else if (affiliations.TryGetValue(key, out var rowHeads) && rowHeads is [var rowHead] &&
+                IsPairedRowMember(element!, rowHead))
+            {
+                Attributes(element!, "name", "type", "substitutionGroup");
+                Attributes(elementDefinitions[rowHead], "name", "type");
+                var head = ResolveElement(rowHead);
+                Require(AdmitsPairedComplexReference(head) && head.Root.Type.Name is not null &&
+                    ReferenceEquals(head.Root.Type, Resolve(ResolveTypeName(element!)).Root.Type),
+                    "A paired substitution member requires the same named empty string row type.",
+                    NativeDecimalUnsupportedReason.ValueType);
+                scalarRoot = new NativeDecimalSchema(new NativeDeclaration(name, head.Root.Type, 1, 1), [], [], limits)
+                    { NestedProfile = true, AttributeUses = head.AttributeUses };
             }
             else if (affiliations.TryGetValue(key, out var heads))
             {
@@ -5759,7 +5788,8 @@ internal sealed partial class NativeDecimalSchema
                     AssessContainer(node, actual, this, states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false);
                 }
-                else if (child.Container is { temporalContent.IsEmpty: false })
+                else if (child.Container is { temporalContent.IsEmpty: false } ||
+                    child.Container is not null && !ReferenceEquals(actual, child) && actual.Type.IsComplex)
                 {
                     AssessContainer(node, actual, roots[actual.ExpandedName], states, attributes, childPath,
                         cancellationToken, patternBudget, allowDeclarationAbsent: false);
